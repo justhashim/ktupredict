@@ -91,3 +91,19 @@ def question_clean(item: dict, vocab: frozenset[str]) -> bool:
     if "[text withheld" in text:
         return False
     return is_clean(text, vocab)
+
+
+# A note is a free-standing bracket with words in it; "a[i]" is code.
+BRACKET = re.compile(r"(?:\s+|^)\[([^\[\]]*\s[^\[\]]*)\]")
+META = re.compile(
+    r"assumed|uncertain|as read|printed as|note the text|mark blank|labell?ed\b.*\bwith no", re.I)
+
+
+def strip_notes(text: str) -> str:
+    """Drop the transcriber's editorial brackets; show figure descriptions as "(Figure: ...)"."""
+    def repl(m: re.Match) -> str:
+        inner = m.group(1).strip()
+        if not inner or META.search(inner):
+            return ""
+        return f" (Figure: {inner})"
+    return BRACKET.sub(repl, text).strip()

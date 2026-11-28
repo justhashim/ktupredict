@@ -192,6 +192,14 @@ class PaperTests(unittest.TestCase):
             s1, _ = build_set1(ci, V_DAA)
             self.assertNotEqual(s1["A"][2]["text"], "Define the term algorithm and list its key properties.")
 
+    def test_notes_stripped_in_paper_text(self):
+        ci, key = self._daa_with_made_up()
+        item = ci.results["paper"]["2"]["A"][0]
+        item.update({"latest": "Define a graph. [Mark blank in print '()'; 4 assumed.] [graph on A-C]",
+                     "new": False, "sessions": ["x"]})
+        s1, _ = build_set1(ci, V_DAA)
+        self.assertEqual(s1["A"][2]["text"], "Define a graph. (Figure: graph on A-C)")
+
     def test_split_marks(self):
         self.assertEqual(split_marks(9, 2), [5, 4])
         self.assertEqual(split_marks(14, 2), [7, 7])
