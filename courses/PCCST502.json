@@ -1,0 +1,1240 @@
+{
+ "code": "PCCST502",
+ "name": "Design and Analysis of Algorithms",
+ "old_codes": [
+  "CST306",
+  "CS302"
+ ],
+ "branches": [],
+ "semester": "S5",
+ "scheme": "2024",
+ "status": "live",
+ "generated": "2026-11-29",
+ "skill_version": null,
+ "pattern": {
+  "part_a": 8,
+  "part_a_marks": 3,
+  "part_b_marks": 9,
+  "modules": 4,
+  "total": 60
+ },
+ "headline": {
+  "n": 15,
+  "of": 39,
+  "score": 45,
+  "random": 37,
+  "total": 60,
+  "basis": "holdout",
+  "paper": "Model paper",
+  "share": "50%"
+ },
+ "topics": [
+  {
+   "rank": 1,
+   "name": "Analysis of Recursive Algorithms and Recurrences: Master Theorem, Recursion Tree, Substitution",
+   "module": 1,
+   "tier": "must",
+   "asked": 9,
+   "papers": 8,
+   "notes": [
+    {
+     "module": 1,
+     "pages": "42-52",
+     "url": null,
+     "file": "M1 DAA PCCST502 KTUNOTES.LIVE .pdf"
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "name": "Greedy Strategy: Control Abstraction and Fractional Knapsack",
+   "module": 3,
+   "tier": "must",
+   "asked": 9,
+   "papers": 8,
+   "notes": [
+    {
+     "module": 3,
+     "pages": "2-9",
+     "url": null,
+     "file": "M3 DAA PCCST502 KTUNOTES.LIVE.pdf"
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "name": "NP-Completeness Proofs: Clique Problem and Vertex Cover Problem",
+   "module": 4,
+   "tier": "must",
+   "asked": 9,
+   "papers": 8,
+   "notes": [
+    {
+     "module": 4,
+     "pages": "19-21",
+     "url": null,
+     "file": "M4 DAA PCCST502 KTUNOTES.LIVE.pdf"
+    }
+   ]
+  },
+  {
+   "rank": 4,
+   "name": "Divide and Conquer: Control Abstraction, Merge Sort and Analysis",
+   "module": 2,
+   "tier": "must",
+   "asked": 9,
+   "papers": 8,
+   "notes": [
+    {
+     "module": 2,
+     "pages": "15-17",
+     "url": null,
+     "file": "M2 DAA PCCST502 KTUNOTES.LIVE .pdf"
+    }
+   ]
+  },
+  {
+   "rank": 5,
+   "name": "Time and Space Complexity: Best, Worst and Average Case; Analysis of Simple Algorithms",
+   "module": 1,
+   "tier": "must",
+   "asked": 8,
+   "papers": 8,
+   "notes": [
+    {
+     "module": 1,
+     "pages": "10-12",
+     "url": null,
+     "file": "M1 DAA PCCST502 KTUNOTES.LIVE .pdf"
+    },
+    {
+     "module": 1,
+     "pages": "16-19",
+     "url": null,
+     "file": "M1 DAA PCCST502 KTUNOTES.LIVE .pdf"
+    },
+    {
+     "module": 1,
+     "pages": "29",
+     "url": null,
+     "file": "M1 DAA PCCST502 KTUNOTES.LIVE .pdf"
+    },
+    {
+     "module": 1,
+     "pages": "34-41",
+     "url": null,
+     "file": "M1 DAA PCCST502 KTUNOTES.LIVE .pdf"
+    }
+   ]
+  },
+  {
+   "rank": 6,
+   "name": "Minimum Cost Spanning Tree: Kruskal's and Prim's Algorithms, Analysis",
+   "module": 3,
+   "tier": "must",
+   "asked": 9,
+   "papers": 8,
+   "notes": [
+    {
+     "module": 3,
+     "pages": "9-18",
+     "url": null,
+     "file": "M3 DAA PCCST502 KTUNOTES.LIVE.pdf"
+    },
+    {
+     "module": 3,
+     "pages": "25-27",
+     "url": null,
+     "file": "M3 DAA PCCST502 KTUNOTES.LIVE.pdf"
+    }
+   ]
+  },
+  {
+   "rank": 7,
+   "name": "Randomized Version of Quick Sort with Analysis",
+   "module": 4,
+   "tier": "must",
+   "asked": 8,
+   "papers": 8,
+   "notes": [
+    {
+     "module": 4,
+     "pages": "11",
+     "url": null,
+     "file": "M4 DAA PCCST502 KTUNOTES.LIVE.pdf"
+    }
+   ]
+  },
+  {
+   "rank": 8,
+   "name": "Graph Traversals: BFS and DFS and Their Analysis: traversal, first, breadth",
+   "module": 2,
+   "tier": "must",
+   "asked": 8,
+   "papers": 8,
+   "notes": []
+  },
+  {
+   "rank": 9,
+   "name": "Balanced Search Trees: AVL Trees (Insertion, Deletion, Rotations)",
+   "module": 1,
+   "tier": "must",
+   "asked": 9,
+   "papers": 8,
+   "notes": [
+    {
+     "module": 1,
+     "pages": "52-57",
+     "url": null,
+     "file": "M1 DAA PCCST502 KTUNOTES.LIVE .pdf"
+    }
+   ]
+  },
+  {
+   "rank": 10,
+   "name": "All Pairs Shortest Path: Floyd-Warshall Algorithm, Analysis",
+   "module": 3,
+   "tier": "must",
+   "asked": 9,
+   "papers": 8,
+   "notes": [
+    {
+     "module": 3,
+     "pages": "41-45",
+     "url": null,
+     "file": "M3 DAA PCCST502 KTUNOTES.LIVE.pdf"
+    }
+   ]
+  },
+  {
+   "rank": 11,
+   "name": "Approximation Algorithms: Bin Packing (Approximation Ratio, First Fit)",
+   "module": 4,
+   "tier": "must",
+   "asked": 8,
+   "papers": 8,
+   "notes": [
+    {
+     "module": 4,
+     "pages": "22",
+     "url": null,
+     "file": "M4 DAA PCCST502 KTUNOTES.LIVE.pdf"
+    }
+   ]
+  },
+  {
+   "rank": 12,
+   "name": "Graph Traversals: BFS and DFS and Their Analysis",
+   "module": 2,
+   "tier": "must",
+   "asked": 5,
+   "papers": 8,
+   "notes": [
+    {
+     "module": 2,
+     "pages": "2-6",
+     "url": null,
+     "file": "M2 DAA PCCST502 KTUNOTES.LIVE .pdf"
+    }
+   ]
+  },
+  {
+   "rank": 13,
+   "name": "Asymptotic Notations and Their Properties: Big-O, Big-Omega, Big-Theta, Little-o, Little-omega",
+   "module": 1,
+   "tier": "must",
+   "asked": 8,
+   "papers": 8,
+   "notes": [
+    {
+     "module": 1,
+     "pages": "20-33",
+     "url": null,
+     "file": "M1 DAA PCCST502 KTUNOTES.LIVE .pdf"
+    }
+   ]
+  },
+  {
+   "rank": 14,
+   "name": "Randomized Algorithms: Definitions of Monte Carlo and Las Vegas Algorithms",
+   "module": 4,
+   "tier": "high",
+   "asked": 9,
+   "papers": 8,
+   "notes": [
+    {
+     "module": 4,
+     "pages": "10",
+     "url": null,
+     "file": "M4 DAA PCCST502 KTUNOTES.LIVE.pdf"
+    }
+   ]
+  },
+  {
+   "rank": 15,
+   "name": "Shortest Path Problem: Dijkstra's Algorithm, Analysis",
+   "module": 3,
+   "tier": "high",
+   "asked": 8,
+   "papers": 8,
+   "notes": [
+    {
+     "module": 3,
+     "pages": "19-25",
+     "url": null,
+     "file": "M3 DAA PCCST502 KTUNOTES.LIVE.pdf"
+    }
+   ]
+  },
+  {
+   "rank": 16,
+   "name": "Graph Traversals: BFS and DFS and Their Analysis: problem, colouring, graph",
+   "module": 2,
+   "tier": "high",
+   "asked": 4,
+   "papers": 8,
+   "notes": []
+  },
+  {
+   "rank": 17,
+   "name": "Branch and Bound: Travelling Salesman Problem, Algorithm",
+   "module": 4,
+   "tier": "high",
+   "asked": 8,
+   "papers": 8,
+   "notes": [
+    {
+     "module": 4,
+     "pages": "2-13",
+     "url": null,
+     "file": "M4 DAA PCCST502 KTUNOTES.LIVE.pdf"
+    }
+   ]
+  },
+  {
+   "rank": 18,
+   "name": "Backtracking: N-Queens Problem, Algorithm",
+   "module": 3,
+   "tier": "high",
+   "asked": 7,
+   "papers": 8,
+   "notes": [
+    {
+     "module": 3,
+     "pages": "51-57",
+     "url": null,
+     "file": "M3 DAA PCCST502 KTUNOTES.LIVE.pdf"
+    }
+   ]
+  },
+  {
+   "rank": 19,
+   "name": "Recurrence Equations, Solution of Recurrence Equations: Iteration Method",
+   "module": 1,
+   "tier": "high",
+   "asked": 2,
+   "papers": 8,
+   "notes": [
+    {
+     "module": 1,
+     "pages": "47-49",
+     "url": null,
+     "file": "M1 DAA PCCST502 KTUNOTES.LIVE .pdf"
+    }
+   ]
+  },
+  {
+   "rank": 20,
+   "name": "Graph Traversals: BFS and DFS and Their Analysis: vertex, set, let",
+   "module": 2,
+   "tier": "high",
+   "asked": 1,
+   "papers": 8,
+   "notes": []
+  },
+  {
+   "rank": 21,
+   "name": "Dynamic Programming: Matrix Chain Multiplication, Analysis: sequence, whose, dimensions",
+   "module": 3,
+   "tier": "high",
+   "asked": 4,
+   "papers": 8,
+   "notes": []
+  },
+  {
+   "rank": 22,
+   "name": "Branch and Bound: Control Abstraction (FIFO, LIFO and LC Search)",
+   "module": 4,
+   "tier": "high",
+   "asked": 8,
+   "papers": 8,
+   "notes": [
+    {
+     "module": 3,
+     "pages": "57-59",
+     "url": null,
+     "file": "M3 DAA PCCST502 KTUNOTES.LIVE.pdf"
+    }
+   ]
+  },
+  {
+   "rank": 23,
+   "name": "Algorithms: Characteristics",
+   "module": 1,
+   "tier": "high",
+   "asked": 2,
+   "papers": 8,
+   "notes": [
+    {
+     "module": 1,
+     "pages": "2-8",
+     "url": null,
+     "file": "M1 DAA PCCST502 KTUNOTES.LIVE .pdf"
+    }
+   ]
+  },
+  {
+   "rank": 24,
+   "name": "Graph Traversals: BFS and DFS and Their Analysis: category, starting, order",
+   "module": 2,
+   "tier": "high",
+   "asked": 0,
+   "papers": 8,
+   "notes": []
+  },
+  {
+   "rank": 25,
+   "name": "Connected Components of a Graph and Strongly Connected Components",
+   "module": 2,
+   "tier": "high",
+   "asked": 6,
+   "papers": 8,
+   "notes": [
+    {
+     "module": 2,
+     "pages": "7-8",
+     "url": null,
+     "file": "M2 DAA PCCST502 KTUNOTES.LIVE .pdf"
+    }
+   ]
+  },
+  {
+   "rank": 26,
+   "name": "Dynamic Programming: Matrix Chain Multiplication, Analysis: required, a2, optimum",
+   "module": 3,
+   "tier": "high",
+   "asked": 3,
+   "papers": 8,
+   "notes": []
+  },
+  {
+   "rank": 27,
+   "name": "Complexity Classes: P, NP, NP-Hard and NP-Complete (Polynomial-Time Reductions)",
+   "module": 4,
+   "tier": "quick",
+   "asked": 5,
+   "papers": 8,
+   "notes": [
+    {
+     "module": 4,
+     "pages": "15-18",
+     "url": null,
+     "file": "M4 DAA PCCST502 KTUNOTES.LIVE.pdf"
+    }
+   ]
+  },
+  {
+   "rank": 28,
+   "name": "Criteria for Analysing Algorithms",
+   "module": 1,
+   "tier": "quick",
+   "asked": 0,
+   "papers": 8,
+   "notes": [
+    {
+     "module": 1,
+     "pages": "9",
+     "url": null,
+     "file": "M1 DAA PCCST502 KTUNOTES.LIVE .pdf"
+    },
+    {
+     "module": 1,
+     "pages": "13-15",
+     "url": null,
+     "file": "M1 DAA PCCST502 KTUNOTES.LIVE .pdf"
+    }
+   ]
+  },
+  {
+   "rank": 29,
+   "name": "Topological Sorting (DFS Finish Times and Kahn's Indegree Algorithm)",
+   "module": 2,
+   "tier": "quick",
+   "asked": 8,
+   "papers": 8,
+   "notes": [
+    {
+     "module": 2,
+     "pages": "9-10",
+     "url": null,
+     "file": "M2 DAA PCCST502 KTUNOTES.LIVE .pdf"
+    }
+   ]
+  },
+  {
+   "rank": 30,
+   "name": "Dynamic Programming: Matrix Chain Multiplication, Analysis: dynamic, matrix, programming",
+   "module": 3,
+   "tier": "quick",
+   "asked": 6,
+   "papers": 8,
+   "notes": []
+  },
+  {
+   "rank": 31,
+   "name": "Tractable and Intractable Problems",
+   "module": 4,
+   "tier": "quick",
+   "asked": 1,
+   "papers": 8,
+   "notes": [
+    {
+     "module": 4,
+     "pages": "14",
+     "url": null,
+     "file": "M4 DAA PCCST502 KTUNOTES.LIVE.pdf"
+    }
+   ]
+  },
+  {
+   "rank": 32,
+   "name": "Disjoint Sets: Disjoint Set Operations",
+   "module": 2,
+   "tier": "quick",
+   "asked": 5,
+   "papers": 8,
+   "notes": [
+    {
+     "module": 2,
+     "pages": "11",
+     "url": null,
+     "file": "M2 DAA PCCST502 KTUNOTES.LIVE .pdf"
+    }
+   ]
+  },
+  {
+   "rank": 33,
+   "name": "Dynamic Programming: Matrix Chain Multiplication, Analysis",
+   "module": 3,
+   "tier": "quick",
+   "asked": 4,
+   "papers": 8,
+   "notes": [
+    {
+     "module": 3,
+     "pages": "30-40",
+     "url": null,
+     "file": "M3 DAA PCCST502 KTUNOTES.LIVE.pdf"
+    }
+   ]
+  },
+  {
+   "rank": 34,
+   "name": "Backtracking: Control Abstraction",
+   "module": 3,
+   "tier": "quick",
+   "asked": 7,
+   "papers": 8,
+   "notes": [
+    {
+     "module": 3,
+     "pages": "48-54",
+     "url": null,
+     "file": "M3 DAA PCCST502 KTUNOTES.LIVE.pdf"
+    }
+   ]
+  },
+  {
+   "rank": 35,
+   "name": "Strassen's Matrix Multiplication, Analysis",
+   "module": 2,
+   "tier": "quick",
+   "asked": 6,
+   "papers": 8,
+   "notes": [
+    {
+     "module": 2,
+     "pages": "18-19",
+     "url": null,
+     "file": "M2 DAA PCCST502 KTUNOTES.LIVE .pdf"
+    }
+   ]
+  },
+  {
+   "rank": 36,
+   "name": "Union and find algorithms",
+   "module": 2,
+   "tier": "quick",
+   "asked": 6,
+   "papers": 8,
+   "notes": [
+    {
+     "module": 2,
+     "pages": "12-14",
+     "url": null,
+     "file": "M2 DAA PCCST502 KTUNOTES.LIVE .pdf"
+    }
+   ]
+  },
+  {
+   "rank": 37,
+   "name": "Dynamic Programming: Control Abstraction and Principle of Optimality",
+   "module": 3,
+   "tier": "quick",
+   "asked": 2,
+   "papers": 8,
+   "notes": [
+    {
+     "module": 3,
+     "pages": "27-29",
+     "url": null,
+     "file": "M3 DAA PCCST502 KTUNOTES.LIVE.pdf"
+    },
+    {
+     "module": 3,
+     "pages": "46-47",
+     "url": null,
+     "file": "M3 DAA PCCST502 KTUNOTES.LIVE.pdf"
+    }
+   ]
+  },
+  {
+   "rank": 38,
+   "name": "Disjoint Sets: Union by Rank with Path Compression, Analysis",
+   "module": 2,
+   "tier": "quick",
+   "asked": 1,
+   "papers": 8,
+   "notes": [
+    {
+     "module": 2,
+     "pages": "13-14",
+     "url": null,
+     "file": "M2 DAA PCCST502 KTUNOTES.LIVE .pdf"
+    }
+   ]
+  },
+  {
+   "rank": 39,
+   "name": "Graph Representations (Adjacency Matrix, Adjacency List)",
+   "module": 2,
+   "tier": "quick",
+   "asked": 0,
+   "papers": 8,
+   "notes": [
+    {
+     "module": 2,
+     "pages": "2",
+     "url": null,
+     "file": "M2 DAA PCCST502 KTUNOTES.LIVE .pdf"
+    }
+   ]
+  }
+ ],
+ "predicted": {
+  "A": [
+   {
+    "n": "1",
+    "text": "What are the characteristics of a good algorithm?",
+    "marks": 3,
+    "seen": [
+     "Jan 2024 CST306",
+     "Apr 2026 CST306"
+    ],
+    "topic_rank": 23
+   },
+   {
+    "n": "2",
+    "text": "Define the asymptotic notations: Big Oh, Big Omega, Theta and little omega.",
+    "marks": 3,
+    "seen": [
+     "Jun 2022 CST306",
+     "May 2023 CST306",
+     "Jun 2023 CST306",
+     "Jan 2024 CST306"
+    ],
+    "topic_rank": 13
+   },
+   {
+    "n": "3",
+    "text": "Explain 2-way merge sort algorithm with an example and derive its time complexity.",
+    "marks": 3,
+    "seen": [
+     "May 2023 CST306",
+     "Jun 2023 CST306",
+     "2025 CST306",
+     "Dec 2025 CST306",
+     "Apr 2026 CST306"
+    ],
+    "topic_rank": 4
+   },
+   {
+    "n": "4",
+    "text": "Explain: Graph Traversals: BFS and DFS and Their Analysis: category, starting, order",
+    "marks": 3,
+    "seen": [],
+    "topic_rank": 24
+   },
+   {
+    "n": "5",
+    "text": "Give the control abstraction of greedy algorithm design strategy.",
+    "marks": 3,
+    "seen": [
+     "Jun 2022 CST306",
+     "May 2023 CST306",
+     "2024 CST306",
+     "Jan 2024 CST306",
+     "2025 CST306"
+    ],
+    "topic_rank": 2
+   },
+   {
+    "n": "6",
+    "text": "Write Kruskal's algorithm to find the minimum cost spanning tree of a given weighted connected graph. What is the time complexity of the algorithm? Justify your answer. [Mark blank in print '()'; 4 assumed so Q14 totals 9.]",
+    "marks": 3,
+    "seen": [
+     "May 2023 CST306",
+     "2024 CST306",
+     "Model paper"
+    ],
+    "topic_rank": 6
+   },
+   {
+    "n": "7",
+    "text": "Explain Branch and Bound method for solving Travelling Salesman Problem.",
+    "marks": 3,
+    "seen": [
+     "Jan 2024 CST306",
+     "Model paper"
+    ],
+    "topic_rank": 22
+   },
+   {
+    "n": "8",
+    "text": "Explain the need for randomized algorithms. Differentiate Las Vegas and Monte Carlo algorithms.",
+    "marks": 3,
+    "seen": [
+     "Jun 2022 CST306",
+     "Jun 2023 CST306",
+     "2024 CST306",
+     "2025 CST306",
+     "Dec 2025 CST306",
+     "Model paper"
+    ],
+    "topic_rank": 14
+   }
+  ],
+  "B": [
+   {
+    "module": 1,
+    "options": [
+     [
+      {
+       "n": "9a",
+       "text": "State and Explain master theorem. Using master's theorem find the complexity of given functions: (i) T(n) = 2T(n/4) + n log n; (ii) T(n) = 6T(n/8) + n^2",
+       "marks": 5,
+       "seen": [
+        "Jun 2022 CST306",
+        "Jun 2023 CST306",
+        "2024 CST306",
+        "Jan 2024 CST306",
+        "2025 CST306",
+        "Dec 2025 CST306",
+        "Apr 2026 CST306",
+        "Model paper"
+       ],
+       "topic_rank": 1
+      },
+      {
+       "n": "9b",
+       "text": "Illustrate best case, average case and worst case complexity of Insertion sort algorithm.",
+       "marks": 4,
+       "seen": [
+        "Jun 2022 CST306",
+        "May 2023 CST306",
+        "Jun 2023 CST306",
+        "2024 CST306",
+        "Jan 2024 CST306",
+        "Apr 2026 CST306"
+       ],
+       "topic_rank": 5
+      }
+     ],
+     [
+      {
+       "n": "10a",
+       "text": "Define AVL tree. What is the advantage of AVL tree? Give an example.",
+       "marks": 5,
+       "seen": [
+        "Jun 2023 CST306",
+        "2024 CST306",
+        "Jan 2024 CST306"
+       ],
+       "topic_rank": 9
+      },
+      {
+       "n": "10b",
+       "text": "Solve the following recurrence relation using Iteration method. i. T(n) = 1 + T(n-1) ii. T(n) = 3T(n/3) + n, T(1) = 1",
+       "marks": 4,
+       "seen": [
+        "Jan 2024 CST306",
+        "Apr 2026 CST306"
+       ],
+       "topic_rank": 19
+      }
+     ]
+    ]
+   },
+   {
+    "module": 2,
+    "options": [
+     [
+      {
+       "n": "11a",
+       "text": "Give Breadth First Search (BFS) algorithm for graph traversal. Perform its time complexity analysis.",
+       "marks": 5,
+       "seen": [
+        "Jun 2022 CST306",
+        "Jan 2024 CST306",
+        "2025 CST306"
+       ],
+       "topic_rank": 8
+      },
+      {
+       "n": "11b",
+       "text": "Perform Depth First search (DFS) traversal on the above graph starting from node A. Where multiple node choices may be available for next travel, choose the next node in alphabetical order. Classify the edges of the graph into different category. [directed graph on A-I, printed below the question; edges as read, some directions uncertain: A->B, A->D, A->E, D->C, C->B, B->F, F->G, G->C, G->I, D->H, E->H, G->H; note the text says 'above graph' but the figure is directly below]",
+       "marks": 4,
+       "seen": [
+        "2025 CST306",
+        "Apr 2026 CST306"
+       ],
+       "topic_rank": 12
+      }
+     ],
+     [
+      {
+       "n": "12a",
+       "text": "Give the algorithm for BFS traversal and its complexity.",
+       "marks": 5,
+       "seen": [
+        "May 2023 CST306",
+        "Dec 2025 CST306",
+        "Apr 2026 CST306"
+       ],
+       "topic_rank": 16
+      },
+      {
+       "n": "12b",
+       "text": "Explain: Graph Traversals: BFS and DFS and Their Analysis: vertex, set, let",
+       "marks": 4,
+       "seen": [],
+       "topic_rank": 20
+      }
+     ]
+    ]
+   },
+   {
+    "module": 3,
+    "options": [
+     [
+      {
+       "n": "13a",
+       "text": "Using Floyd Warshall Algorithm, find the shortest path distance between every pair of vertices. [Directed weighted graph on nodes 1-5. Edges: 1->2 (3), 2->1 (2), 1->3 (6), 1->4 (3), 2->4 (1), 5->2 (4), 4->5 (4), 5->4 (2), 3->4 (1), 4->3 (2). Mark blank in print '()'; 5 assumed.]",
+       "marks": 5,
+       "seen": [
+        "2024 CST306",
+        "Jan 2024 CST306",
+        "Dec 2025 CST306",
+        "Model paper"
+       ],
+       "topic_rank": 10
+      },
+      {
+       "n": "13b",
+       "text": "For the given graph find the shortest path from the source 5 to all other nodes. [Directed weighted graph on nodes 1-5. Edges: 2->1 (3), 1->3 (6), 1->4 (3), 4->2 (1), 3->4 (1), 4->3 (2), 5->2 (4), 5->4 (2).]",
+       "marks": 4,
+       "seen": [
+        "2024 CST306",
+        "Model paper"
+       ],
+       "topic_rank": 15
+      }
+     ],
+     [
+      {
+       "n": "14a",
+       "text": "How 4-queens problem can be solved using backtracking?",
+       "marks": 5,
+       "seen": [
+        "Jan 2024 CST306",
+        "Apr 2026 CST306",
+        "Model paper"
+       ],
+       "topic_rank": 18
+      },
+      {
+       "n": "14b",
+       "text": "Find an optimal parenthesization of a matrix-chain product whose sequence of dimensions is 4x10, 10x3, 3x12, 12x20, 20x7 using dynamic programming.",
+       "marks": 4,
+       "seen": [
+        "Jan 2024 CST306",
+        "Model paper"
+       ],
+       "topic_rank": 21
+      }
+     ]
+    ]
+   },
+   {
+    "module": 4,
+    "options": [
+     [
+      {
+       "n": "15a",
+       "text": "Prove that the Clique problem is NP-Complete.",
+       "marks": 5,
+       "seen": [
+        "Jun 2022 CST306",
+        "Jun 2023 CST306",
+        "Dec 2025 CST306",
+        "Model paper"
+       ],
+       "topic_rank": 3
+      },
+      {
+       "n": "15b",
+       "text": "Give the randomized version of quicksort algorithm and perform its expected running time analysis.",
+       "marks": 4,
+       "seen": [
+        "Jun 2022 CST306",
+        "May 2023 CST306",
+        "Jan 2024 CST306",
+        "2025 CST306"
+       ],
+       "topic_rank": 7
+      }
+     ],
+     [
+      {
+       "n": "16a",
+       "text": "State bin packing problem? Explain the first fit decreasing strategy.",
+       "marks": 5,
+       "seen": [
+        "May 2023 CST306",
+        "Jun 2023 CST306",
+        "Jan 2024 CST306",
+        "2025 CST306",
+        "Dec 2025 CST306"
+       ],
+       "topic_rank": 11
+      },
+      {
+       "n": "16b",
+       "text": "Define TSP problem. Apply branch and bound algorithm for solving TSP. [undirected graph: A-B 10, A-C 50, A-D 45, B-C 25, B-D 25, C-D 40]",
+       "marks": 4,
+       "seen": [
+        "Jun 2022 CST306",
+        "Jun 2023 CST306",
+        "Apr 2026 CST306"
+       ],
+       "topic_rank": 17
+      }
+     ]
+    ]
+   }
+  ]
+ },
+ "backup": {
+  "A": [
+   {
+    "n": "1",
+    "text": "Recurrence equations can be solved by using Substitution method. Illustrate the steps used in Substitution method using following equations T(n) = 2T(n/2) + n, T(1) = 1",
+    "marks": 3,
+    "seen": [
+     "Jun 2022 CST306",
+     "2024 CST306",
+     "2025 CST306",
+     "Apr 2026 CST306"
+    ],
+    "topic_rank": 1
+   },
+   {
+    "n": "2",
+    "text": "Find the time complexity of the following code. int fun(int n){ int i, j; for(i=0; i<n; i++){ for(j=0; j<i; j*2){ printf(\"%d%d\",i,j); } } } [printed as 'j*2' in the inner loop update, as shown; also labelled '(i)' with no (ii)]",
+    "marks": 3,
+    "seen": [
+     "Jun 2023 CST306",
+     "Dec 2025 CST306",
+     "Model paper"
+    ],
+    "topic_rank": 5
+   },
+   {
+    "n": "3",
+    "text": "Obtain the topological sort order of the given graph G=(V,E). [Directed graph on nodes A-E. Edges: B->E, B->C, E->A, A->C, A->D, C->D.]",
+    "marks": 3,
+    "seen": [
+     "Jun 2023 CST306",
+     "2024 CST306",
+     "2025 CST306",
+     "Model paper"
+    ],
+    "topic_rank": 29
+   },
+   {
+    "n": "4",
+    "text": "Give an algorithm for computing connected components in a graph using Disjoint Set data structure operations. Explain the working of this algorithm on the graph given below. [Undirected graph, two components: {a,b,c,d} with edges a-b, a-c, b-c, b-d; and {e,f,g} with edges e-f, e-g.]",
+    "marks": 3,
+    "seen": [
+     "2024 CST306",
+     "Model paper"
+    ],
+    "topic_rank": 25
+   },
+   {
+    "n": "5",
+    "text": "Given a chain of 4 matrices <A1, A2, A3, A4> with dimensions <5X4>, <4X6>, <6X2> and <2X7>. Fully parenthesise the given matrices so that the number of scalar multiplications required to compute their product is minimum. What is the value of optimum number of scalar multiplications to compute the product of the given chain of matrices?",
+    "marks": 3,
+    "seen": [
+     "2024 CST306",
+     "2025 CST306",
+     "Apr 2026 CST306"
+    ],
+    "topic_rank": 26
+   },
+   {
+    "n": "6",
+    "text": "Discuss the control abstraction used in backtracking design technique. Draw the state space tree for 4-queens problem.",
+    "marks": 3,
+    "seen": [
+     "Jun 2022 CST306",
+     "2024 CST306",
+     "2025 CST306"
+    ],
+    "topic_rank": 34
+   },
+   {
+    "n": "7",
+    "text": "Explain P, NP and NP Hard Problems with examples.",
+    "marks": 3,
+    "seen": [
+     "Jun 2022 CST306",
+     "Jun 2023 CST306",
+     "2025 CST306",
+     "Model paper"
+    ],
+    "topic_rank": 27
+   },
+   {
+    "n": "8",
+    "text": "What do you mean by tractable problem? Give an example.",
+    "marks": 3,
+    "seen": [
+     "Jan 2024 CST306"
+    ],
+    "topic_rank": 31
+   }
+  ],
+  "B": [
+   {
+    "module": 1,
+    "options": [
+     [
+      {
+       "n": "9",
+       "text": "Explain the best case and worst case of a search operation in a binary search tree.",
+       "marks": 9,
+       "seen": [
+        "2024 CST306",
+        "Model paper"
+       ],
+       "topic_rank": 5
+      }
+     ],
+     [
+      {
+       "n": "10",
+       "text": "Explain with examples different notations used in the asymptotic analysis.",
+       "marks": 9,
+       "seen": [
+        "Dec 2025 CST306",
+        "Model paper"
+       ],
+       "topic_rank": 13
+      }
+     ]
+    ]
+   },
+   {
+    "module": 2,
+    "options": [
+     [
+      {
+       "n": "11",
+       "text": "Explain disjoint sets and illustrate the array representation of Disjoint set.",
+       "marks": 9,
+       "seen": [
+        "Jan 2024 CST306",
+        "Apr 2026 CST306",
+        "Model paper"
+       ],
+       "topic_rank": 32
+      }
+     ],
+     [
+      {
+       "n": "12",
+       "text": "Apply Strassen's matrix multiplication algorithm to multiply the following matrices. A = [[1,5],[4,3]], B = [[6,1],[2,9]]. Compare its complexity with the conventional matrix multiplication algorithm.",
+       "marks": 9,
+       "seen": [
+        "Jun 2023 CST306",
+        "2025 CST306",
+        "Apr 2026 CST306",
+        "Model paper"
+       ],
+       "topic_rank": 35
+      }
+     ]
+    ]
+   },
+   {
+    "module": 3,
+    "options": [
+     [
+      {
+       "n": "13",
+       "text": "What are the main characteristics involved in solving a computational problem using the algorithm design strategy Dynamic Programming?",
+       "marks": 9,
+       "seen": [
+        "2024 CST306",
+        "Apr 2026 CST306"
+       ],
+       "topic_rank": 30
+      }
+     ],
+     [
+      {
+       "n": "14",
+       "text": "Explain about the structure of an optimal paranthesization of matrix-chain multiplication problem.",
+       "marks": 9,
+       "seen": [
+        "May 2023 CST306"
+       ],
+       "topic_rank": 33
+      }
+     ]
+    ]
+   },
+   {
+    "module": 4,
+    "options": [
+     [
+      {
+       "n": "15",
+       "text": "Prove that vertex cover problem is NP Complete.",
+       "marks": 9,
+       "seen": [
+        "May 2023 CST306",
+        "Jan 2024 CST306",
+        "Dec 2025 CST306",
+        "Apr 2026 CST306"
+       ],
+       "topic_rank": 3
+      }
+     ],
+     [
+      {
+       "n": "16",
+       "text": "Let G=(V,E) be an undirected graph. Define the Vertex Cover problem. Prove that the decision version of the Vertex Cover problem is NP-Hard using a suitable polynomial-time reduction.",
+       "marks": 9,
+       "seen": [
+        "2024 CST306",
+        "Model paper"
+       ],
+       "topic_rank": 3
+      }
+     ]
+    ]
+   }
+  ]
+ },
+ "module_notes": [],
+ "confidence": {
+  "papers_used": [
+   "Jun 2022 CST306",
+   "May 2023 CST306",
+   "Jun 2023 CST306",
+   "2024 CST306",
+   "Jan 2024 CST306",
+   "2025 CST306",
+   "Dec 2025 CST306",
+   "Apr 2026 CST306",
+   "Model paper"
+  ],
+  "basis": "holdout",
+  "paper": "Model paper",
+  "optimistic": true,
+  "backtest": {
+   "20%": {
+    "mean": 0.3844444444444445,
+    "worst": 0.27,
+    "random": 0.2976388888888889
+   },
+   "30%": {
+    "mean": 0.5022222222222222,
+    "worst": 0.43,
+    "random": 0.4119861111111111
+   },
+   "40%": {
+    "mean": 0.6366666666666667,
+    "worst": 0.53,
+    "random": 0.5240722222222223
+   },
+   "50%": {
+    "mean": 0.6766666666666666,
+    "worst": 0.58,
+    "random": 0.6290722222222223
+   },
+   "60%": {
+    "mean": 0.7633333333333333,
+    "worst": 0.69,
+    "random": 0.7212861111111111
+   },
+   "70%": {
+    "mean": 0.8116666666666666,
+    "worst": 0.78,
+    "random": 0.8070861111111112
+   },
+   "80%": {
+    "mean": 0.865,
+    "worst": 0.81,
+    "random": 0.8890055555555555
+   }
+  },
+  "materials_report": [
+   "Materials report (each download is tried up to 3 times):",
+   "- Past papers: 10 selected of 21 available; 10 downloaded; read: 8 with text, 2 scans (images only)",
+   "- Used in the forecast: 8 papers (240 questions)",
+   "- Not used:",
+   "  - May 2024 CST306: duplicate of 2024 CST306",
+   "  - Apr 2025 CST306: duplicate of 2025 CST306",
+   "- Model paper: 26 questions used",
+   "- Notes: 6 PDFs found, 6 downloaded, 4 with text; 4 used for topics and ranking; 2 scans (not used until read from notes/img/)",
+   "- Syllabus: read (4 modules)"
+  ]
+ },
+ "pdf": {
+  "set1": "/pdf/PCCST502-set1.pdf",
+  "set2": "/pdf/PCCST502-set2.pdf"
+ }
+}

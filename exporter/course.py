@@ -1,0 +1,124 @@
+"""Assemble one course's JSON (the data contract the site reads)."""
+from __future__ import annotations
+
+import math
+import re
+
+from .garble import build_vocab
+from .gate import GateResult, gate, usable_papers
+from .headline import Headline, headline, modules_of
+from .links import notes_files, notes_links, notes_urls
+from .load import CourseInput
+from .papers import PaperSet, build_set1, build_set2
+
+MODULE_NOTE = "Ranking adds little in this module: study the whole module."
+MODULE_WARNINGS = (r"Module (\d+) has only", r"Module (\d+): topic probabilities are nearly equal")
+
+
+def tier_for(rank: int, n: int) -> str:
+    must = math.ceil(n / 3)
+    high = math.ceil((n - must) / 2)
+    if rank <= must:
+        return "must"
+    return "high" if rank <= must + high else "quick"
+
+
+def _scheme(ci: CourseInput) -> str:
+    return "2019" if ci.subject["pattern"]["part_b_marks"] == 14 else "2024"
+
+
+def _module_notes(ci: CourseInput) -> list[dict]:
+    seen: list[int] = []
+    for w in ci.results.get("warnings", []):
+        for pat in MODULE_WARNINGS:
+            m = re.search(pat, str(w))
+            if m and int(m.group(1)) not in seen:
+                seen.append(int(m.group(1)))
+    return [{"module": m, "text": MODULE_NOTE} for m in sorted(seen)]
+
+
+def _with_ranks(ps: PaperSet | None, ranks: dict[str, int]) -> dict | None:
+    if ps is None:
+        return None
+
+    def conv(q: dict) -> dict:
+        out = {k: v for k, v in q.items() if k != "topic"}
+        out["topic_rank"] = ranks.get(q["topic"])
+        return out
+
+    return {
+        "A": [conv(q) for q in ps["A"]],
+        "B": [{"module": b["module"], "options": [[conv(q) for q in opt] for opt in b["options"]]} for b in ps["B"]],
+    }
+
+
+def _headline_dict(h: Headline | None) -> dict | None:
+    if h is None:
+        return None
+    return {"n": h.n, "of": h.of, "score": h.score, "random": h.random, "total": h.total, "basis": h.basis,
+            "paper": h.paper, "share": h.share}
+
+
+def build_course(ci: CourseInput, catalogue_entry: dict | None) -> tuple[dict, GateResult]:
+    res = ci.results
+    h = headline(ci)
+    result = gate(ci, h)
+    vocab = build_vocab(ci)
+    set1, why = build_set1(ci, vocab)
+    if set1 is None:
+        extra = f" ({len(why) - 1} more)" if len(why) > 1 else ""
+        result.reasons.append(f"Set 1 cannot be filled with clean text: {why[0]}{extra}")
+        result.passed = False
+    set2 = build_set2(ci, vocab, set1) if set1 is not None else None
+
+    ranks = {t["key"]: t["rank"] for t in res["topics"]}
+    urls, files = notes_urls(ci.materials), notes_files(ci.materials)
+    n_topics = len(res["topics"])
+    n_papers = usable_papers(ci)
+    topics = []
+    for t in res["topics"]:
+        meta = ci.topics.get(t["key"], {})
+        topics.append({
+            "rank": t["rank"], "name": t["name"], "module": t["module"],
+            "tier": tier_for(t["rank"], n_topics), "asked": t["asked"], "papers": n_papers,
+            "notes": [{"module": l.module, "pages": l.pages, "url": l.url, "file": l.file}
+                      for l in notes_links(meta, urls, files)],
+        })
+
+    pat = ci.subject["pattern"]
+    modules = modules_of(ci)
+    code = ci.code
+    holdout = (res.get("holdout") or [])
+    entry = catalogue_entry or {}
+    course = {
+        "code": code,
+        "name": ci.subject.get("name") or res.get("subject", {}).get("name", code),
+        "old_codes": list(ci.subject.get("old_codes", [])),
+        "branches": list(entry.get("branches", [])),
+        "semester": entry.get("semester") or ci.subject.get("semester"),
+        "scheme": _scheme(ci),
+        "status": "live" if result.passed else "preview",
+        "generated": res.get("generated"),
+        "skill_version": res.get("skill_version"),
+        "pattern": {"part_a": pat["part_a"], "part_a_marks": pat["part_a_marks"],
+                    "part_b_marks": pat["part_b_marks"], "modules": modules,
+                    "total": pat["part_a"] * pat["part_a_marks"] + modules * pat["part_b_marks"]},
+        "headline": _headline_dict(h),
+        "topics": topics,
+        "predicted": _with_ranks(set1, ranks),
+        "backup": _with_ranks(set2, ranks),
+        "module_notes": _module_notes(ci),
+        "confidence": {
+            "papers_used": [p.get("label") for p in res.get("papers", [])],
+            "basis": h.basis if h else None,
+            "paper": h.paper if h else None,
+            "optimistic": bool(holdout and holdout[-1].get("optimistic")),
+            "backtest": res.get("backtest", {}),
+            "materials_report": res.get("materials_report", []),
+        },
+        "pdf": {"set1": f"/pdf/{code}-set1.pdf" if set1 else None,
+                "set2": f"/pdf/{code}-set2.pdf" if set2 else None},
+    }
+    if not result.passed:
+        course["preview_reasons"] = list(result.reasons)
+    return course, result
