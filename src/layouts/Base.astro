@@ -4,7 +4,10 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 
 interface Props { title: string; description: string; noindex?: boolean }
-const { title, description, noindex = false } = Astro.props;
+const { title: rawTitle, description: rawDescription, noindex = false } = Astro.props;
+// Course text is untrusted: keep angle brackets out of attribute values too.
+const title = rawTitle.replace(/[<>]/g, '');
+const description = rawDescription.replace(/[<>]/g, '');
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 <!doctype html>

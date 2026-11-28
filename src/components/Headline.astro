@@ -1,0 +1,11 @@
+---
+import type { Headline } from '../lib/courses.ts';
+interface Props { h: Headline }
+const { h } = Astro.props;
+const model = /model/i.test(h.paper ?? '');
+const basis = h.basis === 'backtest' ? 'on past papers' : model ? 'on the model paper' : 'on the last paper';
+---
+<p class="headline">Study these <strong>{h.n}</strong> topics → about <strong>{h.score}/{h.total}</strong> {basis} (random picks: {h.random}/{h.total})</p>
+<style>
+  .headline { margin: 0; padding: 14px 16px; background: var(--accent-soft); border-radius: 10px; font-size: 1.1rem; }
+</style>

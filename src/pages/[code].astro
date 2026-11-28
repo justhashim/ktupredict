@@ -1,0 +1,82 @@
+---
+import Base from '../layouts/Base.astro';
+import Headline from '../components/Headline.astro';
+import PaperView from '../components/PaperView.astro';
+import TopicList from '../components/TopicList.astro';
+import Confidence from '../components/Confidence.astro';
+import { getCatalogue, getCourses } from '../lib/courses.ts';
+import type { Course, CatalogueEntry } from '../lib/courses.ts';
+
+export function getStaticPaths() {
+  const courses = getCourses();
+  const live = new Map(courses.map((c) => [c.code, c]));
+  const codes = new Set<string>([...live.keys(), ...getCatalogue().map((e) => e.code)]);
+  const cat = new Map(getCatalogue().map((e) => [e.code, e]));
+  return [...codes].map((code) => ({ params: { code }, props: { course: live.get(code) ?? null, entry: cat.get(code) ?? null } }));
+}
+
+interface Props { course: Course | null; entry: CatalogueEntry | null }
+const { course, entry } = Astro.props;
+const code = (course ?? entry)!.code;
+const name = (course ?? entry)!.name;
+const title = `${code} ${name}: important topics and predicted paper | KTUPredict`;
+const description = `${code} ${name}: topics ranked by how often they come in KTU exams, a predicted paper, and the notes pages to read for each.`;
+---
+<Base title={title} description={description}>
+  <div class="wrap">
+    {course ? (
+      <>
+        <header>
+          <p class="eyebrow">{course.code}{course.branches.length > 0 && <> · {course.branches.join(', ')}</>}{course.semester && <> · {course.semester}</>}</p>
+          <h1>{course.name}</h1>
+          {course.old_codes.length > 0 && <p class="sub">Earlier codes: {course.old_codes.join(', ')}</p>}
+          {course.status === 'live'
+            ? <p class="badge">Passed quality check</p>
+            : <p class="preview">PREVIEW: failed gate because {(course.preview_reasons ?? []).join('; ')}</p>}
+        </header>
+        {course.headline && <Headline h={course.headline} />}
+        {(course.pdf.set1 || course.pdf.set2) && (
+          <div class="downloads">
+            {course.pdf.set1 && <a class="btn" href={course.pdf.set1} download>Download Set 1 (PDF)</a>}
+            {course.pdf.set2 && <a class="btn ghost" href={course.pdf.set2} download>Download Set 2 (PDF)</a>}
+          </div>
+        )}
+        {course.predicted && (
+          <section id="predicted" aria-labelledby="pred-h">
+            <h2 id="pred-h">Predicted paper (Set 1)</h2>
+            <p class="sub">KTUPredict practice paper, Set 1: built from the most repeated past questions. Not an official KTU paper. Laid out like the real exam: Part A is {course.pattern.part_a} questions of {course.pattern.part_a_marks} marks (answer all); Part B has two {course.pattern.part_b_marks}-mark questions per module (answer one from each module).</p>
+            <PaperView set={course.predicted} partAMarks={course.pattern.part_a_marks} partBMarks={course.pattern.part_b_marks} />
+          </section>
+        )}
+        {course.backup && (
+          <section id="backup" aria-labelledby="back-h">
+            <h2 id="back-h">Backup paper (Set 2)</h2>
+            <p class="sub">KTUPredict practice paper, Set 2: built from the next most repeated past questions. Not an official KTU paper. If a predicted question does not come, the replacement is most likely one of these.</p>
+            <PaperView set={course.backup} partAMarks={course.pattern.part_a_marks} partBMarks={course.pattern.part_b_marks} />
+          </section>
+        )}
+        <section id="plan" aria-labelledby="plan-h">
+          <h2 id="plan-h">What to do tonight</h2>
+          <p>Pick one Part B question in each module and get solid on it: that covers {course.pattern.modules * course.pattern.part_b_marks} marks. Then learn the Part A definitions and comparisons, which are short and worth {course.pattern.part_a_marks} marks each. Use the notes pages next to each question.</p>
+          {course.module_notes.length > 0 && (
+            <ul class="mnotes">{course.module_notes.map((m) => <li><strong>Module {m.module}:</strong> {m.text}</li>)}</ul>
+          )}
+        </section>
+        <TopicList topics={course.topics} code={course.code} modules={course.pattern.modules} />
+        <Confidence c={course} />
+      </>
+    ) : (
+      <header>
+        <p class="eyebrow">{code}</p>
+        <h1>{name}</h1>
+      </header>
+    )}
+  </div>
+</Base>
+<style>
+  .badge { display: inline-block; margin: 8px 0 0; font: 700 0.78rem var(--mono); letter-spacing: 0.04em; text-transform: uppercase; color: var(--quick); background: var(--quick-bg); padding: 3px 10px; border-radius: 999px; }
+  .preview { margin: 8px 0 0; padding: 8px 12px; background: var(--must-bg); color: var(--must); border-radius: 8px; font-weight: 700; }
+  .downloads { display: flex; gap: 10px; flex-wrap: wrap; }
+  section { display: grid; gap: 10px; }
+  .mnotes { margin: 0; padding-left: 1.2rem; }
+</style>
