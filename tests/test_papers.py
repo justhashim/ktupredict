@@ -1,0 +1,164 @@
+import copy
+import dataclasses
+import unittest
+from pathlib import Path
+
+from exporter.garble import build_vocab, is_clean
+from exporter.load import load_course
+from exporter.papers import build_set1, build_set2, split_marks
+
+FIX = Path(__file__).parent / "fixtures"
+CN = load_course(FIX / "S5/CNW/predictor")
+V_CN = build_vocab(CN)
+DAA = load_course(FIX / "S5/DAA/predictor")
+V_DAA = build_vocab(DAA)
+PCEOT = load_course(FIX / "S5/PCEOT501/predictor")
+V_PCEOT = build_vocab(PCEOT)
+GARBLED = "Ina e involving ie, a person receives if the r ws"
+
+
+def all_questions(ps):
+    out = list(ps["A"])
+    for b in ps["B"]:
+        for opt in b["options"]:
+            out.extend(opt)
+    return out
+
+
+def topics_of(ps):
+    return {q["topic"] for q in all_questions(ps)}
+
+
+class PaperTests(unittest.TestCase):
+    def test_cn_set1_shape(self):
+        s1, why = build_set1(CN, V_CN)
+        self.assertEqual(why, [])
+        self.assertEqual([q["n"] for q in s1["A"]], [str(i) for i in range(1, 9)])
+        self.assertTrue(all(q["marks"] == 3 for q in s1["A"]))
+        self.assertEqual([b["module"] for b in s1["B"]], [1, 2, 3, 4])
+        for b in s1["B"]:
+            self.assertEqual(len(b["options"]), 2)
+            for opt in b["options"]:
+                self.assertEqual(sum(q["marks"] for q in opt), 9)
+        self.assertTrue(all(is_clean(q["text"], V_CN) for q in all_questions(s1)))
+
+    def test_cn_numbering(self):
+        s1, _ = build_set1(CN, V_CN)
+        ns = [[q["n"] for opt in b["options"] for q in opt] for b in s1["B"]]
+        self.assertEqual(ns[0], ["9a", "9b", "10a", "10b"])
+        self.assertEqual(ns[3], ["15a", "15b", "16a", "16b"])
+
+    def test_single_part_option_numbered_plain(self):
+        s1, why = build_set1(PCEOT, V_PCEOT)
+        self.assertEqual(why, [])
+        last = s1["B"][3]["options"]
+        self.assertEqual([len(o) for o in last], [2, 1])
+        self.assertEqual(last[1][0]["n"], "16")
+        self.assertEqual(last[1][0]["marks"], 9)
+
+    def test_set1_marks_from_papers_only_when_they_sum(self):
+        s1, _ = build_set1(DAA, V_DAA)
+        for b in s1["B"]:
+            for opt in b["options"]:
+                self.assertEqual(sum(q["marks"] for q in opt), 9)
+
+    def test_seen_carried(self):
+        s1, _ = build_set1(DAA, V_DAA)
+        self.assertTrue(all(isinstance(q["seen"], list) for q in all_questions(s1)))
+
+    def test_set2_topics_disjoint_where_possible(self):
+        s1 = build_set1(CN, V_CN)[0]
+        s2 = build_set2(CN, V_CN, s1)
+        # question texts never repeat across the sets
+        self.assertFalse({q["text"] for q in all_questions(s1)} & {q["text"] for q in all_questions(s2)})
+        # most of Set 2 is on topics Set 1 left out
+        fresh = [q for q in all_questions(s2) if q["topic"] not in topics_of(s1)]
+        self.assertGreater(len(fresh), len(all_questions(s2)) // 2)
+
+    def test_set2_disjoint_and_complete(self):
+        s1 = build_set1(CN, V_CN)[0]
+        s2 = build_set2(CN, V_CN, s1)
+        self.assertIsNotNone(s2)
+        self.assertEqual(len(s2["A"]), len(s1["A"]))
+        self.assertEqual([b["module"] for b in s2["B"]], [1, 2, 3, 4])
+        for b in s2["B"]:
+            self.assertEqual([[q["marks"] for q in o] for o in b["options"]], [[9], [9]])
+        self.assertTrue(all(is_clean(q["text"], V_CN) for q in all_questions(s2)))
+        self.assertEqual([q["n"] for q in s2["A"]], [str(i) for i in range(1, 9)])
+
+    def test_set2_none_when_module_cannot_fill(self):
+        res = copy.deepcopy(CN.results)
+        res["questions"] = [f for f in res["questions"] if f["module"] != 4]
+        ci = dataclasses.replace(CN, results=res)
+        s1 = build_set1(ci, V_CN)[0]
+        self.assertIsNone(build_set2(ci, V_CN, s1))
+
+    def test_real_courses_set2_availability(self):
+        s1 = build_set1(DAA, V_DAA)[0]
+        self.assertIsNotNone(build_set2(DAA, V_DAA, s1))
+        # PCEOT501 module 4 has too few distinct clean questions: Set 1 alone goes live
+        s1 = build_set1(PCEOT, V_PCEOT)[0]
+        self.assertIsNone(build_set2(PCEOT, V_PCEOT, s1))
+
+    def test_unfillable_slot(self):
+        res = copy.deepcopy(CN.results)
+        item = res["paper"]["2"]["A"][0]
+        key = item["topic"]
+        item["latest"] = GARBLED
+        for f in res["questions"]:
+            if f["topic"] == key:
+                f["wordings"] = [GARBLED]
+                f["checked"] = False
+        papers = copy.deepcopy(CN.papers)
+        for p in papers:
+            for q in p["questions"]:
+                if key in q.get("topics", []):
+                    q["topics"] = []
+        ci = dataclasses.replace(CN, results=res, papers=papers)
+        s1, why = build_set1(ci, V_CN)
+        self.assertIsNone(s1)
+        self.assertEqual(why, [f"Part A slot 3 ({key}): no clean wording"])
+
+    def test_older_clean_wording_used(self):
+        res = copy.deepcopy(CN.results)
+        item = res["paper"]["2"]["A"][0]
+        key = item["topic"]
+        item["latest"] = GARBLED
+        item["checked"] = True
+        fam = next(f for f in res["questions"] if f["topic"] == key and f["checked"] is not False)
+        fam["wordings"] = [GARBLED, "Define the term protocol and list its key elements."]
+        ci = dataclasses.replace(CN, results=res)
+        s1, why = build_set1(ci, V_CN)
+        self.assertEqual(why, [])
+        self.assertEqual(s1["A"][2]["text"], "Define the term protocol and list its key elements.")
+
+    def test_2019_pattern(self):
+        res = copy.deepcopy(CN.results)
+        subj = copy.deepcopy(CN.subject)
+        subj["pattern"] = {"part_a": 10, "part_a_marks": 3, "part_b_marks": 14}
+        paper = {}
+        base = res["paper"]
+        pool_a = [i for m in "1234" for i in base[m]["A"]]
+        pool_b = [o for m in "1234" for o in base[m]["B"]]
+        for m in range(1, 6):
+            paper[str(m)] = {"A": (pool_a * 2)[(m - 1) * 2:(m - 1) * 2 + 2], "B": pool_b[(m - 1) % 8:(m - 1) % 8 + 2]}
+        res["paper"] = paper
+        ci = dataclasses.replace(CN, results=res, subject=subj)
+        s1, why = build_set1(ci, V_CN)
+        self.assertEqual(why, [])
+        self.assertEqual([q["n"] for q in s1["A"]], [str(i) for i in range(1, 11)])
+        for b in s1["B"]:
+            for opt in b["options"]:
+                self.assertEqual(sum(q["marks"] for q in opt), 14)
+        self.assertEqual(s1["B"][0]["options"][0][0]["n"], "11a")
+        self.assertEqual([b["module"] for b in s1["B"]], [1, 2, 3, 4, 5])
+
+    def test_split_marks(self):
+        self.assertEqual(split_marks(9, 2), [5, 4])
+        self.assertEqual(split_marks(14, 2), [7, 7])
+        self.assertEqual(split_marks(9, 1), [9])
+        self.assertEqual(split_marks(9, 3), [3, 3, 3])
+
+
+if __name__ == "__main__":
+    unittest.main()
