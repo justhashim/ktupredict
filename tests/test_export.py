@@ -40,6 +40,37 @@ class ExportTests(unittest.TestCase):
         run_export(FIX, d, CATALOGUE_FIXTURE, preview=False)
         self.assertFalse((d / "OLD.json").exists())
 
+    def test_one_bad_course_is_a_skip_not_a_crash(self):
+        import exporter.export as ex
+        real = ex.build_course
+
+        def boom(ci, entry):
+            if ci.code == "PCEOT501":
+                raise RuntimeError("kaboom")
+            return real(ci, entry)
+
+        ex.build_course = boom
+        try:
+            d = self.tmp / "boom"
+            res = dict((c, r) for c, r in run_export(FIX, d, CATALOGUE_FIXTURE, preview=False))
+        finally:
+            ex.build_course = real
+        self.assertFalse(res["PCEOT501"].passed)
+        self.assertIn("kaboom", res["PCEOT501"].reasons[0])
+        self.assertTrue(res["PCCST502"].passed)
+        self.assertEqual([p.name for p in d.glob("*.json")], ["PCCST502.json"])
+
+    def test_failed_export_keeps_existing_courses(self):
+        from unittest import mock
+        d = self.tmp / "keep"
+        run_export(FIX, d, CATALOGUE_FIXTURE, preview=False)
+        before = {p.name: p.read_bytes() for p in d.glob("*.json")}
+        with mock.patch("pathlib.Path.write_text", side_effect=OSError("disk full")):
+            with self.assertRaises(OSError):
+                run_export(FIX, d, CATALOGUE_FIXTURE, preview=False)
+        self.assertEqual({p.name: p.read_bytes() for p in d.glob("*.json")}, before)
+        self.assertEqual([p.name for p in self.tmp.glob(".keep*")], [])
+
     def test_contract_fields(self):
         c = self.course("PCCST502")
         for k in ["code", "name", "branches", "semester", "scheme", "status", "generated", "skill_version", "pattern",
