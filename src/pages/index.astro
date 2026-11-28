@@ -1,6 +1,67 @@
 ---
 import Base from '../layouts/Base.astro';
+import SearchBox from '../components/SearchBox.astro';
+import { getCatalogue, getCourses } from '../lib/courses.ts';
+import { CORE_BRANCHES } from '../site.config.ts';
+
+const live = new Map(getCourses().map((c) => [c.code, c]));
+const catalogue = getCatalogue();
+const semOrder = ['S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7', 'S8'];
+const byBranch = CORE_BRANCHES.map((branch) => {
+  const entries = catalogue.filter((e) => e.branches.includes(branch));
+  const sems = semOrder
+    .map((s) => ({ sem: s, entries: entries.filter((e) => e.semester === s) }))
+    .filter((s) => s.entries.length > 0);
+  return { branch, sems };
+});
+const ready = [...live.values()];
 ---
-<Base title="KTUPredict" description="Exam forecasts for KTU courses.">
-  <div class="wrap"><h1>KTUPredict</h1></div>
+<Base title="KTUPredict: important topics and predicted papers for KTU exams" description="Study the topics that actually come. Exam forecasts for KTU courses, with the notes pages to read.">
+  <div class="wrap">
+    <header>
+      <h1>Study the topics that actually come. Exam forecasts for KTU courses, with the notes pages to read.</h1>
+      <p class="lede">Fewer topics, the right ones, and exactly where to read them. Pick your course below.</p>
+    </header>
+    <SearchBox />
+    {ready.length > 0 && (
+      <section id="ready" aria-labelledby="ready-h">
+        <h2 id="ready-h">Ready now</h2>
+        <ul class="courses">
+          {ready.map((c) => <li><a href={`/${c.code}/`}>{c.code} {c.name}</a></li>)}
+        </ul>
+      </section>
+    )}
+    <section id="browse" aria-labelledby="browse-h">
+      <h2 id="browse-h">Browse by branch</h2>
+      {byBranch.map(({ branch, sems }) => (
+        <details class="branch" data-branch={branch}>
+          <summary>{branch}</summary>
+          {sems.map(({ sem, entries }) => (
+            <details class="sem" data-semester={sem}>
+              <summary>{sem}</summary>
+              <ul class="courses">
+                {entries.map((e) => (
+                  <li>
+                    <a href={`/${e.code}/`}>{e.code} {e.name}</a>
+                    {live.has(e.code) && <span class="pill ready">ready</span>}
+                  </li>
+                ))}
+              </ul>
+            </details>
+          ))}
+        </details>
+      ))}
+      <p class="sub">Don't see your branch or course? Open its page from search and use the request button.</p>
+    </section>
+  </div>
 </Base>
+<style>
+  section { display: grid; gap: 10px; }
+  .courses { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+  .courses li { padding: 4px 0; }
+  .branch { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 0 14px; }
+  .branch > summary { cursor: pointer; padding: 12px 0; font: 600 1.05rem var(--display); }
+  .sem { padding-left: 8px; }
+  .sem > summary { cursor: pointer; padding: 6px 0; font: 700 0.9rem var(--mono); }
+  .pill.ready { color: var(--quick); background: var(--quick-bg); }
+</style>

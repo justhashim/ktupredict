@@ -1,0 +1,6 @@
+---
+import { requestUrl } from '../lib/form.ts';
+interface Props { code: string; name: string; branches: string[] }
+const { code, name, branches } = Astro.props;
+---
+<a class="btn" href={requestUrl({ code, name, branches })} rel="noopener noreferrer" target="_blank">Request this course</a>

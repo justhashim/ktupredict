@@ -1,0 +1,18 @@
+---
+---
+<div class="search" data-search>
+  <label for="search" class="lbl">Search by course code or name</label>
+  <input id="search" type="search" autocomplete="off" placeholder="e.g. PCCST502 or algorithms" />
+  <ul class="results" aria-live="polite"></ul>
+</div>
+<script>
+  import '../scripts/search-ui.ts';
+</script>
+<style>
+  .search { display: grid; gap: 6px; }
+  .lbl { font: 500 0.78rem var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+  input { font: inherit; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); width: 100%; }
+  .results { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+  .results li { padding: 6px 0; border-bottom: 1px solid var(--line); }
+  :global(.pill.ready) { color: var(--quick); background: var(--quick-bg); }
+</style>
