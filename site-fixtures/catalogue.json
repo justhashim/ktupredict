@@ -1,0 +1,119 @@
+[
+ {
+  "code": "CE201",
+  "name": "Fluid Mechanics",
+  "branches": [
+   "Civil Engineering"
+  ],
+  "semester": "S3",
+  "scheme": "2019"
+ },
+ {
+  "code": "CEL331",
+  "name": "Geotechnical Engineering Lab",
+  "branches": [
+   "Civil Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2019"
+ },
+ {
+  "code": "CS201",
+  "name": "Introduction to Artificial Intelligence and Data Science",
+  "branches": [
+   "Electronics and Communication Engineering"
+  ],
+  "semester": "S3",
+  "scheme": "2019"
+ },
+ {
+  "code": "CST206",
+  "name": "Data Structures",
+  "branches": [
+   "Electrical and Electronics Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2019"
+ },
+ {
+  "code": "EC301",
+  "name": "Digital Communication",
+  "branches": [
+   "Electronics and Communication Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2019"
+ },
+ {
+  "code": "EE201",
+  "name": "Circuits & Networks",
+  "branches": [
+   "Electrical and Electronics Engineering"
+  ],
+  "semester": "S3",
+  "scheme": "2019"
+ },
+ {
+  "code": "GAMAT301",
+  "name": "Mathematics for Computer and Information Science - 3",
+  "branches": [
+   "Computer Science and Engineering"
+  ],
+  "semester": "S3",
+  "scheme": "2024"
+ },
+ {
+  "code": "HUT300",
+  "name": "Management for Engineers",
+  "branches": [
+   "Mechanical Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2019"
+ },
+ {
+  "code": "ME203",
+  "name": "Mechanics of Solids",
+  "branches": [
+   "Mechanical Engineering"
+  ],
+  "semester": "S3",
+  "scheme": "2019"
+ },
+ {
+  "code": "PCCST501",
+  "name": "Computer Networks",
+  "branches": [
+   "Computer Science and Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2024"
+ },
+ {
+  "code": "PCCST502",
+  "name": "Design and Analysis of Algorithms",
+  "branches": [
+   "Computer Science and Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2024"
+ },
+ {
+  "code": "PCCST503",
+  "name": "Machine Learning",
+  "branches": [
+   "Computer Science and Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2024"
+ },
+ {
+  "code": "ITT201",
+  "name": "Non core branch course",
+  "branches": [
+   "Information Technology"
+  ],
+  "semester": "S3",
+  "scheme": "2019"
+ }
+]
