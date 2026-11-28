@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 import json
+import shutil
+import tempfile
 from pathlib import Path
 
 from .course import build_course
@@ -23,9 +25,8 @@ def run_export(study: Path, out: Path, catalogue: Path, preview: bool) -> list[t
     out = Path(out)
     cat = _catalogue(catalogue)
     dest = out.parent / "courses-preview" if preview else out
-    dest.mkdir(parents=True, exist_ok=True)
-    for old in dest.glob("*.json"):
-        old.unlink()
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    stage = Path(tempfile.mkdtemp(prefix=f".{dest.name}.", dir=dest.parent))
     built: dict[str, tuple[dict, GateResult, Path]] = {}
     results: list[tuple[str, GateResult]] = []
     for folder in find_folders(study):
@@ -35,7 +36,7 @@ def run_export(study: Path, out: Path, catalogue: Path, preview: bool) -> list[t
         except LoadError as e:
             results.append((folder.parent.name, GateResult(False, [f"missing files: {', '.join(e.missing)}"])))
             continue
-        except (KeyError, ValueError, TypeError) as e:
+        except Exception as e:  # one bad course must not stop the others
             results.append((folder.parent.name, GateResult(False, [f"unreadable predictor output: {type(e).__name__}: {e}"])))
             continue
         code = ci.code
@@ -47,10 +48,26 @@ def run_export(study: Path, out: Path, catalogue: Path, preview: bool) -> list[t
             results.remove(next(r for r in results if r[0] == code))
         built[code] = (course, result, folder)
         results.append((code, result))
-    for code, (course, result, _) in built.items():
-        if preview or result.passed:
-            (dest / f"{code}.json").write_text(json.dumps(course, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    try:
+        for code, (course, result, _) in built.items():
+            if preview or result.passed:
+                (stage / f"{code}.json").write_text(json.dumps(course, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+        _swap(stage, dest)
+    except BaseException:
+        shutil.rmtree(stage, ignore_errors=True)
+        raise
     return sorted(results, key=lambda r: r[0])
+
+
+def _swap(stage: Path, dest: Path) -> None:
+    """Replace dest with the fully built stage directory; dest is untouched until the build is done."""
+    old = dest.with_name(f".{dest.name}.old")
+    shutil.rmtree(old, ignore_errors=True)
+    if dest.exists():
+        dest.rename(old)
+    stage.rename(dest)
+    dest.chmod(0o755)
+    shutil.rmtree(old, ignore_errors=True)
 
 
 def report(results: list[tuple[str, GateResult]]) -> list[str]:
