@@ -153,6 +153,45 @@ class PaperTests(unittest.TestCase):
         self.assertEqual(s1["B"][0]["options"][0][0]["n"], "11a")
         self.assertEqual([b["module"] for b in s1["B"]], [1, 2, 3, 4, 5])
 
+    def _daa_with_made_up(self, strip_fallbacks=False):
+        res = copy.deepcopy(DAA.results)
+        item = res["paper"]["2"]["A"][0]
+        key = item["topic"]
+        item.update({"latest": "Explain: Graph traversal breadth first search", "new": True, "sessions": [], "checked": True})
+        papers = DAA.papers
+        if strip_fallbacks:
+            for f in res["questions"]:
+                if f["topic"] == key:
+                    f["wordings"] = []
+            papers = copy.deepcopy(DAA.papers)
+            for p in papers:
+                for q in p["questions"]:
+                    if key in q.get("topics", []):
+                        q["topics"] = []
+        return dataclasses.replace(DAA, results=res, papers=papers), key
+
+    def test_made_up_explain_question_not_shown(self):
+        ci, key = self._daa_with_made_up()
+        s1, why = build_set1(ci, V_DAA)
+        self.assertEqual(why, [])
+        self.assertFalse(any(q["text"].startswith("Explain: ") for q in all_questions(s1)))
+
+    def test_made_up_explain_question_without_fallback_is_unfillable(self):
+        ci, key = self._daa_with_made_up(strip_fallbacks=True)
+        s1, why = build_set1(ci, V_DAA)
+        self.assertIsNone(s1)
+        self.assertEqual(why, [f"Part A slot 3 ({key}): no clean wording"])
+
+    def test_new_flag_or_empty_sessions_is_not_clean(self):
+        for patch in ({"new": True}, {"sessions": []}):
+            ci, key = self._daa_with_made_up()
+            item = ci.results["paper"]["2"]["A"][0]
+            item["latest"] = "Define the term algorithm and list its key properties."
+            item.update({"new": False, "sessions": ["x"]})
+            item.update(patch)
+            s1, _ = build_set1(ci, V_DAA)
+            self.assertNotEqual(s1["A"][2]["text"], "Define the term algorithm and list its key properties.")
+
     def test_split_marks(self):
         self.assertEqual(split_marks(9, 2), [5, 4])
         self.assertEqual(split_marks(14, 2), [7, 7])

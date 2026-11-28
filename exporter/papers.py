@@ -1,6 +1,8 @@
 """Set 1 (the predictor's own paper) and Set 2 (backup paper) assembly."""
 from __future__ import annotations
 
+import re
+
 from .garble import question_clean
 from .load import CourseInput
 
@@ -39,11 +41,21 @@ def _fallback_wordings(ci: CourseInput, topic: str):
                 yield q["text"]
 
 
+MADE_UP = re.compile(r"^Explain: ")
+
+
+def _made_up(item: dict) -> bool:
+    """The predictor invents 'Explain: <topic name>' filler for slots no past question fills."""
+    if item.get("new") or ("sessions" in item and not item["sessions"]):
+        return True
+    return bool(MADE_UP.match(item.get("latest") or item.get("text") or ""))
+
+
 def _clean_wording(ci: CourseInput, vocab, item: dict) -> str | None:
-    if question_clean(item, vocab):
+    if not _made_up(item) and question_clean(item, vocab):
         return item["latest"]
     for w in _fallback_wordings(ci, item["topic"]):
-        if _clean_text(w, vocab):
+        if not MADE_UP.match(w) and _clean_text(w, vocab):
             return w
     return None
 
