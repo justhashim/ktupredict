@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import re
 
-from .garble import question_clean
+from .garble import question_clean, strip_notes
 from .load import CourseInput
 
 Question = dict
@@ -53,10 +53,10 @@ def _made_up(item: dict) -> bool:
 
 def _clean_wording(ci: CourseInput, vocab, item: dict) -> str | None:
     if not _made_up(item) and question_clean(item, vocab):
-        return item["latest"]
+        return strip_notes(item["latest"])
     for w in _fallback_wordings(ci, item["topic"]):
         if not MADE_UP.match(w) and _clean_text(w, vocab):
-            return w
+            return strip_notes(w)
     return None
 
 

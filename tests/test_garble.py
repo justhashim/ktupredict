@@ -1,7 +1,7 @@
 import unittest
 from pathlib import Path
 
-from exporter.garble import build_vocab, is_clean, question_clean
+from exporter.garble import build_vocab, is_clean, question_clean, strip_notes
 from exporter.load import load_course
 
 FIX = Path(__file__).parent / "fixtures"
@@ -40,6 +40,23 @@ class GarbleTests(unittest.TestCase):
 
     def test_acronyms_allowed(self):
         self.assertTrue(is_clean("Compare TCP and UDP at the transport layer of the OSI model.", V_CN))
+
+
+class TranscriberNoteTests(unittest.TestCase):
+    def test_meta_brackets_removed(self):
+        for note in ("[Mark blank in print '()'; 4 assumed so Q14 totals 9.]",
+                     "[edges as read, some directions uncertain: A->B]",
+                     "[printed as 'j*2'...]",
+                     "[note the text says 'above graph']",
+                     "[box labelled P with no value]"):
+            self.assertEqual(strip_notes(f"Find the path. {note}"), "Find the path.", note)
+
+    def test_figure_description_kept_as_figure(self):
+        self.assertEqual(strip_notes("Find the path. [undirected graph: A-B 10, A-C 50]"),
+                         "Find the path. (Figure: undirected graph: A-B 10, A-C 50)")
+
+    def test_plain_text_untouched(self):
+        self.assertEqual(strip_notes("Show that T(n) = O(n) for a[i]."), "Show that T(n) = O(n) for a[i].")
 
 
 if __name__ == "__main__":
