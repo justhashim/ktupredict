@@ -8,7 +8,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "test:site": "node --test \"tests-site/*.test.ts\"",
+    "test:site": "npm run build:test && node --test --test-concurrency=1 \"tests-site/*.test.ts\"",
     "build:test": "COURSES_DIR=site-fixtures/courses CATALOGUE=site-fixtures/catalogue.json astro build --outDir dist-test"
   },
   "dependencies": {

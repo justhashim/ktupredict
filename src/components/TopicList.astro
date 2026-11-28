@@ -1,0 +1,59 @@
+---
+import type { Topic } from '../lib/courses.ts';
+import { isAllowedUrl, pagesText, TIER_LABEL } from '../lib/links.ts';
+interface Props { topics: Topic[]; code: string; modules: number }
+const { topics, code, modules } = Astro.props;
+---
+<section id="topics" class="topics" data-course={code} aria-labelledby="topics-h">
+  <h2 id="topics-h">Topics, ranked</h2>
+  <p class="sub">Study from the top. Tick a topic when you are done; ticks stay in this browser only.</p>
+  <ol class="list">
+    {topics.map((t) => (
+      <li class="topic" id={`t${t.rank}`} data-module={t.module} data-rank={t.rank}>
+        <span class="rank">{t.rank}</span>
+        <div class="main">
+          <p class="tname">{t.name}</p>
+          <p class="meta">
+            <span class={`mod m${t.module}`}>M{t.module}</span>
+            <span class={`pill ${t.tier}`}>{TIER_LABEL[t.tier]}</span>
+            <span class="asked">asked in {t.asked} of {t.papers} papers</span>
+          </p>
+          {t.notes.length === 0 ? (
+            <p class="notes">Not in the notes: use the syllabus and a textbook.</p>
+          ) : (
+            t.notes.map((n) => (
+              <p class="notes">
+                {isAllowedUrl(n.url) ? (
+                  <a href={n.url} rel="noopener noreferrer" target="_blank">Module {n.module} notes</a>
+                ) : (
+                  <>Module {n.module} notes</>
+                )}
+                {' · '}{pagesText(n.pages)}
+                {!isAllowedUrl(n.url) && n.file && <span class="file"> ({n.file})</span>}
+              </p>
+            ))
+          )}
+        </div>
+        <label class="done"><input type="checkbox" class="done-box" data-rank={t.rank} /> done</label>
+      </li>
+    ))}
+  </ol>
+</section>
+<style>
+  .topics { display: grid; gap: 10px; }
+  .list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .topic { display: grid; grid-template-columns: 2.2rem 1fr auto; gap: 8px 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; scroll-margin-top: 70px; }
+  .topic:target { border-color: var(--accent); }
+  .rank { font: 800 1.3rem var(--display); color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
+  .tname { margin: 0; font-weight: 700; line-height: 1.35; }
+  .meta { margin: 4px 0 0; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .asked { font-size: 0.85rem; color: var(--muted); }
+  .notes { margin: 4px 0 0; font-size: 0.92rem; }
+  .file { color: var(--muted); font-size: 0.8rem; }
+  .pill.must { color: var(--must); background: var(--must-bg); }
+  .pill.high { color: var(--high); background: var(--high-bg); }
+  .pill.quick { color: var(--quick); background: var(--quick-bg); }
+  .done { display: flex; gap: 6px; align-items: flex-start; font-size: 0.85rem; color: var(--muted); }
+  .done input { width: 20px; height: 20px; accent-color: var(--accent); }
+  .topic.is-done .tname { text-decoration: line-through; color: var(--muted); }
+</style>

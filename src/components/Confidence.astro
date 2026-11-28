@@ -1,0 +1,39 @@
+---
+import type { Course } from '../lib/courses.ts';
+interface Props { c: Course }
+const { c } = Astro.props;
+const bt = Object.entries(c.confidence.backtest ?? {});
+const pct = (x: number) => `${Math.round(x * 100)}%`;
+const report = Array.isArray(c.confidence.materials_report) ? c.confidence.materials_report : String(c.confidence.materials_report ?? '').split('\n');
+const basisText = c.confidence.basis === 'holdout'
+  ? `The headline score predicts ${/model/i.test(c.confidence.paper ?? '') ? 'the official model paper' : `the real ${c.confidence.paper ?? 'latest'} paper`} from the earlier papers only.`
+  : c.confidence.basis === 'backtest' ? 'The headline score is the average of predicting each past paper from the papers before it.' : '';
+---
+<details id="confidence" class="conf">
+  <summary>How sure are we?</summary>
+  <div class="body">
+    <p>{basisText} {c.confidence.optimistic && 'It is probably a little optimistic, because topics were edited after that paper was seen.'}</p>
+    <p><strong>Papers used ({c.confidence.papers_used.length}):</strong> {c.confidence.papers_used.join(', ')}.</p>
+    {bt.length > 0 && (
+      <table>
+        <caption>Share of marks caught by studying the top topics (past-paper test)</caption>
+        <thead><tr><th>Syllabus studied</th><th>Forecast, average</th><th>Forecast, worst</th><th>Random picks</th></tr></thead>
+        <tbody>{bt.map(([s, v]) => <tr><td>{s}</td><td>{pct(v.mean)}</td><td>{pct(v.worst)}</td><td>{pct(v.random)}</td></tr>)}</tbody>
+      </table>
+    )}
+    {report.filter(Boolean).length > 0 && (
+      <ul>{report.filter(Boolean).map((l) => <li>{l.replace(/^\s*-\s*/, '')}</li>)}</ul>
+    )}
+    <p class="sub">Generated {c.generated ?? 'unknown date'}. Forecasts are predictions: use them to decide what to read first, not what to skip.</p>
+  </div>
+</details>
+<style>
+  .conf { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+  summary { cursor: pointer; padding: 12px 16px; font: 600 1.1rem var(--display); }
+  .body { padding: 0 16px 16px; display: grid; gap: 10px; font-size: 0.95rem; }
+  .body p, .body ul { margin: 0; }
+  .body ul { padding-left: 1.2rem; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.85rem; }
+  caption { text-align: left; color: var(--muted); padding-bottom: 4px; }
+  th, td { text-align: left; padding: 4px 8px; border-bottom: 1px solid var(--line); }
+</style>
