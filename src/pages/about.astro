@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import { NOT_AFFILIATED } from '../site.config.ts';
+---
+<Base title="About KTUPredict: how the forecasts are made" description="How KTUPredict builds exam forecasts from past KTU papers, what the headline score means, and the quality check a course must pass.">
+  <div class="wrap prose">
+    <h1>About KTUPredict</h1>
+    <section>
+      <h2>How a forecast is made</h2>
+      <p>For each course we collect about ten past papers (the current course plus older-scheme versions) and the module notes from ktunotes. Every question is tagged to a syllabus topic, and topics are ranked by how often and how heavily they were asked, and by how much of the notes they cover. The predicted paper is built from the most repeated questions, laid out like the real exam.</p>
+    </section>
+    <section>
+      <h2>What the headline score means</h2>
+      <p>"Study these N topics → about X/60" comes from a test we run on past papers: predict a paper we already have from the papers before it, study the top topics up to a share of the syllabus, and count how many marks those topics carried. The "random picks" figure is what the same amount of studying scores on average if the topics were chosen by chance. If the score came from the official model paper, the page says so. It is a track record, not a promise.</p>
+    </section>
+    <section>
+      <h2>The quality check</h2>
+      <p>A course goes live only if it passes automatic checks: at least four usable past papers; the ranking beats random picks by at least ten percentage points; its worst test result is not below random; at most a fifth of its questions look garbled; none of the predictor's serious warnings; and every question we show reads cleanly. Courses that fail stay as "not ready" pages, and you can request them with one tap.</p>
+    </section>
+    <section>
+      <h2>What this site does not do</h2>
+      <p>No worked answers: a wrong answer is worse than none. No accounts. Practice papers are not official KTU papers and are not leaked papers.</p>
+    </section>
+    <section>
+      <h2>Credit and affiliation</h2>
+      <p>{NOT_AFFILIATED}. Notes and past papers are hosted by <a href="https://ktunotes.in">ktunotes</a>; we only link to them. Thanks to them for making these available.</p>
+    </section>
+  </div>
+</Base>
+<style>
+  .prose section { display: grid; gap: 6px; }
+  .prose p { margin: 0; max-width: 66ch; }
+</style>

@@ -4,6 +4,7 @@ import Headline from '../components/Headline.astro';
 import PaperView from '../components/PaperView.astro';
 import TopicList from '../components/TopicList.astro';
 import Confidence from '../components/Confidence.astro';
+import RequestButton from '../components/RequestButton.astro';
 import { getCatalogue, getCourses } from '../lib/courses.ts';
 import type { Course, CatalogueEntry } from '../lib/courses.ts';
 
@@ -67,8 +68,11 @@ const description = `${code} ${name}: topics ranked by how often they come in KT
       </>
     ) : (
       <header>
-        <p class="eyebrow">{code}</p>
+        <p class="eyebrow">{code}{entry && entry.branches.length > 0 && <> · {entry.branches.join(', ')}</>}{entry && <> · {entry.semester}</>}</p>
         <h1>{name}</h1>
+        <p class="lede">We're not confident enough in this one yet.</p>
+        <p class="sub">Forecasts only go live when they pass our automatic quality checks. Request it and the most-requested courses get run next.</p>
+        <p><RequestButton code={code} name={name} branches={entry?.branches ?? []} /></p>
       </header>
     )}
   </div>
