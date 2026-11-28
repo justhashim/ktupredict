@@ -1,0 +1,701 @@
+                      2024 SCHEME
+
+
+
+KTUNOTES.LIVESCAN THE QR CODES
+join our WhatsApp group                   get into our website
+
+
+
+
+ For WhatsApp group                   website for more materials
+
+             CLICK THE LOGO TO JOIN
+
+                OUR TELEGRAM CHANNEL
+                for notes and discussion and updates
+
+
+                 OUR WHATSAPP GROUP
+                 for note updates and notifications
+
+
+                 OUR WEBSITE
+                 get in and download all 2024 materials
+1     Markov chain
+    A discrete time discrete state random process 𝑋𝑛 , 𝑛 ≥ 0 with state space 𝑆 = {0, 1, 2, . . .}
+    is said to be a Discrete time Markov Chain (DTMC) if, for all 𝑖 and 𝑗
+
+                       P(𝑋𝑛+1 = 𝑗 |𝑋𝑛 = 𝑖, 𝑋𝑛−1, . . . 𝑋 0 ) = P(𝑋𝑛+1 = 𝑗 |𝑋𝑛 = 𝑖)
+
+    The above is called memoryless property or markov property.
+It means, given the present state (namely 𝑋𝑛 ), the future state (namely 𝑋𝑛+1 ) is independent of
+
+the past (namely 𝑋 0, 𝑋 1, . . . 𝑋𝑛−1 )
+    The DTMC is said to be time-homogeneous if P(𝑋𝑛+1 = 𝑗 |𝑋𝑛 = 𝑖) is independent of 𝑛.
+    We consider only time-homogeneous Markov chains. For such a process P(𝑋𝑛+1 = 𝑗 |𝑋𝑛 = 𝑖)
+is the same at all times 𝑛 for a fixed pair of values of 𝑖 and 𝑗.
+
+1.1    Sample Problems
+    1. A fair coin is tossed repeatedly and let 𝑋𝑛 denote the number of heads obtained up to the
+       𝑛-th toss. Is 𝑋𝑛 a Markov Chain ?
+
+       Solution. For any 𝑛 ≥ 1
+                                   (
+                                    𝑋𝑛 + 1      if the (n+1) -th toss shows Head
+                            𝑋𝑛+1 =
+                                    𝑋𝑛          if the (n+1)-th toss shows Tail
+
+       Thus, given the state of 𝑋𝑛 , the PMF of 𝑋𝑛+1 can be completely determined without
+       requiring to know the states of 𝑋𝑛−1, 𝑋𝑛−2 etc. Hence 𝑋𝑛 is a Markov chain.
+       More specifically,
+
+                            P(𝑋𝑛+1 = 𝑗 |𝑋𝑛 = 𝑖, 𝑋𝑛−1, . . . 𝑋 0 )
+                                                            
+                                                            
+                                                             1/2 if 𝑗 = 𝑖 + 1
+                                                            
+                                                            
+                                     = P(𝑋𝑛+1 = 𝑗 |𝑋𝑛 = 𝑖) = 1/2 if 𝑗 = 𝑖
+                                                            0    otherwise
+                                                            
+                                                            
+                                                            
+       Above probability is the same for all 𝑛, hence the chain is time-homogeneous.                 □
+
+    2. A drunkard walks along the real line starting from 0 and taking steps of length either +1
+       (forward ) or −1 (backward), each with probability 1/2. Let 𝑋𝑛 denote his position after 𝑛
+       steps, 𝑛 ≥ 0. Check whether 𝑋𝑛 is a Markov Chain.
+
+       Solution. We have 𝑋 0 = 0 and
+                                  (
+                                   𝑋𝑛 + 1 if the n+1-th step is forwad
+                          𝑋𝑛+1 =
+                                   𝑋𝑛 − 1 if the n+1-th step is backward
+
+       The probability distribution of 𝑋𝑛+1 is completely determined once 𝑋𝑛 is known, and this
+       is unaffected whether or not the history prior to 𝑛 is known. Hence {𝑋𝑛 } is a Markov
+       chain.                                                                                □
+
+                                                     1
+
+                              Downloaded from KTUNOTES.LIVE
+   3. Two persons A and B play a game in each round of which either A loses Rs. 1 to B or
+      gains Rs. 1 from B with equal probability. Suppose A and B start the game with rupees 𝑎
+      and 𝑏 (both positive integers) respectively. The game ends when either A or B loses all
+      money. Let 𝑋𝑛 denote the money left with A at the end of the 𝑛-th round of the game.
+      Examine whether 𝑋𝑛 is a Markov chain.
+
+      Solution.                 (
+                                 𝑋𝑛 + 1       if A wins in the (n+1)-st round
+                         𝑋𝑛+1 =
+                                 𝑋𝑛 − 1       if A loses in the the (n+1)-st round
+
+      {𝑋𝑛 } is a Markov chain.                                                                        □
+
+Transition probability Matrix
+
+   For a Markov chain {𝑋𝑛 }, the probability P(𝑋𝑛+1 = 𝑗 |𝑋𝑛 = 𝑖) is called 1-step transi-
+   tion probability, or simply transition probability. If {𝑋𝑛 } is time-homegeneous, this
+   probability is independent of 𝑛 and is denoted by 𝑝𝑖,𝑗 .
+
+                                      P(𝑋𝑛+1 = 𝑗 |𝑋𝑛 = 𝑖) = 𝑝𝑖,𝑗 .
+
+   The matrix 𝑃 = [𝑝𝑖,𝑗 ] is called 1-step transition probability matrix or simply transi-
+   tion probability matrix (TPM).
+   The probability P(𝑋𝑛+𝑚 = 𝑗 |𝑋𝑛 = 𝑖) is called 𝑚-step transition probability and is de-
+             (𝑚)
+   noted by 𝑝𝑖,𝑗 ;
+                                                            (𝑚)
+                                     P(𝑋𝑛+𝑚 = 𝑗 |𝑋𝑛 = 𝑖) = 𝑝𝑖,𝑗 .
+              (𝑚)    𝑚 . The matrix 𝑃 (𝑚) = [𝑝 (𝑚) ] is called 𝑚-step transition probability
+   Note that 𝑝𝑖,𝑗 ≠ 𝑝𝑖,𝑗                      𝑖,𝑗
+   matrix. Clearly 𝑃 = 𝑃
+                     (1)
+
+
+
+   For a DTMC with state space 𝑆 = {0, 1, 2, . . . 𝑁 }, the TPM is
+
+        𝑝 0,0 𝑝 0,1 𝑝 0,2 · · · 𝑝 0,𝑁                         𝑝 (𝑚) 𝑝 (𝑚) 𝑝 (𝑚) · · · 𝑝 (𝑚) 
+                                                                 0,0
+       
+        𝑝 1,0 𝑝 1,1 𝑝 1,2 · · · 𝑝 1,𝑁 
+                                                                (𝑚) 0,1(𝑚)
+                                                                                0,2
+                                                                                (𝑚)
+                                                                                             0,𝑁 
+                                                                                             (𝑚) 
+                                                                 𝑝 1,0 𝑝 1,1 𝑝 1,2 · · · 𝑝 1,𝑁
+                                                and        (𝑚)
+                                                                                                 
+   𝑃 =  ..                                                    = .
+                                         
+                 ..     ..     ..     ..                𝑃      
+                                                                          ..     ..    ..     .. 
+                                                                                                  
+        .        .      .      .      .                       . .      .      .     .      . 
+                                                                (𝑚) (𝑚) (𝑚)
+       𝑝 𝑁 ,0 𝑝 𝑁 ,1 𝑝 𝑁 ,2 · · · 𝑝 𝑁 ,𝑁                                                   (𝑚) 
+                                                                 𝑁 ,0 𝑝 𝑁 ,1 𝑝 𝑁 ,2 · · · 𝑝 𝑁 ,𝑁 
+                                                              𝑝
+
+Properties of TPM
+The TPM 𝑃 satisfies the following conditions.
+   1. 𝑝𝑖,𝑗 ≥ 0 ∀𝑖, 𝑗
+
+   2. 𝑗 𝑝𝑖,𝑗 = 1 ∀𝑖. That is, the row sum of each row is 1.
+      Í
+
+A matrix that satisfies the above properties is called a stochastic matrix.
+It is easily seen that 𝑃 (𝑚) is also a stochastic matrix.
+Transition diagram
+Another representation of a Markov chain is by means of a transition diagram.
+
+                                                   2
+
+                              Downloaded from KTUNOTES.LIVE
+    • In a transition diagram each state is represented by a node.
+
+    • If 𝑝𝑖,𝑗 > 0 a directed arc is drawn from node 𝑖 to node 𝑗 and the value of 𝑝𝑖,𝑗 is written
+      alongside the arc.
+
+    • If 𝑝𝑖,𝑗 = 0, no arc is drawn from nodes 𝑖 to node 𝑗.
+
+    • If 𝑝𝑖,𝑖 = 0, a directed loop is drawn at node 𝑗.
+
+Chapman-Kolmogorov theorem
+
+   For a time-homogeneous DTMC 𝑋𝑛 with transition probabilities 𝑝𝑖 𝑗 ,
+                                        ∑︁
+                                (𝑚+𝑛)       (𝑚) (𝑛)
+                               𝑝𝑖,𝑗   =    𝑝𝑖,𝑘 𝑝𝑘,𝑗
+                                                       𝑘
+
+   or in matrix form
+                                          𝑃 (𝑚+𝑛) = 𝑃 (𝑚) 𝑃 (𝑛)
+
+   Since 𝑃 (1) = 𝑃, it follows by induction that
+
+                                                  𝑃 (𝑛) = 𝑃 𝑛
+
+Thus the 𝑛-step transition probability matrix is simply the 1-step transition probability matrix
+raised to the 𝑛-th power.
+Transient distribution
+ For a fixed time 𝑛, the (unconditional) probability distribution of a DTMC 𝑋𝑛 on state space
+𝑆 = {0, 1, 2, . . . , 𝑁 } is specified by
+
+                                 𝜋𝑖 (𝑛) = P(𝑋𝑛 = 𝑖),            0 ≤ 𝑖 ≤ 𝑁,
+
+and is also called transient distribution. We use the notation,
+                                                    (𝑛)
+                  𝜋𝑖 (𝑛) = P(𝑋𝑛 = 𝑖).     [compare 𝑝𝑖,𝑗 = P(𝑋𝑛 = 𝑗 |𝑋 0 = 𝑖).]
+
+This probability distribution can be written as a vector
+
+                               𝜋 (𝑛) = [𝜋 0 (𝑛), 𝜋 1 (𝑛), · · · , 𝜋 𝑁 (𝑛)]
+
+In particular, the initial probability distribution at time 𝑛 = 0 is
+
+                                𝜋 (0) = [𝜋0 (0), 𝜋 1 (0), · · · , 𝜋 𝑁 (0)]
+
+By the law of total probability,
+                                             𝑁
+                                            ∑︁
+                            P(𝑋𝑛 = 𝑗) =           P(𝑋𝑛 = 𝑗 |𝑋 0 = 𝑖)P(𝑋 0 = 𝑖)
+                                            𝑖=1
+                                             𝑁
+                                            ∑︁
+                                                            (𝑛)
+                          i.e., 𝜋 𝑗 (𝑛) =         𝜋𝑖 (0) · 𝑝𝑖,𝑗
+                                            𝑖=1
+
+
+                                                      3
+
+                             Downloaded from KTUNOTES.LIVE
+In matrix notation,
+                                   𝜋 (𝑛) = 𝜋 (0)𝑃 (𝑛) = 𝜋 (0)𝑃 𝑛
+
+   Thus, the unconditional ( transient ) probability distribution of 𝑋𝑛 at time 𝑛 is
+
+                                       𝜋 (𝑛) = 𝜋 (0 )𝑃 𝑛 , 𝑛 = 1, 2, . . .
+                      Or, equivalently 𝜋 (𝑛) = 𝜋 (𝑛 − 1)𝑃, 𝑛 = 1, 2, . . .
+
+
+Limiting distribution
+
+   Let {𝑋𝑛 } be a DTMC on state space 𝑆 = {1, 2, . . . 𝑁 }. If the probability distribution of
+   𝑋𝑛, namely 𝜋 (𝑛), approaches a limit as 𝑛 → ∞ we call it the limiting distribution or
+   steady-state distribution or stationary distribution and denote it by
+
+                                        𝜋 = [𝜋1, 𝜋 2, . . . , 𝜋 𝑁 ]
+
+   where 𝜋 𝑗 = lim P(𝑋𝑛 = 𝑗),        𝑗 ∈ 𝑆. Consequently lim𝑛→∞ 𝑃 𝑛 = 𝑃˜ where 𝑃˜ has all rows
+               𝑛→∞
+   identical and equal to 𝜋.
+
+    Assume that a limiting distribution 𝜋 exist for the DTMC {𝑋𝑛 }.
+In the recursive relation
+                                      𝜋 (𝑛 + 1) = 𝜋 (𝑛) · 𝑃
+Letting 𝑛 → ∞, we get
+                                               𝜋 =𝜋 ·𝑃
+Solving the last equation along with
+                                        𝜋1 + 𝜋2 + · · · + 𝜋𝑁 = 1
+gives the limiting distribution.
+
+1.2    Sample Problems
+   1. Consider a Gambler’s ruin problem in which players A and B each start with Rs. 2 and
+      the gain or loss of A in each round is Rs. 1. 𝑋𝑛 is the capital with A at the end of the 𝑛-th
+      round of the game.
+       (a) Find the TPM of 𝑋𝑛 and represent it by a transition diagram.
+       (b) What is the probability that A’s capital is Rs. 3 at the end of 3 rounds ?
+        (c) What is the probability that the game ends in 3 rounds or before?
+       (d) What is the probability the game ends in exactly 3 rounds ( and not before)
+
+      Solution. (a) The transition probability matrix is
+                                            1   0  0  0  0 
+                                            0.5 0 0.5 0  0 
+                                            
+
+                                       𝑃 =  0 0.5 0 0.5 0 
+                                            
+                                            0   0 0.5 0 0.5
+                                            0   0  0  0  1 
+                                            
+                                            
+
+                                                    4
+
+                            Downloaded from KTUNOTES.LIVE
+   on state space 𝑆 = {0, 1, 2, 3, 4}.
+                                                         (3)
+   (b) We require the probability P(𝑋 3 = 3|𝑋 0 = 2) = 𝑝 2,3 .             This is the (3, 4) entry in
+     (3)  3
+   𝑃 = 𝑃 . Now,
+                                           1 0 0 0        0 
+                                           
+                                            2 4 0 14
+                                           1 1
+                                                           0
+                                                              
+                                                             
+                             𝑃 (2) = 𝑃 2 =  14 0 21 0     1
+                                           
+                                                          4  .
+                                           0 1 0 1        1
+                                            4       4     2
+                                                             
+                                           0 0 0 0        1 
+                                           
+                                           1.000 0.00     0.00     0.00   0.000
+                                           0.625 0.00     0.25     0.00   0.125
+                                           
+                                       3
+                             𝑃 = 𝑃 = 0.250 0.25
+                               (3)
+                                                           0.00     0.25   0.250
+                                           
+                                           0.125 0.00     0.25     0.00   0.625
+                                           0.000 0.00     0.00     0.00   1.000
+                                           
+                                           
+
+   From 𝑃 3 , we get P(𝑋 3 = 3|𝑋 0 = 2) = 𝑝 2,3
+                                            (3)
+                                                = 0.25
+   (c) Required the probability is
+
+                 𝑃 (𝑋 3 ∈ {0, 4} | 𝑋 0 = 2) = P(𝑋 3 = 4|𝑋 0 = 2) + P(𝑋 3 = 0|𝑋 0 = 2)
+                                                 (3)     (3)
+                                             = 𝑝 2,4 + 𝑝 2,0
+                                             = 0.25 + 0.25      (from 𝑃 3 )
+                                             = 0.50.
+
+   The (𝑖, 𝑗)-entry of 𝑃 3 is the probability the chain is in state 𝑗 after 3 steps given it started
+   in state 𝑖. It does not distinguish between (i) reaching 𝑗 in exactly 3 steps and (ii) reaching
+   𝑗 earlier and staying there in subsequent steps. So the probability computed above is the
+   probability that the game ends (chain gets absorbed in state 0 or 4) in 3 steps or earlier,
+   and not the probability that the game ends exactly in 3 steps.
+   (d) This is the probability (computed from 𝑃 2 and 𝑃 3 )
+
+                𝑃 (𝑋 3 ∈ {0, 4} | 𝑋 0 = 2) − 𝑃 (𝑋 2 ∈ {0, 4} | 𝑋 0 = 2) = 0.50 − ( 14 − 14 )
+
+   .                                                                                                □
+
+2. Suppose {𝑋𝑛 , 𝑛 ≥ 0} is a DTMC with state space 𝑆 = {1, 2, 3}, initial distribution [0.1, 0.4, 0.5]
+   and TPM
+                                        0.20 0.30 0.50
+                                        0.10 0.00 0.90
+                                                          
+                                        0.55 0.00 0.45
+                                                          
+                                                          
+   Find (i) P(𝑋 3 = 2) (ii) P(𝑋 3 = 1, 𝑋 4 = 2, 𝑋 5 = 3) (iii) P(𝑋 3 = 1, 𝑋 4 = 2, 𝑋 5
+
+   Solution.
+                                                    0.40 0.10 0.50
+                         3
+       (i) 𝜋 (3) = 𝜋 (0)𝑃 = [0.1     0.4    0.5] · 0.36 0.15 0.49
+                                                                   
+                                                    0.35 0.11 0.54
+                                                                   
+
+                                                  5
+
+                             Downloaded from KTUNOTES.LIVE
+               = [0.36 0.12 0.52] =⇒ P(𝑋 3 = 2) = 0.12
+        (ii) P(𝑋 5 = 3, 𝑋 4 = 2, 𝑋 3 = 1)
+               = P(𝑋 5 = 3|𝑋 4 = 2, 𝑋 3 = 1) × P(𝑋 4 = 2, 𝑋 3 = 1)
+               = P(𝑋 5 = 3|𝑋 4 = 2) × P(𝑋 4 = 2|𝑋 3 = 1) × P(𝑋 3 = 1)
+               = 𝑝 1,2 × 𝑝 2,3 × P(𝑋 3 = 1) = 0.30 × 0.90 × 0.36
+               = 0.0972
+   (iii) P(𝑋 5 = 3, 𝑋 4 = 2, 𝑋 3 = 1|𝑋 2 = 3)
+                   P(𝑋 5 = 3, 𝑋 4 = 2, 𝑋 3 = 1, 𝑋 2 = 3)
+               =
+                                P(𝑋 2 = 3)
+               = 𝑝 3,1 × 𝑝 1,2 × 𝑝 2,3 × P(𝑋 2 = 3)/P(𝑋 2 = 3)
+               = 0.55 × 0.30 × 0.90 = 0.1485
+                                                                                            □
+3. Customers in a certain city are continually switching the brand of soap they buy. If a
+   customer is now using brand A, the probability he will use brand A next week is .2, that
+   he switches to brand B is .3 and that he switches to brand C is .5. If he now uses brand B,
+   the probability that he uses A next week is .1 and that he switches to C is .9 . If he now
+   uses brand C, the probability he uses C next week is .45, that he switches to A is .55
+    (a) Find the probability a customer now using brand A will be using brand B in two
+        weeks.
+    (b) If the percentage of customers now using brand A is 30%, brand B is 20% and g
+        brand C is 50%, find the percentage of customers who will be using brand C in three
+        weeks from now.
+    (c) Find the percentage of customers using each brand of soap in the long run.
+
+   Solution. (i) Let {𝑋𝑛 } be a random process such that 𝑋𝑛 = 1, 2 or 3 according as a random
+   customer uses brand A, B or C on the 𝑛-th week. Then {𝑋𝑛 } is a Markov chain with
+   transition probability matrix,
+                                              0.20 0.30 0.50
+                                         𝑃 = 0.10 0.00 0.90
+                                                             
+                                              0.55 0.00 0.45
+                                                             
+                          (2)
+   P(𝑋 2 = 2|𝑋 0 = 1) = 𝑝 1,2 is required.
+
+                            0.20 0.30 0.50 2 0.3450 0.0600 0.5950
+                     𝑃 2 = 0.10 0.00 0.90 = 0.5150 0.0300 0.4550
+                                                                    
+                            0.55 0.00 0.45     0.3575 0.1650 0.4775
+                                                                    
+           (2)
+  Hence 𝑝 1,2  = 0.06
+  (ii) 𝜋 (0) = 0.3 0.2 0.5 . We have to find P(𝑋 3 = 3).
+                         
+
+                            𝜋 (3) = 𝜋 (0) · 𝑃 3
+                                                0.40 0.10 0.50
+                                                               
+                                  = 0.3 0.2 0.5 0.36 0.15 0.49
+                                     
+                                                 
+                                                 0.35 0.11 0.54
+                                                               
+
+                                                  6
+
+                          Downloaded from KTUNOTES.LIVE
+                                      = 0.3672 0.1156 0.5172
+                                                            
+
+
+      Hence P(𝑋 3 = 3) = 0.5172.
+      (iii) The limiting probabilities are obtained by solving the system of equations
+
+                            𝜋 =𝜋 ·𝑃      along with 𝜋 1 + 𝜋2 + 𝜋3 = 1.
+                   𝜋 = 𝜋 · 𝑃 =⇒ 𝜋 (𝑃 − 𝐼 ) = 0 =⇒ (𝑃 − 𝐼 )𝑇 𝜋 𝑇 = 0         which gives
+
+                                   −0.80 0.10 0.55  𝜋1  0
+                                    0.30 −1 0.00  𝜋2  = 0
+                                                          
+                                    0.50 0.90 −0.55 𝜋3  0
+                                                          
+                                                          
+      Above system will have infinitely many solutions with one arbitrary parameter, obtained
+      by the rule of cross multiplication on the first two equations;
+                             𝜋1     𝜋2      𝜋3
+                                 =       =      = 𝑘, say.
+                            0.55 0.17 0.77
+                                  =⇒ 𝜋1 = 0.55𝑘, 𝜋 2 = 0.17𝑘, 𝜋 2 = 0.77𝑘.
+                        Now, 𝜋 1 + 𝜋2 + 𝜋3 = 1 =⇒ 𝑘 = 0.67.
+                       Hence 𝜋1 = 0.37, 𝜋2 = 0.11, 𝜋3 = 0.52.
+
+                                                                                                □
+
+1.3   Exercises
+ (1) Consider the experiment of sending a sequence of messages across a communication
+     channel. Due to noise, there is a small probability 𝑝 that the message may be received in
+     error. Let 𝑋𝑛 denote the number of messages received correctly upto and including the
+     𝑛-th transmission. Show that 𝑋𝑛 is a homogeneous Markov chain. What are the transition
+     probabilities ?
+ (2) Consider a simple random walk on a cyclic graph of 5 vertices. Is it a Markov chain? If
+     yes find the transition probability matrix
+ (3) Suppose that a player has Rs.1 and with each play of the game wins Rs.1 with probability
+     𝑝 or loses 1 with probability 1 − 𝑝. The game ends when the player either accumulates
+     Rs.10 or goes broke. Find the transition probability matrix.
+ (4) Consider a data buffer in a certain communication device which could accommodate at
+     most four packets. Every minute exactly one of the following happens: (i) a packet may
+     arrive with probability 0.3, (ii) a packet may leave the buffer with probability 0.4 or (iii)
+     there may be no arrival or departure. If the buffer is full no arrival can happen until a
+     packet leaves the system. Model the state of the buffer as a Markov chain and find the
+     transition probability matrix. Also draw the transition diagram for the process.
+ (5) A Markov chain 𝑋𝑛 , 𝑛 = 0, 1, . . ., on state space {1, 2, 3} has initial distribution
+                                                                      0.1 0.5 0.4
+                        𝑃 (𝑋 0 = 𝑖) = 1/3 , 𝑖 = 1, 2, 3 and TPM       0.6 0.2 0.2
+                                                                                 
+                                                                      0.3 0.4 0.3
+                                                                                 
+                                                                                 
+      Find (i) P(𝑋 2 = 3) (ii) P(𝑋 4 = 2|𝑋 2 = 1)
+      (iii) P(𝑋 1 = 1, 𝑋 2 = 2, 𝑋 3 = 3) (iv) P(𝑋 2 = 2, 𝑋 3 = 3|𝑋 1 = 1)
+      (v) the limiting distribution.
+
+                                                   7
+
+                             Downloaded from KTUNOTES.LIVE
+                                                                0.3 0.7
+                                                                       
+ (6) The transition probability matrix of a Markov chain is 𝑃 =           . Find lim𝑛→∞ 𝑃 𝑛 .
+                                                                0.4 0.6
+ (7) In an organisation with a large number of employees each employee has one of three
+     possible jobs A,B and C and changes jobs every month according to a Markov chain with
+     transition probability matrix
+                                           07 0.2 0.1
+                                          0.2 0.6 0.2
+                                                     
+                                          0.1 0.4 0.5
+                                                     
+                                                     
+     What percentage of employees are in each classification ? If the probability that a newly
+     recruited employee is in job A, B or C is 0.3, 0.5 and 0.2 respectively, what is the probability
+     of his being in the various jobs after 2 months ? What is the probability that he will
+     change job in each of the next two months ?
+ (8) Consider a simplified weather prediction model where the weather each day is described
+     to be one of Sunny, Cloudy or Rainy (respectively states 1, 2 and 3). The weather is
+     assumed to be a Markov chain with transition probability matrix
+
+                                           0.65 0.15 0.2
+                                          ­ 0.2 0.5 0.3 ®
+                                          ©              ª
+
+                                          «0.25 0.1 0.65¬
+      (a) Today is a sunny day. What is the probability that the day after tomorrow is a sunny
+          day?
+      (b) Today is a sunny day. What is the probability that the next three days are also sunny
+          days?
+      (c) What is the probability for any day to be Sunny ?
+      (d) If Mr. Kumar is able to earn Rs. 400 on sunny days, Rs. 350 on cloudy days, and
+          Rs. 200 on rainy days what would be his monthly income on average?
+ (9) A marksman is shooting at a target. Every time he hits the target his confidence goes up
+     and his probability of hitting the target the next time is 0.9. Every time he misses the
+     target his confidence falls and he hit the target the next time with probability 0.6. Over a
+     long time what is his average success rate in hitting the target? What is the long term
+     probability of three consecutive hits?
+(10) A survey conducted among consumers of two brands (A and B) of toothpastes revealed
+     the following data; given that a person last purchased brand A, there is a 90% chance that
+     her next purchase will be again brand A and given that a person last purchased brand B,
+     there is an 80% chance that her next purchase will be again brand B.
+      (a) If a person is currently a brand B purchaser, what is the probability that she will
+          purchase brand A two purchases from now?
+      (b) What fraction of the consumers survayed purchase brand A ? Brand B ?
+      (c) It is estimated that a total of 1.2 crores of tooth paste units (of brand A and B
+          combined) are purchased every year. On selling one unit of brand A tooth paste,
+          the company earns a profit of Rs. 2. For Rs. 10 lakhs, an advertising firm guarantees
+          to decrease from 10% to 5% the fraction of brand A customers who switch to brand
+          B after a purchase. Should the company that makes brand A hire the advertising
+          firm ?
+
+
+
+                                                 8
+
+                            Downloaded from KTUNOTES.LIVE
+2     Classification of states
+    Irreducible chains: Let {𝑋𝑛 } be DTMC on a finite state space {𝑆 = 1, 2, . . . 𝑁 }. A state
+                                                                 (𝑘)
+    𝑗 is said to be accessible from state 𝑖, written 𝑖 → 𝑗, if 𝑝𝑖,𝑗  > 0 for some 𝑘 > 0.
+    In other words, state 𝑗 is accessible from state 𝑖 if there is some positive probability for
+    the process to go from state 𝑖to state 𝑗, whatever be the number of steps(say 1, 2, 3, . . .).
+    States 𝑖 and 𝑗 are said to communicate with each other if 𝑖 and 𝑗 are accessible from
+    each other, i.e., if 𝑖 → 𝑗 and 𝑗 → 𝑖.
+    {𝑋𝑛 } is said to be irreducible if every two states communicate with each other, i.e., for
+                                                           (𝑘)
+    every 𝑖 and 𝑗 in 𝑆, 𝑖 ≠ 𝑗, there is a 𝑘 > 0 such that 𝑝𝑖,𝑗 >0
+
+
+    The above condition holds if and only if it is possible to go from any state 𝑖 to any other
+state 𝑗 in one or more steps.
+    In the transition diagram, this means that there is a directed path from any node 𝑖 to any
+node 𝑗 .
+
+    Transient and recurrent states: Let {𝑋𝑛 } be a DTMC on a finite state space
+    𝑆 = {1, 2, . . . 𝑁 }. A state 𝑖 is said to be transient if there is some state 𝑗 such that 𝑗
+    is accessible from 𝑖, but 𝑖 is not accessible from 𝑗.
+    A state which is not transient is called recurrent.
+
+     If a state 𝑖 is transient, once in state 𝑖, it is possible for the chain to leave 𝑖 and never return
+to 𝑖 again. On the other hand, if 𝑖 is recurrent it may return to 𝑖 an infinite number of times.
+     Note that in a finite state irreducible chain, no state can be transient, that is, all states are
+recurrent.
+
+    Let {𝑋𝑛 } be a DTMC on a finite state space 𝑆 = {1, 2, . . . 𝑁 }. The period 𝑑 (𝑖) of a state 𝑖
+    is defined as
+                                   𝑑 (𝑖) = gcd{𝑛 : 𝑝𝑖,𝑖(𝑛) > 0}
+    State 𝑖 is said to be periodic with period 𝑑 (𝑖) if 𝑑 (𝑖) > 1, and aperiodic if 𝑑 (𝑖) = 1. If
+    𝑝𝑖,𝑖(𝑛) = 0 for all 𝑛, we define 𝑑 (𝑖) = ∞.
+    A chain is said to be aperiodic if all its states are aperiodic.
+
+   If 𝑑 (𝑖) = 𝑑 > 1, it means that the chain returns to state 𝑖 in number of steps which are
+multiples of 𝑑 only.
+   If 𝑑 (𝑖) = 1, it can return to 𝑖 in an arbitrary fashion.
+Notes
+
+    1. Even though a state has period 𝑑, it may not be possible to return to the state in 𝑑 steps.
+       For example, suppose it is possible to return to the state in {6, 8, 10, 12, . . .} time steps;
+       period would be 2, even though 2 does not appear in this list.
+    2. If a state has a loop, i.e., 𝑝𝑖,𝑖 > 0, then 𝑑 (𝑖) = 1 and 𝑖 is aperiodic.
+    3. If the chain is irreducible, all states have the same period. Hence we need to find the
+       period of any single state.
+
+                                                   9
+
+                              Downloaded from KTUNOTES.LIVE
+In particular, if a chain is irreducible and has at least one state 𝑖 with 𝑝𝑖,𝑖 > 0, then all states
+are aperiodic.
+
+   A finite-state irreducible aperiodic DTMC has a unique limiting distribution. Such a
+   chain is also called ergodic.
+
+    In summary,
+   1. To check irreducibility we search 𝑃 𝑛 , 𝑛 ≥ 1 for positive entries in off-diagonal positions.
+
+   2. To check periodicity we search 𝑃 𝑛 , 𝑛 ≥ 1 for positive entries in diagonal positions.
+
+   3. If for a chain, all entries are positive in 𝑃 𝑛 for some 𝑛 ≥ 1, then the chain is ergodic and
+      has a limiting distribution (because then 𝑃 𝑚 has all entries positive for 𝑚 ≥ 𝑛).
+
+2.1    Sample Problems
+   1. Is the DTMC with the following transition matrix irreducible ? Classify the states of the
+      chain as (i) transient or recurrent (ii) periodic or aperiodic ? If periodic, find the period of
+      each state. Is the chain ergodic ?
+                                 0.50 0.30 0.20                0.20 0.30 0.50
+                        (𝑖) 𝑃 = 0.50 0.20 0.30     (𝑖𝑖) 𝑃 = 0.10 0.00 0.90
+                                                                              
+                                 0.40 0.50 0.10                0.55 0.00 0.45
+                                                                              
+                                           0 1 0                0 1 0
+                                (𝑖𝑖𝑖) 𝑃 = 0 0 1     (𝑖𝑣) 𝑃 = 1 0 0
+                                                                      
+                                           1 0 0                0 1 0
+                                                                      
+
+Solution. (i) 𝑝𝑖,𝑗 > 0 for every 𝑖, 𝑗 = 1, 2, 3.
+It is possible to go from any state to any other state in just one step. Hence irreducible and all
+states are recurrent. Also 𝑝𝑖𝑖 > 0 for all 𝑖 = 1, 2, 3 (loops). Hence all states are aperiodic. The
+chain is irreducible and aperiodic, hence ergodic.
+(ii) 𝑝 3,2 = 0. It is not possible to go from 3 to 2 in one step. However,
+                                         0.3450 0.0600 0.5950
+                                  𝑃 2 = 0.5150 0.0300 0.4550
+                                                              
+                                         0.3575 0.1650 0.4775
+                                                              
+  (2)
+𝑝𝑖,𝑗  > 0 for every 𝑖, 𝑗 = 1, 2, 3. Hence chain is irreducible and all states are recurrent and aperi-
+odic. Hence ergodic.
+(iii)
+                                    0 0 1            1 0 0
+                            𝑃 = 1 0 0 ; 𝑃 = 0 1 0 ; 𝑃 4 = 𝑃
+                              2                   3
+                                                             
+                                    0 1 0            0 0 1
+                                                             
+              (𝑛)
+We see that 𝑝𝑖,𝑗     > 0 for 𝑛 = 1 or 𝑛 = 2 for all 𝑖 ≠ 𝑗. Hence irreducible and hence all states are
+recurrent. From 𝑃 𝑛 = 𝑃 𝑛+3, 𝑛 ≥ 1, we see that
+𝑑 (𝑖) = gcd{𝑛 : 𝑝𝑖,𝑖(𝑛) > 0} = gcd{3, 6, 9, . . .} = 3, ∀𝑖. Hence the chain is periodic with period 3.
+Not ergodic.
+
+                                                 10
+
+                             Downloaded from KTUNOTES.LIVE
+(iv)
+                                            1 0 0
+                                        2
+                                       𝑃 = 0 1 0 ;      𝑃3 = 𝑃
+                                                  
+                                            1 0 0
+                                                  
+              (𝑛)
+We see that 𝑝 1,3 = 0 for all 𝑛. Hence not irreducible
+                                   (𝑛)
+       𝑃 𝑛 = 𝑃 𝑛+2, 𝑛 ≥ 1; hence 𝑝 3,3 = 0 ∀𝑛 =⇒ 𝑑 (3) = ∞.
+For 𝑖 = 1, 2, 𝑑 (𝑖) = gcd{𝑛 : 𝑝𝑖,𝑖(𝑛) > 0} = gcd{2, 4, 6, . . .} = 2. Hence 𝑑 (1) = 𝑑 (2) = 2.      □
+
+2.2       Exercises
+   1. Is the DTMC with the following transition matrix irreducible ? Classify the states of the
+      chain as (i) transient or recurrent (ii) periodic or aperiodic ? If periodic, find the period of
+      each state. Is the chain ergodic ?
+                                                             0 1 0 0
+                                     0 1 0
+                                                             0 0 1 0
+                                                                        
+                            (𝑖) 𝑃 = 0.5 0 0.5
+                                               
+                                                    (𝑖𝑖) 𝑃 = 
+                                                               0 0   0 1
+                                                                        
+                                     0 1 0
+                                                                         
+                                                             1 0 0 0
+                                                                        
+                                               
+                                                                        
+                                      0 0.2 0.3 0.5              0 0 0.4 0.6
+                                      1 0    0   0                1 0 0    0
+                                                                             
+                                                                               
+                           (𝑖𝑖𝑖) 𝑃 =                (𝑖𝑣) 𝑃 = 
+                                      1 0    0   0              0 1 0    0 
+                                                                                
+                                      1 0    0   0              0 1 0    0 
+                                                                   
+                                                                  
+
+
+
+
+                                                    11
+
+                               Downloaded from KTUNOTES.LIVE
+                      2024 SCHEME
+
+
+
+KTUNOTES.LIVESCAN THE QR CODES
+join our WhatsApp group                   get into our website
+
+
+
+
+ For WhatsApp group                   website for more materials
+
+             CLICK THE LOGO TO JOIN
+
+                OUR TELEGRAM CHANNEL
+                for notes and discussion and updates
+
+
+                 OUR WHATSAPP GROUP
+                 for note updates and notifications
+
+
+                 OUR WEBSITE
+                 get in and download all 2024 materials
+

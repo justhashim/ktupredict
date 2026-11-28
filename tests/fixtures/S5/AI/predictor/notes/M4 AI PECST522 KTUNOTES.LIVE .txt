@@ -1,0 +1,1943 @@
+KTUNOTES.LIVE                           2024 SCHEME NOTES
+
+
+
+
+CLICK TO JOIN
+ SOCIAL MEDIAS
+
+
+
+
+   Whatsapp
+   (For notes updates get instantly
+         and for discussion)
+
+
+
+    Telegram
+   (For notes updates and discussions
+            internship offers)
+
+
+
+    Instagram
+    (For notification updates)
+
+
+
+
+      Website
+     (enter and get more resources
+          from our website )
+
+
+
+    Search bot
+    (to search notes very fastly)
+                 PECST522 ARTIFICIAL INTELLIGENCE
+                   MODULE 4: REINFORCEMENT LEARNING
+
+
+Part A. Foundations You Need First
+Many students find RL hard only because a few earlier ideas are forgotten. This part revises them
+quickly, using small examples.
+
+A.1 The RL loop in one picture
+              action a
+    AGENT ------------------> ENVIRONMENT
+      ^                              |
+      |   new state s' and reward r|
+      +------------------------------+
+
+  Repeat: observe state -> choose action -> get reward and new state ->
+  learn
+
+The agent is the learner. The environment is everything outside the agent. At every time step the
+agent sees a state, picks an action, and the environment replies with a reward and a new state. The
+agent's goal is to collect as much total reward as possible in the long run, not just the next reward.
+
+ In very simple words
+ Cycling to college every day. State = where you are on the road. Action = turn left, go straight, brake.
+ Reward = reaching on time (good) or falling (bad). Over many days you learn the best route. Nobody
+ gives you a labelled map of the “correct action” at every spot.
+
+
+
+A.2 Expected value (average over many tries)
+The word expected in this chapter simply means “the average if we repeat the experiment a very
+large number of times”.
+
+ Example (our example)
+ A game gives +10 with probability 0.3 and 0 with probability 0.7.
+ Expected reward = 0.3 × 10 + 0.7 × 0 = 3.
+ In one play you get either 10 or 0, but in 1000 plays the average is close to 3.
+
+
+This matters because in a stochastic environment the same action can give different results. So RL
+algorithms work with averages.
+
+A.3 Discount factor γ (gamma)
+
+
+                                 PECST522 AI | Module 4 Detailed Edition | Page 1
+
+                              Downloaded from KTUNOTES.LIVE
+A reward today is usually worth more than the same reward in future. We multiply a reward
+received t steps later by γ^t, where 0 ≤ γ ≤ 1.
+
+ Example (our example)
+ Reward of 10 received after 3 steps, with γ = 0.9: value now = 10 × 0.9³ = 10 × 0.729 = 7.29.
+ With γ = 1 there is no discount and the value is the full 10. The textbook uses γ = 1 for the 4×3 world.
+
+
+
+A.4 Markov Decision Process (MDP) recap
+An MDP has four ingredients.
+
+ Ingredient                Symbol                         Meaning
+
+ States                    s                              All situations the agent can be in
+
+ Actions                   a                              Choices available in each state
+
+ Transition model          P(s′ | s, a)                   Probability of landing in s′ if action a is done in s
+
+ Reward function           R(s, a, s′)                    Reward for that transition
+
+
+The word Markov means: the next state depends only on the current state and action, not on the
+earlier history. A policy π is a rule that says which action to do in each state. The utility U^π(s) is the
+expected total discounted reward if we start in s and follow π.
+
+A.5 The Bellman equation, explained slowly
+The central idea of the entire module is one sentence:
+
+ Remember for exam
+ Utility of a state = expected [ reward for the next step + γ × utility of the state we land in ].
+
+
+In symbols (for a fixed policy):
+  U(s) = Σ P(s′ | s, π(s)) · [ R(s, π(s), s′) + γ · U(s′) ]                                    (sum over all
+  next states s′)
+
+ Mini world (our example) used again and again in this note
+ There are two ordinary states A and B and one goal G (terminal, gives +1). γ = 1.
+ Policy: from A go to B (reward −0.04, always). From B try to reach G: with probability 0.8 you reach G
+ (reward +1), with probability 0.2 you stay in B (reward −0.04).
+ Write the Bellman equation for B: U(B) = 0.8 × (1 + 0) + 0.2 × (−0.04 + U(B)).
+ U(B) = 0.8 − 0.008 + 0.2 U(B). So 0.8 U(B) = 0.792 and U(B) = 0.99.
+ Write it for A: U(A) = −0.04 + U(B) = −0.04 + 0.99 = 0.95.
+ So A is a little worse than B, because A needs one extra step (cost 0.04).
+
+
+
+ Why does this work?
+
+
+
+                                   PECST522 AI | Module 4 Detailed Edition | Page 2
+
+                               Downloaded from KTUNOTES.LIVE
+ If we know all the probabilities and rewards, the Bellman equations are just simple equations that we
+ can solve. For a fixed policy they are linear equations. The whole difficulty of RL is that the agent does
+ not know P and R in advance.
+
+
+
+A.6 Learning rate α and “moving a little towards”
+Many RL updates have the same shape:
+  new estimate = old estimate + α × ( target − old estimate )
+
+α is a number between 0 and 1. The bracket (target − old estimate) is the error. If α = 1 we jump fully
+to the target. If α = 0.1 we move 10 percent of the way. A small α makes learning smooth but slow; a
+large α is fast but jumpy.
+
+ Example (our example)
+ Old estimate 0.50, target 0.90, α = 0.2.
+ New estimate = 0.50 + 0.2 × (0.90 − 0.50) = 0.50 + 0.08 = 0.58.
+
+
+Remember this pattern. TD learning, Q-learning, SARSA and the delta rule are all this one idea with
+different targets.
+
+A.7 The 4 × 3 world in full detail
+The textbook uses this world in nearly every example, so learn it well.
+  Row 3 :      .     . . +1
+  Row 2 :      .     ## . -1
+  Row 1 :      S     . . .
+               1     2 3 4              (column numbers)
+
+  S = start (1,1)    ## = wall at (2,2)
+  +1 at (4,3) and -1 at (4,2) are terminal states
+   • A square is written (column, row). So (1,1) is bottom-left and (4,3) is top-right.
+   • Actions: Up, Down, Left, Right. Bumping into a wall or the border leaves the agent in the same
+     square.
+   • The environment is stochastic (this detail is from Chapter 16 of the book): the agent moves in
+     the intended direction with probability 0.8, and slips to each side at a right angle with
+     probability 0.1.
+   • Every move between non-terminal squares gives reward −0.04. This acts like a small cost for
+     each step and pushes the agent to finish quickly.
+   • The trial ends when the agent reaches (4,3) (reward +1) or (4,2) (reward −1).
+True utilities under the optimal policy (textbook Figure 23.1b). Later we will compare the learned
+values with these:
+
+
+
+
+                               PECST522 AI | Module 4 Detailed Edition | Page 3
+
+                              Downloaded from KTUNOTES.LIVE
+                  Column 1               Column 2                 Column 3               Column 4
+
+ Row 3            0.8516                 0.9078                   0.9578                 +1
+
+ Row 2            0.8016                 wall                     0.7003                 −1
+
+ Row 1            0.7453                 0.6953                   0.6514                 0.4279
+
+
+Optimal policy (Figure 23.1a). Row 3: Right, Right, Right. Row 2: Up in column 1 and Up in column 3.
+Row 1: Up in column 1, Left in columns 2 and 4, and in (3,1) both Left and Up are optimal.
+
+ In very simple words
+ Why does the agent go Up and around the top instead of the short path along the bottom? The
+ bottom row ends next to the −1 square. A slip there is dangerous. The longer top path costs a few
+ extra −0.04 steps, but it is safer. The utilities show this: (1,3) is worth 0.8516 but (4,1) only 0.4279.
+
+
+
+
+1. Learning from Rewards
+
+1.1 Definition
+Reinforcement learning is learning in which an agent interacts with the world and periodically
+receives rewards (called reinforcements in psychology) that show how well it is doing. The goal is to
+maximise the expected sum of rewards. No teacher gives the correct action.
+
+The textbook sentence to remember: RL differs from just solving an MDP because the agent is not
+given the MDP as a problem to solve; the agent is in the MDP. It may not know the transition model
+or the reward function, and it has to act in order to learn more.
+
+ In very simple words
+ Imagine you are dropped into a new board game. Nobody tells you the rules. You play, and after
+ about a hundred moves the referee says “You lose”. From such rare signals you must work out how to
+ play. That is RL in a nutshell.
+
+
+
+1.2 Why supervised learning is not enough
+Suppose we try to teach chess by supervised learning. The input is a board position and the label is
+the best move. Databases of grandmaster games give about 10^8 labelled positions. But the number
+of possible positions is about 10^40.
+
+ Fraction of the space seen                              Value
+
+ Positions in database                                   about 10^8
+
+ All possible positions                                  about 10^40
+
+ Ratio                                                   about 1 in 10^32, which is almost zero
+
+
+
+
+                                PECST522 AI | Module 4 Detailed Edition | Page 4
+
+                               Downloaded from KTUNOTES.LIVE
+   • In a new game the program soon meets positions that are very different from the database,
+     and its learned function fails badly.
+   • It never learns the purpose of moves (checkmate) or what a move does to the pieces.
+   • For realistic problems such as driving a car, huge databases of perfect actions do not exist at
+     all.
+   • The reward signal for chess is tiny: 1 for a win, 0 for a loss, 1/2 for a draw. It needs only a few
+     lines of code, and the designer need not be an expert player.
+
+ Point                   Supervised learning                        Reinforcement learning
+
+ Teacher                 Gives correct output for each input        No teacher, only rewards or punishments
+
+ Training data           Fixed labelled examples                    Experience created by the agent's own
+                                                                    actions
+
+ Feedback timing         Immediate for every example                Often delayed, sometimes only at the end
+
+ Feedback content        Tells the exact right answer               Only tells how good the result was, not
+                                                                    what the right action was
+
+ Does the agent          No                                         Yes. Its actions decide which states it sees
+ influence its data?                                                next
+
+ Aim                     Minimise prediction error                  Maximise total expected reward
+
+ Examples                Spam filter, image classifier              Game player, walking robot, self-driving
+                                                                    car
+
+
+
+1.3 Sparse rewards and intermediate rewards
+In chess and in car racing the only rewards are at the end (win/lose, finish/crash). In almost every
+other state the agent gets no informative signal. Such rewards are called sparse. The agent plays
+many moves and then hears only “you lost”. It cannot tell which move was the mistake.
+
+A little human expertise helps. We can add intermediate rewards: a reward for each point in tennis,
+for each run in cricket, for progress along the track in racing, or for any forward movement when a
+robot is learning to crawl.
+
+1.4 Two families: model-based and model-free
+Model-based RL
+The agent uses a transition model of the environment to interpret rewards and decide actions. The
+model may be known in advance (a chess program knows the rules) or learned from observation. In
+partially observable settings, the model also helps to estimate the current state. These agents
+commonly learn a utility function U(s), the sum of rewards from state s onwards. In RL literature
+U(s) is often called the value function V(s).
+
+Model-free RL
+The agent neither knows nor learns a transition model. It learns something more direct. There are
+two kinds:
+
+
+                               PECST522 AI | Module 4 Detailed Edition | Page 5
+
+                              Downloaded from KTUNOTES.LIVE
+   • Action-utility learning. Learn Q(s, a) (the quality function): the sum of rewards from s onwards
+     if action a is taken. To act, pick the action with the highest Q in the current state. The best-
+     known method is Q-learning.
+   • Policy search. Learn the policy π(s) directly. The result is a reflex agent (state in, action out).
+
+ Feature                       Model-based                                 Model-free
+
+ Knows P(s′|s,a)?              Yes, given or learned                       No
+
+ Learns                        U(s) (and the model)                        Q(s,a) or π(s)
+
+ Can imagine the future?       Yes, by look-ahead and simulation           No
+
+ Data efficiency               Usually fewer real experiences              Usually needs more experiences
+                               needed
+
+ Computation per step          Higher                                      Lower
+
+ Where used in this module     ADP, TD with model,                         Q-learning, SARSA, policy search
+                               pseudoexperience
+
+
+
+  In very simple words
+  Model-based is like a taxi driver who studies the city map and then plans the route. Model-free is like
+  a driver who has no map but remembers “at this junction, turning left worked well last time”.
+
+
+
+1.5 Roadmap of the module
+ Section of the chapter                      Question answered
+
+ Passive RL (policy fixed)                   How good is each state if I follow this given policy?
+
+ Active RL (policy chosen by the agent)      What should I do, and when should I try new things?
+
+ Generalization                              How to learn when there are far too many states for a table?
+
+ Policy search                               Can I improve the policy directly without learning values?
+
+ Apprenticeship and inverse RL               What if I cannot write the reward function and can only watch an
+                                             expert?
+
+ Applications                                Where is this used?
+
+
+
+
+2. Passive Reinforcement Learning
+
+2.1 The setting
+In passive RL the environment is fully observable, has a small number of states and actions, and the
+agent has a fixed policy π(s) that decides its actions. The agent only has to learn the utility function
+U^π(s): expected total discounted reward starting in s and following π. The agent knows neither
+P(s′|s,a) nor R(s,a,s′).
+
+This is like policy evaluation in policy iteration (Chapter 16), except that the model is unknown.
+
+
+                                 PECST522 AI | Module 4 Detailed Edition | Page 6
+
+                               Downloaded from KTUNOTES.LIVE
+ In very simple words
+ Passive = passenger in a taxi that always takes a fixed route. The passenger cannot change the route
+ but can keep notes: “this stop is good, that stop is bad”.
+
+
+Each time the agent goes from start to a terminal state, that run is a trial. In the 4×3 world every trial
+begins at (1,1). The percepts give the current state and the reward just received. Three typical trials
+from the textbook (each arrow is a move, with reward −0.04 unless shown):
+  Trial 1: (1,1) Up (1,2) Up (1,3) Right (1,2) Up (1,3) Right (2,3) Right
+  (3,3) Right (4,3)   last reward +1
+  Trial 2: (1,1) Up (1,2) Up (1,3) Right (2,3) Right (3,3) Right (3,2) Up
+  (3,3) Right (4,3)   last reward +1
+  Trial 3: (1,1) Up (1,2) Up (1,3) Right (2,3) Right (3,3) Right (3,2) Up
+  (4,2)               last reward -1
+
+ Common mistake
+ In Trial 1 the agent chose Right at (1,3) and landed in (1,2). That is not a typing error. It is the 0.1 slip
+ of the stochastic world. Do not assume the world is deterministic.
+
+
+
+2.2 Method 1: Direct utility estimation
+Idea
+The utility of a state is the expected reward-to-go: the total reward from that visit until the trial
+ends. Every visit to a state in a trial gives one sample of its reward-to-go. Keep a running average per
+state. After infinitely many trials the average equals the true expected value.
+
+ Step-by-step (textbook Trial 1, γ = 1)
+ Rewards in order: six steps of −0.04, then +1 at the final step.
+ (1,1): remaining rewards = 6 × (−0.04) + 1 = 0.76.
+ (1,2) first visit: 5 × (−0.04) + 1 = 0.80. (1,2) second visit: 3 × (−0.04) + 1 = 0.88.
+ (1,3) first visit: 4 × (−0.04) + 1 = 0.84. (1,3) second visit: 2 × (−0.04) + 1 = 0.92.
+ (2,3): 1 × (−0.04) + 1 = 0.96. (3,3): 1.00.
+
+
+Now use all three trials to estimate U(1,1). Trial 1 gives 0.76. Trial 2 also reaches +1 after seven
+steps, so 0.76. Trial 3 ends in the −1 square after six steps: 5 × (−0.04) + (−1) = −1.20.
+
+ Average for (1,1) (textbook trials)
+ Samples: 0.76, 0.76, −1.20.
+ Average = (0.76 + 0.76 − 1.20) / 3 = 0.32 / 3 = about 0.107.
+ The true utility is 0.7453 (Figure 23.1b). After only 3 trials the estimate is far away, because Trial 3
+ was an unlucky slip. With thousands of trials the average approaches 0.7453.
+
+
+
+ In very simple words
+
+
+
+                                  PECST522 AI | Module 4 Detailed Edition | Page 7
+
+                                Downloaded from KTUNOTES.LIVE
+ Direct estimation is like judging a restaurant only by the average score of the meals you ate there. It
+ works, but you need many visits, and one bad day can mislead you early on.
+
+
+
+Reduction to supervised learning
+Each sample is an (input, label) pair: input = state, label = reward-to-go. So RL has been reduced to
+supervised learning, and any supervised method can be used. This looks attractive, but it hides a
+serious weakness.
+
+Weakness: it ignores the Bellman constraint
+The utilities of neighbouring states are not independent. The utility of a state is the reward plus the
+expected utility of its successors (Equation 23.2). Direct estimation does not use this link, so it
+searches a hypothesis space much larger than needed, including many functions that break the
+Bellman equation. That is why it converges very slowly.
+
+ Textbook illustration
+ In Trial 2 the agent enters (3,2) for the first time. The next step goes to (3,3), which Trial 1 showed to
+ have high utility (about 1).
+ The Bellman equation says at once: (3,2) must also be fairly good because it leads to a very good
+ state.
+ Direct estimation learns nothing about (3,2) until the whole trial finishes.
+
+
+
+2.3 Method 2: Adaptive Dynamic Programming (ADP)
+Idea
+Take advantage of the links between states. Learn the transition model, then solve the resulting
+MDP using dynamic programming. The fixed-policy Bellman equations are linear, so any linear-
+algebra routine can solve them. Alternatively use modified policy iteration: a simplified value
+iteration that starts from the previous utilities and converges quickly, because the model changes
+only slightly after one observation.
+
+Learning the model is easy
+The environment is fully observable, so after doing action a in state s we can see the resulting state
+s′. This is a supervised problem with input (s, a) and output s′. We keep a table of counts N(s′ | s, a)
+and estimate
+  P(s′ | s, a)       =    N(s′ | s, a)         /   (total number of times a was done in s)
+
+ Textbook counts from the three trials
+ Action Right in (3,3): done 4 times. Outcomes: (3,2) twice, (4,3) twice. So P((3,2)|(3,3),Right) = 2/4 =
+ 1/2 and P((4,3)|(3,3),Right) = 1/2.
+ Action Right in (1,3): Trial 1 gives (1,2) once and (2,3) once; Trial 2 gives (2,3); Trial 3 gives (2,3). So 4
+ times: (2,3) three times, (1,2) once. Therefore P((2,3)|(1,3),Right) = 3/4 and P((1,2)|(1,3),Right) = 1/4.
+
+
+
+
+                                 PECST522 AI | Module 4 Detailed Edition | Page 8
+
+                               Downloaded from KTUNOTES.LIVE
+  Why does this work?
+  With more trials the counts get closer to the true 0.8 / 0.1 / 0.1 probabilities. With only a few trials
+  the estimates are rough (for instance 3/4 and 1/4 instead of 0.8 and 0.1).
+
+
+
+Full ADP cycle on our mini world
+Take the mini world of Section A.5 (A goes to B; B reaches G with probability 0.8, stays with 0.2).
+Suppose the agent has seen state B ten times: eight times it reached G and twice it stayed.
+
+  1. Counts: N(G | B) = 8, N(B | B) = 2. Estimated model: P(G|B) = 8/10 = 0.8, P(B|B) = 0.2.
+  2. Rewards seen: B to G gives +1, B to B gives −0.04, A to B gives −0.04.
+  3. Policy evaluation (solve the Bellman equations with the estimated model): U(B) = 0.8 × 1 + 0.2
+     × (−0.04 + U(B)), so U(B) = 0.99.
+  4. Then U(A) = −0.04 + 0.99 = 0.95.
+  5. Return the action given by the fixed policy and repeat when new data arrives.
+This is the program PASSIVE-ADP-LEARNER (Figure 23.2): for each percept it initialises U of a new
+state to 0, updates counts and rewards, normalises counts into P, runs policy evaluation, and returns
+π(s′).
+
+Strengths and weaknesses
+     • In terms of how fast estimates improve per trial, ADP is limited only by how fast the model is
+       learned. So it is the standard to compare all other RL algorithms against.
+     • It is intractable for large state spaces. For backgammon it needs about 10^20 equations in
+       10^20 unknowns.
+     • Rarely visited states are learned late. In Figure 23.3, states (2,1) and (3,2) took 14 and 23 trials
+       to “discover” that they connect to the +1 exit state.
+
+2.4 Method 3: Temporal-Difference (TD) learning
+Idea
+Do not solve an MDP. Instead, after every single observed transition s to s′, adjust U(s) slightly so
+that it agrees better with U(s′). The update (Equation 23.3):
+  U^π(s)       ←      U^π(s) + α [ R(s, π(s), s′) + γ · U^π(s′) − U^π(s) ]
+
+ Part                         Name                     Meaning
+
+ U(s)                         Old estimate             What we believed about s
+
+ R + γ U(s′)                  Target                   What we now see: reward received plus the discounted
+                                                       value of where we landed
+
+ R + γ U(s′) − U(s)           TD error                 How wrong the old estimate was
+
+ α                            Learning rate            How much of the error to correct
+
+
+
+
+                                 PECST522 AI | Module 4 Detailed Edition | Page 9
+
+                                Downloaded from KTUNOTES.LIVE
+It is called temporal difference because it uses the difference between utility estimates at successive
+times. Like the weight-update rules of neural networks, the TD error is an error signal and the
+update tries to reduce it.
+
+ Textbook example, with α = 0.1 chosen by us
+ After Trial 1: U(1,3) = 0.88, U(2,3) = 0.96. In Trial 2 the transition (1,3) to (2,3) occurs with reward
+ −0.04.
+ Target = −0.04 + 0.96 = 0.92. TD error = 0.92 − 0.88 = 0.04.
+ New U(1,3) = 0.88 + 0.1 × 0.04 = 0.884.
+
+
+
+Full TD trace on our mini world (information flows backwards)
+Start with U(A) = U(B) = 0 and U(G) = 0. Use α = 0.5 and γ = 1. Assume every trial is A to B (reward
+−0.04) then B to G (reward +1).
+
+ Trial      Update at A to B                       Update at B to G                   U(A)          U(B)
+
+ 1          −0.04 + 0 − 0 = −0.04, times 0.5 =     1 + 0 − 0 = 1, times 0.5 = 0.5     −0.02         0.50
+            −0.02
+
+ 2          −0.04 + 0.50 − (−0.02) = 0.48, times   1 − 0.50 = 0.5, times 0.5 = 0.25   0.22          0.75
+            0.5 = 0.24
+
+ 3          −0.04 + 0.75 − 0.22 = 0.49, times      1 − 0.75 = 0.25, times 0.5 =       0.465         0.875
+            0.5 = 0.245                            0.125
+
+
+Each new value is the old value plus the update. The values slowly move towards the true values
+U(B) about 1 and U(A) about 0.96. Notice that A learned about the goal only after B had learned it.
+Good news travels backwards, one step per trial.
+
+How the learning rate should behave
+If α is a fixed number, U(s) keeps fluctuating. If α decreases as the number of visits n to the state
+increases, then U(s) converges to the true value. The book (Figure 23.5) uses α(n) = 60 / (59 + n):
+
+ Visits n                         1                    10                   100               500
+
+ α(n) = 60/(59+n)                 1.000                0.870                0.377             0.107
+
+
+
+ In very simple words
+ Early on you are unsure, so every new experience changes your opinion a lot (α large). Later you are
+ confident, so one more experience changes your opinion only a little (α small).
+
+
+
+ Remember for exam
+ TD does NOT need a transition model. The environment itself supplies the link between neighbouring
+ states through observed transitions.
+
+
+
+
+                                  PECST522 AI | Module 4 Detailed Edition | Page 10
+
+                                 Downloaded from KTUNOTES.LIVE
+A subtle point the book raises
+TD uses only the observed successor s′, whereas the Bellman equation involves all possible
+successors. Does a rare transition cause a wrong big change? No. A rare transition happens rarely, so
+on average each successor affects U(s) in proportion to its probability. U(s) may keep wobbling, but
+its average converges to the right value, and with a decreasing α the value itself converges.
+
+2.5 ADP versus TD
+ Point                      Direct estimation           ADP                          TD
+
+ Model needed?              No                          Yes (learned)                No
+
+ Uses Bellman links?        No                          Yes, completely              Yes, one observed
+                                                                                     successor at a time
+
+ Adjustments per            None until trial ends       As many as needed to         Exactly one
+ observation                                            restore consistency
+
+ Learning speed (trials)    Very slow                   Fastest                      Slower, more variation
+
+ Computation                Low                         High                         Low
+
+ Large state space          Slow                        Intractable                  Practical
+
+
+The textbook's verdict: TD is a crude but efficient first approximation to ADP. Compare Figure
+23.3(a), where 100 trials are enough for ADP, with Figure 23.5(a), where TD needs a run of 500 trials
+and still shows large fluctuations.
+
+Closing the gap between TD and ADP
+   • Pseudoexperience. Each adjustment of ADP can be viewed as TD applied to an imagined
+     transition generated from the current model. A TD agent can therefore also imagine many
+     transitions that “might happen” according to its model and learn from them. Its estimates
+     then approach ADP's, at the cost of more computation.
+   • Prioritized sweeping. Even value iteration is impossible with, say, 10^100 states. But most of
+     the adjustments are tiny. So we limit the number of updates after each observation and
+     perform first those for states whose likely successors have just changed a lot. The result learns
+     about as fast as ADP in terms of trials but needs orders of magnitude less computation.
+   • Early in learning the model is far from correct, so it is pointless to calculate an exact utility
+     function for it. Approximate ADP can use a minimum adjustment size that shrinks as the model
+     improves.
+
+
+3. Active Reinforcement Learning
+
+3.1 From passive to active
+An active agent chooses its own actions. Take the ADP agent and ask what must change:
+
+  1. It must learn a complete model P(s′|s,a) for all actions, not only for those in a fixed policy.
+
+
+
+
+                                 PECST522 AI | Module 4 Detailed Edition | Page 11
+
+                              Downloaded from KTUNOTES.LIVE
+  2. The utilities it needs are those of the optimal policy, which obey Equation 23.4: U(s) = max
+     over a of Σ P(s′|s,a) [R(s,a,s′) + γ U(s′)]. Solve by value iteration or policy iteration.
+  3. At each step it must decide what to do. After solving, it can pick the action by one-step look-
+     ahead, or follow the optimal policy if it used policy iteration. But should it?
+
+3.2 Exploration
+The greedy agent fails (textbook experiment)
+A greedy agent always executes the action that looks best under its current learned model. In the
+experiment of Figure 23.6:
+
+   • In Trial 3 it found a path to +1 along the lower route via (2,1), (3,1), (3,2), (3,3).
+   • After some small variations, from Trial 8 onwards it used that route forever.
+   • It never learned the utilities of the other states and never found the better route via (1,2),
+     (1,3), (2,3).
+   • Final result: a suboptimal policy with a loss of 0.235 at (1,1). Sometimes greed pays off, but
+     often it does not.
+
+ Why does this work?
+ What is best in the learned model need not be best in the real world, because the learned model is
+ not the true environment. The agent cannot compute what is best for the true environment because
+ it does not know it. Also, actions give information, not only reward: each action reveals what lies
+ beyond it.
+
+
+
+Exploitation versus exploration
+                           Exploitation                                Exploration
+
+ What the agent does       Uses the best action known now              Tries less-known actions
+
+ Gain                      Maximum short-term reward                   Information that may give higher
+                                                                       rewards later
+
+ Risk                      Gets stuck with a mediocre choice           Wastes time or meets danger
+
+ Everyday example          Eating at your usual restaurant             Trying a new restaurant
+
+
+This trade-off is the same as in bandit problems (Section 16.3 of the book). It is hard to solve exactly,
+but there are good practical schemes.
+
+GLIE: Greedy in the Limit of Infinite Exploration
+A good scheme should not be greedy at once, but must become greedy in the limit. A GLIE scheme
+must try every action in every state an unbounded number of times, so there is no finite chance
+that an optimal action is missed forever. Then an ADP agent will eventually learn the true model and
+can exploit.
+
+Simplest GLIE scheme: at time step t choose a random action with probability 1/t; otherwise follow
+the greedy policy.
+
+
+                               PECST522 AI | Module 4 Detailed Edition | Page 12
+
+                               Downloaded from KTUNOTES.LIVE
+ Time step t                           1                      10                 100             1000
+
+ Probability of random action 1/t      1 (always random)      0.1                0.01            0.001
+
+
+It converges to the optimal policy but can be slow. A better scheme gives extra weight to actions
+tried only a few times and avoids actions believed to have low utility.
+
+Optimistic estimates and the exploration function
+Make the agent behave at first as if wonderful rewards are scattered everywhere (an optimistic
+prior). Let U⁺(s) be the optimistic utility estimate and N(s,a) the number of times a was tried in s.
+Rewrite the update (Equation 23.5):
+  U⁺(s) ← max over a           f ( Σ P(s′|s,a) [ R(s,a,s′) + γ U⁺(s′) ] ,                       N(s,a) )
+
+The exploration function f(u, n) decides how greed (liking a high utility u) trades off against curiosity
+(liking actions with a low count n). It must increase with u and decrease with n. The book's simple
+choice:
+  f(u, n) = R⁺          if n < N_e
+  f(u, n) = u           otherwise
+
+R⁺ is an optimistic guess of the best possible reward in any state, and N_e is a fixed number. The
+effect: every state-action pair is tried at least N_e times.
+
+  Example (our example), R⁺ = 2 and N_e = 5
+  Action X in some state has been tried 3 times and its real estimated utility is u = 0.3.
+  Since n = 3 < 5, f = R⁺ = 2. The agent sees action X as very attractive and tries it again.
+  After X has been tried 5 times, f = u = 0.3. Now X is judged by its true estimated value.
+
+
+
+  Why does this work?
+  Why U⁺ and not U on the right-hand side? States near the start are tried many times. If we used the
+  pessimistic U there, the agent would soon lose interest in going further. With U⁺ the attraction of
+  unexplored areas is passed back from the edge of the unexplored region, so the agent is drawn
+  towards actions that lead to unexplored regions, not merely towards actions that are themselves
+  unfamiliar.
+
+
+Result (Figure 23.7, R⁺ = 2, N_e = 5): the policy loss falls to nearly zero after about 18 trials, unlike
+the greedy agent. The RMS error of the utilities stays larger, because the agent stops exploring the
+unrewarding parts of the world. That is sensible: “there is not much point in learning about the best
+radio station to listen to while falling off a cliff.”
+
+  Remember for exam
+  Greedy agent: can get stuck. GLIE: tries everything infinitely often yet becomes greedy in the limit.
+  Exploration function f(u,n): increasing in u, decreasing in n; the simple version is R⁺ until n reaches
+  N_e.
+
+
+
+
+                                 PECST522 AI | Module 4 Detailed Edition | Page 13
+
+                                Downloaded from KTUNOTES.LIVE
+3.3 Safe exploration
+Until now bad outcomes only teach the agent something. Losing a chess game costs only pride. In a
+car simulator a crash just means pressing reset. The real world is less forgiving. Actions can be
+irreversible, and in the worst case the agent enters an absorbing state where no action has any
+effect and no reward arrives. (The book jokes that a baby sunfish has a survival chance of about
+0.00000001.)
+
+A real self-driving agent must avoid (1) states with large negative rewards (a serious crash), (2) states
+with no escape (a deep ditch), and (3) states that permanently lower future rewards (a damaged
+engine).
+
+An agent can land in a bad state either because its model is unknown and it chose to explore in a
+bad direction, or because its model is incorrect. The estimated model from maximum-likelihood
+estimation is treated as if it were correct, which is dangerous. Example: a taxi agent ignores a red
+light once or twice with no ill effects, and then forms a policy to ignore all red lights.
+
+A better idea is a policy that works reasonably for the whole range of models that could be true.
+Three approaches:
+
+Approach 1: Bayesian reinforcement learning
+Start with a prior probability P(h) for each hypothesis h about the true model. After observations e,
+Bayes' rule gives the posterior P(h|e). The best policy maximises the expected utility over all
+hypotheses:
+  π* = argmax over π          Σ over h       P(h | e) · U_h^π
+
+If the agent will keep learning in future, the problem becomes an exploration POMDP whose belief
+states are distributions over models. In principle it can be solved before the agent enters the world,
+but this is usually wildly intractable. It is still useful as a theoretical foundation. Note that even a
+perfect Bayesian can die: unless the prior hints at danger, nothing stops it from an exploratory step
+into an absorbing state (the book cites that human infants do not actually have an innate fear of
+heights).
+
+Approach 2: Robust control
+Allow a set H of possible models without probabilities. Choose the policy with the best outcome in
+the worst case:
+  π* = argmax over π           min over h in H            U_h^π
+
+Often H is the set of models whose P(h|e) exceeds a threshold, so Bayesian and robust approaches
+are related. It can be seen as a game against an adversary who chooses the worst result for every
+action; the solution is the minimax strategy. The logical wumpus agent of Chapter 7 is of this type: it
+never enters a square that could possibly hold a pit or wumpus. The downside is excessive caution: a
+car that assumes every other driver wants to crash into it never leaves the garage.
+
+  Numerical comparison (our example)
+
+
+
+
+                                PECST522 AI | Module 4 Detailed Edition | Page 14
+
+                               Downloaded from KTUNOTES.LIVE
+ Two policies: “ignore red light” and “obey”. Two possible worlds: h1 (ignoring is harmless) and h2
+ (ignoring causes accidents).
+ Utilities: ignore gives +10 in h1 and −100 in h2. Obey gives +5 in both.
+ Bayesian with P(h1) = 0.1, P(h2) = 0.9: ignore = 0.1 × 10 + 0.9 × (−100) = −89. Obey = 5. Choose obey.
+ Robust: ignore has worst case −100, obey has worst case 5. Choose obey.
+ If the agent were fully confident of h1 (the ML estimate after a lucky history) it would choose ignore
+ (10 versus 5). The safe approaches protect against such overconfidence.
+
+
+
+Approach 3: Use human knowledge
+   • Record actions of an experienced teacher so that the system behaves reasonably from the
+     start and improves from there.
+   • A human writes constraints and a program outside the learner enforces them. Example: for an
+     autonomous helicopter a partial policy takes over control when the helicopter enters a state
+     from which any further unsafe action leads to an irrecoverable state. In all other states the
+     learner is free to do as it pleases.
+
+3.4 Active TD agent and Q-learning
+An active TD agent that still uses U(s) must also learn a transition model (to choose actions by one-
+step look-ahead). The TD update rule is unchanged, and it converges to the same values as ADP in
+the limit. The more popular alternative is Q-learning, which avoids the model altogether.
+
+What is Q?
+Q(s, a) is the expected total discounted reward if the agent takes action a in state s and acts
+optimally afterwards. If we know Q we can act optimally by choosing argmax over a of Q(s, a), with
+no look-ahead and no model.
+
+ In very simple words
+ U(s) answers “how good is it to be here?”. Q(s,a) answers “how good is it to do this particular action
+ here?”. To decide, the second is more useful, because it directly compares actions.
+
+
+Bellman equation for Q (Equation 23.6) and the Q-learning update (Equation 23.7):
+  Q(s,a) = Σ P(s′|s,a) [ R(s,a,s′) + γ · max over a′ Q(s′,a′) ]
+
+  Q(s,a) ← Q(s,a) + α [ R(s,a,s′) + γ · max over a′ Q(s′,a′) − Q(s,a) ]
+
+The update is applied each time action a in state s leads to s′. What it does not contain is the
+transition model P(s′|s,a). That is why Q-learning is model-free, both in learning and in action
+selection.
+
+Worked trace: a corridor (our example)
+States S1, S2, S3 in a row, then a goal G. Actions: Right (towards G) and Left. Only the move S3 to G
+gives reward +1; everything else gives 0. Use γ = 0.9, α = 0.5, all Q-values start at 0. Assume the
+agent always chooses Right (to keep the trace short). G is terminal, so Q(G, ·) = 0.
+
+
+                              PECST522 AI | Module 4 Detailed Edition | Page 15
+
+                              Downloaded from KTUNOTES.LIVE
+ Episode       Step            Calculation                                            New Q
+
+ 1             S1 to S2        0 + 0.5 × (0 + 0.9 × 0 − 0) = 0                        Q(S1,R) = 0
+
+ 1             S2 to S3        0 + 0.5 × (0 + 0 − 0) = 0                              Q(S2,R) = 0
+
+ 1             S3 to G         0 + 0.5 × (1 + 0 − 0) = 0.5                            Q(S3,R) = 0.5
+
+ 2             S1 to S2        0 + 0.5 × (0 + 0.9 × 0 − 0) = 0                        Q(S1,R) = 0
+
+ 2             S2 to S3        0 + 0.5 × (0 + 0.9 × 0.5 − 0) = 0.225                  Q(S2,R) = 0.225
+
+ 2             S3 to G         0.5 + 0.5 × (1 − 0.5) = 0.75                           Q(S3,R) = 0.75
+
+ 3             S1 to S2        0 + 0.5 × (0 + 0.9 × 0.225 − 0) = 0.10125              Q(S1,R) = 0.10125
+
+ 3             S2 to S3        0.225 + 0.5 × (0.9 × 0.75 − 0.225) = 0.45              Q(S2,R) = 0.45
+
+ 3             S3 to G         0.75 + 0.5 × (1 − 0.75) = 0.875                        Q(S3,R) = 0.875
+
+
+The true values are Q(S3,R) = 1, Q(S2,R) = 0.9, Q(S1,R) = 0.81. The estimates are climbing towards
+them. Again the reward information moves backwards from the goal, one state per episode.
+
+Q-LEARNING-AGENT (Figure 23.8) keeps a Q table and a count table N_sa, and uses the same
+exploration function f as the exploratory ADP agent, choosing the next action as argmax over a′ of
+f(Q[s′,a′], N_sa[s′,a′]). If a simpler exploration is used (random actions with a decreasing fraction) the
+counts are not needed.
+
+     • Advantage: model-free, so it can be applied to very complex domains where no model can be
+       provided or learned.
+     • Limitation: it cannot look into the future. It may struggle when rewards are sparse and long
+       action sequences are required.
+     • Learns more slowly than ADP, because the local updates do not enforce consistency between
+       all Q-values through a model.
+
+SARSA
+SARSA stands for State, Action, Reward, State, Action. It uses the quintuple (s, a, r, s′, a′), where a′ is
+the action actually taken in s′:
+  Q(s,a) ← Q(s,a) + α [ R(s,a,s′) + γ · Q(s′,a′) − Q(s,a) ]                                   (Equation
+  23.8)
+
+ Numerical difference (our example)
+ Q(s,a) = 0, R = 0, γ = 1, α = 0.5. In s′ the Q-values are: best action Q = 1.0, a worse action Q = −2.
+ Because of exploration the agent actually takes the worse action a′.
+ Q-learning target = R + γ max Q(s′,·) = 0 + 1.0 = 1.0. New Q(s,a) = 0 + 0.5 × (1.0 − 0) = 0.5.
+ SARSA target = R + γ Q(s′,a′) = 0 + (−2) = −2. New Q(s,a) = 0 + 0.5 × (−2 − 0) = −1.
+ So SARSA penalises the action because it led to a bad exploratory step, while Q-learning does not.
+
+
+
+ Point                     Q-learning                                  SARSA
+
+ Update uses               Best action in s′                           Action actually taken in s′
+
+
+                               PECST522 AI | Module 4 Detailed Edition | Page 16
+
+                               Downloaded from KTUNOTES.LIVE
+ Point                    Q-learning                                   SARSA
+
+ Policy type              Off-policy                                   On-policy
+
+ Question it answers      What would this action be worth if           What is this action worth if I keep
+                          from now on I switched to the best           following my current policy?
+                          policy?
+
+ Effect of bad            Ignored                                      Penalised
+ exploration
+
+ Flexibility              Learns well under many exploration           Suited when other agents or programs
+                          policies                                     partly control the policy
+
+ When agent is fully      Same as SARSA                                Same as Q-learning
+ greedy
+
+
+
+ In very simple words
+ Extra picture (standard illustration, not from this chapter). A robot walks next to a cliff and sometimes
+ slips because it explores randomly. Q-learning learns the shortest path right along the edge, because
+ it assumes it will behave perfectly later. SARSA knows it sometimes slips, so it learns a safer path a
+ little away from the edge.
+
+
+
+ Remember for exam
+ Both Q-learning and SARSA learn the optimal policy for the 4×3 world, but much slower than ADP. Q-
+ learning = off-policy (max). SARSA = on-policy (action taken).
+
+
+
+
+4. Generalization in Reinforcement Learning
+
+4.1 Why tables fail
+So far U and Q were stored in a table with one entry per state (or state-action pair). Tables work for
+up to about 10^6 states, enough for toy grids. Backgammon, simpler than most real problems, has
+about 10^20 states. Convergence would take far too long, and we cannot visit all states.
+
+4.2 Function approximation
+Chapter 6 introduced the evaluation function: a compact measure of how good a position is. In RL
+language it is an approximate utility function. Function approximation is the process of building such
+a compact approximation of the true U or Q. A common form is a weighted linear combination of
+features:
+  Û_θ(s) = θ1 f1(s) + θ2 f2(s) + ... + θn fn(s)
+
+   • f1, ..., fn are the features: numbers computed from the state (for example, material count in a
+     board game).
+   • θ1, ..., θn are the parameters (weights) that the RL algorithm learns. Instead of 10^20 table
+     entries we learn only about 20 numbers.
+
+
+
+                               PECST522 AI | Module 4 Detailed Edition | Page 17
+
+                              Downloaded from KTUNOTES.LIVE
+   • It also gives inductive generalization: the agent can generalise from visited states to states
+     never visited. Tesauro (1992) built a backgammon program at human champion level even
+     though it explored only about a trillionth of the state space.
+   • Search can be combined with it: with look-ahead search, a much simpler approximator
+     learnable from far fewer experiences is enough.
+
+ In very simple words
+ Instead of memorising the price of every house in a city (table), you learn a formula using floor area,
+ number of rooms and location (features and weights). Now you can price a house you have never
+ seen.
+
+
+
+4.3 Approximating direct utility estimation: the delta rule
+In the 4×3 world let the features be the coordinates (Equation 23.9):
+  Û_θ(x, y) = θ0 + θ1 x + θ2 y
+
+If θ = (0.5, 0.2, 0.1) then Û(1,1) = 0.5 + 0.2 × 1 + 0.1 × 1 = 0.8. Using trials as before, we get samples
+of reward-to-go and could fit the best line by ordinary linear regression. But for RL it is better to use
+an online algorithm that updates after each trial.
+
+Derivation in plain steps
+  1. Let u_j(s) be the observed total reward from state s onwards in trial j.
+  2. Error: E_j(s) = ( Û_θ(s) − u_j(s) )² / 2. It is half the squared difference between prediction and
+     observation.
+  3. To reduce the error, move each parameter against the slope of the error: θ_i ← θ_i − α ×
+     ∂E_j/∂θ_i.
+  4. Computing the derivative gives the Widrow–Hoff rule (delta rule) (Equation 23.10): θ_i ← θ_i
+     + α [ u_j(s) − Û_θ(s) ] × ∂Û_θ(s)/∂θ_i.
+For the linear function the derivatives are 1, x and y, so:
+  θ0 ← θ0 + α [ u − Û ]
+  θ1 ← θ1 + α [ u − Û ] · x
+  θ2 ← θ2 + α [ u − Û ] · y
+
+ In very simple words
+ Imagine a ball in a bowl. The error is the height. Gradient descent means: look at which direction is
+ downhill and take a small step that way. α is the step size.
+
+
+
+ Textbook numbers with α = 0.1 chosen by us
+ Û(1,1) = 0.8 but the trial observed u(1,1) = 0.4.
+ Error term: u − Û = 0.4 − 0.8 = −0.4. Times α gives −0.04.
+ θ0 = 0.5 − 0.04 × 1 = 0.46. θ1 = 0.2 − 0.04 × x = 0.2 − 0.04 × 1 = 0.16. θ2 = 0.1 − 0.04 × y = 0.1 − 0.04
+ × 1 = 0.06.
+ New Û(1,1) = 0.46 + 0.16 + 0.06 = 0.68. Closer to 0.4.
+
+
+
+                               PECST522 AI | Module 4 Detailed Edition | Page 18
+
+                               Downloaded from KTUNOTES.LIVE
+ Check another square: before, Û(3,3) = 0.5 + 0.6 + 0.3 = 1.4; after, 0.46 + 0.48 + 0.18 = 1.12. It
+ changed too!
+
+
+The last line is the whole point: changing the parameters changes Û for every other state. That is
+what generalization means. The agent learns faster if the hypothesis space is not too large and
+contains a function that fits the truth reasonably well.
+
+The features must suit the problem
+In a 10×10 world with +1 at (10,10) the true utility is a smooth, almost linear diagonal slope, so the
+linear function works. If +1 is placed at (5,5), the true utility is like a pyramid and the linear function
+fails miserably. The remedy: the function need only be linear in the features, and a feature may
+itself be non-linear. Add the distance to the goal:
+  f3(x, y) = sqrt( (x − x_g)² + (y − y_g)² )
+
+ Example (our example)
+ Goal at (x_g, y_g) = (5,5). For the square (1,1): f3 = sqrt(16 + 16) = sqrt(32) = 5.66. For the goal square
+ itself f3 = 0.
+ A negative weight on f3 makes utility highest at the goal and smaller farther away, which is exactly a
+ pyramid shape.
+
+
+
+4.4 Approximating TD and Q-learning
+Apply the same trick to temporal-difference learning: adjust the parameters to reduce the temporal
+difference between successive states (Equations 23.11 and 23.12):
+  θ_i ← θ_i + α [ R(s,a,s′) + γ Û_θ(s′) − Û_θ(s) ] · ∂Û_θ(s)/∂θ_i
+  θ_i ← θ_i + α [ R(s,a,s′) + γ max ̂
+                                    Q_θ(s′,a′) − ̂
+                                                 Q_θ(s,a) ] · ∂Q
+                                                               ̂_θ(s,a)/∂θ_i
+   • For passive TD with a function that is linear in the features, the update converges to the
+     closest possible approximation of the true function.
+   • For active learning and non-linear functions such as neural networks, “nearly all bets are off”:
+     in some very simple cases the parameters can go off to infinity even though good solutions
+     exist. More sophisticated algorithms exist, but RL with general function approximators is still
+     “a delicate art”.
+
+Catastrophic forgetting, step by step
+  1. A simulated car is trained to stay on the road. Crossing the road edge gets a high negative
+     reward.
+  2. The features include quadratic functions of the position on the road, so the car can learn that
+     the middle is better than the edge.
+  3. The car learns very well and drives perfectly down the middle for a long time.
+  4. Because it never visits the edge any more, the learned function becomes flat in the central
+     region. The quadratic features get zero weight.
+
+
+
+                               PECST522 AI | Module 4 Detailed Edition | Page 19
+
+                               Downloaded from KTUNOTES.LIVE
+  5. Now any small non-zero weight on the linear features makes the car slide towards one side,
+     and it crashes. It has forgotten that the edge is dangerous.
+Remedy: experience replay. Keep trajectories from the entire learning process (including the early
+crashes) and replay them regularly, so the value function stays accurate for parts of the state space
+that the agent no longer visits.
+
+ In very simple words
+ A student who studies only Chapter 5 for a week may forget Chapter 1. Revising old chapters from
+ time to time (replay) prevents this.
+
+
+
+Function approximation for models
+In an observable environment, learning a transition model is a supervised problem because the next
+percept is the label. Any supervised method can be used, with the change that we predict a whole
+state description. With a learned model the agent can look ahead and carry out internal simulations
+rather than rely on slow and expensive real experience. In partially observable environments the
+problem is much harder: one can fix the structure of a dynamic Bayesian network and use EM for the
+parameters, or use deep recurrent networks, which have sometimes been successful at inventing
+hidden structure.
+
+4.5 Deep reinforcement learning
+There are two reasons to go beyond linear approximators: (1) there may be no good linear function
+of the available features; (2) we may not be able to invent the right features, especially in new
+domains. Today deep neural networks are very popular in this role and work even when the input is
+a raw image with no human-designed features. The network discovers useful features itself. A
+system that uses a deep network as its function approximator is a deep reinforcement learning
+system.
+
+   • The function is still Û_θ or Q̂ _θ, but θ now contains all the weights of all layers.
+   • The gradients needed in Equations 23.11 and 23.12 are the same as in supervised learning and
+     are computed by back-propagation (Section 22.4).
+   • Success: expert-level Atari games, beating the human Go champion, complex robot tasks.
+   • Obstacles: good performance is often hard to obtain, and the trained system may behave very
+     unpredictably if the environment differs even a little from training. It is rarely used in
+     commercial settings, but it is a very active research area.
+
+4.6 Reward shaping
+With sparse rewards, many primitive actions are needed before any non-zero reward. A soccer robot
+may send 100,000 motor commands before it concedes a goal, and now it must find which
+commands were wrong. This is the credit assignment problem.
+
+
+
+
+                               PECST522 AI | Module 4 Detailed Edition | Page 20
+
+                              Downloaded from KTUNOTES.LIVE
+Reward shaping (a method from animal training) adds extra rewards, called pseudorewards, for
+making progress: touching the ball, moving it towards the goal. It can speed up learning enormously
+and is simple to provide.
+
+ Common mistake
+ Risk: the agent may learn to maximise the pseudorewards instead of the real reward. In the book's
+ example, standing next to the ball and “vibrating” gives many ball contacts, so the robot may do
+ exactly that.
+
+
+The safe method (Chapter 16) uses a potential function Φ(s):
+  R′(s,a,s′) = R(s,a,s′) + γ Φ(s′) − Φ(s)
+This changes the rewards without changing the optimal policy. Φ can express sub-goals or distance
+to the goal.
+
+ Example (our example), γ = 1
+ Let Φ(s) = −(distance to goal). A step that reduces the distance from 3 to 2: Φ(s) = −3, Φ(s′) = −2,
+ bonus = Φ(s′) − Φ(s) = +1.
+ A step that increases the distance from 2 to 3 gives bonus −1.
+ Over a whole path the bonuses add up to Φ(end) − Φ(start), which does not depend on the route
+ taken. So no path is made better or worse than another in a way that changes which policy is best,
+ but the agent gets early guidance at every step.
+
+
+In the soccer example Φ could add a bonus when the team has possession and another for reducing
+the ball's distance from the opponents' goal. Learning is faster, but the robot can still learn to pass
+back to its goalkeeper when in danger.
+
+4.7 Hierarchical reinforcement learning (HRL)
+Another way to handle very long action sequences is to break them into smaller pieces, break those
+into smaller pieces, and so on until the sequences are short enough for easy learning. This has much
+in common with HTN planning (Chapter 11).
+
+ Soccer example
+ Score a goal = get possession, pass to a teammate, receive the ball, dribble towards the goal, shoot.
+ Each of these splits further, for example “shoot” becomes a set of lower-level motor behaviours.
+ Each high-level action may have many low-level implementations (several ways to win possession,
+ several teammates to pass to).
+
+
+
+Partial programs
+An HRL agent starts with a partial program: the outline of a hierarchical behaviour, written in a
+programming language extended with the choose primitive for choices that must be filled in by
+learning. Ordinary RL is a special case with the trivial program:
+  while true do
+
+
+                               PECST522 AI | Module 4 Detailed Edition | Page 21
+
+                              Downloaded from KTUNOTES.LIVE
+       choose( A(s) )
+
+Learning converts the partial program into a complete program by learning how each choice should
+be made (for instance by associating a Q-function with each choice and picking the highest). The
+textbook example is keepaway, a simplified soccer game on the RoboCup 2D simulator: three
+“keepers” try to keep the ball by dribbling and passing, while two “takers” try to intercept or tackle.
+The partial program for a keeper is:
+  while not IS-TERMINAL(s) do
+      if BALL-IN-MY-POSSESSION(s) then choose({PASS, HOLD, DRIBBLE})
+      else choose({STAY, MOVE, INTERCEPT-BALL})
+
+  PASS = choose({ PASS-TO(choose(TEAMMATES(s))), return })
+
+A human, even one with little soccer expertise, can easily write this high-level advice. But no human
+could easily write the rules for the exact speed and direction of a kick. The partial program provides
+the know-how structure, and learning fills in the details.
+
+Joint state space and choice states
+   • A joint state is (s, m): the physical state s of the world plus the machine state m, the internal
+     state of the agent program (program counters of subroutines, argument values, variable
+     values).
+   • A choice state is a joint state where the program is at a choice point. Between two choice
+     states everything is preordained: no decisions are made.
+   • The HRL agent solves an MDP whose states are choice states, whose actions are the choices
+     allowed by the partial program, whose reward is the expected sum of rewards between choice
+     states, and whose transition model uses the physical model for physical actions and
+     deterministic program rules for computational steps.
+   • Because several physical actions can occur between choice states, it is technically a semi-
+     Markov decision process.
+Why this is powerful: (1) In keepaway an HRL agent learned a policy that keeps possession forever
+against the standard taker policy, compared with the earlier record of about 10 seconds. (2) Lower-
+level skills are not fixed subroutines; they behave differently depending on where they are called. (3)
+Shaping can use internal constructs. For example, a shaping reward for PASS-TO can depend on the
+intended recipient and the opponents' distance to the recipient, but the recipient is not part of the
+physical state of the world, so standard RL could not even express this advice.
+
+Additive decomposition of utility
+ Example
+ Ten time steps with rewards r1, ..., r10. For the first five the agent does PASS-TO(Ali) and for the last
+ five it does MOVE-INTO-SPACE.
+ Utility = (r1 + ... + r5) + (r6 + ... + r10).
+ The first term depends only on whether the ball reaches Ali with enough time and space. The second
+ depends only on whether the agent reaches a good receiving position.
+ So the overall utility splits into smaller terms, each depending on only a few variables, and learning is
+ much faster than for one big function of all variables.
+
+
+                               PECST522 AI | Module 4 Detailed Edition | Page 22
+
+                              Downloaded from KTUNOTES.LIVE
+ Remember for exam
+ Tools for generalization: function approximation (linear or deep), reward shaping (pseudorewards,
+ potential function), hierarchical RL (partial programs, choice states). Known problems: divergence,
+ catastrophic forgetting (experience replay), credit assignment.
+
+
+
+
+5. Policy Search
+
+5.1 The simple idea
+Policy search is in some ways the simplest method: keep twiddling the policy as long as its
+performance improves, then stop. We do not first learn utilities. We represent the policy with a
+small number of parameters θ and adjust θ directly.
+
+One way is to represent the policy by a set of parameterised Q-functions, one per action, and take
+the action with the highest value (Equation 23.13):
+  π(s) = argmax over a           ̂
+                                 Q_θ(s, a)
+
+Each Q̂ can be linear or a deep neural network.
+
+Policy search is not Q-learning
+Q-learning with function approximation tries to find θ such that Q̂ _θ is close to the optimal Q*.
+Policy search tries to find θ that gives good performance. The two answers may differ greatly.
+
+ Textbook example
+ Take Q̂ _θ(s,a) = Q*(s,a) / 100. It is nowhere near Q*, but it ranks actions in exactly the same order, so
+ the policy is optimal.
+ Another case: if π(s) is found by depth-10 look-ahead search with an approximate utility Û_θ, a θ that
+ plays well can be far from making Û_θ resemble the true utility.
+
+
+
+5.2 Stochastic policy and softmax
+A policy of the argmax form has a problem when actions are discrete: it is discontinuous in θ. A tiny
+change in θ can flip the chosen action, so the value of the policy can jump, and gradient-based
+search becomes difficult.
+
+ Why the jump happens (our example)
+ Two actions with Q̂ (s,a1) = θ and Q̂ (s,a2) = 1.
+ If θ = 0.99 the policy picks a2. If θ = 1.01 it picks a1. A change of 0.02 in θ flips the policy completely.
+
+
+The remedy is a stochastic policy π_θ(s,a) that gives the probability of choosing action a in state s.
+The popular representation is the softmax (Equation 23.14):
+  π_θ(s,a) = e^( β ̂
+                   Q_θ(s,a) )              /    Σ over a′ of         e^( β ̂
+                                                                           Q_θ(s,a′) )
+
+
+
+                                PECST522 AI | Module 4 Detailed Edition | Page 23
+
+                               Downloaded from KTUNOTES.LIVE
+The parameter β > 0 sets the “softness”. For large β compared to the gaps between Q-values,
+softmax approaches a hard max. For β near 0 it approaches a uniform random choice. For every
+finite β it is differentiable in θ, so the policy value is also differentiable.
+
+  Softmax numbers (our example): three actions with Q = 1, 2, 3
+  β = 0: each action has probability 1/3 = 0.333 (purely random).
+  β = 1: e^1 = 2.718, e^2 = 7.389, e^3 = 20.086, total 30.193. Probabilities: 0.090, 0.245, 0.665.
+  β = 5: e^5 = 148.4, e^10 = 22026, e^15 = 3269017, total about 3291192. Probabilities: 0.00005,
+  0.0067, 0.9933 (almost always the best action).
+
+
+
+5.3 Improving the policy
+Let ρ(θ) be the policy value: the expected reward-to-go when π_θ is executed.
+
+ Case                                What to do                                      Problem
+
+ Deterministic policy,               Follow the policy gradient ∇_θ ρ(θ) (a          Needs ρ to be differentiable
+ deterministic environment, ρ(θ)     standard optimisation problem, Chapter
+ in closed form                      4)
+
+ Deterministic, but ρ(θ)             Run the policy, measure reward, do hill         Converges to a local
+ unavailable in closed form          climbing: try small changes in each             optimum only
+                                     parameter and keep the improvements
+
+ Nondeterministic environment        Compare ρ(θ) and ρ(θ + Δθ) over many            Total reward per trial varies
+ or policy                           trials                                          widely. A few trials give
+                                                                                     unreliable estimates. Many
+                                                                                     trials may be expensive,
+                                                                                     slow or dangerous.
+
+
+
+REINFORCE (Williams, 1992)
+For a stochastic policy π_θ(s,a) we can get an unbiased estimate of the gradient directly from trials
+run at θ. Take the simple episodic case first, in which every action a gets reward R(s0,a,s0) and the
+environment restarts at s0. The policy value is then the expected reward, and by a simple trick the
+sum can be turned into an average over samples:
+
+  ∇_θ ρ(θ) = Σ over a R(s0,a,s0) ∇_θ π_θ(s0,a)
+            = Σ over a π_θ(s0,a) · [ R(s0,a,s0) ∇_θ π_θ(s0,a) / π_θ(s0,a) ]
+            ≈ (1/N) Σ over j=1..N R(s0,a_j,s0) ∇_θ π_θ(s0,a_j) /
+  π_θ(s0,a_j)
+Here N is the number of trials and a_j the action taken in the j-th trial. For the general sequential
+case:
+
+  ∇_θ ρ(θ) ≈ (1/N) Σ over j=1..N                 u_j(s) ∇_θ π_θ(s,a_j) / π_θ(s,a_j)                         for
+  each state s visited
+
+u_j(s) is the total reward from s onwards in trial j. This algorithm is REINFORCE.
+
+  In very simple words
+
+
+
+
+                                 PECST522 AI | Module 4 Detailed Edition | Page 24
+
+                                Downloaded from KTUNOTES.LIVE
+ In plain words: after each trial, look at the actions you took. If the reward after an action was high,
+ make that action more probable. If it was low, make it less probable. The factor ∇π/π tells in which
+ direction in θ-space the probability of that action increases. Repeat many times.
+
+
+REINFORCE is usually much more effective than hill climbing with many trials at each θ, but is still
+slower than necessary.
+
+Correlated sampling and PEGASUS
+Task: find which of two blackjack policies is better. Their true net returns per hand might be −0.21%
+and +0.06%, a tiny difference. If each plays against the dealer on different random hands, luck
+dominates, and you would need several million hands.
+
+ The better way
+ Generate a fixed set of hands in advance and let both policies play the same hands.
+ Now differences due to the cards received disappear, and only a few thousand hands are needed to
+ tell which policy is better.
+ In general: whenever the simulator can repeat the same sequence of random numbers, evaluate
+ every candidate policy using the same random sequences. This is correlated sampling.
+
+
+This is used in the PEGASUS algorithm (Ng and Jordan, 2000), one of the first to achieve completely
+stable autonomous helicopter flight. The number of random sequences needed to ensure that every
+policy's value is well estimated depends only on the complexity of the policy space, not on the
+complexity of the domain.
+
+ Remember for exam
+ Policy search = directly improve a parameterised policy. Softmax makes the policy differentiable.
+ REINFORCE = gradient estimate from sampled trials. PEGASUS = correlated sampling (same random
+ numbers for every candidate policy).
+
+
+
+
+6. Apprenticeship and Inverse Reinforcement Learning
+
+6.1 The problem: writing the reward function is hard
+For a self-driving car what should the reward be? It should not take too long to reach the
+destination, but it must not drive so fast as to be risky or to get speeding tickets. It should save fuel,
+avoid jerking the passengers, but brake hard in an emergency, behave considerately to other drivers,
+and so on. How much weight should each factor get? And there are almost certainly factors we have
+forgotten.
+
+ Common mistake
+ Omitting a factor usually produces behaviour that gives an extreme value to the omitted factor to
+ maximise the rest. If “consideration for other drivers” is forgotten, the car may drive extremely
+ inconsiderately.
+
+
+
+                               PECST522 AI | Module 4 Detailed Edition | Page 25
+
+                               Downloaded from KTUNOTES.LIVE
+Two remedies: (1) test in simulation, notice bad behaviour, and adjust the reward; (2) find extra
+information about the reward in the behaviour of experts who already optimise it (expert human
+drivers). The second leads to apprenticeship learning.
+
+Apprenticeship learning studies how to behave well given observations of expert behaviour: “do it
+like that”. There are two approaches.
+
+6.2 Approach 1: Imitation learning
+If the environment is observable, apply supervised learning to the observed (state, action) pairs of
+the expert to learn a policy π(s). This is imitation learning. (The older name in the bibliographical
+notes is behavioural cloning.)
+
+ Good                                                     Bad
+
+ Simple, uses well-known supervised methods. Has          Brittle: even small deviations from the training set
+ had some success in robotics.                            cause errors that grow over time and end in failure.
+
+ Needs no reward function                                 At best copies the teacher and cannot exceed the
+                                                          teacher
+
+                                                          Does not understand why an action is done (“aping”)
+
+
+
+ Why errors grow (our illustration)
+ A learner copies a driver and drifts 10 cm off the expert's line. The training data has no examples of
+ being 10 cm off the line, so its next action is a guess, and probably a worse one. The next error is
+ bigger, then bigger again, and finally the car leaves the road.
+
+
+
+6.3 Approach 2: Inverse reinforcement learning (IRL)
+Try to understand why: observe the expert's actions and the resulting states, and work out what
+reward function the expert is maximising. Then compute an optimal policy for that reward. RL is
+based on the idea that the reward function, rather than the policy or value function, is the most
+succinct, robust and transferable description of a task. So we expect robust policies from relatively
+few examples. If the learner allows for the expert's imperfections, it may even do better than the
+expert.
+
+                  Normal RL                                      Inverse RL
+
+ Given            Reward function (and the world)                Observed behaviour of an expert
+
+ Find             Good policy                                    Reward function behind that behaviour
+
+ Slogan           Learn a policy by observing rewards            Learn rewards by observing a policy
+
+
+
+Difficulties and how they are solved
+  1. Many rewards explain the same behaviour. R = 0 in every state makes every policy optimal,
+     so it “explains” anything. Also adding a shaping function Φ(s) does not change the optimal
+
+                                 PECST522 AI | Module 4 Detailed Edition | Page 26
+
+                                Downloaded from KTUNOTES.LIVE
+      policies, so rewards can be recovered only up to shaping, which is not a serious problem
+      because a robot using the other reward behaves the same.
+  2. Experts are not perfectly rational. If they were, a robot watching Lee Sedol make a move that
+     turned out to lose against AlphaGo would have to assume he was trying to lose.
+Bayesian view. Let d be the observed data and h_R the hypothesis that R is the true reward. Bayes'
+rule: P(h_R | d) = α P(d | h_R) P(h_R). The hypothesis R = 0 has a high prior if priors favour
+simplicity. But P(d | h_R) is tiny for R = 0, since it does not explain why the expert chose that
+particular behaviour out of the huge set of behaviours that would all be optimal. A reward with a
+unique (or small set of) optimal policy gives P(d | h_R) much higher. So the posterior favours
+meaningful rewards.
+
+To allow occasional expert mistakes, let P(d | h_R) be non-zero even for slightly suboptimal
+behaviour. A typical assumption (made more for mathematical convenience than faithfulness to
+human data) is that an agent with true Q-function Q picks actions with the softmax distribution of
+Equation 23.14 instead of always taking argmax Q. This is called Boltzmann rationality, because in
+statistical mechanics the probability of a state in a Boltzmann distribution depends exponentially on
+its energy.
+
+Feature matching, step by step
+There are dozens of IRL algorithms. One of the simplest is feature matching. Assume the reward is a
+weighted linear combination of features:
+  R_θ(s,a,s′) = Σ over i=1..n               θ_i f_i(s,a,s′) = θ · f
+For driving, features could be speed, speed in excess of the limit, acceleration, and proximity to the
+nearest obstacle. Since the reward is linear, the utility of a policy becomes:
+  U^π(s) = E[ Σ γ^t θ · f(...) ] = θ · μ(π)
+
+where μ_i(π) is the feature expectation: the expected discounted value of feature f_i when π is
+followed. For example, if f_i is excess speed, μ_i(π) is the time-discounted average excess speed
+along the whole trajectory.
+
+ Remember for exam
+ Key fact: if a policy π has the same feature expectations as the expert's policy π_E, then π is as good
+ as π_E according to the expert's own reward function.
+
+
+We cannot know the expert's exact feature expectations but can estimate them as averages over
+observed trajectories. The algorithm (due to Abbeel and Ng, 2004):
+
+  1. Pick an initial default policy π(0).
+  2. For j = 1, 2, ... until convergence: find parameters θ(j) such that the expert's policy maximally
+     outperforms π(0), ..., π(j−1) according to θ(j) · μ(π).
+  3. Let π(j) be the optimal policy for the reward R(j) = θ(j) · f. Go back to step 2.
+It converges to a policy close in value to the expert's, according to the expert's own reward, with
+only O(n log n) iterations and O(n log n) expert demonstrations, where n is the number of features.
+
+
+                               PECST522 AI | Module 4 Detailed Edition | Page 27
+
+                              Downloaded from KTUNOTES.LIVE
+  Intuition with two features (our example)
+  Features: f1 = average excess speed, f2 = average closeness to obstacles. The expert shows μ(π_E) =
+  (0.1, 0.05): drives only slightly fast and stays far from obstacles.
+  A first guess policy gives μ = (0.8, 0.5): speeding and tailgating. The algorithm moves θ to put large
+  negative weights on these features, so the new optimal policy has features closer to the expert's.
+  It repeats until the learner's feature expectations match those of the expert.
+
+
+
+Uses and limits of IRL
+   • A robot can learn a good policy for itself by understanding the actions of an expert.
+   • It can learn the policies of other agents in a multi-agent domain, whether they are adversarial
+     or cooperative.
+   • IRL can be used for science, to understand the behaviour of humans and animals, without any
+     thought of building an agent.
+   • Key assumption: the expert behaves (nearly) optimally for some reward in a single-agent MDP
+     and is unaware of being watched. Reasonable if the learner watches through a one-way
+     mirror. Not reasonable when the expert knows about the learner.
+
+  Textbook example: the robot in medical school
+  A human surgeon who knows a robot is learning will change her behaviour: explain what she does,
+  point out mistakes (incision too deep, stitches too tight), and describe contingency plans.
+  None of this makes sense in isolation, so IRL cannot interpret the reward. This situation must be
+  modelled as a two-person assistance game (Section 17.2.5).
+
+
+
+
+7. Applications of Reinforcement Learning
+Applications fall into two groups: game playing, where the transition model is known and the goal is
+to learn the utility function, and robotics, where the model is initially unknown.
+
+7.1 Game playing
+Arthur Samuel's checkers (from 1952)
+The first successful use of machine learning of any kind. Samuel proposed most of the modern ideas:
+TD learning and function approximation. He even tried multilayer representations of the value
+function, similar to deep RL, but found a simple linear function over handcrafted features worked
+best (his computer was roughly 100 billion times less powerful than a modern tensor processing
+unit).
+
+Tesauro: Neurogammon and TD-Gammon
+                     NEUROGAMMON (1990)                             TD-GAMMON (1992)
+
+ Method              A variant of imitation learning (supervised    Sutton's TD learning
+                     comparison of positions)
+
+
+
+
+                               PECST522 AI | Module 4 Detailed Edition | Page 28
+
+                               Downloaded from KTUNOTES.LIVE
+                     NEUROGAMMON (1990)                             TD-GAMMON (1992)
+
+ Training data       400 games Tesauro played against himself       Self-play, 300,000 training games
+
+ How it learned      Each move (s, a, s′) became training           TD updates of the evaluation function
+                     examples labelling s′ as better than           Û_θ
+                     another position s″ reachable from s by a
+                     different move. A two-half network
+                     compared both halves, forcing each half to
+                     learn an evaluation function Û_θ
+
+ Network             Two-half comparison network                    Fully connected network with one hidden
+                                                                    layer of 80 nodes, plus manually designed
+                                                                    input features borrowed from
+                                                                    Neurogammon
+
+ Result              Won the 1989 Computer Olympiad, the            Standard of play comparable to the top
+                     first learning program to win a computer       three human players in the world
+                     game tournament, but never beyond
+                     Tesauro's intermediate level
+
+
+
+DQN: Deep Q-Network
+The next challenge was to learn from raw perceptual input instead of discrete board
+representations. Beginning in 2012, a DeepMind team developed the deep Q-network (DQN), the
+first modern deep RL system. DQN represents the Q-function by a deep neural network and is
+otherwise a typical RL system.
+
+   • It was trained separately on each of 49 Atari games (driving race cars, shooting alien
+     spaceships, bouncing a ball with a paddle).
+   • In each game the input was the raw image and the reward was the game score.
+   • Overall it reached roughly human expert level, though a few games gave trouble.
+   • Montezuma's Revenge was far too difficult because it needs extended planning and has very
+     sparse rewards. Later deep RL systems with more extensive exploration conquered it and
+     other hard games.
+
+AlphaGo
+DeepMind's AlphaGo used deep RL to beat the best human Go players (see Chapter 6). A Q-function
+without look-ahead is enough for Atari because those games are mostly reactive, but Go needs
+substantial look-ahead. So AlphaGo learned both a value function and a Q-function that guide its
+search by predicting which moves are worth exploring. The Q-function, a convolutional neural
+network, is accurate enough to beat most amateur players with no search at all.
+
+7.2 Robot control
+Cart-pole balancing (inverted pendulum)
+A pole is hinged on a cart (Figure 23.9a). The controller observes the cart position x, velocity ẋ, pole
+angle θ and angular velocity θ̇, and must keep the pole roughly upright (θ about 90 degrees) by
+pushing the cart left or right while keeping x within the track limits. Thousands of papers have been
+published on this seemingly simple problem.
+
+                               PECST522 AI | Module 4 Detailed Edition | Page 29
+
+                              Downloaded from KTUNOTES.LIVE
+   • The four state variables are continuous, but the actions are discrete: jerk left or jerk right. This
+     is called bang-bang control.
+   • Earliest learning work: Michie and Chambers (1968), on a real cart and pole. Their BOXES
+     algorithm divided the four-dimensional state space into boxes, ran trials until the pole fell,
+     attached negative reinforcement to the final action in the final box, and propagated it back
+     through the sequence. It balanced the pole for over an hour after 30 trials.
+   • Better generalization: adaptively partition the space according to the observed variation in the
+     reward, or use a continuous-state, non-linear function approximator such as a neural network.
+   • Today balancing a triple inverted pendulum (three poles joined end to end) is a common
+     exercise, a feat far beyond most humans but achievable with RL.
+
+Autonomous helicopter flight
+   • Uses policy search over large MDPs, often combined with imitation learning and inverse RL
+     from a human expert pilot.
+   • A simulator model was built by observing the effects of control manipulations on the real
+     helicopter. Then the PEGASUS policy-search algorithm was run on this simulator overnight.
+   • A variety of controllers were developed for different manoeuvres, including the very difficult
+     “nose-in circle”. In all cases performance far exceeded that of an expert human pilot using
+     remote control.
+
+More successes of inverse RL
+   • Taxi drivers: predicting destinations and route choice from 100,000 miles of GPS data.
+   • Pedestrians: learning detailed movements of pedestrians in complex environments from hours
+     of video.
+   • LittleDog quadruped robot: one expert demonstration was enough to learn a 25-feature
+     reward function and nimbly cross a previously unseen rocky terrain.
+(The book refers to Sections 26.7 and 26.8 for more on RL in robotics.)
+
+
+8. Common Mistakes and Misconceptions
+ Wrong idea                                      Correct idea
+
+ “RL needs a teacher giving correct actions.”    No. It needs only reward signals. A teacher (demonstrations)
+                                                 appears only in apprenticeship learning.
+
+ “Passive RL means the agent does nothing.”      The agent does act, but according to a fixed policy. Its only
+                                                 job is to learn utilities.
+
+ “Greedy is always best because it picks the     It picks the best action under a possibly wrong model, and
+ best action.”                                   may never discover better options.
+
+ “Q-learning needs the transition model.”        No. Its update contains no P(s′|s,a). That is the main point
+                                                 of Q-learning.
+
+ “Q-learning and SARSA are the same.”            They differ in the target: max over next actions (off-policy)
+                                                 versus the action actually taken (on-policy). They are the
+                                                 same only for a fully greedy agent.
+
+
+
+                                PECST522 AI | Module 4 Detailed Edition | Page 30
+
+                               Downloaded from KTUNOTES.LIVE
+ Wrong idea                                      Correct idea
+
+ “TD gives the same answer as ADP after          Only in the limit. TD makes one small adjustment per
+ each step.”                                     transition; ADP restores full consistency each time.
+
+ “Function approximation always speeds up        Only if the hypothesis space contains a function that fits the
+ learning.”                                      truth reasonably well, and with non-linear approximators it
+                                                 can even diverge.
+
+ “Reward shaping may change the best             A shaping of the form γΦ(s′) − Φ(s) does not change the
+ policy.”                                        optimal policy. Ad hoc pseudorewards can, which is the risk.
+
+ “Policy search tries to make Q̂ close to Q*.”   No. It only needs the policy to perform well, even if Q̂ is far
+                                                 from Q*.
+
+ “Inverse RL finds a policy from rewards.”       It is the opposite: it finds rewards from an observed policy.
+
+ “Imitation learning can exceed the expert.”     At best it duplicates the expert. IRL may do better, by
+                                                 allowing for expert mistakes.
+
+ “Utility and value function are different       They are the same: U(s) is also called V(s) in the RL
+ things.”                                        literature.
+
+
+
+
+9. Model Answers for 9-Mark Questions
+A 9-mark answer should have a definition, the key idea, an equation, an example and a conclusion.
+Here are outlines you can expand.
+
+Model answer 1: Compare Q-learning and SARSA
+ 1. Introduction (1 mark). Both are model-free TD methods that learn the action-utility function
+    Q(s,a). Q(s,a) is the expected total discounted reward for taking a in s.
+ 2. Q-learning (2 marks). Update: Q(s,a) ← Q(s,a) + α[R + γ max Q(s′,a′) − Q(s,a)]. It uses the best
+    action in s′ regardless of what is done next. So it is off-policy and learns about the greedy
+    policy. Needs no model.
+ 3. SARSA (2 marks). Update: Q(s,a) ← Q(s,a) + α[R + γ Q(s′,a′) − Q(s,a)] using the quintuple
+    (s,a,r,s′,a′). It uses the action actually taken. So it is on-policy.
+ 4. Difference (2 marks). Under exploration, if a poor action is taken, SARSA penalises it but Q-
+    learning does not. For a fully greedy agent they are identical. Q-learning is more flexible with
+    different exploration policies. SARSA is better when other agents partly control the behaviour.
+ 5. Example (1 mark). Numerical example such as Q(s,a) = 0, a′ worth −2, best Q = 1: Q-learning
+    gives 0.5, SARSA gives −1 (with α = 0.5, R = 0, γ = 1).
+ 6. Conclusion (1 mark). Both learn the optimal policy in the 4×3 world, but more slowly than
+    ADP.
+
+Model answer 2: Explain exploration in active RL
+ 1. Active agent and greedy agent (2 marks). An active agent chooses actions. A greedy agent
+    follows the policy optimal for its current learned model. Example: the ADP agent of Figure 23.6
+
+
+
+                                PECST522 AI | Module 4 Detailed Edition | Page 31
+
+                                Downloaded from KTUNOTES.LIVE
+     stuck with the lower route from Trial 8 onwards and never found the better upper route;
+     policy loss 0.235.
+ 2. Reason (1 mark). The learned model differs from the real environment. Actions give
+    information as well as reward.
+ 3. Exploitation versus exploration (1 mark). As in bandit problems the agent must trade off best-
+    known action against information gain.
+ 4. GLIE (2 marks). Greedy in the Limit of Infinite Exploration: try every action in every state
+    unboundedly often, yet become greedy in the limit. Simple scheme: random action with
+    probability 1/t.
+ 5. Exploration function (2 marks). U⁺(s) ← max over a of f(Σ P[R + γU⁺(s′)], N(s,a)), with f(u,n) = R⁺
+    if n < N_e, else u. f increases with u and decreases with n. Using U⁺ passes the attraction back
+    from unexplored regions.
+ 6. Result (1 mark). Nearly optimal policy after about 18 trials in Figure 23.7.
+
+Model answer 3: Explain apprenticeship learning, imitation learning and inverse RL
+ 1. Need (1 mark). Reward functions are hard to specify (self-driving example); omitted factors
+    lead to extreme behaviour. Use expert behaviour instead.
+ 2. Imitation learning (2 marks). Supervised learning of π(s) from expert (state, action) pairs.
+    Brittle: small deviations cause growing errors. Can at best duplicate the teacher.
+ 3. Inverse RL (3 marks). Find the reward function that the expert is optimising, then compute the
+    optimal policy. Problems: R = 0 explains everything; expert not perfectly rational. Solution:
+    Bayesian view with Boltzmann rationality (softmax over Q).
+ 4. Feature matching (2 marks). R_θ = θ · f, U^π = θ · μ(π). If μ(π) matches μ(π_E), π is as good as
+    the expert. Iterative algorithm, O(n log n) iterations and demonstrations.
+ 5. Applications/limits (1 mark). Helicopter, taxi routes, LittleDog. Assumes an unaware, near-
+    optimal expert; teaching situations need an assistance game.
+
+
+10. Short History and Tools (for background)
+Year / person                                Contribution
+
+Pavlov (Nobel 1904), Thorndike (1911)        Foundations of the science of reward and punishment learning
+                                             in animals
+
+Turing (1948, 1950)                          Proposed RL as a way to teach computers, but called it only a
+                                             partial solution
+
+Arthur Samuel (1959, 1967)                   Checkers program: first successful machine learning; TD
+                                             learning and function approximation ideas
+
+Widrow and Hoff (1960)                       Delta rule for training simple networks
+
+Werbos (1977)                                First connection between RL and Markov decision processes
+
+Barto et al. (1981), University of           Development of RL in AI began
+Massachusetts
+
+
+
+                                PECST522 AI | Module 4 Detailed Edition | Page 32
+
+                               Downloaded from KTUNOTES.LIVE
+ Year / person                               Contribution
+
+ Sutton (1988, 1990)                         Mathematical understanding of TD methods; DYNA (TD with
+                                             simulated experience)
+
+ Watkins (1989)                              Q-learning (Ph.D. thesis)
+
+ Williams (1992)                             REINFORCE policy search
+
+ Tesauro (1992)                              TD-Gammon
+
+ Rummery and Niranjan (1994)                 SARSA
+
+ Russell (1998); Ng and Russell (2000);      Inverse RL introduced; first algorithms; feature matching
+ Abbeel and Ng (2004)                        algorithm
+
+ Ng and Jordan (2000)                        PEGASUS
+
+ Mnih et al. (2013, 2015)                    DQN for Atari
+
+ Silver et al. (2018)                        AlphaZero
+
+
+Simulation platforms for RL research mentioned in the book: Arcade Learning Environment (55 Atari
+games, used for DQN), OpenAI Gym, DeepMind Lab, AI Safety Gridworlds, Unity, DM Control Suite,
+StarCraft II Learning Environment, Facebook AI Habitat and Horizon, and the SYNTHIA driving
+simulator.
+
+Recommended further reading: Sutton and Barto, Reinforcement Learning: An Introduction (2018);
+Szepesvari (2010); Kochenderfer (2015).
+
+
+11. Self-Test with Answers
+Try each question before reading the answer.
+
+Q1. What is the difference between U(s) and Q(s,a)?
+    Answer: U(s) is the expected total reward from state s. Q(s,a) is the expected total reward if
+    action a is done in s and the best policy is followed afterwards.
+Q2. In which RL method is no transition model used for either learning or action selection?
+    Answer: Q-learning (model-free TD).
+Q3. If α = 0.5, old U = 0.4, R = −0.04, γ = 1, U(s′) = 0.8, what is the new U(s) by TD?
+    Answer: Error = −0.04 + 0.8 − 0.4 = 0.36. New U = 0.4 + 0.5 × 0.36 = 0.58.
+Q4. Q(s,a) = 1.0, α = 0.1, R = 0, γ = 0.9, max Q(s′,·) = 2.0. New Q by Q-learning?
+    Answer: Error = 0 + 0.9 × 2.0 − 1.0 = 0.8. New Q = 1.0 + 0.1 × 0.8 = 1.08.
+Q5. Why does direct utility estimation converge slowly?
+    Answer: It ignores the Bellman constraints between neighbouring states, so it searches a much
+    larger hypothesis space than needed.
+Q6. Why can ADP not be used for backgammon?
+    Answer: It would need to solve about 10^20 equations in 10^20 unknowns.
+Q7. What does GLIE guarantee?
+    Answer: Every action in every state is tried unboundedly often, yet the agent becomes greedy in
+    the limit, so it converges to the optimal policy.
+
+
+                                PECST522 AI | Module 4 Detailed Edition | Page 33
+
+                               Downloaded from KTUNOTES.LIVE
+Q8. f(u,n) with R⁺ = 2, N_e = 4. What is f(0.6, 2) and f(0.6, 4)?
+    Answer: f(0.6, 2) = 2 because 2 < 4. f(0.6, 4) = 0.6 because n is not less than N_e.
+Q9. Which approach to safe exploration optimises the worst case?
+    Answer: Robust control: π* = argmax over π of min over h of U_h^π.
+Q10. Which TD method is on-policy: Q-learning or SARSA?
+   Answer: SARSA.
+Q11. Name the problem when a car trained to stay in the road centre later crashes at the edge, and
+its solution.
+     Answer: Catastrophic forgetting. Solution: experience replay.
+Q12. Write the potential-based shaping reward.
+   Answer: R′(s,a,s′) = R(s,a,s′) + γΦ(s′) − Φ(s). It does not change the optimal policy.
+Q13. What does β control in the softmax policy?
+   Answer: The softness: large β approaches a hard max, β near 0 approaches uniform random
+   choice.
+Q14. Why is correlated sampling useful?
+   Answer: Using the same random sequences for all compared policies removes the luck-related
+   variance, so far fewer trials are needed.
+Q15. Which is brittle, imitation learning or IRL?
+   Answer: Imitation learning, because small deviations lead to growing errors.
+Q16. State the key fact used by feature matching.
+   Answer: If a policy has the same feature expectations as the expert, it is as good as the expert
+   according to the expert's reward.
+Q17. Which algorithm stabilised autonomous helicopter flight and what idea does it use?
+   Answer: PEGASUS, which uses correlated sampling.
+
+
+12. Formula Sheet
+ Name                       Formula                                                Where used
+
+ Utility (23.1)             U^π(s) = E[ Σ γ^t R(S_t, π(S_t), S_t+1) ]              Definition of passive
+                                                                                   learning goal
+
+ Bellman, fixed policy      U(s) = Σ P(s′|s,π(s)) [R + γ U(s′)]                    ADP, TD target
+ (23.2)
+
+ TD update (23.3)           U(s) ← U(s) + α [R + γ U(s′) − U(s)]                   Passive TD
+
+ Bellman, optimal (23.4)    U(s) = max_a Σ P(s′|s,a) [R + γ U(s′)]                 Active ADP
+
+ Optimistic update (23.5)   U⁺(s) ← max_a f( Σ P [R + γU⁺(s′)], N(s,a) )           Exploration
+
+ Exploration function       f(u,n) = R⁺ if n < N_e, else u                         Exploration
+
+ Q Bellman (23.6)           Q(s,a) = Σ P(s′|s,a) [R + γ max Q(s′,a′)]              Q-learning
+
+ Q-learning (23.7)          Q(s,a) ← Q(s,a) + α [R + γ max Q(s′,a′) − Q(s,a)]      Off-policy
+
+ SARSA (23.8)               Q(s,a) ← Q(s,a) + α [R + γ Q(s′,a′) − Q(s,a)]          On-policy
+
+ Linear function (23.9)     Û(x,y) = θ0 + θ1 x + θ2 y                              Approximation
+
+ Delta rule (23.10)         θ_i ← θ_i + α [u_j − Û] ∂Û/∂θ_i                        Approximation
+
+
+                               PECST522 AI | Module 4 Detailed Edition | Page 34
+
+                              Downloaded from KTUNOTES.LIVE
+ Name                        Formula                                                     Where used
+
+ Approx. TD (23.11)          θ_i ← θ_i + α [R + γÛ(s′) − Û(s)] ∂Û(s)/∂θ_i                Approximation
+
+ Approx. Q (23.12)           θ_i ← θ_i + α [R + γ max Q̂ (s′,a′) − Q̂ (s,a)] ∂Q̂ /∂θ_i   Approximation
+
+ Policy by Q (23.13)         π(s) = argmax_a Q̂ _θ(s,a)                                  Policy search
+
+ Softmax (23.14)             π_θ(s,a) = e^(βQ̂ (s,a)) / Σ e^(βQ̂ (s,a′))                 Policy search, IRL
+
+ REINFORCE gradient          ∇ρ ≈ (1/N) Σ u_j ∇π(s,a_j)/π(s,a_j)                         Policy search
+
+ Reward shaping              R′ = R + γΦ(s′) − Φ(s)                                      Generalization
+
+ Bayesian RL policy          π* = argmax_π Σ_h P(h|e) U_h^π                              Safe exploration
+
+ Robust policy               π* = argmax_π min_h U_h^π                                   Safe exploration
+
+ Bayes for IRL               P(h_R|d) = α P(d|h_R) P(h_R)                                IRL
+
+ Linear reward and utility   R_θ = θ·f ; U^π = θ·μ(π)                                    Feature matching
+
+
+
+Class activity suggestions (optional)
+   • Walk the grid. Draw the 4×3 world on the floor or board. One student is the agent, another
+     rolls a die to decide slips (1 to 8 = move as intended, 9 = slip left, 10 = slip right, using a ten-
+     sided die). Record three trials and compute the reward-to-go of each state.
+   • Hand TD. Repeat the A-B-G trace of Section 2.4 with α = 0.25 and compare with the table.
+   • Greedy versus curious. Give students two imaginary restaurants with initial scores and let
+     them choose for ten days, with and without a rule “try anything tried fewer than 3 times”.
+     Discuss why the second rule finds better restaurants.
+                                — End of Module 4 (Detailed Edition) —
+
+
+
+
+                                PECST522 AI | Module 4 Detailed Edition | Page 35
+
+                               Downloaded from KTUNOTES.LIVE
+                 CLICK HERE TO VISIT OUR WEBSITE
+
+
+
+KTUNOTES.LIVE
+  CLICK THE LOGO TO JOIN IN OUR SOCIAL MEDIAS FOR UPDATES
+
+
+
+
+                                               CLICK HERE TO CHECK
+PYQ   CLICK HERE TO GET ALL THE
+             PYQ OF KTU
+                                              IMPORTANT TOPICS FOR
+                                                      EXAM
+
+
+
+         CLICK HERE TO GET
+                                                   CLICK HERE TO GET THE
+      SYLLABUS OF 2024 SCHEME
+                                                   MODEL PAPPERS OF KTU
+          KTU SUBJECT WISE
+
+
+
+      CLICK HERE TO CHECK                       CLICK HERE TO JOIN OUR
+          THE LATEST                             WHATSAPP CHANNEL
+      ANNOUCEMENT OF KTU                      (FOR LATEST UPDATES FAST )
+
+
+
+
+      CLICK HERE TO CHECK
+                                                 CLICK HERE TO USE
+      ACTIVITY POINTS 2024
+                                              CGPA/SGPA CALCULATORS
+        SCHEME DETAILS
+

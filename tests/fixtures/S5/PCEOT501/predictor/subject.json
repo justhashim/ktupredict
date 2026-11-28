@@ -1,0 +1,21 @@
+{
+ "code": "PCEOT501",
+ "name": "Microcontrollers and Embedded Systems",
+ "short": "PCEOT501",
+ "old_codes": [
+  "RAT206"
+ ],
+ "semester": "S5",
+ "modules": 4,
+ "pattern": {
+  "part_a": 8,
+  "part_a_marks": 3,
+  "part_b_marks": 9,
+  "subq": 26
+ },
+ "_pattern_note": "assumed 2024-scheme pattern (8x3 + 4x9); verify with the model paper",
+ "alpha_history": 0.25,
+ "course_boost": 3.0,
+ "new_topic_questions": {},
+ "_modules_note": "From the real Nov 2026 paper (COs): M1 embedded basics + 8051 architecture (CO1, CO2); M2 8051 programming (CO3); M3 timers, serial, interrupts, interfacing (CO4); M4 ARM (CO5)."
+}

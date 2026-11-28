@@ -1,0 +1,2282 @@
+{
+ "_note": "Fill questions[] for each paper: {q: A1|B11a, marks, topics: [keys from topics.json], text}. Remove a paper if it is a duplicate session.",
+ "papers": [
+  {
+   "id": "JUN22_RAT206",
+   "label": "Jun 2022 RAT206",
+   "type": "regular",
+   "course": "RAT206",
+   "source": "pyq/KTUNOTES_LIVE_RAT206_MICROCONTROLLERS_AND_EMBEDDED_SYSTEMS_JUN_2022_REGULAR.pdf",
+   "questions": [
+    {
+     "q": "A1",
+     "marks": 3,
+     "topics": [
+      "M1_RATE_BAUD"
+     ],
+     "text": "Define baud rate.",
+     "tag_score": 0.978,
+     "auto_tag": true
+    },
+    {
+     "q": "A2",
+     "marks": 3,
+     "topics": [
+      "M1_FEATURES_MICROCONTROLLER"
+     ],
+     "text": "List few features of 8051 microcontroller?",
+     "tag_score": 0.693,
+     "auto_tag": true
+    },
+    {
+     "q": "A3",
+     "marks": 3,
+     "topics": [
+      "M2_INTERRUPT_MICROCONTROLLER_PRIORITY"
+     ],
+     "text": "Name the interrupts of 8051 microcontroller.",
+     "tag_score": 0.607,
+     "auto_tag": true
+    },
+    {
+     "q": "A4",
+     "marks": 3,
+     "topics": [
+      "M2_DATA_PROGRAMMED_TRANSFER"
+     ],
+     "text": "What is the various programmed data transfer method?",
+     "tag_score": 0.931,
+     "auto_tag": true
+    },
+    {
+     "q": "A5",
+     "marks": 3,
+     "topics": [
+      "M3_ELECTRONICS_COMPONENTS_APPLICATIONS"
+     ],
+     "text": "What is an embedded system? What are the components of embedded system?",
+     "tag_score": 0.699,
+     "auto_tag": true
+    },
+    {
+     "q": "A6",
+     "marks": 3,
+     "topics": [
+      "M3_DOG_WATCH_TIMER"
+     ],
+     "text": "What is watch dog timer?",
+     "tag_score": 0.983,
+     "auto_tag": true
+    },
+    {
+     "q": "A7",
+     "marks": 3,
+     "topics": [
+      "M4_WE_ARDUINO_IDE"
+     ],
+     "text": "What is Arduino?",
+     "tag_score": 0.52,
+     "auto_tag": true
+    },
+    {
+     "q": "A8",
+     "marks": 3,
+     "topics": [
+      "M4_WE_ARDUINO_IDE"
+     ],
+     "text": "Why we should use Arduino?",
+     "tag_score": 0.648,
+     "auto_tag": true
+    },
+    {
+     "q": "A9",
+     "marks": 3,
+     "topics": [
+      "M4_RTOS"
+     ],
+     "text": "What is called RTOS?",
+     "tag_score": 0.72,
+     "auto_tag": true
+    },
+    {
+     "q": "A10",
+     "marks": 3,
+     "topics": [
+      "M4_KERNEL_MONOLITHIC_FUNCTION"
+     ],
+     "text": "What do you meant by kernel function?",
+     "tag_score": 0.55,
+     "auto_tag": true
+    },
+    {
+     "q": "B11a",
+     "marks": 8,
+     "topics": [
+      "M1_USED_MICROCONTROLLER"
+     ],
+     "text": "Briefly explain the registers used in the 8051 microcontroller.",
+     "tag_score": 0.756,
+     "auto_tag": true
+    },
+    {
+     "q": "B11b",
+     "marks": 6,
+     "topics": [
+      "M1_PIN_MICROCONTROLLER"
+     ],
+     "text": "Draw the pin diagram of 8051 microcontroller.",
+     "tag_score": 0.951,
+     "auto_tag": true
+    },
+    {
+     "q": "B12a",
+     "marks": 10,
+     "topics": [
+      "M1_MODES_ADDRESSING"
+     ],
+     "text": "Explain briefly the five addressing modes of 8051 with example for each.",
+     "tag_score": 0.814,
+     "auto_tag": true
+    },
+    {
+     "q": "B12b",
+     "marks": 4,
+     "topics": [
+      "M1_AFTER_CONTAINS_SKETCH"
+     ],
+     "text": "After reset, the contents of internal memory of 8051 with address 0AH and 0BH contains data 22H and 33H, respectively. Sketch the contents of internal memory from address 07H to 0BH and the value of register SP, after executing the following code:\nPUSH 0AH\n:\nMOV 81H, #0BH\nPOP 09H.",
+     "tag_score": 0.858,
+     "auto_tag": true
+    },
+    {
+     "q": "B13a",
+     "marks": 9,
+     "topics": [
+      "M2_ADDRESSES_VECTOR_INDICATE"
+     ],
+     "text": "Explain briefly the interrupts of 8051, indicate their vector addresses.",
+     "tag_score": 0.866,
+     "auto_tag": true
+    },
+    {
+     "q": "B13b",
+     "marks": 5,
+     "topics": [
+      "M2_DISPLAY_LCD_MESSAGE"
+     ],
+     "text": "Interface an LCD display to 8051 and write an ALP to display the message 'VERY GOOD'.",
+     "tag_score": 0.769,
+     "auto_tag": true
+    },
+    {
+     "q": "B14a",
+     "marks": 10,
+     "topics": [
+      "M2_TIMER_OPERATION_COUNTER"
+     ],
+     "text": "What is the difference between timer and counter operation of 8051? How to start/stop the timer/counter of 8051 when i) GATE control is not used ii) GATE control is used.",
+     "tag_score": 0.76,
+     "auto_tag": true
+    },
+    {
+     "q": "B14b",
+     "marks": 4,
+     "topics": [
+      "M2_PINS_RS_232_CONNECTOR"
+     ],
+     "text": "Explain the function of the pins of 9-pin RS-232 connector.",
+     "tag_score": 0.907,
+     "auto_tag": true
+    },
+    {
+     "q": "B15a",
+     "marks": 8,
+     "topics": [
+      "M3_PROCESS_DESIGN_STEPS"
+     ],
+     "text": "Explain in detail the design process in embedded system.",
+     "tag_score": 0.825,
+     "auto_tag": true
+    },
+    {
+     "q": "B15b",
+     "marks": 6,
+     "topics": [
+      "M3_HARDWARE_SYSTEMS_EMBEDDED"
+     ],
+     "text": "List the hardware units that must be present in the embedded systems.",
+     "tag_score": 0.74,
+     "auto_tag": true
+    },
+    {
+     "q": "B16a",
+     "marks": 7,
+     "topics": [
+      "M3_GENERAL_PURPOSE_SYSTEM"
+     ],
+     "text": "Define kernel? What are the different functions handled by a general purpose kernel?",
+     "tag_score": 0.649,
+     "auto_tag": true
+    },
+    {
+     "q": "B16b",
+     "marks": 7,
+     "topics": [
+      "M3_ADDRESS_TECHNIQUES_TRANSLATION"
+     ],
+     "text": "Explain the memory management units and address translation techniques.",
+     "tag_score": 0.859,
+     "auto_tag": true
+    },
+    {
+     "q": "B17",
+     "marks": 14,
+     "topics": [
+      "M4_BOARD_ARDUINO_UNO"
+     ],
+     "text": "Briefly explain the architecture of Arduino board with neat block diagram.",
+     "tag_score": 0.579,
+     "auto_tag": true
+    },
+    {
+     "q": "B18",
+     "marks": 14,
+     "topics": [
+      "M4_MOTOR_STEPPER_DIRECTION"
+     ],
+     "text": "Briefly explain how the stepper motor is controlled with the aid of Arduino.",
+     "tag_score": 0.633,
+     "auto_tag": true
+    },
+    {
+     "q": "B19",
+     "marks": 14,
+     "topics": [
+      "M4_OPERATING_SYSTEM_TIME"
+     ],
+     "text": "What is an Embedded operating system? Briefly explain the types of embedded operating system.",
+     "tag_score": 0.753,
+     "auto_tag": true
+    },
+    {
+     "q": "B20",
+     "marks": 14,
+     "topics": [
+      "M4_PROTOCOL_SPI_COMMUNICATION"
+     ],
+     "text": "Briefly explain the SPI and USB protocol with example.",
+     "tag_score": 0.728,
+     "auto_tag": true
+    }
+   ],
+   "auto": false,
+   "scheme": "2019",
+   "extract_status": "ok"
+  },
+  {
+   "id": "JUN23_RAT206",
+   "label": "Jun 2023 RAT206",
+   "type": "supplementary",
+   "course": "RAT206",
+   "source": "pyq/KTUNOTES_LIVE_RAT206_MICROCONTROLLERS_AND_EMBEDDED_SYSTEMS_JUN_2023_REGULAR.pdf",
+   "questions": [
+    {
+     "q": "A1",
+     "marks": 3,
+     "topics": [
+      "M1_COMPONENTS_MICROCONTROLLER"
+     ],
+     "text": "What are the components of an 8051 microcontroller?",
+     "tag_score": 0.951,
+     "auto_tag": true
+    },
+    {
+     "q": "A2",
+     "marks": 3,
+     "topics": [
+      "M1_BETWEEN_MICROPROCESSOR_MICROCONTROLLE"
+     ],
+     "text": "Differentiate between Microcontroller and Microprocessor.",
+     "tag_score": 0.948,
+     "auto_tag": true
+    },
+    {
+     "q": "A3",
+     "marks": 3,
+     "topics": [
+      "M2_THERE_MANY_MICROPROCESSORS"
+     ],
+     "text": "In many microprocessors there are two different instructions for subtraction. What instruction does 8051 use and which circuitry is used to perform subtraction?",
+     "tag_score": 0.79,
+     "auto_tag": true
+    },
+    {
+     "q": "A4",
+     "marks": 3,
+     "topics": [
+      "M2_TIMER_OPERATION_COUNTER"
+     ],
+     "text": "8051 uses certain timers/counters. What are those timers and which register is used to set the various timer operation modes?",
+     "tag_score": 0.812,
+     "auto_tag": true
+    },
+    {
+     "q": "A5",
+     "marks": 3,
+     "topics": [
+      "M3_CHARACTERISTICS_SYSTEM_EMBEDDED"
+     ],
+     "text": "What are the important characteristics of an Embedded System?",
+     "tag_score": 0.81,
+     "auto_tag": true
+    },
+    {
+     "q": "A6",
+     "marks": 3,
+     "topics": [
+      "M3_PRODUCT_MODEL_DEVELOPMENT"
+     ],
+     "text": "Developing an embedded system mainly goes through various phases of the development life cycle. List down the various stages of the Embedded Product Development life cycle.",
+     "tag_score": 0.655,
+     "auto_tag": true
+    },
+    {
+     "q": "A7",
+     "marks": 3,
+     "topics": [
+      "M4_WE_ARDUINO_IDE"
+     ],
+     "text": "Why should we use Arduino? In which language was the Arduino software written?",
+     "tag_score": 0.624,
+     "auto_tag": true
+    },
+    {
+     "q": "A8",
+     "marks": 3,
+     "topics": [
+      "M4_WE_ARDUINO_IDE"
+     ],
+     "text": "What is an IDE? What are the features of Arduino IDE?",
+     "tag_score": 0.624,
+     "auto_tag": true
+    },
+    {
+     "q": "A9",
+     "marks": 3,
+     "topics": [
+      "M4_NOT_WHEN_NECESSARY"
+     ],
+     "text": "When is RTOS necessary and when is it not necessary in an embedded system?",
+     "tag_score": 0.949,
+     "auto_tag": true
+    },
+    {
+     "q": "A10",
+     "marks": 3,
+     "topics": [
+      "M4_TASK"
+     ],
+     "text": "Define task and task state.",
+     "tag_score": 0.93,
+     "auto_tag": true
+    },
+    {
+     "q": "B11a",
+     "marks": 7,
+     "topics": [
+      "M1_PROCESS_WRITING_DOWN"
+     ],
+     "text": "Write down the step by step process of writing an Assembly Language Program (ALP) with the help of a suitable example.",
+     "tag_score": 0.8,
+     "auto_tag": true
+    },
+    {
+     "q": "B11b",
+     "marks": 7,
+     "topics": [
+      "M1_ARCHITECTURE_MICROCONTROLLER"
+     ],
+     "text": "Draw and compare Von-Neumann and Harvard architecture.",
+     "tag_score": 0.542,
+     "auto_tag": true
+    },
+    {
+     "q": "B12a",
+     "marks": 7,
+     "topics": [
+      "M1_PINS_YOUR_ANSWER"
+     ],
+     "text": "How are ports and pins associated in 8051 Microcontroller? Draw a suitable diagram to illustrate your answer.",
+     "tag_score": 0.864,
+     "auto_tag": true
+    },
+    {
+     "q": "B12b",
+     "marks": 7,
+     "topics": [
+      "M1_MODES_ADDRESSING"
+     ],
+     "text": "CPU can access data in various ways which are called addressing modes. Explain the various addressing modes used by the 8051 microcontroller.",
+     "tag_score": 0.783,
+     "auto_tag": true
+    },
+    {
+     "q": "B13a",
+     "marks": 6,
+     "topics": [
+      "M2_CONNECTED_P2"
+     ],
+     "text": "LEDs are connected to ports P1 and P2. Write an 8051 C programming code that shows the count from 0 to FFH (0000 0000 to 1111 1111 in binary) on the LEDs.",
+     "tag_score": 0.726,
+     "auto_tag": true
+    },
+    {
+     "q": "B13b",
+     "marks": 8,
+     "topics": [
+      "M2_INTERRUPT_MICROCONTROLLER_PRIORITY"
+     ],
+     "text": "What are the steps followed by the Microcontroller upon activation of an interrupt? How can an interrupt be enabled or disabled?",
+     "tag_score": 0.632,
+     "auto_tag": true
+    },
+    {
+     "q": "B14a",
+     "marks": 6,
+     "topics": [
+      "M2_MEANS_HIGH_GOES"
+     ],
+     "text": "Assume that bit P2.3 is an input and represents the condition of an oven. If it goes high, it means that the oven is hot. Monitor the bit continuously. Whenever it goes high, send a high-to-low pulse to port P1.5 to turn on a buzzer.",
+     "tag_score": 0.871,
+     "auto_tag": true
+    },
+    {
+     "q": "B14b",
+     "marks": 8,
+     "topics": [
+      "M2_HELP_MICROCONTROLLER_LCD"
+     ],
+     "text": "With the help of a suitable example explain how LCD interfacing is done in 8051 microcontroller.",
+     "tag_score": 0.802,
+     "auto_tag": true
+    },
+    {
+     "q": "B15a",
+     "marks": 7,
+     "topics": [
+      "M3_ASSUMPTIONS_RESOURCES_REQUIRED"
+     ],
+     "text": "What hardware and software resources are required for designing an embedded system for an alarm clock? List your assumptions and support your answer with the help of a suitable block diagram.",
+     "tag_score": 0.791,
+     "auto_tag": true
+    },
+    {
+     "q": "B15b",
+     "marks": 7,
+     "topics": [
+      "M3_PRODUCT_MODEL_DEVELOPMENT"
+     ],
+     "text": "Draw the waterfall model of the embedded product development process and explain it.",
+     "tag_score": 0.789,
+     "auto_tag": true
+    },
+    {
+     "q": "B16a",
+     "marks": 7,
+     "topics": [
+      "M3_TOOLS_CHAIN_SOFTWARE"
+     ],
+     "text": "List the software development tools in an embedded system and state the function of Compiler and Debugger.",
+     "tag_score": 0.657,
+     "auto_tag": true
+    },
+    {
+     "q": "B16b",
+     "marks": 7,
+     "topics": [
+      "M3_DEVICE_DRIVERS_SYSTEMS"
+     ],
+     "text": "Describe the parallel port and serial port device drivers in embedded systems.",
+     "tag_score": 0.741,
+     "auto_tag": true
+    },
+    {
+     "q": "B17a",
+     "marks": 6,
+     "topics": [
+      "M4_THEY_WORLD_PHYSICAL"
+     ],
+     "text": "Define sensors and actuators. Explain how they interact with the physical world.",
+     "tag_score": 0.85,
+     "auto_tag": true
+    },
+    {
+     "q": "B17b",
+     "marks": 8,
+     "topics": [
+      "M4_BOARD_ARDUINO_UNO"
+     ],
+     "text": "Explain different pins/parts of Arduino Board.",
+     "tag_score": 0.591,
+     "auto_tag": true
+    },
+    {
+     "q": "B18a",
+     "marks": 6,
+     "topics": [
+      "M4_SPECIFICATIONS_TECHNICAL_UNO"
+     ],
+     "text": "Give technical specifications of Arduino Uno.",
+     "tag_score": 0.967,
+     "auto_tag": true
+    },
+    {
+     "q": "B18b",
+     "marks": 8,
+     "topics": [
+      "M4_SOUND_BUZZER_PLAY"
+     ],
+     "text": "Write a program to play buzzer sound using Arduino Uno.",
+     "tag_score": 0.914,
+     "auto_tag": true
+    },
+    {
+     "q": "B19a",
+     "marks": 7,
+     "topics": [
+      "M4_TASK"
+     ],
+     "text": "Write a short note on Context Switch and Task Synchronization.",
+     "tag_score": 0.554,
+     "auto_tag": true
+    },
+    {
+     "q": "B19b",
+     "marks": 7,
+     "topics": [
+      "M4_OPERATING_SYSTEM_TIME"
+     ],
+     "text": "Explain the characteristics of a Real Time embedded operating system.",
+     "tag_score": 0.749,
+     "auto_tag": true
+    },
+    {
+     "q": "B20a",
+     "marks": 7,
+     "topics": [
+      "M4_BASIC"
+     ],
+     "text": "State the function of Scheduler. Also illustrate the basic mechanism of pre-emptive scheduling.",
+     "tag_score": 0.709,
+     "auto_tag": true
+    },
+    {
+     "q": "B20b",
+     "marks": 7,
+     "topics": [
+      "M4_OPERATING_SYSTEM_TIME"
+     ],
+     "text": "What are the services provided by the Real Time Operating System (RTOS)? Explain the difference between RTOS and general operating system.",
+     "tag_score": 0.769,
+     "auto_tag": true
+    }
+   ],
+   "auto": false,
+   "scheme": "2019",
+   "extract_status": "ok"
+  },
+  {
+   "id": "Y24_RAT206",
+   "label": "2024 RAT206",
+   "type": "regular",
+   "course": "RAT206",
+   "source": "pyq/KTUNOTES_LIVE_RAT206_MICROCONTROLLERS_AND_EMBEDDED_SYSTEMS_2024_REGULAR.pdf",
+   "questions": [],
+   "auto": false,
+   "scheme": "2019",
+   "extract_status": "ok (hand-transcribed)",
+   "duplicate_of": "JAN24_RAT206"
+  },
+  {
+   "id": "JAN24_RAT206",
+   "label": "Jan 2024 RAT206",
+   "type": "supplementary",
+   "course": "RAT206",
+   "source": "pyq/KTUNOTES_LIVE_RAT206_MICROCONTROLLERS_AND_EMBEDDED_SYSTEMS_JAN_2024_REGULAR.pdf",
+   "questions": [
+    {
+     "q": "A1",
+     "marks": 3,
+     "topics": [
+      "M1_BETWEEN_MICROPROCESSOR_MICROCONTROLLE"
+     ],
+     "text": "Differentiate between RISC and CISC architectures.",
+     "tag_score": 0.467,
+     "auto_tag": true
+    },
+    {
+     "q": "A2",
+     "marks": 3,
+     "topics": [
+      "M1_POINTER_ABOUT_DATA"
+     ],
+     "text": "Explain about data pointer in 8051.",
+     "tag_score": 0.979,
+     "auto_tag": true
+    },
+    {
+     "q": "A3",
+     "marks": 3,
+     "topics": [
+      "M2_FUNCTION_REGISTER_SPECIAL"
+     ],
+     "text": "Describe the function of TCON special function register.",
+     "tag_score": 0.846,
+     "auto_tag": true
+    },
+    {
+     "q": "A4",
+     "marks": 3,
+     "topics": [
+      "M2_FUNCTION_REGISTER_SPECIAL"
+     ],
+     "text": "Explain PCON special function register.",
+     "tag_score": 0.814,
+     "auto_tag": true
+    },
+    {
+     "q": "A5",
+     "marks": 3,
+     "topics": [
+      "M3_GENERAL_PURPOSE_SYSTEM"
+     ],
+     "text": "List the general features of an embedded system.",
+     "tag_score": 0.644,
+     "auto_tag": true
+    },
+    {
+     "q": "A6",
+     "marks": 3,
+     "topics": [
+      "M3_SOC"
+     ],
+     "text": "Explain the concept of SoC.",
+     "tag_score": 0.815,
+     "auto_tag": true
+    },
+    {
+     "q": "A7",
+     "marks": 3,
+     "topics": [
+      "M4_BASIC"
+     ],
+     "text": "Describe the basic commands in Arduino.",
+     "tag_score": 0.672,
+     "auto_tag": true
+    },
+    {
+     "q": "A8",
+     "marks": 3,
+     "topics": [
+      "M4_FEATURES"
+     ],
+     "text": "List the main features of Atmega328.",
+     "tag_score": 0.655,
+     "auto_tag": true
+    },
+    {
+     "q": "A9",
+     "marks": 3,
+     "topics": [
+      "M4_POSIX"
+     ],
+     "text": "Explain the POSIX standard.",
+     "tag_score": 0.789,
+     "auto_tag": true
+    },
+    {
+     "q": "A10",
+     "marks": 3,
+     "topics": [
+      "M4_PROTOCOL_SPI_COMMUNICATION"
+     ],
+     "text": "Compare I2C and SPI protocols.",
+     "tag_score": 0.775,
+     "auto_tag": true
+    },
+    {
+     "q": "B11a",
+     "marks": 10,
+     "topics": [
+      "M1_ARCHITECTURE_MICROCONTROLLER"
+     ],
+     "text": "Explain the architecture of 8051 microcontroller with neat diagram.",
+     "tag_score": 0.891,
+     "auto_tag": true
+    },
+    {
+     "q": "B11b",
+     "marks": 4,
+     "topics": [
+      "M1_MODES_ADDRESSING"
+     ],
+     "text": "Describe the different types of addressing modes in 8051.",
+     "tag_score": 0.766,
+     "auto_tag": true
+    },
+    {
+     "q": "B12a",
+     "marks": 6,
+     "topics": [
+      "M1_ORGANIZATION_MEMORY_MICROCONTROLLER"
+     ],
+     "text": "Explain the memory organization in 8051 microcontrollers.",
+     "tag_score": 0.967,
+     "auto_tag": true
+    },
+    {
+     "q": "B12b",
+     "marks": 8,
+     "topics": [
+      "M1_LOCATION_NUMBERS_ADD"
+     ],
+     "text": "Write an assembly language program to add the first 20 natural numbers and store the sum in a RAM location.",
+     "tag_score": 0.667,
+     "auto_tag": true
+    },
+    {
+     "q": "B13",
+     "marks": 14,
+     "topics": [
+      "M2_LED_OFF_MICROCONTROLLER"
+     ],
+     "text": "Explain the interfacing of an LED with 8051 microcontroller using a connection diagram. Write an embedded C program to blink an LED with 8051 microcontroller.",
+     "tag_score": 0.661,
+     "auto_tag": true
+    },
+    {
+     "q": "B14",
+     "marks": 14,
+     "topics": [
+      "M2_HELP_MICROCONTROLLER_LCD"
+     ],
+     "text": "Explain LCD interfacing with 8051 microcontroller. Write an embedded C program to send letters B, C and E to the LCD using delays.",
+     "tag_score": 0.73,
+     "auto_tag": true
+    },
+    {
+     "q": "B15a",
+     "marks": 7,
+     "topics": [
+      "M3_DEVICE_DRIVERS_SYSTEMS"
+     ],
+     "text": "Describe middleware and device drivers in embedded system software.",
+     "tag_score": 0.797,
+     "auto_tag": true
+    },
+    {
+     "q": "B15b",
+     "marks": 7,
+     "topics": [
+      "M3_DEVICE_DRIVERS_SYSTEMS"
+     ],
+     "text": "Explain about memory and device peripherals in embedded systems.",
+     "tag_score": 0.591,
+     "auto_tag": true
+    },
+    {
+     "q": "B16",
+     "marks": 14,
+     "topics": [
+      "M3_TOOLS_CHAIN_SOFTWARE"
+     ],
+     "text": "Explain Tool chain in embedded system architecture.",
+     "tag_score": 0.782,
+     "auto_tag": true
+    },
+    {
+     "q": "B17",
+     "marks": 14,
+     "topics": [
+      "M4_BOARD_ARDUINO_UNO"
+     ],
+     "text": "Draw the board level schematic representation of Arduino Uno and explain each component.",
+     "tag_score": 0.718,
+     "auto_tag": true
+    },
+    {
+     "q": "B18",
+     "marks": 14,
+     "topics": [
+      "M4_PROGRAM_LM35_TEMPERATURE"
+     ],
+     "text": "Explain in detail the interfacing of temperature sensor LM35 with relevant program and circuit connection.",
+     "tag_score": 0.635,
+     "auto_tag": true
+    },
+    {
+     "q": "B19a",
+     "marks": 4,
+     "topics": [
+      "M4_FUNCTIONAL_LAYERS_COMPUTER"
+     ],
+     "text": "Explain the functional layers of a computer system.",
+     "tag_score": 0.946,
+     "auto_tag": true
+    },
+    {
+     "q": "B19b",
+     "marks": 10,
+     "topics": [
+      "M4_OPERATING_SYSTEM_TIME"
+     ],
+     "text": "Describe the functions performed by an operating system.",
+     "tag_score": 0.612,
+     "auto_tag": true
+    },
+    {
+     "q": "B20",
+     "marks": 14,
+     "topics": [
+      "M4_RTOS"
+     ],
+     "text": "Explain RTOS and compare RTOS with General purpose OS.",
+     "tag_score": 0.848,
+     "auto_tag": true
+    }
+   ],
+   "auto": false,
+   "scheme": "2019",
+   "extract_status": "ok"
+  },
+  {
+   "id": "MAY24_RAT206",
+   "label": "May 2024 RAT206",
+   "type": "regular",
+   "course": "RAT206",
+   "source": "pyq/KTUNOTES_LIVE_RAT206_MICROCONTROLLERS_AND_EMBEDDED_SYSTEMS_MAY_2024_2024_REGULAR.pdf",
+   "questions": [
+    {
+     "q": "A1",
+     "marks": 3,
+     "topics": [
+      "M1_FEATURES_MICROCONTROLLER"
+     ],
+     "text": "List the main features of 8051 Microcontroller.",
+     "tag_score": 0.707,
+     "auto_tag": true
+    },
+    {
+     "q": "A2",
+     "marks": 3,
+     "topics": [
+      "M1_USED_MICROCONTROLLER"
+     ],
+     "text": "Describe the different types of buses used in 8051 Microcontroller.",
+     "tag_score": 0.727,
+     "auto_tag": true
+    },
+    {
+     "q": "A3",
+     "marks": 3,
+     "topics": [
+      "M2_MUL_DIV_AB"
+     ],
+     "text": "Explain the function of the instructions in 8051 microcontroller: MUL AB & DIV AB.",
+     "tag_score": 0.922,
+     "auto_tag": true
+    },
+    {
+     "q": "A4",
+     "marks": 3,
+     "topics": [
+      "M2_PROGRAMMING_EMBEDDED"
+     ],
+     "text": "Differentiate ALP & embedded C programming.",
+     "tag_score": 0.835,
+     "auto_tag": true
+    },
+    {
+     "q": "A5",
+     "marks": 3,
+     "topics": [
+      "M3_ELECTRONICS_COMPONENTS_APPLICATIONS",
+      "M3_HARDWARE_SYSTEMS_EMBEDDED"
+     ],
+     "text": "Define an Embedded system.",
+     "tag_score": 0.596,
+     "auto_tag": true
+    },
+    {
+     "q": "A6",
+     "marks": 3,
+     "topics": [
+      "M3_TOOLS_CHAIN_SOFTWARE"
+     ],
+     "text": "Explain the need of Tool chains in embedded system.",
+     "tag_score": 0.748,
+     "auto_tag": true
+    },
+    {
+     "q": "A7",
+     "marks": 3,
+     "topics": [
+      "M4_MEMORY"
+     ],
+     "text": "Describe the memory allocations in Arduino Uno.",
+     "tag_score": 0.633,
+     "auto_tag": true
+    },
+    {
+     "q": "A8",
+     "marks": 3,
+     "topics": [
+      "M4_BOARD_ARDUINO_UNO"
+     ],
+     "text": "Justify the recommendation for Arduino Uno board over other boards for beginners.",
+     "tag_score": 0.662,
+     "auto_tag": true
+    },
+    {
+     "q": "A9",
+     "marks": 3,
+     "topics": [
+      "M4_FUNCTIONAL_LAYERS_COMPUTER"
+     ],
+     "text": "Explain the different functional layers of a computer system?",
+     "tag_score": 0.905,
+     "auto_tag": true
+    },
+    {
+     "q": "A10",
+     "marks": 3,
+     "topics": [
+      "M4_KERNEL_MONOLITHIC_FUNCTION"
+     ],
+     "text": "List the advantage and disadvantages of Monolithic Kernel.",
+     "tag_score": 0.693,
+     "auto_tag": true
+    },
+    {
+     "q": "B11a",
+     "marks": 10,
+     "topics": [
+      "M1_ARCHITECTURE_MICROCONTROLLER"
+     ],
+     "text": "Explain the architecture of 8051 Microcontroller with neat block diagram.",
+     "tag_score": 0.748,
+     "auto_tag": true
+    },
+    {
+     "q": "B11b",
+     "marks": 4,
+     "topics": [
+      "M1_STACK_R6_WHERE"
+     ],
+     "text": "Write an assembly language code to push R5, R6 and A onto the stack and then pop them back into R2, R3 and B, where register B=register A, R2=R6 and R3=R5.",
+     "tag_score": 0.842,
+     "auto_tag": true
+    },
+    {
+     "q": "B12a",
+     "marks": 10,
+     "topics": [
+      "M1_ORGANIZATION_MEMORY_MICROCONTROLLER"
+     ],
+     "text": "Explain in detail about the memory organization of 8051 Microcontroller.",
+     "tag_score": 0.87,
+     "auto_tag": true
+    },
+    {
+     "q": "B12b",
+     "marks": 4,
+     "topics": [
+      "M1_LOCATION_NUMBERS_ADD"
+     ],
+     "text": "Write an ALP program to transfer a block of data from internal memory location to external memory location.",
+     "tag_score": 0.584,
+     "auto_tag": true
+    },
+    {
+     "q": "B13a",
+     "marks": 7,
+     "topics": [
+      "M2_INTERRUPT_MICROCONTROLLER_PRIORITY"
+     ],
+     "text": "Explain the various interrupts in 8051 microcontrollers with their priority.",
+     "tag_score": 0.701,
+     "auto_tag": true
+    },
+    {
+     "q": "B13b",
+     "marks": 7,
+     "topics": [
+      "M2_TMOD_STRUCTURE_REGISTER"
+     ],
+     "text": "Explain the structure of TMOD register.",
+     "tag_score": 0.977,
+     "auto_tag": true
+    },
+    {
+     "q": "B14a",
+     "marks": 7,
+     "topics": [
+      "M2_DISPLAY_LCD_MESSAGE"
+     ],
+     "text": "Explain about the interfacing of LCD peripheral with 8051 Microcontroller. Write an ALP to display the message 'HELLO' in LCD Display.",
+     "tag_score": 0.823,
+     "auto_tag": true
+    },
+    {
+     "q": "B14b",
+     "marks": 7,
+     "topics": [
+      "M2_COMMUNICATION_SERIAL_REGISTERS"
+     ],
+     "text": "Explain about the serial communication registers in 8051 Microcontroller.",
+     "tag_score": 0.844,
+     "auto_tag": true
+    },
+    {
+     "q": "B15",
+     "marks": 14,
+     "topics": [
+      "M3_PROCESS_DESIGN_STEPS"
+     ],
+     "text": "Explain in detail the steps involved in embedded system design process with neat diagram.",
+     "tag_score": 0.895,
+     "auto_tag": true
+    },
+    {
+     "q": "B16",
+     "marks": 14,
+     "topics": [
+      "M3_PRODUCT_MODEL_DEVELOPMENT"
+     ],
+     "text": "Explain in detail any two embedded product life cycle models with necessary diagrams.",
+     "tag_score": 0.69,
+     "auto_tag": true
+    },
+    {
+     "q": "B17a",
+     "marks": 7,
+     "topics": [
+      "M4_BOARD_ARDUINO_UNO"
+     ],
+     "text": "Explain the different pins of Arduino Uno Board.",
+     "tag_score": 0.771,
+     "auto_tag": true
+    },
+    {
+     "q": "B17b",
+     "marks": 7,
+     "topics": [
+      "M4_MOTOR_STEPPER_DIRECTION"
+     ],
+     "text": "Write an Arduino sketch to control speed and direction of spin of a dc motor.",
+     "tag_score": 0.608,
+     "auto_tag": true
+    },
+    {
+     "q": "B18",
+     "marks": 14,
+     "topics": [
+      "M4_PROGRAM_LM35_TEMPERATURE"
+     ],
+     "text": "Write a program to monitor the room temperature by interfacing LM35 and seven segment display with Arduino Uno board.",
+     "tag_score": 0.838,
+     "auto_tag": true
+    },
+    {
+     "q": "B19a",
+     "marks": 7,
+     "topics": [
+      "M4_FUNCTIONAL_LAYERS_COMPUTER"
+     ],
+     "text": "Explain the functional block diagram of an OS.",
+     "tag_score": 0.553,
+     "auto_tag": true
+    },
+    {
+     "q": "B19b",
+     "marks": 7,
+     "topics": [
+      "M4_OS_PROCESS"
+     ],
+     "text": "Compare General Purpose OS and Real Time OS.",
+     "tag_score": 0.655,
+     "auto_tag": true
+    },
+    {
+     "q": "B20a",
+     "marks": 7,
+     "topics": [
+      "M4_PROTOCOL_SPI_COMMUNICATION"
+     ],
+     "text": "Explain SPI communication protocol.",
+     "tag_score": 0.939,
+     "auto_tag": true
+    },
+    {
+     "q": "B20b",
+     "marks": 7,
+     "topics": [
+      "M4_RS232_HELPS_COMMUNICATION"
+     ],
+     "text": "Explain how RS232 helps in communication.",
+     "tag_score": 0.979,
+     "auto_tag": true
+    }
+   ],
+   "auto": false,
+   "scheme": "2019",
+   "extract_status": "ok"
+  },
+  {
+   "id": "Y25_RAT206",
+   "label": "Apr 2025 RAT206",
+   "type": "regular",
+   "course": "RAT206",
+   "source": "pyq/KTUNOTES_LIVE_RAT206_MICROCONTROLLERS_AND_EMBEDDED_SYSTEMS_2025_REGULAR.pdf",
+   "questions": [
+    {
+     "q": "A1",
+     "marks": 3,
+     "topics": [
+      "M1_BETWEEN_MICROPROCESSOR_MICROCONTROLLE"
+     ],
+     "text": "Differentiate between a microprocessor and a microcontroller.",
+     "tag_score": 0.948,
+     "auto_tag": true
+    },
+    {
+     "q": "A2",
+     "marks": 3,
+     "topics": [
+      "M1_MODES_ADDRESSING"
+     ],
+     "text": "Compare an immediate addressing mode with an indexed addressing mode in 8051 with suitable examples.",
+     "tag_score": 0.854,
+     "auto_tag": true
+    },
+    {
+     "q": "A3",
+     "marks": 3,
+     "topics": [
+      "M2_INTERRUPT_MICROCONTROLLER_PRIORITY"
+     ],
+     "text": "Discuss about Interrupt Enable (IE) and Interrupt Priority (IP) register in 8051 microcontroller.",
+     "tag_score": 0.745,
+     "auto_tag": true
+    },
+    {
+     "q": "A4",
+     "marks": 3,
+     "topics": [
+      "M2_PROGRAMMING_EMBEDDED"
+     ],
+     "text": "What is embedded C programming? How is it different from assembly level programming?",
+     "tag_score": 0.888,
+     "auto_tag": true
+    },
+    {
+     "q": "A5",
+     "marks": 3,
+     "topics": [
+      "M3_SOC"
+     ],
+     "text": "What is SoC? Give example.",
+     "tag_score": 0.953,
+     "auto_tag": true
+    },
+    {
+     "q": "A6",
+     "marks": 3,
+     "topics": [
+      "M3_ASSEMBLER_BETWEEN_INTERPRETER"
+     ],
+     "text": "Differentiate between an assembler and an interpreter.",
+     "tag_score": 0.982,
+     "auto_tag": true
+    },
+    {
+     "q": "A7",
+     "marks": 3,
+     "topics": [
+      "M4_BLINK_LED_PROGRAM"
+     ],
+     "text": "Write a sketch to blink an LED using Arduino.",
+     "tag_score": 0.756,
+     "auto_tag": true
+    },
+    {
+     "q": "A8",
+     "marks": 3,
+     "topics": [
+      "M4_WE_ARDUINO_IDE"
+     ],
+     "text": "How can we configure Arduino Uno pins as input and output. Give examples.",
+     "tag_score": 0.522,
+     "auto_tag": true
+    },
+    {
+     "q": "A9",
+     "marks": 3,
+     "topics": [
+      "M4_ABSTRACTION"
+     ],
+     "text": "What is abstraction?",
+     "tag_score": 0.958,
+     "auto_tag": true
+    },
+    {
+     "q": "A10",
+     "marks": 3,
+     "topics": [
+      "M4_POSIX"
+     ],
+     "text": "Define the term POSIX.",
+     "tag_score": 0.826,
+     "auto_tag": true
+    },
+    {
+     "q": "B11a",
+     "marks": 10,
+     "topics": [
+      "M1_FEATURES_MICROCONTROLLER"
+     ],
+     "text": "Describe the unique features of an 8051 microcontroller with a neat diagram showing its architecture and related hardware.",
+     "tag_score": 0.662,
+     "auto_tag": true
+    },
+    {
+     "q": "B11b",
+     "marks": 4,
+     "topics": [
+      "M1_MOV_DPTR_INSTRUCTION"
+     ],
+     "text": "Consider the instruction MOV DPTR, A. Is this a valid one? Comment with reason.",
+     "tag_score": 0.708,
+     "auto_tag": true
+    },
+    {
+     "q": "B12a",
+     "marks": 6,
+     "topics": [
+      "M1_LOCATION_NUMBERS_ADD"
+     ],
+     "text": "Write an ALP to add two 8 bit numbers which are stored in the memory locations 4550H and 4551H whose result should be stored in the locations 4552H and 4553H respectively.",
+     "tag_score": 0.774,
+     "auto_tag": true
+    },
+    {
+     "q": "B12b",
+     "marks": 8,
+     "topics": [
+      "M1_ORGANIZATION_MEMORY_MICROCONTROLLER"
+     ],
+     "text": "Explain in detail the internal memory organization of 8051 microcontroller.",
+     "tag_score": 0.848,
+     "auto_tag": true
+    },
+    {
+     "q": "B13a",
+     "marks": 6,
+     "topics": [
+      "M2_COMMUNICATION_SERIAL_REGISTERS"
+     ],
+     "text": "Describe the 8051 serial communication procedure and its registers in detail.",
+     "tag_score": 0.823,
+     "auto_tag": true
+    },
+    {
+     "q": "B13b",
+     "marks": 8,
+     "topics": [
+      "M2_DISPLAY_LCD_MESSAGE"
+     ],
+     "text": "Explain the interfacing of a seven segment display with 8051 microcontroller.",
+     "tag_score": 0.484,
+     "auto_tag": true
+    },
+    {
+     "q": "B14a",
+     "marks": 8,
+     "topics": [
+      "M2_TIMER_OPERATION_COUNTER",
+      "M2_TMOD_STRUCTURE_REGISTER"
+     ],
+     "text": "What is a TMOD register? Explain the different modes of timer used in 8051.",
+     "tag_score": 0.532,
+     "auto_tag": true
+    },
+    {
+     "q": "B14b",
+     "marks": 6,
+     "topics": [
+      "M2_LED_OFF_MICROCONTROLLER"
+     ],
+     "text": "Write an ALP to turn on and turn off an LED with 8051 microcontroller.",
+     "tag_score": 0.831,
+     "auto_tag": true
+    },
+    {
+     "q": "B15a",
+     "marks": 10,
+     "topics": [
+      "M3_PROCESS_DESIGN_STEPS"
+     ],
+     "text": "Explain in detail the embedded system design process.",
+     "tag_score": 0.825,
+     "auto_tag": true
+    },
+    {
+     "q": "B15b",
+     "marks": 4,
+     "topics": [
+      "M3_OPERATING_SYSTEM"
+     ],
+     "text": "Define an Operating System. Give examples.",
+     "tag_score": 0.948,
+     "auto_tag": true
+    },
+    {
+     "q": "B16a",
+     "marks": 10,
+     "topics": [
+      "M3_ELECTRONICS_COMPONENTS_APPLICATIONS"
+     ],
+     "text": "Define an embedded system and list any four features of an embedded system. Explain the applications of embedded system in consumer electronics and robotics.",
+     "tag_score": 0.827,
+     "auto_tag": true
+    },
+    {
+     "q": "B16b",
+     "marks": 4,
+     "topics": [
+      "M3_PRODUCT_MODEL_DEVELOPMENT"
+     ],
+     "text": "Discuss the waterfall model of embedded product development lifecycle.",
+     "tag_score": 0.801,
+     "auto_tag": true
+    },
+    {
+     "q": "B17",
+     "marks": 14,
+     "topics": [
+      "M4_BOARD_ARDUINO_UNO"
+     ],
+     "text": "Explain the components of Arduino Uno board with the help of block level schematic diagram.",
+     "tag_score": 0.747,
+     "auto_tag": true
+    },
+    {
+     "q": "B18",
+     "marks": 14,
+     "topics": [
+      "M4_PROGRAM_LM35_TEMPERATURE"
+     ],
+     "text": "Write an embedded C program to monitor the temperature of a system using LM35 and seven segment display with the aid of Arduino Uno board.",
+     "tag_score": 0.826,
+     "auto_tag": true
+    },
+    {
+     "q": "B19a",
+     "marks": 4,
+     "topics": [
+      "M4_PROTOCOL_SPI_COMMUNICATION"
+     ],
+     "text": "Explain the term SPI protocol.",
+     "tag_score": 0.76,
+     "auto_tag": true
+    },
+    {
+     "q": "B19b",
+     "marks": 10,
+     "topics": [
+      "M4_KERNEL_MONOLITHIC_FUNCTION"
+     ],
+     "text": "Define the term kernel. What are its functions? Discuss the two types of kernels with suitable examples.",
+     "tag_score": 0.733,
+     "auto_tag": true
+    },
+    {
+     "q": "B20a",
+     "marks": 10,
+     "topics": [
+      "M4_TASK"
+     ],
+     "text": "Describe a task with the help of a state transition diagram. List the various types of tasks.",
+     "tag_score": 0.778,
+     "auto_tag": true
+    },
+    {
+     "q": "B20b",
+     "marks": 4,
+     "topics": [
+      "M4_TASK"
+     ],
+     "text": "Compare a preemptible task and a non-preemptible task.",
+     "tag_score": 0.789,
+     "auto_tag": true
+    }
+   ],
+   "auto": false,
+   "scheme": "2019",
+   "extract_status": "ok"
+  },
+  {
+   "id": "APR25_RAT206",
+   "label": "Apr 2025 RAT206",
+   "type": "supplementary",
+   "course": "RAT206",
+   "source": "pyq/KTUNOTES_LIVE_RAT206_MICROCONTROLLERS_AND_EMBEDDED_SYSTEMS_APR_2025_REGULAR.pdf",
+   "questions": [],
+   "auto": false,
+   "scheme": "2019",
+   "extract_status": "ok (hand-transcribed)",
+   "duplicate_of": "Y25_RAT206"
+  },
+  {
+   "id": "Y26_RAT206",
+   "label": "2026 RAT206",
+   "type": "regular",
+   "course": "RAT206",
+   "source": "pyq/KTUNOTES_LIVE_RAT206_MICROCONTROLLERS_AND_EMBEDDED_SYSTEMS_2026_REGULAR.pdf",
+   "questions": [],
+   "auto": false,
+   "extract_status": "ok (hand-transcribed)",
+   "duplicate_of": "JAN26_RAT206",
+   "scheme": "2019"
+  },
+  {
+   "id": "JAN26_RAT206",
+   "label": "Jan 2026 RAT206",
+   "type": "supplementary",
+   "course": "RAT206",
+   "source": "pyq/KTUNOTES_LIVE_RAT206_MICROCONTROLLERS_AND_EMBEDDED_SYSTEMS_JAN_2026_REGULAR.pdf",
+   "questions": [
+    {
+     "q": "A1",
+     "marks": 3,
+     "topics": [
+      "M1_CLOCK_SYSTEM_BUSES"
+     ],
+     "text": "Define the terms a) system clock b) system buses of a computer.",
+     "tag_score": 0.88,
+     "auto_tag": true
+    },
+    {
+     "q": "A2",
+     "marks": 3,
+     "topics": [
+      "M1_PORT1_STRUCTURE_MICROCONTROLLERS"
+     ],
+     "text": "Draw the structure of I/O Port1 of 8051 microcontrollers.",
+     "tag_score": 0.977,
+     "auto_tag": true
+    },
+    {
+     "q": "A3",
+     "marks": 3,
+     "topics": [
+      "M2_INTERRUPT_MICROCONTROLLER_PRIORITY"
+     ],
+     "text": "Define an interrupt of 8051.",
+     "tag_score": 0.749,
+     "auto_tag": true
+    },
+    {
+     "q": "A4",
+     "marks": 3,
+     "topics": [
+      "M2_FUNCTION_REGISTER_SPECIAL"
+     ],
+     "text": "Describe register format and functions of each bit of IE register.",
+     "tag_score": 0.605,
+     "auto_tag": true
+    },
+    {
+     "q": "A5",
+     "marks": 3,
+     "topics": [
+      "M3_TYPES_IDENTIFY_SYSTEMS"
+     ],
+     "text": "Identify the different types of Embedded Systems.",
+     "tag_score": 0.882,
+     "auto_tag": true
+    },
+    {
+     "q": "A6",
+     "marks": 3,
+     "topics": [
+      "M3_ELECTRONICS_COMPONENTS_APPLICATIONS"
+     ],
+     "text": "List the advantages of Embedded Systems.",
+     "tag_score": 0.403,
+     "auto_tag": true
+    },
+    {
+     "q": "A7",
+     "marks": 3,
+     "topics": [
+      "M4_FEATURES"
+     ],
+     "text": "List out the features of Atmega328P in Arduino UNO.",
+     "tag_score": 0.669,
+     "auto_tag": true
+    },
+    {
+     "q": "A8",
+     "marks": 3,
+     "topics": [
+      "M4_NO_PIN_MODE"
+     ],
+     "text": "Describe different mode options available in the pin function of Arduino UNO: pinMode (pin no, Mode)",
+     "tag_score": 0.886,
+     "auto_tag": true
+    },
+    {
+     "q": "A9",
+     "marks": 3,
+     "topics": [
+      "M4_OPERATING_SYSTEM_TIME"
+     ],
+     "text": "Describe the function of a Task scheduler in an Operating System.",
+     "tag_score": 0.584,
+     "auto_tag": true
+    },
+    {
+     "q": "A10",
+     "marks": 3,
+     "topics": [
+      "M4_TASK"
+     ],
+     "text": "Differentiate between hard-Realtime and soft-Realtime task.",
+     "tag_score": 0.562,
+     "auto_tag": true
+    },
+    {
+     "q": "B11a",
+     "marks": 4,
+     "topics": [
+      "M1_PSW_FORMAT_BIT"
+     ],
+     "text": "Illustrate the register format of PSW with functions of each bit.",
+     "tag_score": 0.921,
+     "auto_tag": true
+    },
+    {
+     "q": "B11b",
+     "marks": 10,
+     "topics": [
+      "M1_ORGANIZATION_MEMORY_MICROCONTROLLER"
+     ],
+     "text": "Describe the memory organization of 8051 with a list of any 5 SFR and its role.",
+     "tag_score": 0.698,
+     "auto_tag": true
+    },
+    {
+     "q": "B12a",
+     "marks": 6,
+     "topics": [
+      "M1_MOV_DPTR_INSTRUCTION"
+     ],
+     "text": "Identify the addressing modes used in the following instructions of 8051: a) MOVX @DPTR, A b) PUSH 0E0H c) ADD A, R5 d) MOV @R1, A e) MOVC A, @A+DPTR f) MOV A, #10001001B.",
+     "tag_score": 0.782,
+     "auto_tag": true
+    },
+    {
+     "q": "B12b",
+     "marks": 8,
+     "topics": [
+      "M1_LOCATION_NUMBERS_ADD"
+     ],
+     "text": "Write an assembly language program to add 10 numbers stored from 4601H to 460AH, store the result at location 460BH.",
+     "tag_score": 0.751,
+     "auto_tag": true
+    },
+    {
+     "q": "B13a",
+     "marks": 10,
+     "topics": [
+      "M2_INTERRUPT_MICROCONTROLLER_PRIORITY",
+      "M2_HELP_MICROCONTROLLER_LCD"
+     ],
+     "text": "With the help of a diagram explain in detail the interrupt structure of 8051 microcontroller.",
+     "tag_score": 0.517,
+     "auto_tag": true
+    },
+    {
+     "q": "B13b",
+     "marks": 4,
+     "topics": [
+      "M2_MHZ_LOADED_HEXADECIMAL"
+     ],
+     "text": "Given the clock frequency = 11.0592MHz of 8051, calculate the hexadecimal value to be loaded into the Timer0 register to generate a delay of 1ms.",
+     "tag_score": 0.794,
+     "auto_tag": true
+    },
+    {
+     "q": "B14a",
+     "marks": 10,
+     "topics": [
+      "M2_DISPLAY_LCD_MESSAGE"
+     ],
+     "text": "Write an embedded C program to display 'MCES END SEM EXAM'25' on an LCD interfaced with ports P2 and P1 of 8051.",
+     "tag_score": 0.555,
+     "auto_tag": true
+    },
+    {
+     "q": "B14b",
+     "marks": 4,
+     "topics": [
+      "M2_INTERRUPT_MICROCONTROLLER_PRIORITY"
+     ],
+     "text": "Describe the steps to be done by the microcontroller to handle the occurrence of an interrupt.",
+     "tag_score": 0.52,
+     "auto_tag": true
+    },
+    {
+     "q": "B15a",
+     "marks": 9,
+     "topics": [
+      "M3_HARDWARE_SYSTEMS_EMBEDDED"
+     ],
+     "text": "Draw and explain in detail the Embedded System Hardware Architecture.",
+     "tag_score": 0.833,
+     "auto_tag": true
+    },
+    {
+     "q": "B15b",
+     "marks": 5,
+     "topics": [
+      "M3_ELECTRONICS_COMPONENTS_APPLICATIONS"
+     ],
+     "text": "Illustrate the application of Embedded System in Automotive Electronics.",
+     "tag_score": 0.756,
+     "auto_tag": true
+    },
+    {
+     "q": "B16a",
+     "marks": 10,
+     "topics": [
+      "M3_PROCESS_DESIGN_STEPS"
+     ],
+     "text": "Identify the different steps involved in the Embedded System Design Process.",
+     "tag_score": 0.829,
+     "auto_tag": true
+    },
+    {
+     "q": "B16b",
+     "marks": 4,
+     "topics": [
+      "M3_GENERAL_PURPOSE_SYSTEM"
+     ],
+     "text": "Compare general purpose computer system with an Embedded System.",
+     "tag_score": 0.842,
+     "auto_tag": true
+    },
+    {
+     "q": "B17a",
+     "marks": 8,
+     "topics": [
+      "M4_BLINK_LED_PROGRAM"
+     ],
+     "text": "Write a program to blink an LED with a push button switch interfaced with Arduino UNO.",
+     "tag_score": 0.735,
+     "auto_tag": true
+    },
+    {
+     "q": "B17b",
+     "marks": 6,
+     "topics": [
+      "M4_WE_ARDUINO_IDE"
+     ],
+     "text": "Describe how we can program Arduino using the Arduino IDE.",
+     "tag_score": 0.866,
+     "auto_tag": true
+    },
+    {
+     "q": "B18a",
+     "marks": 4,
+     "topics": [
+      "M4_GPIO_FUNCTIONS"
+     ],
+     "text": "Define GPIO and its associated functions.",
+     "tag_score": 0.805,
+     "auto_tag": true
+    },
+    {
+     "q": "B18b",
+     "marks": 10,
+     "topics": [
+      "M4_PROGRAM_LM35_TEMPERATURE"
+     ],
+     "text": "Write a program to display numbers 0 to 9 using a 7-segment display interfaced with Arduino UNO.",
+     "tag_score": 0.494,
+     "auto_tag": true
+    },
+    {
+     "q": "B19a",
+     "marks": 7,
+     "topics": [
+      "M4_OS_PROCESS"
+     ],
+     "text": "Draw and explain state transition diagram/process life cycle of a process in an OS.",
+     "tag_score": 0.725,
+     "auto_tag": true
+    },
+    {
+     "q": "B19b",
+     "marks": 7,
+     "topics": [
+      "M4_KERNEL_MONOLITHIC_FUNCTION"
+     ],
+     "text": "Differentiate between microkernel and monolithic kernel.",
+     "tag_score": 0.715,
+     "auto_tag": true
+    },
+    {
+     "q": "B20a",
+     "marks": 5,
+     "topics": [
+      "M4_PROTOCOL_SPI_COMMUNICATION"
+     ],
+     "text": "Identify the features of communication protocols a) USB b) I2C.",
+     "tag_score": 0.625,
+     "auto_tag": true
+    },
+    {
+     "q": "B20b",
+     "marks": 9,
+     "topics": [
+      "M4_OS_PROCESS"
+     ],
+     "text": "Describe the functions of an OS.",
+     "tag_score": 0.639,
+     "auto_tag": true
+    }
+   ],
+   "auto": false,
+   "extract_status": "ok",
+   "scheme": "2019"
+  },
+  {
+   "id": "MAY26_RAT206",
+   "label": "May 2026 RAT206",
+   "type": "supplementary",
+   "course": "RAT206",
+   "source": "pyq/KTUNOTES_LIVE_RAT206_MICROCONTROLLERS_AND_EMBEDDED_SYSTEMS_MAY_2026_REGULAR.pdf",
+   "questions": [
+    {
+     "q": "A1",
+     "marks": 3,
+     "topics": [
+      "M1_BASIC_COMPUTER_BLOCK"
+     ],
+     "text": "Describe the basic block diagram of a computer.",
+     "tag_score": 0.975,
+     "auto_tag": true
+    },
+    {
+     "q": "A2",
+     "marks": 3,
+     "topics": [
+      "M1_ARCHITECTURE_MICROCONTROLLER"
+     ],
+     "text": "Define the term 'computer architecture' and summarize the type of computer architecture and instruction type of 8051 microcontroller.",
+     "tag_score": 0.759,
+     "auto_tag": true
+    },
+    {
+     "q": "A3",
+     "marks": 3,
+     "topics": [
+      "M2_COMMUNICATION_SERIAL_REGISTERS"
+     ],
+     "text": "Explain the role of SCON register in selecting different modes of serial communication in 8051.",
+     "tag_score": 0.723,
+     "auto_tag": true
+    },
+    {
+     "q": "A4",
+     "marks": 3,
+     "topics": [
+      "M2_CONNECTED_P2"
+     ],
+     "text": "Illustrate how an LED can be connected to pin P2.3 of 8051.",
+     "tag_score": 0.714,
+     "auto_tag": true
+    },
+    {
+     "q": "A5",
+     "marks": 3,
+     "topics": [
+      "M3_ELECTRONICS_COMPONENTS_APPLICATIONS"
+     ],
+     "text": "Define an Embedded System and describe the components also.",
+     "tag_score": 0.551,
+     "auto_tag": true
+    },
+    {
+     "q": "A6",
+     "marks": 3,
+     "topics": [
+      "M3_ELECTRONICS_COMPONENTS_APPLICATIONS"
+     ],
+     "text": "List 3 examples of embedded systems from consumer electronics.",
+     "tag_score": 0.685,
+     "auto_tag": true
+    },
+    {
+     "q": "A7",
+     "marks": 3,
+     "topics": [
+      "M4_DIGITAL_PWM_FEATURE"
+     ],
+     "text": "Identify the digital I/O pins of Arduino UNO which has the PWM feature.",
+     "tag_score": 0.851,
+     "auto_tag": true
+    },
+    {
+     "q": "A8",
+     "marks": 3,
+     "topics": [
+      "M4_SPECIFICATIONS_TECHNICAL_UNO"
+     ],
+     "text": "Describe the technical specifications of Arduino UNO.",
+     "tag_score": 0.967,
+     "auto_tag": true
+    },
+    {
+     "q": "A9",
+     "marks": 3,
+     "topics": [
+      "M4_RTOS"
+     ],
+     "text": "List 3 examples for RTOS.",
+     "tag_score": 0.943,
+     "auto_tag": true
+    },
+    {
+     "q": "A10",
+     "marks": 3,
+     "topics": [
+      "M4_OS_PROCESS"
+     ],
+     "text": "Differentiate Task/process Vs Thread in an OS.",
+     "tag_score": 0.659,
+     "auto_tag": true
+    },
+    {
+     "q": "B11a",
+     "marks": 9,
+     "topics": [
+      "M1_P3_P0_ALTERNATE"
+     ],
+     "text": "With the help of the pinout of 8051 microcontroller, Illustrate the alternate functions of I/O ports P3, P2 and P0.",
+     "tag_score": 0.843,
+     "auto_tag": true
+    },
+    {
+     "q": "B11b",
+     "marks": 5,
+     "topics": [
+      "M1_OUT_TYPE_INSTRUCTIONS"
+     ],
+     "text": "List out the type of instructions in 8051 microcontrollers.",
+     "tag_score": 0.946,
+     "auto_tag": true
+    },
+    {
+     "q": "B12a",
+     "marks": 6,
+     "topics": [
+      "M1_ABOVE_MUL_ACCUMULATOR"
+     ],
+     "text": "a) MUL AB c) DIV AB d) MOVX A, @DPTR explain the functions of register Accumulator in the above given instructions.",
+     "tag_score": 0.798,
+     "auto_tag": true
+    },
+    {
+     "q": "B12b",
+     "marks": 8,
+     "topics": [
+      "M1_ADDITION_OPERATIONS_ARITHMETIC"
+     ],
+     "text": "Write an assembly language program to perform the following arithmetic operations a) addition b) subtraction",
+     "tag_score": 0.836,
+     "auto_tag": true
+    },
+    {
+     "q": "B13a",
+     "marks": 5,
+     "topics": [
+      "M2_LED_OFF_MICROCONTROLLER"
+     ],
+     "text": "Write an ALP to turn on and turn off an LED by interfacing with 8051 microcontroller",
+     "tag_score": 0.841,
+     "auto_tag": true
+    },
+    {
+     "q": "B13b",
+     "marks": 9,
+     "topics": [
+      "M2_TIMER_OPERATION_COUNTER"
+     ],
+     "text": "Describe in detail 4 different operating modes of Timer and counter operation of 16-bit Timer0/1 in 8051.",
+     "tag_score": 0.715,
+     "auto_tag": true
+    },
+    {
+     "q": "B14a",
+     "marks": 10,
+     "topics": [
+      "M2_DISPLAY_LCD_MESSAGE"
+     ],
+     "text": "Write a program (embedded C) to display numbers \"0 to 9\" continuously on a 7-segment display interfaced with Port 2 of 8051.",
+     "tag_score": 0.618,
+     "auto_tag": true
+    },
+    {
+     "q": "B14b",
+     "marks": 4,
+     "topics": [
+      "M2_INTERRUPT_MICROCONTROLLER_PRIORITY"
+     ],
+     "text": "Summarize the interrupt sources of 8051 microcontroller.",
+     "tag_score": 0.551,
+     "auto_tag": true
+    },
+    {
+     "q": "B15a",
+     "marks": 8,
+     "topics": [
+      "M3_TOOLS_CHAIN_SOFTWARE"
+     ],
+     "text": "Explain in detail the software development tools used in Embedded System design process.",
+     "tag_score": 0.676,
+     "auto_tag": true
+    },
+    {
+     "q": "B15b",
+     "marks": 6,
+     "topics": [
+      "M3_PROCESS_DESIGN_STEPS"
+     ],
+     "text": "Describe the hardware-software co-design steps in the Embedded System development process.",
+     "tag_score": 0.599,
+     "auto_tag": true
+    },
+    {
+     "q": "B16a",
+     "marks": 5,
+     "topics": [
+      "M3_CHARACTERISTICS_SYSTEM_EMBEDDED"
+     ],
+     "text": "Discuss the desirable features and characteristics of an Embedded System.",
+     "tag_score": 0.786,
+     "auto_tag": true
+    },
+    {
+     "q": "B16b",
+     "marks": 9,
+     "topics": [
+      "M3_PRODUCT_MODEL_DEVELOPMENT"
+     ],
+     "text": "Summarize the embedded system development Water-fall lifecycle model.",
+     "tag_score": 0.584,
+     "auto_tag": true
+    },
+    {
+     "q": "B17a",
+     "marks": 10,
+     "topics": [
+      "M4_BOARD_ARDUINO_UNO"
+     ],
+     "text": "With the help of a board level schematic explain the different elements of Arduino UNO board.",
+     "tag_score": 0.826,
+     "auto_tag": true
+    },
+    {
+     "q": "B17b",
+     "marks": 4,
+     "topics": [
+      "M4_BLINK_LED_PROGRAM"
+     ],
+     "text": "Write a program to blink an LED continuously.",
+     "tag_score": 0.84,
+     "auto_tag": true
+    },
+    {
+     "q": "B18a",
+     "marks": 7,
+     "topics": [
+      "M4_GPIO_FUNCTIONS"
+     ],
+     "text": "Illustrate basic GPIO functions available in Arduino UNO.",
+     "tag_score": 0.751,
+     "auto_tag": true
+    },
+    {
+     "q": "B18b",
+     "marks": 7,
+     "topics": [
+      "M4_MOTOR_STEPPER_DIRECTION"
+     ],
+     "text": "Write a program to rotate stepper motor in the clockwise direction in a loop.",
+     "tag_score": 0.757,
+     "auto_tag": true
+    },
+    {
+     "q": "B19a",
+     "marks": 8,
+     "topics": [
+      "M4_MEMORY"
+     ],
+     "text": "Explain in detail memory hierarchy and virtual memory concept in an OS.",
+     "tag_score": 0.812,
+     "auto_tag": true
+    },
+    {
+     "q": "B19b",
+     "marks": 6,
+     "topics": [
+      "M4_FUNCTIONAL_LAYERS_COMPUTER"
+     ],
+     "text": "Describe the functional layers of an OS in detail.",
+     "tag_score": 0.838,
+     "auto_tag": true
+    },
+    {
+     "q": "B20a",
+     "marks": 8,
+     "topics": [
+      "M4_PROTOCOL_SPI_COMMUNICATION"
+     ],
+     "text": "Discuss the features of the communication protocols RS 232 and SPI.",
+     "tag_score": 0.802,
+     "auto_tag": true
+    },
+    {
+     "q": "B20b",
+     "marks": 6,
+     "topics": [
+      "M4_RTOS"
+     ],
+     "text": "Compare GPIO with RTOS.",
+     "tag_score": 0.727,
+     "auto_tag": true
+    }
+   ],
+   "auto": false,
+   "scheme": "2019",
+   "extract_status": "ok"
+  },
+  {
+   "id": "NOV26_PCEOT501",
+   "label": "Nov 2026",
+   "type": "regular",
+   "course": "PCEOT501",
+   "scheme": "2024",
+   "source": "../WhatsApp Image 2026-11-25 at 12.13.43 AM.jpeg (+ 12.14.00, 12.14.01)",
+   "extract_status": "ok",
+   "questions": [
+    {
+     "q": "A1",
+     "marks": 3,
+     "topics": [
+      "M4_TASK"
+     ],
+     "text": "Distinguish between hard and soft real-time systems with one application of each."
+    },
+    {
+     "q": "A2",
+     "marks": 3,
+     "topics": [
+      "M3_CHARACTERISTICS_SYSTEM_EMBEDDED"
+     ],
+     "text": "Explain the characteristics of an embedded system."
+    },
+    {
+     "q": "A3",
+     "marks": 3,
+     "topics": [
+      "FLAGS_NUMERICAL"
+     ],
+     "text": "Show the status of the CY, AC and P flags after the following instructions are executed: MOV A, #5AH; ADD A, #6BH"
+    },
+    {
+     "q": "A4",
+     "marks": 3,
+     "topics": [
+      "M2_MHZ_LOADED_HEXADECIMAL"
+     ],
+     "text": "Timer 0 of an 8051 running from an 11.0592 MHz crystal is operated in Mode 1 with TH0 = B8H and TL0 = 00H. Find the time delay generated before TF0 is set. What is the maximum delay obtainable in this mode?"
+    },
+    {
+     "q": "A5",
+     "marks": 3,
+     "topics": [
+      "M2_FUNCTION_REGISTER_SPECIAL"
+     ],
+     "text": "Show the instructions to (a) enable the Timer 1 interrupt and external hardware interrupt 0 (EX0), (b) then disable (mask) only the Timer 1 interrupt, and (c) disable all the interrupts with a single instruction. 8051 assembly instructions or Embedded C statements may be used."
+    },
+    {
+     "q": "A6",
+     "marks": 3,
+     "topics": [
+      "SERIAL_PROGRAMS"
+     ],
+     "text": "An 8051 running from an 11.0592 MHz crystal must communicate with a PC at 19200 baud. Show that this baud rate cannot be obtained with SMOD = 0 when Timer 1 is used in Mode 2, and find the value to be loaded into TH1 when SMOD = 1."
+    },
+    {
+     "q": "A7",
+     "marks": 3,
+     "topics": [
+      "ARM_CONDITIONAL"
+     ],
+     "text": "What is meant by conditional execution in ARM? Explain the significance of condition flags with one suitable example."
+    },
+    {
+     "q": "A8",
+     "marks": 3,
+     "topics": [
+      "ARM_PROGRAMMERS_MODEL"
+     ],
+     "text": "List any four registers in the ARM programmer's model and explain the role of each."
+    },
+    {
+     "q": "B9a",
+     "marks": 5,
+     "topics": [
+      "M1_ORGANIZATION_MEMORY_MICROCONTROLLER"
+     ],
+     "text": "Explain the memory organization in 8051 microcontroller."
+    },
+    {
+     "q": "B9b",
+     "marks": 4,
+     "topics": [
+      "M1_ARCHITECTURE_MICROCONTROLLER"
+     ],
+     "text": "Explain the on-chip peripherals of the 8051 microcontroller other than memory, stating one typical use of each."
+    },
+    {
+     "q": "B10a",
+     "marks": 3,
+     "topics": [
+      "M1_BETWEEN_MICROPROCESSOR_MICROCONTROLLE"
+     ],
+     "text": "State two differences between a microprocessor and a microcontroller, and explain why a microcontroller is preferred in an electronic energy meter."
+    },
+    {
+     "q": "B10b",
+     "marks": 6,
+     "topics": [
+      "M1_PSW_FORMAT_BIT",
+      "M1_USED_MICROCONTROLLER"
+     ],
+     "text": "Explain the role of the accumulator (A), the B register and the Program Status Word (PSW) in the 8051. For PSW = 18H, identify the register bank selected and the internal RAM address of R3."
+    },
+    {
+     "q": "B11a",
+     "marks": 4,
+     "topics": [
+      "M1_LOCATION_NUMBERS_ADD"
+     ],
+     "text": "Write an 8051 ALP/Embedded C program to copy a block of 12 bytes of data from internal RAM locations starting at 30H to locations starting at 50H."
+    },
+    {
+     "q": "B11b",
+     "marks": 5,
+     "topics": [
+      "DELAY_PROGRAMS"
+     ],
+     "text": "Write an 8051 ALP/Embedded C program to toggle all the bits of P1 continuously, with a software delay of about 100 ms between toggles. Assume a crystal frequency of 11.0592 MHz."
+    },
+    {
+     "q": "B12a",
+     "marks": 5,
+     "topics": [
+      "TIMER_PROGRAMS"
+     ],
+     "text": "Write an 8051 ALP/Embedded C program to toggle bit P2.4 continuously every 250 ms. Use Timer 1 in Mode 1 to create the delay, and assume a crystal frequency of 11.0592 MHz."
+    },
+    {
+     "q": "B12b",
+     "marks": 4,
+     "topics": [
+      "ASM_DIRECTIVES"
+     ],
+     "text": "Differentiate between an assembler directive and an instruction. Explain any three assembler directives of the 8051 with an example for each."
+    },
+    {
+     "q": "B13a",
+     "marks": 4,
+     "topics": [
+      "SERIAL_PROGRAMS"
+     ],
+     "text": "Write an 8051 ALP/Embedded C program to receive bytes of data serially at 4800 baud and display each received byte on P2. Use 8-bit data and 1 stop bit, and assume a crystal frequency of 11.0592 MHz."
+    },
+    {
+     "q": "B13b",
+     "marks": 5,
+     "topics": [
+      "M4_MOTOR_STEPPER_DIRECTION"
+     ],
+     "text": "Explain the interfacing of a stepper motor with the 8051 microcontroller."
+    },
+    {
+     "q": "B14a",
+     "marks": 5,
+     "topics": [
+      "INTERRUPT_PROGRAMS"
+     ],
+     "text": "Write an 8051 ALP/Embedded C program that continuously reads bit P1.6 and sends it to P1.1, while simultaneously generating a square wave of 500 us period on pin P2.6 using the Timer 0 interrupt. Assume a crystal frequency of 11.0592 MHz."
+    },
+    {
+     "q": "B14b",
+     "marks": 4,
+     "topics": [
+      "M2_INTERRUPT_MICROCONTROLLER_PRIORITY"
+     ],
+     "text": "Explain the Interrupt Priority (IP) register of the 8051 and how the 8051 responds when two or more interrupts are requested at the same time, including the default priority order."
+    },
+    {
+     "q": "B15a",
+     "marks": 4,
+     "topics": [
+      "ARM_MODES"
+     ],
+     "text": "Explain the operating modes of the ARM processor, classifying them as privileged and unprivileged modes."
+    },
+    {
+     "q": "B15b",
+     "marks": 5,
+     "topics": [
+      "ARM_ALP"
+     ],
+     "text": "Write an ARM assembly language program to find the greatest common divisor (GCD) of two non-zero unsigned 32-bit numbers in R1 and R2 by repeated subtraction, and place the result in R0."
+    },
+    {
+     "q": "B16a",
+     "marks": 4,
+     "topics": [
+      "ARM_ARCH_RISC"
+     ],
+     "text": "Explain any four differences between RISC and CISC architectures, and state why the ARM processor is classified as a RISC processor."
+    },
+    {
+     "q": "B16b",
+     "marks": 5,
+     "topics": [
+      "ARM_ALP"
+     ],
+     "text": "Write an ARM assembly language program to count the number of 1s in the 32-bit number stored in R1 and place the count in R0."
+    }
+   ]
+  }
+ ]
+}

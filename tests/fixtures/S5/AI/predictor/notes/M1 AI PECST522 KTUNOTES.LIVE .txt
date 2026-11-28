@@ -1,0 +1,1509 @@
+KTUNOTES.LIVE                           2024 SCHEME NOTES
+
+
+
+
+CLICK TO JOIN
+ SOCIAL MEDIAS
+
+
+
+
+   Whatsapp
+   (For notes updates get instantly
+         and for discussion)
+
+
+
+    Telegram
+   (For notes updates and discussions
+            internship offers)
+
+
+
+    Instagram
+    (For notification updates)
+
+
+
+
+      Website
+     (enter and get more resources
+          from our website )
+
+
+
+    Search bot
+    (to search notes very fastly)
+PECST 522
+ARTIFICIAL INTELLIGENCE
+MODULE 1
+
+
+
+
+           Downloaded from KTUNOTES.LIVE
+Course Outcomes
+
+
+
+
+             Downloaded from KTUNOTES.LIVE
+  Textbook
+Stuart Russell and Peter Norvig. Artificial
+Intelligence: A Modern Approach, 3rd Edition.
+Prentice Hall.
+
+
+
+
+                               Downloaded from KTUNOTES.LIVE
+SYLLABUS
+Introduction to Artificial Intelligence:-
+Introduction,                                                    CO1: Explain how intelligent agents can
+                                                                 solve problems.(Cognitive Knowledge Level:
+Foundation and history of AI Agents and Environments;            Understanding)
+The concept of rationality;
+The nature of environments,                                      PO1-Engineering Knowledge
+
+Structure of agents.
+Problem solving Agents
+Well-defined problems and solutions, Formulating problems;
+Example problems- vacuum world, 8 puzzle, 8-queens.
+
+
+                                      Downloaded from KTUNOTES.LIVE
+ARTIFICIAL INTELLIGENCE
+Artificial intelligence allows machines to replicate the capabilities of the human mind. From the
+development of self-driving cars to the development of smart assistants like Siri and Alexa, AI is
+a growing part of everyday life.
+
+
+
+
+Artificial intelligence is a wide-ranging branch of computer science concerned with building
+smart machines capable of performing tasks that typically require human intelligence.
+
+
+
+
+                                    Downloaded from KTUNOTES.LIVE
+What is AI
+                                   The definitions on the left measure success in terms of
+                                   fidelity to human performance,
+
+                                   the ones on the right measure against an ideal
+                                   performance measure, called rationality.
+
+                                   A system is rational if it does the “right thing,”
+                                   given what it knows.
+
+
+
+
+             Downloaded from KTUNOTES.LIVE
+Turing Test
+(Human) judge communicates with a human and a machine
+over text-only channel,
+Both human and machine try to act like a human,
+Judge tries to tell which is which.
+Numerous variants
+Loebner prize
+Current programs nowhere close to passing this
+◦ http://www.jabberwacky.com/
+◦ http://turingtrade.org/
+
+
+                         Downloaded from KTUNOTES.LIVE
+What is the Turing Test in Artificial
+Intelligence?
+NLP to communicate successfully.
+Knowledge Representation to act as its memory.
+Automated Reasoning to use the stored information to answer questions and draw new
+conclusions.
+Machine Learning to detect patterns and adapt to new circumstances.
+
+
+
+
+                                   Downloaded from KTUNOTES.LIVE
+Turing Test on unsuspecting judges
+It is possible to (temporarily) fool humans who do not realize they may be talking to a bot
+ELIZA program rephrases partner’s statements and questions (~psychotherapist)
+
+
+
+
+                                    Downloaded from KTUNOTES.LIVE
+Modern variant: AOLiza
+[fragment from
+http://archives.cnn.com/2000/TECH/computing/08/29/aoliza.idg/]
+five: just asking if richard can tell me about some good lobster diving spots thats it if this is a
+problem then forget iot i dont know whats going on here
+AOLiza: that is interesting. please continue.
+five: continue what just ask richard when he gets home about some lobster diving up hat way
+thats all if you got a problem with it then forget it,this isnt worht it i dont know whats been
+going on or what bev has told you but i havent done anything to anybody iam the one that got
+used and dumped
+AOLiza: tell me more about that.
+five: about what
+AOLiza: what do you think?
+five: therers nothing to tell she us3ed me then got tired of me said i wasnt her type anymore i
+was possesive and controlling
+AOLiza: perhaps i already know you were possesive and controlling.
+five: i was huh you nuts i gave her all the room she wanted never told nhewre what to do or
+where to go
+
+
+
+                                     Downloaded from KTUNOTES.LIVE
+Acting humanly: The Turing Test
+approach
+A computer passes the test if a human interrogator, after posing some written questions, cannot
+tell whether the written responses come from a person or from a computer
+The computer would need to possess the following capabilities:
+ 1. natural language processing to enable it to communicate successfully in English
+ 2. knowledge representation to store what it knows or hears
+ 3. automated reasoning to use the stored information to answer questions and to draw new
+    conclusions
+ 4. machine learning to adapt to new circumstances and to detect and extrapolate patterns
+ 5. TOTAL TURING TEST- To pass the total Turing Test, the computer will need
+    computer vision to perceive objects, and
+    robotics to manipulate objects and move about
+
+
+
+
+                                             Downloaded from KTUNOTES.LIVE
+Thinking humanly: The cognitive
+modeling approach
+ introspection—trying to catch our own thoughts as they go by
+ psychological experiments—observing a person in action
+ brain imaging—observing the brain in action
+cognitive science brings together computer models from AI and experimental techniques from
+psychology to construct precise and testable theories of the human mind.
+
+
+
+
+                                   Downloaded from KTUNOTES.LIVE
+Thinking rationally: The “laws of
+thought” approach
+SYLLOGISM: an instance of a form of reasoning in
+which a conclusion is drawn from two given or
+assumed propositions, “Socrates is a man; all men are
+mortal; therefore, Socrates is mortal.”
+LOGIC: study of laws of thought to govern the operation
+of the mind
+not easy to take informal knowledge and state it in th e
+formal terms required by logical notation
+Even problems with just a few hundred facts can
+exhaust the computational resources of any computer
+unless it has some guidance as to which reasoning
+steps to try first.
+
+
+                                    Downloaded from KTUNOTES.LIVE
+     Acting rationally: The rational agent approach
+An agent is just something that acts
+Rational behavior is doing the right thing
+Right thing is expected to maximize goal achievement, given available
+information computer agents
+ ◦ operate autonomously,
+ ◦ perceive their environment,
+ ◦ persist over a prolonged time period,
+ ◦ adapt to change, and
+ ◦ create and pursue goals
+
+Rational agent is one that acts so as to achieve the best outcome or,
+when there is uncertainty, the best expected outcome
+Correct inference is not all of rationality in some situations, there is
+no provably correct thing to do, but something must still be done.
+There are also ways of acting rationally that cannot be said to
+involve inference
+
+                                             Downloaded from KTUNOTES.LIVE
+ REQUIREMENTS
+NATURAL LANGUAGE PROCESSING
+To enable it to communicate successfully
+KNOWLEDGE REPRESENTATION
+Knowledge representation to store what it knows or hears;
+AUTMATED REASONING
+Automated reasoning to use the stored information to answer questions and to draw new conclusions
+MACHINE LEARNING
+machine learning to adapt to new circumstances and to detect and extrapolate patterns.
+COMPUTER VISION
+Computer vision to perceive objects
+ROBOTICS
+Robotics to manipulate objects and move about
+
+
+                                                 Downloaded from KTUNOTES.LIVE
+How do we measure if Artificial Intelligence is
+acting like a human?
+ Turing Test
+ The Cognitive Modelling Approach
+ The Law of Thought Approach
+ The Rational Agent Approach
+
+
+
+
+                                     Downloaded from KTUNOTES.LIVE
+Artificial Intelligence
+ An intelligent entity created by humans.
+ Capable of performing tasks intelligently without being explicitly instructed.
+ Capable of thinking and acting rationally and humanely.
+
+
+
+
+                                     Downloaded from KTUNOTES.LIVE
+SYLLABUS
+Introduction to Artificial Intelligence:-
+Introduction,                                         CO1: Explain how intelligent agents can
+                                                      solve problems.(Cognitive Knowledge Level:
+Foundation and history of AI Agents and Environments; Understanding)
+The concept of rationality;
+The nature of environments,                                      PO1-Engineering Knowledge
+
+Structure of agents.
+Problem solving Agents
+Well-defined problems and solutions, Formulating problems;
+Example problems- vacuum world, 8 puzzle, 8-queens.
+
+
+                                      Downloaded from KTUNOTES.LIVE
+Foundation & History
+       of AI
+
+       Downloaded from KTUNOTES.LIVE
+Fields in AI
+
+
+
+
+               Downloaded from KTUNOTES.LIVE
+THE FOUNDATIONS OF ARTIFICIAL INTELLIGENCE
+
+
+
+
+                 Downloaded from KTUNOTES.LIVE
+Philosophy
+ Can formal rules be used to draw valid conclusions?
+ How does the mind arise from a physical brain?
+ Where does knowledge come from?
+ How does knowledge lead to action?
+Rationalism: power of reasoning in understanding the world
+Dualism: there is a part of the human mind (or soul or spirit) that is outside of nature, exempt from physical laws
+Materialism: brain’s operation according to the laws of physics constitutes the mind
+Empiricism: the idea that all learning comes from only experience and observations.
+Induction: general rules are acquired by exposure to repeated associations between their elements
+Logical positivism: doctrine holds that all knowledge can be characterized by logical theories connected, ultimately, to
+observation sentences that correspond to sensory inputs; thus logical positivism combines rationalism and empiricism
+Confirmation theory: attempted to analyze the acquisition of knowledge from experience
+                                         Downloaded from KTUNOTES.LIVE
+Mathematics
+• What are the formal rules to draw valid conclusions?
+• What can be computed?
+• How do we reason with uncertain information?
+Three fundamental areas:
+ 1. logic,
+ 2. computation, and
+ 3. probability.
+  George Boole: worked out the details of Propositional, or Boolean logic
+  Gottlob Frege: creating the Predicate or first order logic that is used today
+  Euclid’s algorithm: first nontrivial algorithm
+  Kurt G¨odel: incompleteness theorem
+  Alan Turing: characterize exactly which functions are computable. Turing machine
+                                       Downloaded from KTUNOTES.LIVE
+Tractability: problem is called intractable if the time required to solve instances of the problem grows
+exponentially with the size of the instances
+ ◦ NP-completeness
+Despite the increasing speed of computers, careful use of resources will characterize intelligent systems
+
+
+Theory of probability: deal with uncertain measurements and incomplete theories.
+
+
+
+
+                                         Downloaded from KTUNOTES.LIVE
+Economics
+• How should we make decisions so as to maximize payoff?
+• How should we do this when others may not go along?
+• How should we do this when the payoff may be far in the future?
+                studying how people make choices that lead to preferred outcomes
+Decision theory: combines probability theory with utility theory, provides a formal and complete
+framework for decisions made under uncertainty
+Game theory: Von Neumann and Morgenstern, a rational agent should adopt policies that are (or least
+appear to be) randomized. game theory does not offer an unambiguous prescription for selecting actions
+
+
+
+
+                                       Downloaded from KTUNOTES.LIVE
+Neuroscience
+• How do brains process information?
+Neuroscience is the study of the nervous system, particularly the brain
+Aristotle wrote, “Of all the animals, man has the largest brain in proportion to his size.”
+Nicolas Rashevsky: the first to apply mathematical models to the study of the nervous system.
+
+
+
+
+                                          Downloaded from KTUNOTES.LIVE
+Psychology
+• How do humans and animals think and act?
+
+
+
+
+                                 Downloaded from KTUNOTES.LIVE
+Computer Engineering
+• How can we build an efficient computer?
+
+
+
+
+                                  Downloaded from KTUNOTES.LIVE
+Control theory and cybernetics
+• How can artifacts operate under their own control?
+
+
+
+
+                                    Downloaded from KTUNOTES.LIVE
+Linguistics
+How does language relate to thought?
+
+
+
+
+                                  Downloaded from KTUNOTES.LIVE
+History of AI
+
+
+
+
+                Downloaded from KTUNOTES.LIVE
+Founding Fathers
+
+
+
+
+              Downloaded from KTUNOTES.LIVE
+Gestation of Artificial Intelligence (1943-
+1955)
+•Year 1943: The first work which is now recognized as AI was done by Warren McCulloch and
+Walter pits in 1943. They proposed a model of artificial neurons.
+•Year 1949: Donald Hebb demonstrated an updating rule for modifying the connection strength
+between neurons. His rule is now called Hebbian learning.
+•Year 1950: The Alan Turing who was an English mathematician and pioneered Machine learning
+in 1950. Alan Turing publishes "Computing Machinery and Intelligence" in which he proposed a
+test. The test can check the machine's ability to exhibit intelligent behavior equivalent to human
+intelligence, called a Turing test.
+Year 1955: An Allen Newell and Herbert A. Simon created the "first artificial intelligence program
+Which was named as "Logic Theorist". This program had proved 38 of 52 Mathematics
+theorems, and find new and more elegant proofs for some theorems.
+
+
+
+                                    Downloaded from KTUNOTES.LIVE
+The birth of artificial intelligence (1956)
+The word "Artificial Intelligence" first adopted by American Computer scientist John McCarthy at
+the Dartmouth Conference. For the first time, AI coined as an academic field.
+The golden years-Early enthusiasm (1956-1974)
+•Year 1966:
+ • The researchers emphasized developing algorithms which can solve mathematical problems. Joseph
+   Weizenbaum created the first chatbot in 1966, which was named as ELIZA.
+
+•Year 1972:
+ • The first intelligent humanoid robot was built in Japan which was named as WABOT-1.
+
+
+
+
+                                      Downloaded from KTUNOTES.LIVE
+Deep Networks-A Brief history
+
+
+
+
+              Downloaded from KTUNOTES.LIVE
+SYLLABUS
+Introduction to Artificial Intelligence:-
+Introduction,                                                    CO1: Explain how intelligent agents can
+                                                                 solve problems.(Cognitive Knowledge Level:
+Foundation and history of AI Agents and Environments;            Understanding)
+The concept of rationality;
+The nature of environments,                                      PO1-Engineering Knowledge
+
+Structure of agents.
+Problem solving Agents
+Well-defined problems and solutions, Formulating problems;
+Example problems- vacuum world, 8 puzzle, 8-queens.
+
+
+                                      Downloaded from KTUNOTES.LIVE
+INTELLIGENT AGENTS -
+Concept Of Rationality
+
+           Downloaded from KTUNOTES.LIVE
+Agents and Environments
+An agent is anything that can be viewed as perceiving its environment through
+sensors and acting upon that environment through actuators
+
+
+
+
+                             Downloaded from KTUNOTES.LIVE
+ The term percept to refer to the agent’s perceptual inputs at any given instant
+
+
+ An agent’s percept sequence is the complete history of everything the agent has ever perceived
+   An agent’s choice of action at any given instant can depend on the entire percept sequence
+                   observed to date, but not on anything it hasn’t perceived
+An agent’s behavior is described by the agent function that maps any given percept sequence to
+an action
+        [f: P*  A]
+The agent program runs on the physical architecture to produce f, the agent function for an
+artificial agent will be implemented by an agent program
+agent = architecture + program
+   The agent function is an abstract mathematical description;
+   The agent program is a concrete implementation, running within some physical system.
+
+
+
+
+                                     Downloaded from KTUNOTES.LIVE
+The Vacuum Cleaner World
+•This particular world has just two locations: squares A and B.
+•The vacuum agent perceives which square it is in and whether there is dirt in the
+square. It can choose to move left, move right, suck up the dirt, or do nothing.
+•One very Simple agent function is the following:
+       If the current square is dirty, then suck;
+       Otherwise, move to the other square.
+Percepts: location and contents, e.g., [A,Dirty]
+Actions: Left, Right, Suck, NoOp
+Agent’s function  look-up table
+   For many agents this is a very large table
+
+                                            Downloaded from KTUNOTES.LIVE
+Downloaded from KTUNOTES.LIVE
+Good Behaviour: Concept of Rationality
+•A rational agent is one that does the right thing
+•What does it mean to do the right thing?
+  by considering the consequences of the agent’s behavior
+When an agent is plunked down in an environment, it generates a sequence of
+actions according to the percepts it receives. This sequence of actions causes the
+environment to go through a sequence of states. If the sequence is desirable, then
+the agent has performed well.
+This notion of desirability is captured by a performance measure that evaluates
+any given sequence of environment states.
+
+
+
+                               Downloaded from KTUNOTES.LIVE
+Example- Vacuum Cleaner Revisited
+• We might propose to measure performance by the amount of dirt cleaned up in a
+single eight-hour shift.
+• With a rational agent, of course, what you ask for is what you get.
+• A rational agent can maximize this performance measure by cleaning up the dirt,
+then dumping it all on the floor, then cleaning it up again, and so on.
+• A more suitable performance measure would reward the agent for having a clean floor.
+• For example, one point could be awarded for each clean square at each time step
+(perhaps with a penalty for electricity consumed and noise generated).
+As a general rule, it is better to design performance measures according to what one
+actually wants in the environment, rather than according to how one thinks the agent
+should behave.
+
+
+                                  Downloaded from KTUNOTES.LIVE
+Performance measure: An objective criterion for success of an agent's behavior.
+
+Performance measures of a vacuum-cleaner agent: amount of dirt cleaned up,
+amount of time taken, amount of electricity consumed, level of noise generated, etc.
+
+Performance measures self-driving car: time to reach destination (minimize),
+safety, predictability of behavior for other agents, reliability, etc.
+
+Performance measure of game-playing agent: win/loss percentage (maximize),
+robustness, unpredictability (to “confuse” opponent), etc.
+
+
+
+                               Downloaded from KTUNOTES.LIVE
+Rationality
+•What is rational at any given time depends on four things:
+
+ – Performance measuring success
+ – Agents prior knowledge of environment
+ – Actions that agent can perform
+ – Agent’s percept sequence to date
+
+
+•Rational Agent: For each possible percept sequence, a rational agent should
+select an action that is expected to maximize its performance measure, given
+the evidence provided by the percept sequence and whatever built-in
+knowledge the agent has.
+                                  Downloaded from KTUNOTES.LIVE
+  Example- Vacuum Cleaner
+• The performance measure awards one point for each clean square at each time step
+
+• The “geography” of the environment is known a priori but the dirt distribution and the
+  initial location of the agent are not. Clean squares stay clean and sucking cleans the
+  current square.
+
+• The Left and Right actions move the agent left and right except when this would take
+  the agent outside the environment, in which case the agent remains where it is.
+• The only available actions are Left, Right, and Suck.
+
+• The agent correctly perceives its location and whether that location contains dirt
+
+
+                                  Downloaded from KTUNOTES.LIVE
+ Rational Agent
+For each possible percept sequence, a rational agent should select an
+action that is expected to maximize its performance measure, given the
+evidence provided by       the percept sequence and whatever built-in
+knowledge the agent has.
+
+
+
+
+                             Downloaded from KTUNOTES.LIVE
+Omniscience, learning, and autonomy
+Omniscient agent: knows the actual outcome of its actions and can act accordingly; but
+omniscience is impossible in reality.
+
+•Rationality is not the same as perfection.
+•Rationality maximizes expected performance, while perfection maximizes actual
+ performance
+•Information gathering
+•Exploration
+•Learn as much as possible from what it perceives
+• Rational agent should be autonomous—it should learn what it can to compensate for
+partial or incorrect prior knowledge
+
+
+                               Downloaded from KTUNOTES.LIVE
+SYLLABUS
+Introduction to Artificial Intelligence:-
+Introduction,                                                    CO1: Explain how intelligent agents can
+                                                                 solve problems.(Cognitive Knowledge Level:
+Foundation and history of AI Agents and Environments;            Understanding)
+The concept of rationality;
+The nature of environments,                                      PO1-Engineering Knowledge
+
+Structure of agents.
+Problem solving Agents
+Well-defined problems and solutions, Formulating problems;
+Example problems- vacuum world, 8 puzzle, 8-queens.
+
+
+                                      Downloaded from KTUNOTES.LIVE
+Nature Of Environments
+
+
+        Downloaded from KTUNOTES.LIVE
+           Task Environment PEAS
+PEAS (Performance, Environment,
+Actuators, Sensors)
+In designing an agent, the first step must always be to
+specify the task environment as fully as possible
+Example: The task of designing a
+self- driving car
+ ◦ Performance measure Safe, fast, legal, comfortable trip,
+                              maximize profits
+ ◦ Environment Roads, other traffic, pedestrians,customers
+ ◦ Actuators      Steering wheel, accelerator, brake,signal,
+   horn,display
+ ◦ Sensors Cameras, LIDAR (light/radar), speedometer,
+   GPS, odometer, engine sensors, keyboard
+
+
+                                                    Downloaded from KTUNOTES.LIVE
+Downloaded from KTUNOTES.LIVE
+Task Environment Types
+•Fully observable (vs. partially observable)
+•Single agent(vs. Multi agent)
+•Deterministic (vs. stochastic)
+•Episodic (vs. sequential)
+•Static (vs. dynamic)
+•Discrete (vs. continuous)
+•Known (vs. unknown)
+
+
+                             Downloaded from KTUNOTES.LIVE
+Fully observable vs. partially observable
+If an agent’s sensors give it access to the complete state of the environment at
+each point in time, then we say that the task environment is fully observable.
+   •A task environment is effectively fully observable if the sensors detect all
+   aspects that are relevant to the choice of action; relevance, in turn, depends on
+   the performance measure.
+   •Fully observable environments are convenient because the agent need
+   not maintain any internal state to keep track of the world.
+An environment might be partially observable because of noisy and
+inaccurate sensors or because parts of the state are simply missing from the
+sensor data
+If the agent has no sensors at all then the environment is unobservable
+
+
+                               Downloaded from KTUNOTES.LIVE
+Single agent vs. multiagent
+• If only one agent is involved in an environment, and operating by
+itself then such an environment is called single agent environment.
+• However, if multiple agents are operating in an environment, then such an
+environment is called a multi-agent environment.
+   • Chess is a competitive multiagent environment.
+• In the taxi-driving environment avoiding collisions maximizes the performance
+measure of all agents, so it is a partially cooperative multiagent environment.
+ ◦ It is also partially competitive because, for example, only one car can occupy a
+   parking space.
+
+
+
+
+                               Downloaded from KTUNOTES.LIVE
+Deterministic vs. stochastic
+• If the next state of the environment is completely determined by the current state and
+the action executed by the agent, then we say the environment is deterministic;
+otherwise, it is stochastic.
+• an agent need not worry about uncertainty in a fully observable,
+deterministic environment. If the environment is partially observable,
+however, then it could appear to be stochastic.
+• environment is uncertain if it is not fully observable or not deterministic.
+“stochastic” generally implies that uncertainty about outcomes is quantified in terms of probabilities
+a nondeterministic environment is one in which actions are characterized by their possible outcomes,
+                            but no probabilities are attached to them
+
+
+
+
+                                     Downloaded from KTUNOTES.LIVE
+Episodic vs. sequential
+Episodic task environment:
+ ◦ the agent’s experience is divided into atomic episodes.
+ ◦ In each episode the agent receives a percept and then performs a single action.
+ ◦ Crucially, the next episode does not depend on the actions taken in previous
+   episodes.
+ ◦ Many classification tasks are episodic.
+Sequential environments
+ ◦ the current decision could affect all future decisions
+ ◦ Chess and taxi driving are sequential: in both cases, short-term actions can have long-
+   term consequences.
+ ◦ Episodic environments are much simpler than sequential environments because the
+   agent does not need to think ahead.
+
+
+                                 Downloaded from KTUNOTES.LIVE
+Static vs. dynamic
+If the environment can change while an agent is deliberating, then we say the environment is
+dynamic for that agent; otherwise, it is static
+A static environment does not change while the agent is thinking.
+The passage of time as an agent deliberates is irrelevant.
+Dynamic environments, on the other hand, are continuously asking the agent what it wants to do;
+if it hasn’t decided yet, that counts as deciding to do nothing.
+If the environment itself does not change with the passage of time but the agent’s performance
+score does, then we say the environment is semi-dynamic.
+                       Chess, when played with a clock, is semi-dynamic.
+                                   Crossword puzzles are static
+
+
+
+                                     Downloaded from KTUNOTES.LIVE
+Discrete vs. continuous
+ • If the number of distinct percepts and actions is limited, the environment is discrete, otherwise
+ it is continuous.
+    • The chess environment has a finite number of distinct states (excluding the clock).
+    • Chess also has a discrete set of percepts and actions.
+    • Taxi driving is a continuous-state and continuous-time problem: the speed and
+    location of the taxi and of the other vehicles sweep through a range of continuous
+    values and do so smoothly over time
+    • Taxi-driving actions are also continuous (steering angles, etc.).
+• Input from digital cameras is discrete, strictly speaking, but is typically treated as
+representing continuously varying intensities and locations.
+
+
+
+                                     Downloaded from KTUNOTES.LIVE
+Known vs. unknown
+In a known environment, the outcomes (or outcome probabilities if the environment is stochastic)
+for all actions are given.
+If the environment is unknown, the agent will have to learn how it works in order to make good
+decisions
+
+a known environment can be partially observable
+ ◦ for example, in solitaire card games, I know the rules but am still unable to see the cards that
+   have not yet been turned over.
+An unknown environment can be fully observable
+ ◦ in a new video game, the screen may show the entire game state but I still don’t know what
+    the buttons do until I try them.
+
+
+
+                                     Downloaded from KTUNOTES.LIVE
+Downloaded from KTUNOTES.LIVE
+SYLLABUS
+Introduction to Artificial Intelligence:-
+Introduction,                                                    CO1: Explain how intelligent agents can
+                                                                 solve problems.(Cognitive Knowledge Level:
+Foundation and history of AI Agents and Environments;            Understanding)
+The concept of rationality;
+The nature of environments,                                      PO1-Engineering Knowledge
+
+Structure of agents.
+Problem solving Agents
+Well-defined problems and solutions, Formulating problems;
+Example problems- vacuum world, 8 puzzle, 8-queens.
+
+
+                                      Downloaded from KTUNOTES.LIVE
+Structure of Agents
+
+
+      Downloaded from KTUNOTES.LIVE
+Structure of Agent
+The job of AI is to design an agent program that implements the agent function
+the mapping from percepts to actions.
+This program will run on some sort of computing device with physical sensors
+and actuators called the architecture
+                     agent = architecture + program
+Architecture makes the percepts from the sensors available to the program,
+runs the program, and feeds the program’s action choices to the actuators as
+they are generated
+
+
+
+
+                             Downloaded from KTUNOTES.LIVE
+Agent programs
+Agent program: use current percept as input from the sensors and return an action to the actuators
+Agent function: takes the entire percept history
+
+
+
+
+To build a rational agent in this way, we as designers must construct a table that contains the appropriate
+action for every possible percept sequence.
+
+                                           Downloaded from KTUNOTES.LIVE
+Let P be the set of possible percepts and let T be the lifetime of the agent (the total number of percepts
+it will receive)
+The lookup table will contain             entries
+    • Consider the automated taxi: the visual input from a single camera comes in at the rate of
+    roughly 27 megabytes per second (30 frames per second, 640 × 480 pixels with 24 bits of color
+    information). This gives a lookup table with over 10250,000,000,000 entries for an hour’s driving.
+    • Even the lookup table for chess a tiny, well-behaved fragment of the real world would have at
+    least 10150 entries.
+
+The daunting size of these tables (the number of atoms in the observable universe is less than 1080)
+means that
+ a) no physical agent in this universe will have the space to store the table,
+ b) the designer would not have time to create the table,
+ c) no agent could ever learn all the right table entries from its experience, and
+ d) even if the environment is simple enough to yield a feasible table size, the designer still has no
+    guidance about how to fill in the table entries.
+
+
+                                         Downloaded from KTUNOTES.LIVE
+Types of Agent Programs
+Four basic kinds of agent programs that embody the principles underlying almost
+all intelligent systems:
+
+1. Simple reflex agents;
+2. Model-based reflex agents;
+3. Goal-based agents; and
+4. Utility-based agents
+
+
+
+
+                             Downloaded from KTUNOTES.LIVE
+Simple reflex agents
+Select actions on the basis of the current percept, ignoring the rest of the percept history
+Agents do not have memory of past world states or percepts.
+   So, actions depend solely on current percept.
+   Action becomes a “reflex.”
+
+  Uses condition-action rules.
+
+
+
+
+                                       Downloaded from KTUNOTES.LIVE
+                        If tail-light of car in front is
+                                red, then brake.
+
+
+
+
+condition–action rule
+ if car-in-front-is-braking then initiate-braking
+
+
+                                      Downloaded from KTUNOTES.LIVE
+The INTERPRET-INPUT function generates an abstracted description of the
+current state from the percept, and
+the RULE-MATCH function returns the fifirst rule in the set of rules that matches
+the given state description. Note that the description in terms of “rules” and
+“matching” is purely conceptual;
+actual implementations can be as simple as a collection of logic gates
+implementing a Boolean circuit
+
+
+                              Downloaded from KTUNOTES.LIVE
+This will work only if the correct decision can be made on the basis of only the
+current percept—that is, only if the environment is fully observable.
+Even a little bit of unobservability can cause serious trouble. For example, the
+braking rule given earlier assumes that the condition car-in-front-is-braking can
+be determined from the current percept—a single frame of video.
+This works if the car in front has a centrally mounted brake light.
+  Infinite loops are often unavoidable for simple reflex agents operating in
+                      partially observable environments
+Escape from infifinite loops is possible if the agent can randomize its actions.
+
+
+                               Downloaded from KTUNOTES.LIVE
+Model-based reflex agents
+Key difference (wrt simple reflex agents):
+
+ ◦ Agents have internal state, which is used to keep track of past states of the world.
+
+
+ ◦ Agents have the ability to represent change in the World.
+
+
+
+
+                                 Downloaded from KTUNOTES.LIVE
+                                                     represents the
+                                                     agent’s “best
+                                                     guess”
+
+                                     “Infers potentially
+                                     dangerous driver
+                                     in front.”
+If “dangerous driver in front,”
+then “keep distance.”
+
+
+
+
+                     Downloaded from KTUNOTES.LIVE
+internal state information as time goes by requires two kinds of knowledge to be
+encoded in the agent program
+
+ 1. we need some information about how the world evolves independently of the
+    agent
+ 2. we need some information about how the agent’s own actions affect the world
+
+
+knowledge about “how the world works is called a model of the world. An agent that
+uses such a model is called a model-based agent.
+
+
+
+
+                                Downloaded from KTUNOTES.LIVE
+UPDATE-STATE, which is responsible for creating the new internal state description.
+
+
+
+
+                                  Downloaded from KTUNOTES.LIVE
+Goal-based agents
+Key difference wrt Model-Based Agents:
+  In addition to state information, have goal information that
+  describes desirable situations to be achieved.
+
+Search and planning are the subfields of AI devoted to finding action sequences
+that achieve the
+agent’s goals
+
+Agents of this kind take future events into consideration.
+What sequence of actions can I take to achieve certain goals?
+Choose actions so as to (eventually) achieve a (given or computed) goal.
+
+                                 Downloaded from KTUNOTES.LIVE
+Downloaded from KTUNOTES.LIVE
+Utility-based agents
+Goals alone are not enough to generate high-quality behavior in most
+environments
+Goals just provide a crude binary distinction between “happy” and “unhappy”
+states
+Because “happy” does not sound very scientific, economists and computer
+scientists use the term utility instead
+An agent’s utility function is essentially an internalization of the performance
+measure. If the internal utility function and the external performance measure
+are in agreement, then an agent that chooses actions to maximize its utility will
+be rational according to the external performance measure.
+
+
+                              Downloaded from KTUNOTES.LIVE
+Utility Based Agents
+
+
+
+
+                       Downloaded from KTUNOTES.LIVE
+Learning agents
+
+
+
+
+              Downloaded from KTUNOTES.LIVE
+A learning agent can be divided into four conceptual components
+1.   learning element, which is responsible for making improvements
+2.   performance element, which is responsible for selecting external actions. The performance
+     element is what we have previously considered to be the entire agent: it takes in percepts and
+     decides on actions.
+3.   Feedback from the critic : on how the agent is doing and determines how the performance
+     element should be modified to do better in the future
+4.   problem generator. It is responsible for suggesting actions that will lead to new and
+     informative experiences
+
+
+
+
+                                      Downloaded from KTUNOTES.LIVE
+SYLLABUS
+Introduction to Artificial Intelligence:-
+Introduction,                                                    CO1: Explain how intelligent agents can
+                                                                 solve problems.(Cognitive Knowledge Level:
+Foundation and history of AI Agents and Environments;            Understanding)
+The concept of rationality;
+The nature of environments,                                      PO1-Engineering Knowledge
+
+Structure of agents.
+Problem solving Agents
+Well-defined problems and solutions, Formulating problems;
+Example problems- vacuum world, 8 puzzle, 8-queens.
+
+
+                                      Downloaded from KTUNOTES.LIVE
+PROBLEM-SOLVING AGENTS
+
+        Downloaded from KTUNOTES.LIVE
+PROBLEM-SOLVING AGENTS
+• Goal Based Agent
+   o Agent adopt a goal and aim at satisfying them
+• Goals help organize behavior by limiting the objectives that the
+agent is trying to achieve and hence the actions it needs to consider
+
+
+
+
+                          Downloaded from KTUNOTES.LIVE                 85
+     Steps required to solve a Problem
+
+1. Goal Formulation
+• It organizes finite steps to formulate a target/goal which require some actions to
+achieve the goal
+• The agent’s task is to find out how to act, now and in the future, so that it
+reaches a goal state.
+
+
+2. Problem Formulation
+• Decides what action and states should be taken to achieve the goal
+
+                                Downloaded from KTUNOTES.LIVE
+1.Goal formulation
+First step in problem solving is goal formulation
+• It is based on the current situation and the agent’s performance measure to achieve GOAL
+• The goal is formulated
+ ◦ as a set of world states, in which the goal is satisfied
+• Reaching from initial state  goal state
+ ◦ Actions are required
+• Actions are the operators
+ ◦ causing transitions between world states
+ ◦ Actions should be abstract enough at a certain degree, instead of very detailed
+ ◦ E.g.,        VS
+• With such high level of detail there is too much uncertainty in the world and there would be too
+ many steps in a solution for agent to find a solution
+
+
+                                       Downloaded from KTUNOTES.LIVE                            87
+         2.Problem formulation
+• The process of deciding
+◦ what actions and states to consider
+• E.g., Driving from Ernakulam to Thrissur
+◦ in-between states and actions defined
+    ◦ States: Some places in Ernakulam to Thrissur
+    ◦ Actions: Turn left, Turn right, go straight, accelerate & brake, etc.
+
+• Agent will consider actions at the level of driving from one major town to another
+• Each state therefore corresponds to being in a particular town.
+
+
+                                          Downloaded from KTUNOTES.LIVE       88
+Components for problem formulation
+
+
+
+
+                 Downloaded from KTUNOTES.LIVE
+ An agent with several immediate options of unknown
+values can decide what to do by first examining future
+actions that eventually lead to states of known value.
+
+
+
+
+                   Downloaded from KTUNOTES.LIVE         90
+    Properties of the Environment
+◦ Observable: agent always knows the current state
+◦ Discrete: at any given state there are only finitely many actions to choose from
+◦ Known: agent knows which states are reached by each action.
+◦ Deterministic: each action has exactly one outcome
+
+
+
+
+    Under these assumptions, the solution to any problem is a fixed sequence of actions
+
+
+
+                                  Downloaded from KTUNOTES.LIVE                    91
+       Search
+• The process of looking for a sequence of actions that reaches the goal is called Search
+• A search algorithm takes a problem as input and returns a solution in the form of an
+action sequence
+• Once a solution is found, the actions it recommends can be carried out.
+  This is called the execution phase
+
+
+
+                    Agent has a “formulate, search, execute” design
+
+
+                                   Downloaded from KTUNOTES.LIVE                  92
+Searching Process
+1. Formulate a goal and a problem to solve,
+2. Agent calls a search procedure to solve it
+3. Agent uses the solution to guide its actions,
+4. Do whatever the solution recommends
+5. Remove that step(action) from the sequence.
+6. Once the solution has been executed, the agent will formulate a new goal.
+
+
+
+
+                               Downloaded from KTUNOTES.LIVE                   93
+     Open-loop system
+• While the agent is executing the solution sequence it ignores its percepts
+when choosing an action because it knows in advance what they will be
+• An agent that carries out its plans with its eyes closed, so to speak, must be
+quite certain of what is going on is an open loop.
+• Ignoring the percepts breaks the loop between agent and
+environment.
+
+
+
+
+                                Downloaded from KTUNOTES.LIVE              94
+SYLLABUS
+Introduction to Artificial Intelligence:-
+Introduction,
+Foundation and history of AI Agents and Environments;
+The concept of rationality;
+The nature of environments,
+Structure of agents.
+Problem solving Agents
+Well-defined problems and solutions, Formulating problems;
+Example problems- vacuum world, 8 puzzle, 8-queens.
+
+
+                                      Downloaded from KTUNOTES.LIVE
+Well-defined problems and solutions
+A problem can be defined formally by following components:
+1. The initial state that the agent starts in. For example, from the state In(Ernakulam),
+2. A description of the possible actions available to the agent.
+  ◦ Given a particular state s, ACTIONS(s) returns the set of actions that can be executed in s. We say
+    that each of these actions is applicable in s.
+  ◦ For example, from the state In(Ernakulam), the applicable actions are {Go(Thrissur), Go(Palakkad),
+    Go(Kozhikode)}.
+3. Transition model: description of what each action does, specified by a function RESULT(s, a) that
+   returns the state that results from doing action a in state s
+4. Successor: any state reachable from a given state by a single action
+  ◦   RESULT(In(Ernakulam),Go(Thrissur)) = In(Thrissur).
+5. State space: the set of all states reachable from the initial state by any sequence of actions. forms a
+   directed network or graph in which the nodes are states and the links between nodes are actions.
+
+
+
+                                       Downloaded from KTUNOTES.LIVE                                96
+6. A path in the state space is a sequence of states connected by a sequence of actions
+7. The goal test, which determines whether a given state is a goal state {In(Chennai)}
+8. A path cost function that assigns a numeric cost to each path
+cost of a path can be described as the sum of the costs of the individual actions along the path.3
+The step cost of taking action a in state s to reach state s is denoted by c(sin, a, s ).
+
+
+A solution to a problem is an action sequence that
+leads from the initial state to a goal state.
+
+
+Solution quality is measured by the
+path cost function, and an optimal solution has
+the lowest path cost among all solutions
+
+
+
+
+                                                Downloaded from KTUNOTES.LIVE                        97
+Formulating problems
+Component for problem formulation
+Abstraction
+◦ the process to take out the irrelevant information
+◦ leave the most essential parts to the description of the states
+( Remove detail from representation)
+◦ Conclusion: Only the most important parts that are contributing to searching are used
+
+
+The choice of a good abstraction thus involves removing as much detail as
+possible while retaining validity and ensuring that the abstract actions are easy
+to carry out.
+Were it not for the ability to construct useful abstractions, intelligent agents
+would be completely swamped by the real world.
+
+                                  Downloaded from KTUNOTES.LIVE                           98
+Evaluation Criteria
+Formulation of a problem as search task
+Basic search strategies
+Important properties of search strategies
+Selection of search strategies for specific tasks
+(The ordering of the nodes in FRINGE defines the search strategy)
+
+
+
+
+                                      Downloaded from KTUNOTES.LIVE   99
+Example: Romania
+On holiday in Romania; currently in Arad.
+Flight leaves tomorrow from Bucharest
+
+Formulate goal:
+◦ be in Bucharest
+◦
+Formulate problem:
+◦ states: various cities
+◦ actions: drive between cities
+
+Find solution:
+◦ sequence of cities, e.g., Arad, Sibiu, Fagaras, Bucharest
+◦
+
+
+
+                                      Downloaded from KTUNOTES.LIVE   10
+                                                                      0
+Downloaded from KTUNOTES.LIVE
+ Single-state problem formulation
+A problem is defined by four items:
+1. initial state e.g., "at Arad"
+2. actions or successor function S(x) = set of action–state pairs
+     ◦   e.g., S(Arad) = {<Arad  Zerind, Zerind>, … }
+3. goal test, can be
+     ◦   explicit, e.g., x = "at Bucharest"
+     ◦   implicit, e.g., Checkmate(x)
+4. path cost (additive)
+     ◦   e.g., sum of distances, number of actions executed, etc.
+     ◦   c(x,a,y) is the step cost, assumed to be ≥ 0
+    A solution is a sequence of actions leading from the initial state to a goal state
+
+
+
+                                              Downloaded from KTUNOTES.LIVE              10
+                                                                                         2
+SYLLABUS
+Introduction to Artificial Intelligence:-
+Introduction,                                                    CO1: Explain how intelligent agents can
+                                                                 solve problems.(Cognitive Knowledge Level:
+Foundation and history of AI Agents and Environments;            Understanding)
+The concept of rationality;
+The nature of environments,                                      PO1-Engineering Knowledge
+
+Structure of agents.
+Problem solving Agents
+Well-defined problems and solutions, Formulating problems;
+Example problems- vacuum world, 8 puzzle, 8-queens.
+
+
+                                      Downloaded from KTUNOTES.LIVE
+EXAMPLE PROBLEMS
+
+     Downloaded from KTUNOTES.LIVE
+Example Problems
+Distinguishing between toy and real-world problems
+Toy Problem is intended to illustrate or exercise various problem-
+solving methods. E.g., puzzle, chess, etc.
+
+
+A real-world problem is one whose solutions people actually care
+about. E.g., Design, planning, etc.
+
+
+
+
+                          Downloaded from KTUNOTES.LIVE              10
+                                                                     5
+      Toy problems- Vacuum World
+
+
+
+
+Compared with the real world, this toy problem has discrete locations, discrete dirt, reliable
+cleaning, and it never gets any dirtier.
+                                           Downloaded from KTUNOTES.LIVE                         10
+                                                                                                 6
+      Number of states: 8
+      Initial state: Any
+      Number of actions: 4
+       left, right, suck, noOp
+
+      Goal: clean up all dirt
+       Goal states: {7, 8}
+
+     Path Cost:
+       Each step costs 1
+
+
+
+
+Downloaded from KTUNOTES.LIVE     10
+                                  7
+The State space for the Vacuum World
+        Downloaded from KTUNOTES.LIVE   10
+                                        8
+8-puzzle
+A tile adjacent to the blank space can slide into the space. The object is to reach a specified goal
+state
+
+
+
+
+                                                                                Intermediate state
+
+
+
+                                     Downloaded from KTUNOTES.LIVE                                   10
+                                                                                                     9
+Downloaded from KTUNOTES.LIVE   11
+                                0
+The 8-puzzle has 9!/2 = 181, 440 reachable states and is easily solved.
+The 15-puzzle (on a 4×4 board) has around 1.3 trillion states, and random
+instances can be solved optimally in a few milliseconds by the best search
+algorithms.
+The 24-puzzle (on a 5 × 5 board) has around 1025 states, and random instances
+take several hours to solve optimally.
+
+
+
+
+                              Downloaded from KTUNOTES.LIVE                     11
+                                                                                1
+8-queens problem
+The goal of the 8-queens problem is to place eight queens on a chessboard such that no queen attacks any
+other.
+A queen attacks any piece in the same row, column or diagonal.
+
+
+
+
+                                       Downloaded from KTUNOTES.LIVE                                   11
+                                                                                                       2
+There are two main kinds of formulation
+  ◦ An incremental formulation
+     involves operators that augment the state description starting from an empty state
+     Each action adds a queen to the state
+     States:
+      any arrangement of 0 to 8 queens on board
+     Successor function:
+         add a queen to any empty square
+
+  ◦ A complete-state formulation
+     starts with all 8 queens on the board
+     move the queens individually around
+     States:
+       any arrangement of 8 queens, one per column in the leftmost columns
+    Operators: move an attacked queen to a row, not attacked by any other
+
+   othe right formulation makes a big difference to the size of the search space
+                                          Downloaded from KTUNOTES.LIVE                    11
+                                                                                           3
+Incremental formulation
+
+
+
+
+In this formulation, we have 64 · 63 ··· 57 ≈ 1.8 × 1014 possible sequences to investigate. A better formulation would prohibit
+placing a queen in any square that is already attacked:
+
+
+
+
+This formulation reduces the 8-queens state space from 1.8 × 1014 to just 2,057, and solutions are easy to find. On the other
+hand, for 100 queens the reduction is from roughly 10400 states to about 1052 states (Exercise 3.5)—a big improvement, but
+not enough to make the problem tractable
+
+
+
+
+                                                Downloaded from KTUNOTES.LIVE                                      11
+                                                                                                                   4
+TUTORIAL
+Real-world problems- Route-Finding problem
+ Route-finding problems
+ Touring problems
+ Traveling Salesman problem
+ VLSI layout problem
+ Robot navigation
+ Automatic assembly sequencing
+ Internet searching
+
+
+
+
+                                  Downloaded from KTUNOTES.LIVE   11
+                                                                  5
+   Airline travel problems
+
+
+
+
+A really good system should include contingency plans such as backup reservations on alternate flights to the extent
+that these are justified by the cost and likelihood of failure of the original plan.
+
+                                           Downloaded from KTUNOTES.LIVE                                      11
+                                                                                                              6
+Touring problems
+“Visit every city in at least once, starting and ending in Bucharest.”
+Actions correspond to trips between adjacent cities
+Each state must include not just the current location but also the set of cities the
+agent has visited.
+So the initial state would be In(Bucharest), Visited({Bucharest}), a typical
+intermediate state would be In(Vaslui), Visited({Bucharest, Urziceni, Vaslui}),
+Goal test would check whether the agent is in Bucharest and all 20 cities
+have been visited.
+
+
+
+
+                               Downloaded from KTUNOTES.LIVE                       11
+                                                                                   7
+Traveling salesperson problem
+The traveling salesperson problem (TSP) is a touring problem in which each city
+must be visited exactly once.
+The aim is to find the shortest tour.
+The problem is known to be NP-hard, but an enormous amount of effort has
+been expended to improve the capabilities of TSP algorithms.
+In addition to planning trips for traveling salespersons, these algorithms have
+been used for tasks such as planning movements of automatic circuit-board
+drills and of stocking machines on shop floors
+
+
+
+
+                                Downloaded from KTUNOTES.LIVE                     11
+                                                                                  8
+VLSI layout
+VLSI layout problem requires positioning millions of components and connections on a chip to
+minimize area, minimize circuit delays, minimize stray capacitances, and maximize
+manufacturing yield.
+The layout problem comes after the logical design phase and is usually split into two parts:
+ ◦ cell layout and channel routing.
+Cell layout
+ ◦ the primitive components of the circuit are grouped into cells, each of which performs some recognized
+   function.
+ ◦ Each cell has a fixed footprint and requires a certain number of connections to each of the other cells.
+ ◦ The aim is to place the cells on the chip so that they do not overlap and so that there is room for the
+   connecting wires to be placed between the cells.
+Channel routing
+ ◦ finds a specific route for each wire through the gaps between the cells.
+
+
+
+                                        Downloaded from KTUNOTES.LIVE                                     11
+                                                                                                          9
+       Robot navigation
+Robot navigation is a generalization of the route-finding problem
+Rather than following a discrete set of routes, a robot can move in a continuous
+space with an infinite set of possible actions and states.
+For a circular robot moving on a flat surface, the space is essentially two-
+dimensional.
+When the robot has arms and legs or wheels that must also be controlled, the search space
+becomes many-dimensional.
+Advanced techniques are required just to make the search space finite.
+
+
+
+
+                                      Downloaded from KTUNOTES.LIVE                 12
+                                                                                    0
+Automatic assembly sequencing
+Aim is to find an order in which to assemble the parts of some object.
+If the wrong order is chosen, there will be no way to add some part later in the
+sequence without undoing some of the work already done.
+Checking a step in the sequence for feasibility is a difficult geometrical search problem
+closely related to robot navigation.
+Thus, the generation of legal actions is the expensive part of assembly sequencing.
+Any practical algorithm must avoid exploring all but a tiny fraction of the state space.
+Protein design is an automatic assembly problem in which the goal is to find a
+sequence of amino acids that will fold into a three-dimensional protein with the right
+properties to cure some disease.
+
+
+                                  Downloaded from KTUNOTES.LIVE                             12
+                                                                                            1
+MODULE 1 ENDS
+THANK YOU
+
+
+                Downloaded from KTUNOTES.LIVE
+MODULE 1 ENDS
+THANK YOU
+
+
+                Downloaded from KTUNOTES.LIVE
+                 CLICK HERE TO VISIT OUR WEBSITE
+
+
+
+KTUNOTES.LIVE
+  CLICK THE LOGO TO JOIN IN OUR SOCIAL MEDIAS FOR UPDATES
+
+
+
+
+                                               CLICK HERE TO CHECK
+PYQ   CLICK HERE TO GET ALL THE
+             PYQ OF KTU
+                                              IMPORTANT TOPICS FOR
+                                                      EXAM
+
+
+
+         CLICK HERE TO GET
+                                                   CLICK HERE TO GET THE
+      SYLLABUS OF 2024 SCHEME
+                                                   MODEL PAPPERS OF KTU
+          KTU SUBJECT WISE
+
+
+
+      CLICK HERE TO CHECK                       CLICK HERE TO JOIN OUR
+          THE LATEST                             WHATSAPP CHANNEL
+      ANNOUCEMENT OF KTU                      (FOR LATEST UPDATES FAST )
+
+
+
+
+      CLICK HERE TO CHECK
+                                                 CLICK HERE TO USE
+      ACTIVITY POINTS 2024
+                                              CGPA/SGPA CALCULATORS
+        SCHEME DETAILS
+

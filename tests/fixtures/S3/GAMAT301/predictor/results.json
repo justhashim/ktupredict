@@ -1,0 +1,1431 @@
+{
+ "generated": "2026-11-29",
+ "subject": {
+  "code": "GAMAT301",
+  "name": "Mathematics for Computer and Information Science - 3"
+ },
+ "target": {
+  "label": "next GAMAT301 exam (regular)",
+  "type": "regular",
+  "course": "GAMAT301"
+ },
+ "papers": [
+  {
+   "id": "Y25_GAMAT301",
+   "label": "2025 GAMAT301",
+   "type": "regular",
+   "course": "GAMAT301"
+  },
+  {
+   "id": "MODEL_GAMAT301",
+   "label": "Model paper",
+   "type": "regular",
+   "course": "GAMAT301"
+  }
+ ],
+ "n_questions": 45,
+ "n_families": 43,
+ "rank_method": "marks",
+ "score_kind": "score",
+ "rank_k": null,
+ "history_weight": 0.0,
+ "alpha_history": 0.0,
+ "behaviour": {
+  "per_paper": [
+   {
+    "paper": "Model paper",
+    "type": "regular",
+    "course": "GAMAT301",
+    "questions": 22,
+    "repeats": 2,
+    "rate": 0.09090909090909091
+   }
+  ]
+ },
+ "backtest": {},
+ "holdout": [],
+ "topics": [
+  {
+   "rank": 1,
+   "key": "POISSON_PROCESS_ARRIVAL_INTERARRIVAL_DIS",
+   "name": "Poisson Process & Arrival Interarrival Distribution",
+   "module": 3,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 2,
+   "p": 1.0,
+   "p_history": 0.0,
+   "p_notes": 0.93,
+   "marks": 31.0
+  },
+  {
+   "rank": 2,
+   "key": "STATIONARY_DISTRIBUTIONS_STEADY_STATE_PR",
+   "name": "Stationary Distributions & Steady-State Proportions",
+   "module": 4,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 2,
+   "p": 0.9355438152195875,
+   "p_history": 0.0,
+   "p_notes": 0.93,
+   "marks": 29.0
+  },
+  {
+   "rank": 3,
+   "key": "UNIFORM_DISTRIBUTION_WAITING_TIMES",
+   "name": "Uniform Distribution & Waiting Times",
+   "module": 2,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 2,
+   "p": 0.8227454918538661,
+   "p_history": 0.0,
+   "p_notes": 0.93,
+   "marks": 25.5
+  },
+  {
+   "rank": 4,
+   "key": "DISCRETE_RANDOM_VARIABLES_EXPECTATION_VA",
+   "name": "Discrete Random Variables & Expectation/Variance",
+   "module": 1,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 2,
+   "p": 0.7744033532685569,
+   "p_history": 0.0,
+   "p_notes": 0.93,
+   "marks": 24.0
+  },
+  {
+   "rank": 5,
+   "key": "JOINT_PROBABILITY_MASS_FUNCTIONS_MARGINA",
+   "name": "Joint Probability Mass Functions & Marginal Distributions",
+   "module": 1,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 2,
+   "p": 0.7744033532685569,
+   "p_history": 0.0,
+   "p_notes": 0.93,
+   "marks": 24.0
+  },
+  {
+   "rank": 6,
+   "key": "HIGHER_ORDER_MARKOV_CHAINS_STATE_TRANSIT",
+   "name": "Higher-Order Markov Chains & State Transition Diagrams",
+   "module": 4,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 2,
+   "p": 0.7744033532685569,
+   "p_history": 0.0,
+   "p_notes": 0.93,
+   "marks": 24.0
+  },
+  {
+   "rank": 7,
+   "key": "EXPONENTIAL_DISTRIBUTION_LIFETIMES",
+   "name": "Exponential Distribution & Lifetimes",
+   "module": 2,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 2,
+   "p": 0.6777190760979385,
+   "p_history": 0.0,
+   "p_notes": 0.93,
+   "marks": 21.0
+  },
+  {
+   "rank": 8,
+   "key": "CENTRAL_LIMIT_THEOREM_BATTERY_LIFE_STOCK",
+   "name": "Central Limit Theorem & Battery Life Stockpile",
+   "module": 3,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 2,
+   "p": 0.4198943369762894,
+   "p_history": 0.0,
+   "p_notes": 0.93,
+   "marks": 13.0
+  },
+  {
+   "rank": 9,
+   "key": "POISSON_BINOMIAL_DISTRIBUTIONS_IN_SYSTEM",
+   "name": "Poisson & Binomial Distributions in System Reliability",
+   "module": 1,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 2,
+   "p": 0.6132628913175262,
+   "p_history": 0.0,
+   "p_notes": 0.93,
+   "marks": 19.0
+  },
+  {
+   "rank": 10,
+   "key": "MARKOV_PROPERTY_MULTI_STEP_TRANSITION_PR",
+   "name": "Markov Property & Multi-Step Transition Probabilities",
+   "module": 4,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 2,
+   "p": 0.6132628913175262,
+   "p_history": 0.0,
+   "p_notes": 0.93,
+   "marks": 19.0
+  },
+  {
+   "rank": 11,
+   "key": "NORMAL_DISTRIBUTION_TOLERANCE_LIMITS",
+   "name": "Normal Distribution & Tolerance Limits",
+   "module": 2,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 1,
+   "p": 0.32321005980567097,
+   "p_history": 0.0,
+   "p_notes": 0.93,
+   "marks": 10.0
+  },
+  {
+   "rank": 12,
+   "key": "CHEBYSHEV_S_MARKOV_S_INEQUALITIES_NUMBER_WEEK_FA",
+   "name": "Chebyshev's & Markov's Inequalities: number, week, factory",
+   "module": 3,
+   "notes": [],
+   "notes_parent": [],
+   "parent": "CHEBYSHEV_S_MARKOV_S_INEQUALITIES",
+   "asked": 2,
+   "p": 0.32315595930659163,
+   "p_history": 0.0,
+   "p_notes": 0.8758491874564607,
+   "marks": 10.0,
+   "family": "Chebyshev's & Markov's Inequalities (other)"
+  },
+  {
+   "rank": 13,
+   "key": "CHEBYSHEV_S_MARKOV_S_INEQUALITIES_INDEPENDENT_BO",
+   "name": "Chebyshev's & Markov's Inequalities: independent, bound, get",
+   "module": 3,
+   "notes": [],
+   "notes_parent": [],
+   "parent": "CHEBYSHEV_S_MARKOV_S_INEQUALITIES",
+   "asked": 2,
+   "p": 0.2909278669163855,
+   "p_history": 0.0,
+   "p_notes": 0.8758491874564607,
+   "marks": 9.0,
+   "family": "Chebyshev's & Markov's Inequalities (other)"
+  },
+  {
+   "rank": 14,
+   "key": "BIVARIATE_NORMAL_JOINT_CONTINUOUS_DISTRI",
+   "name": "Bivariate Normal & Joint Continuous Distributions",
+   "module": 2,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 2,
+   "p": 0.21041173643994954,
+   "p_history": 0.0,
+   "p_notes": 0.93,
+   "marks": 6.5
+  },
+  {
+   "rank": 15,
+   "key": "STANDARD_NORMAL_DISTRIBUTION_TABLE",
+   "name": "Standard Normal Distribution Table",
+   "module": 1,
+   "notes": [
+    "M1:2-3"
+   ],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 1,
+   "p": 0.16167638101802687,
+   "p_history": 0.0,
+   "p_notes": 0.5364174717285057,
+   "marks": 5.0
+  },
+  {
+   "rank": 16,
+   "key": "CLASSIFICATION_OF_STATES_RECURRENT_TRANS",
+   "name": "Classification of States (Recurrent, Transient, Ergodic)",
+   "module": 4,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 0,
+   "p": 0.0008991637776867513,
+   "p_history": 0.0,
+   "p_notes": 0.9,
+   "marks": 0.0
+  },
+  {
+   "rank": 17,
+   "key": "HYPERGEOMETRIC_GEOMETRIC_DISTRIBUTIONS",
+   "name": "Hypergeometric & Geometric Distributions",
+   "module": 1,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 1,
+   "p": 0.12984150546443418,
+   "p_history": 0.0,
+   "p_notes": 0.93,
+   "marks": 4.0
+  },
+  {
+   "rank": 18,
+   "key": "M2_RELEVANT_TOPICS_FROM_SECTIONS_3_1",
+   "name": "Relevant topics from sections 3.1",
+   "module": 2,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 0,
+   "p": 0.000463900668163954,
+   "p_history": 0.0,
+   "p_notes": 0.4643320957853465,
+   "marks": 0.0
+  },
+  {
+   "rank": 19,
+   "key": "M4_RANDOM_WALK_MODEL_CHAPMAN",
+   "name": "Random Walk Model, Chapman",
+   "module": 4,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 0,
+   "p": 0.000463900668163954,
+   "p_history": 0.0,
+   "p_notes": 0.4643320957853465,
+   "marks": 0.0
+  },
+  {
+   "rank": 20,
+   "key": "CHEBYSHEV_S_MARKOV_S_INEQUALITIES",
+   "name": "Chebyshev's & Markov's Inequalities (other)",
+   "module": 3,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 0,
+   "p": 0.0004285310114224417,
+   "p_history": 0.0,
+   "p_notes": 0.4289295452630646,
+   "marks": 0.0,
+   "family": "Chebyshev's & Markov's Inequalities (other)"
+  },
+  {
+   "rank": 21,
+   "key": "STOCHASTIC_PROCESSES_CLASSIFICATION",
+   "name": "Stochastic Processes Classification",
+   "module": 3,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 2,
+   "p": 0.2909819674154649,
+   "p_history": 0.0,
+   "p_notes": 0.93,
+   "marks": 9.0
+  },
+  {
+   "rank": 22,
+   "key": "M1_RELEVANT_TOPICS_FROM_SECTIONS_3_1_TO_",
+   "name": "Relevant topics from sections 3.1 to 3.4",
+   "module": 1,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 0,
+   "p": 0.000463900668163954,
+   "p_history": 0.0,
+   "p_notes": 0.4643320957853465,
+   "marks": 0.0
+  },
+  {
+   "rank": 23,
+   "key": "M4_KOLMOGOROV_EQUATIONS",
+   "name": "Kolmogorov Equations",
+   "module": 4,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 0,
+   "p": 0.000463900668163954,
+   "p_history": 0.0,
+   "p_notes": 0.4643320957853465,
+   "marks": 0.0
+  },
+  {
+   "rank": 24,
+   "key": "M3_RELEVANT_TOPICS_FROM_SECTIONS_2_7",
+   "name": "Relevant topics from sections 2.7",
+   "module": 3,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 0,
+   "p": 0.000463900668163954,
+   "p_history": 0.0,
+   "p_notes": 0.4643320957853465,
+   "marks": 0.0
+  },
+  {
+   "rank": 25,
+   "key": "M4_RELEVANT_TOPICS_FROM_SECTIONS_4_1",
+   "name": "Relevant topics from sections 4.1",
+   "module": 4,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 0,
+   "p": 0.000463900668163954,
+   "p_history": 0.0,
+   "p_notes": 0.4643320957853465,
+   "marks": 0.0
+  }
+ ],
+ "questions": [
+  {
+   "family": 13,
+   "topic": "UNIFORM_DISTRIBUTION_WAITING_TIMES",
+   "module": 2,
+   "p": 0.12691948908161255,
+   "times": 2,
+   "current_course": true,
+   "sessions": [
+    "2025 GAMAT301",
+    "Model paper"
+   ],
+   "latest": "The joint pdf of a two-dimensional random variable (X, Y) is given by Find (i) the value of k, (ii) P(X < 1, Y < 3) , (iii) P(X + Y < 3)",
+   "checked": false,
+   "wordings": [
+    "The Pro ability distribution function of 0Con lnuous random variable x and Y is: 8xy ' 0 < y < x < 1 flx]x'yh- ( 0 , otherwise indp(X+Y < 1) (ii)Checkwhet and Y are independent",
+    "The joint pdf of a two-dimensional random variable (X, Y) is given by Find (i) the value of k, (ii) P(X < 1, Y < 3) , (iii) P(X + Y < 3)"
+   ]
+  },
+  {
+   "family": 16,
+   "topic": "POISSON_PROCESS_ARRIVAL_INTERARRIVAL_DIS",
+   "module": 3,
+   "p": 0.07713168308928009,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "2025 GAMAT301"
+   ],
+   "latest": "minute in accordance with a Poisson rocess. Each particle emitted has a of 0.6 of being recorded nd the pro ility that 10 particles are orded in a r-minute period. e how many particles go un one-hour period? (iii) What is the expected time until loth the particle is recorded?",
+   "checked": false,
+   "wordings": [
+    "minute in accordance with a Poisson rocess. Each particle emitted has a of 0.6 of being recorded nd the pro ility that 10 particles are orded in a r-minute period. e how many particles go un one-hour period? (iii) What is the expected time until loth the particle is recorded?"
+   ]
+  },
+  {
+   "family": 18,
+   "topic": "POISSON_PROCESS_ARRIVAL_INTERARRIVAL_DIS",
+   "module": 3,
+   "p": 0.07713168308928009,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "2025 GAMAT301"
+   ],
+   "latest": "res occurring in a computer ws a poisson process. ure occurs every four hours+. Fin ability of: re occurring in the first 8 h,Ours. ure occurring in the first 8 ^hiours st two failures e next 8 hours. Mod",
+   "checked": false,
+   "wordings": [
+    "res occurring in a computer ws a poisson process. ure occurs every four hours+. Fin ability of: re occurring in the first 8 h,Ours. ure occurring in the first 8 ^hiours st two failures e next 8 hours. Mod"
+   ]
+  },
+  {
+   "family": 37,
+   "topic": "POISSON_PROCESS_ARRIVAL_INTERARRIVAL_DIS",
+   "module": 3,
+   "p": 0.07713168308928009,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "Model paper"
+   ],
+   "latest": "Suppose that people immigrate into a territory according to a Poisson process with rate λ = 2 per day. (a) Find the probability there are 10 arrivals in the following week (of 7 days). (b) Find the expected number of days until there have been 20 arrivals.",
+   "checked": false,
+   "wordings": [
+    "Suppose that people immigrate into a territory according to a Poisson process with rate λ = 2 per day. (a) Find the probability there are 10 arrivals in the following week (of 7 days). (b) Find the expected number of days until there have been 20 arrivals."
+   ]
+  },
+  {
+   "family": 39,
+   "topic": "POISSON_PROCESS_ARRIVAL_INTERARRIVAL_DIS",
+   "module": 3,
+   "p": 0.07713168308928009,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "Model paper"
+   ],
+   "latest": "If people arrive at a book stall in accordance with a Poisson process with mean rate of 3 per minute, find the probability that the interval between 2 consecutive arrivals is (i) more than 1 minute (ii) between 1 minute and 2 minutes (iii) 4 minutes or less.",
+   "checked": false,
+   "wordings": [
+    "If people arrive at a book stall in accordance with a Poisson process with mean rate of 3 per minute, find the probability that the interval between 2 consecutive arrivals is (i) more than 1 minute (ii) between 1 minute and 2 minutes (iii) 4 minutes or less."
+   ]
+  },
+  {
+   "family": 22,
+   "topic": "STATIONARY_DISTRIBUTIONS_STEADY_STATE_PR",
+   "module": 4,
+   "p": 0.07216006907165323,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "2025 GAMAT301"
+   ],
+   "latest": "A gambler starts with a capital of ae and plays a fair coin-toss betting game. ch round, he wins {1 if a head ap d loses €1 if a tail appears. playing as soon as his eases to €4 or reduces 2024 SCHEME SCAN THE QR CODES join our WhatsApp group get into our website For WhatsApp group website for more materials CLICK THE LOGO TO JOIN OUR TELEGRAM CHANNEL for notes and discussion and updates OUR WHATSAPP GROUP for note updates and notifications OUR WEBSITE get in and download all 2024 materials",
+   "checked": false,
+   "wordings": [
+    "A gambler starts with a capital of ae and plays a fair coin-toss betting game. ch round, he wins {1 if a head ap d loses €1 if a tail appears. playing as soon as his eases to €4 or reduces 2024 SCHEME SCAN THE QR CODES join our WhatsApp group get into our website For WhatsApp group website for more materials CLICK THE LOGO TO JOIN OUR TELEGRAM CHANNEL for notes and discussion and updates OUR WHATSAPP GROUP for note updates and notifications OUR WEBSITE get in and download all 2024 materials"
+   ]
+  },
+  {
+   "family": 29,
+   "topic": "STATIONARY_DISTRIBUTIONS_STEADY_STATE_PR",
+   "module": 4,
+   "p": 0.07216006907165323,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "Model paper"
+   ],
+   "latest": "J plays a new game every day. If J wins a game, then she wins the next one with probability 0.6; if she has lost the last game but won the one preceding it, then she wins the next with probability 0.7; if she has lost the last 2 games, then she wins the next with probability 0.2. What proportion of games does J win?",
+   "checked": false,
+   "wordings": [
+    "J plays a new game every day. If J wins a game, then she wins the next one with probability 0.6; if she has lost the last game but won the one preceding it, then she wins the next with probability 0.7; if she has lost the last 2 games, then she wins the next with probability 0.2. What proportion of games does J win?"
+   ]
+  },
+  {
+   "family": 42,
+   "topic": "STATIONARY_DISTRIBUTIONS_STEADY_STATE_PR",
+   "module": 4,
+   "p": 0.07216006907165323,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "Model paper"
+   ],
+   "latest": "Capa plays either one or two chess games every day, with the number of games that she plays on successive days being a Markov chain with transition probabilities Capa wins each game with probability p. Suppose she plays two games on Monday. (a) What is the probability that she wins all the games she plays on Tuesday? (b) What is the expected number of games that she plays on Wednesday? (c) In the long run, on what proportion of days does Capa win all her games.",
+   "checked": false,
+   "wordings": [
+    "Capa plays either one or two chess games every day, with the number of games that she plays on successive days being a Markov chain with transition probabilities Capa wins each game with probability p. Suppose she plays two games on Monday. (a) What is the probability that she wins all the games she plays on Tuesday? (b) What is the expected number of games that she plays on Wednesday? (c) In the long run, on what proportion of days does Capa win all her games."
+   ]
+  },
+  {
+   "family": 2,
+   "topic": "UNIFORM_DISTRIBUTION_WAITING_TIMES",
+   "module": 2,
+   "p": 0.06345974454080627,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "2025 GAMAT301"
+   ],
+   "latest": "distribution function of a co uous random variable x is defined xS2 2<x<6. Find(i (ii) POE > 4) x26",
+   "checked": false,
+   "wordings": [
+    "distribution function of a co uous random variable x is defined xS2 2<x<6. Find(i (ii) POE > 4) x26"
+   ]
+  },
+  {
+   "family": 26,
+   "topic": "UNIFORM_DISTRIBUTION_WAITING_TIMES",
+   "module": 2,
+   "p": 0.06345974454080627,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "Model paper"
+   ],
+   "latest": "If X follows N(3,2), find the value of k such that P(|X − 3| > k) = 0.05",
+   "checked": false,
+   "wordings": [
+    "If X follows N(3,2), find the value of k such that P(|X − 3| > k) = 0.05"
+   ]
+  },
+  {
+   "family": 34,
+   "topic": "UNIFORM_DISTRIBUTION_WAITING_TIMES",
+   "module": 2,
+   "p": 0.06345974454080627,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "Model paper"
+   ],
+   "latest": "Buses arrive at a specified stop at 15 min intervals starting at 7 am, that is they arrive at 7, 7:15, 7:30, 7:45 and so on. If a passenger arrives at the stop at a random time that is uniformly distributed between 7 and 7:30 am, find the probability that he waits (i) less than 5 min for a bus (ii) at least 12 min for a bus.",
+   "checked": false,
+   "wordings": [
+    "Buses arrive at a specified stop at 15 min intervals starting at 7 am, that is they arrive at 7, 7:15, 7:30, 7:45 and so on. If a passenger arrives at the stop at a random time that is uniformly distributed between 7 and 7:30 am, find the probability that he waits (i) less than 5 min for a bus (ii) at least 12 min for a bus."
+   ]
+  },
+  {
+   "family": 1,
+   "topic": "DISCRETE_RANDOM_VARIABLES_EXPECTATION_VA",
+   "module": 1,
+   "p": 0.059731034027586144,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "2025 GAMAT301"
+   ],
+   "latest": "and the sum of its mean A discrete random variable X has the probability distribution I Find (i) the value of k (ii) the probability that X takes an even value.",
+   "checked": false,
+   "wordings": [
+    "and the sum of its mean A discrete random variable X has the probability distribution I Find (i) the value of k (ii) the probability that X takes an even value."
+   ]
+  },
+  {
+   "family": 6,
+   "topic": "HIGHER_ORDER_MARKOV_CHAINS_STATE_TRANSIT",
+   "module": 4,
+   "p": 0.059731034027586144,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "2025 GAMAT301"
+   ],
+   "latest": "State Chapman-Kolmogorov theorem in homogeneous Markov Chain.",
+   "checked": false,
+   "wordings": [
+    "State Chapman-Kolmogorov theorem in homogeneous Markov Chain."
+   ]
+  },
+  {
+   "family": 7,
+   "topic": "HIGHER_ORDER_MARKOV_CHAINS_STATE_TRANSIT",
+   "module": 4,
+   "p": 0.059731034027586144,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "2025 GAMAT301"
+   ],
+   "latest": "If the transition probability matrix of a Markov chain is the steady state distribut of the chain. r24us question carries 9 marks)",
+   "checked": false,
+   "wordings": [
+    "If the transition probability matrix of a Markov chain is the steady state distribut of the chain. r24us question carries 9 marks)"
+   ]
+  },
+  {
+   "family": 9,
+   "topic": "DISCRETE_RANDOM_VARIABLES_EXPECTATION_VA",
+   "module": 1,
+   "p": 0.059731034027586144,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "2025 GAMAT301"
+   ],
+   "latest": "Thejoint probability mass function of two random variables x and Y is given by k (x + 2y); x = 0,I, 2 ; y = 0,I, 2, i) the value of k. marglna ensity functions of x and a candidate is required to each havi possible options. He knows ect answers to 10 of these ns, an he remaining 5 questions, nswer at random. what is t probability that he answe 3 or more estions correctly? e mean and variance of the r of correct answers he gives?",
+   "checked": false,
+   "wordings": [
+    "Thejoint probability mass function of two random variables x and Y is given by k (x + 2y); x = 0,I, 2 ; y = 0,I, 2, i) the value of k. marglna ensity functions of x and a candidate is required to each havi possible options. He knows ect answers to 10 of these ns, an he remaining 5 questions, nswer at random. what is t probability that he answe 3 or more estions correctly? e mean and variance of the r of correct answers he gives?"
+   ]
+  },
+  {
+   "family": 10,
+   "topic": "JOINT_PROBABILITY_MASS_FUNCTIONS_MARGINA",
+   "module": 1,
+   "p": 0.059731034027586144,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "2025 GAMAT301"
+   ],
+   "latest": "- It is knoun that 2% of the bolts produced by a company are defective. The bo)ts are supplied in boxes of 200 bolts. What is the probability that a randomly chosen ains no more than 5 defective b n a consignment of 1000 such an be expected to have in ive bolts?",
+   "checked": false,
+   "wordings": [
+    "- It is knoun that 2% of the bolts produced by a company are defective. The bo)ts are supplied in boxes of 200 bolts. What is the probability that a randomly chosen ains no more than 5 defective b n a consignment of 1000 such an be expected to have in ive bolts?"
+   ]
+  },
+  {
+   "family": 12,
+   "topic": "JOINT_PROBABILITY_MASS_FUNCTIONS_MARGINA",
+   "module": 1,
+   "p": 0.059731034027586144,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "2025 GAMAT301"
+   ],
+   "latest": "tube light bulbs produced b are normally distributed Can 100 s and standard deviation hrs. Is th ompany correct when s that 9 of its light bulbs last at le 0 hrs?",
+   "checked": false,
+   "wordings": [
+    "tube light bulbs produced b are normally distributed Can 100 s and standard deviation hrs. Is th ompany correct when s that 9 of its light bulbs last at le 0 hrs?"
+   ]
+  },
+  {
+   "family": 19,
+   "topic": "HIGHER_ORDER_MARKOV_CHAINS_STATE_TRANSIT",
+   "module": 4,
+   "p": 0.059731034027586144,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "2025 GAMAT301"
+   ],
+   "latest": "Th and C - are throwing ther. A alwaysthrows the ball to 8, and 8 always throws the ball to C, but C is equally likely to throw the ball to either A or 8. (i) Considering this process as a Markov chain, construct the transition bility matrix. he ball is initially with C, find the pro ility that it is with 8 after t`ro ding the ball with",
+   "checked": false,
+   "wordings": [
+    "Th and C - are throwing ther. A alwaysthrows the ball to 8, and 8 always throws the ball to C, but C is equally likely to throw the ball to either A or 8. (i) Considering this process as a Markov chain, construct the transition bility matrix. he ball is initially with C, find the pro ility that it is with 8 after t`ro ding the ball with"
+   ]
+  },
+  {
+   "family": 20,
+   "topic": "HIGHER_ORDER_MARKOV_CHAINS_STATE_TRANSIT",
+   "module": 4,
+   "p": 0.059731034027586144,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "2025 GAMAT301"
+   ],
+   "latest": "Consider a Markov chain with state space s = {l, 2, 3, 4, 5} and the following transition matrix: Identi the communicating classes of the Markov chain. each communicating cla r transient. etermine whether the Markov c is Erred b]e and aperiodic.",
+   "checked": false,
+   "wordings": [
+    "Consider a Markov chain with state space s = {l, 2, 3, 4, 5} and the following transition matrix: Identi the communicating classes of the Markov chain. each communicating cla r transient. etermine whether the Markov c is Erred b]e and aperiodic."
+   ]
+  },
+  {
+   "family": 23,
+   "topic": "DISCRETE_RANDOM_VARIABLES_EXPECTATION_VA",
+   "module": 1,
+   "p": 0.059731034027586144,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "Model paper"
+   ],
+   "latest": "PART A 1 The p.m.f. of the amount of memory X (GB) in a purchased flash drive is given. x 1 2 4 8 16 P(x) .05 .10 .35 .40 .10 Find the mean and Variance",
+   "checked": false,
+   "wordings": [
+    "PART A 1 The p.m.f. of the amount of memory X (GB) in a purchased flash drive is given. x 1 2 4 8 16 P(x) .05 .10 .35 .40 .10 Find the mean and Variance"
+   ]
+  },
+  {
+   "family": 31,
+   "topic": "JOINT_PROBABILITY_MASS_FUNCTIONS_MARGINA",
+   "module": 1,
+   "p": 0.059731034027586144,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "Model paper"
+   ],
+   "latest": "If the joint probability density function of random variables of X and Y is given by f(x, y) = c(2x + 3y), x = 0,1,2; y = 1,2,3. Find (i) the value of c (ii) the marginal probability distributions of X and Y (iii) the probability distribution of X + Y.",
+   "checked": false,
+   "wordings": [
+    "If the joint probability density function of random variables of X and Y is given by f(x, y) = c(2x + 3y), x = 0,1,2; y = 1,2,3. Find (i) the value of c (ii) the marginal probability distributions of X and Y (iii) the probability distribution of X + Y."
+   ]
+  },
+  {
+   "family": 32,
+   "topic": "JOINT_PROBABILITY_MASS_FUNCTIONS_MARGINA",
+   "module": 1,
+   "p": 0.059731034027586144,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "Model paper"
+   ],
+   "latest": "If 6 of 18 new buildings in a city violate the building code, what is the probability that a building inspector, who randomly selects 4 of the new buildings, will catch (i) none (ii) exactly one of the new buildings that violate the building code?",
+   "checked": false,
+   "wordings": [
+    "If 6 of 18 new buildings in a city violate the building code, what is the probability that a building inspector, who randomly selects 4 of the new buildings, will catch (i) none (ii) exactly one of the new buildings that violate the building code?"
+   ]
+  },
+  {
+   "family": 33,
+   "topic": "DISCRETE_RANDOM_VARIABLES_EXPECTATION_VA",
+   "module": 1,
+   "p": 0.059731034027586144,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "Model paper"
+   ],
+   "latest": "A random variable X takes values -3, -2, -1, 0, 1, 2, 3 such that P(X = 0) = P(X > 0) = P(X < 0) and P(X = −3) = P(X = −2) = Obtain the probability mass function and distribution function of X.",
+   "checked": false,
+   "wordings": [
+    "A random variable X takes values -3, -2, -1, 0, 1, 2, 3 such that P(X = 0) = P(X > 0) = P(X < 0) and P(X = −3) = P(X = −2) = Obtain the probability mass function and distribution function of X."
+   ]
+  },
+  {
+   "family": 41,
+   "topic": "HIGHER_ORDER_MARKOV_CHAINS_STATE_TRANSIT",
+   "module": 4,
+   "p": 0.059731034027586144,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "Model paper"
+   ],
+   "latest": "The TPM of a Markov chain {X , n ≥ 0} having 3 states 1,2 and 3 is and the initial probability distribution is P(0) = [0.5 0.3 0.3]. Find (ii) P{X = 3, X = 2, X = 1, X = 3} (iii) p( ) , the 2 step TPM 16",
+   "checked": false,
+   "wordings": [
+    "The TPM of a Markov chain {X , n ≥ 0} having 3 states 1,2 and 3 is and the initial probability distribution is P(0) = [0.5 0.3 0.3]. Find (ii) P{X = 3, X = 2, X = 1, X = 3} (iii) p( ) , the 2 step TPM 16"
+   ]
+  },
+  {
+   "family": 3,
+   "topic": "EXPONENTIAL_DISTRIBUTION_LIFETIMES",
+   "module": 2,
+   "p": 0.052273613001145885,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "2025 GAMAT301"
+   ],
+   "latest": "ponential distribution wit P O{ > I), find mean",
+   "checked": false,
+   "wordings": [
+    "ponential distribution wit P O{ > I), find mean"
+   ]
+  },
+  {
+   "family": 14,
+   "topic": "EXPONENTIAL_DISTRIBUTION_LIFETIMES",
+   "module": 2,
+   "p": 0.052273613001145885,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "2025 GAMAT301"
+   ],
+   "latest": "achine is put into operat Its lifetime is an ously for one day? (ii) Suppose the machine has not failed by the end of the first day, what is the probability that it will work for the whole of the next day?",
+   "checked": false,
+   "wordings": [
+    "achine is put into operat Its lifetime is an ously for one day? (ii) Suppose the machine has not failed by the end of the first day, what is the probability that it will work for the whole of the next day?"
+   ]
+  },
+  {
+   "family": 25,
+   "topic": "EXPONENTIAL_DISTRIBUTION_LIFETIMES",
+   "module": 2,
+   "p": 0.052273613001145885,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "Model paper"
+   ],
+   "latest": "The mileage which car owners get with a certain kind of radial tire is a random variable having an exponential distribution with mean 40000 km. Find the probability that one of these tires will last at least 20000 km.",
+   "checked": false,
+   "wordings": [
+    "The mileage which car owners get with a certain kind of radial tire is a random variable having an exponential distribution with mean 40000 km. Find the probability that one of these tires will last at least 20000 km."
+   ]
+  },
+  {
+   "family": 35,
+   "topic": "EXPONENTIAL_DISTRIBUTION_LIFETIMES",
+   "module": 2,
+   "p": 0.052273613001145885,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "Model paper"
+   ],
+   "latest": "Let X follows exponential distribution with pdf Evaluate (i) E(X) (ii) E(Y) (iii) P(X + Y ≥ 1)",
+   "checked": false,
+   "wordings": [
+    "Let X follows exponential distribution with pdf Evaluate (i) E(X) (ii) E(Y) (iii) P(X + Y ≥ 1)"
+   ]
+  },
+  {
+   "family": 36,
+   "topic": "NORMAL_DISTRIBUTION_TOLERANCE_LIMITS",
+   "module": 2,
+   "p": 0.049859471808396554,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "Model paper"
+   ],
+   "latest": "Suppose the Rockwell hardness of a particular alloy is normally distributed with mean 70 and standard deviation 3. If a specimen is acceptable only if its hardness is between 67 and 75, what is the probability that a randomly chosen specimen has an acceptable hardness?",
+   "checked": false,
+   "wordings": [
+    "Suppose the Rockwell hardness of a particular alloy is normally distributed with mean 70 and standard deviation 3. If a specimen is acceptable only if its hardness is between 67 and 75, what is the probability that a randomly chosen specimen has an acceptable hardness?"
+   ]
+  },
+  {
+   "family": 17,
+   "topic": "CHEBYSHEV_S_MARKOV_S_INEQUALITIES_NUMBER_WEEK_FA",
+   "module": 3,
+   "p": 0.049851126083296636,
+   "times": 2,
+   "current_course": true,
+   "sessions": [
+    "2025 GAMAT301",
+    "Model paper"
+   ],
+   "latest": "Suppose we know that the number of items produced in a factory during a week is a random variable with mean 500. If the variance of a week’s production is known to equal 100, then what can be said about the probability that this week’s production will be between 400 and 600?",
+   "checked": false,
+   "wordings": [
+    "Suppose the number of items produced in a factory during a week is a random variable with a mean of 500 and a variance of loo. What is the probability that the Pro tion in a given week will be between and 600?",
+    "Suppose we know that the number of items produced in a factory during a week is a random variable with mean 500. If the variance of a week’s production is known to equal 100, then what can be said about the probability that this week’s production will be between 400 and 600?"
+   ]
+  },
+  {
+   "family": 11,
+   "topic": "POISSON_BINOMIAL_DISTRIBUTIONS_IN_SYSTEM",
+   "module": 1,
+   "p": 0.04730199898351905,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "2025 GAMAT301"
+   ],
+   "latest": "If three independent them are negative?",
+   "checked": false,
+   "wordings": [
+    "If three independent them are negative?"
+   ]
+  },
+  {
+   "family": 21,
+   "topic": "MARKOV_PROPERTY_MULTI_STEP_TRANSITION_PR",
+   "module": 4,
+   "p": 0.04730199898351905,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "2025 GAMAT301"
+   ],
+   "latest": "AMa {Xn, n = 0,1, 2 ,... } is define te space s = {1,2, 3} wit e initial ribution = 1,2,3; andTPM P= Find (i)PO(2=3) (ii)PO(i= 1,X2=2,X3=3) (iii) PO(2=2,X3=3|Xi= 1)",
+   "checked": false,
+   "wordings": [
+    "AMa {Xn, n = 0,1, 2 ,... } is define te space s = {1,2, 3} wit e initial ribution = 1,2,3; andTPM P= Find (i)PO(2=3) (ii)PO(i= 1,X2=2,X3=3) (iii) PO(2=2,X3=3|Xi= 1)"
+   ]
+  },
+  {
+   "family": 24,
+   "topic": "POISSON_BINOMIAL_DISTRIBUTIONS_IN_SYSTEM",
+   "module": 1,
+   "p": 0.04730199898351905,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "Model paper"
+   ],
+   "latest": "Coins are tossed 256 times. In how many tosses do you expect no heads ?",
+   "checked": false,
+   "wordings": [
+    "Coins are tossed 256 times. In how many tosses do you expect no heads ?"
+   ]
+  },
+  {
+   "family": 28,
+   "topic": "MARKOV_PROPERTY_MULTI_STEP_TRANSITION_PR",
+   "module": 4,
+   "p": 0.04730199898351905,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "Model paper"
+   ],
+   "latest": "Whether or not it rains follows a 2 state Markov chain. If it rains one day, then it will rain the next with probability 1/2 or will be dry with probability 1/2. Overall, 40 percent of days are rainy. If it is raining on Monday, find the probability that it will rain on Thursday.",
+   "checked": false,
+   "wordings": [
+    "Whether or not it rains follows a 2 state Markov chain. If it rains one day, then it will rain the next with probability 1/2 or will be dry with probability 1/2. Overall, 40 percent of days are rainy. If it is raining on Monday, find the probability that it will rain on Thursday."
+   ]
+  },
+  {
+   "family": 30,
+   "topic": "POISSON_BINOMIAL_DISTRIBUTIONS_IN_SYSTEM",
+   "module": 1,
+   "p": 0.04730199898351905,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "Model paper"
+   ],
+   "latest": "Suppose that the number of drivers who travel between a particular origin and destination during a designated time period has a Poisson distribution with parameter μ = 20. What is the probability that the number of drivers will be at most 3 ?",
+   "checked": false,
+   "wordings": [
+    "Suppose that the number of drivers who travel between a particular origin and destination during a designated time period has a Poisson distribution with parameter μ = 20. What is the probability that the number of drivers will be at most 3 ?"
+   ]
+  },
+  {
+   "family": 15,
+   "topic": "CENTRAL_LIMIT_THEOREM_BATTERY_LIFE_STOCK",
+   "module": 3,
+   "p": 0.032387156930638546,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "2025 GAMAT301"
+   ],
+   "latest": "Ina e involving repeated throws of a ie, a person receives €3 if the r obtained is greater than or equal to and loses €3 otherwise. Using the rein, find the probability ws, the person's total",
+   "checked": false,
+   "wordings": [
+    "Ina e involving repeated throws of a ie, a person receives €3 if the r obtained is greater than or equal to and loses €3 otherwise. Using the rein, find the probability ws, the person's total"
+   ]
+  },
+  {
+   "family": 38,
+   "topic": "CENTRAL_LIMIT_THEOREM_BATTERY_LIFE_STOCK",
+   "module": 3,
+   "p": 0.032387156930638546,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "Model paper"
+   ],
+   "latest": "The lifetime of a special type of battery is a random variable with mean 40 hours and standard deviation 20 hours. A battery is used until it fails, at which point it is replaced by a new one. Assuming a stockpile of 25 such batteries, the lifetimes of which are independent, approximate the probability that over 1100 hours of use can be obtained.",
+   "checked": false,
+   "wordings": [
+    "The lifetime of a special type of battery is a random variable with mean 40 hours and standard deviation 20 hours. A battery is used until it fails, at which point it is replaced by a new one. Assuming a stockpile of 25 such batteries, the lifetimes of which are independent, approximate the probability that over 1100 hours of use can be obtained."
+   ]
+  },
+  {
+   "family": 0,
+   "topic": "STANDARD_NORMAL_DISTRIBUTION_TABLE",
+   "module": 1,
+   "p": 0.024940742767408295,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "2025 GAMAT301"
+   ],
+   "latest": "2024 SCHEME SCAN THE QR CODES join our WhatsApp group get into our website For WhatsApp group website for more materials CLICK THE LOGO TO JOIN OUR TELEGRAM CHANNEL for notes and discussion and updates OUR WHATSAPP GROUP for note updates and notifications OUR WEBSITE get in and download all 2024 materials Re8NO.: Course Co ARAT301 ame: MATIIEMATICS TION SCIENCE-3 nswer all questions. Each 3 marks) CO Marks distribution function of inomial given that the",
+   "checked": false,
+   "wordings": [
+    "2024 SCHEME SCAN THE QR CODES join our WhatsApp group get into our website For WhatsApp group website for more materials CLICK THE LOGO TO JOIN OUR TELEGRAM CHANNEL for notes and discussion and updates OUR WHATSAPP GROUP for note updates and notifications OUR WEBSITE get in and download all 2024 materials Re8NO.: Course Co ARAT301 ame: MATIIEMATICS TION SCIENCE-3 nswer all questions. Each 3 marks) CO Marks distribution function of inomial given that the"
+   ]
+  },
+  {
+   "family": 4,
+   "topic": "STOCHASTIC_PROCESSES_CLASSIFICATION",
+   "module": 3,
+   "p": 0.022443928895384862,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "2025 GAMAT301"
+   ],
+   "latest": "examples for the classifi processes.",
+   "checked": false,
+   "wordings": [
+    "examples for the classifi processes."
+   ]
+  },
+  {
+   "family": 27,
+   "topic": "STOCHASTIC_PROCESSES_CLASSIFICATION",
+   "module": 3,
+   "p": 0.022443928895384862,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "Model paper"
+   ],
+   "latest": "Classify stochastic processes with examples.",
+   "checked": false,
+   "wordings": [
+    "Classify stochastic processes with examples."
+   ]
+  },
+  {
+   "family": 5,
+   "topic": "CHEBYSHEV_S_MARKOV_S_INEQUALITIES_INDEPENDENT_BO",
+   "module": 3,
+   "p": 0.0224397560328349,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "2025 GAMAT301"
+   ],
+   "latest": "be independent Poisson r in vari swithmeanl.Usethe inequality to get a bound on PO(I + X2 +. . . + Xio 2 15).",
+   "checked": false,
+   "wordings": [
+    "be independent Poisson r in vari swithmeanl.Usethe inequality to get a bound on PO(I + X2 +. . . + Xio 2 15)."
+   ]
+  },
+  {
+   "family": 40,
+   "topic": "CHEBYSHEV_S_MARKOV_S_INEQUALITIES_INDEPENDENT_BO",
+   "module": 3,
+   "p": 0.0224397560328349,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "Model paper"
+   ],
+   "latest": "Let X , X , … , , X be independent Poisson random variables with mean 1. Use the Markov inequality to get a bound on P{ X , X , … , , X ≥ 15}.",
+   "checked": false,
+   "wordings": [
+    "Let X , X , … , , X be independent Poisson random variables with mean 1. Use the Markov inequality to get a bound on P{ X , X , … , , X ≥ 15}."
+   ]
+  },
+  {
+   "family": 8,
+   "topic": "HYPERGEOMETRIC_GEOMETRIC_DISTRIBUTIONS",
+   "module": 1,
+   "p": 0.020029787702635533,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "2025 GAMAT301"
+   ],
+   "latest": "Derive the mean and variance of the poisson Distribution. i",
+   "checked": false,
+   "wordings": [
+    "Derive the mean and variance of the poisson Distribution. i"
+   ]
+  }
+ ],
+ "expected_repeats": 2.3636363636363638,
+ "reuse_rate": 0.09090909090909091,
+ "paper": {
+  "1": {
+   "A": [
+    {
+     "topic": "DISCRETE_RANDOM_VARIABLES_EXPECTATION_VA",
+     "p": 0.7744033532685569,
+     "q_p": 0.059731034027586144,
+     "sessions": [
+      "2025 GAMAT301"
+     ],
+     "latest": "and the sum of its mean A discrete random variable X has the probability distribution I Find (i) the value of k (ii) the probability that X takes an even value.",
+     "new": false,
+     "checked": false
+    },
+    {
+     "topic": "STANDARD_NORMAL_DISTRIBUTION_TABLE",
+     "p": 0.16167638101802687,
+     "q_p": 0.059731034027586144,
+     "sessions": [
+      "2025 GAMAT301"
+     ],
+     "latest": "tube light bulbs produced b are normally distributed Can 100 s and standard deviation hrs. Is th ompany correct when s that 9 of its light bulbs last at le 0 hrs?",
+     "new": false,
+     "checked": false
+    }
+   ],
+   "B": [
+    [
+     {
+      "topic": "JOINT_PROBABILITY_MASS_FUNCTIONS_MARGINA",
+      "p": 0.7744033532685569,
+      "q_p": 0.059731034027586144,
+      "sessions": [
+       "2025 GAMAT301"
+      ],
+      "latest": "- It is knoun that 2% of the bolts produced by a company are defective. The bo)ts are supplied in boxes of 200 bolts. What is the probability that a randomly chosen ains no more than 5 defective b n a consignment of 1000 such an be expected to have in ive bolts?",
+      "new": false,
+      "checked": false
+     },
+     {
+      "topic": "POISSON_BINOMIAL_DISTRIBUTIONS_IN_SYSTEM",
+      "p": 0.6132628913175262,
+      "q_p": 0.04730199898351905,
+      "sessions": [
+       "2025 GAMAT301"
+      ],
+      "latest": "If three independent them are negative?",
+      "new": false,
+      "checked": false
+     }
+    ],
+    [
+     {
+      "topic": "HYPERGEOMETRIC_GEOMETRIC_DISTRIBUTIONS",
+      "p": 0.12984150546443418,
+      "q_p": 0.020029787702635533,
+      "sessions": [
+       "2025 GAMAT301"
+      ],
+      "latest": "Derive the mean and variance of the poisson Distribution. i",
+      "new": false,
+      "checked": false
+     },
+     {
+      "topic": "M1_RELEVANT_TOPICS_FROM_SECTIONS_3_1_TO_",
+      "p": 0.000463900668163954,
+      "q_p": null,
+      "sessions": [],
+      "latest": "Explain: Relevant topics from sections 3.1 to 3.4",
+      "new": true,
+      "checked": true
+     }
+    ]
+   ]
+  },
+  "2": {
+   "A": [
+    {
+     "topic": "EXPONENTIAL_DISTRIBUTION_LIFETIMES",
+     "p": 0.6777190760979385,
+     "q_p": 0.052273613001145885,
+     "sessions": [
+      "2025 GAMAT301"
+     ],
+     "latest": "ponential distribution wit P O{ > I), find mean",
+     "new": false,
+     "checked": false
+    },
+    {
+     "topic": "BIVARIATE_NORMAL_JOINT_CONTINUOUS_DISTRI",
+     "p": 0.21041173643994954,
+     "q_p": 0.12691948908161255,
+     "sessions": [
+      "2025 GAMAT301",
+      "Model paper"
+     ],
+     "latest": "The joint pdf of a two-dimensional random variable (X, Y) is given by Find (i) the value of k, (ii) P(X < 1, Y < 3) , (iii) P(X + Y < 3)",
+     "new": false,
+     "checked": false
+    }
+   ],
+   "B": [
+    [
+     {
+      "topic": "UNIFORM_DISTRIBUTION_WAITING_TIMES",
+      "p": 0.8227454918538661,
+      "q_p": 0.06345974454080627,
+      "sessions": [
+       "2025 GAMAT301"
+      ],
+      "latest": "distribution function of a co uous random variable x is defined xS2 2<x<6. Find(i (ii) POE > 4) x26",
+      "new": false,
+      "checked": false
+     },
+     {
+      "topic": "NORMAL_DISTRIBUTION_TOLERANCE_LIMITS",
+      "p": 0.32321005980567097,
+      "q_p": 0.049859471808396554,
+      "sessions": [
+       "Model paper"
+      ],
+      "latest": "Suppose the Rockwell hardness of a particular alloy is normally distributed with mean 70 and standard deviation 3. If a specimen is acceptable only if its hardness is between 67 and 75, what is the probability that a randomly chosen specimen has an acceptable hardness?",
+      "new": false,
+      "checked": false
+     }
+    ],
+    [
+     {
+      "topic": "M2_RELEVANT_TOPICS_FROM_SECTIONS_3_1",
+      "p": 0.000463900668163954,
+      "q_p": null,
+      "sessions": [],
+      "latest": "Explain: Relevant topics from sections 3.1",
+      "new": true,
+      "checked": true
+     }
+    ]
+   ]
+  },
+  "3": {
+   "A": [
+    {
+     "topic": "STOCHASTIC_PROCESSES_CLASSIFICATION",
+     "p": 0.2909819674154649,
+     "q_p": 0.022443928895384862,
+     "sessions": [
+      "2025 GAMAT301"
+     ],
+     "latest": "examples for the classifi processes.",
+     "new": false,
+     "checked": false
+    },
+    {
+     "topic": "CHEBYSHEV_S_MARKOV_S_INEQUALITIES_NUMBER_WEEK_FA",
+     "p": 0.32315595930659163,
+     "q_p": 0.049851126083296636,
+     "sessions": [
+      "2025 GAMAT301",
+      "Model paper"
+     ],
+     "latest": "Suppose we know that the number of items produced in a factory during a week is a random variable with mean 500. If the variance of a week’s production is known to equal 100, then what can be said about the probability that this week’s production will be between 400 and 600?",
+     "new": false,
+     "checked": false
+    }
+   ],
+   "B": [
+    [
+     {
+      "topic": "POISSON_PROCESS_ARRIVAL_INTERARRIVAL_DIS",
+      "p": 1.0,
+      "q_p": 0.07713168308928009,
+      "sessions": [
+       "2025 GAMAT301"
+      ],
+      "latest": "minute in accordance with a Poisson rocess. Each particle emitted has a of 0.6 of being recorded nd the pro ility that 10 particles are orded in a r-minute period. e how many particles go un one-hour period? (iii) What is the expected time until loth the particle is recorded?",
+      "new": false,
+      "checked": false
+     },
+     {
+      "topic": "CENTRAL_LIMIT_THEOREM_BATTERY_LIFE_STOCK",
+      "p": 0.4198943369762894,
+      "q_p": 0.032387156930638546,
+      "sessions": [
+       "2025 GAMAT301"
+      ],
+      "latest": "Ina e involving repeated throws of a ie, a person receives €3 if the r obtained is greater than or equal to and loses €3 otherwise. Using the rein, find the probability ws, the person's total",
+      "new": false,
+      "checked": false
+     }
+    ],
+    [
+     {
+      "topic": "CHEBYSHEV_S_MARKOV_S_INEQUALITIES_INDEPENDENT_BO",
+      "p": 0.2909278669163855,
+      "q_p": 0.0224397560328349,
+      "sessions": [
+       "2025 GAMAT301"
+      ],
+      "latest": "be independent Poisson r in vari swithmeanl.Usethe inequality to get a bound on PO(I + X2 +. . . + Xio 2 15).",
+      "new": false,
+      "checked": false
+     },
+     {
+      "topic": "CHEBYSHEV_S_MARKOV_S_INEQUALITIES",
+      "p": 0.0004285310114224417,
+      "q_p": null,
+      "sessions": [],
+      "latest": "Explain: Chebyshev's & Markov's Inequalities (other)",
+      "new": true,
+      "checked": true
+     }
+    ]
+   ]
+  },
+  "4": {
+   "A": [
+    {
+     "topic": "HIGHER_ORDER_MARKOV_CHAINS_STATE_TRANSIT",
+     "p": 0.7744033532685569,
+     "q_p": 0.059731034027586144,
+     "sessions": [
+      "2025 GAMAT301"
+     ],
+     "latest": "State Chapman-Kolmogorov theorem in homogeneous Markov Chain.",
+     "new": false,
+     "checked": false
+    },
+    {
+     "topic": "CLASSIFICATION_OF_STATES_RECURRENT_TRANS",
+     "p": 0.0008991637776867513,
+     "q_p": null,
+     "sessions": [],
+     "latest": "Explain: Classification of States (Recurrent, Transient, Ergodic)",
+     "new": true,
+     "checked": true
+    }
+   ],
+   "B": [
+    [
+     {
+      "topic": "STATIONARY_DISTRIBUTIONS_STEADY_STATE_PR",
+      "p": 0.9355438152195875,
+      "q_p": 0.07216006907165323,
+      "sessions": [
+       "2025 GAMAT301"
+      ],
+      "latest": "A gambler starts with a capital of ae and plays a fair coin-toss betting game. ch round, he wins {1 if a head ap d loses €1 if a tail appears. playing as soon as his eases to €4 or reduces 2024 SCHEME SCAN THE QR CODES join our WhatsApp group get into our website For WhatsApp group website for more materials CLICK THE LOGO TO JOIN OUR TELEGRAM CHANNEL for notes and discussion and updates OUR WHATSAPP GROUP for note updates and notifications OUR WEBSITE get in and download all 2024 materials",
+      "new": false,
+      "checked": false
+     },
+     {
+      "topic": "MARKOV_PROPERTY_MULTI_STEP_TRANSITION_PR",
+      "p": 0.6132628913175262,
+      "q_p": 0.059731034027586144,
+      "sessions": [
+       "Model paper"
+      ],
+      "latest": "The TPM of a Markov chain {X , n ≥ 0} having 3 states 1,2 and 3 is and the initial probability distribution is P(0) = [0.5 0.3 0.3]. Find (ii) P{X = 3, X = 2, X = 1, X = 3} (iii) p( ) , the 2 step TPM 16",
+      "new": false,
+      "checked": false
+     }
+    ],
+    [
+     {
+      "topic": "M4_RANDOM_WALK_MODEL_CHAPMAN",
+      "p": 0.000463900668163954,
+      "q_p": null,
+      "sessions": [],
+      "latest": "Explain: Random Walk Model, Chapman",
+      "new": true,
+      "checked": true
+     },
+     {
+      "topic": "M4_KOLMOGOROV_EQUATIONS",
+      "p": 0.000463900668163954,
+      "q_p": null,
+      "sessions": [],
+      "latest": "Explain: Kolmogorov Equations",
+      "new": true,
+      "checked": true
+     }
+    ]
+   ]
+  }
+ },
+ "warnings": [
+  "Module 2 has only 5 topics: its ranking adds little; study the whole module.",
+  "Only 2 past papers with questions: the history part of the forecast is weak."
+ ],
+ "materials": {
+  "syllabus": true,
+  "pattern": "8 x 3 + 4 x 9",
+  "notes_pdfs": 5,
+  "papers": {
+   "GAMAT301": 1
+  },
+  "model_paper": true,
+  "model_questions": 22
+ },
+ "materials_report": [
+  "Materials report (each download is tried up to 3 times):",
+  "- Past papers: 3 in papers.json (no download record: `ktu.py prepare` writes one)",
+  "- Used in the forecast: 1 paper (23 questions)",
+  "- Read with gaps (used, but the OCR text lost some questions):",
+  "  - 2025 GAMAT301: 15 of 16 questions; missing B12 (read them from pyq/img/)",
+  "- Not used:",
+  "  - Nov 2025 GAMAT301: duplicate of 2025 GAMAT301",
+  "  - May 2026 GAMAT301: no questions yet (scan: transcribe it from pyq/img/)",
+  "- Model paper: 22 questions used",
+  "- Notes: 5 PDFs, 5 with text",
+  "- Syllabus: downloaded",
+  "- To get what was missed: transcribe the scanned papers (step 3) so they count; read the missing questions from pyq/img/ into papers.json (step 3)"
+ ],
+ "part_b_depth": {
+  "1": {
+   "median": 3,
+   "papers": 2
+  },
+  "2": {
+   "median": 3,
+   "papers": 2
+  },
+  "3": {
+   "median": 2,
+   "papers": 2
+  },
+  "4": {
+   "median": 3,
+   "papers": 2
+  }
+ }
+}

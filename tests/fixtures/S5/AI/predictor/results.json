@@ -1,0 +1,3470 @@
+{
+ "generated": "2026-11-29",
+ "subject": {
+  "code": "PECST522",
+  "name": "Artificial Intelligence"
+ },
+ "target": {
+  "label": "next PECST522 exam (regular)",
+  "type": "regular",
+  "course": "PECST522"
+ },
+ "papers": [
+  {
+   "id": "MAY24_CST401",
+   "label": "May 2024 CST401",
+   "type": "supplementary",
+   "course": "CST401"
+  },
+  {
+   "id": "NOV24_CST401",
+   "label": "Nov 2024 CST401",
+   "type": "regular",
+   "course": "CST401"
+  },
+  {
+   "id": "NOV24_AIT307",
+   "label": "Nov 2024 AIT307",
+   "type": "regular",
+   "course": "AIT307"
+  },
+  {
+   "id": "APR25_CST401",
+   "label": "Apr 2025 CST401",
+   "type": "supplementary",
+   "course": "CST401"
+  },
+  {
+   "id": "MAY25_AIT307",
+   "label": "May 2025 AIT307",
+   "type": "supplementary",
+   "course": "AIT307"
+  },
+  {
+   "id": "NOV25_AIT307",
+   "label": "Nov 2025 AIT307",
+   "type": "regular",
+   "course": "AIT307"
+  },
+  {
+   "id": "JUN26_AIT307",
+   "label": "Jun 2026 AIT307",
+   "type": "supplementary",
+   "course": "AIT307"
+  },
+  {
+   "id": "MODEL_NOV26",
+   "label": "Model Paper Nov 2026",
+   "type": "model",
+   "course": "PECST522"
+  }
+ ],
+ "n_questions": 162,
+ "n_families": 140,
+ "rank_method": "marks",
+ "score_kind": "score",
+ "rank_k": null,
+ "history_weight": 0.0,
+ "alpha_history": 0.0,
+ "behaviour": {
+  "per_paper": [
+   {
+    "paper": "Nov 2024 CST401",
+    "type": "regular",
+    "course": "CST401",
+    "questions": 24,
+    "repeats": 1,
+    "rate": 0.041666666666666664
+   },
+   {
+    "paper": "Nov 2024 AIT307",
+    "type": "regular",
+    "course": "AIT307",
+    "questions": 20,
+    "repeats": 0,
+    "rate": 0.0
+   },
+   {
+    "paper": "Apr 2025 CST401",
+    "type": "supplementary",
+    "course": "CST401",
+    "questions": 24,
+    "repeats": 4,
+    "rate": 0.16666666666666666
+   },
+   {
+    "paper": "May 2025 AIT307",
+    "type": "supplementary",
+    "course": "AIT307",
+    "questions": 14,
+    "repeats": 1,
+    "rate": 0.07142857142857142
+   },
+   {
+    "paper": "Nov 2025 AIT307",
+    "type": "regular",
+    "course": "AIT307",
+    "questions": 22,
+    "repeats": 2,
+    "rate": 0.09090909090909091
+   },
+   {
+    "paper": "Jun 2026 AIT307",
+    "type": "supplementary",
+    "course": "AIT307",
+    "questions": 18,
+    "repeats": 12,
+    "rate": 0.6666666666666666
+   },
+   {
+    "paper": "Model Paper Nov 2026",
+    "type": "model",
+    "course": "PECST522",
+    "questions": 16,
+    "repeats": 2,
+    "rate": 0.125
+   }
+  ]
+ },
+ "backtest": {
+  "20%": {
+   "mean": 0.3611175374333269,
+   "worst": 0.15,
+   "random": 0.20542060278902385
+  },
+  "30%": {
+   "mean": 0.4678478246899299,
+   "worst": 0.2222222222222222,
+   "random": 0.3104374847374847
+  },
+  "40%": {
+   "mean": 0.5593618662039714,
+   "worst": 0.3418803418803419,
+   "random": 0.40718816914080075
+  },
+  "50%": {
+   "mean": 0.6259565580618213,
+   "worst": 0.55,
+   "random": 0.5032367649893966
+  },
+  "60%": {
+   "mean": 0.7581299402352034,
+   "worst": 0.6222222222222222,
+   "random": 0.6237084795321638
+  },
+  "70%": {
+   "mean": 0.8995835743204165,
+   "worst": 0.8666666666666667,
+   "random": 0.7206815114709851
+  },
+  "80%": {
+   "mean": 0.9326971274339695,
+   "worst": 0.9,
+   "random": 0.8193936186620397
+  }
+ },
+ "holdout": [
+  {
+   "paper": "Model Paper Nov 2026",
+   "n_topics": 38,
+   "curves": {
+    "marks": {
+     "20%": 0.15,
+     "30%": 0.3,
+     "40%": 0.55,
+     "50%": 0.55,
+     "60%": 0.9,
+     "70%": 0.9,
+     "80%": 0.9
+    },
+    "history only": {
+     "20%": 0.55,
+     "30%": 0.55,
+     "40%": 0.75,
+     "50%": 0.8,
+     "60%": 0.95,
+     "70%": 0.95,
+     "80%": 1.0
+    },
+    "notes only": {
+     "20%": 0.05,
+     "30%": 0.15,
+     "40%": 0.15,
+     "50%": 0.7,
+     "60%": 0.8,
+     "70%": 0.95,
+     "80%": 1.0
+    },
+    "random": {
+     "20%": 0.12933333333333333,
+     "30%": 0.203,
+     "40%": 0.31016666666666665,
+     "50%": 0.42283333333333334,
+     "60%": 0.561,
+     "70%": 0.6971666666666667,
+     "80%": 0.8325
+    }
+   },
+   "optimistic": true
+  }
+ ],
+ "topics": [
+  {
+   "rank": 1,
+   "key": "UNINFORMED_SEARCH",
+   "name": "Uninformed Search: BFS, DFS, Iterative Deepening and Uniform Cost Search",
+   "module": 2,
+   "notes": [
+    "M2:3"
+   ],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 6,
+   "p": 1.0,
+   "p_history": 0.5038925801372479,
+   "p_notes": 0.07909573364303656,
+   "marks": 69.5
+  },
+  {
+   "rank": 2,
+   "key": "TASK_ENVIRONMENT_PROPERTIES",
+   "name": "Properties of Task Environments",
+   "module": 1,
+   "notes": [
+    "M1:55-63"
+   ],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 5,
+   "p": 0.6696804811007119,
+   "p_history": 0.6181441280007061,
+   "p_notes": 0.6687017682320416,
+   "marks": 46.5
+  },
+  {
+   "rank": 3,
+   "key": "FORWARD_CHAINING",
+   "name": "Forward Chaining",
+   "module": 3,
+   "notes": [
+    "M3:103-111"
+   ],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 5,
+   "p": 0.5256649950684326,
+   "p_history": 0.4962645509925037,
+   "p_notes": 0.5267168117600595,
+   "marks": 36.5
+  },
+  {
+   "rank": 4,
+   "key": "RL_FRAMEWORK",
+   "name": "Reinforcement Learning Framework: States, Actions, Transitions, Rewards and Policy",
+   "module": 4,
+   "notes": [
+    "M4:2-7"
+   ],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 5,
+   "p": 0.3170925041336208,
+   "p_history": 0.6181441280007061,
+   "p_notes": 0.5708222079398724,
+   "marks": 22.0
+  },
+  {
+   "rank": 5,
+   "key": "INFORMED_SEARCH",
+   "name": "Informed Search: Greedy Best-First and A* Search",
+   "module": 2,
+   "notes": [
+    "M2:113-120"
+   ],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 7,
+   "p": 0.7343928223590224,
+   "p_history": 0.6446507747842882,
+   "p_notes": 0.6379600578012902,
+   "marks": 51.0
+  },
+  {
+   "rank": 6,
+   "key": "PEAS",
+   "name": "PEAS Description (Performance measure, Environment, Actuators, Sensors)",
+   "module": 1,
+   "notes": [
+    "M1:52-54"
+   ],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 6,
+   "p": 0.4536533488056147,
+   "p_history": 0.5925550202149852,
+   "p_notes": 0.45182077811561594,
+   "marks": 31.5
+  },
+  {
+   "rank": 7,
+   "key": "WUMPUS",
+   "name": "Wumpus World",
+   "module": 3,
+   "notes": [
+    "M3:24-26"
+   ],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 6,
+   "p": 0.4464596731903485,
+   "p_history": 0.6303570355753907,
+   "p_notes": 0.45182077811561594,
+   "marks": 31.0
+  },
+  {
+   "rank": 8,
+   "key": "GENERALIZATION",
+   "name": "Generalization in RL: Function Approximation, DQN and State Abstraction",
+   "module": 4,
+   "notes": [
+    "M4:19-29"
+   ],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 2,
+   "p": 0.10863056776251513,
+   "p_history": 0.5562818503904257,
+   "p_notes": 0.7254909122201596,
+   "marks": 7.5
+  },
+  {
+   "rank": 9,
+   "key": "CSP_INFERENCE",
+   "name": "CSP Inference and Search: Backtracking, Node/Arc Consistency and Local Search",
+   "module": 2,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 5,
+   "p": 0.6479839700567124,
+   "p_history": 0.47353080403248504,
+   "p_notes": 0.5532084357236952,
+   "marks": 45.0
+  },
+  {
+   "rank": 10,
+   "key": "AGENT_STRUCTURES_GOAL_BASED_INTELLIGENT",
+   "name": "Structure of Agents and Agent Programs: goal, based, intelligent",
+   "module": 1,
+   "notes": [],
+   "notes_parent": [
+    "M1:64-83"
+   ],
+   "parent": "AGENT_STRUCTURES",
+   "asked": 4,
+   "p": 0.41782191095494375,
+   "p_history": 0.4271417544768836,
+   "p_notes": 0.5887718351630756,
+   "marks": 29.0,
+   "family": "Structure of Agents and Agent Programs (other)"
+  },
+  {
+   "rank": 11,
+   "key": "UNIFICATION",
+   "name": "Unification and Most General Unifier (MGU)",
+   "module": 3,
+   "notes": [
+    "M3:80-93"
+   ],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 5,
+   "p": 0.37487211428985723,
+   "p_history": 0.6130717998307925,
+   "p_notes": 0.8010456502988177,
+   "marks": 26.0
+  },
+  {
+   "rank": 12,
+   "key": "TD_LEARNING",
+   "name": "Temporal Difference (TD) Learning",
+   "module": 4,
+   "notes": [
+    "M4:11-14"
+   ],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 3,
+   "p": 0.10839949140274337,
+   "p_history": 0.5638241325153708,
+   "p_notes": 0.4943962752942005,
+   "marks": 7.5
+  },
+  {
+   "rank": 13,
+   "key": "ADVERSARIAL_SEARCH",
+   "name": "Adversarial Search and Game Trees",
+   "module": 2,
+   "notes": [
+    "M2:4-13"
+   ],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 5,
+   "p": 0.6336117302319003,
+   "p_history": 0.44278190946287316,
+   "p_notes": 0.5683210366916671,
+   "marks": 44.0
+  },
+  {
+   "rank": 14,
+   "key": "AGENT_STRUCTURES",
+   "name": "Structure of Agents and Agent Programs (other)",
+   "module": 1,
+   "notes": [],
+   "notes_parent": [
+    "M1:64-83"
+   ],
+   "parent": null,
+   "asked": 4,
+   "p": 0.41742758355966386,
+   "p_history": 0.4586364936935051,
+   "p_notes": 0.1944132502686129,
+   "marks": 29.0,
+   "family": "Structure of Agents and Agent Programs (other)"
+  },
+  {
+   "rank": 15,
+   "key": "KBA",
+   "name": "Knowledge-Based Agents and Knowledge Base",
+   "module": 3,
+   "notes": [
+    "M3:5-10"
+   ],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 3,
+   "p": 0.28813388288029357,
+   "p_history": 0.44079658767229907,
+   "p_notes": 0.3868888684855319,
+   "marks": 20.0
+  },
+  {
+   "rank": 16,
+   "key": "ACTIVE_RL",
+   "name": "Active RL: Q-Learning and SARSA",
+   "module": 4,
+   "notes": [
+    "M4:15-27"
+   ],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 1,
+   "p": 0.06552000840526118,
+   "p_history": 0.5513331869150289,
+   "p_notes": 0.7769893195453651,
+   "marks": 4.5
+  },
+  {
+   "rank": 17,
+   "key": "ALPHA_BETA",
+   "name": "Alpha-Beta Pruning",
+   "module": 2,
+   "notes": [
+    "M2:27-41"
+   ],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 5,
+   "p": 0.5835117589964601,
+   "p_history": 0.6147609419541054,
+   "p_notes": 0.8240993374869645,
+   "marks": 40.5
+  },
+  {
+   "rank": 18,
+   "key": "AGENT_STRUCTURES_DIAGRAMMATIC_STRUCTURE_REPRESEN",
+   "name": "Structure of Agents and Agent Programs: diagrammatic, structure, representation",
+   "module": 1,
+   "notes": [],
+   "notes_parent": [
+    "M1:64-83"
+   ],
+   "parent": "AGENT_STRUCTURES",
+   "asked": 4,
+   "p": 0.31716655904475416,
+   "p_history": 0.47953607365170897,
+   "p_notes": 0.6448829765007646,
+   "marks": 22.0,
+   "family": "Structure of Agents and Agent Programs (other)"
+  },
+  {
+   "rank": 19,
+   "key": "FOL",
+   "name": "First-Order Logic: Syntax, Predicates, Functions and Quantifiers",
+   "module": 3,
+   "notes": [
+    "M3:55-79"
+   ],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 4,
+   "p": 0.24551489736583515,
+   "p_history": 0.5754560128907185,
+   "p_notes": 0.93,
+   "marks": 17.0
+  },
+  {
+   "rank": 20,
+   "key": "EXPLORATION",
+   "name": "Exploration vs Exploitation",
+   "module": 4,
+   "notes": [
+    "M4:14-15",
+    "M4:25"
+   ],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 1,
+   "p": 0.04337892336401062,
+   "p_history": 0.3568053498588266,
+   "p_notes": 0.21688682587945132,
+   "marks": 3.0
+  },
+  {
+   "rank": 21,
+   "key": "HEURISTICS",
+   "name": "Heuristics: Admissibility, Consistency, Quality and Performance",
+   "module": 2,
+   "notes": [
+    "M2:113-118"
+   ],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 5,
+   "p": 0.5542998806451418,
+   "p_history": 0.45348605803074654,
+   "p_notes": 0.3868888684855319,
+   "marks": 38.5
+  },
+  {
+   "rank": 22,
+   "key": "INFERENCE_RULES",
+   "name": "Inference Rules: Modus Ponens, Modus Tollens and Resolution",
+   "module": 3,
+   "notes": [
+    "M3:39-54"
+   ],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 3,
+   "p": 0.21659053620794808,
+   "p_history": 0.3771966211193591,
+   "p_notes": 0.7803294658131599,
+   "marks": 15.0
+  },
+  {
+   "rank": 23,
+   "key": "AGENT_STRUCTURES_TYPE",
+   "name": "Structure of Agents and Agent Programs: type",
+   "module": 1,
+   "notes": [],
+   "notes_parent": [
+    "M1:64-83"
+   ],
+   "parent": "AGENT_STRUCTURES",
+   "asked": 2,
+   "p": 0.15863306434382524,
+   "p_history": 0.42978530114697,
+   "p_notes": 0.3722302474655149,
+   "marks": 11.0,
+   "family": "Structure of Agents and Agent Programs (other)"
+  },
+  {
+   "rank": 24,
+   "key": "PASSIVE_RL_DUE",
+   "name": "Passive RL: Direct Utility Estimation",
+   "module": 4,
+   "notes": [
+    "M4:8-9"
+   ],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 1,
+   "p": 0.04331303227650125,
+   "p_history": 0.3568053498588266,
+   "p_notes": 0.15099052666616944,
+   "marks": 3.0
+  },
+  {
+   "rank": 25,
+   "key": "PROBLEM_FORMULATION",
+   "name": "Problem-Solving Agents and Well-Defined Problems",
+   "module": 1,
+   "notes": [
+    "M1:84-103"
+   ],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 5,
+   "p": 0.41093492443128626,
+   "p_history": 0.45379340154141523,
+   "p_notes": 0.8954851845704817,
+   "marks": 28.5
+  },
+  {
+   "rank": 26,
+   "key": "CSP_FORMULATION",
+   "name": "Constraint Satisfaction Problems: Formulation and Examples",
+   "module": 2,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 5,
+   "p": 0.360592238187498,
+   "p_history": 0.622414393231929,
+   "p_notes": 0.9085292792960649,
+   "marks": 25.0
+  },
+  {
+   "rank": 27,
+   "key": "NORMAL_FORMS",
+   "name": "Logical Equivalence, CNF and DNF",
+   "module": 3,
+   "notes": [
+    "M3:36-48"
+   ],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 3,
+   "p": 0.216491627878998,
+   "p_history": 0.37812553775680363,
+   "p_notes": 0.6814133136362358,
+   "marks": 15.0
+  },
+  {
+   "rank": 28,
+   "key": "REWARD_SHAPING",
+   "name": "Reward Shaping and Safe Exploration",
+   "module": 4,
+   "notes": [
+    "M4:22-28"
+   ],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 0,
+   "p": 0.00043626406026895254,
+   "p_history": 0.32697996124833156,
+   "p_notes": 0.4362985668948616,
+   "marks": 0.0
+  },
+  {
+   "rank": 29,
+   "key": "EXAMPLE_PROBLEMS",
+   "name": "Example Problems: Vacuum World, 8-Puzzle and 8-Queens",
+   "module": 1,
+   "notes": [
+    "M1:104-115"
+   ],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 3,
+   "p": 0.252530426222448,
+   "p_history": 0.6022990228846212,
+   "p_notes": 0.7518391506980766,
+   "marks": 17.5
+  },
+  {
+   "rank": 30,
+   "key": "BACKWARD_CHAINING",
+   "name": "Backward Chaining",
+   "module": 3,
+   "notes": [
+    "M3:112-113"
+   ],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 4,
+   "p": 0.21596124704288927,
+   "p_history": 0.4844076705134826,
+   "p_notes": 0.15099052666616944,
+   "marks": 15.0
+  },
+  {
+   "rank": 31,
+   "key": "MINIMAX",
+   "name": "Minimax Algorithm",
+   "module": 2,
+   "notes": [
+    "M2:14-26"
+   ],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 3,
+   "p": 0.20210427664846567,
+   "p_history": 0.37689161787910114,
+   "p_notes": 0.6814133136362358,
+   "marks": 14.0
+  },
+  {
+   "rank": 32,
+   "key": "PASSIVE_RL_ADP",
+   "name": "Passive RL: Adaptive Dynamic Programming (ADP)",
+   "module": 4,
+   "notes": [
+    "M4:10-13"
+   ],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 0,
+   "p": 0.00027768700084894536,
+   "p_history": 0.32697996124833156,
+   "p_notes": 0.2777089647060006,
+   "marks": 0.0
+  },
+  {
+   "rank": 33,
+   "key": "AI_DEFINITIONS_APPROACHES",
+   "name": "Definitions and Approaches to AI (Turing Test, thinking humanly, thinking rationally, acting rationally)",
+   "module": 1,
+   "notes": [
+    "M1:7-18"
+   ],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 4,
+   "p": 0.23814307499191564,
+   "p_history": 0.6056493549604303,
+   "p_notes": 0.7518391506980766,
+   "marks": 16.5
+  },
+  {
+   "rank": 34,
+   "key": "LOGIC_ENTAILMENT",
+   "name": "Logic, Entailment, Inference, Soundness and Completeness",
+   "module": 3,
+   "notes": [
+    "M3:11-23"
+   ],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 3,
+   "p": 0.1302630889426567,
+   "p_history": 0.5654024118427303,
+   "p_notes": 0.7769893195453651,
+   "marks": 9.0
+  },
+  {
+   "rank": 35,
+   "key": "FOUNDATIONS_HISTORY",
+   "name": "Foundations and History of AI",
+   "module": 1,
+   "notes": [
+    "M1:20-37"
+   ],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 4,
+   "p": 0.23103755616895033,
+   "p_history": 0.47710167585746605,
+   "p_notes": 0.8400029158250967,
+   "marks": 16.0
+  },
+  {
+   "rank": 36,
+   "key": "PROPOSITIONAL_LOGIC",
+   "name": "Propositional Logic: Syntax, Semantics and Truth Tables",
+   "module": 3,
+   "notes": [
+    "M3:27-38"
+   ],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 2,
+   "p": 0.08696954083315904,
+   "p_history": 0.431208182880284,
+   "p_notes": 0.6454845009972523,
+   "marks": 6.0
+  },
+  {
+   "rank": 37,
+   "key": "INTELLIGENT_AGENTS_RATIONALITY",
+   "name": "Intelligent Agents and the Concept of Rationality",
+   "module": 1,
+   "notes": [
+    "M1:38-50"
+   ],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 1,
+   "p": 0.08700546680420697,
+   "p_history": 0.3359196947540325,
+   "p_notes": 0.6814133136362358,
+   "marks": 6.0
+  },
+  {
+   "rank": 38,
+   "key": "REAL_WORLD_PROBLEMS",
+   "name": "Real-World Problems (Route Finding, TSP, VLSI, Robot Navigation)",
+   "module": 1,
+   "notes": [
+    "M1:115-122"
+   ],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 0,
+   "p": 0.0004827618981667614,
+   "p_history": 0.32697996124833156,
+   "p_notes": 0.4828000825732717,
+   "marks": 0.0
+  }
+ ],
+ "questions": [
+  {
+   "family": 26,
+   "topic": "UNINFORMED_SEARCH",
+   "module": 2,
+   "p": 0.025563714370199588,
+   "times": 2,
+   "current_course": false,
+   "sessions": [
+    "Nov 2024 CST401",
+    "Apr 2025 CST401"
+   ],
+   "latest": "How to evaluate the performance of a search algorithm",
+   "checked": false,
+   "wordings": [
+    "How do you evaluate the performance of a search algorithm?",
+    "How to evaluate the performance of a search algorithm"
+   ]
+  },
+  {
+   "family": 38,
+   "topic": "UNINFORMED_SEARCH",
+   "module": 2,
+   "p": 0.025563714370199588,
+   "times": 2,
+   "current_course": false,
+   "sessions": [
+    "Nov 2024 CST401",
+    "May 2025 AIT307"
+   ],
+   "latest": "Compare Depth first search and iterative deepening search strategy with example.",
+   "checked": false,
+   "wordings": [
+    "Discuss the iterative deepening search with an example. Module III :",
+    "Compare Depth first search and iterative deepening search strategy with example."
+   ]
+  },
+  {
+   "family": 59,
+   "topic": "TASK_ENVIRONMENT_PROPERTIES",
+   "module": 1,
+   "p": 0.02191298628884025,
+   "times": 2,
+   "current_course": true,
+   "sessions": [
+    "Nov 2024 AIT307",
+    "Model Paper Nov 2026"
+   ],
+   "latest": "Consider a 4x4 cave with a Wumpus, a treasure and a player. Give the diagrammatic representation, the PEAS description, the task environment characteristics, and derive the axiom on how the Wumpus world is designed.",
+   "checked": true,
+   "wordings": [
+    "Consider a4x4 cave with a Wumpus, a treasure, a player. i) Give the diagrammatic representation of the cave environment.",
+    "Consider a 4x4 cave with a Wumpus, a treasure and a player. Give the diagrammatic representation, the PEAS description, the task environment characteristics, and derive the axiom on how the Wumpus world is designed."
+   ]
+  },
+  {
+   "family": 135,
+   "topic": "INFORMED_SEARCH",
+   "module": 2,
+   "p": 0.021455780967212307,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "Model Paper Nov 2026"
+   ],
+   "latest": "For the given graph, S is the start and G is the goal. Show the order in which nodes are explored, the solution path and the path cost for A* search. Explain the A* algorithm.",
+   "checked": true,
+   "wordings": [
+    "For the given graph, S is the start and G is the goal. Show the order in which nodes are explored, the solution path and the path cost for A* search. Explain the A* algorithm."
+   ]
+  },
+  {
+   "family": 52,
+   "topic": "ADVERSARIAL_SEARCH",
+   "module": 2,
+   "p": 0.01943696315190751,
+   "times": 2,
+   "current_course": false,
+   "sessions": [
+    "Nov 2024 AIT307",
+    "Jun 2026 AIT307"
+   ],
+   "latest": "Soccer Game",
+   "checked": false,
+   "wordings": [
+    "Soccer Game",
+    "Soccer Game"
+   ]
+  },
+  {
+   "family": 71,
+   "topic": "CSP_FORMULATION",
+   "module": 2,
+   "p": 0.01769870780378146,
+   "times": 2,
+   "current_course": true,
+   "sessions": [
+    "Apr 2025 CST401",
+    "Model Paper Nov 2026"
+   ],
+   "latest": "Formulate class scheduling as a CSP: fixed number of professors and classrooms, list of classes and possible time slots, and each professor can teach a set of classes.",
+   "checked": true,
+   "wordings": [
+    "Formulate the following problem as a csp. class scheduling: There is a fixed number of professors and classrooms, a list of classes to be offered, and a list of possible time slots for classes. Each professor has a set of classes that he or she can teach",
+    "Formulate class scheduling as a CSP: fixed number of professors and classrooms, list of classes and possible time slots, and each professor can teach a set of classes."
+   ]
+  },
+  {
+   "family": 12,
+   "topic": "TASK_ENVIRONMENT_PROPERTIES",
+   "module": 1,
+   "p": 0.016434739716630186,
+   "times": 3,
+   "current_course": false,
+   "sessions": [
+    "May 2024 CST401",
+    "Nov 2024 CST401",
+    "Apr 2025 CST401"
+   ],
+   "latest": "List and explain the different types of task environments.",
+   "checked": false,
+   "wordings": [
+    "Explain the various task environment types with examples.",
+    "Explain the various task environment types with examples.",
+    "List and explain the different types of task environments."
+   ]
+  },
+  {
+   "family": 127,
+   "topic": "TASK_ENVIRONMENT_PROPERTIES",
+   "module": 1,
+   "p": 0.016434739716630186,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "Model Paper Nov 2026"
+   ],
+   "latest": "Distinguish between deterministic and stochastic task environments, supporting your answer with one example of each.",
+   "checked": true,
+   "wordings": [
+    "Distinguish between deterministic and stochastic task environments, supporting your answer with one example of each."
+   ]
+  },
+  {
+   "family": 134,
+   "topic": "TASK_ENVIRONMENT_PROPERTIES",
+   "module": 1,
+   "p": 0.016434739716630186,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "Model Paper Nov 2026"
+   ],
+   "latest": "Develop the PEAS description for (1) a soccer-playing agent, (2) a Netflix online recommendation system and (3) an interactive English tutor. Also classify the types of environment for each.",
+   "checked": true,
+   "wordings": [
+    "Develop the PEAS description for (1) a soccer-playing agent, (2) a Netflix online recommendation system and (3) an interactive English tutor. Also classify the types of environment for each."
+   ]
+  },
+  {
+   "family": 50,
+   "topic": "FORWARD_CHAINING",
+   "module": 3,
+   "p": 0.016125539746010144,
+   "times": 2,
+   "current_course": false,
+   "sessions": [
+    "Nov 2024 AIT307",
+    "Jun 2026 AIT307"
+   ],
+   "latest": "Write a,note on forward chaining with an example.,'",
+   "checked": false,
+   "wordings": [
+    "Write a note on forward chaining with an example.",
+    "Write a,note on forward chaining with an example.,'"
+   ]
+  },
+  {
+   "family": 65,
+   "topic": "FORWARD_CHAINING",
+   "module": 3,
+   "p": 0.016125539746010144,
+   "times": 2,
+   "current_course": false,
+   "sessions": [
+    "Nov 2024 AIT307",
+    "Jun 2026 AIT307"
+   ],
+   "latest": "Differentiate between forward and backward chaining",
+   "checked": false,
+   "wordings": [
+    "Differentiate between forward and backward chaining",
+    "Differentiate between forward and backward chaining"
+   ]
+  },
+  {
+   "family": 128,
+   "topic": "ALPHA_BETA",
+   "module": 2,
+   "p": 0.016110066173729308,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "Model Paper Nov 2026"
+   ],
+   "latest": "State how move ordering affects the number of nodes explored by Alpha-Beta pruning.",
+   "checked": true,
+   "wordings": [
+    "State how move ordering affects the number of nodes explored by Alpha-Beta pruning."
+   ]
+  },
+  {
+   "family": 136,
+   "topic": "ALPHA_BETA",
+   "module": 2,
+   "p": 0.016110066173729308,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "Model Paper Nov 2026"
+   ],
+   "latest": "Apply alpha-beta pruning to the given game tree (left to right, A is a MAX node). Which nodes or subtrees get pruned, and what is the final value returned at the root?",
+   "checked": true,
+   "wordings": [
+    "Apply alpha-beta pruning to the given game tree (left to right, A is a MAX node). Which nodes or subtrees get pruned, and what is the final value returned at the root?"
+   ]
+  },
+  {
+   "family": 33,
+   "topic": "AGENT_STRUCTURES_GOAL_BASED_INTELLIGENT",
+   "module": 1,
+   "p": 0.016021619983894723,
+   "times": 2,
+   "current_course": false,
+   "sessions": [
+    "Nov 2024 CST401",
+    "Apr 2025 CST401"
+   ],
+   "latest": "a) With the help of diagrams, compare goal based agent and utility based agent (g) programs in intelligent systems. b) List and explain any three disciplines that contributed ideas, viewpoints, and techniques to AI.",
+   "checked": false,
+   "wordings": [
+    "a) With the help of diagram Explain Goal based reflex agent in Intelligent Systems",
+    "a) With the help of diagrams, compare goal based agent and utility based agent (g) programs in intelligent systems. b) List and explain any three disciplines that contributed ideas, viewpoints, and techniques to AI."
+   ]
+  },
+  {
+   "family": 54,
+   "topic": "AGENT_STRUCTURES_GOAL_BASED_INTELLIGENT",
+   "module": 1,
+   "p": 0.016021619983894723,
+   "times": 2,
+   "current_course": false,
+   "sessions": [
+    "Nov 2024 AIT307",
+    "Jun 2026 AIT307"
+   ],
+   "latest": "Goal based agent progrzrms",
+   "checked": false,
+   "wordings": [
+    "Goal based agent programs",
+    "Goal based agent progrzrms"
+   ]
+  },
+  {
+   "family": 126,
+   "topic": "PROBLEM_FORMULATION",
+   "module": 1,
+   "p": 0.014707032246061336,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "Model Paper Nov 2026"
+   ],
+   "latest": "Formulate the 8-puzzle problem as a search problem by specifying its components, where the initial and goal states can be any valid configurations.",
+   "checked": true,
+   "wordings": [
+    "Formulate the 8-puzzle problem as a search problem by specifying its components, where the initial and goal states can be any valid configurations."
+   ]
+  },
+  {
+   "family": 3,
+   "topic": "UNINFORMED_SEARCH",
+   "module": 2,
+   "p": 0.012781857185099794,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "May 2024 CST401"
+   ],
+   "latest": "List the differences between tree search algorithm and graph search algorithm.",
+   "checked": false,
+   "wordings": [
+    "List the differences between tree search algorithm and graph search algorithm."
+   ]
+  },
+  {
+   "family": 14,
+   "topic": "UNINFORMED_SEARCH",
+   "module": 2,
+   "p": 0.012781857185099794,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "May 2024 CST401"
+   ],
+   "latest": "For the following figurg S is the start state, G is the goal state. Show the order in (e) which nodes are explored, solution path and path cost for uniform cost search. Give an algorithm for uniform cost search. 'I b) Explain the algorithm for depth limited search with an example.",
+   "checked": false,
+   "wordings": [
+    "For the following figurg S is the start state, G is the goal state. Show the order in (e) which nodes are explored, solution path and path cost for uniform cost search. Give an algorithm for uniform cost search. 'I b) Explain the algorithm for depth limited search with an example."
+   ]
+  },
+  {
+   "family": 15,
+   "topic": "UNINFORMED_SEARCH",
+   "module": 2,
+   "p": 0.012781857185099794,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "May 2024 CST401"
+   ],
+   "latest": "For the following figure S is the start state and G is the goal state. Show the order (e) in which nodes are explored, solution path and path cost for A* algorithm. Explain the A* algorithm. [in case of tie use lexicographic order] b) Explain th.e algorithm for iterative deepening search with an example.",
+   "checked": false,
+   "wordings": [
+    "For the following figure S is the start state and G is the goal state. Show the order (e) in which nodes are explored, solution path and path cost for A* algorithm. Explain the A* algorithm. [in case of tie use lexicographic order] b) Explain th.e algorithm for iterative deepening search with an example."
+   ]
+  },
+  {
+   "family": 17,
+   "topic": "UNINFORMED_SEARCH",
+   "module": 2,
+   "p": 0.012781857185099794,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "May 2024 CST401"
+   ],
+   "latest": "Explain Back Tracking Search in CSPs with the help of an example.",
+   "checked": false,
+   "wordings": [
+    "Explain Back Tracking Search in CSPs with the help of an example."
+   ]
+  },
+  {
+   "family": 27,
+   "topic": "UNINFORMED_SEARCH",
+   "module": 2,
+   "p": 0.012781857185099794,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Nov 2024 CST401"
+   ],
+   "latest": "Explain the concept of Uniform cost search.",
+   "checked": false,
+   "wordings": [
+    "Explain the concept of Uniform cost search."
+   ]
+  },
+  {
+   "family": 36,
+   "topic": "UNINFORMED_SEARCH",
+   "module": 2,
+   "p": 0.012781857185099794,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Nov 2024 CST401"
+   ],
+   "latest": "Illustrate A* algorithm with an example. Also explain the optimality of At algorithm. lqxl€sT4o1112401 v' Discuss any two uninformed search strategies \"oR",
+   "checked": false,
+   "wordings": [
+    "Illustrate A* algorithm with an example. Also explain the optimality of At algorithm. lqxl€sT4o1112401 v' Discuss any two uninformed search strategies \"oR"
+   ]
+  },
+  {
+   "family": 56,
+   "topic": "UNINFORMED_SEARCH",
+   "module": 2,
+   "p": 0.012781857185099794,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Nov 2024 AIT307"
+   ],
+   "latest": "Elucidate the steps performed by a problem-solving agent by explaining the follbwing Route-finding problem using DFS algorithm Given Source- London and Destination-Liverpool. b) Choose the appropriate search technique among BFS, DFS, Ar for the following. Also mention the reason: D GPS Navigation System. iD Network routing",
+   "checked": false,
+   "wordings": [
+    "Elucidate the steps performed by a problem-solving agent by explaining the follbwing Route-finding problem using DFS algorithm Given Source- London and Destination-Liverpool. b) Choose the appropriate search technique among BFS, DFS, Ar for the following. Also mention the reason: D GPS Navigation System. iD Network routing"
+   ]
+  },
+  {
+   "family": 57,
+   "topic": "UNINFORMED_SEARCH",
+   "module": 2,
+   "p": 0.012781857185099794,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Nov 2024 AIT307"
+   ],
+   "latest": "Explain the following Travelling salesman problem using Greedy BFS algorithm. State h(n) b) Gcnerate algorithm for the following uninformed search strategies D Breadth First Search iD Depth Limited Search rt",
+   "checked": false,
+   "wordings": [
+    "Explain the following Travelling salesman problem using Greedy BFS algorithm. State h(n) b) Gcnerate algorithm for the following uninformed search strategies D Breadth First Search iD Depth Limited Search rt"
+   ]
+  },
+  {
+   "family": 76,
+   "topic": "UNINFORMED_SEARCH",
+   "module": 2,
+   "p": 0.012781857185099794,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Apr 2025 CST401"
+   ],
+   "latest": "Discuss the difference between Tree Search and Graph search strategies for finding solutions to AI problems. Write the pseudocodes for Tree Search and ' Graph Search.",
+   "checked": false,
+   "wordings": [
+    "Discuss the difference between Tree Search and Graph search strategies for finding solutions to AI problems. Write the pseudocodes for Tree Search and ' Graph Search."
+   ]
+  },
+  {
+   "family": 77,
+   "topic": "UNINFORMED_SEARCH",
+   "module": 2,
+   "p": 0.012781857185099794,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Apr 2025 CST401"
+   ],
+   "latest": "List and explain the parameters for evaluating the performance of an AI search algorithm.",
+   "checked": false,
+   "wordings": [
+    "List and explain the parameters for evaluating the performance of an AI search algorithm."
+   ]
+  },
+  {
+   "family": 78,
+   "topic": "UNINFORMED_SEARCH",
+   "module": 2,
+   "p": 0.012781857185099794,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Apr 2025 CST401"
+   ],
+   "latest": "How is Depth Limited Search different from Depth First Search? Explain the steps followed in both cases, using an example.",
+   "checked": false,
+   "wordings": [
+    "How is Depth Limited Search different from Depth First Search? Explain the steps followed in both cases, using an example."
+   ]
+  },
+  {
+   "family": 89,
+   "topic": "UNINFORMED_SEARCH",
+   "module": 2,
+   "p": 0.012781857185099794,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "May 2025 AIT307"
+   ],
+   "latest": "State the searching process with an examp!c.",
+   "checked": false,
+   "wordings": [
+    "State the searching process with an examp!c."
+   ]
+  },
+  {
+   "family": 94,
+   "topic": "UNINFORMED_SEARCH",
+   "module": 2,
+   "p": 0.012781857185099794,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "May 2025 AIT307"
+   ],
+   "latest": "a} Explain Uniform cost search with the search evaluation strategies such as completeness, optimality, space and time complexities.",
+   "checked": false,
+   "wordings": [
+    "a} Explain Uniform cost search with the search evaluation strategies such as completeness, optimality, space and time complexities."
+   ]
+  },
+  {
+   "family": 113,
+   "topic": "UNINFORMED_SEARCH",
+   "module": 2,
+   "p": 0.012781857185099794,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Nov 2025 AIT307"
+   ],
+   "latest": "Define Depth first search with the, search evaluation strategieso create a graph with he following nodes and search for G node G. A: [8, C], 8: [D, E], C: [F9 G],",
+   "checked": false,
+   "wordings": [
+    "Define Depth first search with the, search evaluation strategieso create a graph with he following nodes and search for G node G. A: [8, C], 8: [D, E], C: [F9 G],"
+   ]
+  },
+  {
+   "family": 130,
+   "topic": "UNIFICATION",
+   "module": 3,
+   "p": 0.012321158985075504,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "Model Paper Nov 2026"
+   ],
+   "latest": "Find the MGU of knows(Richard, x) and knows(Richard, John).",
+   "checked": true,
+   "wordings": [
+    "Find the MGU of knows(Richard, x) and knows(Richard, John)."
+   ]
+  },
+  {
+   "family": 0,
+   "topic": "AGENT_STRUCTURES_DIAGRAMMATIC_STRUCTURE_REPRESEN",
+   "module": 1,
+   "p": 0.012161932984798708,
+   "times": 2,
+   "current_course": false,
+   "sessions": [
+    "May 2024 CST401",
+    "Nov 2025 AIT307"
+   ],
+   "latest": "e structure of an agent®",
+   "checked": false,
+   "wordings": [
+    "Explain the structure of an agent.",
+    "e structure of an agent®"
+   ]
+  },
+  {
+   "family": 53,
+   "topic": "AGENT_STRUCTURES_DIAGRAMMATIC_STRUCTURE_REPRESEN",
+   "module": 1,
+   "p": 0.012161932984798708,
+   "times": 2,
+   "current_course": false,
+   "sessions": [
+    "Nov 2024 AIT307",
+    "Jun 2026 AIT307"
+   ],
+   "latest": "With diagrammatic representation explain Model based reflex agent program.",
+   "checked": false,
+   "wordings": [
+    "with diagrammatic representation explain Model based reflex agent program.",
+    "With diagrammatic representation explain Model based reflex agent program."
+   ]
+  },
+  {
+   "family": 55,
+   "topic": "AGENT_STRUCTURES_DIAGRAMMATIC_STRUCTURE_REPRESEN",
+   "module": 1,
+   "p": 0.012161932984798708,
+   "times": 2,
+   "current_course": false,
+   "sessions": [
+    "Nov 2024 AIT307",
+    "Jun 2026 AIT307"
+   ],
+   "latest": "Explain the structure of Agent Program with diagrammatic representations",
+   "checked": false,
+   "wordings": [
+    "'Explain the structure of Agent Program with diagrammatic rcprescntations . Module -2",
+    "Explain the structure of Agent Program with diagrammatic representations"
+   ]
+  },
+  {
+   "family": 95,
+   "topic": "HEURISTICS",
+   "module": 2,
+   "p": 0.012145683277926967,
+   "times": 2,
+   "current_course": false,
+   "sessions": [
+    "May 2025 AIT307",
+    "Nov 2025 AIT307"
+   ],
+   "latest": "State the advantage and disadvantage ofA* algorithm and how it uses the heuristic function with an example. Also explain its evaluation strategies such as completeness, optimality, space and time complexities.",
+   "checked": false,
+   "wordings": [
+    "Statethe advantageand disadvantageofA* algorithm and how it usesthe heuristic function with an example. Also explain its evaluation strategies such as completeness, optimality, space and time complexities.",
+    "State the advantage and disadvantage ofA* algorithm and how it uses the heuristic function with an example. Also explain its evaluation strategies such as completeness, optimality, space and time complexities."
+   ]
+  },
+  {
+   "family": 137,
+   "topic": "NORMAL_FORMS",
+   "module": 3,
+   "p": 0.011068660277276487,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "Model Paper Nov 2026"
+   ],
+   "latest": "Express the statements as predicates: all people who are not poor and are smart are happy; those who read are not stupid; John can read and is wealthy; happy people have exciting lives. Prove by resolution: Can anyone be found with an exciting life?",
+   "checked": true,
+   "wordings": [
+    "Express the statements as predicates: all people who are not poor and are smart are happy; those who read are not stupid; John can read and is wealthy; happy people have exciting lives. Prove by resolution: Can anyone be found with an exciting life?"
+   ]
+  },
+  {
+   "family": 41,
+   "topic": "ALPHA_BETA",
+   "module": 2,
+   "p": 0.010740044115819539,
+   "times": 2,
+   "current_course": false,
+   "sessions": [
+    "Nov 2024 CST401",
+    "Apr 2025 CST401"
+   ],
+   "latest": "Discuss Alpha-beta pruning algorithm with an example",
+   "checked": false,
+   "wordings": [
+    "Explain Alpha Beta pruning with an example.",
+    "Discuss Alpha-beta pruning algorithm with an example"
+   ]
+  },
+  {
+   "family": 4,
+   "topic": "CSP_INFERENCE",
+   "module": 2,
+   "p": 0.009938926276198655,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "May 2024 CST401"
+   ],
+   "latest": "How can you use arc consistency to reduce domain size? Explain with an example",
+   "checked": false,
+   "wordings": [
+    "How can you use arc consistency to reduce domain size? Explain with an example"
+   ]
+  },
+  {
+   "family": 28,
+   "topic": "CSP_INFERENCE",
+   "module": 2,
+   "p": 0.009938926276198655,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Nov 2024 CST401"
+   ],
+   "latest": ") Explain node consistency in CSP.",
+   "checked": false,
+   "wordings": [
+    ") Explain node consistency in CSP."
+   ]
+  },
+  {
+   "family": 40,
+   "topic": "CSP_INFERENCE",
+   "module": 2,
+   "p": 0.009938926276198655,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Nov 2024 CST401"
+   ],
+   "latest": "Discuss AC-3 algorithm with example.",
+   "checked": false,
+   "wordings": [
+    "Discuss AC-3 algorithm with example."
+   ]
+  },
+  {
+   "family": 80,
+   "topic": "CSP_INFERENCE",
+   "module": 2,
+   "p": 0.009938926276198655,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Apr 2025 CST401"
+   ],
+   "latest": "What is local consistency in CSP constraint propagation? Explain the different types of local consistencies.",
+   "checked": false,
+   "wordings": [
+    "What is local consistency in CSP constraint propagation? Explain the different types of local consistencies."
+   ]
+  },
+  {
+   "family": 81,
+   "topic": "CSP_INFERENCE",
+   "module": 2,
+   "p": 0.009938926276198655,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Apr 2025 CST401"
+   ],
+   "latest": "How will you construct a tree from a given CSP graph? List the steps for doing this and illustrate using an example.",
+   "checked": false,
+   "wordings": [
+    "How will you construct a tree from a given CSP graph? List the steps for doing this and illustrate using an example."
+   ]
+  },
+  {
+   "family": 92,
+   "topic": "CSP_INFERENCE",
+   "module": 2,
+   "p": 0.009938926276198655,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "May 2025 AIT307"
+   ],
+   "latest": "Def`me path consistency with an e,\\ampie",
+   "checked": false,
+   "wordings": [
+    "Def`me path consistency with an e,\\ampie"
+   ]
+  },
+  {
+   "family": 96,
+   "topic": "CSP_INFERENCE",
+   "module": 2,
+   "p": 0.009938926276198655,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "May 2025 AIT307"
+   ],
+   "latest": "Solve the following cr}.pi arithmetic problem by hand, using the strategy of io backtracking with for``ar`--i`hccL-:r.i and the MRV (Minimum Remaining Value) & least-constraining-v all:+_ *euri`! i``` TWO+TWO=Fol; R b) What is node consistenc} -i`l\\\\ it :i ±irTer i-rom Arc consistency. 16 a) Explain backtrac'hing >L-d.-.r. `in C `.` \\`ith a;4] €.`ample of4 queens problem. b) Illustrate the working Li!` Li--aha-h=!i= pruri;r:g. \\Tndu'€ + 17 a) State the architecture of-knowledge base agent and functions used in the agent. b) Explain unificatii`n a!gl`riiL:n.in wil.:n. an example. 18 a) Convert the follouJing ser„.€nces !r!{o FOL. • If someone studies, they pass the exam. • There exists a student who takes both Math and physics. • Everyone has at least one friend. • A student who studies hard passes the exam. • There isacatthatisblack. • All passengers on a flight must have aticket. • A motheris a female parent.",
+   "checked": false,
+   "wordings": [
+    "Solve the following cr}.pi arithmetic problem by hand, using the strategy of io backtracking with for``ar`--i`hccL-:r.i and the MRV (Minimum Remaining Value) & least-constraining-v all:+_ *euri`! i``` TWO+TWO=Fol; R b) What is node consistenc} -i`l\\\\ it :i ±irTer i-rom Arc consistency. 16 a) Explain backtrac'hing >L-d.-.r. `in C `.` \\`ith a;4] €.`ample of4 queens problem. b) Illustrate the working Li!` Li--aha-h=!i= pruri;r:g. \\Tndu'€ + 17 a) State the architecture of-knowledge base agent and functions used in the agent. b) Explain unificatii`n a!gl`riiL:n.in wil.:n. an example. 18 a) Convert the follouJing ser„.€nces !r!{o FOL. • If someone studies, they pass the exam. • There exists a student who takes both Math and physics. • Everyone has at least one friend. • A student who studies hard passes the exam. • There isacatthatisblack. • All passengers on a flight must have aticket. • A motheris a female parent."
+   ]
+  },
+  {
+   "family": 116,
+   "topic": "CSP_INFERENCE",
+   "module": 2,
+   "p": 0.009938926276198655,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Nov 2025 AIT307"
+   ],
+   "latest": "complexity of Arc consi: with an example.",
+   "checked": false,
+   "wordings": [
+    "complexity of Arc consi: with an example."
+   ]
+  },
+  {
+   "family": 117,
+   "topic": "CSP_INFERENCE",
+   "module": 2,
+   "p": 0.009938926276198655,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Nov 2025 AIT307"
+   ],
+   "latest": "term Hyperarc consisten ncy and K-Path consistency®",
+   "checked": false,
+   "wordings": [
+    "term Hyperarc consisten ncy and K-Path consistency®"
+   ]
+  },
+  {
+   "family": 131,
+   "topic": "RL_FRAMEWORK",
+   "module": 4,
+   "p": 0.009727274645523858,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "Model Paper Nov 2026"
+   ],
+   "latest": "Name three real-world applications of Reinforcement Learning and the technique used in each.",
+   "checked": true,
+   "wordings": [
+    "Name three real-world applications of Reinforcement Learning and the technique used in each."
+   ]
+  },
+  {
+   "family": 139,
+   "topic": "RL_FRAMEWORK",
+   "module": 4,
+   "p": 0.009727274645523858,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "Model Paper Nov 2026"
+   ],
+   "latest": "Explain the need for generalization in reinforcement learning. Discuss feature-based representation, function approximation and state abstraction.",
+   "checked": true,
+   "wordings": [
+    "Explain the need for generalization in reinforcement learning. Discuss feature-based representation, function approximation and state abstraction."
+   ]
+  },
+  {
+   "family": 21,
+   "topic": "ADVERSARIAL_SEARCH",
+   "module": 2,
+   "p": 0.009718481575953754,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "May 2024 CST401"
+   ],
+   "latest": "Explain Decision Tree Leaming Algorithm with the help ofan example.",
+   "checked": false,
+   "wordings": [
+    "Explain Decision Tree Leaming Algorithm with the help ofan example."
+   ]
+  },
+  {
+   "family": 23,
+   "topic": "ADVERSARIAL_SEARCH",
+   "module": 2,
+   "p": 0.009718481575953754,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "May 2024 CST401"
+   ],
+   "latest": "Explain, with the help of an example, how i4portant attributes are selected in a Decision Tree: Pape 4of 4",
+   "checked": false,
+   "wordings": [
+    "Explain, with the help of an example, how i4portant attributes are selected in a Decision Tree: Pape 4of 4"
+   ]
+  },
+  {
+   "family": 31,
+   "topic": "ADVERSARIAL_SEARCH",
+   "module": 2,
+   "p": 0.009718481575953754,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Nov 2024 CST401"
+   ],
+   "latest": "Explain the term entropy in Decision tree classification algorithm.",
+   "checked": false,
+   "wordings": [
+    "Explain the term entropy in Decision tree classification algorithm."
+   ]
+  },
+  {
+   "family": 39,
+   "topic": "ADVERSARIAL_SEARCH",
+   "module": 2,
+   "p": 0.009718481575953754,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Nov 2024 CST401"
+   ],
+   "latest": "Explain the Min Max Search with an example.",
+   "checked": false,
+   "wordings": [
+    "Explain the Min Max Search with an example."
+   ]
+  },
+  {
+   "family": 98,
+   "topic": "ADVERSARIAL_SEARCH",
+   "module": 2,
+   "p": 0.009718481575953754,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "May 2025 AIT307"
+   ],
+   "latest": "Explain Decision Tree with example.",
+   "checked": false,
+   "wordings": [
+    "Explain Decision Tree with example."
+   ]
+  },
+  {
+   "family": 99,
+   "topic": "ADVERSARIAL_SEARCH",
+   "module": 2,
+   "p": 0.009718481575953754,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "May 2025 AIT307"
+   ],
+   "latest": "Consider the following data set comprised of three binary input attributes (Al , A2 , and A3 ) and one binary output® Use the DECIS=33`T-TREE-LEARNING algorithm to learn a decision tree ±`|ir these data. Shc)i+i. the cc¥rrLpiitatio!n.s made to determine the attribute to split :]t each node.",
+   "checked": false,
+   "wordings": [
+    "Consider the following data set comprised of three binary input attributes (Al , A2 , and A3 ) and one binary output® Use the DECIS=33`T-TREE-LEARNING algorithm to learn a decision tree ±`|ir these data. Shc)i+i. the cc¥rrLpiitatio!n.s made to determine the attribute to split :]t each node."
+   ]
+  },
+  {
+   "family": 47,
+   "topic": "FOUNDATIONS_HISTORY",
+   "module": 1,
+   "p": 0.008859267142037986,
+   "times": 2,
+   "current_course": false,
+   "sessions": [
+    "Nov 2024 AIT307",
+    "Jun 2026 AIT307"
+   ],
+   "latest": "PART A I List out the disciplines that contributed to AI.",
+   "checked": false,
+   "wordings": [
+    "PART A I List out the disciplines that contributed to AI. 2 How are the definitions of Artificial Intelligence organized into three categories? J",
+    "PART A I List out the disciplines that contributed to AI."
+   ]
+  },
+  {
+   "family": 48,
+   "topic": "CSP_FORMULATION",
+   "module": 2,
+   "p": 0.00884935390189073,
+   "times": 2,
+   "current_course": false,
+   "sessions": [
+    "Nov 2024 AIT307",
+    "Jun 2026 AIT307"
+   ],
+   "latest": "How are the definitions of Artificial Intelligence oiganized into three categories? 3 J Mention the conditions that made A* algorithm the optimal one. 4 What are the different methods used to represent states and the transitions between 3 components in agent programs? 5 Explain the term Constraint Satisfaction Problem in terms of Graph Colouring 3 Problem",
+   "checked": false,
+   "wordings": [
+    "Mention the conditions that made A* algorithm the optimal one. 4 What are the different methods used to represent states and the transitions between 3 components in agent programs? 5 Explain the term Constraint Satisfaction Problem in terms of Graph Colouring Problem 6 Give definitions for local and global heuristics. a",
+    "How are the definitions of Artificial Intelligence oiganized into three categories? 3 J Mention the conditions that made A* algorithm the optimal one. 4 What are the different methods used to represent states and the transitions between 3 components in agent programs? 5 Explain the term Constraint Satisfaction Problem in terms of Graph Colouring 3 Problem"
+   ]
+  },
+  {
+   "family": 64,
+   "topic": "BACKWARD_CHAINING",
+   "module": 3,
+   "p": 0.008281157451654798,
+   "times": 2,
+   "current_course": false,
+   "sessions": [
+    "Nov 2024 AIT307",
+    "Jun 2026 AIT307"
+   ],
+   "latest": "Give examples backward chaining",
+   "checked": false,
+   "wordings": [
+    "Define backward chaining",
+    "Give examples backward chaining"
+   ]
+  },
+  {
+   "family": 66,
+   "topic": "BACKWARD_CHAINING",
+   "module": 3,
+   "p": 0.008281157451654798,
+   "times": 2,
+   "current_course": false,
+   "sessions": [
+    "Nov 2024 AIT307",
+    "Jun 2026 AIT307"
+   ],
+   "latest": "Define backward chaining Page 3, of 4",
+   "checked": false,
+   "wordings": [
+    "Give examples backward chaining",
+    "Define backward chaining Page 3, of 4"
+   ]
+  },
+  {
+   "family": 43,
+   "topic": "FORWARD_CHAINING",
+   "module": 3,
+   "p": 0.008062769873005072,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Nov 2024 CST401"
+   ],
+   "latest": "consider the given knowledge base:The hw says that it is a crime for an American to sell weapons to hostile nations. The country Nono, an enemy Americ4 has some missiles, and all of its missiles were sold to it by col. west, who is an American.using (i) forward chaining and (ii)Backward chiaining hove that Col. West is a criminal",
+   "checked": false,
+   "wordings": [
+    "consider the given knowledge base:The hw says that it is a crime for an American to sell weapons to hostile nations. The country Nono, an enemy Americ4 has some missiles, and all of its missiles were sold to it by col. west, who is an American.using (i) forward chaining and (ii)Backward chiaining hove that Col. West is a criminal"
+   ]
+  },
+  {
+   "family": 58,
+   "topic": "FORWARD_CHAINING",
+   "module": 3,
+   "p": 0.008062769873005072,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Nov 2024 AIT307"
+   ],
+   "latest": "Forward Checking Moduk t'",
+   "checked": false,
+   "wordings": [
+    "Forward Checking Moduk t'"
+   ]
+  },
+  {
+   "family": 85,
+   "topic": "FORWARD_CHAINING",
+   "module": 3,
+   "p": 0.008062769873005072,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Apr 2025 CST401"
+   ],
+   "latest": "Consider the following statements : ThetawstysthatitisacrimeforanAmericantosellweaponstohostilenations. ThecountryNono,anenemyofAmerica,hassomemissiles,andallofitsmissiles were sold to it by Colonel West, who is American' Represent this information using First order Logic sentences' use Forward is a Criminal' Chaining Algorithm to prove that Colonel West logic b) Represent the following sentences using first order a) Some children PlaY cricket' Science b) Not all students like both Mathematics and c) A sibling is another child of one's parents",
+   "checked": false,
+   "wordings": [
+    "Consider the following statements : ThetawstysthatitisacrimeforanAmericantosellweaponstohostilenations. ThecountryNono,anenemyofAmerica,hassomemissiles,andallofitsmissiles were sold to it by Colonel West, who is American' Represent this information using First order Logic sentences' use Forward is a Criminal' Chaining Algorithm to prove that Colonel West logic b) Represent the following sentences using first order a) Some children PlaY cricket' Science b) Not all students like both Mathematics and c) A sibling is another child of one's parents"
+   ]
+  },
+  {
+   "family": 86,
+   "topic": "FORWARD_CHAINING",
+   "module": 3,
+   "p": 0.008062769873005072,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Apr 2025 CST401"
+   ],
+   "latest": "calculate the information 19 a) Given the following example data set with l2 samples, of these would be an gain obtained by choosing attributes Pat and Type' Which ideal choice to split the data set? Why? Ooal Inprt Anributes Lrmple WillWait No ilo lc.t Sonrc $$5 ilo l'cs Frcnch 0,.n Ut = l'e'r I1 Ies No ,Vo l'cs Full $ ilo rYo Tlu'i 30.f, lh=No X2 Yes X3 No Ies No iln Sontc $ No No Burger 0-/,0 !fi = Yrs Xr Yes No !'c.t I/e.r t'ull $ Ie.r lio Tltg,i luio Ur = Yes X; Ic.t rVo Yr.r ,\\r0 Fall s$$ ilo l'e^r Frcnch >(fr Y1 - i\\n Xc rVo Yes iVo Yes Solnc $$ Yes Ycs kaliut urc fi, = l'eS ffo .{o None $ Ics No Burger a-10 Y', = No X7 No Yes No No ilb fes Some $$ fes Yes Tlni 0-rc !A = Icr xri Ycs !'es r\\o Full s Ir.r rVrl Barger >ffi Ue=4lr X9 No fe.r Ics lall s$$ No Yes Italio,r I0-30 !/lu = lVo xlo Yes Yes xrl No No rVo Nct Noue $ IVtr Nu Tlu,i al0 Utt = lYo xrl Ies Ies fe.r Ics Full $ IVo Arrr Burger 3M yr, = Yes b) Explain Linear classification with logi3fic regression",
+   "checked": false,
+   "wordings": [
+    "calculate the information 19 a) Given the following example data set with l2 samples, of these would be an gain obtained by choosing attributes Pat and Type' Which ideal choice to split the data set? Why? Ooal Inprt Anributes Lrmple WillWait No ilo lc.t Sonrc $$5 ilo l'cs Frcnch 0,.n Ut = l'e'r I1 Ies No ,Vo l'cs Full $ ilo rYo Tlu'i 30.f, lh=No X2 Yes X3 No Ies No iln Sontc $ No No Burger 0-/,0 !fi = Yrs Xr Yes No !'c.t I/e.r t'ull $ Ie.r lio Tltg,i luio Ur = Yes X; Ic.t rVo Yr.r ,\\r0 Fall s$$ ilo l'e^r Frcnch >(fr Y1 - i\\n Xc rVo Yes iVo Yes Solnc $$ Yes Ycs kaliut urc fi, = l'eS ffo .{o None $ Ics No Burger a-10 Y', = No X7 No Yes No No ilb fes Some $$ fes Yes Tlni 0-rc !A = Icr xri Ycs !'es r\\o Full s Ir.r rVrl Barger >ffi Ue=4lr X9 No fe.r Ics lall s$$ No Yes Italio,r I0-30 !/lu = lVo xlo Yes Yes xrl No No rVo Nct Noue $ IVtr Nu Tlu,i al0 Utt = lYo xrl Ies Ies fe.r Ics Full $ IVo Arrr Burger 3M yr, = Yes b) Explain Linear classification with logi3fic regression"
+   ]
+  },
+  {
+   "family": 106,
+   "topic": "FORWARD_CHAINING",
+   "module": 3,
+   "p": 0.008062769873005072,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Nov 2025 AIT307"
+   ],
+   "latest": "ifferentiate between forward chaini backward chainingo",
+   "checked": false,
+   "wordings": [
+    "ifferentiate between forward chaini backward chainingo"
+   ]
+  },
+  {
+   "family": 121,
+   "topic": "AGENT_STRUCTURES_GOAL_BASED_INTELLIGENT",
+   "module": 1,
+   "p": 0.008010809991947362,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jun 2026 AIT307"
+   ],
+   "latest": "Write a note on i) Utility based agent programs.",
+   "checked": false,
+   "wordings": [
+    "Write a note on i) Utility based agent programs."
+   ]
+  },
+  {
+   "family": 34,
+   "topic": "AGENT_STRUCTURES",
+   "module": 1,
+   "p": 0.008003249637271401,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Nov 2024 CST401"
+   ],
+   "latest": "Define PEAS representation. ItlustratC the PEAS representation of the following agent types (i) Part Picking Robot (ii)Interactive English tutor.",
+   "checked": false,
+   "wordings": [
+    "Define PEAS representation. ItlustratC the PEAS representation of the following agent types (i) Part Picking Robot (ii)Interactive English tutor."
+   ]
+  },
+  {
+   "family": 68,
+   "topic": "AGENT_STRUCTURES",
+   "module": 1,
+   "p": 0.008003249637271401,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Apr 2025 CST401"
+   ],
+   "latest": "Describe any two ways to represent states and the transitions between components rn agent programs.",
+   "checked": false,
+   "wordings": [
+    "Describe any two ways to represent states and the transitions between components rn agent programs."
+   ]
+  },
+  {
+   "family": 75,
+   "topic": "AGENT_STRUCTURES",
+   "module": 1,
+   "p": 0.008003249637271401,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Apr 2025 CST401"
+   ],
+   "latest": "Explain the working of a leaming agent with help of a diagram.",
+   "checked": false,
+   "wordings": [
+    "Explain the working of a leaming agent with help of a diagram."
+   ]
+  },
+  {
+   "family": 87,
+   "topic": "AGENT_STRUCTURES",
+   "module": 1,
+   "p": 0.008003249637271401,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "May 2025 AIT307"
+   ],
+   "latest": "PART A I Dct`ine the term agent. Explain with an cxalT€ple.",
+   "checked": false,
+   "wordings": [
+    "PART A I Dct`ine the term agent. Explain with an cxalT€ple."
+   ]
+  },
+  {
+   "family": 109,
+   "topic": "AGENT_STRUCTURES",
+   "module": 1,
+   "p": 0.008003249637271401,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Nov 2025 AIT307"
+   ],
+   "latest": "Sketch and explain the structure of L ln8 age",
+   "checked": false,
+   "wordings": [
+    "Sketch and explain the structure of L ln8 age"
+   ]
+  },
+  {
+   "family": 110,
+   "topic": "AGENT_STRUCTURES",
+   "module": 1,
+   "p": 0.008003249637271401,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Nov 2025 AIT307"
+   ],
+   "latest": "Write a brief description about the st ture of Uti based agent.",
+   "checked": false,
+   "wordings": [
+    "Write a brief description about the st ture of Uti based agent."
+   ]
+  },
+  {
+   "family": 133,
+   "topic": "AI_DEFINITIONS_APPROACHES",
+   "module": 1,
+   "p": 0.007827199133572738,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "Model Paper Nov 2026"
+   ],
+   "latest": "Explain the four approaches to defining Artificial Intelligence: Acting Humanly, Thinking Humanly, Thinking Rationally and Acting Rationally, with suitable examples for each approach.",
+   "checked": true,
+   "wordings": [
+    "Explain the four approaches to defining Artificial Intelligence: Acting Humanly, Thinking Humanly, Thinking Rationally and Acting Rationally, with suitable examples for each approach."
+   ]
+  },
+  {
+   "family": 42,
+   "topic": "KBA",
+   "module": 3,
+   "p": 0.007365772282328366,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Nov 2024 CST401"
+   ],
+   "latest": "Consider the following facts in a Knowledge (t0) Base: a. John likes all kind of food. b. Apple and vegetable ale food c. Anything anyone eats and not killedis food d. Anil eats peanuts and still alive e. Harry eats everything that Anil eats. Pnove by Resolution that :John likes pcanu$ b) Explain Entailment with an example.",
+   "checked": false,
+   "wordings": [
+    "Consider the following facts in a Knowledge (t0) Base: a. John likes all kind of food. b. Apple and vegetable ale food c. Anything anyone eats and not killedis food d. Anil eats peanuts and still alive e. Harry eats everything that Anil eats. Pnove by Resolution that :John likes pcanu$ b) Explain Entailment with an example."
+   ]
+  },
+  {
+   "family": 63,
+   "topic": "KBA",
+   "module": 3,
+   "p": 0.007365772282328366,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Nov 2024 AIT307"
+   ],
+   "latest": "What is knowledge base agent? How does it work? Write an algorithm for knowledge base agent.",
+   "checked": false,
+   "wordings": [
+    "What is knowledge base agent? How does it work? Write an algorithm for knowledge base agent."
+   ]
+  },
+  {
+   "family": 119,
+   "topic": "KBA",
+   "module": 3,
+   "p": 0.007365772282328366,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Nov 2025 AIT307"
+   ],
+   "latest": "Chick€*` is food. g anyone eats and isn't kil peanuts and is still alive. 6. Sue eats everything Bill eats. Give a resolution proof to answer the question \"John likes peanuts\"a 18 a) Find the MGU of@rother (Tom, x), Bother (Tom9 John)). at is knowledge base agent? Ho oes it work? Write an algorithm for knowledge base agent. u mean by Linear classification ;tic regression? opy? What is its significance in the de ion tree. Explain d`froision tree leaming algoritha. binary input attributes (A 1 9 to learn a decision tree for the attribute to split at PYQ OF KTU IMPORTANT TOPICS FOR EXAM SYLLABUS OF 2024 SCHEME MODEL PAPPERS OF KTU KTU SUBJECT WISE SCHEME DETAILS",
+   "checked": false,
+   "wordings": [
+    "Chick€*` is food. g anyone eats and isn't kil peanuts and is still alive. 6. Sue eats everything Bill eats. Give a resolution proof to answer the question \"John likes peanuts\"a 18 a) Find the MGU of@rother (Tom, x), Bother (Tom9 John)). at is knowledge base agent? Ho oes it work? Write an algorithm for knowledge base agent. u mean by Linear classification ;tic regression? opy? What is its significance in the de ion tree. Explain d`froision tree leaming algoritha. binary input attributes (A 1 9 to learn a decision tree for the attribute to split at PYQ OF KTU IMPORTANT TOPICS FOR EXAM SYLLABUS OF 2024 SCHEME MODEL PAPPERS OF KTU KTU SUBJECT WISE SCHEME DETAILS"
+   ]
+  },
+  {
+   "family": 9,
+   "topic": "INFORMED_SEARCH",
+   "module": 2,
+   "p": 0.00715192698907077,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "May 2024 CST401"
+   ],
+   "latest": "How do you choose and evaluate the best hypothesis?",
+   "checked": false,
+   "wordings": [
+    "How do you choose and evaluate the best hypothesis?"
+   ]
+  },
+  {
+   "family": 37,
+   "topic": "INFORMED_SEARCH",
+   "module": 2,
+   "p": 0.00715192698907077,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Nov 2024 CST401"
+   ],
+   "latest": "Explain the working of Best Firs Search with an example.",
+   "checked": false,
+   "wordings": [
+    "Explain the working of Best Firs Search with an example."
+   ]
+  },
+  {
+   "family": 69,
+   "topic": "INFORMED_SEARCH",
+   "module": 2,
+   "p": 0.00715192698907077,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Apr 2025 CST401"
+   ],
+   "latest": "Differentiate informed and uninformed search",
+   "checked": false,
+   "wordings": [
+    "Differentiate informed and uninformed search"
+   ]
+  },
+  {
+   "family": 90,
+   "topic": "INFORMED_SEARCH",
+   "module": 2,
+   "p": 0.00715192698907077,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "May 2025 AIT307"
+   ],
+   "latest": "Dil`ferentiate between Breadth First Search iind Best I.`irst Search.",
+   "checked": false,
+   "wordings": [
+    "Dil`ferentiate between Breadth First Search iind Best I.`irst Search."
+   ]
+  },
+  {
+   "family": 51,
+   "topic": "PEAS",
+   "module": 1,
+   "p": 0.00713665515812385,
+   "times": 2,
+   "current_course": false,
+   "sessions": [
+    "Nov 2024 AIT307",
+    "Jun 2026 AIT307"
+   ],
+   "latest": "Give the PEAS description for the following. Also explain the task environment and their characteristics. D Robot Vacuum Cleaner.",
+   "checked": false,
+   "wordings": [
+    "Give the PEAS description for the foilowing. Also explain the task environment and their characteristics. i) Robot Vacuum Cleaner.",
+    "Give the PEAS description for the following. Also explain the task environment and their characteristics. D Robot Vacuum Cleaner."
+   ]
+  },
+  {
+   "family": 49,
+   "topic": "FOL",
+   "module": 3,
+   "p": 0.006724577903452583,
+   "times": 2,
+   "current_course": false,
+   "sessions": [
+    "Nov 2024 AIT307",
+    "Jun 2026 AIT307"
+   ],
+   "latest": "What are the different types of quantifiers? Give examples for same",
+   "checked": false,
+   "wordings": [
+    "What are the different types of quantifiers? Give examples for same",
+    "What are the different types of quantifiers? Give examples for same"
+   ]
+  },
+  {
+   "family": 13,
+   "topic": "INTELLIGENT_AGENTS_RATIONALITY",
+   "module": 1,
+   "p": 0.006672548706085887,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "May 2024 CST401"
+   ],
+   "latest": "Llesign a rational vacuum cleaner agent. Describe a rational agent function for the case in which each movement costs one point. l000csT 401122201",
+   "checked": false,
+   "wordings": [
+    "Llesign a rational vacuum cleaner agent. Describe a rational agent function for the case in which each movement costs one point. l000csT 401122201"
+   ]
+  },
+  {
+   "family": 10,
+   "topic": "AGENT_STRUCTURES_TYPE",
+   "module": 1,
+   "p": 0.006082875519832562,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "May 2024 CST401"
+   ],
+   "latest": "a) Explain the various type of agents.",
+   "checked": false,
+   "wordings": [
+    "a) Explain the various type of agents."
+   ]
+  },
+  {
+   "family": 107,
+   "topic": "AGENT_STRUCTURES_TYPE",
+   "module": 1,
+   "p": 0.006082875519832562,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Nov 2025 AIT307"
+   ],
+   "latest": "xplain the different types of",
+   "checked": false,
+   "wordings": [
+    "xplain the different types of"
+   ]
+  },
+  {
+   "family": 2,
+   "topic": "HEURISTICS",
+   "module": 2,
+   "p": 0.0060728416389634835,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "May 2024 CST401"
+   ],
+   "latest": "Describe the difference between admissible heuristic and consistent heuristic with the help of an example.",
+   "checked": false,
+   "wordings": [
+    "Describe the difference between admissible heuristic and consistent heuristic with the help of an example."
+   ]
+  },
+  {
+   "family": 120,
+   "topic": "HEURISTICS",
+   "module": 2,
+   "p": 0.0060728416389634835,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jun 2026 AIT307"
+   ],
+   "latest": "Give definitions for local and global heuristics.",
+   "checked": false,
+   "wordings": [
+    "Give definitions for local and global heuristics."
+   ]
+  },
+  {
+   "family": 129,
+   "topic": "LOGIC_ENTAILMENT",
+   "module": 3,
+   "p": 0.005994015117677966,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "Model Paper Nov 2026"
+   ],
+   "latest": "Define entailment in propositional logic.",
+   "checked": true,
+   "wordings": [
+    "Define entailment in propositional logic."
+   ]
+  },
+  {
+   "family": 67,
+   "topic": "TASK_ENVIRONMENT_PROPERTIES",
+   "module": 1,
+   "p": 0.005478246572210062,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Apr 2025 CST401"
+   ],
+   "latest": "PART A For the following activities, give a PEAS description of the task environment and characterize it in terms of the task environment properties. a) Part picking robot.",
+   "checked": false,
+   "wordings": [
+    "PART A For the following activities, give a PEAS description of the task environment and characterize it in terms of the task environment properties. a) Part picking robot."
+   ]
+  },
+  {
+   "family": 111,
+   "topic": "TASK_ENVIRONMENT_PROPERTIES",
+   "module": 1,
+   "p": 0.005478246572210062,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Nov 2025 AIT307"
+   ],
+   "latest": "xplain the properties of task environ",
+   "checked": false,
+   "wordings": [
+    "xplain the properties of task environ"
+   ]
+  },
+  {
+   "family": 16,
+   "topic": "ALPHA_BETA",
+   "module": 2,
+   "p": 0.005370022057909769,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "May 2024 CST401"
+   ],
+   "latest": "Explain Alpha-Beta Pruning. Perform alpha beta pruning on the minimax tree (e) given below. Move ordering from leftft right. ' b) Formulate the following problem as a CSP. Class scheduling: There is a fixed number of professors and classrooms, a list of classes to be offered, and a list of possible time slots for clasqps. Each professor has a set of classes that he or she can teach",
+   "checked": false,
+   "wordings": [
+    "Explain Alpha-Beta Pruning. Perform alpha beta pruning on the minimax tree (e) given below. Move ordering from leftft right. ' b) Formulate the following problem as a CSP. Class scheduling: There is a fixed number of professors and classrooms, a list of classes to be offered, and a list of possible time slots for clasqps. Each professor has a set of classes that he or she can teach"
+   ]
+  },
+  {
+   "family": 115,
+   "topic": "ALPHA_BETA",
+   "module": 2,
+   "p": 0.005370022057909769,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Nov 2025 AIT307"
+   ],
+   "latest": "Compare the Min-max algorithm an pha-beta pruning with an example.",
+   "checked": false,
+   "wordings": [
+    "Compare the Min-max algorithm an pha-beta pruning with an example."
+   ]
+  },
+  {
+   "family": 138,
+   "topic": "ACTIVE_RL",
+   "module": 4,
+   "p": 0.005024804341215519,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "Model Paper Nov 2026"
+   ],
+   "latest": "Differentiate passive reinforcement learning and active reinforcement learning with suitable examples. Explain exploration and exploitation in active RL.",
+   "checked": true,
+   "wordings": [
+    "Differentiate passive reinforcement learning and active reinforcement learning with suitable examples. Explain exploration and exploitation in active RL."
+   ]
+  },
+  {
+   "family": 132,
+   "topic": "TD_LEARNING",
+   "module": 4,
+   "p": 0.004987968544970348,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "Model Paper Nov 2026"
+   ],
+   "latest": "TD update: U(s)=2.0, R=1, U(s')=3.0, gamma=0.9, alpha=0.1. Compute the TD target, TD error and the new U(s).",
+   "checked": true,
+   "wordings": [
+    "TD update: U(s)=2.0, R=1, U(s')=3.0, gamma=0.9, alpha=0.1. Compute the TD target, TD error and the new U(s)."
+   ]
+  },
+  {
+   "family": 35,
+   "topic": "PROBLEM_FORMULATION",
+   "module": 1,
+   "p": 0.0049023440820204454,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Nov 2024 CST401"
+   ],
+   "latest": "Explain the components of a well-defined AI problem with an example.",
+   "checked": false,
+   "wordings": [
+    "Explain the components of a well-defined AI problem with an example."
+   ]
+  },
+  {
+   "family": 91,
+   "topic": "PROBLEM_FORMULATION",
+   "module": 1,
+   "p": 0.0049023440820204454,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "May 2025 AIT307"
+   ],
+   "latest": "State the components of a CSP problem",
+   "checked": false,
+   "wordings": [
+    "State the components of a CSP problem"
+   ]
+  },
+  {
+   "family": 97,
+   "topic": "PROBLEM_FORMULATION",
+   "module": 1,
+   "p": 0.0049023440820204454,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "May 2025 AIT307"
+   ],
+   "latest": "Give the significance ofleaming from example. Explain various type ofleaming in problem solving.",
+   "checked": false,
+   "wordings": [
+    "Give the significance ofleaming from example. Explain various type ofleaming in problem solving."
+   ]
+  },
+  {
+   "family": 114,
+   "topic": "PROBLEM_FORMULATION",
+   "module": 1,
+   "p": 0.0049023440820204454,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Nov 2025 AIT307"
+   ],
+   "latest": "what are the components of a well-d lem? Explain each component based on 16 puzzle problem.",
+   "checked": false,
+   "wordings": [
+    "what are the components of a well-d lem? Explain each component based on 16 puzzle problem."
+   ]
+  },
+  {
+   "family": 5,
+   "topic": "WUMPUS",
+   "module": 3,
+   "p": 0.004755486484687802,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "May 2024 CST401"
+   ],
+   "latest": "How do you formally define agame?",
+   "checked": false,
+   "wordings": [
+    "How do you formally define agame?"
+   ]
+  },
+  {
+   "family": 45,
+   "topic": "WUMPUS",
+   "module": 3,
+   "p": 0.004755486484687802,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Nov 2024 CST401"
+   ],
+   "latest": "DifFrentiate b€t$r€cn chsrification ard rcgession.",
+   "checked": false,
+   "wordings": [
+    "DifFrentiate b€t$r€cn chsrification ard rcgession."
+   ]
+  },
+  {
+   "family": 46,
+   "topic": "WUMPUS",
+   "module": 3,
+   "p": 0.004755486484687802,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Nov 2024 CST401"
+   ],
+   "latest": "ItMtFttrediffercnttlpesoflcarni141;':''':ir' '1\"11'i'11 fr*t j\":i:':' :'i' ' .r i:4lfillxi5:-. :li:: ,:.;ri;r Prye f;oJ3 .7",
+   "checked": false,
+   "wordings": [
+    "ItMtFttrediffercnttlpesoflcarni141;':''':ir' '1\"11'i'11 fr*t j\":i:':' :'i' ' .r i:4lfillxi5:-. :li:: ,:.;ri;r Prye f;oJ3 .7"
+   ]
+  },
+  {
+   "family": 61,
+   "topic": "WUMPUS",
+   "module": 3,
+   "p": 0.004755486484687802,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Nov 2024 AIT307"
+   ],
+   "latest": "Also explain the task environment and characteristics of Wumpus World",
+   "checked": false,
+   "wordings": [
+    "Also explain the task environment and characteristics of Wumpus World"
+   ]
+  },
+  {
+   "family": 62,
+   "topic": "WUMPUS",
+   "module": 3,
+   "p": 0.004755486484687802,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Nov 2024 AIT307"
+   ],
+   "latest": "iv) Derive the axiom on how the Wumpus world is designed. l100AIT307tt240l b) Generate First Order Predicate Logic for D Every man nespects his parent ii) Not all students like both Mathematics and Science iii) Only one student failed in Mathematics",
+   "checked": false,
+   "wordings": [
+    "iv) Derive the axiom on how the Wumpus world is designed. l100AIT307tt240l b) Generate First Order Predicate Logic for D Every man nespects his parent ii) Not all students like both Mathematics and Science iii) Only one student failed in Mathematics"
+   ]
+  },
+  {
+   "family": 108,
+   "topic": "WUMPUS",
+   "module": 3,
+   "p": 0.004755486484687802,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Nov 2025 AIT307"
+   ],
+   "latest": "Defineoverfittingo",
+   "checked": false,
+   "wordings": [
+    "Defineoverfittingo"
+   ]
+  },
+  {
+   "family": 122,
+   "topic": "WUMPUS",
+   "module": 3,
+   "p": 0.004755486484687802,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jun 2026 AIT307"
+   ],
+   "latest": "Elucidate bv a problem solving agent by explaining the F.rr?.,r{\"qf following Route finding problem using DFS algorithm \\!1i ,:rl|:* i.iii'::i{, . ti#; iiil ,: Y1*4. 14 a) Explain the followhg Travelringsalesnran problem using Greedy BFS algorithm. State h(n) :. I t. j; :,.j\",4jr.tt4ij llti.. raa.: b*,ffi! ru-riqformeQgcarch strategies i) Breadth First Search ii) Depth Lirnited Search Moduh -3 15 a) Outline the algorithrn for Minimax search procedure and solne the following exarnple. For the same tree prune the nodes that accepg the condition @-p. .,:'ir:: :ii.!t:1t{;!i}iiii{#ip,:a|ii ilt:i.::itij\"i.:t:i:;, \"i :'ri,,:r;.* ;;p.tjn ;i i:::..!:r':a:t: 'i ii.' :ta;P, j,:alt iiir: n t:lii ii-r: {iii li,:: I ii:: Page tr,6f 4 r t,jt::;: flAX :, '::j:\" ' 'r,, ,N,liri . i,. r: ,..\",iiij.l;f;,u;,,.1:t.,,' . b1;:':'56tve the following crypt arithmetic probtein arid identiff the digits corresponding :,: to each leter in each of the given problem tf,iii, ,1, i) . rui,1: YOUR BASE +YOU +BALL H EART GAMES l6 ai.1,r,$lucidateLocal Searchalgorithm in CSP,,andpprfo..r,m backtracking sarch for ttre qtreens Ql, Q2, Q3, Q4 arranged on a4x4 square board. b) Bridfty exblain the inference techniques . :,'i) Are'Consistency , , ii)FonYard Checking ,\" ii:l ' ':r . ir :' ,.,,,4, ModUil'J\"- \"r,,i,,rr, 't7 a) Considera 4x4 cave with a Wumpusr,a treasure, a jflayer. tlit,liri, i) ,6ive the diagrammatic representation of,'*iti cave environment. ' i' ii) List tl€ PEAsdescription for Mxnps World. ' iii) Also explain the task environment and-characteristics of Wumpus World ,2",
+   "checked": false,
+   "wordings": [
+    "Elucidate bv a problem solving agent by explaining the F.rr?.,r{\"qf following Route finding problem using DFS algorithm \\!1i ,:rl|:* i.iii'::i{, . ti#; iiil ,: Y1*4. 14 a) Explain the followhg Travelringsalesnran problem using Greedy BFS algorithm. State h(n) :. I t. j; :,.j\",4jr.tt4ij llti.. raa.: b*,ffi! ru-riqformeQgcarch strategies i) Breadth First Search ii) Depth Lirnited Search Moduh -3 15 a) Outline the algorithrn for Minimax search procedure and solne the following exarnple. For the same tree prune the nodes that accepg the condition @-p. .,:'ir:: :ii.!t:1t{;!i}iiii{#ip,:a|ii ilt:i.::itij\"i.:t:i:;, \"i :'ri,,:r;.* ;;p.tjn ;i i:::..!:r':a:t: 'i ii.' :ta;P, j,:alt iiir: n t:lii ii-r: {iii li,:: I ii:: Page tr,6f 4 r t,jt::;: flAX :, '::j:\" ' 'r,, ,N,liri . i,. r: ,..\",iiij.l;f;,u;,,.1:t.,,' . b1;:':'56tve the following crypt arithmetic probtein arid identiff the digits corresponding :,: to each leter in each of the given problem tf,iii, ,1, i) . rui,1: YOUR BASE +YOU +BALL H EART GAMES l6 ai.1,r,$lucidateLocal Searchalgorithm in CSP,,andpprfo..r,m backtracking sarch for ttre qtreens Ql, Q2, Q3, Q4 arranged on a4x4 square board. b) Bridfty exblain the inference techniques . :,'i) Are'Consistency , , ii)FonYard Checking ,\" ii:l ' ':r . ir :' ,.,,,4, ModUil'J\"- \"r,,i,,rr, 't7 a) Considera 4x4 cave with a Wumpusr,a treasure, a jflayer. tlit,liri, i) ,6ive the diagrammatic representation of,'*iti cave environment. ' i' ii) List tl€ PEAsdescription for Mxnps World. ' iii) Also explain the task environment and-characteristics of Wumpus World ,2"
+   ]
+  },
+  {
+   "family": 123,
+   "topic": "WUMPUS",
+   "module": 3,
+   "p": 0.004755486484687802,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jun 2026 AIT307"
+   ],
+   "latest": "iv) Derive the axiom on how the Wumpus world is designed.",
+   "checked": false,
+   "wordings": [
+    "iv) Derive the axiom on how the Wumpus world is designed."
+   ]
+  },
+  {
+   "family": 79,
+   "topic": "EXAMPLE_PROBLEMS",
+   "module": 1,
+   "p": 0.0046111540612395864,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Apr 2025 CST401"
+   ],
+   "latest": "Illustrate how a heuristic can be derived from a relaxed problem, using the example of 8 puzzle problem. Module lll .",
+   "checked": false,
+   "wordings": [
+    "Illustrate how a heuristic can be derived from a relaxed problem, using the example of 8 puzzle problem. Module lll ."
+   ]
+  },
+  {
+   "family": 101,
+   "topic": "EXAMPLE_PROBLEMS",
+   "module": 1,
+   "p": 0.0046111540612395864,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Nov 2025 AIT307"
+   ],
+   "latest": "How the 8 Puzzle formulated as a to oblem?",
+   "checked": false,
+   "wordings": [
+    "How the 8 Puzzle formulated as a to oblem?"
+   ]
+  },
+  {
+   "family": 102,
+   "topic": "EXAMPLE_PROBLEMS",
+   "module": 1,
+   "p": 0.0046111540612395864,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Nov 2025 AIT307"
+   ],
+   "latest": "tate any three real world problems of",
+   "checked": false,
+   "wordings": [
+    "tate any three real world problems of"
+   ]
+  },
+  {
+   "family": 1,
+   "topic": "FOUNDATIONS_HISTORY",
+   "module": 1,
+   "p": 0.004429633571018993,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "May 2024 CST401"
+   ],
+   "latest": "Define artificial intelligence.",
+   "checked": false,
+   "wordings": [
+    "Define artificial intelligence."
+   ]
+  },
+  {
+   "family": 112,
+   "topic": "FOUNDATIONS_HISTORY",
+   "module": 1,
+   "p": 0.004429633571018993,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Nov 2025 AIT307"
+   ],
+   "latest": "List any five applications of Artificial Intelligenceo",
+   "checked": false,
+   "wordings": [
+    "List any five applications of Artificial Intelligenceo"
+   ]
+  },
+  {
+   "family": 125,
+   "topic": "FOUNDATIONS_HISTORY",
+   "module": 1,
+   "p": 0.004429633571018993,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jun 2026 AIT307"
+   ],
+   "latest": "With proper examples distinguish be$een overfitting and underfitting. How can ,.tit, -,trodel generalizafion? r \":' ;i1ti ? .' .: ..,.,,,.-,,.,.,, i**.;!;rr;,.;,1,,u,1,;*1gy, r,::ii ::'i:: faia, j;i .,iii '..', ai::: ,;R :l:: ' AVi .li. ,!il 711j1; :,!;;1.:; :: ;.::;,:1.:::,ii,12.. 'l ' \\lfir:i::l a4l ia,tF;:' .il ..11:!:: ili' 'iir: 'jr rY;: .+ii: :'r1:. :,;a jill 'fi;, xi 1r. '.a: :, ii:r Page46t4 CLICK HERE TO VISIT OUR WEBSITE CLICK THE LOGO TO JOIN IN OUR SOCIAL MEDIAS FOR UPDATES CLICK HERE TO CHECK PYQ CLICK HERE TO GET ALL THE PYQ OF KTU IMPORTANT TOPICS FOR EXAM CLICK HERE TO GET CLICK HERE TO GET THE SYLLABUS OF 2024 SCHEME MODEL PAPPERS OF KTU KTU SUBJECT WISE CLICK HERE TO CHECK CLICK HERE TO JOIN OUR THE LATEST WHATSAPP CHANNEL ANNOUCEMENT OF KTU (FOR LATEST UPDATES FAST ) CLICK HERE TO CHECK CLICK HERE TO USE ACTIVITY POINTS 2024 CGPA/SGPA CALCULATORS SCHEME DETAILS",
+   "checked": false,
+   "wordings": [
+    "With proper examples distinguish be$een overfitting and underfitting. How can ,.tit, -,trodel generalizafion? r \":' ;i1ti ? .' .: ..,.,,,.-,,.,.,, i**.;!;rr;,.;,1,,u,1,;*1gy, r,::ii ::'i:: faia, j;i .,iii '..', ai::: ,;R :l:: ' AVi .li. ,!il 711j1; :,!;;1.:; :: ;.::;,:1.:::,ii,12.. 'l ' \\lfir:i::l a4l ia,tF;:' .il ..11:!:: ili' 'iir: 'jr rY;: .+ii: :'r1:. :,;a jill 'fi;, xi 1r. '.a: :, ii:r Page46t4 CLICK HERE TO VISIT OUR WEBSITE CLICK THE LOGO TO JOIN IN OUR SOCIAL MEDIAS FOR UPDATES CLICK HERE TO CHECK PYQ CLICK HERE TO GET ALL THE PYQ OF KTU IMPORTANT TOPICS FOR EXAM CLICK HERE TO GET CLICK HERE TO GET THE SYLLABUS OF 2024 SCHEME MODEL PAPPERS OF KTU KTU SUBJECT WISE CLICK HERE TO CHECK CLICK HERE TO JOIN OUR THE LATEST WHATSAPP CHANNEL ANNOUCEMENT OF KTU (FOR LATEST UPDATES FAST ) CLICK HERE TO CHECK CLICK HERE TO USE ACTIVITY POINTS 2024 CGPA/SGPA CALCULATORS SCHEME DETAILS"
+   ]
+  },
+  {
+   "family": 70,
+   "topic": "CSP_FORMULATION",
+   "module": 2,
+   "p": 0.004424676950945365,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Apr 2025 CST401"
+   ],
+   "latest": "What are the components of a Constraint Satisfaction Problem? Illustrate with an examile.",
+   "checked": false,
+   "wordings": [
+    "What are the components of a Constraint Satisfaction Problem? Illustrate with an examile."
+   ]
+  },
+  {
+   "family": 103,
+   "topic": "CSP_FORMULATION",
+   "module": 2,
+   "p": 0.004424676950945365,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Nov 2025 AIT307"
+   ],
+   "latest": "State the different types of constraints®",
+   "checked": false,
+   "wordings": [
+    "State the different types of constraints®"
+   ]
+  },
+  {
+   "family": 104,
+   "topic": "CSP_FORMULATION",
+   "module": 2,
+   "p": 0.004424676950945365,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Nov 2025 AIT307"
+   ],
+   "latest": "State global constraints with an algorithmo",
+   "checked": false,
+   "wordings": [
+    "State global constraints with an algorithmo"
+   ]
+  },
+  {
+   "family": 18,
+   "topic": "BACKWARD_CHAINING",
+   "module": 3,
+   "p": 0.004140578725827399,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "May 2024 CST401"
+   ],
+   "latest": "Explain Minimax algorithm. Use the Minimax algorithm to compute the minimax value at each node for the game tree below Module [V l7 a) Explain how backward chaining can be used for inference in First order Logic? (S) Consider the following set of rules for identiffing animals. Rl: IF x gives milk, THEN x is a mammal Rl: IF x has feathers AND x flies AND x lays eggs THEN x is a bird R3: IF x eats rneat AND x is a mammal THEN x is a carnivore R4: IF x 6as black stripes AND x is a carnivore THEN x is a tiger The working memory contains the following assertions: A1: hobbes has black stripes A2: hobbes eats meat A3: tweety has feathers A4: hobbes gives milk A3: tweety flies Use backward chaining to determine whether or not hobbes is a tiger. rooocsr 4orrzzzol",
+   "checked": false,
+   "wordings": [
+    "Explain Minimax algorithm. Use the Minimax algorithm to compute the minimax value at each node for the game tree below Module [V l7 a) Explain how backward chaining can be used for inference in First order Logic? (S) Consider the following set of rules for identiffing animals. Rl: IF x gives milk, THEN x is a mammal Rl: IF x has feathers AND x flies AND x lays eggs THEN x is a bird R3: IF x eats rneat AND x is a mammal THEN x is a carnivore R4: IF x 6as black stripes AND x is a carnivore THEN x is a tiger The working memory contains the following assertions: A1: hobbes has black stripes A2: hobbes eats meat A3: tweety has feathers A4: hobbes gives milk A3: tweety flies Use backward chaining to determine whether or not hobbes is a tiger. rooocsr 4orrzzzol"
+   ]
+  },
+  {
+   "family": 6,
+   "topic": "UNIFICATION",
+   "module": 3,
+   "p": 0.004107052995025169,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "May 2024 CST401"
+   ],
+   "latest": "Find a most general unifier for the set W: {P(a, x, f (g(y))), P(z,f (z), f (u))}",
+   "checked": false,
+   "wordings": [
+    "Find a most general unifier for the set W: {P(a, x, f (g(y))), P(z,f (z), f (u))}"
+   ]
+  },
+  {
+   "family": 30,
+   "topic": "UNIFICATION",
+   "module": 3,
+   "p": 0.004107052995025169,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Nov 2024 CST401"
+   ],
+   "latest": "Define Unification with an example.",
+   "checked": false,
+   "wordings": [
+    "Define Unification with an example."
+   ]
+  },
+  {
+   "family": 72,
+   "topic": "UNIFICATION",
+   "module": 3,
+   "p": 0.004107052995025169,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Apr 2025 CST401"
+   ],
+   "latest": "For each of the following pairs of atomic sentences, give the most general unifier, if it exists: Olde(Father(y), y), Older(Fathe(x), John)",
+   "checked": false,
+   "wordings": [
+    "For each of the following pairs of atomic sentences, give the most general unifier, if it exists: Olde(Father(y), y), Older(Fathe(x), John)"
+   ]
+  },
+  {
+   "family": 118,
+   "topic": "UNIFICATION",
+   "module": 3,
+   "p": 0.004107052995025169,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Nov 2025 AIT307"
+   ],
+   "latest": "e following sentences: likes all kinds of food. `are food.",
+   "checked": false,
+   "wordings": [
+    "e following sentences: likes all kinds of food. `are food."
+   ]
+  },
+  {
+   "family": 7,
+   "topic": "NORMAL_FORMS",
+   "module": 3,
+   "p": 0.003689553425758829,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "May 2024 CST401"
+   ],
+   "latest": "Define horn clause and definite clause",
+   "checked": false,
+   "wordings": [
+    "Define horn clause and definite clause"
+   ]
+  },
+  {
+   "family": 20,
+   "topic": "NORMAL_FORMS",
+   "module": 3,
+   "p": 0.003689553425758829,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "May 2024 CST401"
+   ],
+   "latest": "Considerthe following statements: (S) . .r a) Everyone who loves all animals is loved by someone ' b) Anyone who kills an animal is loved by no one. c) Jack loves all animals. d) Either Jack or Curiosity killed the cat who is named Tuna Represent the sentences using First Order Logic. Answer the following question using proof by resolution. \"Did Curiosity kill the cat?\" ' b) What do you mean by Conjunctive Normal Form? List the steps for converting a propositional logic statement to CNF. Convert (P R) to CNF using these rules.",
+   "checked": false,
+   "wordings": [
+    "Considerthe following statements: (S) . .r a) Everyone who loves all animals is loved by someone ' b) Anyone who kills an animal is loved by no one. c) Jack loves all animals. d) Either Jack or Curiosity killed the cat who is named Tuna Represent the sentences using First Order Logic. Answer the following question using proof by resolution. \"Did Curiosity kill the cat?\" ' b) What do you mean by Conjunctive Normal Form? List the steps for converting a propositional logic statement to CNF. Convert (P R) to CNF using these rules."
+   ]
+  },
+  {
+   "family": 29,
+   "topic": "NORMAL_FORMS",
+   "module": 3,
+   "p": 0.003689553425758829,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Nov 2024 CST401"
+   ],
+   "latest": "What do you mean by Conjunctive Normal Form?",
+   "checked": false,
+   "wordings": [
+    "What do you mean by Conjunctive Normal Form?"
+   ]
+  },
+  {
+   "family": 11,
+   "topic": "PEAS",
+   "module": 1,
+   "p": 0.003568327579061925,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "May 2024 CST401"
+   ],
+   "latest": "Explain the task environment PEAS for the following agents a) Robots play soccer b) Netflix on-line recommendation system c) Expert system for medical diagnosis",
+   "checked": false,
+   "wordings": [
+    "Explain the task environment PEAS for the following agents a) Robots play soccer b) Netflix on-line recommendation system c) Expert system for medical diagnosis"
+   ]
+  },
+  {
+   "family": 60,
+   "topic": "PEAS",
+   "module": 1,
+   "p": 0.003568327579061925,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Nov 2024 AIT307"
+   ],
+   "latest": "List the PEAS description for Wumps World.",
+   "checked": false,
+   "wordings": [
+    "List the PEAS description for Wumps World."
+   ]
+  },
+  {
+   "family": 88,
+   "topic": "PEAS",
+   "module": 1,
+   "p": 0.003568327579061925,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "May 2025 AIT307"
+   ],
+   "latest": "?EI I)et`ine PEAS and explain with an example.",
+   "checked": false,
+   "wordings": [
+    "?EI I)et`ine PEAS and explain with an example."
+   ]
+  },
+  {
+   "family": 19,
+   "topic": "FOL",
+   "module": 3,
+   "p": 0.0033622889517262917,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "May 2024 CST401"
+   ],
+   "latest": "What is a quantifier in First Order Logic? Differentiate between the two types of quantifiers, giving examples for each. ,.OR",
+   "checked": false,
+   "wordings": [
+    "What is a quantifier in First Order Logic? Differentiate between the two types of quantifiers, giving examples for each. ,.OR"
+   ]
+  },
+  {
+   "family": 124,
+   "topic": "FOL",
+   "module": 3,
+   "p": 0.0033622889517262917,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jun 2026 AIT307"
+   ],
+   "latest": "Generate First Order Predicate Logic for D Every man respects his parent i.,,, iii) Only one student failed in Mathemltics .",
+   "checked": false,
+   "wordings": [
+    "Generate First Order Predicate Logic for D Every man respects his parent i.,,, iii) Only one student failed in Mathemltics ."
+   ]
+  },
+  {
+   "family": 84,
+   "topic": "PROPOSITIONAL_LOGIC",
+   "module": 3,
+   "p": 0.0033348967511494317,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Apr 2025 CST401"
+   ],
+   "latest": "Discuss any three inference rules used in propositional logic.",
+   "checked": false,
+   "wordings": [
+    "Discuss any three inference rules used in propositional logic."
+   ]
+  },
+  {
+   "family": 105,
+   "topic": "PROPOSITIONAL_LOGIC",
+   "module": 3,
+   "p": 0.0033348967511494317,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Nov 2025 AIT307"
+   ],
+   "latest": "How first order logic differs from propositional logic?",
+   "checked": false,
+   "wordings": [
+    "How first order logic differs from propositional logic?"
+   ]
+  },
+  {
+   "family": 44,
+   "topic": "INFERENCE_RULES",
+   "module": 3,
+   "p": 0.003322115161745014,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Nov 2024 CST401"
+   ],
+   "latest": "Dscuss Modus ponens and Modus Tollens with examples. lffietfiFll12{O1 IlHrhV 19 a) Exphinany4 fonndpdstoprcvqltovcrfitrkginMrc{rineleanring. (t}",
+   "checked": false,
+   "wordings": [
+    "Dscuss Modus ponens and Modus Tollens with examples. lffietfiFll12{O1 IlHrhV 19 a) Exphinany4 fonndpdstoprcvqltovcrfitrkginMrc{rineleanring. (t}"
+   ]
+  },
+  {
+   "family": 83,
+   "topic": "INFERENCE_RULES",
+   "module": 3,
+   "p": 0.003322115161745014,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Apr 2025 CST401"
+   ],
+   "latest": "Convert the following sentences i4E first order logic: ' i)Everyone who loves all animals is loved by someone. ii)Anyone who kills an animal is loved by no one. iii)Jack loves all animals. iv)Either Jack or Curiosity killed the cat who is named Tuna. Convert to CNF and answer the following question using proof by resolution \"Did Curiosity kill the cat?\"",
+   "checked": false,
+   "wordings": [
+    "Convert the following sentences i4E first order logic: ' i)Everyone who loves all animals is loved by someone. ii)Anyone who kills an animal is loved by no one. iii)Jack loves all animals. iv)Either Jack or Curiosity killed the cat who is named Tuna. Convert to CNF and answer the following question using proof by resolution \"Did Curiosity kill the cat?\""
+   ]
+  },
+  {
+   "family": 22,
+   "topic": "RL_FRAMEWORK",
+   "module": 4,
+   "p": 0.003242424881841286,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "May 2024 CST401"
+   ],
+   "latest": "List and explain the different typ€s of learning.",
+   "checked": false,
+   "wordings": [
+    "List and explain the different typ€s of learning."
+   ]
+  },
+  {
+   "family": 25,
+   "topic": "RL_FRAMEWORK",
+   "module": 4,
+   "p": 0.003242424881841286,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Nov 2024 CST401"
+   ],
+   "latest": "Discuss any three applications of ArtificialIntelligence",
+   "checked": false,
+   "wordings": [
+    "Discuss any three applications of ArtificialIntelligence"
+   ]
+  },
+  {
+   "family": 32,
+   "topic": "RL_FRAMEWORK",
+   "module": 4,
+   "p": 0.003242424881841286,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Nov 2024 CST401"
+   ],
+   "latest": "Explain any three applications of Machine Learning.",
+   "checked": false,
+   "wordings": [
+    "Explain any three applications of Machine Learning."
+   ]
+  },
+  {
+   "family": 73,
+   "topic": "RL_FRAMEWORK",
+   "module": 4,
+   "p": 0.003242424881841286,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Apr 2025 CST401"
+   ],
+   "latest": "Explain how overfiffing occurs during machine learning.",
+   "checked": false,
+   "wordings": [
+    "Explain how overfiffing occurs during machine learning."
+   ]
+  },
+  {
+   "family": 74,
+   "topic": "RL_FRAMEWORK",
+   "module": 4,
+   "p": 0.003242424881841286,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Apr 2025 CST401"
+   ],
+   "latest": "Differentiate between unsupervised learning and reinforcement learning.",
+   "checked": false,
+   "wordings": [
+    "Differentiate between unsupervised learning and reinforcement learning."
+   ]
+  },
+  {
+   "family": 82,
+   "topic": "MINIMAX",
+   "module": 2,
+   "p": 0.003099921600742305,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Apr 2025 CST401"
+   ],
+   "latest": "lllustrate the working of Minimax search procedure with a simple example.",
+   "checked": false,
+   "wordings": [
+    "lllustrate the working of Minimax search procedure with a simple example."
+   ]
+  },
+  {
+   "family": 24,
+   "topic": "AI_DEFINITIONS_APPROACHES",
+   "module": 1,
+   "p": 0.0026090663778575796,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Nov 2024 CST401"
+   ],
+   "latest": "PART A I Explain the significance of Turing test in the field of Artificial Intelligence.",
+   "checked": false,
+   "wordings": [
+    "PART A I Explain the significance of Turing test in the field of Artificial Intelligence."
+   ]
+  },
+  {
+   "family": 100,
+   "topic": "AI_DEFINITIONS_APPROACHES",
+   "module": 1,
+   "p": 0.0026090663778575796,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Nov 2025 AIT307"
+   ],
+   "latest": ":dirt:£~;`-;fi:. Ap] ABDUL KALAn¢ TECHNOLOGlcAL uNlvEE T!de!L;¥i'i,.,*-;ji*,.qu`; =#*de3RT..,.i,,,,+ c`±ffL£.-:`.Tfi£, Course AIT307 me: INTRODUCTIO CIAL INTELLIGENCE Turing test approach.",
+   "checked": false,
+   "wordings": [
+    ":dirt:£~;`-;fi:. Ap] ABDUL KALAn¢ TECHNOLOGlcAL uNlvEE T!de!L;¥i'i,.,*-;ji*,.qu`; =#*de3RT..,.i,,,,+ c`±ffL£.-:`.Tfi£, Course AIT307 me: INTRODUCTIO CIAL INTELLIGENCE Turing test approach."
+   ]
+  },
+  {
+   "family": 8,
+   "topic": "GENERALIZATION",
+   "module": 4,
+   "p": 0.0020827506046151613,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "May 2024 CST401"
+   ],
+   "latest": "generalization? What is overfitting and underfitting? How does it affect",
+   "checked": false,
+   "wordings": [
+    "generalization? What is overfitting and underfitting? How does it affect"
+   ]
+  },
+  {
+   "family": 93,
+   "topic": "LOGIC_ENTAILMENT",
+   "module": 3,
+   "p": 0.0019980050392259885,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "May 2025 AIT307"
+   ],
+   "latest": "Deft.n,e the term Logic and Entailment",
+   "checked": false,
+   "wordings": [
+    "Deft.n,e the term Logic and Entailment"
+   ]
+  }
+ ],
+ "expected_repeats": 1.1818181818181819,
+ "reuse_rate": 0.045454545454545456,
+ "paper": {
+  "1": {
+   "A": [
+    {
+     "topic": "AGENT_STRUCTURES_TYPE",
+     "p": 0.15863306434382524,
+     "q_p": 0.006082875519832562,
+     "sessions": [
+      "May 2024 CST401"
+     ],
+     "latest": "a) Explain the various type of agents.",
+     "new": false,
+     "checked": false
+    },
+    {
+     "topic": "AGENT_STRUCTURES",
+     "p": 0.41742758355966386,
+     "q_p": 0.008003249637271401,
+     "sessions": [
+      "Nov 2024 CST401"
+     ],
+     "latest": "Define PEAS representation. ItlustratC the PEAS representation of the following agent types (i) Part Picking Robot (ii)Interactive English tutor.",
+     "new": false,
+     "checked": false
+    }
+   ],
+   "B": [
+    [
+     {
+      "topic": "TASK_ENVIRONMENT_PROPERTIES",
+      "p": 0.6696804811007119,
+      "q_p": 0.02191298628884025,
+      "sessions": [
+       "Nov 2024 AIT307",
+       "Model Paper Nov 2026"
+      ],
+      "latest": "Consider a 4x4 cave with a Wumpus, a treasure and a player. Give the diagrammatic representation, the PEAS description, the task environment characteristics, and derive the axiom on how the Wumpus world is designed.",
+      "new": false,
+      "checked": true
+     },
+     {
+      "topic": "PEAS",
+      "p": 0.4536533488056147,
+      "q_p": 0.016434739716630186,
+      "sessions": [
+       "Model Paper Nov 2026"
+      ],
+      "latest": "Develop the PEAS description for (1) a soccer-playing agent, (2) a Netflix online recommendation system and (3) an interactive English tutor. Also classify the types of environment for each.",
+      "new": false,
+      "checked": true
+     }
+    ],
+    [
+     {
+      "topic": "AGENT_STRUCTURES_GOAL_BASED_INTELLIGENT",
+      "p": 0.41782191095494375,
+      "q_p": 0.016021619983894723,
+      "sessions": [
+       "Nov 2024 CST401",
+       "Apr 2025 CST401"
+      ],
+      "latest": "a) With the help of diagrams, compare goal based agent and utility based agent (g) programs in intelligent systems. b) List and explain any three disciplines that contributed ideas, viewpoints, and techniques to AI.",
+      "new": false,
+      "checked": false
+     },
+     {
+      "topic": "AGENT_STRUCTURES_DIAGRAMMATIC_STRUCTURE_REPRESEN",
+      "p": 0.31716655904475416,
+      "q_p": 0.012161932984798708,
+      "sessions": [
+       "May 2024 CST401",
+       "Nov 2025 AIT307"
+      ],
+      "latest": "e structure of an agent®",
+      "new": false,
+      "checked": false
+     }
+    ]
+   ]
+  },
+  "2": {
+   "A": [
+    {
+     "topic": "INFORMED_SEARCH",
+     "p": 0.7343928223590224,
+     "q_p": 0.025563714370199588,
+     "sessions": [
+      "Nov 2024 CST401",
+      "Apr 2025 CST401"
+     ],
+     "latest": "How to evaluate the performance of a search algorithm",
+     "new": false,
+     "checked": false
+    },
+    {
+     "topic": "HEURISTICS",
+     "p": 0.5542998806451418,
+     "q_p": 0.021455780967212307,
+     "sessions": [
+      "Model Paper Nov 2026"
+     ],
+     "latest": "For the given graph, S is the start and G is the goal. Show the order in which nodes are explored, the solution path and the path cost for A* search. Explain the A* algorithm.",
+     "new": false,
+     "checked": true
+    }
+   ],
+   "B": [
+    [
+     {
+      "topic": "UNINFORMED_SEARCH",
+      "p": 1.0,
+      "q_p": 0.025563714370199588,
+      "sessions": [
+       "Nov 2024 CST401",
+       "May 2025 AIT307"
+      ],
+      "latest": "Compare Depth first search and iterative deepening search strategy with example.",
+      "new": false,
+      "checked": false
+     },
+     {
+      "topic": "CSP_INFERENCE",
+      "p": 0.6479839700567124,
+      "q_p": 0.009938926276198655,
+      "sessions": [
+       "May 2024 CST401"
+      ],
+      "latest": "How can you use arc consistency to reduce domain size? Explain with an example",
+      "new": false,
+      "checked": false
+     }
+    ],
+    [
+     {
+      "topic": "ADVERSARIAL_SEARCH",
+      "p": 0.6336117302319003,
+      "q_p": 0.01943696315190751,
+      "sessions": [
+       "Nov 2024 AIT307",
+       "Jun 2026 AIT307"
+      ],
+      "latest": "Soccer Game",
+      "new": false,
+      "checked": false
+     },
+     {
+      "topic": "ALPHA_BETA",
+      "p": 0.5835117589964601,
+      "q_p": 0.016110066173729308,
+      "sessions": [
+       "Model Paper Nov 2026"
+      ],
+      "latest": "State how move ordering affects the number of nodes explored by Alpha-Beta pruning.",
+      "new": false,
+      "checked": true
+     }
+    ]
+   ]
+  },
+  "3": {
+   "A": [
+    {
+     "topic": "UNIFICATION",
+     "p": 0.37487211428985723,
+     "q_p": 0.012321158985075504,
+     "sessions": [
+      "Model Paper Nov 2026"
+     ],
+     "latest": "Find the MGU of knows(Richard, x) and knows(Richard, John).",
+     "new": false,
+     "checked": true
+    },
+    {
+     "topic": "FOL",
+     "p": 0.24551489736583515,
+     "q_p": 0.011068660277276487,
+     "sessions": [
+      "Model Paper Nov 2026"
+     ],
+     "latest": "Express the statements as predicates: all people who are not poor and are smart are happy; those who read are not stupid; John can read and is wealthy; happy people have exciting lives. Prove by resolution: Can anyone be found with an exciting life?",
+     "new": false,
+     "checked": true
+    }
+   ],
+   "B": [
+    [
+     {
+      "topic": "FORWARD_CHAINING",
+      "p": 0.5256649950684326,
+      "q_p": 0.016125539746010144,
+      "sessions": [
+       "Nov 2024 AIT307",
+       "Jun 2026 AIT307"
+      ],
+      "latest": "Write a,note on forward chaining with an example.,'",
+      "new": false,
+      "checked": false
+     },
+     {
+      "topic": "WUMPUS",
+      "p": 0.4464596731903485,
+      "q_p": 0.004755486484687802,
+      "sessions": [
+       "May 2024 CST401"
+      ],
+      "latest": "How do you formally define agame?",
+      "new": false,
+      "checked": false
+     }
+    ],
+    [
+     {
+      "topic": "KBA",
+      "p": 0.28813388288029357,
+      "q_p": 0.007365772282328366,
+      "sessions": [
+       "Nov 2024 CST401"
+      ],
+      "latest": "Consider the following facts in a Knowledge (t0) Base: a. John likes all kind of food. b. Apple and vegetable ale food c. Anything anyone eats and not killedis food d. Anil eats peanuts and still alive e. Harry eats everything that Anil eats. Pnove by Resolution that :John likes pcanu$ b) Explain Entailment with an example.",
+      "new": false,
+      "checked": false
+     },
+     {
+      "topic": "INFERENCE_RULES",
+      "p": 0.21659053620794808,
+      "q_p": 0.003322115161745014,
+      "sessions": [
+       "Nov 2024 CST401"
+      ],
+      "latest": "Dscuss Modus ponens and Modus Tollens with examples. lffietfiFll12{O1 IlHrhV 19 a) Exphinany4 fonndpdstoprcvqltovcrfitrkginMrc{rineleanring. (t}",
+      "new": false,
+      "checked": false
+     }
+    ]
+   ]
+  },
+  "4": {
+   "A": [
+    {
+     "topic": "RL_FRAMEWORK",
+     "p": 0.3170925041336208,
+     "q_p": 0.009727274645523858,
+     "sessions": [
+      "Model Paper Nov 2026"
+     ],
+     "latest": "Name three real-world applications of Reinforcement Learning and the technique used in each.",
+     "new": false,
+     "checked": true
+    },
+    {
+     "topic": "TD_LEARNING",
+     "p": 0.10839949140274337,
+     "q_p": 0.004987968544970348,
+     "sessions": [
+      "Model Paper Nov 2026"
+     ],
+     "latest": "TD update: U(s)=2.0, R=1, U(s')=3.0, gamma=0.9, alpha=0.1. Compute the TD target, TD error and the new U(s).",
+     "new": false,
+     "checked": true
+    }
+   ],
+   "B": [
+    [
+     {
+      "topic": "GENERALIZATION",
+      "p": 0.10863056776251513,
+      "q_p": 0.009727274645523858,
+      "sessions": [
+       "Model Paper Nov 2026"
+      ],
+      "latest": "Explain the need for generalization in reinforcement learning. Discuss feature-based representation, function approximation and state abstraction.",
+      "new": false,
+      "checked": true
+     },
+     {
+      "topic": "ACTIVE_RL",
+      "p": 0.06552000840526118,
+      "q_p": 0.005024804341215519,
+      "sessions": [
+       "Model Paper Nov 2026"
+      ],
+      "latest": "Differentiate passive reinforcement learning and active reinforcement learning with suitable examples. Explain exploration and exploitation in active RL.",
+      "new": false,
+      "checked": true
+     }
+    ],
+    [
+     {
+      "topic": "EXPLORATION",
+      "p": 0.04337892336401062,
+      "q_p": null,
+      "sessions": [],
+      "latest": "Explain: Exploration vs Exploitation",
+      "new": true,
+      "checked": true
+     },
+     {
+      "topic": "PASSIVE_RL_DUE",
+      "p": 0.04331303227650125,
+      "q_p": null,
+      "sessions": [],
+      "latest": "Explain: Passive RL: Direct Utility Estimation",
+      "new": true,
+      "checked": true
+     }
+    ]
+   ]
+  }
+ },
+ "warnings": [],
+ "materials": {
+  "syllabus": true,
+  "pattern": "8 x 3 + 4 x 9",
+  "notes_pdfs": 4,
+  "papers": {
+   "CST401": 3,
+   "AIT307": 4,
+   "PECST522": 1
+  },
+  "model_paper": true,
+  "model_questions": 0
+ },
+ "materials_report": [
+  "Materials report (each download is tried up to 3 times):",
+  "- Past papers: 10 selected of 19 available; 10 downloaded; read: 8 with text, 2 scans (images only)",
+  "- Used in the forecast: 8 papers (162 questions)",
+  "- Read with gaps (used, but the OCR text lost some questions):",
+  "  - Nov 2024 CST401: 19 of 20 questions; missing A6 (read them from pyq/img/)",
+  "  - Nov 2024 AIT307: 13 of 20 questions; missing A5, A6, A7, A8, A9, A10, B20 (read them from pyq/img/)",
+  "  - Apr 2025 CST401: 18 of 20 questions; missing A8, B20 (read them from pyq/img/)",
+  "  - May 2025 AIT307: 12 of 20 questions; missing A8, A9, A10, B11, B12, B18, B19, B20 (read them from pyq/img/)",
+  "  - Nov 2025 AIT307: 14 of 20 questions; missing B15, B16, B17, B18, B19, B20 (read them from pyq/img/)",
+  "  - Jun 2026 AIT307: 13 of 20 questions; missing A6, A7, A8, A9, A10, B18, B19 (read them from pyq/img/)",
+  "- Not used:",
+  "  - Jun 2024 AIT307: no questions yet (scan: transcribe it from pyq/img/)",
+  "  - Nov 2025 CST401: no questions found in its text (likely a scan with poor OCR: read it from pyq/img/)",
+  "  - May 2026 CST401: no questions yet (scan: transcribe it from pyq/img/)",
+  "- Model paper: found, no questions yet (scan: transcribe it from model/img/)",
+  "- Notes: 4 PDFs found, 4 downloaded, 2 with text; 2 used for topics and ranking; 2 scans (not used until read from notes/img/)",
+  "- Syllabus: read (4 modules)",
+  "- To get what was missed: transcribe the scanned papers (step 3) so they count; read the missing questions from pyq/img/ into papers.json (step 3)"
+ ],
+ "part_b_depth": {
+  "1": {
+   "median": 4,
+   "papers": 7
+  },
+  "2": {
+   "median": 4,
+   "papers": 7
+  },
+  "3": {
+   "median": 2,
+   "papers": 5
+  },
+  "4": {
+   "median": 3,
+   "papers": 2
+  }
+ }
+}

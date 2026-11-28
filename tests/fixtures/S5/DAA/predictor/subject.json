@@ -1,0 +1,21 @@
+{
+ "pattern": {
+  "part_a": 8,
+  "part_a_marks": 3,
+  "part_b_marks": 9,
+  "subq": 26
+ },
+ "_pattern_note": "from the syllabus: 8 x 3 + 4 modules x 9",
+ "code": "PCCST502",
+ "name": "Design and Analysis of Algorithms",
+ "short": "DAA",
+ "old_codes": [
+  "CST306",
+  "CS302"
+ ],
+ "semester": "S5",
+ "modules": 4,
+ "alpha_history": 0.25,
+ "course_boost": 3.0,
+ "new_topic_questions": {}
+}

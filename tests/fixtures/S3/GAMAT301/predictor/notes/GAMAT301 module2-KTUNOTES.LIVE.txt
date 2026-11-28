@@ -1,0 +1,1124 @@
+                      2024 SCHEME
+
+
+
+KTUNOTES.LIVESCAN THE QR CODES
+join our WhatsApp group                   get into our website
+
+
+
+
+ For WhatsApp group                   website for more materials
+
+             CLICK THE LOGO TO JOIN
+
+                OUR TELEGRAM CHANNEL
+                for notes and discussion and updates
+
+
+                 OUR WHATSAPP GROUP
+                 for note updates and notifications
+
+
+                 OUR WEBSITE
+                 get in and download all 2024 materials
+1        Continuous Random Variables
+    A random variable 𝑋 is said to be a continuous random variable if
+    (i) the set of possible values of 𝑋 is an interval or a union of intervals and
+    (ii) there is a function 𝑓 : R → R, integrable in (−∞, ∞), such that for any interval (𝑎, 𝑏)
+    (bounded or unbounded)
+                                                       ∫ 𝑏
+                                      P(𝑎 < 𝑋 < 𝑏) =            𝑓 (𝑥) d𝑥                                  (1)
+                                                           𝑎
+
+    The function 𝑓 is called the probability density function (PDF) or simply the density
+    function of 𝑋 . If explicit reference to 𝑋 is necessary we will write 𝑓𝑋 (𝑥) instead of 𝑓 (𝑥).
+
+
+Properties of PDF
+         ∫ ∞
+    1.         𝑓 (𝑥) d𝑥 = 1     (normalisation condition)
+          −∞
+
+
+    2. 𝑓 (𝑥) ≥ 0 for all 𝑥 (non-negativity of 𝑓 )
+
+Theoreticaly, any real-valued function satisfying these conditions can be a PDF of a random
+variable.
+Computing probabilities
+
+
+                                        ∫ 𝑏
+                      P(𝑎 < 𝑋 < 𝑏) =     𝑓 (𝑥)d𝑥
+                                     ∫𝑎 ∞
+                          P(𝑋 > 𝑎) =      𝑓 (𝑥)d𝑥
+                                      𝑎
+                                     ∫ 𝑏
+                          P(𝑋 < 𝑏) =      𝑓 (𝑥)d𝑥
+                                          −∞
+However, unlike discrete random variables
+                                                                                    ∫ 𝑏
+ P(𝑎 < 𝑋 < 𝑏) = P(𝑎 ≤ 𝑋 < 𝑏) = P(𝑎 < 𝑋 ≤ 𝑏) = P(𝑎 ≤ 𝑥 ≤ 𝑏) =                              𝑓 (𝑥) d𝑥 .
+                                                                                     𝑎
+
+Similarly,
+                                                    ∫ ∞
+                          P(𝑋 < 𝑎) = P(𝑋 ≤ 𝑎) =                𝑓 (𝑥) d𝑥    etc.
+                                                       𝑎
+Further                                                        ∫ 𝑎
+                              P(𝑋 = 𝑎) = P(𝑎 ≤ 𝑋 ≤ 𝑎) =              𝑓 (𝑥) d𝑥 = 0        for any real number 𝑎
+                                                                𝑎
+
+
+Cumulative distribution function(CDF)
+
+
+
+
+                                                   1
+
+                                 Downloaded from KTUNOTES.LIVE
+  Let 𝑋 be a continuous random variable. A function 𝐹 : R → [0, 1] defined by
+
+                                           𝐹 (𝑥) = 𝑃 (𝑋 ≤ 𝑥)
+
+  is called the cumulative distribution function(CDF) of 𝑋 .
+  As in the discrete case we will write 𝐹𝑋 (𝑥) instead of 𝐹 (𝑥) whenever reference to 𝑋 is
+  needed.
+
+   If the PDF is known, we can obtain the CDF by integration;
+                                                 ∫ 𝑥
+                             𝐹 (𝑥) = 𝑃 (𝑋 ≤ 𝑥) =     𝑓 (𝑥) d𝑥
+                                                             −∞
+
+Conversely, it is known from the fundamental theorem of calculus that when 𝐹 and 𝑓 are
+related as above, 𝐹 is an anti-derivative of 𝑓 . Hence
+                                              ∫ 𝑏
+                          ′
+                        𝐹 (𝑥) = 𝑓 (𝑥) and          𝑓 (𝑥) d𝑥 = 𝐹 (𝑏) − 𝐹 (𝑎)
+                                                 𝑎
+
+Properties of CDF
+
+  1. 𝐹 (−∞) = 0     and 𝐹 (∞) = 1
+  2. 𝐹 (𝑥) is non-decreasing, that is, 𝑎 < 𝑏 =⇒ 𝐹 (𝑎) ≤ 𝐹 (𝑏)
+                     ∫ 𝑏
+  3. P(𝑎 ≤ 𝑋 ≤ 𝑏) =      𝑓 (𝑥) d𝑥 = 𝐹 (𝑏) − 𝐹 (𝑎)
+                         𝑎
+
+  4. For a continuous random variable the CDF is a continuous function. This is in contrast
+     to a discrete random variable for which the CDF is a discontinuous step function.
+
+Expectation
+
+  If 𝑋 is a continuous random variable with probability density function 𝑓 , then expectation
+  is defined as
+                                           ∫ ∞
+                                  𝐸 [𝑋 ] =      𝑥 𝑓 (𝑥) d𝑥 .
+                                                 −∞
+  Further, if 𝑔(𝑋 ) is a function of 𝑋 ,
+                                               ∫ ∞
+                                 𝐸 [𝑔(𝑋 )] =             𝑔(𝑥)𝑓𝑋 (𝑥) d𝑥 .
+                                                 −∞
+  provided the integrals exists. In particular,
+                                            ∫ ∞
+                                      2
+                                  𝐸 [𝑋 ] =      𝑥 2 𝑓𝑋 (𝑥) d𝑥 .
+                                                 −∞
+  And the variance is defined by
+                               var(𝑋 ) = 𝐸 [𝑋 2 ] − (𝐸 [𝑋 ]) 2
+
+  provided the integrals exists.
+
+Properties of Expectation and variance
+
+
+                                                     2
+
+                             Downloaded from KTUNOTES.LIVE
+  1. If 𝑋 is a random variable and 𝑎 and 𝑏 are constants,
+                                                   𝐸 (𝑎𝑋 + 𝑏) = 𝑎𝐸 (𝑋 ) + 𝑏
+      More generally , if 𝑔𝑘 (𝑋 ) are functions of 𝑋 and 𝑎𝑘 are constants,
+                                           𝑛
+                                         h∑︁                 i        𝑛
+                                                                     ∑︁
+                                     𝐸             𝑎𝑘 𝑔𝑘 (𝑋 ) =            𝑎𝑘 𝐸 [𝑔𝑘 (𝑋 )].
+                                             𝑘=1                     𝑘=1
+
+  2. var(𝑋 ) is always non-negative
+  3. var(𝑎𝑋 + 𝑏) = 𝑎 2 var(𝑋 )
+
+1.1   Sample problems
+  1. The diameter of an electric cable is a continuous random variable with density function
+                                        (
+                                         𝑘𝑥 (1 − 𝑥)     if 0 ≤ 𝑥 < 1
+                               𝑓 (𝑥) =
+                                          0             elsewhere.
+
+      Find
+         a) the value of 𝑘,                        b) P(𝑋 ≤ 21 )                             c) P(𝑋 ≤ 12 | 13 < 𝑋 < 23 )
+         d) the CDF of 𝑋                           e) the mean diameter of the cable.
+         f) the mean cross-sectional area of the cable ?
+
+      Solution.
+                       ∫ ∞                            ∫ 1                                       1
+             (i)             𝑓 (𝑥)d𝑥 = 1 =⇒                 𝑘𝑥 (1 − 𝑥) d𝑥 = 1 =⇒ 𝑘                    = 1 =⇒ 𝑘 = 6
+                        −∞                             0                                         6
+                                   ∫ 1                      ∫ 1
+                           1             2                       2                      1
+             (ii)     P(𝑋 ≤ ) =              𝑓 (𝑥)d𝑥 =               6𝑥 (1 − 𝑥)d𝑥 =
+                           2        −∞                       0                          2
+                               1          1        2
+          (iii)   Let 𝐴 = {𝑋 ≤ } and 𝐵 = { < 𝑋 < }. Then
+                               2          3        3
+                                                   ∫ 1
+                                                       2
+
+                                      1       1
+                                                         6𝑥 (1 − 𝑥) d𝑥
+                         P(𝐴 ∩ 𝐵) P( 3 < 𝑋 ≤ 2 )     1
+                                                     3                   2/9 2
+                P(𝐴|𝐵) =         = 1          2
+                                                  =∫ 2                 =    =
+                           P(𝐵)    P( 3 < 𝑋 ≤ 3 )      3                 1/3 3
+                                                         6𝑥 (1 − 𝑥) d𝑥
+                                                                              1
+                                                                              3
+
+          (iii)        For 𝑥 < 0, 𝑓 (𝑥) = 0. Hence for 𝑥 < 0, we have 𝐹 (𝑥) = P(𝑋 ≤ 𝑥) = 0.
+                   For 0 < 𝑥 < 1
+                                       ∫ 𝑥             ∫ 𝑥
+                  𝐹 (𝑥) = P(𝑋 ≤ 𝑥) =        𝑓 (𝑡) d𝑡 =     6𝑥 (1 − 𝑥) d𝑥 = 3𝑥 2 − 2𝑥 3 .
+                                         −∞                      0
+      Clearly, for 𝑥 ≥ 1, 𝐹 (𝑥) = 1
+                                             
+                                             
+                                              0                             𝑥<0
+                                             
+                                             
+          (iv)        Hence the CDF is𝐹 (𝑥) = 3𝑥 2 − 2𝑥 3                    0≤𝑥 <1
+                                             
+                                             1                              𝑥≥1
+                                             
+                                             
+                                                                                                                           □
+
+                                                            3
+
+                               Downloaded from KTUNOTES.LIVE
+2. The CDF of the random variable 𝑋 is defined by
+                            
+                            
+                             0              𝑥≤2
+                            
+                            
+                     𝐹 (𝑥) = 𝑘 (𝑥 − 2)       2<𝑥 <6        (𝑘 is a constant.)
+                            
+                            1               𝑥≥6
+                            
+                            
+  Find
+     a) the PDF                                     b) the value of 𝑘
+     c) P(𝑋 > 4) and P(3 ≤ 𝑋 ≤ 5)                   d) the mean and variance of 𝑋
+
+  Solution.
+    (a) Since 𝑋 is continuous the PDF is found by differentiating 𝐹𝑋 (𝑥).
+                                                 
+                                                 
+                                                  0    𝑥≤2
+                                           ′
+                                                 
+                                                 
+                                  𝑓 (𝑥) = 𝐹 (𝑥) = 𝑘     2<𝑥 <6
+                                                 
+                                                 0     𝑥≥6
+                                                 
+                                          (      
+                                           𝑘 2<𝑥 <6
+                            i.e   𝑓 (𝑥) =
+                                            0 otherwise
+
+    (b) Using normalisation condition,
+                         ∫ ∞                  ∫ 6
+                                                                1
+                              𝑓 (𝑥)d𝑥 = 1 =⇒      𝑘d𝑥 = 1 =⇒ 𝑘 = .
+                          −∞                   2                4
+                                        (
+                                          1
+                                            2<𝑥 <6
+                       Hence 𝑓 (𝑥) = 4
+                                          0 otherwise
+
+    (c) Probabilities are obtained by integrating the PDF. Thus,
+                                               ∫ ∞            ∫ 6
+                                                                  1     1
+                                   𝑃 (𝑋 > 4) =      𝑓 (𝑥)d𝑥 =       d𝑥 = .
+                                                4              4 4      2
+                                               ∫ 5
+                                                   1       1
+                        Also, 𝑃 (3 ≤ 𝑋 ≤ 5) =        d𝑥 = .
+                                                3 4        2
+    (d)
+                                       ∫ ∞                 ∫ 6
+                                                              1
+                            𝐸 [𝑋 ] =         𝑥 𝑓 (𝑥)d𝑥 =        𝑥d𝑥 = 4.
+                                     −∞                   2 4
+                                    ∫ ∞                   ∫ 6
+                               2            2                   1 2       52
+                           𝐸 [𝑋 ] =       𝑥 𝑓 (𝑥)d𝑥 =             𝑥 d𝑥 =
+                                     −∞                     2 4            3
+                                                             52         4
+                          var(𝑋 ) = 𝐸 [𝑋 2 ] − (𝐸 [𝑋 ]) 2 =      − 42 =
+                                                              3         3
+                                                                                        □
+3. The length of life 𝑋 of a certain radio tube (in hours) is a continuous random variable
+   with PDF
+                                        (
+                                          100/𝑥 2,   𝑥 > 100
+                                𝑓 (𝑥) =
+                                          0          elsewhere.
+
+                                              4
+
+                       Downloaded from KTUNOTES.LIVE
+        (i) What is the minimum life time of such a bulb ?
+       (ii) If 3 such tubes are installed in a device, what is the probability that at least one of
+            them will have to be replaced after 150 hours ?
+      (iii) Out of 100 such tubes how many can be expected to last more than 200 hours of
+            service ?
+
+      Solution.
+        (i) Note that the life 𝑋 of the tube satisfies 𝑃 (𝑋 ≤ 100) = 0 (since the 𝑓 (𝑥) is zero in
+            the range 𝑥 ≤ 0) and 𝑃 (𝑋 > 100) = 1. Hence the minimum lifetime is 100 hours.
+       (ii) We have two random variables here. One is the lifetime 𝑋 of the tube. The other is
+            the number of tubes out of the 3 installed which will have life 150 hours or less.
+            If we denote the second random variable by 𝑌 , then 𝑌 is a binomial 𝐵(𝑛, 𝑝) with
+            𝑛 = 3 and
+                    𝑝 = 𝑃 (success) = 𝑃 (life of a bulb is ≤ 150 hours)
+                                   = 𝑃 (𝑋 ≤ 150)
+                                     ∫ 150
+                                   =         𝑓 (𝑥) d𝑥
+                                       −∞
+                                     ∫ 150
+                                             100        1
+                                   =              d𝑥  =
+                                       100    𝑥2        3
+                                                                  ! 𝑦 ! 3−𝑦
+                                                                1     2
+                   Hence 𝑃 (𝑌 = 𝑦) = 3𝐶𝑦 𝑝𝑦 (1 − 𝑝) 3−𝑦 = 3𝐶𝑦               , 𝑦 = 0, 1, 2, 3.
+                                                                3     3
+
+           Now probability that at least one of the tubes will have to be replaced after 150
+           hours is
+                                                                         !0 !3
+                                                                       1    2    19
+                   𝑃 (𝑌 ≥ 1) = 1 − 𝑃 (𝑌 < 1) = 1 − 𝑃 (𝑌 = 0) = 1 − 1 ×         =
+                                                                       3    3    27
+
+      (iii) Let 𝑍 be the number of tubes, out of 100, that will have life more than 200 hours.
+            Then 𝑍 is a binomial random variable 𝐵(𝑛, 𝑝) with 𝑛 = 100 and
+                                             ∫ ∞             ∫ ∞
+                                                                   100       1
+                           𝑝 = 𝑃 (𝑋 > 200) =      𝑓 (𝑥) d𝑥 =         2
+                                                                        d𝑥 = .
+                                              200              200 𝑥         2
+           The expected number of tubes, out of 100, with life more than 200 hours is then
+           𝐸 [𝑍 ]. 𝑍 being a binomial, we can compute it thus;
+                                                               1
+                                         𝐸 [𝑍 ] = 𝑛𝑝 = 100 ×     = 50.
+                                                               2
+                                                                                                 □
+
+1.2   Exercises
+  1. The lifetime 𝑋 of a system in weeks is a random variable with PDF
+                                        (
+                                          0.25𝑒 −0.25𝑥 𝑥≥0
+                               𝑓𝑋 (𝑥) =
+                                          0            otherwise
+
+                                                 5
+
+                            Downloaded from KTUNOTES.LIVE
+        (a) What is the probability that the system will fail in two weeks ?
+        (b) Given that the system has not failed by the end of the fourth week, what is the
+            probability that it will not fail in the next two weeks ?
+
+    2. The CDF of the random variable 𝑋 is defined by
+                                           (
+                                             0                   𝑥<0
+                                 𝐹𝑋 (𝑥) =
+                                            𝑘 (1 − 𝑒 −2𝑥 )       𝑥≥0
+
+          a) For what value of 𝑘 is this a valid CDF ?     b) Find 𝑃 (2 < 𝑋 < 3)
+
+    3. A spinner selects a number X randomly from the interval [0, 2𝜋). The probability of
+       selecting any number between 0 and 𝑥 is proportional to the length of the interval [0, 𝑥].
+       Find the density function of 𝑋 . What is the probability that the spinner selects a number
+       between 2 and 3 ?
+
+    4. A random variable 𝑋 has the PDF 𝑓 (𝑥) = 𝑎𝑥 3, 0 ≤ 𝑥 ≤ 1. Find the mean and variance of
+       𝑋.
+
+    5. If 𝑋 is a random variable with mean 10 and variance 25, for what values of 𝑎 and 𝑏 does
+       𝑌 = 𝑎𝑋 − 𝑏 have mean 0 and variance 1 ?
+
+    6. A right triangle has a hypotenuse of length 9. If the probability density function of one
+       side’s length is given by             (
+                                               𝑥
+                                                 ,    2≤𝑥 ≤4
+                                     𝑓 (𝑥) = 6
+                                               0      otherwise.
+      What is the expected value of the length of the other side ?
+
+
+2     Uniform distribution
+A continuous random variable 𝑋 with probability density function
+
+                                          1 ,
+                                         
+                                                         if 𝑎 ≤ 𝑥 ≤ 𝑏
+                                         
+                                         
+                                  𝑓 (𝑥) = 𝑏 − 𝑎
+                                          0
+                                                        elsewhere
+                                         
+is called a uniform random random variable. We also say that 𝑋 is uniformly distributed
+in [𝑎, 𝑏] and denote this by writing 𝑋 ∼ uniform(𝑎, 𝑏) or briefly 𝑋 ∼ 𝑈 (𝑎, 𝑏).
+The mean and variance
+The mean and variance of a uniform random variable is easily computed.
+                           ∫ ∞              ∫ 𝑏          !
+                                                     1           𝑎 +𝑏
+                  𝐸 (𝑋 ) =     𝑥 𝑓 (𝑥) d𝑥 =      𝑥         d𝑥 =
+                            −∞               𝑎     𝑏 −𝑎            2
+                           ∫ ∞                              !
+                                                                   𝑏 3 − 𝑎3
+                                             ∫ 𝑏
+                      2          2                     1
+                 𝐸 (𝑋 ) =      𝑥 𝑓 (𝑥) d𝑥 =       𝑥2          d𝑥 =
+                            −∞                 𝑎     𝑏 −𝑎          3(𝑏 − 𝑎)
+                                (𝑏 − 𝑎)(𝑏 2 + 𝑏𝑎 + 𝑎 2 ) 𝑎 2 + 𝑎𝑏 + 𝑏 2
+                            =                           =
+                                      3(𝑏 − 𝑎)                  3
+
+                                                   6
+
+                             Downloaded from KTUNOTES.LIVE
+                                   2               𝑎 2 + 𝑎𝑏 + 𝑏 2  𝑎 + 𝑏  2
+                                                    2
+                     var(𝑋 ) = 𝐸 (𝑋 ) − [𝐸 (𝑋 )] =               −
+                                                          3           2
+                               (𝑏 − 𝑎) 2
+                             =           .
+                                  12
+
+2.1   Sample problems
+  1. In coherent radio communications, the phase difference between the transmitter and the
+     receiver, denoted by 𝑋 , is modeled as a uniform random variable in [−𝜋, 𝜋]. Find
+
+            a) P(𝑋 ≤ 0)                    b) P(𝑋 ≤ 𝜋/2)                        c) P(𝑋 > 𝜋/2|𝑋 > 0)
+            d) The mean phase difference and the variance.
+
+      Solution. Since 𝑋 ∼ 𝑈 (−𝜋, 𝜋), the PDF of 𝑋 is
+                                          1     1
+                                       
+                                       
+                                              =                     −𝜋 ≤ 𝑥 ≤ 𝜋
+                               𝑓 (𝑥) = 𝜋 − (−𝜋) 2𝜋
+                                       0
+                                                                    otherwise.
+                                      
+      (1)
+                                               ∫ 0                  ∫ 0
+                                                                         1      1
+                                𝑃 (𝑋 ≤ 0) =             𝑓 (𝑥)d𝑥 =          d𝑥 =
+                                                −∞                   −𝜋 2𝜋      2
+      (2)
+                                            ∫ 𝜋/2                   ∫ 𝜋/2
+                                   𝜋                                         1      3
+                             𝑃 (𝑋 ≤ ) =                 𝑓 (𝑥)d𝑥 =              d𝑥 =
+                                   2           −∞                    −𝜋     2𝜋      4
+      (3)
+                                             𝑃 ((𝑋 > 𝜋/2) ∩ (𝑋 > 0))
+                      𝑃 (𝑋 > 𝜋/2|𝑋 > 0) =                            , by eq. (??)
+                                                    𝑃 (𝑋 > 0)
+                                             𝑃 (𝑋 > 𝜋/2) 1 − 𝑃 (𝑋 ≤ 𝜋/2)
+                                           =             =
+                                              𝑃 (𝑋 > 0)      1 − 𝑃 (𝑋 ≤ 0)
+                                             1 − 3/4 1
+                                           =         =
+                                             1 − 1/2 2
+      (4) We have
+                                                 −𝜋 + 𝜋
+                                        𝐸 (𝑋 ) =         =0
+                                                    2
+                                                 [𝜋 − (−𝜋)] 2 𝜋 2
+                                       var(𝑋 ) =             =
+                                                      12       3
+        The mean phase difference is zero with a variance of 𝜋 2 /3.                                  □
+
+  2. Buses arrive at a specified stop at 15 min. intervals starting at 7 a.m. If a passenger arrives
+     at the stop at a random time that is uniformly distributed between 7:00 and 7:30 a.m.,
+     find the probability that he waits
+
+            a) less than 5 minutes for a bus                  b) at least 10 minutes for a bus.
+
+                                                        7
+
+                              Downloaded from KTUNOTES.LIVE
+  Solution. Let 𝑋 denote the length of time (in minutes) between 7:00 a.m and the passenger’s
+  time of arrival. Then 𝑋 ∼ 𝑈 [0, 30]. Hence the PDF of 𝑋 is
+                                           1
+                                          
+                                           ,
+                                                  0 < 𝑋 < 30,
+                                 𝑓 (𝑥) = 30
+                                           0,
+                                          
+                                                   otherwise.
+                                          
+    (i) He waits less than 5 minutes if he arrives between 7:10 a.m. and 7:15 a.m (i.e.
+        10 ≤ 𝑋 ≤ 15) or between 7:25 a.m. and 7:30 a.m. (i.e. 25 ≤ 𝑋 ≤ 30).
+                    Required probability = P(10 ≤ 𝑋 ≤ 15) + P(25 ≤ 𝑋 ≤ 30)
+                                             ∫ 15         ∫ 30
+                                                   1             1
+                                          =          d𝑥 +          d𝑥
+                                               10 30        25 30
+                                              5    5    1
+                                          =      +    = .
+                                             30 30 3
+    (ii) He will wait at least 10 minutes if he arrives between 7:00 a.m. and 7:05 a.m (i.e.
+         0 < 𝑋 ≤ 5) or between 7:15 a.m. and 7:20 a.m. (i.e. 15 < 𝑋 ≤ 20).
+                     Required probability = P(0 < 𝑋 ≤ 5) + P(15 < 𝑋 ≤ 20)
+                                            ∫ 5          ∫ 20
+                                                 1            1
+                                          =         d𝑥 +        d𝑥
+                                              0 30        15 30
+                                             5    5    1
+                                          =    +     = .
+                                            30 30 3
+                                                                                           □
+3. 𝑋 is uniformly distributed with mean 1 and variance 4/3. If 3 independent observations
+   of 𝑋 are made, what is the probability that all of them are negative.     [KTU, 2017]
+  Solution. Suppose 𝑋 ∼ 𝑈 [𝑎, 𝑏]. Then 𝑋 has the PDF
+                                        1
+                                      
+                                      
+                                           ,     𝑎 ≤ 𝑋 ≤ 𝑏,
+                              𝑓 (𝑥) = 𝑏 − 𝑎
+                                       0,
+                                      
+                                                  otherwise.
+                                      
+                                               𝑎 +𝑏
+                   Given     𝐸 (𝑋 ) = 1 =⇒            = 1 =⇒ 𝑎 + 𝑏 = 2
+                                                 2
+                                      4        (𝑏 − 𝑎) 2 4
+                   and var(𝑋 ) = =⇒                       = =⇒ 𝑏 − 𝑎 = 4.
+                                      3           12        3
+  Solving the two equations involving 𝑎 and 𝑏 we have 𝑎 = −1 and 𝑏 = 3. Thus the PDF of
+  𝑋 becomes
+                                           1
+                                          
+                                           ,
+                                                   −1 ≤ 𝑋 ≤ 3
+                                𝑓 (𝑥) = 4
+                                           0,
+                                          
+                                                    otherwise.
+                                          
+  Now suppose we make 3 observations of 𝑋 . Each of these observations can be negative
+  with probability
+                                 ∫ 0               ∫ 0
+                                                        1      1 h i0   1
+                   𝑃 (𝑋 < 0) =         𝑓 (𝑥) d𝑥 =         d𝑥 =    𝑥    = .
+                                   −1               −1 4       4    −1  4
+  Hence the probability that all of them are negative is
+                                         1 1 1          1
+                                           × × = .
+                                         4 4 4 64
+                                                                                     □
+
+                                           8
+
+                        Downloaded from KTUNOTES.LIVE
+2.2      Exercises
+    1. If 𝑋 has a uniform distribution in (−3, 3), find 𝑃 (|𝑋 − 2| < 2)
+    2. A passenger arrives at a bus stop at 10:00 a.m., knowing that the bus will arrive at a
+       random time between 10:00 a.m. and 10:30 a.m. (a) What is the probability that he will
+       have to wait longer than 10 minutes ? (b) If the bus has not arrived until 10:15 a.m., what
+       is the probability that he will have to wait another 10 minutes ?
+    3. A string, 1 meter long, is cut into two pieces at a random point between its ends. What is
+       the probability that the length of one piece is at least twice the length of the other ?
+    4. The actual resistance of 2 ohm resistors manufactured by a company is uniformly dis-
+       tributed between 1.8 and 2.2 ohms. If 5 such resistors are chosen what is the probability
+       that at least 3 of them have actual resistance between 1.9 and 2.1 ohms ?
+
+
+3      Normal distribution
+    A continuous random variable 𝑋 with probability density function
+                                         1    1 𝑥 −𝜇 2
+                                𝑓 (𝑥) = √ 𝑒 − 2 ( 𝜎 ) ,     −∞ < 𝑥 < ∞.
+                                       𝜎 2𝜋
+    where −∞ < 𝜇 < ∞ and 𝜎 > 0, is said to be a Gaussian random variable or normal
+    random variable with parameters 𝜇 and 𝜎. We also say that 𝑋 follows a Normal
+    distribution or Gaussian distribution with parameters 𝜇 and 𝜎and write 𝑋 ∼ 𝑁 (𝜇, 𝜎).
+
+    In particular, a Gaussian random variable with 𝜇 = 0 and 𝜎 = 1 is called the standard
+normal or normalised Gaussian and is denoted by 𝑍 or 𝑁 (0, 1). The PDF of 𝑍 is denoted by
+𝜙 (𝑧) and is given by
+                                        1     1 2
+                               𝜙 (𝑧) = √ 𝑒 − 2 𝑧 ,     −∞ < 𝑧 < ∞.
+                                        2𝜋
+We will see later that the parameters 𝜇 and 𝜎 are respectively the mean and standard deviation
+of the distribution, so that the variance of the distribution is 𝜎 2 .
+    In particular, the standard normal variable 𝑍 has mean 0 and variance 1.
+Mean and variance
+
+                       ∫ ∞                       ∫ ∞
+                                                             1    1 𝑥 −𝜇 2
+         𝐸 (𝑋 − 𝜇) =         (𝑥 − 𝜇) 𝑓 (𝑥)d𝑥 =      (𝑥 − 𝜇) √ 𝑒 − 2 ( 𝜎 ) d𝑥
+                                                           𝜎 2𝜋
+                       ∫−∞∞                     −∞
+                           𝑥 − 𝜇  1 − 1 ( 𝑥 −𝜇 ) 2
+                   =              √ 𝑒 2 𝜎 d𝑥
+                       −∞    𝜎        2𝜋
+                          ∫ ∞
+                       𝜎          − 21 𝑧 2
+                                                               𝑥 −𝜇            
+                   =√          𝑧𝑒          d𝑧,        where 𝑧 =      , 𝜎d𝑧 = d𝑥
+                        2𝜋 −∞                                     𝜎
+                   = 0, since the integrand is odd.
+      Hence 𝐸 (𝑋 ) = 𝜇.
+                                       ∫ ∞                       ∫ ∞
+                                                                                1    1 𝑥 −𝜇 2
+                               2
+          var(𝑋 ) = 𝐸 [(𝑋 − 𝜇) ] =                     2
+                                               (𝑥 − 𝜇) 𝑓 (𝑥)d𝑥 =     (𝑥 − 𝜇) 2 √ 𝑒 − 2 ( 𝜎 ) d𝑥,
+                                           −∞                     −∞          𝜎 2𝜋
+
+                                                       9
+
+                                 Downloaded from KTUNOTES.LIVE
+                     ∫ ∞
+                           𝑥 − 𝜇  2 1 − 1 ( 𝑥 −𝜇 ) 2
+                =𝜎                     √ 𝑒 2 𝜎 d𝑥
+                       −∞     𝜎          2𝜋
+                      2  ∫ ∞
+                   𝜎                 1 2
+                                                                   𝑥 −𝜇                
+                =√            𝑧 2𝑒 − 2 𝑧 d𝑧,         where 𝑧 =              , 𝜎d𝑧 = d𝑥
+                     2𝜋 −∞                                             𝜎
+                      2  ∫ ∞                       2  ∫ ∞
+                   𝜎                 1 2         𝜎                   1 2
+                =√            𝑧 2𝑒 − 2 𝑧 d𝑧, = √            𝑧.𝑧𝑒 − 2 𝑧 d𝑧
+                     2𝜋 −∞                        2𝜋 −∞
+                      2 h                  ∞
+                                                 ∫ ∞                       i
+                   𝜎             −𝑧 2 /2                       −𝑧 2 /2
+                =√       𝑧 · (−𝑒         ) −           1 · (−𝑒         )d𝑧        ( integration by parts)
+                     2𝜋                    −∞     −∞
+                             ∫ ∞                      ∫ ∞
+                        𝜎2           −𝑧 2 /2        2
+                =0+ √              𝑒         d𝑧 = 𝜎         𝜙 (𝑧)d𝑧
+                         2𝜋 −∞                         −∞
+                = 𝜎 2, since 𝜙 (𝑧) is a density function.
+
+Computing probabilities
+                                                   𝑋 −𝜇
+Let 𝑋 ∼ 𝑁 (𝜇, 𝜎). The change of variable 𝑍 =        𝜎 converts 𝑋 to the standard normal variable
+𝑍 ∼ 𝑁 (0, 1).
+                                                 ∫ 𝑏
+                                                            1      1 𝑥 −𝜇 2
+                            P(𝑎 ≤ 𝑋 ≤ 𝑏) =              √       𝑒 − 2 ( 𝜎 ) d𝑥
+                                                 𝑎      2𝜋𝜎
+                                                ∫ ( 𝑏 −𝜇 )
+                                                      𝜎     1    1 2
+                                              =            √ 𝑒 − 2 𝑢 d𝑢
+                                                   𝑎−𝜇
+                                                 ( 𝜎 )      2𝜋
+                                                 𝑎 − 𝜇            𝑏 − 𝜇
+                                              =P           ≤𝑍 ≤
+                                                      𝜎              𝜎
+But, none of the above integrals can be evaluated using elementary methods. However, standard
+normal probabilities have been calculated using numerical methods and extensively tabulated.
+    Thus to evaluate P(𝑎 ≤ 𝑋 ≤ 𝑏), we first express it in terms of standard normal variable 𝑍
+using
+
+
+                                𝑎 − 𝜇       𝑋 − 𝜇 𝑏 − 𝜇    𝑎 − 𝜇      𝑏 − 𝜇
+           P(𝑎 ≤ 𝑋 ≤ 𝑏) = P              ≤        ≤       =P        ≤𝑍 ≤        .
+                                    𝜎          𝜎     𝜎          𝜎          𝜎
+
+   The normal probability can then be computed using standard normal tables.
+Properties of standard normal density
+
+   1. The curve is symmetric with respect to the 𝑦-axis
+
+   2. P(𝑍 ≤ 0) = 0.5 and P(𝑍 ≥ 0) = 0.5
+
+   3. P(−𝑎 ≤ 𝑍 ≤ 0) and P(0 ≤ 𝑍 ≤ 𝑎) are equal
+
+   4. P(𝑍 ≤ 4) and P(𝑍 ≥ 4) are nearly zero.
+
+
+
+
+                                                   10
+
+                            Downloaded from KTUNOTES.LIVE
+3.1   Sample problems
+  1. 𝑋 is a normal random variable with mean -3 and variance 4. Find
+
+        a) P(1 ≤ 𝑋 ≤ 2)                 b) P(𝑋 > −1.5)               c) P(𝑋 < −3)
+        d) P(|𝑋 + 3| < 2)               e) P(|𝑋 + 5| > 1)
+
+      Solution. We have 𝑋 ∼ 𝑁 (𝜇, 𝜎 2 ) with 𝜇 = −3 and 𝜎 2 = 4. 𝑋 can be converted to the
+      standard normal 𝑍 by
+                                            𝑋 −𝜇 𝑋 +3
+                                        𝑍=        =
+                                              𝜎       2
+       (1) First we change to standard normal and then calculate the probability using normal
+           tables.
+                                                                      f (z)
+              P(1 ≤ 𝑋 ≤ 2)
+                                           !                       0.5
+                   1+3 𝑋 +3 2+3
+                =P    ≤    ≤
+                    2    2   2
+                = P(2 ≤ 𝑍 ≤ 2.5)
+                                                                                            z
+                = P(0 ≤ 𝑍 ≤ 2.5) − P(0 ≤ 𝑍 ≤ 2)                          0      2 2.5
+                = 0.4938 − 0.4772, from table
+                = 0.0166
+             The probability P(2 ≤ 𝑍 ≤ 2.5) is the shaded area in the adjoining figure.
+       (2)
+                                                                      f (z)
+
+               P(𝑋 > −1.5)                                         0.5
+                                           !                                  area=0.2266
+                       𝑋 + 3 −1.5 + 3
+                    =P      >
+                         2      2
+                   = P(𝑍 > 0.75)                                                            z
+                                                                         0.75
+                   = 0.5 − P(0 ≤ 𝑍 ≤ 0.75)
+                   = 0.5 − 0.2734, from table
+                   = 0.2266
+                                             !
+                               𝑋 + 3 −3 + 3
+       (3)     P(𝑋 < −3) = P        <          = P(𝑍 < 0) = 0.5
+                                 2       2
+
+       (4)
+
+
+
+
+                                               11
+
+                             Downloaded from KTUNOTES.LIVE
+                                                                  f (z)
+                                                  area=0.3413             area=0.3413
+        P(|𝑋 + 3| < 2)
+                  = P(−2 < 𝑋 + 3 < 2)
+                  = P(−1 ≤ 𝑍 ≤ 1)
+                  = 2 × P(0 ≤ 𝑍 ≤ 1)                                                    z
+                  = 2 × 0.3413, from table                   −1 0         1
+                  = 0.6826
+    (5) We note that the ‘events’ |𝑋 + 5| > 1 and |𝑋 + 5| ≤ 1 are complementary so that
+        𝑃 (|𝑋 + 5| > 1) = 1 − 𝑃 (|𝑋 + 5| ≤ 1). Hence
+                                                                   f (z)
+            P(|𝑋 + 5| > 1)
+                                                    area=0.2417            area=0.2417
+               = 1 − P(|𝑋 + 5| ≤ 1)
+               = 1 − P(−1 ≤ 𝑋 + 5 ≤ 1)
+               = 1 − P(−6 ≤ 𝑋 ≤ −4)
+               = 1 − P(−1.5 ≤ 𝑍 ≤ −0.5)                                                     z
+               = 1 − P(0.5 ≤ 𝑍 ≤ 1.5)                       −1.5 −0.5 0.5 1.5
+
+               = 1 − [0.4332 − 0.1915]
+               = 1 − 0.2417
+               = 0.7583
+
+                                                                                                 □
+
+2. The marks obtained by a batch of students in a certain subject are normally distributed.
+   10% of students got less than 45 marks while 5% got more than 75. Find the percentage of
+   students with score between 45 and 60.
+
+  Solution. Let 𝑋 denote the marks obtained by a student and assume that 𝑋 has mean 𝜇
+  and variance 𝜎 2 . We first determine the value of 𝜇 and 𝜎 from the given information.
+  Given P(𝑋 < 45) = 0.10 and P(𝑋 > 75) = 0.05
+                                           𝑋 −𝜇
+  In terms of standard normal variable 𝑍 =       , this can be written as
+                                             𝜎
+                                                   45 − 𝜇 
+                     P(𝑋 < 45) = 0.10 =⇒ P 𝑍 <                = 0.10
+                                                       𝜎
+                                                   75 − 𝜇 
+                     P(𝑋 > 75) = 0.05 =⇒ P 𝑍 >                = 0.05
+                                                       𝜎
+                    That is, P(𝑍 < 𝑎) = 0.10 and P(𝑍 > 𝑏) = 0.05                                (A)
+                                         45 − 𝜇              75 − 𝜇
+                             where 𝑎 =          and 𝑏 =             .                           (B)
+                                           𝜎                   𝜎
+  From the properties of standard normal we know that 𝑃 (𝑍 ≤ 0) = 0.5 and 𝑃 (𝑍 ≥ 0) = 0.5.
+  Thus both the probabilities in eq. (A) are tail probabilities and hence we must have 𝑎 < 0
+  and 𝑏 > 0 and are as marked in figure below.
+
+
+
+
+                                          12
+
+                       Downloaded from KTUNOTES.LIVE
+                                             f (z)
+
+
+
+
+                          area = 0.10                      area = 0.05
+                                         0.40       0.45
+                                                                         z
+                                     a          0            b
+  The ordinates at 𝑎 and 𝑏 divide the area under the standard normal curve into four parts
+  as shown in the figure above. From normal tables we can immediately read off the values
+  of 𝑎 and 𝑏 as 𝑎 = −1.28 and 𝑏 = 1.65. From eq. (B), this gives
+                                     45 − 𝜇
+                                             = −1.28
+                                        𝜎
+                                     75 − 𝜇
+                                             = 1.65.
+                                        𝜎
+                          Rewritting them, we have
+                                  𝜇 − 1.28 𝜎 = 45
+                                  𝜇 + 1.65 𝜎 = 75.
+            Solving these equations we get
+                                           𝜇 = 58.10 and 𝜎 = 10.24.
+  Now that we have the mean and standard deviation of 𝑋 we can calculate any desired
+  probability by converting 𝑋 to standard normal using the transformation
+                                         𝑋 − 𝜇 𝑋 − 58.10
+                                  𝑍=          =
+                                           𝜎     10.24
+  Hence, the proportion of students with score between 45 and 60 is,
+                                      45 − 58.10       60 − 58.10 
+                 P(45 < 𝑋 < 60) = P               <𝑍 <
+                                         10.24             10.24
+                                 = P(−1.28 < 𝑍 < 0.19)
+                                 = P(−1.28 < 𝑍 < 0) + P(0 < 𝑍 < 0.19)
+                                 = P(0 < 𝑍 < 1.28) + P(0 < 𝑍 < 0.19)
+                                 = 0.3997 + 0.0753 (from tables)
+                                 = 0.475      (47.5%).
+                                                                                        □
+3. The weekly wages of 1000 workmen are normally distributed about a mean of Rs. 500
+   with a standard deviation of 50. Estimate the number of workers whose weekly wages
+   will be (i) between Rs.400 and Rs. 600. (ii) less than Rs. 400 (iii) more than Rs. 600.
+
+  Solution. Let 𝑋 represents the weekly wage of a worker. Give that 𝑋 ∼ 𝑁 (𝜇, 𝜎 2 ) with
+  𝑛 = 1000, 𝜇 = 500, 𝜎 = 50. Then
+                                         𝑋 − 𝜇 𝑋 − 500
+                                   𝑍=         =
+                                           𝜎     50
+
+                                           13
+
+                       Downloaded from KTUNOTES.LIVE
+  is the standard normal variable.
+
+    (i) We first find the probability that the wage of a worker is between Rs. 400 and 600.
+                                                                               !
+                                             400 − 500 𝑋 − 500 600 − 500
+                    𝑃 (400 ≤ 𝑋 ≤ 600) = 𝑃              ≤           ≤
+                                                50          50          50
+                                        = 𝑃 (−2 ≤ 𝑍 ≤ 2)
+                                        = 𝑃 (−2 ≤ 𝑍 ≤ 0) + 𝑃 (0 ≤ 𝑍 ≤ 2)
+                                        = 2 × 𝑃 (0 ≤ 𝑍 ≤ 2) = 2 × 0.4772
+                                        = 0.9544
+
+        Hence the number of workers with weekly wages between Rs. 400 and Rs. 600 is
+
+                     1000 × 𝑃 (400 ≤ 𝑋 ≤ 600) = 1000 × 0.9544 = 954.4 ≈ 955.
+
+    (ii) The probability that the wages of a worker is less than Rs. 400 is
+                                                                  !
+                                            𝑋 − 500 400 − 500
+                          𝑃 (𝑋 ≤ 400) = 𝑃           ≤
+                                              50            50
+                                       = 𝑃 (𝑍 ≤ −2) = 0.5 − 𝑃 (0 ≤ 𝑍 ≤ 2)
+                                       = 0.5 − 0.4772
+                                       = 0.0228
+
+        Hence the number of workers with weekly wages less than Rs. 400 is
+
+                         1000 × 𝑃 (𝑋 ≤ 400) = 1000 × 0.0228 = 22.8 ≈ 23.
+
+   (iii) We have
+                                                                      !
+                                          𝑋 − 500 600 − 500
+                          𝑃 (𝑋 ≥ 600) = 𝑃        ≥
+                                            50       50
+                                        = 𝑃 (𝑍 ≥ 2) = 0.5 − 𝑃 (0 ≤ 𝑍 ≤ 2)
+                                        = 0.5 − 0.4772
+                                        = 0.0228
+
+        The number of workers with weekly wages more than Rs. 600 is
+
+                         1000 × 𝑃 (𝑋 ≥ 600) = 1000 × 0.0228 = 22.8 ≈ 23.
+
+                                                                                         □
+
+4. The density function of a continuous random variable 𝑋 is
+                                              1   2
+                                 𝑓 (𝑥) = 𝑘𝑒 − 24 (𝑥 −6𝑥+4) , 𝑥 ∈ R,
+
+  where 𝑘 is a constant. Find the value of 𝑘, 𝐸 (𝑋 ) and var(𝑋 ).
+
+  Solution. Usually we integrate the PDF to find the normalisation constant, but that does
+  not work here since 𝑓 (𝑥) cannot be integrated using elementary methods.
+
+                                            14
+
+                        Downloaded from KTUNOTES.LIVE
+      However, the given function is the exponential of a quadratic polynomial and if it is a
+      density function, it must be a normal density function. To see this, write the quadratic
+      power in terms of a perfect square.
+
+                              Write 𝑥 2 − 6𝑥 + 4 = (𝑥 − 3) 2 − 5 so that
+                                  1                  1             5
+                               − (𝑥 2 − 6𝑥 + 4) = − (𝑥 − 3) 2 +
+                                 24                  24           24
+                                                     1 𝑥 − 3 2 5
+                                                 =− √           +
+                                                     2    12      24
+                          5    − 1 ( 𝑥√−3 ) 2
+      Hence 𝑓 (𝑥) = (𝑘𝑒 24 )𝑒 2 12 , which is in the form of the PDF of a normal random
+      variable. Suppose 𝑋 ∼ 𝑁 (𝜇, 𝜎). Then
+                                                      5   − 1 ( 𝑥√−3 ) 2      1   1 𝑥 −𝜇 2
+                                𝑓 (𝑥) = (𝑘𝑒 24 )𝑒 2               12       = √ 𝑒− 2 ( 𝜎 )
+                                                                            𝜎 2𝜋
+                                        √
+      Thus 𝜇 = 𝐸 (𝑋 ) = 3, 𝜎 = var(𝑋 ) = 12                    and
+                                                                                   5
+                                                 5      1         𝑒 − 24
+                                         𝑘𝑒     24   = √   =⇒ 𝑘 = √      .
+                                                      𝜎 2𝜋          24𝜋
+                                                                                                □
+
+3.2   Exercises
+  1. 𝑋 is a normal random variable with mean 50 and standard deviation 10. Find 𝑎 and 𝑏
+     such that 𝑃 (𝑋 < 𝑎) = 0.10 and 𝑃 (𝑋 > 𝑏) = 0.05.
+
+  2. The marks obtained by a batch of students in Mathematics is normally distributed with
+     mean 65 and standard deviation 5. (i) What is the probability that the score of a student
+     is above 70 ? (ii) If 3 students are selected at random what is the probability that at least
+     one of them would have scored above 70 ?
+
+  3. Assuming that the diameters of 1000 brass plugs taken from a machine form a normal
+     distribution with mean 0.7515 cm and SD 0.0020 cm. How many of the plugs are likely to
+     be rejected if the approved diameter is 0.752 ± 0.004 cm ?
+
+  4. In a normal distribution, 31% of the items are under 45 and 8% are over 64. Find the mean
+     and standard deviation of the distribution.
+
+  5. The breaking strength of a certain kind of rope (in kg.) is normally distributed with mean
+     45 kg and standard deviation 1.8 kg. The rope is labeled grade A if its breaking strength
+     is more than 43 kg and grade B otherwise. The manufacturer of the rope will get a profit
+     of Rs. 1000 for each coil of grade A rope and of Rs. 400 per coil of grade B rope. Find the
+     expected profit per coil.
+
+  6. The life length of a certain brand A of an electronic device is normally distributed with
+     mean 40 and standard deviation 3, while that of another brand 𝐵 is normally distributed
+     with mean 45 and standard deviation 6. Which of the two brands should be preferred for
+     a continuous use of (i) 45 hours (ii) 55 hours ?
+
+
+                                                           15
+
+                              Downloaded from KTUNOTES.LIVE
+4     Exponential distribution
+
+    A continuous random variable 𝑋 with probability density function
+                                      (
+                                        𝜆𝑒 −𝜆𝑥   𝑥≥0
+                              𝑓 (𝑥) =
+                                        0        otherwise.
+
+    where 𝜆 > 0 is called an Exponential random variable. We also say that 𝑋 follows an
+    Exponential distribution with parameter 𝜆 and write 𝑋 ∼ exp(𝜆).
+
+    The distribution function for 𝑥 > 0 is obtained as follows
+                                                    ∫ 𝑥            ∫ 𝑥
+                               𝐹 (𝑥) = P(𝑋 ≤ 𝑥) =        𝑓 (𝑡)d𝑡 =     𝜆𝑒 −𝜆𝑡 d𝑡
+                                                              −∞               0
+                                                  −𝜆𝑥
+                                        = 1−𝑒           .
+                                            −𝜆𝑥
+                  Hence P(𝑋 > 𝑥) = 𝑒
+
+Mean and variance
+
+                                ∫ ∞                 ∫ ∞
+                     𝐸 (𝑋 ) =         𝑥 𝑓 (𝑥)d𝑥 =           𝑥 · 𝜆𝑒 −𝜆𝑥 d𝑥
+                                −∞                      0
+                               h
+                                        −𝜆𝑥      𝑒 −𝜆𝑥 i ∞ 1
+                             = 𝑥 · (−𝑒 ) − 1 ·              =
+                               ∫ ∞              ∫ ∞𝜆 0         𝜆
+                    𝐸 (𝑋 2 ) =      𝑥 𝑓 (𝑥)d𝑥 =      𝑥 2 · 𝜆𝑒 −𝜆𝑥 d𝑥
+                                −∞                  0
+                             h                       𝑒 −𝜆𝑥         𝑒 −𝜆𝑥  i ∞   2
+                           = 𝑥 2 · (−𝑒 −𝜆𝑥 ) − 2𝑥 ·        +2· − 2             = 2
+                                                       𝜆            𝜆        0  𝜆
+                                                        2    1 2     1
+                   var(𝑋 ) = [𝐸 (𝑋 2 )] − [𝐸 (𝑋 )] 2 = 2 −         = 2
+                                                        𝜆     𝜆       𝜆
+memoryless property
+
+    Let 𝑋 be a an exponential random variable with parameter 𝜆. Then
+
+                           P(𝑋 > 𝑠 + 𝑡 |𝑋 > 𝑠) = P(𝑋 > 𝑡),              𝑠, 𝑡 ≥ 0.
+
+Proof: Using the formula for conditional probability,
+                                                    P({𝑋 > 𝑠 + 𝑡 } ∩ {𝑋 > 𝑠})
+                         P(𝑋 > 𝑠 + 𝑡 |𝑋 > 𝑠) =
+                                                           P(𝑋 > 𝑠)
+                                                    P(𝑋 > 𝑠 + 𝑡) 𝑒 −𝜆(𝑠+𝑡)
+                                                  =               = −𝜆𝑠 = 𝑒 −𝜆𝑡
+                                                      P(𝑋 > 𝑠)        𝑒
+                                                  = P(𝑋 > 𝑡)        □
+
+Thus, an electrical or mechanical device whose lifetime we model as an exponential variable
+therefore stays as good as new until it suddenly breaks, i.e. we assume that there’s no aging
+process.
+
+                                                    16
+
+                            Downloaded from KTUNOTES.LIVE
+4.1   Sample problems
+  1. Suppose a new machine is put into operation at time zero. Its lifetime is an exponential
+     random variable with mean life 10 hours.
+       (a) What is the probability that the machine will work continuously for one day ?
+       (b) Suppose the machine has not failed by the end of the first day, what is the probability
+           that it will work for the whole of the next day ?
+                                                                                  1     1
+      Solution. Let 𝑋 denote the life of the machine. Then 𝑋 ∼ exp(𝜆) with 𝜆 = 𝐸 (𝑋 ) = 12 .
+
+        (i) The machine will work continuously for one day if its life is more than 24 hours.
+            Now,
+                                      P(𝑋 > 24) = 𝑒 −𝜆·24 = 𝑒 −2
+       (ii) Given that the machine has completed one day (𝑋 > 24), we require the conditional
+            probability that it will work for the whole of next day. This is given by
+                                                      P({𝑋 > 48} ∩ {𝑋 > 24})
+                              P(𝑋 > 48|𝑋 > 24) =
+                                                               P(𝑋 > 24)
+                                                      P(𝑋 > 48) 𝑒 −𝜆·48
+                                                    =                =
+                                                      P(𝑋 > 24) 𝑒 −𝜆·24
+                                                    = 𝑒 −𝜆·24 = 𝑒 −2
+
+                                                                                                □
+  2. The lifetime (in years) of an electronic component is an exponential random variable
+     with mean 1 year. Find the lifetime 𝐿 which a typical component is 60% certain to exceed.
+
+      Solution. Let 𝑋 ∼ exp(𝜆) denote the lifetime (in years) of the component with 𝐸 (𝑋 ) = 1.
+                  1
+      Then 𝜆 = 𝐸 (𝑋 ) = 1 and
+
+                                                                  1
+                               Given 𝐸 (𝑋 ) = 1 =⇒ 𝜆 =                = 1.
+                                                               𝐸 (𝑋 )
+                                   Hence     𝑓 (𝑥) = 𝑒 −𝑥 ,   𝑥 ≥ 0.
+
+      We require 𝐿 such that P(𝑋 > 𝐿) = 0.60. By eq. (??), P(𝑋 > 𝐿) = 𝑒 −𝜆𝐿 = 𝑒 −𝐿 . Thus,
+
+                                𝑒 −𝐿 = 0.60 =⇒ 𝐿 = − ln(0.6) = 0.51
+
+                                                                                                □
+  3. The number of miles that a particular car can run before its battery wears out is expo-
+     nentially distributed with an average of 10,000 miles. The owner of the car needs to take
+     a 5000-mile trip. He wants to know the probability 𝑝 that he will be able to complete the
+     trip without having to replace the car battery. Find 𝑝 if he starts the journey (i) with a
+     fresh battery, (ii) with a battery that has already covered 2000 miles.
+
+      Solution. Let 𝑋 denote the life of the battery in units of the number of miles that the car
+                                              1       1
+      will run. Then 𝑋 ∼ exp(𝜆) with 𝜆 = 𝐸 (𝑋   ) = 10000 . Then
+
+        (i) With a fresh battery he will complete the trip if 𝑋 > 5000. Hence
+
+                                𝑝 = P(𝑋 > 5000) = 𝑒 −𝜆·5000 = 𝑒 −1/2 = 0.61
+
+                                               17
+
+                           Downloaded from KTUNOTES.LIVE
+      (ii) With a battery that has already covered 2000 miles, he will complete the trip if
+           𝑋 > 7000. Thus we require
+
+                              𝑝 = P(𝑋 > 7000|𝑋 > 2000)
+                                = P(𝑋 > 5000) by memoryless property
+                                = 0.61 by (i).
+
+                                                                                                □
+
+4.2   Exercises
+  1. If 𝑋 follows an exponential distribution with P(𝑋 ≤ 1) = P(𝑋 > 1), find the mean and
+     variance.
+
+  2. Commonly, car cooling systems are controlled by electrically driven fans. Assuming that
+     the lifetime 𝑇 in hours of a particular make of fan can be modeled by an exponential
+     distribution with 𝜆 = 0.0003. Find the proportion of fans which will give at least 10000
+     hours service. If the fan is redesigned so that its lifetime may be modeled by an exponential
+     distribution with 𝜆 = 0.00035, would you expect more fans or less to give at least 10000
+     hours service?
+
+  3. In a city, the daily consumption of milk in excess of 20,000 gallons is approximately
+     exponentially distributed with mean 3000 gallons. The city has a daily stock of 35,000
+     gallons. What is the probability that out of 2 days selected at random, the stock is
+     insufficient for both the days.
+
+  4. There are, on the average, 2 hits per minute on a specific web page. Assume that the
+     waiting time until the first hit is a random variable following an exponential distribution.
+      (a) What is the probability that we have to wait at most 40 seconds to observe the first
+          hit?
+      (b) How long do we have to wait at most, to observe a first hit with a probability of 0.9?
+
+  5. On a particular highway, the distance between major cracks is found to follow an expo-
+     nential distribution with an average of 5 miles.
+      (a) What is the probability that there are no cracks in a 10 mile stretch of the highway.
+      (b) If no cracks were found on a 10 mile stretch of the highway, what is the probability
+          that there would be no cracks on the next 10 mile stretch of the highway either.
+      (c) What is the probability that no cracks would be found on both of two separate 5
+          mile stretches of the highway.
+
+
+
+
+                                               18
+
+                           Downloaded from KTUNOTES.LIVE
+                      2024 SCHEME
+
+
+
+KTUNOTES.LIVESCAN THE QR CODES
+join our WhatsApp group                   get into our website
+
+
+
+
+ For WhatsApp group                   website for more materials
+
+             CLICK THE LOGO TO JOIN
+
+                OUR TELEGRAM CHANNEL
+                for notes and discussion and updates
+
+
+                 OUR WHATSAPP GROUP
+                 for note updates and notifications
+
+
+                 OUR WEBSITE
+                 get in and download all 2024 materials
+

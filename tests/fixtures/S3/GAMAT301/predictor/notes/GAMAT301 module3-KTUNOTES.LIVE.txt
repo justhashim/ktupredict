@@ -1,0 +1,835 @@
+                      2024 SCHEME
+
+
+
+KTUNOTES.LIVESCAN THE QR CODES
+join our WhatsApp group                   get into our website
+
+
+
+
+ For WhatsApp group                   website for more materials
+
+             CLICK THE LOGO TO JOIN
+
+                OUR TELEGRAM CHANNEL
+                for notes and discussion and updates
+
+
+                 OUR WHATSAPP GROUP
+                 for note updates and notifications
+
+
+                 OUR WEBSITE
+                 get in and download all 2024 materials
+1     Limit theorems
+    Theorem 1.1. Suppose 𝑋 is a non-negative random variable. Then, for any 𝑎 > 0,
+
+                                        𝐸 (𝑋 )
+                          𝑃 (𝑋 ≥ 𝑎) ≤            (Markov Inequality)                        (1)
+                                          𝑎
+
+Proof. We prove the result for a continuous random variable 𝑋 with PDF 𝑓𝑋 . Since 𝑥 ≥ 0,
+                ∫ ∞               ∫ 𝑎              ∫ ∞
+       𝐸 (𝑋 ) =     𝑥 𝑓𝑋 (𝑥)d𝑥 =      𝑥 𝑓𝑋 (𝑥)d𝑥 +     𝑥 𝑓𝑋 (𝑥)d𝑥
+                 0                 0                𝑎
+                ∫ ∞                                               ∫ 𝑎
+              ≥     𝑥 𝑓𝑋 (𝑥)d𝑥 (𝑥 and 𝑓𝑋 (𝑥) being non-negative,      𝑥 𝑓𝑋 (𝑥)d𝑥 ≥ 0)
+                 𝑎                                                 0
+                  ∫ ∞
+              ≥𝑎       𝑓𝑋 (𝑥)d𝑥 = 𝑎𝑃 (𝑋 ≥ 𝑎)
+                   𝑎
+
+Dividing by 𝑎, the result follows.                                                                □
+
+    Theorem 1.2. Let 𝑋 be a random variable with mean 𝜇 and variance 𝜎 2 . Then, for any
+    𝑎 > 0,
+                                      𝜎2
+                     𝑃 (|𝑋 − 𝜇| ≥ 𝑎) ≤ 2 (Chebyshev Inequality)                       (2)
+                                      𝑎
+
+Proof. Apply Markov’s inequality to the non-negative variable (𝑋 − 𝜇) 2 with threshold 𝑎 2 :
+                                                              𝐸 [(𝑋 − 𝜇) 2 ] 𝜎 2
+                   𝑃 (|𝑋 − 𝜇| ≥ 𝑎) = 𝑃 ((𝑋 − 𝜇) 2 ≥ 𝑎 2 ) ≤                 = 2
+                                                                   𝑎2        𝑎
+                                                                                                  □
+
+    Theorem 1.3 (Strong Law of Large Numbers). Let 𝑋 1, 𝑋 2, 𝑋 3, . . . be a sequence of
+    independent and identically distributed (i.i.d.) random variables with finite expected
+    value 𝜇 = 𝐸 [𝑋𝑖 ]. Then
+                                       𝑋 1 + 𝑋 2 + · · · + 𝑋𝑛
+                                 𝑋¯𝑛 =                        →𝜇
+                                                 𝑛
+    with probability 1. That is,
+                                      𝑃 lim 𝑋¯𝑛 = 𝜇 = 1
+                                                        
+                                          𝑛→∞
+
+
+   The Strong Law of Large Numbers also supports the relative frequency interpretation of
+probability. Suppose a random experiment is repeated 𝑛 times, and let
+                              (
+                                1 if event 𝐸 occurs on the 𝑖th trial
+                         𝑋𝑖 =
+                                0 otherwise
+   Then 𝜇 = 𝐸 [𝑋𝑖 ] = 1 · 𝑃 (𝐸) + 0 · 𝑃 (𝐸𝐶 ) = 𝑃 (𝐸), so the expected value of each 𝑋𝑖 equals the
+probability of 𝐸.
+   By the Strong Law of Large Numbers, with probability 1,
+
+                                   1 ∑︁
+                                      𝑛
+                              ¯
+                              𝑋𝑛 =       𝑋𝑖 → 𝑃 (𝐸)      as 𝑛 → ∞
+                                   𝑛 𝑖=1
+
+                                                 1
+
+                            Downloaded from KTUNOTES.LIVE
+Here, 𝑋¯𝑛 represents the relative frequency of event 𝐸 over 𝑛 trials. Thus, as the number of trials
+grows, the relative frequency almost surely converges to the true probability, justifying the
+interpretation of probability as the long-run frequency of occurrence.
+
+   Theorem 1.4 (Central Limit Theorem). Let 𝑋 1, 𝑋 2, . . . , 𝑋𝑛 be IID random variables
+   with mean 𝜇 and variance 𝜎 2 . Define:
+
+                                    𝑆 𝑛 = 𝑋 1 + 𝑋 2 + · · · + 𝑋𝑛 ,
+
+                                    𝑋¯ = ,
+                                          𝑆𝑛
+                                          𝑛
+                                          𝑆𝑛 − 𝑛𝜇 𝑋¯ − 𝜇
+                                    𝑍𝑛 =      √ = √ .
+                                            𝜎 𝑛         𝜎/ 𝑛
+
+   Let 𝐹𝑛 (𝑥) be the cumulative distribution function (CDF) of 𝑍𝑛 . Then
+
+                                        lim 𝐹𝑛 (𝑥) = Φ(𝑥),
+                                       𝑛→∞
+
+   where Φ(𝑥) is the CDF of the standard normal distribution.
+
+    The CLT holds whether the 𝑋𝑖 are discrete or continuous. Although the result requires
+𝑛 → ∞, the approximation is often accurate even for moderate values of 𝑛. In practice, for
+large fixed 𝑛, we approximate 𝑍𝑛 as standard normal:
+
+   1. 𝑆𝑛√∼ 𝑁 (𝑛𝜇, 𝑛𝜎 2 ): the sum is approximately normal with mean 𝑛𝜇 and standard deviation
+      𝜎 𝑛
+
+   2. 𝑋¯ ∼ 𝑁 (𝜇, 𝜎 2 /𝑛):
+                     √ the sample mean is approximately normal with mean 𝜇 and standard
+      deviation 𝜎/ 𝑛
+
+1.1    Sample problems
+   1. Scores 𝑀 on a 500-point exam range from 0 to 500. Give an upper bound on the fraction
+      of students who score at least 400 if the class average is (i) 200 (ii) 100.
+
+      Solution. 𝑀 is a non-negative random variable with unknown distribution and 𝐸 [𝑀]
+      known. So we can use Markov inequality,
+
+                                                           𝐸 [𝑀]
+                                          𝑃 (𝑀 ≥ 𝑎) ≤
+                                                              𝑎
+      with 𝑎 = 400 to find the upper bound.
+      (i) when 𝐸 [𝑀] = 200,
+                                                           200 1
+                                        𝑃 (𝑀 ≥ 400) ≤         =
+                                                           400 2
+      (ii) when 𝐸 [𝑀] = 100,
+                                                           100 1
+                                        𝑃 (𝑀 ≥ 400) ≤         =
+                                                           400 4
+                                                                                                 □
+
+
+
+                                                  2
+
+                            Downloaded from KTUNOTES.LIVE
+2. A random variable 𝑋 following an unknown probability distribution has mean 𝜇 = 12
+   and variance 𝜎 2 = 9. Estimate 𝑃 [6 < 𝑋 < 18].
+
+  Solution. Since the probability distribution of 𝑋 is unknown, we cannot calculate 𝑃 [6 <
+  𝑋 < 18] exactly, but a lower bound can be estimated using Chebyshev inequality.
+   By Chebyshev inequality,
+                                                         𝜎2
+                                     𝑃 (|𝑋 − 𝜇| < 𝑎) ≥ 1 −            or
+                                                         𝑎2
+                                                         𝜎2
+                              𝑃 (𝜇 − 𝑎 < 𝑋 < 𝜇 + 𝑎) ≥ 1 − 2
+                                                         𝑎
+   Letting 𝜇 = 12, 𝑎 = 6 and 𝜎 2 = 9 in the above, we get
+                                          9   27 3                   3
+                𝑃 (6 < 𝑋 < 18) ≥ 1 −        =   = =⇒ 𝑃 (6 < 𝑋 < 18) ≥ .
+                                          36 36 4                    4
+                                                                                             □
+3. A university is analyzing the heights of its students. The average height is 50 cm (measured
+   on a scaled model), with a standard deviation of 5 cm. The administration wants to estimate
+   an upper bound on the proportion of students whose heights differ from the average by
+   10 cm or more. Use Chebyshev’s inequality to provide the estimate.
+
+   Solution. Let 𝑋 denote the height of a student. Then we want to calculate
+                                          𝑃 (|𝑋 − 𝜇| ≥ 10)
+   By Chebyshev inequality,
+                                                          𝜎2
+                                      𝑃 (|𝑋 − 𝜇| ≥ 𝑎) ≤
+                                                          𝑎2
+   Hence setting 𝑎 = 10, and using 𝜎 = 5 we have
+                                                         52   1
+                                   𝑃 (|𝑋 − 𝜇| ≥ 10) ≤       =
+                                                         102 4
+   Hence 14 is the required upper bound.                                                     □
+                                                            √ √                            3𝜎
+4. If the random variable 𝑋 is uniformly distributed over (− 3, 3), Compute 𝑃 |𝑋 −𝜇| ≥ 2
+                                                                                              
+   and compare the result with the upper bound obtained by Chebyshev inequality.
+
+   Solution. For a random variable uniformly distributed in (𝑎, 𝑏), we have
+                                   𝑎 +𝑏                               (𝑏 − 𝑎) 2
+                       Mean, 𝜇 =            and     variance, 𝜎 2 =
+                                     2                                   12
+                     √ √
+   Hence for 𝑋 ∼ 𝑈 (− 3, 3), we have
+                       √ √                                         √      √
+                     − 3+ 3                                     2 ( 3 − (− 3)) 2
+           Mean, 𝜇 =           = 0 and              variance, 𝜎 =                =1
+                         2                                             12
+  The probability density function of 𝑋 is
+                                      (
+                                            1
+                                                     √     √
+                                            √  ,    − 3<𝑋 < 3
+                                𝑓 (𝑥) =    2 3
+                                           0,       otherwise
+
+                                                3
+
+                         Downloaded from KTUNOTES.LIVE
+  Hence, using 𝜇 = 0 and 𝜎 = 1, we have
+                     𝑃 |𝑋 − 𝜇| ≥ 3𝜎2 = 𝑃 (|𝑋 | ≥ 32 ) = 1 − 𝑃 (|𝑋 | < 32 )
+                                    
+
+  Now,
+                                                ∫ 3                   √
+                                                    2
+                             𝑃 (|𝑋 | < 32 ) =            1
+                                                         √  𝑑𝑥 = √3 = 23
+                                                        2 3      2 3
+                                                 − 32
+  Hence it follows that                             √
+                              𝑃 |𝑋 − 𝜇| ≥ 3𝜎2 = 1 − 23 = 0.1340
+                                             
+
+  On the other hand, by Chebyshev’s inequality,
+                                𝜎2                 3𝜎       𝜎2      4
+                                                                   = = 0.4444
+                                                      
+            𝑃 (|𝑋 − 𝜇| ≥ 𝑎) ≤     2
+                                    =⇒ 𝑃 |𝑋 − 𝜇| ≥  2   ≤        2
+                                𝑎                         (3𝜎/2)    9
+  Hence we see that the upper bound given by Chebyshev inequality is valid, but much
+  higher than the actual value.                                                    □
+5. The weight of packets of a certain brand of flour may be considered a random variable
+   with mean 1200 grams and standard deviation 250 grams. Find the probability, using the
+   Central Limit Theorem, that the average weight of 60 such packets exceeds 1250 grams.
+
+  Solution. Let 𝑋𝑖 represent weight
+                               √︁ of the 𝑖-th packet. Given that its mean 𝜇 = 𝐸 [𝑋𝑖 ] = 1200
+  and standard deviation 𝜎 = var(𝑋𝑖 ) = 250.
+  Let 𝑋¯ denote the average weight of 60 packets. By central limit theorem, 𝑋¯ approximately
+                                                        𝜎
+  follows a normal distribution with mean 𝜇 and SD √ . Hence
+                                                         𝑛
+                                          𝑋¯ − 𝜇 𝑋¯ − 1200
+                                     𝑍=      √ =      √
+                                          𝜎/ 𝑛   250/ 60
+  follows a standard normal distribution.
+  Probability that average exceeds 1250 grams can be calculated as
+                                     ¯ − 1200 1250 − 1200
+                                                             !
+                  𝑃 (𝑋¯ > 1250) = 𝑃
+                                    𝑋
+                                          √ >         √
+                                     250/ 60      250/ 60
+                                                    !
+                                          50 × (60)
+                                               √︁
+                                =𝑃 𝑍 >
+                                              250
+                                 = 𝑃 (𝑍 > 1.549)
+                                 = 0.5 − 𝑃 (0 < 𝑍 < 1.549)
+                                 = 0.0606. (From standard normal tables)
+                                                                                          □
+6. A factory performs quality checks on items. For each item inspected, the company earns
+   Rs. 3 if the item passes inspection (probability 4/6) and loses Rs. 3 otherwise. After
+   inspecting 25 items, estimate (using the Central Limit Theorem) the probability that the
+   company’s net profit exceeds Rs. 25.
+
+  Solution. Let 𝑋𝑖 denote his earnings from checking the 𝑖-th item. Then each 𝑋𝑖 has the
+  distribution
+
+                                                4
+
+                        Downloaded from KTUNOTES.LIVE
+                                                       𝑥:   3   −3
+                                                            2    1
+                                           𝑝 (𝑋𝑖 = 𝑥):      3    3
+
+
+      The mean 𝜇 and variance 𝜎 2 of each 𝑋𝑖 can be computed thus;
+                                                 2              1
+                               𝐸 (𝑋𝑖 ) = 𝜇 = 3 ×     + (−3) × = 1.
+                                                 3              3
+                                        2     2    2         2     1
+                                   𝐸 (𝑋𝑖 ) = 3 × + (−3) × = 9.
+                                                   3               3
+                            var(𝑋𝑖 ) = 𝜎 2 = 𝐸 (𝑋𝑖2 ) − [𝐸 (𝑋𝑖 )] 2 = 9 − 12 = 8.
+
+      Thus, 𝑋𝑖 , 𝑖 = 1, 2, . . . 25 are a sequence of IID random variables. The total earnings in 25
+      trials is given by
+                                           𝑆 = 𝑋 1 + 𝑋 2 + 𝑋 3 + .... + 𝑋 25.
+      By central limit theorem 𝑆 will have approximately
+                                               √   √ √ a normal
+                                                           √    distribution with mean
+      𝑛𝜇 = 25 × 1 = 25 and standard deviation 𝜎 𝑛 = 8 25 = 200. Thus if we define
+                                                  𝑋 − 25
+                                               𝑍= √      ,
+                                                    200
+      then 𝑍 is a standard normal variable. The probability that his total earnings in 25 trials
+      exceed Rs. 25 is
+                                                        !
+                                       𝑆 − 25 25 − 25
+                       𝑃 (𝑆 > 25) = 𝑃 √       > √         = 𝑃 (𝑍 > 0) = 0.5.
+                                         200       200
+                                                                                                  □
+
+1.2   Exercises
+  1. An exam score 𝑋 ranges from 0 to 100. Find an upper bound on the proportion of students
+     scoring at least 75 using Markov’s Inequality, when average score is (i) 50 (ii) 25
+
+  2. A factory manufactures batteries whose lifetimes (in hours) have an average of 50 hours
+     with a standard deviation of 12 hours. The quality control team wants to estimate the
+     probability that a randomly selected battery lasts less than 20 hours or more than 80
+     hours. Use Chebyshev’s inequality to obtain an upper bound on this probability.
+
+  3. A discrete random variable (Y) takes the values (-2, 0, 2) with probabilities (1/4, 1/2, 1/4)
+     respectively.
+      Evaluate
+                                             𝑃 |𝑌 − 𝜇| ≥ 2𝜎
+                                                           
+
+      and compare it with the upper bound given by Chebyshev’s inequality.
+
+  4. A discrete random variable (W) takes the values (0, 1, 2) with probabilities (1/6, 2/3, 1/6)
+     respectively. Evaluate
+                                       𝑃 |𝑊 − 𝜇| ≥ 2𝜎
+                                                       
+
+      and compare it with Chebyshev’s inequality.
+
+
+                                                   5
+
+                            Downloaded from KTUNOTES.LIVE
+    5. A factory produces light bulbs, each of which is defective with probability 0.02 indepen-
+       dently of the others. If 500 bulbs are tested, find the approximate probability that between
+       5 and 15 bulbs are defective, using the Central Limit Theorem.
+
+    6. In a carnival game, a player earns Rs. 5 if a spinner lands on a red section and loses Rs.
+       2 otherwise. If the player spins the spinner 40 times, use the Central Limit Theorem to
+       estimate the probability that the player’s total earnings exceed Rs. 60.
+
+    7. The lifetimes of a certain brand of batteries can be considered a random variable with
+       mean 800 hours and standard deviation 150 hours. Using the Central Limit Theorem,
+       estimate the probability that the average lifetime of 50 batteries exceeds 850 hours.
+
+
+2     Random Processes
+What is a random process ?
+
+    • If the outcome of a random experiment can be expressed as a single real number we can
+      study it using a random variable
+
+    • If each outcome of a random experiment is a function of time such experiments are
+      studied using a random process
+
+Thus, a Random Process or Stochastic Process is a probability model that describes the
+evolution of a system evolving randomly in time.
+
+    A random process 𝑋 (𝑡) is a random variable which is a function of another variable 𝑡.
+    The variable 𝑡 usually represents time in which case 𝑋 (𝑡) is a random variable which
+    varies with time.
+    If 𝑡 varies over an interval ,such as [0, ∞), then 𝑋 (𝑡) is called a continuous time random
+    process.
+    If 𝑡 varies over the set of non-negative integers, 𝑡 = 0, 1, 2 . . ., we denote the random
+    process by 𝑋𝑛 (𝑛 = 0, 1, 2, . . .), instead of 𝑋 (𝑡), and call it a discrete time random
+    process.
+
+
+     For each fixed value 𝑡 = 𝑡 0 of time 𝑋 (𝑡 0 ) is a random variable and if we move to another
+time 𝑡 = 𝑡 1 we may get a possibly different random variable 𝑋 (𝑡 1 ) ≠ 𝑋 (𝑡 0 ). Thus we may also
+regard a random process as a collection of random variables. This allows a further classification
+of random processes as follows.
+     The set 𝑆 of possible values of the random variable 𝑋 (𝑡) for various values of 𝑡 is called the
+state space of the random process. If 𝑆 is discrete (ie, 𝑋 (𝑡) is a discrete random variable for each
+𝑡), we say that 𝑋 (𝑡) is a discrete state random variable. On the other hand, If 𝑆 is continuous
+(ie, 𝑋 (𝑡) is a continuous random variable for each 𝑡), we say that 𝑋 (𝑡) is a continuous state
+random variable.
+     The outcome of one trial of the random experiment represented by the random process
+𝑋 (𝑡) would be an ordinary function of time, denoted by 𝑥 (𝑡) (if 𝑡 is continuous) or 𝑥𝑛 (if 𝑡 is
+discrete). This is called a realisation or sample function of the random process. Each time
+we run the experiment we get a possibly different realisation.
+Examples-discrete time processes
+
+
+                                                 6
+
+                             Downloaded from KTUNOTES.LIVE
+   1. 𝑋𝑛 is the outcome of the 𝑛-th toss of a fair die.
+      State space 𝑆 = {1, 2, 3, 4, 5, 6}.
+
+   2. 𝑋𝑛 is the number of insurance claims submitted to an insurance company during the 𝑛-th
+      week.
+      State space 𝑆 = {0, 1, 2, 3, . . .}.
+
+   3. 𝑋𝑛 is the temperture (in degree celcius) recorded at Trivandrum city Airport at 12:00
+      noon on the 𝑛-th day.
+      State space 𝑆 = (0, 40), assuming the temperature never goes below 0◦𝐶 or above 40◦𝐶.
+
+   4. 𝑋𝑛 is the inflation rate in India at the end of the 𝑛-th week. Theoretically, the inflation
+      rate can take any value positive, or negative. Hence state space 𝑆 = (−∞, ∞).
+
+The first two are discrete state while the last two are continuous state.
+Examples-continuous time processes
+
+   1. A machine can be in one of two states, up (state 1) or down (state 0). 𝑋 (𝑡) is the state of
+      the machine at time 𝑡.
+      State space 𝑆 = {0, 1}.
+
+   2. 𝑋 (𝑡) is the number of emails in your inbox at time 𝑡.
+      State space 𝑆 = {0, 1, 2, 3, . . .}.
+
+   3. 𝑋 (𝑡) is the temperture (in degree celcius) at Trivandrum city Airport at time 𝑡.
+      State space 𝑆 = (0, 40), assuming the temperature never goes below 0◦𝐶 or above 40◦𝐶.
+
+   4. 𝑋 (𝑡) = 𝐴 sin 𝑡 where 𝐴 is a random variable uniformly distributed in (0, 1).
+      State space 𝑆 = (−1, 1).
+
+The first two are discrete state while the last two are continuous state.
+
+
+
+
+                                                7
+
+                            Downloaded from KTUNOTES.LIVE
+3     Poisson Process
+    A counting process 𝑁 (𝑡), 𝑡 ≥ 0 counts the number of times an event occurs from time
+    zero upto and including time 𝑡.
+
+
+    The graph of any realisation of 𝑁 (𝑡) will be an increasing step function.
+    If 𝑠 < 𝑡, then 𝑁 (𝑡) − 𝑁 (𝑠) gives the number of occurances in the time interval (𝑠, 𝑡]
+
+    A Poisson process is a counting process 𝑁 (𝑡) which satisfies the following
+
+       1. 𝑁 (0) = 0
+
+       2. The process has independent increments i.e.,
+          for any two non-overlapping intervals (𝑠, 𝑡] and (𝑢, 𝑣], 𝑁 (𝑡) − 𝑁 (𝑠) and
+          𝑁 (𝑣) − 𝑁 (𝑢) are independent.
+
+       3. For any two times 𝑠 and 𝑠 + 𝑡,
+                                     𝑒 −𝜆𝑡 (𝜆𝑡)𝑛
+          P(𝑁 (𝑠 + 𝑡) − 𝑁 (𝑠) = 𝑛) =             ,       𝑛 = 0, 1, 2, . . .
+                                          𝑛!
+
+   Condition (2) says that the number of occurances in any two disjoint intervals are inde-
+pendant.
+   In condition (3), letting 𝑠 = 0 and using 𝑁 (0) = 0, we have
+
+                                             𝑒 −𝜆𝑡 (𝜆𝑡)𝑛
+                            P(𝑁 (𝑡) = 𝑛) =               ,       𝑛 = 0, 1, 2, . . .
+                                                  𝑛!
+That is for any fixed 𝑡, 𝑁 (𝑡) is a Poisson random variable with parameter 𝜆𝑡.
+Thus 𝐸 [𝑁 (𝑡)] = 𝜆𝑡 is the mean number of occurances in time 𝑡.
+Hence 𝜆 is the mean number of occurances per unit time, also called the rate of occurance.
+
+   Condition (3) also says that the number of occurances in any time interval of length 𝑡 is
+Poisson distributed with parameter 𝜆𝑡.
+Inter-arrival time
+
+    Let 𝑇 denote the time between any two consecutive occurances in a Poisson process
+    with rate 𝜆. Then 𝑇 is an exp(𝜆) random variable.
+    Further, let 𝑇𝑘 , 𝑘 = 1, 2, . . . denote the time (inter-arrival time ) betweenthe 𝑘-th and
+    (𝑘−1)-th occurance. Then the inter-arrival times𝑇1,𝑇2, . . . are independent and identically
+    distributed (IID) random variables with each 𝑇𝑘 ∼ exp(𝜆)
+
+    Proof:
+
+                  P(𝑇 > 𝑡) = P(No occurances in in time interval of length 𝑡)
+                                              𝑒 −𝜆𝑡 (𝜆𝑡) 0
+                            = P(𝑁 (𝑡) = 0) =               = 𝑒 −𝜆𝑡
+                                                   0!
+                       𝐹 (𝑡) = P(𝑇 ≤ 𝑡) = 1 − P(𝑇 > 𝑡) = 1 − 𝑒 −𝜆𝑡
+
+
+                                                     8
+
+                             Downloaded from KTUNOTES.LIVE
+                       𝑓 (𝑡) = 𝐹 ′ (𝑡) = 𝜆𝑒 −𝜆𝑡 ,      𝑡 > 0.
+
+Thus 𝑇 ∼ exp(𝜆). Further, since 𝑇 is the time between any two consecutive occurances, we
+have 𝑇𝑘 ∼ exp(𝜆), 𝑘 = 1, 2, . . .
+   Now suppose 0 < 𝑠 < 𝑡. Note that the intervals (0, 𝑠] and (𝑠, 𝑠 + 𝑡] are disjoint and hence by
+independent increments property, the number of arrivals in these intervals are disjoint. Then
+
+       𝑃 (𝑇2 > 𝑡 |𝑇1 = 𝑠) = 𝑃 (no arrival in (𝑠, 𝑠 + 𝑡] | one arrival in (0, 𝑠])
+                          = 𝑃 (no arrival in (𝑠, 𝑠 + 𝑡]), ( independent increments property)
+                          = 𝑃 (𝑁 (𝑠 + 𝑡) − 𝑁 (𝑠) = 0)
+                         = 𝑒 −𝜆𝑡 ,
+                         = 𝑃 (𝑇2 > 𝑡),         since 𝑇2 ∼ exp(𝜆)
+
+This shows that𝑇2 is independent of𝑇1 . In a similar way we can prove that each𝑇𝑘 is independent
+of all 𝑇1,𝑇2, . . . 𝑇𝑘−1 .
+Splitting (thinning)Property
+
+   Let 𝑁 (𝑡) be a Poisson process with rate 𝜆. Suppose that every Poisson occurance can be
+   independently classified as either type I with probability 𝑝 or type II with probability 𝑞 =
+   1−𝑝. Let 𝑁 1 (𝑡) and 𝑁 2 (𝑡) respectively denote the number of type I and type II occurances
+   in the time interval [0, 𝑡). Then 𝑁 1 (𝑡) and 𝑁 2 (𝑡) are themselves Poisson processes with
+   parameters 𝜆𝑝 and 𝜆𝑞 respectively. Further the two processes are independent
+
+    Eg. Suppose that customers come and join a queue according to a Poisson process with 𝜆
+arrivals per hour. If the probability that an arriving customer is a female (type I) is 13 , then the
+number of female customers joining the queue is itself a Poisson process with parameter 13 𝜆
+and the number of male customers (type II) also follows a Poisson process with parameter 23 𝜆.
+    Proof: (Splitting property): We will prove the claim for the type I process. The type I
+arrivals in any interval are clearly a subset of the arrivals of the original process 𝑁 (𝑡) in that
+interval. Thus, since 𝑁 (𝑡) has independent and stationary increments, 𝑁 1 (𝑡) will also have
+these properties.
+    To compute the probability distribution of 𝑁 1 (𝑡), note that if 𝑁 1 (𝑡) = 𝑛, then we must have
+𝑁 (𝑡) ≥ 𝑛. Thus, we can have 𝑁 1 (𝑡) = 𝑛 in infinitely many mutually exclusive ways, namely by
+having 𝑛 + 𝑘 arrivals in (0, 𝑡] and having 𝑛 out of them to be of type I, for each 𝑘 = 0, 1, 2, . . ..
+    Now out of 𝑛 + 𝑘 arrivals, 𝑛 will be of type I with probability 𝑛+𝑘 𝐶𝑛 𝑝 𝑛𝑞𝑘 , because the number
+of type I arrivals follows a binomial distribution 𝐵(𝑛 + 𝑘, 𝑝). Hence,
+                                  ∞
+                                 ∑︁
+             𝑃 [𝑁 1 (𝑡) = 𝑛] =         𝑃 [𝑛 + 𝑘 arrivals 𝑖𝑛(0, 𝑡] and 𝑛 of them are type I]
+                                 𝑘=0
+                                  ∞
+                                 ∑︁
+                             =         𝑃 [𝑁 (𝑡) = 𝑛 + 𝑘] × 𝑛+𝑘 𝐶𝑛 𝑝 𝑛𝑞𝑘
+                                 𝑘=0
+                                  ∞ −𝜆𝑡
+                                 ∑︁ 𝑒 · (𝜆𝑡)𝑛+𝑘              (𝑛 + 𝑘)! 𝑛 𝑘
+                             =                          ×            𝑝 𝑞
+                                            (𝑛 + 𝑘)!          𝑛! 𝑘!
+                                 𝑘=0
+                                               ∞
+                                 𝑒 −𝜆𝑡 (𝜆𝑝𝑡)𝑛 ∑︁ (𝜆𝑞𝑡)𝑘
+                             =
+                                       𝑛!               𝑘!
+                                                 𝑘=0
+
+                                                        9
+
+                              Downloaded from KTUNOTES.LIVE
+                             𝑒 −𝜆𝑡 (𝜆𝑝𝑡)𝑛 𝜆𝑞𝑡
+                            =              ·𝑒
+                                   𝑛!
+                             𝑒 −𝜆(1−𝑞)𝑡 (𝜆𝑝𝑡)𝑛
+                          =
+                                      𝑛!
+                             𝑒 −𝜆𝑝𝑡 (𝜆𝑝𝑡)𝑛
+                          =                .
+                                    𝑛!
+Thus 𝑁 1 (𝑡) ∼ Poisson(𝜆𝑝), and 𝑁 1 (𝑡) is a Poisson process with rate 𝜆𝑝. The proof for 𝑁 2 (𝑡) is
+similar.
+Additive property
+
+   Suppose 𝑁 1 (𝑡) and 𝑁 2 (𝑡) are two independent Poisson processes with rates 𝜆1 and 𝜆2
+   respectively. Then their sum 𝑁 (𝑡) = 𝑁 1 (𝑡) + 𝑁 2 (𝑡) is also a Poisson process with rate
+   (𝜆1 + 𝜆2 ).
+
+   Proof: (Additive property):To prove this, first note that since 𝑁 1 (𝑡) and 𝑁 2 (𝑡) are both
+Poisson, they have independent and stationary increments and probability distributions
+                                          𝑒 −𝜆1𝑡 (𝜆1𝑡)𝑛
+                           𝑃 [𝑁 1 (𝑡) = 𝑛] =            , 𝑛 = 0, 1, 2 . . .
+                                                𝑛!
+                                          𝑒 −𝜆2𝑡 (𝜆2𝑡)𝑛
+                        𝑃 [𝑁 2 (𝑡) = 𝑛] =               , 𝑛 = 0, 1, 2 . . .
+                                                𝑛!
+Now for any time interval (𝑠, 𝑡] we can write the increment on 𝑁 (𝑡) as a sum of increments of
+𝑁 1 (𝑡) and 𝑁 2 (𝑡);
+                     𝑁 (𝑡) − 𝑁 (𝑠) = [𝑁 1 (𝑡) − 𝑁 1 (𝑠)] + [𝑁 2 (𝑡) − 𝑁 2 (𝑠)]
+Hence it is easily verified that if 𝑁 1 (𝑡) and 𝑁 2 (𝑡) have independent and stationary increments,
+so does 𝑁 (𝑡).
+    To compute the probability distribution of the sum 𝑁 (𝑡), note that 𝑁 (𝑡) can take value 𝑛 in
+𝑛 +1 mutually exclusive ways, namely by having 𝑁 1 (𝑡) = 𝑘 and 𝑁 2 (𝑡) = 𝑛 −𝑘 for 𝑘 = 0, 1, 2, . . . 𝑛.
+Thus,
+                                      𝑛
+                                     ∑︁
+                   𝑃 [𝑁 (𝑡) = 𝑛] =         𝑃 [𝑁 1 (𝑡) = 𝑘] and 𝑃 [𝑁 2 (𝑡) = 𝑛 − 𝑘]
+                                     𝑘=0
+                                      𝑛
+                                     ∑︁
+                                 =         𝑃 [𝑁 1 (𝑡) = 𝑘] × 𝑃 [𝑁 2 (𝑡) = 𝑛 − 𝑘],
+                                     𝑘=0
+                                      (since 𝑁 1 (𝑡) and 𝑁 2 (𝑡) are independent)
+                                   ∑︁ 𝑒 −𝜆1𝑡 · (𝜆1𝑡)𝑘 𝑒 −𝜆2𝑡 · (𝜆2𝑡)𝑛−𝑘
+                                    𝑛
+                                 =                     ×
+                                             𝑘!               (𝑛 − 𝑘)!
+                                   𝑘=0
+                                    1 −(𝜆1 +𝜆2 )𝑡 ∑︁ 𝑛
+                                                   𝑛  
+                                 = 𝑒                     (𝜆1𝑡)𝑘 (𝜆2𝑡)𝑛−𝑘
+                                   𝑛!                  𝑘
+                                                        𝑘=0
+                                     𝑒 −(𝜆 1 +𝜆 2 )𝑡 [(𝜆1 + 𝜆2 )𝑡] 𝑛
+                                 =
+                                            𝑛!
+which shows that 𝑁 (𝑡) ∼ Poisson((𝜆1 + 𝜆2 )𝑡). Together with the properties of independence
+and stationary increments for 𝑁 (𝑡), this shows that 𝑁 (𝑡) is Poisson process with rate 𝜆1 + 𝜆2 .
+This completes the proof of the theorem.
+
+                                                      10
+
+                             Downloaded from KTUNOTES.LIVE
+3.1   Sample Problems
+  1. Customers show up at a fast-food counter following a Poisson process with an average
+     arrival rate of 12 per minute. (a) Find the probability that over 2 customers show up
+     during a 20-second span. (b) Find the probability that more than 2 customers arrive in
+     each of two back-to-back intervals, each lasting 30 seconds. (c) Find the probability that
+     the time between two successive customers is at least 10 seconds. (d) Find the probability
+     that the waiting times between three successive customers are all at least 10 seconds.
+     (e) Let 𝑌 be the number of two-minute periods with no customer arrivals within a single
+     hour. Determine the probability distribution of 𝑌 .
+
+      Solution. Let 𝑁 (𝑡) be the Poisson process representing the number of customers arriving
+      up to time 𝑡.
+      (a) Here 𝜆 = 12/min. and time interval 𝑡 = 20 sec. = 1/3 min.
+      Hence 𝜆𝑡 = 12/3 = 4.
+      P[𝑁 (𝑡) > 2] = 1 − P(𝑁 (𝑡) ≤ 2) = 1 − P[𝑁 (𝑡) = 0, 1, 2]
+                         h 𝑒 −𝜆𝑡 (𝜆𝑡) 0 𝑒 −𝜆𝑡 (𝜆𝑡) 1 𝑒 −𝜆𝑡 (𝜆𝑡) 2 i
+                   =1−                 +            +
+                                0!           1!           2!
+                         h 𝑒 −4 · 40 𝑒 −4 · 41 𝑒 −4 · 42 i
+                   =1−               +          +
+                              0!         1!          2!
+                   = 0.7619.
+      (b) Here 𝜆 = 12/min., 𝑡 = 1/2 min. and 𝜆𝑡 = 12/2 = 6.
+      The probability of more than 2 arrivals in any interval of length 𝑡 = 1/2 min. is
+                P[𝑁 (𝑡) > 2] = 1 − P(𝑁 (𝑡) ≤ 2) = 1 − P[𝑁 (𝑡) = 0, 1, 2]
+                                    h 𝑒 −6 · 60 𝑒 −6 · 61 𝑒 −6 · 62 i
+                              =1−              +         +            = 0.9380.
+                                         0!        1!        2!
+      Back-to-back intervals are consecutive and hence disjoint. So required probability is
+                             P[𝑁 (𝑡) > 2] × P[𝑁 (𝑡) > 2] = 0.8798,
+                         by independent increments property.
+      (c) Let 𝑇 be the time gap between two consecutive arrivals.
+      Then 𝑇 ∼ exp(𝜆) with 𝜆 = 12 min. Then
+                        𝑓 (𝑡) = 𝜆𝑒 −𝜆𝑡 = 12𝑒 −12𝑡 , 𝑡 > 0.
+      Probability that the time between two successive customers is at least 10 seconds,
+                                         ∫ ∞
+                         P[𝑇 > 1/6] =         𝜆𝑒 −𝜆𝑡 d𝑡 = 𝑒 −𝜆(1/6) = 𝑒 −2 = 0.1353.
+                                           1/6
+
+      (d) Consider any three consecutive arrivals. Let 𝑇1 be the interval between the first and
+      the second arrival and 𝑇2 the interval between the second and third arrivals. Then we
+      require
+      𝑃 (𝑇1 > 1/6,𝑇2 > 1/6) = 𝑃 (𝑇1 > 1/6)𝑃 (𝑇2 > 1/6) = 𝑒 −2 · 𝑒 −2 = 𝑒 −4
+                                                                                    𝑒 −24 (24) 0
+      (e) Probability of no arrivals in a 2-minute period is 𝑝 = 𝑃 [𝑁 (2) = 0] =                 =
+                                                                                         0!
+      𝑒 −24 . If we regard a 2-minute interval without an arrival a success, then the number of
+      such intervals in one hour (60 minutes) is binomial. that is, 𝑌 ∼ 𝐵(𝑛, 𝑝) with 𝑛 = 60,
+      𝑝 = 𝑒 −24                                                                                  □
+
+                                                  11
+
+                             Downloaded from KTUNOTES.LIVE
+2. A radioactive source emits particles at a rate of 5 per minute in accordance with a Poisson
+   process. Each particle emitted has a probability of 0.6 of being recorded. (a) Find the
+   probability that 10 particles are recorded in a 4-minute period. (b) On the average how
+   many particles go unrecorded in a one hour period ? (c) What is the expected time until
+   the tenth particle is recorded ?
+
+   Solution. Let 𝑁 (𝑡), 𝑁 1 (𝑡) and 𝑁 2 (𝑡) be respectively the number of particles emitted,
+   recorded and unrecorded in the time interval [0, 𝑡).
+   𝑁 (𝑡) is a Poisson process with rate 𝜆 = 5. Then
+   𝑁 1 (𝑡) is a Poisson process with rate 𝜆1 = 𝜆 × 0.6 = 3 and
+   𝑁 2 (𝑡) is a Poisson process with rate 𝜆2 = 𝜆 × 0.4 = 2. (i) With 𝑡 = 4 min.,
+
+                                           𝑒 −𝜆1𝑡 (𝜆1𝑡) 10 𝑒 −12 (12) 10
+                      𝑃 [𝑁 1 (𝑡) = 10] =                  =              = 0.1048
+                                                  10            10!
+   (ii) With 𝑡 = 60 min.,
+
+                                  𝐸 [𝑁 2 (𝑡)] = 𝜆2𝑡 = 2 × 60 = 120.
+
+   (iii) Let 𝑇𝑛 denote the time between the (𝑛 − 1)-st and 𝑛-th particles recored, 𝑛 = 1, 2, . . ..
+   Then for each 𝑛, 𝑇𝑛 is an exponential random variable with parameter 𝜆1 = 3. Hence
+   𝐸 [𝑇𝑛 ] = 𝜆11 = 13 for each 𝑛.
+   Let 𝑇 denote the time until the 10-th particle is recorded. Then
+
+                                   𝑇 = 𝑇1 + 𝑇2 + · · · + 𝑇10 . Then
+                               𝐸 [𝑇 ] = 𝐸 [𝑇1 ] + 𝐸 [𝑇2 ] + · · · + 𝐸 [𝑇10 ]
+                                        1 1               1 10
+                                      = + +···+ =                   min.
+                                        3 3               3      3
+                                                                                                 □
+
+3. Buses owned by two different companies, A and B, arrive at the same stop. Buses owned
+   by A arrive as a Poisson process of rate 2 per hour. Buses owned by B arrive as a Poisson
+   process of rate 1 per hour. Assume that the two processes are independent. (a) what is the
+   distribution of the waiting time to the arrival of the first bus (of either kind)? (b) What is
+   the expected waiting time of the first arrival ? (c) If Mr. Kumar arrives at the bus stop
+   just when a bus has left, what is the probability he will have to wait at least 15 minutes
+   to catch the next bus (of either kind). (d) Given that 3 buses have arrived in the first one
+   hour, what is the probability that two of them are owned by A?
+
+   Solution. Let 𝑁 1 (𝑡) and 𝑁 2 (𝑡) denote the arrival process for the A type and B type buses
+   respectively. Given that 𝑁 1 (𝑡) and 𝑁 2 (𝑡) are Poisson processes with rates 𝜆1 = 2per hour
+   and 𝜆2 = 1 per hour respectively.
+  Then 𝑁 (𝑡) = 𝑁 1 (𝑡) + 𝑁 2 (𝑡) denote the arrival process for the bus of either kind, which
+  will be a Poisson process with rate 𝜆 = 𝜆1 + 𝜆2 = 3 per hour.
+   (a) The waiting time𝑇1 to the arrival of the first bus (of either kind) will be exp(𝜆) = exp(3)
+   variable and will have the distribution
+                                           (
+                                             3𝑒 −3𝑡 , 𝑡 ≥ 0
+                                   𝑓 (𝑡) =
+                                             0         otherwise.
+
+                                                12
+
+                            Downloaded from KTUNOTES.LIVE
+      (b )The expected waiting time of the first arrival will be
+                                            1 1
+                                𝐸 [𝑇1 ] =    = hours = 20 minutes
+                                            𝜆 3
+      (c) Mr. Kumar will have to wait at least 15 minutes=1/4 hours more if 𝑇 > 1/4 where 𝑇 is
+      the inter-arrival time between any two consecutive arrivals of 𝑁 (𝑡) which is also exp(𝜆).
+      Hence
+                                  1
+                                       ∫ ∞
+                                                             1       3
+                           𝑃 (𝑇 > ) =       𝑒 −𝜆𝑡 d𝑡 = 𝑒 −𝜆× 4 = 𝑒 − 4 = 0.4724.
+                                  4      1
+                                         4
+
+      (d) We require
+
+                                      𝑃 [𝑁 1 (1) = 2, 𝑁 (1) = 3] 𝑃 [𝑁 1 (1) = 2, 𝑁 2 (1) = 1]
+           𝑃 [𝑁 1 (1) = 2|𝑁 (1) = 3] =                             =
+                                             𝑃 [𝑁 (1) = 3]              𝑃 [𝑁 (1) = 3]
+                                      𝑃 [𝑁 1 (1) = 2]𝑃 [𝑁 2 (1) = 1]
+                                    =
+                                               𝑃 [𝑁 (1) = 3]
+                                      [𝑒 (2) 2 /2!] × [𝑒 −1 (1) 1 /1!]
+                                         −2
+                                    =
+                                                  𝑒 −3 33 /3!
+                                                                                                □
+
+3.2   Exercises
+  1. The arrival of patients at a doctor’s consulting room is found to follow a Poisson process
+     with an average of one in 5 minutes. The room can accommodate a maximum of 4 persons
+     and if more people come they wait outside the room. If patients start coming from 8 A.M.
+     onwards (a) What is the probability that the room is full when the doctor arrives at 9 A.
+     M. ? (b) If the doctor takes a break from 11A.M. to 11.15 A.M., and a lunch break from 1
+     A.M to 1.30 A.M. what is the probability that no new patients arrive during both the teak
+     break and lunch break ?
+
+  2. During winter, snowstorms occur according to a Poisson process with intensity 2 per
+     week. (a) What is the average time between snowstorms ? (b) What is the probability
+     that no storms occur during a 2-week period ? (c) If winter lasts 12 weeks, what is the
+     expected number of snowstorms ? (d) Find the probability that during at least one of the
+     12 weeks of winter, there are at least five snowstorms.
+
+  3. A conversation in a wireless ad-hoc network is severely disturbed by interference signals
+     according to a Poisson process of rate 𝜆 = 0.01 per minute. (a) What is the probability that
+     no interference signals occur within the first two minutes of the conversation? (b) Given
+     that the first two minutes are free of disturbing effects, what is the probability that in
+     the next minute precisely 1 interfering signal disturbs the conversation? (c) Given that
+     there was only 1 interfering signal in the first 3 minutes, what is the probability that
+     there would be utmost 2 disturbances in the first 4 minutes ?
+
+  4. Customers arrive to a queue before a counter at the rate of 10 per hour. The probability
+     that an arriving customer is a female is 0.4. What is the expected time between two
+     female arrivals ? What is the probability that the time between two male arrivals is at
+     least 15 minutes ?
+
+
+
+                                                13
+
+                           Downloaded from KTUNOTES.LIVE
+5. Messages arrive at a computer from two telephone lines according to independent Poisson
+   processes with rates 3 and 5 per hour respectively. (a) What is the probability that no
+   message would arrive at the computer in the first 30 minutes of operation ? (b) What
+   is the probability distribution of the inter-arrival time of the messages arriving at the
+   computer ? (c) What is the probability that the first message arriving at the computer is
+   from the first telephone line ?
+
+
+
+
+                                           14
+
+                        Downloaded from KTUNOTES.LIVE
+Answer key:
+
+
+Answer Key
+1.    Poisson Processes
+     1. (a) 𝜆 = 12 per hour; 𝑃 (𝑁 (1) ≥ 4) = 0.9978 (ans).
+         (b) 𝑃 [𝑁 (1/4) = 0] × 𝑃 [𝑁 (1/2) = 0] = 0.00012 (ans).
+
+     2. (a) 𝜆 = 2; 𝑇 ∼ exp(2); 𝐸 [𝑇 ] = 1/2 week (ans).
+        (b) 𝑃 [𝑁 (2) = 0] = 𝑒 −4 = 0.0183 (ans).
+        (c) 𝐸 [𝑁 (12)] = 24 (ans).
+        (d) 𝑌 ∼ 𝐵(𝑛, 𝑝), 𝑛 = 12, 𝑝 = 𝑃 [𝑁 (1) ≥ 5] = 0.0527 𝑃 [𝑌 ≥ 1] = 0.4778 (ans).
+
+     3. (a) 𝑃 [𝑁 (2) = 0] = 𝑒 −0.02 = 0.9802 (ans).
+        (b) 𝑃 [𝑁 (1) = 1] = 0.0099 (ans).
+         (c) 𝑃 [𝑁 (1) ≤ 1] = 0.9999 (ans).
+
+     4. (a) 𝜆 = 10 × 0.4 = 4; 𝑇 ∼ exp(𝜆); 𝐸 [𝑇 ] = 1/4 (ans).
+        (b) 𝜆 = 6; 𝑇 ∼ exp(𝜆); 𝑃 (𝑇 ≥ 0.25) = 0.2231 (ans).
+
+     5. (a) 𝜆 = 8; 𝑃 [𝑁 (0.5) = 0] = 𝑒 −4 = 0.0183 (ans).
+        (b) 𝑇 ∼ exp(8); 𝑓 (𝑡) = 8𝑒 −8𝑡 , 𝑡 ≥ 0 (ans).
+        (c) 𝑇1 ∼ exp(3),𝑇2 ∼ exp(5); 𝑃 (𝑇1 < 𝑇2 ) = 3/8 (ans).
+
+
+
+
+                                                      15
+
+                              Downloaded from KTUNOTES.LIVE
+                      2024 SCHEME
+
+
+
+KTUNOTES.LIVESCAN THE QR CODES
+join our WhatsApp group                   get into our website
+
+
+
+
+ For WhatsApp group                   website for more materials
+
+             CLICK THE LOGO TO JOIN
+
+                OUR TELEGRAM CHANNEL
+                for notes and discussion and updates
+
+
+                 OUR WHATSAPP GROUP
+                 for note updates and notifications
+
+
+                 OUR WEBSITE
+                 get in and download all 2024 materials
+

@@ -1,0 +1,905 @@
+{
+ "_note": "Hand-built from the PECST522 syllabus, the ktunotes notes and the official Nov 2026 model paper. Each topic is one exam-sized unit; 'model' marks topics that appear in the official model paper.",
+ "topics": {
+  "AI_DEFINITIONS_APPROACHES": {
+   "name": "Definitions and Approaches to AI (Turing Test, thinking humanly, thinking rationally, acting rationally)",
+   "module": 1,
+   "syllabus": "in",
+   "model": true,
+   "notes": [
+    "M1:7-18"
+   ],
+   "source": "hand-built from PECST522 syllabus, ktunotes notes and the Nov 2026 model paper",
+   "examples": [
+    "turing test",
+    "acting humanly",
+    "thinking humanly",
+    "cognitive modelling",
+    "cognitive modeling",
+    "laws of thought",
+    "thinking rationally",
+    "acting rationally",
+    "rational agent approach",
+    "four approaches",
+    "definition of artificial intelligence",
+    "intelligent entity",
+    "measure intelligence"
+   ]
+  },
+  "FOUNDATIONS_HISTORY": {
+   "name": "Foundations and History of AI",
+   "module": 1,
+   "syllabus": "in",
+   "model": false,
+   "notes": [
+    "M1:20-37"
+   ],
+   "source": "hand-built from PECST522 syllabus, ktunotes notes and the Nov 2026 model paper",
+   "examples": [
+    "philosophy",
+    "mathematics",
+    "economics",
+    "neuroscience",
+    "psychology",
+    "computer engineering",
+    "control theory",
+    "cybernetics",
+    "linguistics",
+    "foundations",
+    "history of ai",
+    "gestation",
+    "birth of artificial intelligence",
+    "1956",
+    "founding fathers",
+    "turing",
+    "deep networks"
+   ]
+  },
+  "INTELLIGENT_AGENTS_RATIONALITY": {
+   "name": "Intelligent Agents and the Concept of Rationality",
+   "module": 1,
+   "syllabus": "in",
+   "model": false,
+   "notes": [
+    "M1:38-50"
+   ],
+   "source": "hand-built from PECST522 syllabus, ktunotes notes and the Nov 2026 model paper",
+   "examples": [
+    "agent",
+    "percept",
+    "percept sequence",
+    "agent function",
+    "agent program",
+    "rational agent",
+    "rationality",
+    "performance measure",
+    "omniscience",
+    "omniscient",
+    "learning",
+    "autonomy",
+    "good behaviour",
+    "vacuum cleaner agent"
+   ]
+  },
+  "PEAS": {
+   "name": "PEAS Description (Performance measure, Environment, Actuators, Sensors)",
+   "module": 1,
+   "syllabus": "in",
+   "model": true,
+   "notes": [
+    "M1:52-54"
+   ],
+   "source": "hand-built from PECST522 syllabus, ktunotes notes and the Nov 2026 model paper",
+   "examples": [
+    "peas",
+    "performance measure",
+    "environment",
+    "actuators",
+    "sensors",
+    "task environment description",
+    "soccer playing robot",
+    "netflix recommendation",
+    "medical diagnosis",
+    "self driving car",
+    "taxi driver"
+   ]
+  },
+  "TASK_ENVIRONMENT_PROPERTIES": {
+   "name": "Properties of Task Environments",
+   "module": 1,
+   "syllabus": "in",
+   "model": true,
+   "notes": [
+    "M1:55-63"
+   ],
+   "source": "hand-built from PECST522 syllabus, ktunotes notes and the Nov 2026 model paper",
+   "examples": [
+    "fully observable",
+    "partially observable",
+    "deterministic",
+    "stochastic",
+    "episodic",
+    "sequential",
+    "static",
+    "dynamic",
+    "discrete",
+    "continuous",
+    "known",
+    "unknown",
+    "single agent",
+    "multiagent",
+    "task environment properties",
+    "nature of environments"
+   ]
+  },
+  "AGENT_STRUCTURES": {
+   "name": "Structure of Agents and Agent Programs (other)",
+   "module": 1,
+   "syllabus": "in",
+   "model": false,
+   "notes": [],
+   "source": "hand-built from PECST522 syllabus, ktunotes notes and the Nov 2026 model paper",
+   "examples": [
+    "structure of agent",
+    "agent program",
+    "agent architecture",
+    "simple reflex agent",
+    "model based reflex agent",
+    "goal based agent",
+    "utility based agent",
+    "learning agent",
+    "condition action rule",
+    "internal state",
+    "diagram",
+    "types of agent programs"
+   ],
+   "split": true,
+   "effort_pages": 20,
+   "effort_share": 0.278,
+   "notes_parent": [
+    "M1:64-83"
+   ],
+   "weight_hint": 0.246
+  },
+  "PROBLEM_FORMULATION": {
+   "name": "Problem-Solving Agents and Well-Defined Problems",
+   "module": 1,
+   "syllabus": "in",
+   "model": false,
+   "notes": [
+    "M1:84-103"
+   ],
+   "source": "hand-built from PECST522 syllabus, ktunotes notes and the Nov 2026 model paper",
+   "examples": [
+    "problem solving agent",
+    "goal formulation",
+    "problem formulation",
+    "initial state",
+    "actions",
+    "successor function",
+    "transition model",
+    "goal test",
+    "path cost",
+    "state space",
+    "abstraction",
+    "well defined problem",
+    "formulate as a search problem",
+    "components of a problem"
+   ]
+  },
+  "EXAMPLE_PROBLEMS": {
+   "name": "Example Problems: Vacuum World, 8-Puzzle and 8-Queens",
+   "module": 1,
+   "syllabus": "in",
+   "model": true,
+   "notes": [
+    "M1:104-115"
+   ],
+   "source": "hand-built from PECST522 syllabus, ktunotes notes and the Nov 2026 model paper",
+   "examples": [
+    "vacuum world",
+    "8 puzzle",
+    "8 queens",
+    "toy problem",
+    "state space",
+    "incremental formulation",
+    "complete state formulation",
+    "reachable states",
+    "initial and goal states",
+    "sliding tiles"
+   ]
+  },
+  "REAL_WORLD_PROBLEMS": {
+   "name": "Real-World Problems (Route Finding, TSP, VLSI, Robot Navigation)",
+   "module": 1,
+   "syllabus": "in",
+   "model": false,
+   "notes": [
+    "M1:115-122"
+   ],
+   "source": "hand-built from PECST522 syllabus, ktunotes notes and the Nov 2026 model paper",
+   "examples": [
+    "route finding",
+    "airline travel",
+    "touring problem",
+    "travelling salesperson",
+    "traveling salesperson",
+    "tsp",
+    "vlsi layout",
+    "robot navigation",
+    "automatic assembly sequencing",
+    "real world problems"
+   ]
+  },
+  "UNINFORMED_SEARCH": {
+   "name": "Uninformed Search: BFS, DFS, Iterative Deepening and Uniform Cost Search",
+   "module": 2,
+   "syllabus": "in",
+   "model": false,
+   "notes": [
+    "M2:3"
+   ],
+   "source": "hand-built from PECST522 syllabus, ktunotes notes and the Nov 2026 model paper",
+   "examples": [
+    "breadth first search",
+    "depth first search",
+    "iterative deepening",
+    "uniform cost search",
+    "uninformed search",
+    "blind search",
+    "completeness",
+    "optimality",
+    "time complexity",
+    "space complexity",
+    "tree search",
+    "graph search",
+    "frontier",
+    "repeated states"
+   ],
+   "weight_hint": 0.8
+  },
+  "INFORMED_SEARCH": {
+   "name": "Informed Search: Greedy Best-First and A* Search",
+   "module": 2,
+   "syllabus": "in",
+   "model": true,
+   "notes": [
+    "M2:113-120"
+   ],
+   "source": "hand-built from PECST522 syllabus, ktunotes notes and the Nov 2026 model paper",
+   "examples": [
+    "greedy best first search",
+    "a* search",
+    "a star",
+    "heuristic search",
+    "evaluation function",
+    "f(n)",
+    "g(n)",
+    "h(n)",
+    "informed search",
+    "best first",
+    "optimal solution",
+    "search strategy"
+   ]
+  },
+  "HEURISTICS": {
+   "name": "Heuristics: Admissibility, Consistency, Quality and Performance",
+   "module": 2,
+   "syllabus": "in",
+   "model": false,
+   "notes": [
+    "M2:113-118"
+   ],
+   "source": "hand-built from PECST522 syllabus, ktunotes notes and the Nov 2026 model paper",
+   "examples": [
+    "admissible heuristic",
+    "consistent heuristic",
+    "monotonic",
+    "heuristic function",
+    "misplaced tiles",
+    "manhattan distance",
+    "dominance",
+    "effective branching factor",
+    "relaxed problem",
+    "quality of heuristic",
+    "heuristic performance",
+    "invent heuristic"
+   ]
+  },
+  "ADVERSARIAL_SEARCH": {
+   "name": "Adversarial Search and Game Trees",
+   "module": 2,
+   "syllabus": "in",
+   "model": false,
+   "notes": [
+    "M2:4-13"
+   ],
+   "source": "hand-built from PECST522 syllabus, ktunotes notes and the Nov 2026 model paper",
+   "examples": [
+    "adversarial search",
+    "game tree",
+    "game playing",
+    "two player game",
+    "zero sum",
+    "utility function",
+    "max node",
+    "min node",
+    "optimal strategy",
+    "tic tac toe",
+    "game formulation",
+    "normal search"
+   ]
+  },
+  "MINIMAX": {
+   "name": "Minimax Algorithm",
+   "module": 2,
+   "syllabus": "in",
+   "model": false,
+   "notes": [
+    "M2:14-26"
+   ],
+   "source": "hand-built from PECST522 syllabus, ktunotes notes and the Nov 2026 model paper",
+   "examples": [
+    "minimax algorithm",
+    "minimax value",
+    "minimax decision",
+    "game tree",
+    "terminal node",
+    "backup",
+    "back up",
+    "depth first search",
+    "complete",
+    "optimal",
+    "properties of minimax",
+    "limitation of minimax"
+   ]
+  },
+  "ALPHA_BETA": {
+   "name": "Alpha-Beta Pruning",
+   "module": 2,
+   "syllabus": "in",
+   "model": true,
+   "notes": [
+    "M2:27-41"
+   ],
+   "source": "hand-built from PECST522 syllabus, ktunotes notes and the Nov 2026 model paper",
+   "examples": [
+    "alpha beta pruning",
+    "alpha-beta",
+    "alpha",
+    "beta",
+    "cutoff",
+    "prune",
+    "pruning",
+    "move ordering",
+    "minimax with alpha beta",
+    "pruning efficiency",
+    "nodes explored",
+    "final value at root"
+   ]
+  },
+  "CSP_FORMULATION": {
+   "name": "Constraint Satisfaction Problems: Formulation and Examples",
+   "module": 2,
+   "syllabus": "in",
+   "model": true,
+   "notes": [],
+   "source": "hand-built from PECST522 syllabus, ktunotes notes and the Nov 2026 model paper",
+   "examples": [
+    "constraint satisfaction problem",
+    "csp",
+    "variables",
+    "domains",
+    "constraints",
+    "unary constraint",
+    "binary constraint",
+    "graph colouring",
+    "graph coloring",
+    "map colouring",
+    "class scheduling",
+    "timetabling",
+    "n queens",
+    "cryptarithmetic",
+    "sudoku"
+   ],
+   "weight_hint": 1.1
+  },
+  "CSP_INFERENCE": {
+   "name": "CSP Inference and Search: Backtracking, Node/Arc Consistency and Local Search",
+   "module": 2,
+   "syllabus": "in",
+   "model": false,
+   "notes": [],
+   "source": "hand-built from PECST522 syllabus, ktunotes notes and the Nov 2026 model paper",
+   "examples": [
+    "backtracking search",
+    "node consistency",
+    "arc consistency",
+    "forward checking",
+    "constraint propagation",
+    "ac-3",
+    "local search",
+    "min conflicts",
+    "cryptarithmetic",
+    "csp inference",
+    "consistency"
+   ],
+   "weight_hint": 0.7
+  },
+  "KBA": {
+   "name": "Knowledge-Based Agents and Knowledge Base",
+   "module": 3,
+   "syllabus": "in",
+   "model": false,
+   "notes": [
+    "M3:5-10"
+   ],
+   "source": "hand-built from PECST522 syllabus, ktunotes notes and the Nov 2026 model paper",
+   "examples": [
+    "knowledge based agent",
+    "knowledge base",
+    "tell",
+    "ask",
+    "inference engine",
+    "representation",
+    "reasoning",
+    "sentence",
+    "simple knowledge based agent",
+    "logical agent"
+   ]
+  },
+  "LOGIC_ENTAILMENT": {
+   "name": "Logic, Entailment, Inference, Soundness and Completeness",
+   "module": 3,
+   "syllabus": "in",
+   "model": true,
+   "notes": [
+    "M3:11-23"
+   ],
+   "source": "hand-built from PECST522 syllabus, ktunotes notes and the Nov 2026 model paper",
+   "examples": [
+    "entailment",
+    "logical consequence",
+    "model",
+    "inference",
+    "soundness",
+    "completeness",
+    "syntax",
+    "semantics",
+    "logical equivalence",
+    "valid",
+    "satisfiable",
+    "knowledge representation",
+    "logic as a kr language"
+   ]
+  },
+  "WUMPUS": {
+   "name": "Wumpus World",
+   "module": 3,
+   "syllabus": "in",
+   "model": true,
+   "notes": [
+    "M3:24-26"
+   ],
+   "source": "hand-built from PECST522 syllabus, ktunotes notes and the Nov 2026 model paper",
+   "examples": [
+    "wumpus world",
+    "wumpus",
+    "breeze",
+    "stench",
+    "glitter",
+    "pit",
+    "gold",
+    "percept",
+    "axiom",
+    "4x4 cave",
+    "cave environment",
+    "agent in wumpus",
+    "peas for wumpus",
+    "derive axiom"
+   ]
+  },
+  "PROPOSITIONAL_LOGIC": {
+   "name": "Propositional Logic: Syntax, Semantics and Truth Tables",
+   "module": 3,
+   "syllabus": "in",
+   "model": false,
+   "notes": [
+    "M3:27-38"
+   ],
+   "source": "hand-built from PECST522 syllabus, ktunotes notes and the Nov 2026 model paper",
+   "examples": [
+    "propositional logic",
+    "atomic proposition",
+    "compound proposition",
+    "truth table",
+    "negation",
+    "conjunction",
+    "disjunction",
+    "implication",
+    "biconditional",
+    "precedence",
+    "tautology",
+    "contradiction",
+    "proposition",
+    "logical operator"
+   ]
+  },
+  "NORMAL_FORMS": {
+   "name": "Logical Equivalence, CNF and DNF",
+   "module": 3,
+   "syllabus": "in",
+   "model": false,
+   "notes": [
+    "M3:36-48"
+   ],
+   "source": "hand-built from PECST522 syllabus, ktunotes notes and the Nov 2026 model paper",
+   "examples": [
+    "logical equivalence",
+    "commutativity",
+    "associativity",
+    "distributive",
+    "de morgan",
+    "contrapositive",
+    "inverse",
+    "cnf",
+    "dnf",
+    "clause",
+    "normal form",
+    "conjunctive normal form",
+    "disjunctive normal form"
+   ]
+  },
+  "INFERENCE_RULES": {
+   "name": "Inference Rules: Modus Ponens, Modus Tollens and Resolution",
+   "module": 3,
+   "syllabus": "in",
+   "model": false,
+   "notes": [
+    "M3:39-54"
+   ],
+   "source": "hand-built from PECST522 syllabus, ktunotes notes and the Nov 2026 model paper",
+   "examples": [
+    "modus ponens",
+    "modus tollens",
+    "and elimination",
+    "unit resolution",
+    "resolution",
+    "resolvent",
+    "proof by contradiction",
+    "refutation",
+    "resolution refutation",
+    "inference rule",
+    "convert to cnf"
+   ]
+  },
+  "FOL": {
+   "name": "First-Order Logic: Syntax, Predicates, Functions and Quantifiers",
+   "module": 3,
+   "syllabus": "in",
+   "model": true,
+   "notes": [
+    "M3:55-79"
+   ],
+   "source": "hand-built from PECST522 syllabus, ktunotes notes and the Nov 2026 model paper",
+   "examples": [
+    "first order logic",
+    "fol",
+    "predicate",
+    "function",
+    "quantifier",
+    "universal quantifier",
+    "existential quantifier",
+    "atomic sentence",
+    "complex sentence",
+    "term",
+    "variable",
+    "constant",
+    "kinship",
+    "convert english to fol",
+    "predicate logic",
+    "quantifiers"
+   ]
+  },
+  "UNIFICATION": {
+   "name": "Unification and Most General Unifier (MGU)",
+   "module": 3,
+   "syllabus": "in",
+   "model": true,
+   "notes": [
+    "M3:80-93"
+   ],
+   "source": "hand-built from PECST522 syllabus, ktunotes notes and the Nov 2026 model paper",
+   "examples": [
+    "unification",
+    "unify",
+    "most general unifier",
+    "mgu",
+    "substitution",
+    "occurs check",
+    "compose",
+    "knows(richard",
+    "atomic sentences",
+    "unification algorithm"
+   ]
+  },
+  "FORWARD_CHAINING": {
+   "name": "Forward Chaining",
+   "module": 3,
+   "syllabus": "in",
+   "model": false,
+   "notes": [
+    "M3:103-111"
+   ],
+   "source": "hand-built from PECST522 syllabus, ktunotes notes and the Nov 2026 model paper",
+   "examples": [
+    "forward chaining",
+    "forward chain",
+    "rule",
+    "fact",
+    "working memory",
+    "data driven",
+    "inference",
+    "criminal",
+    "american",
+    "missile",
+    "hostile",
+    "derive conclusion"
+   ]
+  },
+  "BACKWARD_CHAINING": {
+   "name": "Backward Chaining",
+   "module": 3,
+   "syllabus": "in",
+   "model": false,
+   "notes": [
+    "M3:112-113"
+   ],
+   "source": "hand-built from PECST522 syllabus, ktunotes notes and the Nov 2026 model paper",
+   "examples": [
+    "backward chaining",
+    "backward chain",
+    "goal driven",
+    "subgoal",
+    "rule",
+    "fact",
+    "prolog",
+    "prove goal",
+    "criminal",
+    "hobbes",
+    "tiger"
+   ]
+  },
+  "RL_FRAMEWORK": {
+   "name": "Reinforcement Learning Framework: States, Actions, Transitions, Rewards and Policy",
+   "module": 4,
+   "syllabus": "in",
+   "model": true,
+   "notes": [
+    "M4:2-7"
+   ],
+   "source": "hand-built from PECST522 syllabus, ktunotes notes and the Nov 2026 model paper",
+   "examples": [
+    "reinforcement learning",
+    "state",
+    "action",
+    "reward",
+    "transition",
+    "policy",
+    "utility",
+    "markov decision process",
+    "mdp",
+    "agent",
+    "environment",
+    "passive",
+    "active",
+    "applications of reinforcement learning"
+   ]
+  },
+  "PASSIVE_RL_DUE": {
+   "name": "Passive RL: Direct Utility Estimation",
+   "module": 4,
+   "syllabus": "in",
+   "model": false,
+   "notes": [
+    "M4:8-9"
+   ],
+   "source": "hand-built from PECST522 syllabus, ktunotes notes and the Nov 2026 model paper",
+   "examples": [
+    "passive reinforcement learning",
+    "direct utility estimation",
+    "monte carlo",
+    "trial",
+    "reward to go",
+    "observed reward",
+    "policy evaluation",
+    "passenger",
+    "taxi"
+   ]
+  },
+  "PASSIVE_RL_ADP": {
+   "name": "Passive RL: Adaptive Dynamic Programming (ADP)",
+   "module": 4,
+   "syllabus": "in",
+   "model": false,
+   "notes": [
+    "M4:10-13"
+   ],
+   "source": "hand-built from PECST522 syllabus, ktunotes notes and the Nov 2026 model paper",
+   "examples": [
+    "adaptive dynamic programming",
+    "adp",
+    "transition model",
+    "bellman equation",
+    "utility estimate",
+    "dynamic programming",
+    "policy evaluation",
+    "expected utility",
+    "probabilities"
+   ]
+  },
+  "TD_LEARNING": {
+   "name": "Temporal Difference (TD) Learning",
+   "module": 4,
+   "syllabus": "in",
+   "model": true,
+   "notes": [
+    "M4:11-14"
+   ],
+   "source": "hand-built from PECST522 syllabus, ktunotes notes and the Nov 2026 model paper",
+   "examples": [
+    "temporal difference",
+    "td learning",
+    "td target",
+    "td error",
+    "utility update",
+    "learning rate",
+    "discount factor",
+    "bootstrapping",
+    "td gammon",
+    "successive time steps",
+    "update rule"
+   ]
+  },
+  "ACTIVE_RL": {
+   "name": "Active RL: Q-Learning and SARSA",
+   "module": 4,
+   "syllabus": "in",
+   "model": true,
+   "notes": [
+    "M4:15-27"
+   ],
+   "source": "hand-built from PECST522 syllabus, ktunotes notes and the Nov 2026 model paper",
+   "examples": [
+    "active reinforcement learning",
+    "q learning",
+    "q-learning",
+    "sarsa",
+    "q value",
+    "action utility",
+    "off policy",
+    "on policy",
+    "exploration",
+    "exploitation",
+    "epsilon greedy",
+    "softmax",
+    "exploration function",
+    "td update example"
+   ]
+  },
+  "EXPLORATION": {
+   "name": "Exploration vs Exploitation",
+   "module": 4,
+   "syllabus": "in",
+   "model": false,
+   "notes": [
+    "M4:14-15",
+    "M4:25"
+   ],
+   "source": "hand-built from PECST522 syllabus, ktunotes notes and the Nov 2026 model paper",
+   "examples": [
+    "exploration",
+    "exploitation",
+    "epsilon greedy",
+    "epsilon-greedy",
+    "softmax",
+    "exploration function",
+    "optimistic initial values",
+    "multi armed bandit",
+    "regret",
+    "random action",
+    "greedy action"
+   ]
+  },
+  "GENERALIZATION": {
+   "name": "Generalization in RL: Function Approximation, DQN and State Abstraction",
+   "module": 4,
+   "syllabus": "in",
+   "model": true,
+   "notes": [
+    "M4:19-29"
+   ],
+   "source": "hand-built from PECST522 syllabus, ktunotes notes and the Nov 2026 model paper",
+   "examples": [
+    "generalization",
+    "generalisation",
+    "function approximation",
+    "linear features",
+    "deep neural network",
+    "dqn",
+    "deep q network",
+    "state abstraction",
+    "feature based",
+    "continuous state",
+    "overfitting",
+    "weight vector",
+    "features",
+    "approximate utility"
+   ]
+  },
+  "REWARD_SHAPING": {
+   "name": "Reward Shaping and Safe Exploration",
+   "module": 4,
+   "syllabus": "in",
+   "model": false,
+   "notes": [
+    "M4:22-28"
+   ],
+   "source": "hand-built from PECST522 syllabus, ktunotes notes and the Nov 2026 model paper",
+   "examples": [
+    "reward shaping",
+    "pseudoreward",
+    "pseudo reward",
+    "safe exploration",
+    "policy loss",
+    "potential based",
+    "animal training",
+    "extra reward",
+    "simulation"
+   ]
+  },
+  "AGENT_STRUCTURES_DIAGRAMMATIC_STRUCTURE_REPRESEN": {
+   "name": "Structure of Agents and Agent Programs: diagrammatic, structure, representation",
+   "module": 1,
+   "syllabus": "in",
+   "model": false,
+   "notes": [],
+   "notes_parent": [
+    "M1:64-83"
+   ],
+   "parent": "AGENT_STRUCTURES",
+   "source": "split by past questions",
+   "weight_hint": 0.816,
+   "effort_share": 0.333
+  },
+  "AGENT_STRUCTURES_TYPE": {
+   "name": "Structure of Agents and Agent Programs: type",
+   "module": 1,
+   "syllabus": "in",
+   "model": false,
+   "notes": [],
+   "notes_parent": [
+    "M1:64-83"
+   ],
+   "parent": "AGENT_STRUCTURES",
+   "source": "split by past questions",
+   "weight_hint": 0.471,
+   "effort_share": 0.111
+  },
+  "AGENT_STRUCTURES_GOAL_BASED_INTELLIGENT": {
+   "name": "Structure of Agents and Agent Programs: goal, based, intelligent",
+   "module": 1,
+   "syllabus": "in",
+   "model": false,
+   "notes": [],
+   "notes_parent": [
+    "M1:64-83"
+   ],
+   "parent": "AGENT_STRUCTURES",
+   "source": "split by past questions",
+   "weight_hint": 0.745,
+   "effort_share": 0.278
+  }
+ },
+ "_split_built_without": []
+}

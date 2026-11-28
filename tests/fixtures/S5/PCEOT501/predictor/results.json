@@ -1,0 +1,4819 @@
+{
+ "generated": "2026-11-29",
+ "subject": {
+  "code": "PCEOT501",
+  "name": "Microcontrollers and Embedded Systems"
+ },
+ "target": {
+  "label": "next PCEOT501 exam (regular)",
+  "type": "regular",
+  "course": "PCEOT501"
+ },
+ "papers": [
+  {
+   "id": "JUN22_RAT206",
+   "label": "Jun 2022 RAT206",
+   "type": "regular",
+   "course": "RAT206"
+  },
+  {
+   "id": "JUN23_RAT206",
+   "label": "Jun 2023 RAT206",
+   "type": "supplementary",
+   "course": "RAT206"
+  },
+  {
+   "id": "JAN24_RAT206",
+   "label": "Jan 2024 RAT206",
+   "type": "supplementary",
+   "course": "RAT206"
+  },
+  {
+   "id": "MAY24_RAT206",
+   "label": "May 2024 RAT206",
+   "type": "regular",
+   "course": "RAT206"
+  },
+  {
+   "id": "Y25_RAT206",
+   "label": "Apr 2025 RAT206",
+   "type": "regular",
+   "course": "RAT206"
+  },
+  {
+   "id": "JAN26_RAT206",
+   "label": "Jan 2026 RAT206",
+   "type": "supplementary",
+   "course": "RAT206"
+  },
+  {
+   "id": "MAY26_RAT206",
+   "label": "May 2026 RAT206",
+   "type": "supplementary",
+   "course": "RAT206"
+  },
+  {
+   "id": "NOV26_PCEOT501",
+   "label": "Nov 2026",
+   "type": "regular",
+   "course": "PCEOT501"
+  }
+ ],
+ "n_questions": 219,
+ "n_families": 180,
+ "rank_method": "marks",
+ "score_kind": "score",
+ "rank_k": null,
+ "history_weight": 0.0,
+ "alpha_history": 0.0,
+ "behaviour": {
+  "per_paper": [
+   {
+    "paper": "Jun 2023 RAT206",
+    "type": "supplementary",
+    "course": "RAT206",
+    "questions": 30,
+    "repeats": 2,
+    "rate": 0.06666666666666667
+   },
+   {
+    "paper": "Jan 2024 RAT206",
+    "type": "supplementary",
+    "course": "RAT206",
+    "questions": 24,
+    "repeats": 1,
+    "rate": 0.041666666666666664
+   },
+   {
+    "paper": "May 2024 RAT206",
+    "type": "regular",
+    "course": "RAT206",
+    "questions": 27,
+    "repeats": 8,
+    "rate": 0.2962962962962963
+   },
+   {
+    "paper": "Apr 2025 RAT206",
+    "type": "regular",
+    "course": "RAT206",
+    "questions": 28,
+    "repeats": 13,
+    "rate": 0.4642857142857143
+   },
+   {
+    "paper": "Jan 2026 RAT206",
+    "type": "supplementary",
+    "course": "RAT206",
+    "questions": 30,
+    "repeats": 3,
+    "rate": 0.1
+   },
+   {
+    "paper": "May 2026 RAT206",
+    "type": "supplementary",
+    "course": "RAT206",
+    "questions": 30,
+    "repeats": 10,
+    "rate": 0.3333333333333333
+   },
+   {
+    "paper": "Nov 2026",
+    "type": "regular",
+    "course": "PCEOT501",
+    "questions": 24,
+    "repeats": 2,
+    "rate": 0.08333333333333333
+   }
+  ]
+ },
+ "backtest": {
+  "20%": {
+   "mean": 0.414,
+   "worst": 0.37,
+   "random": 0.28968666666666665
+  },
+  "30%": {
+   "mean": 0.548,
+   "worst": 0.48,
+   "random": 0.4155566666666667
+  },
+  "40%": {
+   "mean": 0.646,
+   "worst": 0.58,
+   "random": 0.5406033333333333
+  },
+  "50%": {
+   "mean": 0.716,
+   "worst": 0.65,
+   "random": 0.6338
+  },
+  "60%": {
+   "mean": 0.8166666666666667,
+   "worst": 0.78,
+   "random": 0.7296933333333333
+  },
+  "70%": {
+   "mean": 0.874,
+   "worst": 0.81,
+   "random": 0.83027
+  },
+  "80%": {
+   "mean": 0.9339999999999999,
+   "worst": 0.85,
+   "random": 0.89746
+  }
+ },
+ "holdout": [
+  {
+   "paper": "Nov 2026",
+   "n_topics": 93,
+   "curves": {
+    "marks": {
+     "20%": 0.4,
+     "30%": 0.55,
+     "40%": 0.65,
+     "50%": 0.65,
+     "60%": 0.8333333333333334,
+     "70%": 0.95,
+     "80%": 1.0
+    },
+    "history only": {
+     "20%": 0.36666666666666664,
+     "30%": 0.6,
+     "40%": 0.7,
+     "50%": 0.7,
+     "60%": 0.8333333333333334,
+     "70%": 0.95,
+     "80%": 0.95
+    },
+    "notes only": {
+     "20%": 0.7166666666666667,
+     "30%": 0.8,
+     "40%": 0.8,
+     "50%": 0.85,
+     "60%": 0.9,
+     "70%": 1.0,
+     "80%": 1.0
+    },
+    "random": {
+     "20%": 0.2617777777777778,
+     "30%": 0.3813888888888889,
+     "40%": 0.5016666666666667,
+     "50%": 0.5832222222222222,
+     "60%": 0.7021666666666667,
+     "70%": 0.7932222222222223,
+     "80%": 0.8796111111111111
+    }
+   },
+   "optimistic": false
+  }
+ ],
+ "topics": [
+  {
+   "rank": 1,
+   "key": "M4_BOARD_ARDUINO_UNO",
+   "name": "Module 4: board, arduino, uno",
+   "module": 1,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 6,
+   "p": 1.0,
+   "p_history": 0.1414574223797245,
+   "p_notes": 0.4295248606739429,
+   "marks": 70.0
+  },
+  {
+   "rank": 2,
+   "key": "M4_PROGRAM_LM35_TEMPERATURE",
+   "name": "Module 4: program, lm35, temperature",
+   "module": 3,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 4,
+   "p": 0.742888716590538,
+   "p_history": 0.26655121646183394,
+   "p_notes": 0.3506629058850781,
+   "marks": 52.0
+  },
+  {
+   "rank": 3,
+   "key": "M1_LOCATION_NUMBERS_ADD",
+   "name": "Module 1: location, numbers, add",
+   "module": 2,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 5,
+   "p": 0.4287379378742825,
+   "p_history": 0.3583865376508852,
+   "p_notes": 0.3506629058850781,
+   "marks": 30.0
+  },
+  {
+   "rank": 4,
+   "key": "ARM_ALP",
+   "name": "ARM assembly programs: GCD, counting 1s, loops on registers",
+   "module": 4,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 1,
+   "p": 0.1431676391496617,
+   "p_history": 0.330849321288771,
+   "p_notes": 0.3719903527776642,
+   "marks": 10.0
+  },
+  {
+   "rank": 5,
+   "key": "M3_PROCESS_DESIGN_STEPS",
+   "name": "Module 3: process, design, steps",
+   "module": 1,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 5,
+   "p": 0.6858117903324222,
+   "p_history": 0.28070261001412133,
+   "p_notes": 0.39207783182765804,
+   "marks": 48.0
+  },
+  {
+   "rank": 6,
+   "key": "M2_INTERRUPT_MICROCONTROLLER_PRIORITY",
+   "name": "Module 2: interrupt, microcontroller, priority",
+   "module": 3,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 7,
+   "p": 0.5858921553285722,
+   "p_history": 0.37486496857717727,
+   "p_notes": 0.4295248606739429,
+   "marks": 41.0
+  },
+  {
+   "rank": 7,
+   "key": "M2_LED_OFF_MICROCONTROLLER",
+   "name": "Module 2: led, off, microcontroller",
+   "module": 2,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 3,
+   "p": 0.3572931829596617,
+   "p_history": 0.2681501437073304,
+   "p_notes": 0.30379212143509243,
+   "marks": 25.0
+  },
+  {
+   "rank": 8,
+   "key": "ARM_ARCH_RISC",
+   "name": "ARM architecture: RISC vs CISC, why ARM is RISC, features",
+   "module": 4,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 1,
+   "p": 0.0574901540452284,
+   "p_history": 0.330389777497074,
+   "p_notes": 0.3719903527776642,
+   "marks": 4.0
+  },
+  {
+   "rank": 9,
+   "key": "M4_PROTOCOL_SPI_COMMUNICATION",
+   "name": "Module 4: protocol, spi, communication",
+   "module": 3,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 6,
+   "p": 0.5858921553285722,
+   "p_history": 0.28575500801891085,
+   "p_notes": 0.4295248606739429,
+   "marks": 41.0
+  },
+  {
+   "rank": 10,
+   "key": "M4_OPERATING_SYSTEM_TIME",
+   "name": "Module 4: operating, system, time",
+   "module": 1,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 4,
+   "p": 0.5858133272324103,
+   "p_history": 0.1846190891375302,
+   "p_notes": 0.3506629058850781,
+   "marks": 41.0
+  },
+  {
+   "rank": 11,
+   "key": "M1_MODES_ADDRESSING",
+   "name": "Module 1: modes, addressing",
+   "module": 2,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 4,
+   "p": 0.3430604527698492,
+   "p_history": 0.25690303951665766,
+   "p_notes": 0.3506629058850781,
+   "marks": 24.0
+  },
+  {
+   "rank": 12,
+   "key": "ARM_MODES",
+   "name": "ARM operating modes: privileged and unprivileged, exceptions",
+   "module": 4,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 1,
+   "p": 0.0574901540452284,
+   "p_history": 0.330389777497074,
+   "p_notes": 0.3719903527776642,
+   "marks": 4.0
+  },
+  {
+   "rank": 13,
+   "key": "M2_DISPLAY_LCD_MESSAGE",
+   "name": "Module 2: display, lcd, message",
+   "module": 3,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 5,
+   "p": 0.5715751435265112,
+   "p_history": 0.28070261001412133,
+   "p_notes": 0.39207783182765804,
+   "marks": 40.0
+  },
+  {
+   "rank": 14,
+   "key": "M1_ORGANIZATION_MEMORY_MICROCONTROLLER",
+   "name": "Module 1: organization, memory, microcontroller",
+   "module": 1,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 5,
+   "p": 0.5572541655309325,
+   "p_history": 0.3583865376508852,
+   "p_notes": 0.3506629058850781,
+   "marks": 39.0
+  },
+  {
+   "rank": 15,
+   "key": "M1_MOV_DPTR_INSTRUCTION",
+   "name": "Module 1: mov, dptr, instruction",
+   "module": 2,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 2,
+   "p": 0.14304369560223745,
+   "p_history": 0.2563419774001579,
+   "p_notes": 0.2479935685184428,
+   "marks": 10.0
+  },
+  {
+   "rank": 16,
+   "key": "ARM_PROGRAMMERS_MODEL",
+   "name": "ARM programmer's model: registers R0-R15, SP/LR/PC, CPSR",
+   "module": 4,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 1,
+   "p": 0.04321057319448951,
+   "p_history": 0.330389777497074,
+   "p_notes": 0.3719903527776642,
+   "marks": 3.0
+  },
+  {
+   "rank": 17,
+   "key": "M3_PRODUCT_MODEL_DEVELOPMENT",
+   "name": "Module 3: product, model, development",
+   "module": 1,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 4,
+   "p": 0.5286950038294547,
+   "p_history": 0.2736596687592868,
+   "p_notes": 0.3506629058850781,
+   "marks": 37.0
+  },
+  {
+   "rank": 18,
+   "key": "M4_MOTOR_STEPPER_DIRECTION",
+   "name": "Module 4: motor, stepper, direction",
+   "module": 3,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 4,
+   "p": 0.47152982976557284,
+   "p_history": 0.35218633699649204,
+   "p_notes": 0.30379212143509243,
+   "marks": 33.0
+  },
+  {
+   "rank": 19,
+   "key": "M2_CONNECTED_P2",
+   "name": "Module 2: connected, p2",
+   "module": 2,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 2,
+   "p": 0.12876411475149857,
+   "p_history": 0.2614163286801,
+   "p_notes": 0.2479935685184428,
+   "marks": 9.0
+  },
+  {
+   "rank": 20,
+   "key": "ARM_CONDITIONAL",
+   "name": "ARM conditional execution and condition flags (N, Z, C, V)",
+   "module": 4,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 1,
+   "p": 0.04321057319448951,
+   "p_history": 0.330389777497074,
+   "p_notes": 0.3719903527776642,
+   "marks": 3.0
+  },
+  {
+   "rank": 21,
+   "key": "M1_ARCHITECTURE_MICROCONTROLLER",
+   "name": "Module 1: architecture, microcontroller",
+   "module": 1,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 5,
+   "p": 0.4858562612772381,
+   "p_history": 0.35823455001543636,
+   "p_notes": 0.3506629058850781,
+   "marks": 34.0
+  },
+  {
+   "rank": 22,
+   "key": "M2_HELP_MICROCONTROLLER_LCD",
+   "name": "Module 2: help, microcontroller, lcd",
+   "module": 3,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 3,
+   "p": 0.3858523446611395,
+   "p_history": 0.25924720754883507,
+   "p_notes": 0.30379212143509243,
+   "marks": 27.0
+  },
+  {
+   "rank": 23,
+   "key": "M1_ADDITION_OPERATIONS_ARITHMETIC",
+   "name": "Module 1: addition, operations, arithmetic",
+   "module": 2,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 1,
+   "p": 0.11441190298196904,
+   "p_history": 0.2570540655241318,
+   "p_notes": 0.17533145294253905,
+   "marks": 8.0
+  },
+  {
+   "rank": 24,
+   "key": "M3_TOOLS_CHAIN_SOFTWARE",
+   "name": "Module 3: tools, chain, software",
+   "module": 1,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 4,
+   "p": 0.4572970995757603,
+   "p_history": 0.27175381106329405,
+   "p_notes": 0.3506629058850781,
+   "marks": 32.0
+  },
+  {
+   "rank": 25,
+   "key": "M2_TIMER_OPERATION_COUNTER",
+   "name": "Module 2: timer, operation, counter",
+   "module": 3,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 4,
+   "p": 0.371619614471327,
+   "p_history": 0.27190028020868834,
+   "p_notes": 0.3506629058850781,
+   "marks": 26.0
+  },
+  {
+   "rank": 26,
+   "key": "M1_PROCESS_WRITING_DOWN",
+   "name": "Module 1: process, writing, down",
+   "module": 2,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 1,
+   "p": 0.10013232213123016,
+   "p_history": 0.23726319272321825,
+   "p_notes": 0.17533145294253905,
+   "marks": 7.0
+  },
+  {
+   "rank": 27,
+   "key": "M4_TASK",
+   "name": "Module 4: task",
+   "module": 1,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 4,
+   "p": 0.42869108721335614,
+   "p_history": 0.24669989563466055,
+   "p_notes": 0.30379212143509243,
+   "marks": 30.0
+  },
+  {
+   "rank": 28,
+   "key": "M2_COMMUNICATION_SERIAL_REGISTERS",
+   "name": "Module 2: communication, serial, registers",
+   "module": 3,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 3,
+   "p": 0.22877695530301168,
+   "p_history": 0.26875927739581795,
+   "p_notes": 0.30379212143509243,
+   "marks": 16.0
+  },
+  {
+   "rank": 29,
+   "key": "M2_PROGRAMMING_EMBEDDED",
+   "name": "Module 2: programming, embedded",
+   "module": 2,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 2,
+   "p": 0.0859253721992819,
+   "p_history": 0.2491894917486252,
+   "p_notes": 0.2479935685184428,
+   "marks": 6.0
+  },
+  {
+   "rank": 30,
+   "key": "M3_ELECTRONICS_COMPONENTS_APPLICATIONS",
+   "name": "Module 3: electronics, components, applications",
+   "module": 1,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 5,
+   "p": 0.40735996374301386,
+   "p_history": 0.2815418871891262,
+   "p_notes": 0.39207783182765804,
+   "marks": 28.5
+  },
+  {
+   "rank": 31,
+   "key": "M4_BLINK_LED_PROGRAM",
+   "name": "Module 4: blink, led, program",
+   "module": 3,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 3,
+   "p": 0.2144973744522728,
+   "p_history": 0.13543968548054813,
+   "p_notes": 0.30379212143509243,
+   "marks": 15.0
+  },
+  {
+   "rank": 32,
+   "key": "M1_ABOVE_MUL_ACCUMULATOR",
+   "name": "Module 1: above, mul, accumulator",
+   "module": 2,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 1,
+   "p": 0.08585274128049128,
+   "p_history": 0.2570540655241318,
+   "p_notes": 0.17533145294253905,
+   "marks": 6.0
+  },
+  {
+   "rank": 33,
+   "key": "M4_RTOS",
+   "name": "Module 4: rtos",
+   "module": 1,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 3,
+   "p": 0.3715727638104006,
+   "p_history": 0.18645118989017787,
+   "p_notes": 0.30379212143509243,
+   "marks": 26.0
+  },
+  {
+   "rank": 34,
+   "key": "M2_FUNCTION_REGISTER_SPECIAL",
+   "name": "Module 2: function, register, special",
+   "module": 3,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 3,
+   "p": 0.17160285730371524,
+   "p_history": 0.3450865846494507,
+   "p_notes": 0.2479935685184428,
+   "marks": 12.0
+  },
+  {
+   "rank": 35,
+   "key": "M2_MEANS_HIGH_GOES",
+   "name": "Module 2: means, high, goes",
+   "module": 2,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 1,
+   "p": 0.08585274128049128,
+   "p_history": 0.23726319272321825,
+   "p_notes": 0.17533145294253905,
+   "marks": 6.0
+  },
+  {
+   "rank": 36,
+   "key": "M4_OS_PROCESS",
+   "name": "Module 4: os, process",
+   "module": 1,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 3,
+   "p": 0.3715727638104006,
+   "p_history": 0.13520729586558305,
+   "p_notes": 0.30379212143509243,
+   "marks": 26.0
+  },
+  {
+   "rank": 37,
+   "key": "M2_TMOD_STRUCTURE_REGISTER",
+   "name": "Module 2: tmod, structure, register",
+   "module": 3,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 2,
+   "p": 0.15725064553418572,
+   "p_history": 0.2491894917486252,
+   "p_notes": 0.17533145294253905,
+   "marks": 11.0
+  },
+  {
+   "rank": 38,
+   "key": "DELAY_PROGRAMS",
+   "name": "8051 programs with software delays: toggling ports, delay loops",
+   "module": 2,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 1,
+   "p": 0.07176973489596729,
+   "p_history": 0.330389777497074,
+   "p_notes": 0.3719903527776642,
+   "marks": 5.0
+  },
+  {
+   "rank": 39,
+   "key": "M4_KERNEL_MONOLITHIC_FUNCTION",
+   "name": "Module 4: kernel, monolithic, function",
+   "module": 1,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 4,
+   "p": 0.3287808719191103,
+   "p_history": 0.1329151180881668,
+   "p_notes": 0.3506629058850781,
+   "marks": 23.0
+  },
+  {
+   "rank": 40,
+   "key": "M2_ADDRESSES_VECTOR_INDICATE",
+   "name": "Module 2: addresses, vector, indicate",
+   "module": 3,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 1,
+   "p": 0.12869148383270793,
+   "p_history": 0.23698825888199088,
+   "p_notes": 0.17533145294253905,
+   "marks": 9.0
+  },
+  {
+   "rank": 41,
+   "key": "M1_OUT_TYPE_INSTRUCTIONS",
+   "name": "Module 1: out, type, instructions",
+   "module": 2,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 1,
+   "p": 0.07157316042975238,
+   "p_history": 0.2570540655241318,
+   "p_notes": 0.17533145294253905,
+   "marks": 5.0
+  },
+  {
+   "rank": 42,
+   "key": "M4_WE_ARDUINO_IDE",
+   "name": "Module 4: we, arduino, ide",
+   "module": 1,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 4,
+   "p": 0.30022171021763255,
+   "p_history": 0.13280585840002693,
+   "p_notes": 0.3506629058850781,
+   "marks": 21.0
+  },
+  {
+   "rank": 43,
+   "key": "M4_SOUND_BUZZER_PLAY",
+   "name": "Module 4: sound, buzzer, play",
+   "module": 3,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 1,
+   "p": 0.11441190298196904,
+   "p_history": 0.11863159636160912,
+   "p_notes": 0.17533145294253905,
+   "marks": 8.0
+  },
+  {
+   "rank": 44,
+   "key": "ASM_DIRECTIVES",
+   "name": "8051 assembler directives (ORG, EQU, DB, END) vs instructions",
+   "module": 2,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 1,
+   "p": 0.0574901540452284,
+   "p_history": 0.330389777497074,
+   "p_notes": 0.3719903527776642,
+   "marks": 4.0
+  },
+  {
+   "rank": 45,
+   "key": "M3_DEVICE_DRIVERS_SYSTEMS",
+   "name": "Module 3: device, drivers, systems",
+   "module": 1,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 2,
+   "p": 0.3001190849603652,
+   "p_history": 0.24217743594719363,
+   "p_notes": 0.2479935685184428,
+   "marks": 21.0
+  },
+  {
+   "rank": 46,
+   "key": "SERIAL_PROGRAMS",
+   "name": "8051 serial programs and baud-rate calculation (TH1, SMOD)",
+   "module": 3,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 1,
+   "p": 0.10032889659744508,
+   "p_history": 0.330849321288771,
+   "p_notes": 0.3719903527776642,
+   "marks": 7.0
+  },
+  {
+   "rank": 47,
+   "key": "M1_STACK_R6_WHERE",
+   "name": "Module 1: stack, r6, where",
+   "module": 2,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 1,
+   "p": 0.05729357957901349,
+   "p_history": 0.23821874749503846,
+   "p_notes": 0.17533145294253905,
+   "marks": 4.0
+  },
+  {
+   "rank": 48,
+   "key": "M4_FUNCTIONAL_LAYERS_COMPUTER",
+   "name": "Module 4: functional, layers, computer",
+   "module": 1,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 3,
+   "p": 0.28589527870596726,
+   "p_history": 0.13384416403699329,
+   "p_notes": 0.30379212143509243,
+   "marks": 20.0
+  },
+  {
+   "rank": 49,
+   "key": "M2_MHZ_LOADED_HEXADECIMAL",
+   "name": "Module 2: mhz, loaded, hexadecimal",
+   "module": 3,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 2,
+   "p": 0.10013232213123016,
+   "p_history": 0.33901830234384445,
+   "p_notes": 0.17533145294253905,
+   "marks": 7.0
+  },
+  {
+   "rank": 50,
+   "key": "FLAGS_NUMERICAL",
+   "name": "8051 flags after arithmetic: CY, AC, OV, P worked examples",
+   "module": 2,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 1,
+   "p": 0.04321057319448951,
+   "p_history": 0.330389777497074,
+   "p_notes": 0.3719903527776642,
+   "marks": 3.0
+  },
+  {
+   "rank": 51,
+   "key": "M3_HARDWARE_SYSTEMS_EMBEDDED",
+   "name": "Module 3: hardware, systems, embedded",
+   "module": 1,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 3,
+   "p": 0.23586097113204024,
+   "p_history": 0.2595511024497371,
+   "p_notes": 0.2479935685184428,
+   "marks": 16.5
+  },
+  {
+   "rank": 52,
+   "key": "M4_RS232_HELPS_COMMUNICATION",
+   "name": "Module 4: rs232, helps, communication",
+   "module": 3,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 1,
+   "p": 0.10013232213123016,
+   "p_history": 0.23821874749503846,
+   "p_notes": 0.17533145294253905,
+   "marks": 7.0
+  },
+  {
+   "rank": 53,
+   "key": "M2_THERE_MANY_MICROPROCESSORS",
+   "name": "Module 2: there, many, microprocessors",
+   "module": 2,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 1,
+   "p": 0.0430139987282746,
+   "p_history": 0.23726319272321825,
+   "p_notes": 0.17533145294253905,
+   "marks": 3.0
+  },
+  {
+   "rank": 54,
+   "key": "M1_FEATURES_MICROCONTROLLER",
+   "name": "Module 1: features, microcontroller",
+   "module": 1,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 3,
+   "p": 0.22877695530301168,
+   "p_history": 0.2531763484902504,
+   "p_notes": 0.30379212143509243,
+   "marks": 16.0
+  },
+  {
+   "rank": 55,
+   "key": "TIMER_PROGRAMS",
+   "name": "8051 timer programs: delay / square wave with Timer modes 1 and 2",
+   "module": 3,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 1,
+   "p": 0.07176973489596729,
+   "p_history": 0.330389777497074,
+   "p_notes": 0.3719903527776642,
+   "marks": 5.0
+  },
+  {
+   "rank": 56,
+   "key": "M2_MUL_DIV_AB",
+   "name": "Module 2: mul, div, ab",
+   "module": 2,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 1,
+   "p": 0.0430139987282746,
+   "p_history": 0.23821874749503846,
+   "p_notes": 0.17533145294253905,
+   "marks": 3.0
+  },
+  {
+   "rank": 57,
+   "key": "M3_GENERAL_PURPOSE_SYSTEM",
+   "name": "Module 3: general, purpose, system",
+   "module": 1,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 3,
+   "p": 0.20021779360153394,
+   "p_history": 0.2589554480430207,
+   "p_notes": 0.30379212143509243,
+   "marks": 14.0
+  },
+  {
+   "rank": 58,
+   "key": "INTERRUPT_PROGRAMS",
+   "name": "8051 interrupt programs: Timer ISR square wave, IE bit setting",
+   "module": 3,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 1,
+   "p": 0.07176973489596729,
+   "p_history": 0.330389777497074,
+   "p_notes": 0.3719903527776642,
+   "marks": 5.0
+  },
+  {
+   "rank": 59,
+   "key": "M1_USED_MICROCONTROLLER",
+   "name": "Module 1: used, microcontroller",
+   "module": 1,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 3,
+   "p": 0.20016201900519304,
+   "p_history": 0.34136073456995397,
+   "p_notes": 0.2479935685184428,
+   "marks": 14.0
+  },
+  {
+   "rank": 60,
+   "key": "M2_PINS_RS_232_CONNECTOR",
+   "name": "Module 2: pins, rs-232, connector",
+   "module": 3,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 1,
+   "p": 0.05729357957901349,
+   "p_history": 0.23698825888199088,
+   "p_notes": 0.17533145294253905,
+   "marks": 4.0
+  },
+  {
+   "rank": 61,
+   "key": "M1_BETWEEN_MICROPROCESSOR_MICROCONTROLLE",
+   "name": "Module 1: between, microprocessor, microcontroller",
+   "module": 1,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 4,
+   "p": 0.17165863190005615,
+   "p_history": 0.34832785356486556,
+   "p_notes": 0.30379212143509243,
+   "marks": 12.0
+  },
+  {
+   "rank": 62,
+   "key": "M1_RATE_BAUD",
+   "name": "Module 1: rate, baud",
+   "module": 3,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 1,
+   "p": 0.0430139987282746,
+   "p_history": 0.23698825888199088,
+   "p_notes": 0.17533145294253905,
+   "marks": 3.0
+  },
+  {
+   "rank": 63,
+   "key": "M3_CHARACTERISTICS_SYSTEM_EMBEDDED",
+   "name": "Module 3: characteristics, system, embedded",
+   "module": 1,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 3,
+   "p": 0.15732327645297634,
+   "p_history": 0.34617111442636844,
+   "p_notes": 0.2479935685184428,
+   "marks": 11.0
+  },
+  {
+   "rank": 64,
+   "key": "M2_DATA_PROGRAMMED_TRANSFER",
+   "name": "Module 2: data, programmed, transfer",
+   "module": 3,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 1,
+   "p": 0.0430139987282746,
+   "p_history": 0.23698825888199088,
+   "p_notes": 0.17533145294253905,
+   "marks": 3.0
+  },
+  {
+   "rank": 65,
+   "key": "M4_MEMORY",
+   "name": "Module 4: memory",
+   "module": 1,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 2,
+   "p": 0.15732327645297634,
+   "p_history": 0.13121784428456762,
+   "p_notes": 0.2479935685184428,
+   "marks": 11.0
+  },
+  {
+   "rank": 66,
+   "key": "M4_GPIO_FUNCTIONS",
+   "name": "Module 4: gpio, functions",
+   "module": 1,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 2,
+   "p": 0.15732327645297634,
+   "p_history": 0.13226197197728307,
+   "p_notes": 0.2479935685184428,
+   "marks": 11.0
+  },
+  {
+   "rank": 67,
+   "key": "M4_BASIC",
+   "name": "Module 4: basic",
+   "module": 1,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 2,
+   "p": 0.14304369560223745,
+   "p_history": 0.12089827541087711,
+   "p_notes": 0.2479935685184428,
+   "marks": 10.0
+  },
+  {
+   "rank": 68,
+   "key": "M4_SPECIFICATIONS_TECHNICAL_UNO",
+   "name": "Module 4: specifications, technical, uno",
+   "module": 1,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 2,
+   "p": 0.12876411475149857,
+   "p_history": 0.13070816434005,
+   "p_notes": 0.2479935685184428,
+   "marks": 9.0
+  },
+  {
+   "rank": 69,
+   "key": "M1_P3_P0_ALTERNATE",
+   "name": "Module 1: p3, p0, alternate",
+   "module": 1,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 1,
+   "p": 0.12869148383270793,
+   "p_history": 0.2570540655241318,
+   "p_notes": 0.17533145294253905,
+   "marks": 9.0
+  },
+  {
+   "rank": 70,
+   "key": "M1_PINS_YOUR_ANSWER",
+   "name": "Module 1: pins, your, answer",
+   "module": 1,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 1,
+   "p": 0.10013232213123016,
+   "p_history": 0.23726319272321825,
+   "p_notes": 0.17533145294253905,
+   "marks": 7.0
+  },
+  {
+   "rank": 71,
+   "key": "M1_PSW_FORMAT_BIT",
+   "name": "Module 1: psw, format, bit",
+   "module": 1,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 2,
+   "p": 0.10013232213123016,
+   "p_history": 0.33901830234384445,
+   "p_notes": 0.17533145294253905,
+   "marks": 7.0
+  },
+  {
+   "rank": 72,
+   "key": "M3_ADDRESS_TECHNIQUES_TRANSLATION",
+   "name": "Module 3: address, techniques, translation",
+   "module": 1,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 1,
+   "p": 0.10013232213123016,
+   "p_history": 0.23698825888199088,
+   "p_notes": 0.17533145294253905,
+   "marks": 7.0
+  },
+  {
+   "rank": 73,
+   "key": "M3_ASSUMPTIONS_RESOURCES_REQUIRED",
+   "name": "Module 3: assumptions, resources, required",
+   "module": 1,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 1,
+   "p": 0.10013232213123016,
+   "p_history": 0.23726319272321825,
+   "p_notes": 0.17533145294253905,
+   "marks": 7.0
+  },
+  {
+   "rank": 74,
+   "key": "M3_SOC",
+   "name": "Module 3: soc",
+   "module": 1,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 2,
+   "p": 0.0859253721992819,
+   "p_history": 0.24860963260479355,
+   "p_notes": 0.2479935685184428,
+   "marks": 6.0
+  },
+  {
+   "rank": 75,
+   "key": "M4_FEATURES",
+   "name": "Module 4: features",
+   "module": 1,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 2,
+   "p": 0.0859253721992819,
+   "p_history": 0.12745432406751028,
+   "p_notes": 0.2479935685184428,
+   "marks": 6.0
+  },
+  {
+   "rank": 76,
+   "key": "M4_POSIX",
+   "name": "Module 4: posix",
+   "module": 1,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 2,
+   "p": 0.0859253721992819,
+   "p_history": 0.12430481630239677,
+   "p_notes": 0.2479935685184428,
+   "marks": 6.0
+  },
+  {
+   "rank": 77,
+   "key": "M1_PIN_MICROCONTROLLER",
+   "name": "Module 1: pin, microcontroller",
+   "module": 1,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 1,
+   "p": 0.08585274128049128,
+   "p_history": 0.23698825888199088,
+   "p_notes": 0.17533145294253905,
+   "marks": 6.0
+  },
+  {
+   "rank": 78,
+   "key": "M4_THEY_WORLD_PHYSICAL",
+   "name": "Module 4: they, world, physical",
+   "module": 1,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 1,
+   "p": 0.08585274128049128,
+   "p_history": 0.11863159636160912,
+   "p_notes": 0.17533145294253905,
+   "marks": 6.0
+  },
+  {
+   "rank": 79,
+   "key": "M1_AFTER_CONTAINS_SKETCH",
+   "name": "Module 1: after, contains, sketch",
+   "module": 1,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 1,
+   "p": 0.05729357957901349,
+   "p_history": 0.23698825888199088,
+   "p_notes": 0.17533145294253905,
+   "marks": 4.0
+  },
+  {
+   "rank": 80,
+   "key": "M3_OPERATING_SYSTEM",
+   "name": "Module 3: operating, system",
+   "module": 1,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 1,
+   "p": 0.05729357957901349,
+   "p_history": 0.24398964387016459,
+   "p_notes": 0.17533145294253905,
+   "marks": 4.0
+  },
+  {
+   "rank": 81,
+   "key": "M1_COMPONENTS_MICROCONTROLLER",
+   "name": "Module 1: components, microcontroller",
+   "module": 1,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 1,
+   "p": 0.0430139987282746,
+   "p_history": 0.23726319272321825,
+   "p_notes": 0.17533145294253905,
+   "marks": 3.0
+  },
+  {
+   "rank": 82,
+   "key": "M1_POINTER_ABOUT_DATA",
+   "name": "Module 1: pointer, about, data",
+   "module": 1,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 1,
+   "p": 0.0430139987282746,
+   "p_history": 0.23765633638117087,
+   "p_notes": 0.17533145294253905,
+   "marks": 3.0
+  },
+  {
+   "rank": 83,
+   "key": "M1_CLOCK_SYSTEM_BUSES",
+   "name": "Module 1: clock, system, buses",
+   "module": 1,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 1,
+   "p": 0.0430139987282746,
+   "p_history": 0.25021058231977683,
+   "p_notes": 0.17533145294253905,
+   "marks": 3.0
+  },
+  {
+   "rank": 84,
+   "key": "M1_PORT1_STRUCTURE_MICROCONTROLLERS",
+   "name": "Module 1: port1, structure, microcontrollers",
+   "module": 1,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 1,
+   "p": 0.0430139987282746,
+   "p_history": 0.25021058231977683,
+   "p_notes": 0.17533145294253905,
+   "marks": 3.0
+  },
+  {
+   "rank": 85,
+   "key": "M1_BASIC_COMPUTER_BLOCK",
+   "name": "Module 1: basic, computer, block",
+   "module": 1,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 1,
+   "p": 0.0430139987282746,
+   "p_history": 0.2570540655241318,
+   "p_notes": 0.17533145294253905,
+   "marks": 3.0
+  },
+  {
+   "rank": 86,
+   "key": "M3_DOG_WATCH_TIMER",
+   "name": "Module 3: dog, watch, timer",
+   "module": 1,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 1,
+   "p": 0.0430139987282746,
+   "p_history": 0.23698825888199088,
+   "p_notes": 0.17533145294253905,
+   "marks": 3.0
+  },
+  {
+   "rank": 87,
+   "key": "M3_ASSEMBLER_BETWEEN_INTERPRETER",
+   "name": "Module 3: assembler, between, interpreter",
+   "module": 1,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 1,
+   "p": 0.0430139987282746,
+   "p_history": 0.24398964387016459,
+   "p_notes": 0.17533145294253905,
+   "marks": 3.0
+  },
+  {
+   "rank": 88,
+   "key": "M3_TYPES_IDENTIFY_SYSTEMS",
+   "name": "Module 3: types, identify, systems",
+   "module": 1,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 1,
+   "p": 0.0430139987282746,
+   "p_history": 0.25021058231977683,
+   "p_notes": 0.17533145294253905,
+   "marks": 3.0
+  },
+  {
+   "rank": 89,
+   "key": "M4_NOT_WHEN_NECESSARY",
+   "name": "Module 4: not, when, necessary",
+   "module": 1,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 1,
+   "p": 0.0430139987282746,
+   "p_history": 0.11863159636160912,
+   "p_notes": 0.17533145294253905,
+   "marks": 3.0
+  },
+  {
+   "rank": 90,
+   "key": "M4_ABSTRACTION",
+   "name": "Module 4: abstraction",
+   "module": 1,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 1,
+   "p": 0.0430139987282746,
+   "p_history": 0.12199482193508229,
+   "p_notes": 0.17533145294253905,
+   "marks": 3.0
+  },
+  {
+   "rank": 91,
+   "key": "M4_NO_PIN_MODE",
+   "name": "Module 4: no, pin, mode",
+   "module": 1,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 1,
+   "p": 0.0430139987282746,
+   "p_history": 0.12510529115988842,
+   "p_notes": 0.17533145294253905,
+   "marks": 3.0
+  },
+  {
+   "rank": 92,
+   "key": "M4_DIGITAL_PWM_FEATURE",
+   "name": "Module 4: digital, pwm, feature",
+   "module": 1,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 1,
+   "p": 0.0430139987282746,
+   "p_history": 0.1285270327620659,
+   "p_notes": 0.17533145294253905,
+   "marks": 3.0
+  }
+ ],
+ "questions": [
+  {
+   "family": 18,
+   "topic": "M3_PROCESS_DESIGN_STEPS",
+   "module": 1,
+   "p": 0.26123615604074885,
+   "times": 5,
+   "current_course": false,
+   "sessions": [
+    "Jun 2022 RAT206",
+    "May 2024 RAT206",
+    "Apr 2025 RAT206",
+    "Jan 2026 RAT206",
+    "May 2026 RAT206"
+   ],
+   "latest": "Describe the hardware-software co-design steps in the Embedded System development process.",
+   "checked": true,
+   "wordings": [
+    "Explain in detail the design process in embedded system.",
+    "Explain in detail the steps involved in embedded system design process with neat diagram.",
+    "Explain in detail the embedded system design process.",
+    "Identify the different steps involved in the Embedded System Design Process.",
+    "Describe the hardware-software co-design steps in the Embedded System development process."
+   ]
+  },
+  {
+   "family": 72,
+   "topic": "M4_BOARD_ARDUINO_UNO",
+   "module": 1,
+   "p": 0.19045761513820297,
+   "times": 3,
+   "current_course": false,
+   "sessions": [
+    "Jan 2024 RAT206",
+    "Apr 2025 RAT206",
+    "May 2026 RAT206"
+   ],
+   "latest": "With the help of a board level schematic explain the different elements of Arduino UNO board.",
+   "checked": true,
+   "wordings": [
+    "Draw the board level schematic representation of Arduino Uno and explain each component.",
+    "Explain the components of Arduino Uno board with the help of block level schematic diagram.",
+    "With the help of a board level schematic explain the different elements of Arduino UNO board."
+   ]
+  },
+  {
+   "family": 65,
+   "topic": "M1_ORGANIZATION_MEMORY_MICROCONTROLLER",
+   "module": 1,
+   "p": 0.18194279895917284,
+   "times": 4,
+   "current_course": true,
+   "sessions": [
+    "Jan 2024 RAT206",
+    "May 2024 RAT206",
+    "Apr 2025 RAT206",
+    "Nov 2026"
+   ],
+   "latest": "Explain the memory organization in 8051 microcontroller.",
+   "checked": true,
+   "wordings": [
+    "Explain the memory organization in 8051 microcontrollers.",
+    "Explain in detail about the memory organization of 8051 Microcontroller.",
+    "Explain in detail the internal memory organization of 8051 microcontroller.",
+    "Explain the memory organization in 8051 microcontroller."
+   ]
+  },
+  {
+   "family": 92,
+   "topic": "M4_PROGRAM_LM35_TEMPERATURE",
+   "module": 3,
+   "p": 0.14148881327491422,
+   "times": 2,
+   "current_course": false,
+   "sessions": [
+    "May 2024 RAT206",
+    "Apr 2025 RAT206"
+   ],
+   "latest": "Write an embedded C program to monitor the temperature of a system using LM35 and seven segment display with the aid of Arduino Uno board.",
+   "checked": true,
+   "wordings": [
+    "Write a program to monitor the room temperature by interfacing LM35 and seven segment display with Arduino Uno board.",
+    "Write an embedded C program to monitor the temperature of a system using LM35 and seven segment display with the aid of Arduino Uno board."
+   ]
+  },
+  {
+   "family": 47,
+   "topic": "M4_BOARD_ARDUINO_UNO",
+   "module": 1,
+   "p": 0.12697174342546866,
+   "times": 2,
+   "current_course": false,
+   "sessions": [
+    "Jun 2023 RAT206",
+    "May 2024 RAT206"
+   ],
+   "latest": "Explain the different pins of Arduino Uno Board.",
+   "checked": true,
+   "wordings": [
+    "Explain different pins/parts of Arduino Board.",
+    "Explain the different pins of Arduino Uno Board."
+   ]
+  },
+  {
+   "family": 4,
+   "topic": "M3_ELECTRONICS_COMPONENTS_APPLICATIONS",
+   "module": 1,
+   "p": 0.12413569151564678,
+   "times": 4,
+   "current_course": false,
+   "sessions": [
+    "Jun 2022 RAT206",
+    "May 2024 RAT206",
+    "Apr 2025 RAT206",
+    "May 2026 RAT206"
+   ],
+   "latest": "Define an Embedded System and describe the components also.",
+   "checked": true,
+   "wordings": [
+    "What is an embedded system? What are the components of embedded system?",
+    "Define an Embedded system.",
+    "Define an embedded system and list any four features of an embedded system. Explain the applications of embedded system in consumer electronics and robotics.",
+    "Define an Embedded System and describe the components also."
+   ]
+  },
+  {
+   "family": 25,
+   "topic": "M4_PROTOCOL_SPI_COMMUNICATION",
+   "module": 3,
+   "p": 0.11158762263206144,
+   "times": 3,
+   "current_course": false,
+   "sessions": [
+    "Jun 2022 RAT206",
+    "May 2024 RAT206",
+    "Apr 2025 RAT206"
+   ],
+   "latest": "Explain the term SPI protocol.",
+   "checked": true,
+   "wordings": [
+    "Briefly explain the SPI and USB protocol with example.",
+    "Explain SPI communication protocol.",
+    "Explain the term SPI protocol."
+   ]
+  },
+  {
+   "family": 74,
+   "topic": "M4_FUNCTIONAL_LAYERS_COMPUTER",
+   "module": 1,
+   "p": 0.10890186592322078,
+   "times": 3,
+   "current_course": false,
+   "sessions": [
+    "Jan 2024 RAT206",
+    "May 2024 RAT206",
+    "May 2026 RAT206"
+   ],
+   "latest": "Describe the functional layers of an OS in detail.",
+   "checked": true,
+   "wordings": [
+    "Explain the functional layers of a computer system.",
+    "Explain the different functional layers of a computer system?",
+    "Describe the functional layers of an OS in detail."
+   ]
+  },
+  {
+   "family": 43,
+   "topic": "M3_PRODUCT_MODEL_DEVELOPMENT",
+   "module": 1,
+   "p": 0.10069398956484102,
+   "times": 2,
+   "current_course": false,
+   "sessions": [
+    "Jun 2023 RAT206",
+    "Apr 2025 RAT206"
+   ],
+   "latest": "Discuss the waterfall model of embedded product development lifecycle.",
+   "checked": true,
+   "wordings": [
+    "Draw the waterfall model of the embedded product development process and explain it.",
+    "Discuss the waterfall model of embedded product development lifecycle."
+   ]
+  },
+  {
+   "family": 12,
+   "topic": "M1_MODES_ADDRESSING",
+   "module": 2,
+   "p": 0.0980077135241664,
+   "times": 3,
+   "current_course": false,
+   "sessions": [
+    "Jun 2022 RAT206",
+    "Jun 2023 RAT206",
+    "Jan 2024 RAT206"
+   ],
+   "latest": "Describe the different types of addressing modes in 8051.",
+   "checked": true,
+   "wordings": [
+    "Explain briefly the five addressing modes of 8051 with example for each.",
+    "CPU can access data in various ways which are called addressing modes. Explain the various addressing modes used by the 8051 microcontroller.",
+    "Describe the different types of addressing modes in 8051."
+   ]
+  },
+  {
+   "family": 158,
+   "topic": "M4_TASK",
+   "module": 1,
+   "p": 0.09185341736436659,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "Nov 2026"
+   ],
+   "latest": "Distinguish between hard and soft real-time systems with one application of each.",
+   "checked": true,
+   "wordings": [
+    "Distinguish between hard and soft real-time systems with one application of each."
+   ]
+  },
+  {
+   "family": 107,
+   "topic": "M2_LED_OFF_MICROCONTROLLER",
+   "module": 2,
+   "p": 0.09073227670884638,
+   "times": 2,
+   "current_course": false,
+   "sessions": [
+    "Apr 2025 RAT206",
+    "May 2026 RAT206"
+   ],
+   "latest": "Write an ALP to turn on and turn off an LED by interfacing with 8051 microcontroller",
+   "checked": true,
+   "wordings": [
+    "Write an ALP to turn on and turn off an LED with 8051 microcontroller.",
+    "Write an ALP to turn on and turn off an LED by interfacing with 8051 microcontroller"
+   ]
+  },
+  {
+   "family": 173,
+   "topic": "M4_MOTOR_STEPPER_DIRECTION",
+   "module": 3,
+   "p": 0.08980644684367384,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "Nov 2026"
+   ],
+   "latest": "Explain the interfacing of a stepper motor with the 8051 microcontroller.",
+   "checked": true,
+   "wordings": [
+    "Explain the interfacing of a stepper motor with the 8051 microcontroller."
+   ]
+  },
+  {
+   "family": 44,
+   "topic": "M3_TOOLS_CHAIN_SOFTWARE",
+   "module": 1,
+   "p": 0.08709571499481664,
+   "times": 2,
+   "current_course": false,
+   "sessions": [
+    "Jun 2023 RAT206",
+    "May 2026 RAT206"
+   ],
+   "latest": "Explain in detail the software development tools used in Embedded System design process.",
+   "checked": true,
+   "wordings": [
+    "List the software development tools in an embedded system and state the function of Compiler and Debugger.",
+    "Explain in detail the software development tools used in Embedded System design process."
+   ]
+  },
+  {
+   "family": 15,
+   "topic": "M2_DISPLAY_LCD_MESSAGE",
+   "module": 3,
+   "p": 0.08708867096666831,
+   "times": 2,
+   "current_course": false,
+   "sessions": [
+    "Jun 2022 RAT206",
+    "May 2024 RAT206"
+   ],
+   "latest": "Explain about the interfacing of LCD peripheral with 8051 Microcontroller. Write an ALP to display the message 'HELLO' in LCD Display.",
+   "checked": true,
+   "wordings": [
+    "Interface an LCD display to 8051 and write an ALP to display the message 'VERY GOOD'.",
+    "Explain about the interfacing of LCD peripheral with 8051 Microcontroller. Write an ALP to display the message 'HELLO' in LCD Display."
+   ]
+  },
+  {
+   "family": 165,
+   "topic": "M1_ARCHITECTURE_MICROCONTROLLER",
+   "module": 1,
+   "p": 0.07931573556242262,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "Nov 2026"
+   ],
+   "latest": "Explain the on-chip peripherals of the 8051 microcontroller other than memory, stating one typical use of each.",
+   "checked": true,
+   "wordings": [
+    "Explain the on-chip peripherals of the 8051 microcontroller other than memory, stating one typical use of each."
+   ]
+  },
+  {
+   "family": 175,
+   "topic": "M2_INTERRUPT_MICROCONTROLLER_PRIORITY",
+   "module": 3,
+   "p": 0.07825625483287425,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "Nov 2026"
+   ],
+   "latest": "Explain the Interrupt Priority (IP) register of the 8051 and how the 8051 responds when two or more interrupts are requested at the same time, including the default priority order.",
+   "checked": true,
+   "wordings": [
+    "Explain the Interrupt Priority (IP) register of the 8051 and how the 8051 responds when two or more interrupts are requested at the same time, including the default priority order."
+   ]
+  },
+  {
+   "family": 73,
+   "topic": "M4_PROGRAM_LM35_TEMPERATURE",
+   "module": 3,
+   "p": 0.07074440663745711,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jan 2024 RAT206"
+   ],
+   "latest": "Explain in detail the interfacing of temperature sensor LM35 with relevant program and circuit connection.",
+   "checked": true,
+   "wordings": [
+    "Explain in detail the interfacing of temperature sensor LM35 with relevant program and circuit connection."
+   ]
+  },
+  {
+   "family": 133,
+   "topic": "M4_PROGRAM_LM35_TEMPERATURE",
+   "module": 3,
+   "p": 0.07074440663745711,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jan 2026 RAT206"
+   ],
+   "latest": "Write a program to display numbers 0 to 9 using a 7-segment display interfaced with Arduino UNO.",
+   "checked": true,
+   "wordings": [
+    "Write a program to display numbers 0 to 9 using a 7-segment display interfaced with Arduino UNO."
+   ]
+  },
+  {
+   "family": 168,
+   "topic": "M1_LOCATION_NUMBERS_ADD",
+   "module": 2,
+   "p": 0.0699912044286916,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "Nov 2026"
+   ],
+   "latest": "Write an 8051 ALP/Embedded C program to copy a block of 12 bytes of data from internal RAM locations starting at 30H to locations starting at 50H.",
+   "checked": true,
+   "wordings": [
+    "Write an 8051 ALP/Embedded C program to copy a block of 12 bytes of data from internal RAM locations starting at 30H to locations starting at 50H."
+   ]
+  },
+  {
+   "family": 22,
+   "topic": "M4_BOARD_ARDUINO_UNO",
+   "module": 1,
+   "p": 0.06348587171273433,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jun 2022 RAT206"
+   ],
+   "latest": "Briefly explain the architecture of Arduino board with neat block diagram.",
+   "checked": true,
+   "wordings": [
+    "Briefly explain the architecture of Arduino board with neat block diagram."
+   ]
+  },
+  {
+   "family": 83,
+   "topic": "M4_BOARD_ARDUINO_UNO",
+   "module": 1,
+   "p": 0.06348587171273433,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "May 2024 RAT206"
+   ],
+   "latest": "Justify the recommendation for Arduino Uno board over other boards for beginners.",
+   "checked": true,
+   "wordings": [
+    "Justify the recommendation for Arduino Uno board over other boards for beginners."
+   ]
+  },
+  {
+   "family": 34,
+   "topic": "M4_TASK",
+   "module": 1,
+   "p": 0.06123561157624439,
+   "times": 2,
+   "current_course": false,
+   "sessions": [
+    "Jun 2023 RAT206",
+    "Apr 2025 RAT206"
+   ],
+   "latest": "Compare a preemptible task and a non-preemptible task.",
+   "checked": true,
+   "wordings": [
+    "Define task and task state.",
+    "Compare a preemptible task and a non-preemptible task."
+   ]
+  },
+  {
+   "family": 30,
+   "topic": "M3_CHARACTERISTICS_SYSTEM_EMBEDDED",
+   "module": 1,
+   "p": 0.05992683207792415,
+   "times": 3,
+   "current_course": true,
+   "sessions": [
+    "Jun 2023 RAT206",
+    "May 2026 RAT206",
+    "Nov 2026"
+   ],
+   "latest": "Explain the characteristics of an embedded system.",
+   "checked": true,
+   "wordings": [
+    "What are the important characteristics of an Embedded System?",
+    "Discuss the desirable features and characteristics of an Embedded System.",
+    "Explain the characteristics of an embedded system."
+   ]
+  },
+  {
+   "family": 88,
+   "topic": "M2_TMOD_STRUCTURE_REGISTER",
+   "module": 3,
+   "p": 0.05989916585476784,
+   "times": 2,
+   "current_course": false,
+   "sessions": [
+    "May 2024 RAT206",
+    "Apr 2025 RAT206"
+   ],
+   "latest": "What is a TMOD register? Explain the different modes of timer used in 8051.",
+   "checked": true,
+   "wordings": [
+    "Explain the structure of TMOD register.",
+    "What is a TMOD register? Explain the different modes of timer used in 8051."
+   ]
+  },
+  {
+   "family": 89,
+   "topic": "M2_COMMUNICATION_SERIAL_REGISTERS",
+   "module": 3,
+   "p": 0.05809641774078781,
+   "times": 2,
+   "current_course": false,
+   "sessions": [
+    "May 2024 RAT206",
+    "Apr 2025 RAT206"
+   ],
+   "latest": "Describe the 8051 serial communication procedure and its registers in detail.",
+   "checked": true,
+   "wordings": [
+    "Explain about the serial communication registers in 8051 Microcontroller.",
+    "Describe the 8051 serial communication procedure and its registers in detail."
+   ]
+  },
+  {
+   "family": 7,
+   "topic": "M4_WE_ARDUINO_IDE",
+   "module": 1,
+   "p": 0.05717951094076296,
+   "times": 2,
+   "current_course": false,
+   "sessions": [
+    "Jun 2022 RAT206",
+    "Jun 2023 RAT206"
+   ],
+   "latest": "Why should we use Arduino? In which language was the Arduino software written?",
+   "checked": true,
+   "wordings": [
+    "Why we should use Arduino?",
+    "Why should we use Arduino? In which language was the Arduino software written?"
+   ]
+  },
+  {
+   "family": 32,
+   "topic": "M4_WE_ARDUINO_IDE",
+   "module": 1,
+   "p": 0.05717951094076296,
+   "times": 2,
+   "current_course": false,
+   "sessions": [
+    "Jun 2023 RAT206",
+    "Jan 2026 RAT206"
+   ],
+   "latest": "Describe how we can program Arduino using the Arduino IDE.",
+   "checked": true,
+   "wordings": [
+    "What is an IDE? What are the features of Arduino IDE?",
+    "Describe how we can program Arduino using the Arduino IDE."
+   ]
+  },
+  {
+   "family": 45,
+   "topic": "M3_DEVICE_DRIVERS_SYSTEMS",
+   "module": 1,
+   "p": 0.057159965179010876,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jun 2023 RAT206"
+   ],
+   "latest": "Describe the parallel port and serial port device drivers in embedded systems.",
+   "checked": true,
+   "wordings": [
+    "Describe the parallel port and serial port device drivers in embedded systems."
+   ]
+  },
+  {
+   "family": 69,
+   "topic": "M3_DEVICE_DRIVERS_SYSTEMS",
+   "module": 1,
+   "p": 0.057159965179010876,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jan 2024 RAT206"
+   ],
+   "latest": "Describe middleware and device drivers in embedded system software.",
+   "checked": true,
+   "wordings": [
+    "Describe middleware and device drivers in embedded system software."
+   ]
+  },
+  {
+   "family": 70,
+   "topic": "M3_DEVICE_DRIVERS_SYSTEMS",
+   "module": 1,
+   "p": 0.057159965179010876,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jan 2024 RAT206"
+   ],
+   "latest": "Explain about memory and device peripherals in embedded systems.",
+   "checked": true,
+   "wordings": [
+    "Explain about memory and device peripherals in embedded systems."
+   ]
+  },
+  {
+   "family": 24,
+   "topic": "M4_OPERATING_SYSTEM_TIME",
+   "module": 1,
+   "p": 0.05578630461043028,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jun 2022 RAT206"
+   ],
+   "latest": "What is an Embedded operating system? Briefly explain the types of embedded operating system.",
+   "checked": true,
+   "wordings": [
+    "What is an Embedded operating system? Briefly explain the types of embedded operating system."
+   ]
+  },
+  {
+   "family": 51,
+   "topic": "M4_OPERATING_SYSTEM_TIME",
+   "module": 1,
+   "p": 0.05578630461043028,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jun 2023 RAT206"
+   ],
+   "latest": "Explain the characteristics of a Real Time embedded operating system.",
+   "checked": true,
+   "wordings": [
+    "Explain the characteristics of a Real Time embedded operating system."
+   ]
+  },
+  {
+   "family": 53,
+   "topic": "M4_OPERATING_SYSTEM_TIME",
+   "module": 1,
+   "p": 0.05578630461043028,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jun 2023 RAT206"
+   ],
+   "latest": "What are the services provided by the Real Time Operating System (RTOS)? Explain the difference between RTOS and general operating system.",
+   "checked": true,
+   "wordings": [
+    "What are the services provided by the Real Time Operating System (RTOS)? Explain the difference between RTOS and general operating system."
+   ]
+  },
+  {
+   "family": 75,
+   "topic": "M4_OPERATING_SYSTEM_TIME",
+   "module": 1,
+   "p": 0.05578630461043028,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jan 2024 RAT206"
+   ],
+   "latest": "Describe the functions performed by an operating system.",
+   "checked": true,
+   "wordings": [
+    "Describe the functions performed by an operating system."
+   ]
+  },
+  {
+   "family": 119,
+   "topic": "M4_OPERATING_SYSTEM_TIME",
+   "module": 1,
+   "p": 0.05578630461043028,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jan 2026 RAT206"
+   ],
+   "latest": "Describe the function of a Task scheduler in an Operating System.",
+   "checked": true,
+   "wordings": [
+    "Describe the function of a Task scheduler in an Operating System."
+   ]
+  },
+  {
+   "family": 177,
+   "topic": "ARM_ALP",
+   "module": 4,
+   "p": 0.05453473423482278,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "Nov 2026"
+   ],
+   "latest": "Write an ARM assembly language program to find the greatest common divisor (GCD) of two non-zero unsigned 32-bit numbers in R1 and R2 by repeated subtraction, and place the result in R0.",
+   "checked": true,
+   "wordings": [
+    "Write an ARM assembly language program to find the greatest common divisor (GCD) of two non-zero unsigned 32-bit numbers in R1 and R2 by repeated subtraction, and place the result in R0."
+   ]
+  },
+  {
+   "family": 179,
+   "topic": "ARM_ALP",
+   "module": 4,
+   "p": 0.05453473423482278,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "Nov 2026"
+   ],
+   "latest": "Write an ARM assembly language program to count the number of 1s in the 32-bit number stored in R1 and place the count in R0.",
+   "checked": true,
+   "wordings": [
+    "Write an ARM assembly language program to count the number of 1s in the 32-bit number stored in R1 and place the count in R0."
+   ]
+  },
+  {
+   "family": 99,
+   "topic": "M4_BLINK_LED_PROGRAM",
+   "module": 3,
+   "p": 0.05447021118878131,
+   "times": 2,
+   "current_course": false,
+   "sessions": [
+    "Apr 2025 RAT206",
+    "May 2026 RAT206"
+   ],
+   "latest": "Write a program to blink an LED continuously.",
+   "checked": true,
+   "wordings": [
+    "Write a sketch to blink an LED using Arduino.",
+    "Write a program to blink an LED continuously."
+   ]
+  },
+  {
+   "family": 64,
+   "topic": "M1_ARCHITECTURE_MICROCONTROLLER",
+   "module": 1,
+   "p": 0.05287715704161508,
+   "times": 2,
+   "current_course": false,
+   "sessions": [
+    "Jan 2024 RAT206",
+    "May 2024 RAT206"
+   ],
+   "latest": "Explain the architecture of 8051 Microcontroller with neat block diagram.",
+   "checked": true,
+   "wordings": [
+    "Explain the architecture of 8051 microcontroller with neat diagram.",
+    "Explain the architecture of 8051 Microcontroller with neat block diagram."
+   ]
+  },
+  {
+   "family": 113,
+   "topic": "M2_INTERRUPT_MICROCONTROLLER_PRIORITY",
+   "module": 3,
+   "p": 0.05217083655524951,
+   "times": 2,
+   "current_course": false,
+   "sessions": [
+    "Jan 2026 RAT206",
+    "May 2026 RAT206"
+   ],
+   "latest": "Summarize the interrupt sources of 8051 microcontroller.",
+   "checked": true,
+   "wordings": [
+    "Define an interrupt of 8051.",
+    "Summarize the interrupt sources of 8051 microcontroller."
+   ]
+  },
+  {
+   "family": 58,
+   "topic": "M3_GENERAL_PURPOSE_SYSTEM",
+   "module": 1,
+   "p": 0.05084400463677481,
+   "times": 2,
+   "current_course": false,
+   "sessions": [
+    "Jan 2024 RAT206",
+    "Jan 2026 RAT206"
+   ],
+   "latest": "Compare general purpose computer system with an Embedded System.",
+   "checked": true,
+   "wordings": [
+    "List the general features of an embedded system.",
+    "Compare general purpose computer system with an Embedded System."
+   ]
+  },
+  {
+   "family": 31,
+   "topic": "M3_PRODUCT_MODEL_DEVELOPMENT",
+   "module": 1,
+   "p": 0.05034699478242051,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jun 2023 RAT206"
+   ],
+   "latest": "Developing an embedded system mainly goes through various phases of the development life cycle. List down the various stages of the Embedded Product Development life cycle.",
+   "checked": true,
+   "wordings": [
+    "Developing an embedded system mainly goes through various phases of the development life cycle. List down the various stages of the Embedded Product Development life cycle."
+   ]
+  },
+  {
+   "family": 90,
+   "topic": "M3_PRODUCT_MODEL_DEVELOPMENT",
+   "module": 1,
+   "p": 0.05034699478242051,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "May 2024 RAT206"
+   ],
+   "latest": "Explain in detail any two embedded product life cycle models with necessary diagrams.",
+   "checked": true,
+   "wordings": [
+    "Explain in detail any two embedded product life cycle models with necessary diagrams."
+   ]
+  },
+  {
+   "family": 152,
+   "topic": "M3_PRODUCT_MODEL_DEVELOPMENT",
+   "module": 1,
+   "p": 0.05034699478242051,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "May 2026 RAT206"
+   ],
+   "latest": "Summarize the embedded system development Water-fall lifecycle model.",
+   "checked": true,
+   "wordings": [
+    "Summarize the embedded system development Water-fall lifecycle model."
+   ]
+  },
+  {
+   "family": 48,
+   "topic": "M4_SPECIFICATIONS_TECHNICAL_UNO",
+   "module": 1,
+   "p": 0.04904821242190464,
+   "times": 2,
+   "current_course": false,
+   "sessions": [
+    "Jun 2023 RAT206",
+    "May 2026 RAT206"
+   ],
+   "latest": "Describe the technical specifications of Arduino UNO.",
+   "checked": true,
+   "wordings": [
+    "Give technical specifications of Arduino Uno.",
+    "Describe the technical specifications of Arduino UNO."
+   ]
+  },
+  {
+   "family": 14,
+   "topic": "M2_ADDRESSES_VECTOR_INDICATE",
+   "module": 3,
+   "p": 0.049020546198748315,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jun 2022 RAT206"
+   ],
+   "latest": "Explain briefly the interrupts of 8051, indicate their vector addresses.",
+   "checked": true,
+   "wordings": [
+    "Explain briefly the interrupts of 8051, indicate their vector addresses."
+   ]
+  },
+  {
+   "family": 146,
+   "topic": "M1_P3_P0_ALTERNATE",
+   "module": 1,
+   "p": 0.049020546198748315,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "May 2026 RAT206"
+   ],
+   "latest": "With the help of the pinout of 8051 microcontroller, Illustrate the alternate functions of I/O ports P3, P2 and P0.",
+   "checked": true,
+   "wordings": [
+    "With the help of the pinout of 8051 microcontroller, Illustrate the alternate functions of I/O ports P3, P2 and P0."
+   ]
+  },
+  {
+   "family": 41,
+   "topic": "M2_HELP_MICROCONTROLLER_LCD",
+   "module": 3,
+   "p": 0.048992344906429695,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jun 2023 RAT206"
+   ],
+   "latest": "With the help of a suitable example explain how LCD interfacing is done in 8051 microcontroller.",
+   "checked": true,
+   "wordings": [
+    "With the help of a suitable example explain how LCD interfacing is done in 8051 microcontroller."
+   ]
+  },
+  {
+   "family": 68,
+   "topic": "M2_HELP_MICROCONTROLLER_LCD",
+   "module": 3,
+   "p": 0.048992344906429695,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jan 2024 RAT206"
+   ],
+   "latest": "Explain LCD interfacing with 8051 microcontroller. Write an embedded C program to send letters B, C and E to the LCD using delays.",
+   "checked": true,
+   "wordings": [
+    "Explain LCD interfacing with 8051 microcontroller. Write an embedded C program to send letters B, C and E to the LCD using delays."
+   ]
+  },
+  {
+   "family": 125,
+   "topic": "M2_HELP_MICROCONTROLLER_LCD",
+   "module": 3,
+   "p": 0.048992344906429695,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jan 2026 RAT206"
+   ],
+   "latest": "With the help of a diagram explain in detail the interrupt structure of 8051 microcontroller.",
+   "checked": true,
+   "wordings": [
+    "With the help of a diagram explain in detail the interrupt structure of 8051 microcontroller."
+   ]
+  },
+  {
+   "family": 8,
+   "topic": "M4_RTOS",
+   "module": 1,
+   "p": 0.047179241630426444,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jun 2022 RAT206"
+   ],
+   "latest": "What is called RTOS?",
+   "checked": true,
+   "wordings": [
+    "What is called RTOS?"
+   ]
+  },
+  {
+   "family": 76,
+   "topic": "M4_RTOS",
+   "module": 1,
+   "p": 0.047179241630426444,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jan 2024 RAT206"
+   ],
+   "latest": "Explain RTOS and compare RTOS with General purpose OS.",
+   "checked": true,
+   "wordings": [
+    "Explain RTOS and compare RTOS with General purpose OS."
+   ]
+  },
+  {
+   "family": 94,
+   "topic": "M4_OS_PROCESS",
+   "module": 1,
+   "p": 0.047179241630426444,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "May 2024 RAT206"
+   ],
+   "latest": "Compare General Purpose OS and Real Time OS.",
+   "checked": true,
+   "wordings": [
+    "Compare General Purpose OS and Real Time OS."
+   ]
+  },
+  {
+   "family": 134,
+   "topic": "M4_OS_PROCESS",
+   "module": 1,
+   "p": 0.047179241630426444,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jan 2026 RAT206"
+   ],
+   "latest": "Draw and explain state transition diagram/process life cycle of a process in an OS.",
+   "checked": true,
+   "wordings": [
+    "Draw and explain state transition diagram/process life cycle of a process in an OS."
+   ]
+  },
+  {
+   "family": 137,
+   "topic": "M4_OS_PROCESS",
+   "module": 1,
+   "p": 0.047179241630426444,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jan 2026 RAT206"
+   ],
+   "latest": "Describe the functions of an OS.",
+   "checked": true,
+   "wordings": [
+    "Describe the functions of an OS."
+   ]
+  },
+  {
+   "family": 144,
+   "topic": "M4_RTOS",
+   "module": 1,
+   "p": 0.047179241630426444,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "May 2026 RAT206"
+   ],
+   "latest": "List 3 examples for RTOS.",
+   "checked": true,
+   "wordings": [
+    "List 3 examples for RTOS."
+   ]
+  },
+  {
+   "family": 145,
+   "topic": "M4_OS_PROCESS",
+   "module": 1,
+   "p": 0.047179241630426444,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "May 2026 RAT206"
+   ],
+   "latest": "Differentiate Task/process Vs Thread in an OS.",
+   "checked": true,
+   "wordings": [
+    "Differentiate Task/process Vs Thread in an OS."
+   ]
+  },
+  {
+   "family": 157,
+   "topic": "M4_RTOS",
+   "module": 1,
+   "p": 0.047179241630426444,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "May 2026 RAT206"
+   ],
+   "latest": "Compare GPIO with RTOS.",
+   "checked": true,
+   "wordings": [
+    "Compare GPIO with RTOS."
+   ]
+  },
+  {
+   "family": 167,
+   "topic": "M1_USED_MICROCONTROLLER",
+   "module": 1,
+   "p": 0.04574685693717207,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "Nov 2026"
+   ],
+   "latest": "Explain the role of the accumulator (A), the B register and the Program Status Word (PSW) in the 8051. For PSW = 18H, identify the register bank selected and the internal RAM address of R3.",
+   "checked": true,
+   "wordings": [
+    "Explain the role of the accumulator (A), the B register and the Program Status Word (PSW) in the 8051. For PSW = 18H, identify the register bank selected and the internal RAM address of R3."
+   ]
+  },
+  {
+   "family": 67,
+   "topic": "M2_LED_OFF_MICROCONTROLLER",
+   "module": 2,
+   "p": 0.04536613835442319,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jan 2024 RAT206"
+   ],
+   "latest": "Explain the interfacing of an LED with 8051 microcontroller using a connection diagram. Write an embedded C program to blink an LED with 8051 microcontroller.",
+   "checked": true,
+   "wordings": [
+    "Explain the interfacing of an LED with 8051 microcontroller using a connection diagram. Write an embedded C program to blink an LED with 8051 microcontroller."
+   ]
+  },
+  {
+   "family": 49,
+   "topic": "M4_SOUND_BUZZER_PLAY",
+   "module": 3,
+   "p": 0.04358123637073855,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jun 2023 RAT206"
+   ],
+   "latest": "Write a program to play buzzer sound using Arduino Uno.",
+   "checked": true,
+   "wordings": [
+    "Write a program to play buzzer sound using Arduino Uno."
+   ]
+  },
+  {
+   "family": 149,
+   "topic": "M1_ADDITION_OPERATIONS_ARITHMETIC",
+   "module": 2,
+   "p": 0.04358123637073855,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "May 2026 RAT206"
+   ],
+   "latest": "Write an assembly language program to perform the following arithmetic operations a) addition b) subtraction",
+   "checked": true,
+   "wordings": [
+    "Write an assembly language program to perform the following arithmetic operations a) addition b) subtraction"
+   ]
+  },
+  {
+   "family": 161,
+   "topic": "M2_FUNCTION_REGISTER_SPECIAL",
+   "module": 3,
+   "p": 0.04357742793728928,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "Nov 2026"
+   ],
+   "latest": "Show the instructions to (a) enable the Timer 1 interrupt and external hardware interrupt 0 (EX0), (b) then disable (mask) only the Timer 1 interrupt, and (c) disable all the interrupts with a single instruction. 8051 assembly instructions or Embedded C statements may be used.",
+   "checked": true,
+   "wordings": [
+    "Show the instructions to (a) enable the Timer 1 interrupt and external hardware interrupt 0 (EX0), (b) then disable (mask) only the Timer 1 interrupt, and (c) disable all the interrupts with a single instruction. 8051 assembly instructions or Embedded C statements may be used."
+   ]
+  },
+  {
+   "family": 71,
+   "topic": "M3_TOOLS_CHAIN_SOFTWARE",
+   "module": 1,
+   "p": 0.04354785749740832,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jan 2024 RAT206"
+   ],
+   "latest": "Explain Tool chain in embedded system architecture.",
+   "checked": true,
+   "wordings": [
+    "Explain Tool chain in embedded system architecture."
+   ]
+  },
+  {
+   "family": 81,
+   "topic": "M3_TOOLS_CHAIN_SOFTWARE",
+   "module": 1,
+   "p": 0.04354785749740832,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "May 2024 RAT206"
+   ],
+   "latest": "Explain the need of Tool chains in embedded system.",
+   "checked": true,
+   "wordings": [
+    "Explain the need of Tool chains in embedded system."
+   ]
+  },
+  {
+   "family": 106,
+   "topic": "M2_DISPLAY_LCD_MESSAGE",
+   "module": 3,
+   "p": 0.043544335483334154,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Apr 2025 RAT206"
+   ],
+   "latest": "Explain the interfacing of a seven segment display with 8051 microcontroller.",
+   "checked": true,
+   "wordings": [
+    "Explain the interfacing of a seven segment display with 8051 microcontroller."
+   ]
+  },
+  {
+   "family": 127,
+   "topic": "M2_DISPLAY_LCD_MESSAGE",
+   "module": 3,
+   "p": 0.043544335483334154,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jan 2026 RAT206"
+   ],
+   "latest": "Write an embedded C program to display 'MCES END SEM EXAM'25' on an LCD interfaced with ports P2 and P1 of 8051.",
+   "checked": true,
+   "wordings": [
+    "Write an embedded C program to display 'MCES END SEM EXAM'25' on an LCD interfaced with ports P2 and P1 of 8051."
+   ]
+  },
+  {
+   "family": 151,
+   "topic": "M2_DISPLAY_LCD_MESSAGE",
+   "module": 3,
+   "p": 0.043544335483334154,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "May 2026 RAT206"
+   ],
+   "latest": "Write a program (embedded C) to display numbers \"0 to 9\" continuously on a 7-segment display interfaced with Port 2 of 8051.",
+   "checked": true,
+   "wordings": [
+    "Write a program (embedded C) to display numbers \"0 to 9\" continuously on a 7-segment display interfaced with Port 2 of 8051."
+   ]
+  },
+  {
+   "family": 162,
+   "topic": "SERIAL_PROGRAMS",
+   "module": 3,
+   "p": 0.03821680475079351,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "Nov 2026"
+   ],
+   "latest": "An 8051 running from an 11.0592 MHz crystal must communicate with a PC at 19200 baud. Show that this baud rate cannot be obtained with SMOD = 0 when Timer 1 is used in Mode 2, and find the value to be loaded into TH1 when SMOD = 1.",
+   "checked": true,
+   "wordings": [
+    "An 8051 running from an 11.0592 MHz crystal must communicate with a PC at 19200 baud. Show that this baud rate cannot be obtained with SMOD = 0 when Timer 1 is used in Mode 2, and find the value to be loaded into TH1 when SMOD = 1."
+   ]
+  },
+  {
+   "family": 172,
+   "topic": "SERIAL_PROGRAMS",
+   "module": 3,
+   "p": 0.03821680475079351,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "Nov 2026"
+   ],
+   "latest": "Write an 8051 ALP/Embedded C program to receive bytes of data serially at 4800 baud and display each received byte on P2. Use 8-bit data and 1 stop bit, and assume a crystal frequency of 11.0592 MHz.",
+   "checked": true,
+   "wordings": [
+    "Write an 8051 ALP/Embedded C program to receive bytes of data serially at 4800 baud and display each received byte on P2. Use 8-bit data and 1 stop bit, and assume a crystal frequency of 11.0592 MHz."
+   ]
+  },
+  {
+   "family": 21,
+   "topic": "M3_ADDRESS_TECHNIQUES_TRANSLATION",
+   "module": 1,
+   "p": 0.0381419265427288,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jun 2022 RAT206"
+   ],
+   "latest": "Explain the memory management units and address translation techniques.",
+   "checked": true,
+   "wordings": [
+    "Explain the memory management units and address translation techniques."
+   ]
+  },
+  {
+   "family": 35,
+   "topic": "M1_PROCESS_WRITING_DOWN",
+   "module": 2,
+   "p": 0.0381419265427288,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jun 2023 RAT206"
+   ],
+   "latest": "Write down the step by step process of writing an Assembly Language Program (ALP) with the help of a suitable example.",
+   "checked": true,
+   "wordings": [
+    "Write down the step by step process of writing an Assembly Language Program (ALP) with the help of a suitable example."
+   ]
+  },
+  {
+   "family": 37,
+   "topic": "M1_PINS_YOUR_ANSWER",
+   "module": 1,
+   "p": 0.0381419265427288,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jun 2023 RAT206"
+   ],
+   "latest": "How are ports and pins associated in 8051 Microcontroller? Draw a suitable diagram to illustrate your answer.",
+   "checked": true,
+   "wordings": [
+    "How are ports and pins associated in 8051 Microcontroller? Draw a suitable diagram to illustrate your answer."
+   ]
+  },
+  {
+   "family": 42,
+   "topic": "M3_ASSUMPTIONS_RESOURCES_REQUIRED",
+   "module": 1,
+   "p": 0.0381419265427288,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jun 2023 RAT206"
+   ],
+   "latest": "What hardware and software resources are required for designing an embedded system for an alarm clock? List your assumptions and support your answer with the help of a suitable block diagram.",
+   "checked": true,
+   "wordings": [
+    "What hardware and software resources are required for designing an embedded system for an alarm clock? List your assumptions and support your answer with the help of a suitable block diagram."
+   ]
+  },
+  {
+   "family": 95,
+   "topic": "M4_RS232_HELPS_COMMUNICATION",
+   "module": 3,
+   "p": 0.0381419265427288,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "May 2024 RAT206"
+   ],
+   "latest": "Explain how RS232 helps in communication.",
+   "checked": true,
+   "wordings": [
+    "Explain how RS232 helps in communication."
+   ]
+  },
+  {
+   "family": 63,
+   "topic": "M4_PROTOCOL_SPI_COMMUNICATION",
+   "module": 3,
+   "p": 0.037195874210687145,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jan 2024 RAT206"
+   ],
+   "latest": "Compare I2C and SPI protocols.",
+   "checked": true,
+   "wordings": [
+    "Compare I2C and SPI protocols."
+   ]
+  },
+  {
+   "family": 136,
+   "topic": "M4_PROTOCOL_SPI_COMMUNICATION",
+   "module": 3,
+   "p": 0.037195874210687145,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jan 2026 RAT206"
+   ],
+   "latest": "Identify the features of communication protocols a) USB b) I2C.",
+   "checked": true,
+   "wordings": [
+    "Identify the features of communication protocols a) USB b) I2C."
+   ]
+  },
+  {
+   "family": 156,
+   "topic": "M4_PROTOCOL_SPI_COMMUNICATION",
+   "module": 3,
+   "p": 0.037195874210687145,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "May 2026 RAT206"
+   ],
+   "latest": "Discuss the features of the communication protocols RS 232 and SPI.",
+   "checked": true,
+   "wordings": [
+    "Discuss the features of the communication protocols RS 232 and SPI."
+   ]
+  },
+  {
+   "family": 93,
+   "topic": "M4_FUNCTIONAL_LAYERS_COMPUTER",
+   "module": 1,
+   "p": 0.03630062197440693,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "May 2024 RAT206"
+   ],
+   "latest": "Explain the functional block diagram of an OS.",
+   "checked": true,
+   "wordings": [
+    "Explain the functional block diagram of an OS."
+   ]
+  },
+  {
+   "family": 59,
+   "topic": "M3_SOC",
+   "module": 1,
+   "p": 0.03273028293787535,
+   "times": 2,
+   "current_course": false,
+   "sessions": [
+    "Jan 2024 RAT206",
+    "Apr 2025 RAT206"
+   ],
+   "latest": "What is SoC? Give example.",
+   "checked": true,
+   "wordings": [
+    "Explain the concept of SoC.",
+    "What is SoC? Give example."
+   ]
+  },
+  {
+   "family": 80,
+   "topic": "M2_PROGRAMMING_EMBEDDED",
+   "module": 2,
+   "p": 0.03273028293787535,
+   "times": 2,
+   "current_course": false,
+   "sessions": [
+    "May 2024 RAT206",
+    "Apr 2025 RAT206"
+   ],
+   "latest": "What is embedded C programming? How is it different from assembly level programming?",
+   "checked": true,
+   "wordings": [
+    "Differentiate ALP & embedded C programming.",
+    "What is embedded C programming? How is it different from assembly level programming?"
+   ]
+  },
+  {
+   "family": 11,
+   "topic": "M1_PIN_MICROCONTROLLER",
+   "module": 1,
+   "p": 0.03270261671471904,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jun 2022 RAT206"
+   ],
+   "latest": "Draw the pin diagram of 8051 microcontroller.",
+   "checked": true,
+   "wordings": [
+    "Draw the pin diagram of 8051 microcontroller."
+   ]
+  },
+  {
+   "family": 40,
+   "topic": "M2_MEANS_HIGH_GOES",
+   "module": 2,
+   "p": 0.03270261671471904,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jun 2023 RAT206"
+   ],
+   "latest": "Assume that bit P2.3 is an input and represents the condition of an oven. If it goes high, it means that the oven is hot. Monitor the bit continuously. Whenever it goes high, send a high-to-low pulse to port P1.5 to turn on a buzzer.",
+   "checked": true,
+   "wordings": [
+    "Assume that bit P2.3 is an input and represents the condition of an oven. If it goes high, it means that the oven is hot. Monitor the bit continuously. Whenever it goes high, send a high-to-low pulse to port P1.5 to turn on a buzzer."
+   ]
+  },
+  {
+   "family": 46,
+   "topic": "M4_THEY_WORLD_PHYSICAL",
+   "module": 1,
+   "p": 0.03270261671471904,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jun 2023 RAT206"
+   ],
+   "latest": "Define sensors and actuators. Explain how they interact with the physical world.",
+   "checked": true,
+   "wordings": [
+    "Define sensors and actuators. Explain how they interact with the physical world."
+   ]
+  },
+  {
+   "family": 148,
+   "topic": "M1_ABOVE_MUL_ACCUMULATOR",
+   "module": 2,
+   "p": 0.03270261671471904,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "May 2026 RAT206"
+   ],
+   "latest": "a) MUL AB c) DIV AB d) MOVX A, @DPTR explain the functions of register Accumulator in the above given instructions.",
+   "checked": true,
+   "wordings": [
+    "a) MUL AB c) DIV AB d) MOVX A, @DPTR explain the functions of register Accumulator in the above given instructions."
+   ]
+  },
+  {
+   "family": 166,
+   "topic": "M1_BETWEEN_MICROPROCESSOR_MICROCONTROLLE",
+   "module": 1,
+   "p": 0.032693693649571344,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "Nov 2026"
+   ],
+   "latest": "State two differences between a microprocessor and a microcontroller, and explain why a microcontroller is preferred in an electronic energy meter.",
+   "checked": true,
+   "wordings": [
+    "State two differences between a microprocessor and a microcontroller, and explain why a microcontroller is preferred in an electronic energy meter."
+   ]
+  },
+  {
+   "family": 96,
+   "topic": "M1_MODES_ADDRESSING",
+   "module": 2,
+   "p": 0.032669237841388796,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Apr 2025 RAT206"
+   ],
+   "latest": "Compare an immediate addressing mode with an indexed addressing mode in 8051 with suitable examples.",
+   "checked": true,
+   "wordings": [
+    "Compare an immediate addressing mode with an indexed addressing mode in 8051 with suitable examples."
+   ]
+  },
+  {
+   "family": 9,
+   "topic": "M4_KERNEL_MONOLITHIC_FUNCTION",
+   "module": 1,
+   "p": 0.03130941038438636,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jun 2022 RAT206"
+   ],
+   "latest": "What do you meant by kernel function?",
+   "checked": true,
+   "wordings": [
+    "What do you meant by kernel function?"
+   ]
+  },
+  {
+   "family": 84,
+   "topic": "M4_KERNEL_MONOLITHIC_FUNCTION",
+   "module": 1,
+   "p": 0.03130941038438636,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "May 2024 RAT206"
+   ],
+   "latest": "List the advantage and disadvantages of Monolithic Kernel.",
+   "checked": true,
+   "wordings": [
+    "List the advantage and disadvantages of Monolithic Kernel."
+   ]
+  },
+  {
+   "family": 109,
+   "topic": "M4_KERNEL_MONOLITHIC_FUNCTION",
+   "module": 1,
+   "p": 0.03130941038438636,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Apr 2025 RAT206"
+   ],
+   "latest": "Define the term kernel. What are its functions? Discuss the two types of kernels with suitable examples.",
+   "checked": true,
+   "wordings": [
+    "Define the term kernel. What are its functions? Discuss the two types of kernels with suitable examples."
+   ]
+  },
+  {
+   "family": 135,
+   "topic": "M4_KERNEL_MONOLITHIC_FUNCTION",
+   "module": 1,
+   "p": 0.03130941038438636,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jan 2026 RAT206"
+   ],
+   "latest": "Differentiate between microkernel and monolithic kernel.",
+   "checked": true,
+   "wordings": [
+    "Differentiate between microkernel and monolithic kernel."
+   ]
+  },
+  {
+   "family": 116,
+   "topic": "M3_ELECTRONICS_COMPONENTS_APPLICATIONS",
+   "module": 1,
+   "p": 0.031033922878911695,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jan 2026 RAT206"
+   ],
+   "latest": "List the advantages of Embedded Systems.",
+   "checked": true,
+   "wordings": [
+    "List the advantages of Embedded Systems."
+   ]
+  },
+  {
+   "family": 130,
+   "topic": "M3_ELECTRONICS_COMPONENTS_APPLICATIONS",
+   "module": 1,
+   "p": 0.031033922878911695,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jan 2026 RAT206"
+   ],
+   "latest": "Illustrate the application of Embedded System in Automotive Electronics.",
+   "checked": true,
+   "wordings": [
+    "Illustrate the application of Embedded System in Automotive Electronics."
+   ]
+  },
+  {
+   "family": 142,
+   "topic": "M3_ELECTRONICS_COMPONENTS_APPLICATIONS",
+   "module": 1,
+   "p": 0.031033922878911695,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "May 2026 RAT206"
+   ],
+   "latest": "List 3 examples of embedded systems from consumer electronics.",
+   "checked": true,
+   "wordings": [
+    "List 3 examples of embedded systems from consumer electronics."
+   ]
+  },
+  {
+   "family": 50,
+   "topic": "M4_TASK",
+   "module": 1,
+   "p": 0.030617805788122194,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jun 2023 RAT206"
+   ],
+   "latest": "Write a short note on Context Switch and Task Synchronization.",
+   "checked": true,
+   "wordings": [
+    "Write a short note on Context Switch and Task Synchronization."
+   ]
+  },
+  {
+   "family": 110,
+   "topic": "M4_TASK",
+   "module": 1,
+   "p": 0.030617805788122194,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Apr 2025 RAT206"
+   ],
+   "latest": "Describe a task with the help of a state transition diagram. List the various types of tasks.",
+   "checked": true,
+   "wordings": [
+    "Describe a task with the help of a state transition diagram. List the various types of tasks."
+   ]
+  },
+  {
+   "family": 120,
+   "topic": "M4_TASK",
+   "module": 1,
+   "p": 0.030617805788122194,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jan 2026 RAT206"
+   ],
+   "latest": "Differentiate between hard-Realtime and soft-Realtime task.",
+   "checked": true,
+   "wordings": [
+    "Differentiate between hard-Realtime and soft-Realtime task."
+   ]
+  },
+  {
+   "family": 122,
+   "topic": "M1_ORGANIZATION_MEMORY_MICROCONTROLLER",
+   "module": 1,
+   "p": 0.030323799826528802,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jan 2026 RAT206"
+   ],
+   "latest": "Describe the memory organization of 8051 with a list of any 5 SFR and its role.",
+   "checked": true,
+   "wordings": [
+    "Describe the memory organization of 8051 with a list of any 5 SFR and its role."
+   ]
+  },
+  {
+   "family": 82,
+   "topic": "M4_MEMORY",
+   "module": 1,
+   "p": 0.029963416038962076,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "May 2024 RAT206"
+   ],
+   "latest": "Describe the memory allocations in Arduino Uno.",
+   "checked": true,
+   "wordings": [
+    "Describe the memory allocations in Arduino Uno."
+   ]
+  },
+  {
+   "family": 132,
+   "topic": "M4_GPIO_FUNCTIONS",
+   "module": 1,
+   "p": 0.029963416038962076,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jan 2026 RAT206"
+   ],
+   "latest": "Define GPIO and its associated functions.",
+   "checked": true,
+   "wordings": [
+    "Define GPIO and its associated functions."
+   ]
+  },
+  {
+   "family": 153,
+   "topic": "M4_GPIO_FUNCTIONS",
+   "module": 1,
+   "p": 0.029963416038962076,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "May 2026 RAT206"
+   ],
+   "latest": "Illustrate basic GPIO functions available in Arduino UNO.",
+   "checked": true,
+   "wordings": [
+    "Illustrate basic GPIO functions available in Arduino UNO."
+   ]
+  },
+  {
+   "family": 155,
+   "topic": "M4_MEMORY",
+   "module": 1,
+   "p": 0.029963416038962076,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "May 2026 RAT206"
+   ],
+   "latest": "Explain in detail memory hierarchy and virtual memory concept in an OS.",
+   "checked": true,
+   "wordings": [
+    "Explain in detail memory hierarchy and virtual memory concept in an OS."
+   ]
+  },
+  {
+   "family": 23,
+   "topic": "M4_MOTOR_STEPPER_DIRECTION",
+   "module": 3,
+   "p": 0.029935482281224612,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jun 2022 RAT206"
+   ],
+   "latest": "Briefly explain how the stepper motor is controlled with the aid of Arduino.",
+   "checked": true,
+   "wordings": [
+    "Briefly explain how the stepper motor is controlled with the aid of Arduino."
+   ]
+  },
+  {
+   "family": 91,
+   "topic": "M4_MOTOR_STEPPER_DIRECTION",
+   "module": 3,
+   "p": 0.029935482281224612,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "May 2024 RAT206"
+   ],
+   "latest": "Write an Arduino sketch to control speed and direction of spin of a dc motor.",
+   "checked": true,
+   "wordings": [
+    "Write an Arduino sketch to control speed and direction of spin of a dc motor."
+   ]
+  },
+  {
+   "family": 154,
+   "topic": "M4_MOTOR_STEPPER_DIRECTION",
+   "module": 3,
+   "p": 0.029935482281224612,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "May 2026 RAT206"
+   ],
+   "latest": "Write a program to rotate stepper motor in the clockwise direction in a loop.",
+   "checked": true,
+   "wordings": [
+    "Write a program to rotate stepper motor in the clockwise direction in a loop."
+   ]
+  },
+  {
+   "family": 1,
+   "topic": "M1_FEATURES_MICROCONTROLLER",
+   "module": 1,
+   "p": 0.029048208870393905,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jun 2022 RAT206"
+   ],
+   "latest": "List few features of 8051 microcontroller?",
+   "checked": true,
+   "wordings": [
+    "List few features of 8051 microcontroller?"
+   ]
+  },
+  {
+   "family": 77,
+   "topic": "M1_FEATURES_MICROCONTROLLER",
+   "module": 1,
+   "p": 0.029048208870393905,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "May 2024 RAT206"
+   ],
+   "latest": "List the main features of 8051 Microcontroller.",
+   "checked": true,
+   "wordings": [
+    "List the main features of 8051 Microcontroller."
+   ]
+  },
+  {
+   "family": 103,
+   "topic": "M1_FEATURES_MICROCONTROLLER",
+   "module": 1,
+   "p": 0.029048208870393905,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Apr 2025 RAT206"
+   ],
+   "latest": "Describe the unique features of an 8051 microcontroller with a neat diagram showing its architecture and related hardware.",
+   "checked": true,
+   "wordings": [
+    "Describe the unique features of an 8051 microcontroller with a neat diagram showing its architecture and related hardware."
+   ]
+  },
+  {
+   "family": 140,
+   "topic": "M2_COMMUNICATION_SERIAL_REGISTERS",
+   "module": 3,
+   "p": 0.029048208870393905,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "May 2026 RAT206"
+   ],
+   "latest": "Explain the role of SCON register in selecting different modes of serial communication in 8051.",
+   "checked": true,
+   "wordings": [
+    "Explain the role of SCON register in selecting different modes of serial communication in 8051."
+   ]
+  },
+  {
+   "family": 160,
+   "topic": "M2_MHZ_LOADED_HEXADECIMAL",
+   "module": 3,
+   "p": 0.0286064449070466,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "Nov 2026"
+   ],
+   "latest": "Timer 0 of an 8051 running from an 11.0592 MHz crystal is operated in Mode 1 with TH0 = B8H and TL0 = 00H. Find the time delay generated before TF0 is set. What is the maximum delay obtainable in this mode?",
+   "checked": true,
+   "wordings": [
+    "Timer 0 of an 8051 running from an 11.0592 MHz crystal is operated in Mode 1 with TH0 = B8H and TL0 = 00H. Find the time delay generated before TF0 is set. What is the maximum delay obtainable in this mode?"
+   ]
+  },
+  {
+   "family": 6,
+   "topic": "M4_WE_ARDUINO_IDE",
+   "module": 1,
+   "p": 0.02858975547038148,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jun 2022 RAT206"
+   ],
+   "latest": "What is Arduino?",
+   "checked": true,
+   "wordings": [
+    "What is Arduino?"
+   ]
+  },
+  {
+   "family": 100,
+   "topic": "M4_WE_ARDUINO_IDE",
+   "module": 1,
+   "p": 0.02858975547038148,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Apr 2025 RAT206"
+   ],
+   "latest": "How can we configure Arduino Uno pins as input and output. Give examples.",
+   "checked": true,
+   "wordings": [
+    "How can we configure Arduino Uno pins as input and output. Give examples."
+   ]
+  },
+  {
+   "family": 16,
+   "topic": "M2_TIMER_OPERATION_COUNTER",
+   "module": 3,
+   "p": 0.028311114204314945,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jun 2022 RAT206"
+   ],
+   "latest": "What is the difference between timer and counter operation of 8051? How to start/stop the timer/counter of 8051 when i) GATE control is not used ii) GATE control is used.",
+   "checked": true,
+   "wordings": [
+    "What is the difference between timer and counter operation of 8051? How to start/stop the timer/counter of 8051 when i) GATE control is not used ii) GATE control is used."
+   ]
+  },
+  {
+   "family": 29,
+   "topic": "M2_TIMER_OPERATION_COUNTER",
+   "module": 3,
+   "p": 0.028311114204314945,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jun 2023 RAT206"
+   ],
+   "latest": "8051 uses certain timers/counters. What are those timers and which register is used to set the various timer operation modes?",
+   "checked": true,
+   "wordings": [
+    "8051 uses certain timers/counters. What are those timers and which register is used to set the various timer operation modes?"
+   ]
+  },
+  {
+   "family": 150,
+   "topic": "M2_TIMER_OPERATION_COUNTER",
+   "module": 3,
+   "p": 0.028311114204314945,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "May 2026 RAT206"
+   ],
+   "latest": "Describe in detail 4 different operating modes of Timer and counter operation of 16-bit Timer0/1 in 8051.",
+   "checked": true,
+   "wordings": [
+    "Describe in detail 4 different operating modes of Timer and counter operation of 16-bit Timer0/1 in 8051."
+   ]
+  },
+  {
+   "family": 169,
+   "topic": "DELAY_PROGRAMS",
+   "module": 2,
+   "p": 0.027338185094773988,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "Nov 2026"
+   ],
+   "latest": "Write an 8051 ALP/Embedded C program to toggle all the bits of P1 continuously, with a software delay of about 100 ms between toggles. Assume a crystal frequency of 11.0592 MHz.",
+   "checked": true,
+   "wordings": [
+    "Write an 8051 ALP/Embedded C program to toggle all the bits of P1 continuously, with a software delay of about 100 ms between toggles. Assume a crystal frequency of 11.0592 MHz."
+   ]
+  },
+  {
+   "family": 170,
+   "topic": "TIMER_PROGRAMS",
+   "module": 3,
+   "p": 0.027338185094773988,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "Nov 2026"
+   ],
+   "latest": "Write an 8051 ALP/Embedded C program to toggle bit P2.4 continuously every 250 ms. Use Timer 1 in Mode 1 to create the delay, and assume a crystal frequency of 11.0592 MHz.",
+   "checked": true,
+   "wordings": [
+    "Write an 8051 ALP/Embedded C program to toggle bit P2.4 continuously every 250 ms. Use Timer 1 in Mode 1 to create the delay, and assume a crystal frequency of 11.0592 MHz."
+   ]
+  },
+  {
+   "family": 174,
+   "topic": "INTERRUPT_PROGRAMS",
+   "module": 3,
+   "p": 0.027338185094773988,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "Nov 2026"
+   ],
+   "latest": "Write an 8051 ALP/Embedded C program that continuously reads bit P1.6 and sends it to P1.1, while simultaneously generating a square wave of 500 us period on pin P2.6 using the Timer 0 interrupt. Assume a crystal frequency of 11.0592 MHz.",
+   "checked": true,
+   "wordings": [
+    "Write an 8051 ALP/Embedded C program that continuously reads bit P1.6 and sends it to P1.1, while simultaneously generating a square wave of 500 us period on pin P2.6 using the Timer 0 interrupt. Assume a crystal frequency of 11.0592 MHz."
+   ]
+  },
+  {
+   "family": 147,
+   "topic": "M1_OUT_TYPE_INSTRUCTIONS",
+   "module": 2,
+   "p": 0.027263306886709276,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "May 2026 RAT206"
+   ],
+   "latest": "List out the type of instructions in 8051 microcontrollers.",
+   "checked": true,
+   "wordings": [
+    "List out the type of instructions in 8051 microcontrollers."
+   ]
+  },
+  {
+   "family": 52,
+   "topic": "M4_BASIC",
+   "module": 1,
+   "p": 0.0272437611249572,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jun 2023 RAT206"
+   ],
+   "latest": "State the function of Scheduler. Also illustrate the basic mechanism of pre-emptive scheduling.",
+   "checked": true,
+   "wordings": [
+    "State the function of Scheduler. Also illustrate the basic mechanism of pre-emptive scheduling."
+   ]
+  },
+  {
+   "family": 60,
+   "topic": "M4_BASIC",
+   "module": 1,
+   "p": 0.0272437611249572,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jan 2024 RAT206"
+   ],
+   "latest": "Describe the basic commands in Arduino.",
+   "checked": true,
+   "wordings": [
+    "Describe the basic commands in Arduino."
+   ]
+  },
+  {
+   "family": 104,
+   "topic": "M1_MOV_DPTR_INSTRUCTION",
+   "module": 2,
+   "p": 0.0272437611249572,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Apr 2025 RAT206"
+   ],
+   "latest": "Consider the instruction MOV DPTR, A. Is this a valid one? Comment with reason.",
+   "checked": true,
+   "wordings": [
+    "Consider the instruction MOV DPTR, A. Is this a valid one? Comment with reason."
+   ]
+  },
+  {
+   "family": 123,
+   "topic": "M1_MOV_DPTR_INSTRUCTION",
+   "module": 2,
+   "p": 0.0272437611249572,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jan 2026 RAT206"
+   ],
+   "latest": "Identify the addressing modes used in the following instructions of 8051: a) MOVX @DPTR, A b) PUSH 0E0H c) ADD A, R5 d) MOV @R1, A e) MOVC A, @A+DPTR f) MOV A, #10001001B.",
+   "checked": true,
+   "wordings": [
+    "Identify the addressing modes used in the following instructions of 8051: a) MOVX @DPTR, A b) PUSH 0E0H c) ADD A, R5 d) MOV @R1, A e) MOVC A, @A+DPTR f) MOV A, #10001001B."
+   ]
+  },
+  {
+   "family": 131,
+   "topic": "M4_BLINK_LED_PROGRAM",
+   "module": 3,
+   "p": 0.027235105594390654,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jan 2026 RAT206"
+   ],
+   "latest": "Write a program to blink an LED with a push button switch interfaced with Arduino UNO.",
+   "checked": true,
+   "wordings": [
+    "Write a program to blink an LED with a push button switch interfaced with Arduino UNO."
+   ]
+  },
+  {
+   "family": 36,
+   "topic": "M1_ARCHITECTURE_MICROCONTROLLER",
+   "module": 1,
+   "p": 0.02643857852080754,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jun 2023 RAT206"
+   ],
+   "latest": "Draw and compare Von-Neumann and Harvard architecture.",
+   "checked": true,
+   "wordings": [
+    "Draw and compare Von-Neumann and Harvard architecture."
+   ]
+  },
+  {
+   "family": 139,
+   "topic": "M1_ARCHITECTURE_MICROCONTROLLER",
+   "module": 1,
+   "p": 0.02643857852080754,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "May 2026 RAT206"
+   ],
+   "latest": "Define the term 'computer architecture' and summarize the type of computer architecture and instruction type of 8051 microcontroller.",
+   "checked": true,
+   "wordings": [
+    "Define the term 'computer architecture' and summarize the type of computer architecture and instruction type of 8051 microcontroller."
+   ]
+  },
+  {
+   "family": 2,
+   "topic": "M2_INTERRUPT_MICROCONTROLLER_PRIORITY",
+   "module": 3,
+   "p": 0.026085418277624756,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jun 2022 RAT206"
+   ],
+   "latest": "Name the interrupts of 8051 microcontroller.",
+   "checked": true,
+   "wordings": [
+    "Name the interrupts of 8051 microcontroller."
+   ]
+  },
+  {
+   "family": 39,
+   "topic": "M2_INTERRUPT_MICROCONTROLLER_PRIORITY",
+   "module": 3,
+   "p": 0.026085418277624756,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jun 2023 RAT206"
+   ],
+   "latest": "What are the steps followed by the Microcontroller upon activation of an interrupt? How can an interrupt be enabled or disabled?",
+   "checked": true,
+   "wordings": [
+    "What are the steps followed by the Microcontroller upon activation of an interrupt? How can an interrupt be enabled or disabled?"
+   ]
+  },
+  {
+   "family": 87,
+   "topic": "M2_INTERRUPT_MICROCONTROLLER_PRIORITY",
+   "module": 3,
+   "p": 0.026085418277624756,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "May 2024 RAT206"
+   ],
+   "latest": "Explain the various interrupts in 8051 microcontrollers with their priority.",
+   "checked": true,
+   "wordings": [
+    "Explain the various interrupts in 8051 microcontrollers with their priority."
+   ]
+  },
+  {
+   "family": 97,
+   "topic": "M2_INTERRUPT_MICROCONTROLLER_PRIORITY",
+   "module": 3,
+   "p": 0.026085418277624756,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Apr 2025 RAT206"
+   ],
+   "latest": "Discuss about Interrupt Enable (IE) and Interrupt Priority (IP) register in 8051 microcontroller.",
+   "checked": true,
+   "wordings": [
+    "Discuss about Interrupt Enable (IE) and Interrupt Priority (IP) register in 8051 microcontroller."
+   ]
+  },
+  {
+   "family": 128,
+   "topic": "M2_INTERRUPT_MICROCONTROLLER_PRIORITY",
+   "module": 3,
+   "p": 0.026085418277624756,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jan 2026 RAT206"
+   ],
+   "latest": "Describe the steps to be done by the microcontroller to handle the occurrence of an interrupt.",
+   "checked": true,
+   "wordings": [
+    "Describe the steps to be done by the microcontroller to handle the occurrence of an interrupt."
+   ]
+  },
+  {
+   "family": 20,
+   "topic": "M3_GENERAL_PURPOSE_SYSTEM",
+   "module": 1,
+   "p": 0.025422002318387406,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jun 2022 RAT206"
+   ],
+   "latest": "Define kernel? What are the different functions handled by a general purpose kernel?",
+   "checked": true,
+   "wordings": [
+    "Define kernel? What are the different functions handled by a general purpose kernel?"
+   ]
+  },
+  {
+   "family": 38,
+   "topic": "M2_CONNECTED_P2",
+   "module": 2,
+   "p": 0.02452410621095232,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jun 2023 RAT206"
+   ],
+   "latest": "LEDs are connected to ports P1 and P2. Write an 8051 C programming code that shows the count from 0 to FFH (0000 0000 to 1111 1111 in binary) on the LEDs.",
+   "checked": true,
+   "wordings": [
+    "LEDs are connected to ports P1 and P2. Write an 8051 C programming code that shows the count from 0 to FFH (0000 0000 to 1111 1111 in binary) on the LEDs."
+   ]
+  },
+  {
+   "family": 141,
+   "topic": "M2_CONNECTED_P2",
+   "module": 2,
+   "p": 0.02452410621095232,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "May 2026 RAT206"
+   ],
+   "latest": "Illustrate how an LED can be connected to pin P2.3 of 8051.",
+   "checked": true,
+   "wordings": [
+    "Illustrate how an LED can be connected to pin P2.3 of 8051."
+   ]
+  },
+  {
+   "family": 66,
+   "topic": "M1_LOCATION_NUMBERS_ADD",
+   "module": 2,
+   "p": 0.023330401476230535,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jan 2024 RAT206"
+   ],
+   "latest": "Write an assembly language program to add the first 20 natural numbers and store the sum in a RAM location.",
+   "checked": true,
+   "wordings": [
+    "Write an assembly language program to add the first 20 natural numbers and store the sum in a RAM location."
+   ]
+  },
+  {
+   "family": 86,
+   "topic": "M1_LOCATION_NUMBERS_ADD",
+   "module": 2,
+   "p": 0.023330401476230535,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "May 2024 RAT206"
+   ],
+   "latest": "Write an ALP program to transfer a block of data from internal memory location to external memory location.",
+   "checked": true,
+   "wordings": [
+    "Write an ALP program to transfer a block of data from internal memory location to external memory location."
+   ]
+  },
+  {
+   "family": 105,
+   "topic": "M1_LOCATION_NUMBERS_ADD",
+   "module": 2,
+   "p": 0.023330401476230535,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Apr 2025 RAT206"
+   ],
+   "latest": "Write an ALP to add two 8 bit numbers which are stored in the memory locations 4550H and 4551H whose result should be stored in the locations 4552H and 4553H respectively.",
+   "checked": true,
+   "wordings": [
+    "Write an ALP to add two 8 bit numbers which are stored in the memory locations 4550H and 4551H whose result should be stored in the locations 4552H and 4553H respectively."
+   ]
+  },
+  {
+   "family": 124,
+   "topic": "M1_LOCATION_NUMBERS_ADD",
+   "module": 2,
+   "p": 0.023330401476230535,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jan 2026 RAT206"
+   ],
+   "latest": "Write an assembly language program to add 10 numbers stored from 4601H to 460AH, store the result at location 460BH.",
+   "checked": true,
+   "wordings": [
+    "Write an assembly language program to add 10 numbers stored from 4601H to 460AH, store the result at location 460BH."
+   ]
+  },
+  {
+   "family": 171,
+   "topic": "ASM_DIRECTIVES",
+   "module": 2,
+   "p": 0.021898875266764227,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "Nov 2026"
+   ],
+   "latest": "Differentiate between an assembler directive and an instruction. Explain any three assembler directives of the 8051 with an example for each.",
+   "checked": true,
+   "wordings": [
+    "Differentiate between an assembler directive and an instruction. Explain any three assembler directives of the 8051 with an example for each."
+   ]
+  },
+  {
+   "family": 176,
+   "topic": "ARM_MODES",
+   "module": 4,
+   "p": 0.021898875266764227,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "Nov 2026"
+   ],
+   "latest": "Explain the operating modes of the ARM processor, classifying them as privileged and unprivileged modes.",
+   "checked": true,
+   "wordings": [
+    "Explain the operating modes of the ARM processor, classifying them as privileged and unprivileged modes."
+   ]
+  },
+  {
+   "family": 178,
+   "topic": "ARM_ARCH_RISC",
+   "module": 4,
+   "p": 0.021898875266764227,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "Nov 2026"
+   ],
+   "latest": "Explain any four differences between RISC and CISC architectures, and state why the ARM processor is classified as a RISC processor.",
+   "checked": true,
+   "wordings": [
+    "Explain any four differences between RISC and CISC architectures, and state why the ARM processor is classified as a RISC processor."
+   ]
+  },
+  {
+   "family": 13,
+   "topic": "M1_AFTER_CONTAINS_SKETCH",
+   "module": 1,
+   "p": 0.021823997058699512,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jun 2022 RAT206"
+   ],
+   "latest": "After reset, the contents of internal memory of 8051 with address 0AH and 0BH contains data 22H and 33H, respectively. Sketch the contents of internal memory from address 07H to 0BH and the value of register SP, after executing the following code:\nPUSH 0AH\n:\nMOV 81H, #0BH\nPOP 09H.",
+   "checked": true,
+   "wordings": [
+    "After reset, the contents of internal memory of 8051 with address 0AH and 0BH contains data 22H and 33H, respectively. Sketch the contents of internal memory from address 07H to 0BH and the value of register SP, after executing the following code:\nPUSH 0AH\n:\nMOV 81H, #0BH\nPOP 09H."
+   ]
+  },
+  {
+   "family": 17,
+   "topic": "M2_PINS_RS_232_CONNECTOR",
+   "module": 3,
+   "p": 0.021823997058699512,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jun 2022 RAT206"
+   ],
+   "latest": "Explain the function of the pins of 9-pin RS-232 connector.",
+   "checked": true,
+   "wordings": [
+    "Explain the function of the pins of 9-pin RS-232 connector."
+   ]
+  },
+  {
+   "family": 85,
+   "topic": "M1_STACK_R6_WHERE",
+   "module": 2,
+   "p": 0.021823997058699512,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "May 2024 RAT206"
+   ],
+   "latest": "Write an assembly language code to push R5, R6 and A onto the stack and then pop them back into R2, R3 and B, where register B=register A, R2=R6 and R3=R5.",
+   "checked": true,
+   "wordings": [
+    "Write an assembly language code to push R5, R6 and A onto the stack and then pop them back into R2, R3 and B, where register B=register A, R2=R6 and R3=R5."
+   ]
+  },
+  {
+   "family": 108,
+   "topic": "M3_OPERATING_SYSTEM",
+   "module": 1,
+   "p": 0.021823997058699512,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Apr 2025 RAT206"
+   ],
+   "latest": "Define an Operating System. Give examples.",
+   "checked": true,
+   "wordings": [
+    "Define an Operating System. Give examples."
+   ]
+  },
+  {
+   "family": 27,
+   "topic": "M1_BETWEEN_MICROPROCESSOR_MICROCONTROLLE",
+   "module": 1,
+   "p": 0.021795795766380896,
+   "times": 2,
+   "current_course": false,
+   "sessions": [
+    "Jun 2023 RAT206",
+    "Apr 2025 RAT206"
+   ],
+   "latest": "Differentiate between a microprocessor and a microcontroller.",
+   "checked": true,
+   "wordings": [
+    "Differentiate between Microcontroller and Microprocessor.",
+    "Differentiate between a microprocessor and a microcontroller."
+   ]
+  },
+  {
+   "family": 159,
+   "topic": "FLAGS_NUMERICAL",
+   "module": 2,
+   "p": 0.016459565438754466,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "Nov 2026"
+   ],
+   "latest": "Show the status of the CY, AC and P flags after the following instructions are executed: MOV A, #5AH; ADD A, #6BH",
+   "checked": true,
+   "wordings": [
+    "Show the status of the CY, AC and P flags after the following instructions are executed: MOV A, #5AH; ADD A, #6BH"
+   ]
+  },
+  {
+   "family": 163,
+   "topic": "ARM_CONDITIONAL",
+   "module": 4,
+   "p": 0.016459565438754466,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "Nov 2026"
+   ],
+   "latest": "What is meant by conditional execution in ARM? Explain the significance of condition flags with one suitable example.",
+   "checked": true,
+   "wordings": [
+    "What is meant by conditional execution in ARM? Explain the significance of condition flags with one suitable example."
+   ]
+  },
+  {
+   "family": 164,
+   "topic": "ARM_PROGRAMMERS_MODEL",
+   "module": 4,
+   "p": 0.016459565438754466,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "Nov 2026"
+   ],
+   "latest": "List any four registers in the ARM programmer's model and explain the role of each.",
+   "checked": true,
+   "wordings": [
+    "List any four registers in the ARM programmer's model and explain the role of each."
+   ]
+  },
+  {
+   "family": 0,
+   "topic": "M1_RATE_BAUD",
+   "module": 3,
+   "p": 0.01638468723068975,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jun 2022 RAT206"
+   ],
+   "latest": "Define baud rate.",
+   "checked": true,
+   "wordings": [
+    "Define baud rate."
+   ]
+  },
+  {
+   "family": 3,
+   "topic": "M2_DATA_PROGRAMMED_TRANSFER",
+   "module": 3,
+   "p": 0.01638468723068975,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jun 2022 RAT206"
+   ],
+   "latest": "What is the various programmed data transfer method?",
+   "checked": true,
+   "wordings": [
+    "What is the various programmed data transfer method?"
+   ]
+  },
+  {
+   "family": 5,
+   "topic": "M3_DOG_WATCH_TIMER",
+   "module": 1,
+   "p": 0.01638468723068975,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jun 2022 RAT206"
+   ],
+   "latest": "What is watch dog timer?",
+   "checked": true,
+   "wordings": [
+    "What is watch dog timer?"
+   ]
+  },
+  {
+   "family": 26,
+   "topic": "M1_COMPONENTS_MICROCONTROLLER",
+   "module": 1,
+   "p": 0.01638468723068975,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jun 2023 RAT206"
+   ],
+   "latest": "What are the components of an 8051 microcontroller?",
+   "checked": true,
+   "wordings": [
+    "What are the components of an 8051 microcontroller?"
+   ]
+  },
+  {
+   "family": 28,
+   "topic": "M2_THERE_MANY_MICROPROCESSORS",
+   "module": 2,
+   "p": 0.01638468723068975,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jun 2023 RAT206"
+   ],
+   "latest": "In many microprocessors there are two different instructions for subtraction. What instruction does 8051 use and which circuitry is used to perform subtraction?",
+   "checked": true,
+   "wordings": [
+    "In many microprocessors there are two different instructions for subtraction. What instruction does 8051 use and which circuitry is used to perform subtraction?"
+   ]
+  },
+  {
+   "family": 33,
+   "topic": "M4_NOT_WHEN_NECESSARY",
+   "module": 1,
+   "p": 0.01638468723068975,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jun 2023 RAT206"
+   ],
+   "latest": "When is RTOS necessary and when is it not necessary in an embedded system?",
+   "checked": true,
+   "wordings": [
+    "When is RTOS necessary and when is it not necessary in an embedded system?"
+   ]
+  },
+  {
+   "family": 55,
+   "topic": "M1_POINTER_ABOUT_DATA",
+   "module": 1,
+   "p": 0.01638468723068975,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jan 2024 RAT206"
+   ],
+   "latest": "Explain about data pointer in 8051.",
+   "checked": true,
+   "wordings": [
+    "Explain about data pointer in 8051."
+   ]
+  },
+  {
+   "family": 79,
+   "topic": "M2_MUL_DIV_AB",
+   "module": 2,
+   "p": 0.01638468723068975,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "May 2024 RAT206"
+   ],
+   "latest": "Explain the function of the instructions in 8051 microcontroller: MUL AB & DIV AB.",
+   "checked": true,
+   "wordings": [
+    "Explain the function of the instructions in 8051 microcontroller: MUL AB & DIV AB."
+   ]
+  },
+  {
+   "family": 98,
+   "topic": "M3_ASSEMBLER_BETWEEN_INTERPRETER",
+   "module": 1,
+   "p": 0.01638468723068975,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Apr 2025 RAT206"
+   ],
+   "latest": "Differentiate between an assembler and an interpreter.",
+   "checked": true,
+   "wordings": [
+    "Differentiate between an assembler and an interpreter."
+   ]
+  },
+  {
+   "family": 101,
+   "topic": "M4_ABSTRACTION",
+   "module": 1,
+   "p": 0.01638468723068975,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Apr 2025 RAT206"
+   ],
+   "latest": "What is abstraction?",
+   "checked": true,
+   "wordings": [
+    "What is abstraction?"
+   ]
+  },
+  {
+   "family": 111,
+   "topic": "M1_CLOCK_SYSTEM_BUSES",
+   "module": 1,
+   "p": 0.01638468723068975,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jan 2026 RAT206"
+   ],
+   "latest": "Define the terms a) system clock b) system buses of a computer.",
+   "checked": true,
+   "wordings": [
+    "Define the terms a) system clock b) system buses of a computer."
+   ]
+  },
+  {
+   "family": 112,
+   "topic": "M1_PORT1_STRUCTURE_MICROCONTROLLERS",
+   "module": 1,
+   "p": 0.01638468723068975,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jan 2026 RAT206"
+   ],
+   "latest": "Draw the structure of I/O Port1 of 8051 microcontrollers.",
+   "checked": true,
+   "wordings": [
+    "Draw the structure of I/O Port1 of 8051 microcontrollers."
+   ]
+  },
+  {
+   "family": 115,
+   "topic": "M3_TYPES_IDENTIFY_SYSTEMS",
+   "module": 1,
+   "p": 0.01638468723068975,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jan 2026 RAT206"
+   ],
+   "latest": "Identify the different types of Embedded Systems.",
+   "checked": true,
+   "wordings": [
+    "Identify the different types of Embedded Systems."
+   ]
+  },
+  {
+   "family": 118,
+   "topic": "M4_NO_PIN_MODE",
+   "module": 1,
+   "p": 0.01638468723068975,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jan 2026 RAT206"
+   ],
+   "latest": "Describe different mode options available in the pin function of Arduino UNO: pinMode (pin no, Mode)",
+   "checked": true,
+   "wordings": [
+    "Describe different mode options available in the pin function of Arduino UNO: pinMode (pin no, Mode)"
+   ]
+  },
+  {
+   "family": 138,
+   "topic": "M1_BASIC_COMPUTER_BLOCK",
+   "module": 1,
+   "p": 0.01638468723068975,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "May 2026 RAT206"
+   ],
+   "latest": "Describe the basic block diagram of a computer.",
+   "checked": true,
+   "wordings": [
+    "Describe the basic block diagram of a computer."
+   ]
+  },
+  {
+   "family": 143,
+   "topic": "M4_DIGITAL_PWM_FEATURE",
+   "module": 1,
+   "p": 0.01638468723068975,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "May 2026 RAT206"
+   ],
+   "latest": "Identify the digital I/O pins of Arduino UNO which has the PWM feature.",
+   "checked": true,
+   "wordings": [
+    "Identify the digital I/O pins of Arduino UNO which has the PWM feature."
+   ]
+  },
+  {
+   "family": 61,
+   "topic": "M4_FEATURES",
+   "module": 1,
+   "p": 0.016365141468937677,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jan 2024 RAT206"
+   ],
+   "latest": "List the main features of Atmega328.",
+   "checked": true,
+   "wordings": [
+    "List the main features of Atmega328."
+   ]
+  },
+  {
+   "family": 62,
+   "topic": "M4_POSIX",
+   "module": 1,
+   "p": 0.016365141468937677,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jan 2024 RAT206"
+   ],
+   "latest": "Explain the POSIX standard.",
+   "checked": true,
+   "wordings": [
+    "Explain the POSIX standard."
+   ]
+  },
+  {
+   "family": 102,
+   "topic": "M4_POSIX",
+   "module": 1,
+   "p": 0.016365141468937677,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Apr 2025 RAT206"
+   ],
+   "latest": "Define the term POSIX.",
+   "checked": true,
+   "wordings": [
+    "Define the term POSIX."
+   ]
+  },
+  {
+   "family": 117,
+   "topic": "M4_FEATURES",
+   "module": 1,
+   "p": 0.016365141468937677,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jan 2026 RAT206"
+   ],
+   "latest": "List out the features of Atmega328P in Arduino UNO.",
+   "checked": true,
+   "wordings": [
+    "List out the features of Atmega328P in Arduino UNO."
+   ]
+  },
+  {
+   "family": 10,
+   "topic": "M1_USED_MICROCONTROLLER",
+   "module": 1,
+   "p": 0.01524895231239069,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jun 2022 RAT206"
+   ],
+   "latest": "Briefly explain the registers used in the 8051 microcontroller.",
+   "checked": true,
+   "wordings": [
+    "Briefly explain the registers used in the 8051 microcontroller."
+   ]
+  },
+  {
+   "family": 78,
+   "topic": "M1_USED_MICROCONTROLLER",
+   "module": 1,
+   "p": 0.01524895231239069,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "May 2024 RAT206"
+   ],
+   "latest": "Describe the different types of buses used in 8051 Microcontroller.",
+   "checked": true,
+   "wordings": [
+    "Describe the different types of buses used in 8051 Microcontroller."
+   ]
+  },
+  {
+   "family": 19,
+   "topic": "M3_HARDWARE_SYSTEMS_EMBEDDED",
+   "module": 1,
+   "p": 0.01497383935532964,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jun 2022 RAT206"
+   ],
+   "latest": "List the hardware units that must be present in the embedded systems.",
+   "checked": true,
+   "wordings": [
+    "List the hardware units that must be present in the embedded systems."
+   ]
+  },
+  {
+   "family": 129,
+   "topic": "M3_HARDWARE_SYSTEMS_EMBEDDED",
+   "module": 1,
+   "p": 0.01497383935532964,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jan 2026 RAT206"
+   ],
+   "latest": "Draw and explain in detail the Embedded System Hardware Architecture.",
+   "checked": true,
+   "wordings": [
+    "Draw and explain in detail the Embedded System Hardware Architecture."
+   ]
+  },
+  {
+   "family": 56,
+   "topic": "M2_FUNCTION_REGISTER_SPECIAL",
+   "module": 3,
+   "p": 0.014525809312429762,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jan 2024 RAT206"
+   ],
+   "latest": "Describe the function of TCON special function register.",
+   "checked": true,
+   "wordings": [
+    "Describe the function of TCON special function register."
+   ]
+  },
+  {
+   "family": 57,
+   "topic": "M2_FUNCTION_REGISTER_SPECIAL",
+   "module": 3,
+   "p": 0.014525809312429762,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jan 2024 RAT206"
+   ],
+   "latest": "Explain PCON special function register.",
+   "checked": true,
+   "wordings": [
+    "Explain PCON special function register."
+   ]
+  },
+  {
+   "family": 114,
+   "topic": "M2_FUNCTION_REGISTER_SPECIAL",
+   "module": 3,
+   "p": 0.014525809312429762,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jan 2026 RAT206"
+   ],
+   "latest": "Describe register format and functions of each bit of IE register.",
+   "checked": true,
+   "wordings": [
+    "Describe register format and functions of each bit of IE register."
+   ]
+  },
+  {
+   "family": 54,
+   "topic": "M1_BETWEEN_MICROPROCESSOR_MICROCONTROLLE",
+   "module": 1,
+   "p": 0.010897897883190448,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jan 2024 RAT206"
+   ],
+   "latest": "Differentiate between RISC and CISC architectures.",
+   "checked": true,
+   "wordings": [
+    "Differentiate between RISC and CISC architectures."
+   ]
+  },
+  {
+   "family": 121,
+   "topic": "M1_PSW_FORMAT_BIT",
+   "module": 1,
+   "p": 0.0095354816356822,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jan 2026 RAT206"
+   ],
+   "latest": "Illustrate the register format of PSW with functions of each bit.",
+   "checked": true,
+   "wordings": [
+    "Illustrate the register format of PSW with functions of each bit."
+   ]
+  },
+  {
+   "family": 126,
+   "topic": "M2_MHZ_LOADED_HEXADECIMAL",
+   "module": 3,
+   "p": 0.0095354816356822,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jan 2026 RAT206"
+   ],
+   "latest": "Given the clock frequency = 11.0592MHz of 8051, calculate the hexadecimal value to be loaded into the Timer0 register to generate a delay of 1ms.",
+   "checked": true,
+   "wordings": [
+    "Given the clock frequency = 11.0592MHz of 8051, calculate the hexadecimal value to be loaded into the Timer0 register to generate a delay of 1ms."
+   ]
+  }
+ ],
+ "expected_repeats": 7.5696202531645564,
+ "reuse_rate": 0.2911392405063291,
+ "paper": {
+  "1": {
+   "A": [
+    {
+     "topic": "M4_OPERATING_SYSTEM_TIME",
+     "p": 0.5858133272324103,
+     "q_p": 0.05578630461043028,
+     "sessions": [
+      "Jun 2022 RAT206"
+     ],
+     "latest": "What is an Embedded operating system? Briefly explain the types of embedded operating system.",
+     "new": false,
+     "checked": true
+    },
+    {
+     "topic": "M3_PRODUCT_MODEL_DEVELOPMENT",
+     "p": 0.5286950038294547,
+     "q_p": 0.10069398956484102,
+     "sessions": [
+      "Jun 2023 RAT206",
+      "Apr 2025 RAT206"
+     ],
+     "latest": "Discuss the waterfall model of embedded product development lifecycle.",
+     "new": false,
+     "checked": true
+    }
+   ],
+   "B": [
+    [
+     {
+      "topic": "M4_BOARD_ARDUINO_UNO",
+      "p": 1.0,
+      "q_p": 0.19045761513820297,
+      "sessions": [
+       "Jan 2024 RAT206",
+       "Apr 2025 RAT206",
+       "May 2026 RAT206"
+      ],
+      "latest": "With the help of a board level schematic explain the different elements of Arduino UNO board.",
+      "new": false,
+      "checked": true
+     },
+     {
+      "topic": "M3_PROCESS_DESIGN_STEPS",
+      "p": 0.6858117903324222,
+      "q_p": 0.26123615604074885,
+      "sessions": [
+       "Jun 2022 RAT206",
+       "May 2024 RAT206",
+       "Apr 2025 RAT206",
+       "Jan 2026 RAT206",
+       "May 2026 RAT206"
+      ],
+      "latest": "Describe the hardware-software co-design steps in the Embedded System development process.",
+      "new": false,
+      "checked": true
+     }
+    ],
+    [
+     {
+      "topic": "M1_ORGANIZATION_MEMORY_MICROCONTROLLER",
+      "p": 0.5572541655309325,
+      "q_p": 0.18194279895917284,
+      "sessions": [
+       "Jan 2024 RAT206",
+       "May 2024 RAT206",
+       "Apr 2025 RAT206",
+       "Nov 2026"
+      ],
+      "latest": "Explain the memory organization in 8051 microcontroller.",
+      "new": false,
+      "checked": true
+     },
+     {
+      "topic": "M1_ARCHITECTURE_MICROCONTROLLER",
+      "p": 0.4858562612772381,
+      "q_p": 0.07931573556242262,
+      "sessions": [
+       "Nov 2026"
+      ],
+      "latest": "Explain the on-chip peripherals of the 8051 microcontroller other than memory, stating one typical use of each.",
+      "new": false,
+      "checked": true
+     }
+    ]
+   ]
+  },
+  "2": {
+   "A": [
+    {
+     "topic": "M2_CONNECTED_P2",
+     "p": 0.12876411475149857,
+     "q_p": 0.02452410621095232,
+     "sessions": [
+      "Jun 2023 RAT206"
+     ],
+     "latest": "LEDs are connected to ports P1 and P2. Write an 8051 C programming code that shows the count from 0 to FFH (0000 0000 to 1111 1111 in binary) on the LEDs.",
+     "new": false,
+     "checked": true
+    },
+    {
+     "topic": "M1_MODES_ADDRESSING",
+     "p": 0.3430604527698492,
+     "q_p": 0.0980077135241664,
+     "sessions": [
+      "Jun 2022 RAT206",
+      "Jun 2023 RAT206",
+      "Jan 2024 RAT206"
+     ],
+     "latest": "Describe the different types of addressing modes in 8051.",
+     "new": false,
+     "checked": true
+    }
+   ],
+   "B": [
+    [
+     {
+      "topic": "M1_LOCATION_NUMBERS_ADD",
+      "p": 0.4287379378742825,
+      "q_p": 0.0699912044286916,
+      "sessions": [
+       "Nov 2026"
+      ],
+      "latest": "Write an 8051 ALP/Embedded C program to copy a block of 12 bytes of data from internal RAM locations starting at 30H to locations starting at 50H.",
+      "new": false,
+      "checked": true
+     },
+     {
+      "topic": "M2_LED_OFF_MICROCONTROLLER",
+      "p": 0.3572931829596617,
+      "q_p": 0.09073227670884638,
+      "sessions": [
+       "Apr 2025 RAT206",
+       "May 2026 RAT206"
+      ],
+      "latest": "Write an ALP to turn on and turn off an LED by interfacing with 8051 microcontroller",
+      "new": false,
+      "checked": true
+     }
+    ],
+    [
+     {
+      "topic": "M1_MOV_DPTR_INSTRUCTION",
+      "p": 0.14304369560223745,
+      "q_p": 0.0272437611249572,
+      "sessions": [
+       "Apr 2025 RAT206"
+      ],
+      "latest": "Consider the instruction MOV DPTR, A. Is this a valid one? Comment with reason.",
+      "new": false,
+      "checked": true
+     },
+     {
+      "topic": "M1_ADDITION_OPERATIONS_ARITHMETIC",
+      "p": 0.11441190298196904,
+      "q_p": 0.04358123637073855,
+      "sessions": [
+       "May 2026 RAT206"
+      ],
+      "latest": "Write an assembly language program to perform the following arithmetic operations a) addition b) subtraction",
+      "new": false,
+      "checked": true
+     }
+    ]
+   ]
+  },
+  "3": {
+   "A": [
+    {
+     "topic": "M2_INTERRUPT_MICROCONTROLLER_PRIORITY",
+     "p": 0.5858921553285722,
+     "q_p": 0.07825625483287425,
+     "sessions": [
+      "Nov 2026"
+     ],
+     "latest": "Explain the Interrupt Priority (IP) register of the 8051 and how the 8051 responds when two or more interrupts are requested at the same time, including the default priority order.",
+     "new": false,
+     "checked": true
+    },
+    {
+     "topic": "M4_PROTOCOL_SPI_COMMUNICATION",
+     "p": 0.5858921553285722,
+     "q_p": 0.11158762263206144,
+     "sessions": [
+      "Jun 2022 RAT206",
+      "May 2024 RAT206",
+      "Apr 2025 RAT206"
+     ],
+     "latest": "Explain the term SPI protocol.",
+     "new": false,
+     "checked": true
+    }
+   ],
+   "B": [
+    [
+     {
+      "topic": "M4_PROGRAM_LM35_TEMPERATURE",
+      "p": 0.742888716590538,
+      "q_p": 0.14148881327491422,
+      "sessions": [
+       "May 2024 RAT206",
+       "Apr 2025 RAT206"
+      ],
+      "latest": "Write an embedded C program to monitor the temperature of a system using LM35 and seven segment display with the aid of Arduino Uno board.",
+      "new": false,
+      "checked": true
+     },
+     {
+      "topic": "M2_DISPLAY_LCD_MESSAGE",
+      "p": 0.5715751435265112,
+      "q_p": 0.08708867096666831,
+      "sessions": [
+       "Jun 2022 RAT206",
+       "May 2024 RAT206"
+      ],
+      "latest": "Explain about the interfacing of LCD peripheral with 8051 Microcontroller. Write an ALP to display the message 'HELLO' in LCD Display.",
+      "new": false,
+      "checked": true
+     }
+    ],
+    [
+     {
+      "topic": "M4_MOTOR_STEPPER_DIRECTION",
+      "p": 0.47152982976557284,
+      "q_p": 0.08980644684367384,
+      "sessions": [
+       "Nov 2026"
+      ],
+      "latest": "Explain the interfacing of a stepper motor with the 8051 microcontroller.",
+      "new": false,
+      "checked": true
+     },
+     {
+      "topic": "M2_HELP_MICROCONTROLLER_LCD",
+      "p": 0.3858523446611395,
+      "q_p": 0.048992344906429695,
+      "sessions": [
+       "Jun 2023 RAT206"
+      ],
+      "latest": "With the help of a suitable example explain how LCD interfacing is done in 8051 microcontroller.",
+      "new": false,
+      "checked": true
+     }
+    ]
+   ]
+  },
+  "4": {
+   "A": [
+    {
+     "topic": "ARM_PROGRAMMERS_MODEL",
+     "p": 0.04321057319448951,
+     "q_p": 0.016459565438754466,
+     "sessions": [
+      "Nov 2026"
+     ],
+     "latest": "List any four registers in the ARM programmer's model and explain the role of each.",
+     "new": false,
+     "checked": true
+    },
+    {
+     "topic": "ARM_CONDITIONAL",
+     "p": 0.04321057319448951,
+     "q_p": 0.016459565438754466,
+     "sessions": [
+      "Nov 2026"
+     ],
+     "latest": "What is meant by conditional execution in ARM? Explain the significance of condition flags with one suitable example.",
+     "new": false,
+     "checked": true
+    }
+   ],
+   "B": [
+    [
+     {
+      "topic": "ARM_ALP",
+      "p": 0.1431676391496617,
+      "q_p": 0.05453473423482278,
+      "sessions": [
+       "Nov 2026"
+      ],
+      "latest": "Write an ARM assembly language program to find the greatest common divisor (GCD) of two non-zero unsigned 32-bit numbers in R1 and R2 by repeated subtraction, and place the result in R0.",
+      "new": false,
+      "checked": true
+     },
+     {
+      "topic": "ARM_ARCH_RISC",
+      "p": 0.0574901540452284,
+      "q_p": 0.021898875266764227,
+      "sessions": [
+       "Nov 2026"
+      ],
+      "latest": "Explain any four differences between RISC and CISC architectures, and state why the ARM processor is classified as a RISC processor.",
+      "new": false,
+      "checked": true
+     }
+    ],
+    [
+     {
+      "topic": "ARM_MODES",
+      "p": 0.0574901540452284,
+      "q_p": 0.021898875266764227,
+      "sessions": [
+       "Nov 2026"
+      ],
+      "latest": "Explain the operating modes of the ARM processor, classifying them as privileged and unprivileged modes.",
+      "new": false,
+      "checked": true
+     }
+    ]
+   ]
+  }
+ },
+ "warnings": [
+  "Module 4 has only 5 topics: its ranking adds little; study the whole module."
+ ],
+ "materials": {
+  "syllabus": false,
+  "pattern": "8 x 3 + 4 x 9 (assumed)",
+  "notes_pdfs": 0,
+  "papers": {
+   "RAT206": 7,
+   "PCEOT501": 1
+  },
+  "model_paper": false,
+  "model_questions": 0
+ },
+ "materials_report": [
+  "Materials report (each download is tried up to 3 times):",
+  "- Past papers: 11 in papers.json (no download record: `ktu.py prepare` writes one)",
+  "- Used in the forecast: 8 papers (219 questions)",
+  "- Not used:",
+  "  - 2024 RAT206: duplicate of Jan 2024 RAT206",
+  "  - Apr 2025 RAT206: duplicate of Apr 2025 RAT206",
+  "  - 2026 RAT206: duplicate of Jan 2026 RAT206",
+  "- Model paper: none",
+  "- Notes: 0 PDFs, 0 with text",
+  "- Syllabus: not found"
+ ],
+ "part_b_depth": {
+  "1": {
+   "median": 8,
+   "papers": 8
+  },
+  "2": {
+   "median": 5,
+   "papers": 6
+  },
+  "3": {
+   "median": 9,
+   "papers": 6
+  },
+  "4": {
+   "median": 2,
+   "papers": 1
+  }
+ }
+}

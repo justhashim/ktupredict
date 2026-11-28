@@ -1,0 +1,2252 @@
+KTUNOTES.LIVE                           2024 SCHEME NOTES
+
+
+
+
+CLICK TO JOIN
+ SOCIAL MEDIAS
+
+
+
+
+   Whatsapp
+   (For notes updates get instantly
+         and for discussion)
+
+
+
+    Telegram
+   (For notes updates and discussions
+            internship offers)
+
+
+
+    Instagram
+    (For notification updates)
+
+
+
+
+      Website
+     (enter and get more resources
+          from our website )
+
+
+
+    Search bot
+    (to search notes very fastly)
+MODULE 04
+SYLLABUS: SNMP, ASN.1. Physical Layer: Data and signals, Digital transmission, Analog transmission,
+Bandwidth utilization, Transmission media.
+
+
+
+
+NETWORK MANAGEMENT AND PHYSICAL LAYER
+Network Management
+Network management means monitoring, testing, configuring and troubleshooting the parts of a network
+so that it meets the needs of the organisation.
+It should work smoothly and give the promised quality of service. A network management system uses
+hardware, software and people.
+ISO defines five areas of network management:
+
+       Area                                          What it deals with
+                    The status of every device and how devices are related. It has two parts:
+Configuration
+                    reconfiguration (hardware, software and user-account changes) and
+management
+                    documentation (maps, specifications, software versions, user accounts)
+                 Problems and breakdowns. Reactive: detect, isolate, correct and record faults (short-
+Fault management term). Proactive: prevent faults, for example by replacing a part before its stated
+                 lifetime ends
+Performance         Monitoring and control so that the network runs as efficiently as possible. Measured
+management          by capacity, traffic, throughput and response time
+Security            Controlling access to the network based on a set policy (encryption for privacy,
+management          authentication to identify users)
+Accounting          Controlling users’ access to resources through charges. It stops users from hogging
+management          resources and helps in planning
+
+
+
+
+About Figure: Network management is divided into configuration, fault, performance, security and
+accounting management.
+
+
+
+
+                                Downloaded from KTUNOTES.LIVE
+Simple Network Management Protocol (SNMP)
+SNMP is the main Internet standard for network management. It is a framework for managing devices in
+an internet that uses TCP/IP. It gives a set of basic operations to monitor and maintain an internet.
+    • SNMP works at the application layer.
+    • Because it is at the application layer, it can manage devices made by different makers and used on
+      different physical networks. It works in a mixed internet of different LANs and WANs.
+
+Managers and Agents
+   Term                                              Meaning
+Manager     A host that runs the SNMP client program. It controls and monitors the agents
+            A router (or host) that runs the SNMP server program. It keeps performance information in a
+Agent
+            database
+
+
+
+
+About Figure: One manager controls several agents. Each agent holds its own variables.
+Three basic ideas of SNMP management:
+    1. A manager checks an agent by asking for information that shows the agent’s behaviour. Example:
+       a router stores the number of packets received and forwarded. The manager reads both and
+       compares them to see if the router is congested.
+    2. A manager forces an agent to do a task by changing values in the agent’s database. Example: a
+       router reboots itself when its reboot counter reaches 0. The manager can set the counter to 0 to
+       reboot the router remotely.
+    3. An agent helps the manager by warning it about an unusual situation. This warning message is
+       called a trap.
+
+Management Components
+SNMP uses two other protocols to do its job. Management on the Internet is done by three protocols
+working together: SNMP, SMI and MIB.
+
+
+
+
+About Figure: SNMP sits on top, and SMI and MIB support it for network management.
+
+
+
+
+                                Downloaded from KTUNOTES.LIVE
+       Protocol                                                  Role
+                          Defines the format of packets sent between manager and agent. It reads and
+SNMP                      changes the status (values) of objects in these packets. It also interprets the
+                          results and makes statistics
+SMI (Structure of         Gives the general rules for naming objects, defining the data types of objects
+Management                (range, length) and encoding objects and values. It does not say which objects
+Information)              an entity has or which type each object uses
+MIB (Management           For each entity, defines the number of objects, names them using the SMI rules
+Information Base)         and gives each a type. It is like a database of names and types (without values)
+
+Why SMI is needed: sender and receiver may be different computers. One may store an integer in 8 bytes
+and the other in 4 bytes. So universal rules are needed.
+
+Analogy with computer programming:
+                                Programming                                      Network management
+Syntax of the language (names, types)                                                     SMI
+Declaration and definition of variables (int counter; char grades[40];)                   MIB
+Program statements that store and change values                                          SNMP
+
+
+
+
+About Figure: Language syntax matches SMI, declaration and definition match MIB, and program coding
+matches SNMP.
+Overview of a simple request:
+A manager wants the number of UDP user datagrams received by an agent.
+   1. MIB finds the object: udpInDatagrams with identifier 1.3.6.1.2.1.7.1.0.
+   2. SMI (with BER) encodes the name of the object.
+   3. SNMP makes a GetRequest message and encapsulates the encoded request.
+   4. The agent sends back a Response message with the value (for example, six datagrams).
+
+
+
+
+                                  Downloaded from KTUNOTES.LIVE
+About Figure: The manager’s question goes through MIB (find the object), SMI (encode) and SNMP
+(GetRequest message). The agent returns a Response with the answer.
+
+MODEL QUESTION (3 Marks): Explain the roles of SNMP, SMI and MIB in network management.
+
+SMI (Structure of Management Information)
+SMI (version 2) handles an object through three attributes: name, data type and encoding method.
+1. Name
+    • Every managed object must have a unique name. SMI uses an object identifier, which is a
+      hierarchical name based on a tree that starts at an unnamed root.
+    • An object is written as a sequence of integers separated by dots (used by SNMP) or as a sequence
+      of names separated by dots (used by people).
+    • Example: iso.org.dod.internet.mgmt.mib-2 is the same as 1.3.6.1.2.1.
+    • Objects used in SNMP are under the mib-2 object, so their identifiers always start with 1.3.6.1.2.1.
+
+
+
+
+About Figure: The tree is: root → iso (1) → org (3) → dod (6) → internet (1) → mgmt (2) → mib-2 (1).
+Other branches at the top are itu-t (0) and iso-itu-t (2).
+
+2. Type
+SMI uses ASN.1 definitions and adds some more. Two groups of data types exist: simple and structured.
+Simple types:
+            Type                Size                                Description
+INTEGER                    4 bytes        Integer from −2³¹ to 2³¹ − 1
+Integer32                  4 bytes        Same as INTEGER
+Unsigned32                 4 bytes        Unsigned integer from 0 to 2³² − 1
+OCTET STRING               Variable       Byte string up to 65,535 bytes
+OBJECT IDENTIFIER          Variable       An object identifier
+IPAddress                  4 bytes        An IP address of four integers
+Counter32                  4 bytes        Counts up to 2³², then wraps back to zero
+Counter64                  8 bytes        64-bit counter
+Gauge32                    4 bytes        Like Counter32, but at the maximum it stays there until reset
+TimeTicks                  4 bytes        Time in 1/100 of a second
+BITS                                      A string of bits
+Opaque                     Variable       Uninterpreted string
+
+                                 Downloaded from KTUNOTES.LIVE
+(The first five types come from ASN.1. The rest are added by SMI.)
+
+Structured types:
+        Type                                        Meaning                                        Like in C
+SEQUENCE              A combination of simple types, not necessarily the same type             struct or record
+SEQUENCE              A combination of simple types all of the same type, or of sequences
+                                                                                               array
+OF                    all of the same type
+
+
+
+
+About Figure: (a) A simple variable. (b) A sequence. (c) A sequence of simple variables. (d) A sequence of
+sequences.
+
+3. Encoding method
+BER (Basic Encoding Rules). BER sends each piece of data as three fields, Tag, Length, Value (TLV).
+
+ Field         Size                                            Meaning
+Tag       1 byte        Type of the data
+                    Size of the value. If it is one byte, the first bit is 0 and the other 7 bits give the
+          1 or more
+Length              length. If it is more than one byte, the first bit of the first byte is 1 and the other 7
+          bytes
+                    bits say how many bytes follow to give the length
+Value     Variable      The data, coded by BER rules
+
+
+
+
+About Figure: A tag (one byte), a length (one or more bytes) and a value of variable size.
+Tags (hexadecimal):
+                   Data type                           Tag                     Data type                 Tag
+INTEGER                                       02                     IPAddress                      40
+OCTET STRING                                  04                     Counter                        41
+OBJECT IDENTIFIER                             06                     Gauge                          42
+NULL                                          05                     TimeTicks                      43
+SEQUENCE, SEQUENCE OF                         30                     Opaque                         44
+
+
+                                    Downloaded from KTUNOTES.LIVE
+BER examples (all in hexadecimal):
+  Example                    Data                               Encoding (tag, length, value)
+      Fig 1      INTEGER 14                      02 04 00 00 00 0E
+      Fig 2      OCTET STRING “HI”               04 02 48 49 (H = 48, I = 49)
+      Fig 3      OBJECT IDENTIFIER 1.3.6.1 06 04 01 03 06 01
+      Fig 4      IPAddress 131.21.14.8           40 04 83 15 0E 08 (131 = 83, 21 = 15, 14 = 0E, 8 = 08)
+
+                                                     Fig 1:
+
+
+
+
+                                                     Fig 2:
+
+
+
+
+                                                     Fig 3:
+
+
+
+
+                                                     Fig 4:
+
+
+
+
+About Figure: Each figure shows the tag, length and value bytes for one of the four examples above.
+
+
+MIB (Management Information Base)
+      • MIB2 (version 2) is a collection of all the objects that a manager can manage. Each agent has its
+        own MIB2.
+      • The objects are grouped under the mib-2 object (1.3.6.1.2.1).
+
+          Group             Id                                Information it holds
+sys (system)                 1   General details of the node: name, location, lifetime
+if (interface)               2   All interfaces of the node: interface number, physical address, IP address
+at (address translation)     3   The ARP table
+ip                           4   IP details such as the routing table and IP address
+icmp                         5   ICMP details such as packets sent and received, errors
+                                 TCP details such as connection table, time-out value, number of ports,
+tcp                          6
+                                 packets sent and received
+
+                                    Downloaded from KTUNOTES.LIVE
+         Group             Id                                Information it holds
+udp                         7    UDP details such as ports, packets sent and received
+egp                         8    EGP operation
+trans                      10    Transmission methods (future use)
+snmp                       11    SNMP itself
+
+(Group 9 is no longer used.)
+
+
+
+
+About Figure: Under mib-2 (1.3.6.1.2.1) are the groups sys (1), if (2), at (3), ip (4), icmp (5), tcp (6), udp
+(7), egp (8), trans (10) and snmp (11).
+Accessing MIB variables (the udp group, id 1.3.6.1.2.1.7)
+Simple variables: The identifier is the group id plus the variable id. The instance (contents) of a simple
+variable is found by adding .0 at the end.
+
+        Variable                            Identifier                                  Instance
+udpInDatagrams                            1.3.6.1.2.1.7.1                           1.3.6.1.2.1.7.1.0
+udpNoPorts                                1.3.6.1.2.1.7.2                           1.3.6.1.2.1.7.2.0
+udpInErrors                               1.3.6.1.2.1.7.3                           1.3.6.1.2.1.7.3.0
+udpOutDatagrams                           1.3.6.1.2.1.7.4                           1.3.6.1.2.1.7.4.0
+
+Tables: A table is a sequence of records, so it is not a leaf. You must go down to the field level.
+    • udpTable = 1.3.6.1.2.1.7.5
+    • udpEntry (one row) = 1.3.6.1.2.1.7.5.1
+    • udpLocalAddress = 1.3.6.1.2.1.7.5.1.1
+    • udpLocalPort = 1.3.6.1.2.1.7.5.1.2
+To reach one row (instance), add an index to the identifier. In MIB the index is not a number like 0, 1, 2.
+It is made from the values of one or more fields. For udpTable the index is the local address plus the local
+port.
+Example: the instance of the             local     address   in     the   row   (181.23.45.14,   port   23)   is
+1.3.6.1.2.1.7.5.1.1.181.23.45.14.23.
+                                                 Fig: udp group ↓
+
+
+
+
+                                   Downloaded from KTUNOTES.LIVE
+                                     Fig: udp variables and tables ↓
+
+
+
+
+                                       Fig: Indexes for udpTable ↓
+
+
+
+
+SNMP Operations
+SNMP is an application program that lets a manager read a value of an object in an agent, store a value in
+an object of an agent, and lets an agent send an alarm about an abnormal situation to the manager.
+
+PDUs
+SNMPv3 defines eight types of PDU (protocol data unit):
+
+       PDU          Tag         Direction                                 Purpose
+GetRequest          A0    Manager → agent         Get the value of one or more variables
+                                                  Get the value of the object that follows the given object
+                                                  id. Used to read tables when the indexes are not known:
+GetNextRequest      A1    Manager → agent
+                                                  give the table id, get the first entry, then use that id to
+                                                  get the next, and so on
+                                                  Reply to GetRequest or GetNextRequest, with the
+Response            A2    Agent → manager
+                                                  values asked for
+SetRequest          A3    Manager → agent         Store a value in a variable
+GetBulkRequest      A5    Manager → agent         Get a large amount of data in one request (instead of
+
+                                 Downloaded from KTUNOTES.LIVE
+      PDU            Tag        Direction                                    Purpose
+                                                   many GetRequest and GetNextRequest PDUs)
+                                                   A manager asks a remote manager for values of
+InformRequest        A6    Manager → manager       variables from agents under the remote manager. The
+                                                   reply is a Response
+                                                   Report an event, for example “the agent has rebooted”
+Trap (SNMPv2)        A7    Agent → manager
+                                                   and the time
+                                                   To report some kinds of errors between managers (not
+Report               A8    Manager → manager
+                                                   yet in use)
+
+
+
+
+About Figure: The manager (client) sends GetRequest, GetNextRequest, GetBulkRequest and SetRequest
+to the agent (server). The agent sends Response and Trap. InformRequest and Report go between
+managers. All use UDP.
+
+PDU format
+All PDUs except GetBulkRequest have: PDU type, Request ID, Error status, Error index and a list of
+variable-value pairs (variable bindings).
+
+             Field                                               Meaning
+PDU type                       The type of PDU (tag)
+                               A sequence number set by the manager and repeated by the agent in the
+Request ID
+                               reply, so a request can be matched with its response
+Error status                   Used only in responses. In requests it is 0
+Error index                    An offset that tells which variable caused the error. In requests it is 0
+Variable bindings              The list of variables with their values. In request PDUs the values are null
+Non-repeaters
+                               Number of regular (non-repeating) objects at the start of the list
+(GetBulkRequest only)
+Max-repetitions                Maximum number of times to go through the table to read the repeating
+(GetBulkRequest only)          objects
+
+
+
+                                 Downloaded from KTUNOTES.LIVE
+About Figure: (a) All PDUs except GetBulkRequest: PDU type, request ID, error status, error index and
+variable bindings. (b) GetBulkRequest: PDU type, request ID, non-repeaters, max-repetitions and variable
+bindings.
+
+Error status values
+   Status             Name                                       Meaning
+     0       noError              No error
+     1       tooBig               The response is too big to fit in one message
+     2       noSuchName           The variable does not exist
+     3       badValue             The value to be stored is invalid
+     4       readOnly             The value cannot be changed
+     5       genErr               Any other error
+
+
+Messages
+SNMP does not send a bare PDU. It puts each PDU in a message: a message header followed by the
+PDU. The header depends on the version and the security used.
+
+
+
+
+About Figure: A message has a message header and a PDU. The PDU has request-id, error-status, error-
+index and a varbind list. Each varbind holds a variable and a value.
+
+
+
+
+                                Downloaded from KTUNOTES.LIVE
+Example: GetRequest for udpInDatagrams (1.3.6.1.2.1.7.1.0) (all bytes in hexadecimal, as in the book)
+
+        Part                            Bytes                                   Meaning
+Variable          06 09 01 03 06 01 02 01 07 01 00               Object identifier, length 9
+                                                                 NULL (the manager only wants to
+Value             05 00
+                                                                 read)
+Varbind           30 0D + the two items above                    Sequence of 13 bytes
+Varbind list      30 0F + the varbind                            Sequence of 15 bytes
+Error-index       02 01 00                                       Integer, 1 byte, value 0
+Error-status      02 01 00                                       Integer, 1 byte, value 0
+Request-id        02 04 00 01 06 11                              Integer, 4 bytes
+GetRequest
+                  A0 1D + the items above                        PDU of 29 bytes (0x1D)
+PDU
+
+The complete message is the message header (assumed 10 bytes in the book) followed by the PDU. The
+book shows it as 30 29 … followed by the PDU bytes (total length 41 bytes = 0x29).
+
+
+
+
+About Figure: Figure on top shows the BER coding of the GetRequest PDU as nested sequences. Figure
+on below shows the complete message in rows of 4 bytes, with the header bytes shown as dashes.
+UDP ports
+SNMP uses UDP on two well-known ports.
+
+  Port               Used by                                           For
+161        Agent (server)                  Requests from the manager and the agent’s responses
+162        Manager (client)                Trap messages sent by agents
+
+
+
+                                Downloaded from KTUNOTES.LIVE
+    • The agent does a passive open on port 161 and waits. The manager does an active open with an
+      ephemeral port. Requests go from the ephemeral port to port 161, and responses come back from
+      port 161 to the ephemeral port.
+    • The manager also does a passive open on port 162. When an agent has a trap to send, it does an
+      active open with an ephemeral port to port 162. This connection is one-way.
+    • SNMP is different from other protocols because both client and server use well-known ports and
+      both run all the time. Requests start at the manager, but traps start at the agent.
+
+
+
+
+About Figure: (a) Passive open by both client and server. (b) The manager sends requests from an
+ephemeral port (58000) to the agent’s port 161, and the agent replies from 161. (c) The agent sends a trap
+to the manager’s port 162.
+
+Security
+SNMPv3 adds security and remote administration. A manager can choose one or more security levels for
+message authentication, confidentiality and integrity. The security settings can be changed remotely.
+
+
+
+
+ASN.1 (Abstract Syntax Notation One)
+When bits are sent over a network, the receiver must know how to read them. For a name and a number, it
+must know that the first 12 bits are the name and the next 8 bits are the number. For an array of 2000 bits,
+it must know if it is 200 numbers of 10 bits or 10 numbers of 200 bits.
+The solution is to separate the definition of data types from the bits that are sent. ASN.1 is an abstract
+language with symbols, keywords and basic data types, from which we can build new types. SMI uses a
+part of ASN.1.
+Language Basics
+Symbols
+           Symbol                                                Meaning
+            ::=              Defined as (assignment)
+              |              Or, alternative, option
+             -               Negative sign
+             --              The rest of the line is a comment
+             ..              Range
+
+
+                                  Downloaded from KTUNOTES.LIVE
+          Symbol                                                    Meaning
+              {}              Start and end of a list
+              []              Start and end of a tag
+              ()              Start and end of a subtype
+Keywords
+(always in capital letters, used only for their defined purpose)
+
+               Keyword                                                    Meaning
+BEGIN, END                                  Start and end of a module
+DEFINITIONS                                 Definition of a data type or object
+CHOICE                                      List of alternatives
+EXPORTS, IMPORTS                            Data type sent to or taken from another module
+IDENTIFIER, OBJECT                          Used together to identify an object (OBJECT IDENTIFIER)
+INTEGER                                     Any positive, zero or negative integer
+NULL                                        A null value
+OCTET, STRING                               Eight-bit binary data, a string of data
+SEQUENCE, SEQUENCE OF                       An ordered list, an ordered array of the same type
+SET, SET OF                                 An unordered list, an array of unordered lists
+OF                                          Used with SEQUENCE or SET
+
+Data Types
+Simple (built-in) types (each has a universal tag)
+        Tag                          Type                                         Set of values
+     Universal 1     BOOLEAN                               TRUE or FALSE
+     Universal 2     INTEGER                               Positive, 0 or negative integers
+     Universal 3     BIT STRING                            String of bits (or null)
+     Universal 4     OCTET STRING                          String of octets (or null)
+     Universal 5     NULL                                  Null, single value
+     Universal 6     OBJECT IDENTIFIER                     Values that identify an object
+     Universal 7     ObjectDescriptor                      Human-readable text describing an object
+     Universal 8     EXTERNAL                              A type not in the standard
+     Universal 9     REAL                                  Real numbers in scientific notation
+   Universal 10      ENUMERATED                            A list of integers
+   Universal 16      SEQUENCE, SEQUENCE OF                 Ordered list of types
+   Universal 17      SET, SET OF                           Unordered list of types
+   Universal 18      NumericString                         Digits 0 to 9 and space
+   Universal 19      PrintableString                       Printable characters
+   Universal 26      VisibleString                         ISO646String
+
+
+                                   Downloaded from KTUNOTES.LIVE
+        Tag                         Type                                    Set of values
+   Universal 27      GeneralString                       General character string
+   Universal 30      CHARACTER STRING                    Character set
+
+(The tag in this table is the rightmost five bits of the BER tag.)
+
+New data types
+A new type is made from a built-in type (or an earlier new type) using BNF (Backus–Naur Form) syntax.
+The name of a new type must start with a capital letter.
+                                        Syntax: <new type> ::= <type>
+
+Example:
+Married ::= BOOLEAN
+MaritalStatus ::= ENUMERATED {single, married, widowed, divorced}
+DayOfWeek ::= ENUMERATED {sun, mon, tue, wed, thu, fri, sat}
+Age ::= INTEGER
+
+Enumerated type: ENUMERATED defines a type whose value must be one name from a list that you
+give in braces.
+
+New subtypes
+A subtype limits the range of a built-in type or of a type already defined. Use .. for a range and | for a
+choice.
+Example:
+
+NumberOfStudents ::= INTEGER (15..40) -- an integer from 15 to 40
+Grade ::= REAL (1.0..5.0)         -- a real number from 1.0 to 5.0
+Weekend ::= DayOfWeek (sun | sat)       -- a day that can be sun or sat
+
+Simple variables
+In ASN.1 a variable is called a value name. We give its type and assign a value that is inside the range of
+the type. The name of a variable must start with a lower-case letter, so it can be told apart from a type.
+                                    Syntax: <variable> <type> ::= <value>
+
+Example:
+
+numberOfComputers INTEGER ::= 2
+married Married ::= FALSE
+herAge INTEGER ::= 35
+classSize NumberOfStudents ::= 22
+
+
+Structured types
+The keyword SEQUENCE defines an ordered list of variable types, like a struct in C.
+
+StudentAccount ::= SEQUENCE
+{
+  userName VisibleString,
+  password VisibleString,
+  accountNumber INTEGER
+}
+
+                                   Downloaded from KTUNOTES.LIVE
+A variable of this type gets its values like this:
+
+johnNewton StudentAccount
+{
+  userName "JohnN",
+  password "120007",
+  accountNumber 25579
+}
+
+
+
+
+About Figure: The record johnNewton has three fields: userName “JohnN”, password “120007” and
+accountNumber 25579.
+
+SEQUENCE OF defines a type like an array, where all components are of the same type. Example: a
+forwarding table of a router is SEQUENCE OF Row, where each Row is itself a SEQUENCE of several
+variables.
+Rules to remember:
+             Item                                                       Rule
+Type name                        Starts with a capital letter
+Variable (value) name            Starts with a lower-case letter
+Type definition                  TypeName ::= type (no variable name in between)
+Variable declaration             variableName TypeName ::= value
+Value                            Must be inside the range of its type
+
+
+Encoding
+After the types and values are defined, ASN.1 uses an encoding rule to make the message to be sent. SMI
+and SNMP use the Basic Encoding Rules (BER) that already seen.
+
+MODEL QUESTION (6 Marks): The following ASN.1 declarations contain errors. Identify each error
+and write the corrected declaration. Then define an enumerated type DayOfWeek (sun to sat), a subtype
+Weekend that allows only sun or sat, and a variable holiday of type Weekend with the value sun.
+            • numberOfStudents ::= INTEGER (15..40)
+            • HerAge INTEGER ::= 35
+            • classSize NumberOfStudents ::= 50
+(Assume that the corrected first declaration defines the type used in the third declaration.)
+Solution
+    1. First declaration: numberOfStudents ::= INTEGER (15..40)
+           • Error: this defines a new type (it uses ::= with a range), but its name starts with a lower-
+              case letter. A type name must start with a capital letter.
+           • Corrected: NumberOfStudents ::= INTEGER (15..40)
+    2. Second declaration: HerAge INTEGER ::= 35
+           • Error: this declares a variable (name, type, ::=, value), but its name starts with a capital
+             letter. A variable name must start with a lower-case letter. (A capital letter would make it
+             look like a type name.)
+           • Corrected: herAge INTEGER ::= 35
+                                    Downloaded from KTUNOTES.LIVE
+    3. Third declaration: classSize NumberOfStudents ::= 50
+           • Error: the type is NumberOfStudents, which allows only values from 15 to 40. The value
+             50 is outside this range.
+           • Corrected: classSize NumberOfStudents ::= 22 (any value from 15 to 40 is correct, for
+             example 22 as in the textbook).
+    4. Enumerated type, subtype and variable:
+             DayOfWeek ::= ENUMERATED {sun, mon, tue, wed, thu, fri, sat}
+             Weekend ::= DayOfWeek (sun | sat)
+             holiday Weekend ::= sun
+    • DayOfWeek is a new enumerated type (capital first letter) with the seven day names.
+    • Weekend is a subtype of DayOfWeek. The ( ) and the | allow only sun or sat.
+    • holiday is a variable (lower-case first letter) of type Weekend, with the allowed value sun.
+    5. Final answer: the three declarations are corrected to NumberOfStudents ::= INTEGER (15..40),
+       herAge INTEGER ::= 35 and classSize NumberOfStudents ::= 22. The enumerated type, subtype
+       and variable are defined as in step 4.
+
+
+Data and Signals
+At the physical layer, communication is node to node. The nodes exchange electromagnetic signals. Bits
+stored in a computer cannot go directly onto a wire or into the air, so the physical layer changes bits into
+signals before sending them. To do this well, we first need to understand data and signals.
+
+Data and signals can both be analog or digital.
+
+    Term                              Meaning                                         Example
+Analog data Continuous information, with continuous values              Human voice
+Digital data Discrete values                                            0s and 1s in computer memory
+Analog
+               Has infinitely many levels of strength over time         A sine wave
+signal
+Digital        Has only a limited number of defined values (often 1 A signal that is +V for 1 and 0 V
+signal         and 0)                                               for 0
+
+
+
+
+About Figure: (a) An analog signal changes smoothly through all values with time. (b) A digital signal
+jumps between a few fixed values.
+Analog Signals
+An analog signal is periodic or nonperiodic.
+    • Periodic: completes a pattern in a fixed time called the period and repeats it. One full pattern is a
+      cycle.
+    • Nonperiodic: changes without any repeating pattern.
+    • In data communication we mostly use periodic analog signals.
+
+
+                                 Downloaded from KTUNOTES.LIVE
+Periodic analog signals are of two kinds:
+    • Simple: a sine wave, which cannot be broken into simpler signals.
+    • Composite: made of many sine waves.
+
+Sine wave:
+It is fully described by three parameters:
+
+  Parameter                                  Meaning                                           Unit
+Peak            The absolute value of the highest strength of the signal. It is
+                                                                                  Volts (for electric signals)
+amplitude       proportional to the energy carried
+Frequency (f) Number of periods in 1 second                                       Hertz (Hz)
+                The position of the wave relative to time 0. It tells how much    Degrees or radians (360°
+Phase
+                the wave is shifted along the time axis                           = 2π radians)
+
+Period (T) is the time, in seconds, taken for one cycle. Period and frequency are inverses of each other.
+
+                                                                             1
+                               Relation between frequency and period, f =
+                                                                             T
+Where f = frequency (Hz) and T = period (s).
+
+
+
+
+About Figure: A sine wave with peak value, period T = 1/3 s, frequency f = 3 Hz and a phase P = (1/4)T =
+90 degrees.
+
+
+
+
+About Figure: (a) A signal with 12 periods in 1 s has frequency 12 Hz. (b) A signal with 6 periods in 1 s
+has frequency 6 Hz.
+
+
+
+
+                                  Downloaded from KTUNOTES.LIVE
+Wavelength (λ)
+It is the distance a simple signal travels in one period. It depends on the speed of the medium and the
+frequency. Frequency does not depend on the medium, but wavelength does.
+
+                                                     c
+                                       Wavelength, λ= =c×T
+                                                     f
+
+Where λ = wavelength, c = propagation speed of the medium (the speed of light in a vacuum),
+f = frequency and T = period.
+Time domain and frequency domain:
+    • A time-domain plot shows how the amplitude changes with time.
+    • A frequency-domain plot shows amplitude against frequency. A sine wave appears as one spike.
+      The position of the spike is the frequency and its height is the peak amplitude.
+    • The frequency domain is more compact when there are many sine waves. Three sine waves of
+      different amplitude and frequency become three spikes.
+
+
+
+
+About Figure: (a) A 6 Hz sine wave with peak value 5 V in the time domain. (b) The same wave as a
+single spike of height 5 at 6 Hz.
+
+
+
+
+\
+
+
+About Figure: Three sine waves of different amplitude and frequency, shown as one curve set in the time
+domain and as three spikes at 0, 8 and 16 Hz in the frequency domain.
+Composite signals:
+    • A single sine wave carries no information (we only hear a buzz). To send data we need a composite
+      signal, made of many simple sine waves.
+    • Fourier showed that any composite signal is a combination of simple sine waves with different
+      frequencies, amplitudes and phases.
+    • A periodic composite signal breaks into sine waves with discrete frequencies (1f, 2f, 3f, ...).
+    • A nonperiodic composite signal breaks into an infinite number of sine waves with continuous
+      frequencies.
+
+
+
+                                Downloaded from KTUNOTES.LIVE
+Bandwidth
+The range of frequencies in a composite signal is its bandwidth. It is the difference between the highest
+and the lowest frequency.
+
+                               Bandwidth of a composite signal, B=f high −f low
+
+Example: a signal with frequencies from 1000 Hz to 5000 Hz has B = 5000 − 1000 = 4000 Hz.
+
+
+
+
+About Figure: (a) A periodic signal has discrete spikes between 1000 and 5000 Hz. (b) A nonperiodic
+signal has a continuous range over the same band. Both have a bandwidth of 4000 Hz.
+
+
+Digital Signals
+Information can also be sent as a digital signal. A digital signal can have more than two levels. If a signal
+has L levels, each level can carry log₂ L bits.
+
+                                            Bits per level = log 2 L
+Example: 2 levels carry 1 bit per level. 4 levels carry 2 bits per level.
+
+
+
+
+About Figure: (a) Two levels: 8 bits are sent in 1 s, so the bit rate is 8 bps. (b) Four levels: 16 bits are sent
+in 1 s (2 bits per level), so the bit rate is 16 bps.
+Bit rate
+Most digital signals are nonperiodic, so we do not use period and frequency. We use the bit rate, the
+number of bits sent in 1 second, in bits per second (bps).
+Example: We need to download text at 100 pages per minute. A page has 24 lines of 80 characters, and
+one character needs 8 bits.
+    • Bits per page = 24 × 80 × 8 = 15,360 bits.
+    • Bits per minute = 100 × 15,360 = 1,536,000 bits.
+    • Bit rate = 1,536,000 / 60 = 25,600 bps.
+
+
+                                   Downloaded from KTUNOTES.LIVE
+Bit length
+The bit length is the distance one bit occupies on the medium (like wavelength for an analog signal).
+                                Bit length=propagation speed×bit duration
+
+A digital signal is a composite analog signal
+By Fourier analysis, a digital signal has an infinite bandwidth.
+    • A vertical line (sudden change) means infinite frequency. A horizontal line (no change) means zero
+      frequency. Going between them means all frequencies in between are present.
+    • A periodic digital signal has discrete frequencies and infinite bandwidth. A nonperiodic one has
+      continuous frequencies and infinite bandwidth.
+
+
+
+
+About Figure: (a) A periodic digital signal has spikes at f, 3f, 5f, 7f ... forever. (b) A nonperiodic digital
+signal has a continuous frequency spectrum.
+
+Transmission of Digital Signals
+A digital signal can be sent in two ways: baseband or broadband (modulation).
+
+ Parameter              Baseband transmission                          Broadband transmission
+                Send the digital signal as it is, without   Change the digital signal to an analog signal
+Meaning
+                changing it to analog                       (modulation)
+Channel         Low-pass channel (bandwidth starts          Band-pass channel (bandwidth does not start
+needed          from 0)                                     from 0)
+                A dedicated medium where the whole
+When used                                                   When only a part of the bandwidth is available
+                bandwidth is one channel
+                A LAN (two stations on a dedicated          Computer data over a telephone line using a
+Example
+                cable)                                      modem; digital cellular phones
+
+    • A low-pass channel is a special band-pass channel whose lower frequency is zero. Band-pass
+      channels are more common.
+    • Telephone line: its bandwidth is only 4 kHz. Used as low-pass for baseband, the maximum bit rate
+      would be only 8 kbps. So it is treated as band-pass, and a modem (modulator/demodulator)
+      converts the digital signal to analog and back.
+    • Digital cellular phone: the company has a wide bandwidth W, but 1000 couples talking at once
+      means each gets only a part (W/1000). That is a band-pass channel, so the digitised voice must be
+      converted to analog before sending.
+
+
+
+                                   Downloaded from KTUNOTES.LIVE
+About Figure: Baseband transmission: A digital signal goes directly over a low-pass channel without
+conversion.
+
+
+
+
+About Figure: Bandwidth of a band-pass channel : A band-pass channel passes only frequencies between
+f1 and f2.
+
+
+
+
+About Figure: A digital/analog converter changes the input digital signal to an analog signal that fits the
+band f1 to f2. At the receiver, an analog/digital converter recovers the digital signal.
+
+
+Transmission Impairment
+A transmission medium is not perfect, so what is sent is not what is received. Three causes of impairment
+are attenuation, distortion and noise.
+Attenuation
+    • Attenuation means loss of energy. The signal loses energy while overcoming the resistance of the
+      medium (for example, a wire becomes warm).
+    • Amplifiers are used to boost the signal.
+    • The decibel (dB) measures the relative strength of two signals, or one signal at two points. It is
+      negative if the signal is weakened and positive if it is amplified.
+
+                                                                 P2
+                                         Decibel, dB=10 log 10
+                                                                 P1
+
+Where P₁ and P₂ are the signal powers at point 1 and point 2.
+Example: The power of a signal falls to half, so P₂ = 0.5 P₁.
+   • dB = 10 log₁₀(0.5 P₁ / P₁) = 10 log₁₀ 0.5 = 10 × (−0.3) = −3 dB.
+   • A loss of 3 dB means half the power is lost.
+
+                                 Downloaded from KTUNOTES.LIVE
+About Figure: The original signal at point 1 is weakened at point 2 and boosted by an amplifier at point 3.
+Distortion
+    • Distortion means the signal changes its shape. It occurs in a composite signal.
+    • Each component (frequency) travels at its own speed, so each arrives with its own delay. The
+      phases at the receiver are different from those at the sender, so the shape of the composite signal
+      changes.
+
+
+
+
+About Figure: At the sender the components are in phase. At the receiver they are out of phase, so the
+received composite signal has a different shape.
+
+Noise
+Unwanted signal added to the signal.
+
+    Type of noise                                             Cause
+Thermal noise          Random motion of electrons in a wire
+                       Motors and appliances act as sending antennas, and the medium acts as a receiving
+Induced noise
+                       antenna
+Crosstalk              One wire acts as a sending antenna and a nearby wire as a receiving antenna
+Impulse noise          A spike (high energy, very short time) from power lines, lightning and so on
+
+
+
+
+About Figure: The transmitted signal plus noise from the medium gives the received signal.
+
+
+                                 Downloaded from KTUNOTES.LIVE
+Signal-to-Noise Ratio (SNR)
+SNR is the ratio of average signal power to average noise power. A high SNR means the signal is less
+corrupted. A low SNR means it is more corrupted. It is often given in decibels.
+                                               average signal power
+                                       SNR=
+                                               average noise power
+
+                                  SNR in decibels, SNR dB=10 log 10 SNR
+
+
+
+
+About Figure: (a) A high SNR: the signal is much stronger than the noise, so the received signal plus
+noise is still clear. (b) A low SNR: the noise is about as strong as the signal and corrupts it.
+
+
+Data Rate Limits
+How fast can we send data over a channel? The data rate depends on three things: the bandwidth
+available, the number of signal levels used and the quality of the channel (noise). Two formulas give the
+theoretical limit: Nyquist for a noiseless channel and Shannon for a noisy channel.
+Noiseless channel: Nyquist bit rate
+                                  Nyquist bit rate, BitRate=2×B×log 2 L
+
+Where B = bandwidth of the channel (Hz), L = number of signal levels and BitRate is in bps.
+    • In theory, we can get any bit rate by increasing the levels L. In practice there is a limit, because the
+      receiver must tell apart L levels. With 2 levels it is easy. With 64 levels it is very hard. More levels
+      mean less reliability.
+
+Example: We need to send 265 kbps over a noiseless channel of bandwidth 20 kHz. How many levels are
+needed?
+    • 265,000 = 2 × 20,000 × log₂ L, so log₂ L = 265,000 / 40,000 = 6.625.
+    • L = 26.625 = 98.7 levels.
+    • This is not a power of 2, so we change the rate or the levels. With 128 levels the rate is 2 × 20,000 ×
+      7 = 280 kbps. With 64 levels it is 2 × 20,000 × 6 = 240 kbps.
+Noisy channel: Shannon capacity
+                                 Shannon capacity, C=B×log 2 (1+SNR )
+
+Where C = capacity of the channel (bps), B = bandwidth (Hz) and SNR = signal-to-noise ratio (a plain
+ratio, not in dB).
+
+
+
+                                  Downloaded from KTUNOTES.LIVE
+    • The formula has no signal levels. However many levels we use, we cannot exceed the capacity. It
+      is a property of the channel, not of the transmission method.
+Example: An extremely noisy channel with SNR almost 0.
+   • C = B log₂(1 + 0) = B log₂ 1 = B × 0 = 0. The capacity is zero whatever the bandwidth.
+Example: A telephone line has bandwidth 3000 Hz and SNR = 3162.
+   • C = 3000 × log₂(1 + 3162) = 3000 × log₂ 3163 = 34,881 bps.
+   • So the highest bit rate is about 34.881 kbps. To go faster we must increase the bandwidth or
+     improve the SNR.
+
+Using both limits
+Shannon gives the upper limit. Nyquist then tells us how many levels we need.
+Example: A channel has bandwidth 1 MHz and SNR = 63. Find the bit rate and the signal levels.
+   1. Shannon limit: C = 10⁶ × log₂(1 + 63) = 10⁶ × log₂ 64 = 10⁶ × 6 = 6 Mbps.
+   2. For better performance we choose a lower rate, for example 4 Mbps.
+   3. Nyquist: 4 × 10⁶ = 2 × 10⁶ × log₂ L, so log₂ L = 2 and L = 4 levels.
+
+    Parameter                           Nyquist                                    Shannon
+Channel             Noiseless (ideal)                               Noisy (real)
+Formula             BitRate = 2 B log₂ L                            C = B log₂(1 + SNR)
+Depends on          Bandwidth and number of levels                  Bandwidth and SNR
+Gives               Rate for a chosen number of levels              The upper limit of the channel
+
+
+Performance
+Performance tells how good a network is. Quality of service is covered in Module 2. Here are the basic
+measures.
+Bandwidth
+The word is used in two ways.
+    • Bandwidth in hertz: the range of frequencies in a signal or that a channel can pass (for example, a
+      telephone line has a bandwidth of 4 kHz).
+    • Bandwidth in bits per second: the number of bits a channel, link or network can send per second
+      (for example, Fast Ethernet has a bandwidth of 100 Mbps).
+    • Relationship: more bandwidth in hertz means more bandwidth in bps. Example 7.11: a line with 4
+      kHz bandwidth can carry up to 56 kbps using a good modem. If the bandwidth becomes 8 kHz, we
+      can send 112 kbps.
+Throughput
+    • Throughput is how fast data is actually sent through a network.
+    • Bandwidth is the potential rate (B bps). Throughput is the actual rate (T bps), and T is always less
+      than B.
+    • Example: a link with 1 Mbps bandwidth whose end devices can handle only 200 kbps has a
+      throughput of 200 kbps.
+    • Highway analogy: a road is designed for 1000 cars per minute (bandwidth). With congestion only
+      100 cars per minute pass (throughput).
+
+Latency (delay)
+The time for an entire message to arrive at the destination, from the time the first bit leaves the source.
+            Latency=propagation delay + transmission delay +queuing delay + processing delay
+
+
+                                  Downloaded from KTUNOTES.LIVE
+Bandwidth-delay product
+The product of bandwidth and delay gives the number of bits that can fill the link.
+                           Bandwidth-delay product, BDP=bandwidth×delay
+
+    • Case 1: bandwidth 1 bps, delay 5 s. BDP = 1 × 5 = 5 bits. At most 5 bits can be on the link at any
+      time.
+    • Case 2: bandwidth 5 bps, delay 5 s. BDP = 5 × 5 = 25 bits. Each second 5 bits enter, so up to 25
+      bits are on the line.
+    • Pipe picture (Example 7.12): the cross section of the pipe is the bandwidth and the length is the
+      delay. The volume is the bandwidth-delay product.
+    • Use: if data is sent in bursts and each burst waits for an acknowledgment, the sender should send a
+      burst of 2 × bandwidth × delay bits. This fills the full-duplex channel (both directions) and uses
+      the link fully.
+
+
+
+
+About Figure: Case 1 (1 bps, 5 s) shows the link filling with bits one by one up to 5 bits. Case 2 (5 bps, 5
+s) shows 5 bits entering each second until 25 bits fill the link.
+
+
+
+
+About Figure: A pipe whose cross section is the bandwidth and whose length is the delay. Its volume is
+the bandwidth-delay product.
+Jitter
+    • Jitter is the variation in delay between packets of the same flow.
+    • It is a problem for time-sensitive data such as audio and video.
+    • Example: delays of 20 ms, 45 ms and 40 ms for three packets mean the real-time application suffers
+      jitter.
+
+
+
+
+                                  Downloaded from KTUNOTES.LIVE
+Digital Transmission
+A network sends information as either a digital signal or an analog signal. This section covers the digital
+choice.
+    • Digital data → digital signal: digital-to-digital conversion.
+    • Analog data → digital signal: analog-to-digital conversion.
+
+Digital-to-Digital Conversion
+Three techniques are used: line coding, block coding and scrambling. Line coding is always needed.
+Block coding and scrambling are used only when needed.
+1. Line Coding
+Line coding converts a sequence of bits into a digital signal. The sender encodes the data into a signal and
+the receiver decodes it back.
+
+
+
+
+About Figure: At the sender, an encoder changes the digital data (0 1 0 1 … 1 0 1) into a digital signal.
+The signal goes over the link. At the receiver, a decoder recreates the data.
+Terms used:
+   Symbol                                                 Meaning
+      N        Bit rate (bits sent per second)
+       r       Number of data bits carried by one signal element
+      S        Baud (signal rate): number of signal changes per second
+     Save      Average signal rate
+      c        A case factor, normally 1/2
+
+                                                                   c×N×1
+                                     Average signal rate, Save =
+                                                                     r
+
+Line coding schemes are in three groups: polar, bipolar and multilevel.
+A. Polar Schemes
+In polar schemes the voltage swings between a positive and a negative value. It may stay at zero between
+the two.
+1. NRZ (Non-Return-to-Zero): Two voltage levels are used, and the signal does not return to zero in
+between.
+    • NRZ-L (NRZ-Level): the level of the voltage decides the bit.
+    • NRZ-I (NRZ-Invert): a change or no change in the level decides the bit. No change means 0. A
+      change means 1.
+    • Problem: a long run of 0s or 1s makes the average signal power skewed, and the receiver may not
+      tell where one bit ends. The skew is twice as bad in NRZ-L. In NRZ-I the problem occurs only for
+      a long run of 0s.
+    • Main problem of NRZ: if the clocks of sender and receiver are not synchronised, the receiver does
+      not know where a bit ends and the next one starts.
+                                  Downloaded from KTUNOTES.LIVE
+2. RZ (Return-to-Zero): Three values are used: positive, negative and zero. The signal changes during
+the bit, not between bits.
+     • It solves the clock problem. But it needs two signal changes per bit, so it uses more bandwidth.
+3. Manchester. It combines the ideas of RZ (a change in the middle of the bit) and NRZ-L.
+    • The bit time is divided into two halves. The voltage stays at one level in the first half and moves to
+      the other level in the second half.
+    • The transition in the middle of every bit gives synchronisation.
+4. Differential Manchester. It combines the ideas of RZ and NRZ-I.
+    • There is always a transition in the middle of the bit (for synchronisation).
+    • The bit value is decided at the beginning of the bit: if the next bit is 0, there is a transition at the
+        beginning. If it is 1, there is none.
+
+
+
+
+About Figure: The bit stream 0 1 0 0 1 1 1 0 is drawn as NRZ-L, NRZ-I, RZ, Manchester and differential
+Manchester signals. Their bandwidths are also drawn. NRZ has S_ave = N/2, and Manchester and
+differential Manchester have S_ave = N.
+
+   Scheme                        Rule                           Synchronisation              Bandwidth
+NRZ-L           Level gives the bit                      Poor for long runs of 0s or 1s Low (S_ave = N/2)
+NRZ-I           Change = 1, no change = 0                Poor only for long runs of 0s   Low (S_ave = N/2)
+                                                                                         High (two changes
+RZ              Signal returns to zero inside each bit   Good
+                                                                                         per bit)
+                Mid-bit transition; direction gives the
+Manchester                                              Good                             Higher (S_ave = N)
+                bit
+Differential    Mid-bit transition always; transition
+                                                      Good                               Higher (S_ave = N)
+Manchester      at the start of the bit means 0
+
+                                  Downloaded from KTUNOTES.LIVE
+MODEL QUESTION (6 Marks): Draw the NRZ-L, NRZ-I and Manchester waveforms for the bit
+sequence 0 1 0 0 1 1.
+Solution
+    1. Given: bit sequence 0 1 0 0 1 1.
+    2. Conventions used (the book’s text does not give them, so I state them here. Please check Figure
+       7.20 of your book. If your teacher uses the opposite convention, flip every level):
+           • NRZ-L: bit 0 = +V (high), bit 1 = −V (low).
+           • NRZ-I: a 1 inverts the level at the start of the bit, a 0 keeps the level. The level before the
+              first bit is taken as +V.
+           • Manchester: bit 0 = high-to-low transition in the middle, bit 1 = low-to-high transition in
+              the middle.
+    3. Levels for each bit:
+
+        Bit                0              1            0               0              1              1
+NRZ-L                      +V            −V           +V              +V             −V            −V
+                           +V             −V          −V              −V             +V            −V
+NRZ-I
+                       (no change)     (change)   (no change)     (no change)     (change)      (change)
+Manchester (first
+half → second          +V → −V         −V → +V      +V → −V        +V → −V       −V → +V       −V → +V
+half)
+
+    4. Waveforms (each bit is 4 characters wide):
+
+                NRZ-L:
+                            0   1   0   0   1   1
+                       +V ┌───┐   ┌───────┐
+                          │   │   │       │
+                       -V     └───┘       └───────
+
+                NRZ-I:
+                            0   1   0   0   1   1
+                       +V ┌───┐           ┌───┐
+                          │   │           │   │
+                       -V     └───────────┘   └───
+
+                Manchester:
+                            0   1   0   0   1   1
+                       +V ┌─┐   ┌───┐ ┌─┐   ┌─┐ ┌─
+                          │ │   │   │ │ │   │ │ │
+                       -V   └───┘   └─┘ └───┘ └─┘
+    5. Final answer: the three waveforms are as in step 4. NRZ-L follows the level of each bit. NRZ-I
+       changes level only at the three 1s. Manchester has a transition in the middle of every bit (down for
+       0, up for 1).
+Bipolar schemes:
+Three levels are used: positive, negative and zero. One bit value is zero volts. The other alternates
+between positive and negative.
+
+              Scheme                                               Rule
+AMI (bipolar alternate           0 = zero voltage. 1 = alternating positive and negative voltages.
+mark inversion)                  (“Mark” means 1 in telegraphy)
+Pseudoternary                    The reverse: 1 = zero voltage. 0 = alternating positive and negative
+
+                                     Downloaded from KTUNOTES.LIVE
+Bipolar schemes have a narrow bandwidth (Save = N/2) and no DC component. A long run of 0s in AMI
+upsets synchronisation.
+
+
+
+
+About Figure: The bit stream 0 1 0 0 1 0 is drawn as AMI and as pseudoternary signals, with their
+bandwidth.
+
+Multilevel schemes:
+The aim is to increase the bits per signal element, or to reduce the bandwidth. A pattern of m data
+elements is coded as a pattern of n signal elements with L levels. This is called mBnL.
+    • L = 2 is B (binary), L = 3 is T (ternary), L = 4 is Q (quaternary).
+    • The first two letters describe the data pattern, and the last two describe the signal pattern.
+
+Scheme                                                 Working
+         A 2-bit pattern is sent as one signal element with four levels: 00 → +1, 01 → +3, 10 → −1, 11
+2B1Q
+         → −3. If the previous level was negative, the sign is inverted. r = 2, S_ave = N/4
+         An 8-bit pattern is sent as six signal elements with three levels. It gives 2⁸ = 256 data patterns
+8B6T     and 3⁶ = 729 signal patterns. The 473 extra patterns give synchronisation and error detection.
+         Some patterns are inverted to avoid a DC component. Used in 100Base-T4
+
+                       Redundant signal patterns in 8B6T, 36 −28=729−256=473
+
+
+
+
+About Figure: The 2B1Q waveform for 00 11 01 10 01 with levels +1, +3, −1, −3. The 8B6T waveform
+with three levels (+V, 0, −V) and one inverted pattern.
+
+
+
+
+                                  Downloaded from KTUNOTES.LIVE
+2. Block Coding
+We need redundancy for synchronisation and for simple error detection. Block coding changes a block of
+m bits into a block of n bits (n > m). It is written mB/nB (with a slash, to tell it apart from multilevel
+coding like 8B6T).
+Three steps:
+   1. Division: divide the bit stream into groups of m bits.
+   2. Substitution: replace each m-bit group by an n-bit group.
+   3. Combination: join the n-bit groups into a stream. The new stream has more bits than the original.
+
+
+
+
+About Figure: A stream is divided into m-bit groups, each is substituted by an n-bit group, and the groups
+are combined into a longer stream.
+4B/5B:
+    • Made to be used with NRZ-I, where a long run of 0s makes the receiver lose its clock.
+    • Each 4-bit group is replaced by a 5-bit group that has no more than one leading 0 and no more
+      than two trailing 0s. So the coded stream never has more than three consecutive 0s.
+    • At the receiver, NRZ-I is decoded first, and then the 4B/5B redundancy is removed.
+
+
+
+
+About Figure: At the sender, 4B/5B encoding is followed by NRZ-I encoding. The signal goes over the
+link. At the receiver, NRZ-I decoding is followed by 4B/5B decoding.
+8B/10B:
+    • Like 4B/5B, but a group of 8 bits is replaced by a 10-bit code. It gives better error detection than
+      4B/5B.
+    • It is a combination of 5B/6B (for the five most significant bits) and 3B/4B (for the three least
+      significant bits). The split makes the mapping table simpler.
+    • A disparity controller keeps track of the excess of 0s over 1s (or 1s over 0s). If the new block adds
+      to the existing disparity, every bit in the block is complemented. This stops long runs of 0s or 1s.
+    • It has 2¹⁰ − 2⁸ = 768 redundant groups for disparity checking and error detection. It is better than
+      4B/5B for synchronisation and error checking.
+
+
+
+
+About Figure: An 8-bit block is split into a 5-bit part (5B/6B encoder) and a 3-bit part (3B/4B encoder). A
+disparity controller joins them into a 10-bit block.
+
+
+                                 Downloaded from KTUNOTES.LIVE
+3. Scrambling
+    • Biphase schemes (Manchester) need a wide bandwidth and suit only LANs. NRZ with block coding
+      creates a DC component, which is bad for long distances.
+    • Bipolar AMI has a narrow bandwidth and no DC component, but a long run of 0s upsets
+      synchronisation.
+    • Scrambling solves this. It replaces long zero-level pulses with a combination of other levels
+      during encoding. It does not increase the number of bits, and it provides synchronisation. The
+      sender inserts the pulses, and the receiver recognises and removes them.
+
+
+
+
+About Figure: At the sender, modified AMI encoding creates a violated digital signal. At the receiver,
+modified AMI decoding recovers the data.
+
+Symbols: V = violation (a non-zero pulse with the same polarity as the previous non-zero pulse, which
+breaks the AMI rule). B = bipolar (a non-zero pulse that follows the AMI rule, that is, opposite to the
+previous non-zero pulse).
+
+             Technique                      Used in                              Rule
+B8ZS (bipolar with 8-zero                                   Eight consecutive zeros are replaced by
+                                      North America
+substitution)                                               000VB0VB
+HDB3 (high-density bipolar 3-         Outside North         Four consecutive zeros are replaced by 000V
+zero)                                 America               or B00V
+B8ZS
+two cases:
+    • Previous pulse positive: 000VB0VB becomes 0 0 0 + − 0 − +.
+    • Previous pulse negative: it becomes 0 0 0 − + 0 + −.
+    • The substitution has two positive and two negative pulses, so the DC balance is kept. The bit rate
+       does not change.
+
+HDB3
+rule: the aim is to keep an even number of non-zero pulses after each substitution.
+     • If the number of non-zero pulses since the last substitution is odd, use 000V.
+     • If it is even, use B00V.
+
+
+
+
+About Figure: (a) With a positive previous level, eight zeros are replaced by 000VB0VB with the
+polarities shown. (b) With a negative previous level, the polarities are reversed.
+
+
+                                  Downloaded from KTUNOTES.LIVE
+About Figure: Three HDB3 substitutions on one bit stream. The first is B00V (even count), the second is
+000V (odd count) and the third is B00V (even count).
+
+
+Analog-to-Digital Conversion
+Sometimes the data is an analog signal (from a microphone or camera). Today we change it to digital data
+because digital signals are less affected by noise. This is digitisation. Two techniques are used: pulse
+code modulation (PCM) and delta modulation (DM). After digitisation, a line coding method makes the
+digital signal.
+A. Pulse Code Modulation (PCM)
+PCM is the most common technique. The PCM encoder has three steps:
+   1. Sampling: the analog signal is sampled.
+   2. Quantizing: the samples are rounded to fixed levels.
+   3. Encoding: the quantized values are written as bit streams.
+
+
+
+
+About Figure: The analog signal passes through sampling (giving a PAM signal), quantizing (giving a
+quantized signal) and encoding (giving digital data such as 1 1 … 1 1 0 0).
+1. Sampling:
+    • The analog signal is sampled every T_s seconds (the sampling interval). The sampling rate is f_s
+      = 1/T_s.
+    • Three methods: ideal (not easy to build), natural (a fast switch is on for a very short time, so the
+      samples keep the shape of the signal) and flat-top (sample and hold, the most common, made by a
+      circuit).
+    • Sampling is also called pulse amplitude modulation (PAM). The result is still analog, with non-
+      integer values.
+
+
+
+
+                                 Downloaded from KTUNOTES.LIVE
+About Figure: (a) Ideal sampling with very narrow pulses. (b) Natural sampling, where each pulse keeps
+the shape of the signal. (c) Flat-top sampling, where each sample is held at a constant level.
+
+Nyquist sampling theorem: to recreate the original signal, the sampling rate must be at least twice the
+highest frequency in the signal.
+                                   Nyquist sampling rate, f s ≥2×f max
+
+Points to remember:
+    • Only a band-limited signal can be sampled (a signal with infinite bandwidth cannot).
+    • The rate depends on the highest frequency, not on the bandwidth. For a low-pass signal,
+       bandwidth and highest frequency are the same. For a band-pass signal, the bandwidth is less than
+       the highest frequency.
+
+
+
+
+About Figure: For both a low-pass signal and a band-pass signal, the Nyquist rate is 2 × f_max.
+
+2. Quantization:
+Sampling gives amplitudes anywhere between the minimum and maximum, which cannot be coded. Steps:
+   1. The signal has values between V_min and V_max.
+   2. Divide this range into L zones, each of height Δ.
+   3. Give quantized values 0 to L − 1 to the middle point of each zone.
+   4. Round each sample to the quantized value of its zone.
+
+                                                            V max −V min
+                                  Height of each zone, Δ=
+                                                                  L
+
+Example (Figure Below): The amplitudes are between −20 V and +20 V and L = 8.
+   • Δ = (20 − (−20)) / 8 = 5 V.
+   • Sample 19.7 V: normalised value = 19.7 / 5 = 3.94. It lies in the top zone, so the quantized value is
+     3.50 and the code is 7 (111). The error is 3.50 − 3.94 = −0.44.
+   • Sample 16.2 V: normalised 3.24, quantized 3.50 (code 7), error +0.26.
+
+
+
+
+                                 Downloaded from KTUNOTES.LIVE
+About Figure: Nine samples are shown against eight quantization levels (codes 0 to 7). A table below
+gives, for each sample, the normalised value, quantized value, error, quantization code and the encoded 3-
+bit word.
+
+Number of levels: L depends on the range of the signal and how well we want to recover it. For audio, L is
+normally 256. For video it is thousands. A small L increases the error if the signal changes a lot.
+
+Quantization error:
+    • Quantization is an approximation. The output is the middle value of the zone. If the input is at the
+      middle, there is no error. Otherwise there is an error.
+    • The error for any sample is never more than Δ/2.
+                                                          −Δ            Δ
+                               Limit of quantization error,   ≤error≤
+                                                            2           2
+    • The error lowers the SNR of the signal, and in turn the capacity (by Shannon). The effect depends
+      on the number of bits per sample n_b.
+                           SNR due to quantization, SNR dB=6.02 n b +1.76 dB
+
+3. Encoding:
+Each quantized sample is written as an n_b-bit code word.
+                                        Bits per sample, n b =log 2 L
+
+                                     Bit rate of PCM, Bit rate=f s ×n b
+Where f s = sampling rate (samples per second) and n b = bits per sample. In Figure on last page, L = 8 so
+n b = 3. A quantization code 2 becomes 010, and code 5 becomes 101.
+
+Example: digitising the human voice. Voice has frequencies from 0 to 4000 Hz. Each sample uses 8 bits.
+   • Given: f_max = 4000 Hz, n b = 8.
+   • Sampling rate f s = 2 × 4000 = 8000 samples/s.
+   • Bit rate = 8000 × 8 = 64,000 bps = 64 kbps.
+
+Original signal recovery (PCM decoder):
+    1. Change the code words to pulses, each holding its amplitude until the next pulse. This gives a
+       staircase signal.
+    2. Pass the staircase through a low-pass filter with the same cut-off frequency as the original signal. It
+       smooths the staircase into an analog signal.
+    3. The original signal is recovered if the sampling was at or above the Nyquist rate and there are
+       enough quantization levels.
+
+
+
+
+About Figure: Digital data goes to the PCM decoder, which connects the samples into a staircase. A low-
+pass filter smooths it into an analog signal.
+
+                                  Downloaded from KTUNOTES.LIVE
+PCM bandwidth: The minimum bandwidth of the digital signal is n_b times the bandwidth of the analog
+signal. This is the price paid for digitisation.
+
+                               Minimum PCM bandwidth, Bmin =n b ×Banalog
+Delta Modulation (DM)
+PCM is complex. Delta modulation is the simplest way to reduce this complexity.
+    • PCM finds the value of each sample. DM finds the change from the previous sample.
+    • There are no code words. Bits are sent one after another (for example, a 1 if the signal went up and
+      a 0 if it went down).
+
+
+
+
+About Figure: A staircase approximation follows the analog signal in steps of size δ. The generated binary
+data (for example 0 1 1 1 1 1 1 1 1 0 0 0 0 0 0) shows an up or down step for each sample period T.
+
+ Parameter                       PCM                                     Delta modulation
+What is      The value (code word of n_b bits) of each     The change from the previous sample (one
+sent         sample                                        bit)
+Complexity Complex                                         Simple
+                                                           Compare with the previous value and send
+Steps        Sampling, quantizing, encoding
+                                                           one bit
+
+
+
+
+Analog Transmission
+Digital transmission needs a low-pass channel. If only a band-pass channel is available, we use analog
+transmission.
+     • Digital data → analog signal: digital-to-analog conversion (modulation).
+     • Analog data → analog signal: analog-to-analog conversion (analog modulation).
+
+Digital-to-Analog Conversion
+Here we change one characteristic of an analog (carrier) signal according to the digital data. A sine
+wave has three characteristics: amplitude, frequency and phase. This gives three methods and a fourth
+that mixes two of them.
+
+                  Method                         What changes                What stays constant
+ASK (amplitude shift keying)                Amplitude                 Frequency and phase
+FSK (frequency shift keying)                Frequency                 Amplitude and phase
+PSK (phase shift keying)                    Phase                     Amplitude and frequency
+QAM (quadrature amplitude modulation)       Amplitude and phase       Frequency
+
+
+
+                                 Downloaded from KTUNOTES.LIVE
+About Figure: At the sender, a modulator changes digital data (0 1 0 1 … 1 0 1) into an analog signal. The
+signal goes over the link. At the receiver, a demodulator recovers the data.
+
+Terms: N = bit rate. S = signal rate (baud, the number of signal elements per second). r = bits carried by
+one signal element.
+
+                                                         N
+                                             Signal rate, S=
+                                                         r
+For binary methods r = 1, so S = N. d is a factor between 0 and 1 that depends on the modulation and
+filtering.
+
+1. Amplitude Shift Keying (ASK)
+    • The amplitude of the carrier is varied. Frequency and phase stay the same.
+    • Normally two levels are used. This is binary ASK (BASK) or on-off keying (OOK). One level has
+      amplitude 0 and the other has the amplitude of the carrier.
+    • The modulated signal is a composite signal with continuous frequencies. Its bandwidth is centred
+      on the carrier frequency f_c. So we can choose f_c to fit any available band-pass channel. This is
+      the main advantage of digital-to-analog conversion.
+
+                                     Bandwidth of ASK, B=(1+d)×S
+The bandwidth is at least S (d = 0) and at most 2S (d = 1).
+
+
+
+
+About Figure: For the bits 1 0 1 1 0, the carrier is present for each 1 and absent for each 0. The bit rate
+and baud are both 5. The bandwidth is centred at f_c.
+
+Multilevel ASK uses 4, 8, 16 or more amplitudes and carries 2, 3, 4 or more bits per element. It is not used
+with pure ASK. It is used in QAM.
+
+2. Frequency Shift Keying (FSK)
+    • The frequency of the carrier is varied. Amplitude and phase stay the same.
+    • Binary FSK: two carrier frequencies f₁ and f₂ are used. The first is used if the bit is 0 and the
+      second if the bit is 1. The two frequencies are 2Δf apart.
+    • FSK is like two ASK signals, each with its own carrier. The bandwidth is larger than ASK because
+      of the gap between the two carriers.
+
+
+                                  Downloaded from KTUNOTES.LIVE
+                              Bandwidth of binary FSK, B=(1+d)×S+2 Δ f
+
+The gap 2Δf must be at least S for the modulator and demodulator to work properly.
+
+Multilevel FSK (MFSK): L different frequencies carry log₂ L bits at a time (4 frequencies for 2 bits, 8 for
+3 bits).
+
+                       Bandwidth of multilevel FSK, B=(1+d)×S+(L−1)×2 Δ f
+With d = 0 and 2Δf = S, this becomes B = L × S.
+
+
+
+
+About Figure: For the bits 1 0 1 1 0, the carrier frequency changes between f₁ and f₂. The bandwidth is
+two bands centred at f₁ and f₂, 2Δf apart.
+
+3. Phase Shift Keying (PSK)
+    • The phase of the carrier is varied. Amplitude and frequency stay the same.
+    • Today PSK is more common than ASK and FSK. QAM is the most used.
+Binary PSK (BPSK):
+   • only two signal elements, one with phase 0° and the other with phase 180°.
+    • BPSK is less affected by noise than ASK. Noise changes the amplitude more easily than the phase.
+      It is better than FSK because it needs only one carrier.
+    • The bandwidth is the same as binary ASK and less than binary FSK.
+
+                                   Bandwidth of BPSK, B=(1+d)×S
+
+
+
+
+About Figure: For the bits 1 0 1 1 0, the carrier phase flips by 180° between the two kinds of bit. The
+bandwidth is centred at f_c.
+
+
+
+
+                                 Downloaded from KTUNOTES.LIVE
+Quadrature PSK (QPSK):
+Two bits are sent in each signal element, so the baud rate and the bandwidth are halved.
+   • It uses two BPSK modulations: one in-phase and one quadrature (90° out of phase).
+   • A serial-to-parallel converter sends one bit to each modulator. If the incoming bit duration is T, each
+       BPSK signal sees bits of duration 2T.
+
+Constellation diagram:
+It shows the amplitude and phase of each signal element, especially when two carriers are used. Each
+signal element is a dot, with its bits written beside it.
+    • The X axis is the in-phase carrier. The Y axis is the quadrature carrier.
+    • The projection of a dot on the X axis gives the amplitude of the in-phase component. The
+      projection on the Y axis gives the amplitude of the quadrature component.
+    • The length of the line from the origin to the dot is the peak amplitude of the signal element. The
+      angle with the X axis is its phase.
+
+
+
+
+About Figure: Constellation diagrams for BASK (OOK), BPSK and QPSK, with the amplitude and phase
+of one dot marked from the X and Y axes.
+
+4. Quadrature Amplitude Modulation (QAM)
+    • PSK is limited by how small a phase difference the equipment can tell apart. So we change two
+      characteristics: amplitude and phase. QAM uses two carriers (in-phase and quadrature), each
+      with different amplitude levels.
+    • Many QAM types exist: 4-QAM (four signal element types, same as QPSK if polar NRZ is used),
+      16-QAM (eight levels, four positive and four negative) and others.
+    • The minimum bandwidth for QAM is the same as for ASK and PSK. QAM has the same
+      advantages as PSK over ASK, and it carries more bits per element.
+
+
+
+
+About Figure: Four examples: two forms of 4-QAM, another 4-QAM with two positive levels per carrier,
+and a 16-QAM constellation with 16 dots.
+
+
+                                  Downloaded from KTUNOTES.LIVE
+   Parameter                   ASK                     FSK                  PSK                  QAM
+What changes        Amplitude                 Frequency             Phase              Amplitude and phase
+Bandwidth           (1 + d)S                  (1 + d)S + 2Δf        (1 + d)S           Same as ASK or PSK
+(binary)
+Carriers needed     One                       Two or more           One                Two (in-phase and
+                                                                                       quadrature)
+Noise effect        High (noise changes       Low                   Low                Moderate
+                    amplitude easily)
+Bits per element 1 (more only in QAM)         log₂ L                1 (BPSK), 2        Several
+                                                                    (QPSK)
+
+MODEL QUESTION (6 Marks): A digital bit stream 1 0 1 1 0 has to be sent over a bandpass channel
+using digital-to-analog conversion. (i) Draw the modulated carrier waveforms for ASK, FSK and PSK for
+this bit stream, aligned with the data signal. Mark the bit intervals and label the parameter that changes in
+each. (ii) Write the bandwidth formula for each technique.
+Solution
+    1. Given: bit stream 1 0 1 1 0 (5 bits), carrier frequency f_c. Binary modulation, so r = 1 and S = N.
+    2. Conventions used (the book does not say which bit gets which level, so I state them. If your
+       teacher uses the opposite one, swap them):
+           • ASK (OOK): bit 1 = carrier present (full amplitude), bit 0 = no carrier (amplitude 0).
+           • FSK: bit 0 = lower frequency f₁, bit 1 = higher frequency f₂ (as in the book: the first
+              carrier for 0, the second for 1).
+           • PSK (BPSK): bit 1 = phase 0°, bit 0 = phase 180°.
+    3. What each bit gives:
+
+           Bit interval                 1               2                 3              4               5
+Data bit                         1               0              1                 1               0
+ASK (amplitude)                  Carrier         Zero           Carrier           Carrier         Zero
+FSK (frequency)                  f₂ (high)       f₁ (low)       f₂ (high)         f₂ (high)       f₁ (low)
+PSK (phase)                      0°              180°           0°                0°              180°
+
+    4. Waveforms (sketch: | marks the bit interval boundaries. Redraw it neatly with a ruler in the exam,
+       one sine wave per bit):
+
+
+
+
+                                     Downloaded from KTUNOTES.LIVE
+   Phase changes:
+    • ASK: the amplitude is full for bits 1 and zero for bits 0. Frequency and phase do not change.
+    • FSK: the amplitude is the same everywhere. The wave has more cycles per bit for 1 (f₂) and fewer
+      cycles for 0 (f₁).
+    • PSK: the amplitude and frequency are the same everywhere. For each 0 the wave starts inverted
+      (shifted by 180°).
+    5. (ii) Bandwidth formulas (S = signal rate in baud, d between 0 and 1):
+               BASK =(1+d )S
+               BFSK =(1+d)S+2 Δ f
+               BPSK =(1+d)S
+    • For binary signalling S = N (bit rate), so with N = 5 bps, S = 5 baud.
+    • For FSK, the gap 2Δf between the two carriers must be at least S.
+    • For multilevel FSK with L frequencies: B = (1 + d)S + (L − 1)2Δf, which becomes L × S when d =
+       0 and 2Δf = S.
+    • ASK and PSK need the same bandwidth, between S and 2S. FSK needs more because of the gap
+       between its two carriers.
+    6. Final answer: the waveforms are as in step 4, with amplitude changing in ASK, frequency in
+       FSK and phase in PSK. The bandwidths are B = (1 + d)S for ASK and PSK, and B = (1 + d)S +
+       2Δf for FSK.
+
+
+Analog-to-Analog Conversion
+Analog modulation puts analog information on an analog carrier. It is needed when the medium is band-
+pass in nature.
+Example: radio. Each radio station gets a narrow band. All stations produce low-pass signals in the same
+range, so each must be shifted to a different range to let us listen to different stations. There are three
+ways: AM, FM and PM (FM and PM are usually grouped together).
+
+     Type                         What changes                                   Bandwidth
+Amplitude        The amplitude of the carrier follows the           Twice the bandwidth of the
+modulation       amplitude of the modulating signal. Frequency      modulating signal, centred on f_c.
+(AM)             and phase stay the same. The modulating signal     The upper and lower halves carry the
+                 is the envelope of the carrier. Done with a        same information, so some systems
+                 multiplier                                         send only one half
+Frequency        The frequency of the carrier follows the voltage   About 2(1 + β) times the signal
+modulation       (amplitude) of the modulating signal. Peak         bandwidth. β is usually 4
+
+                                 Downloaded from KTUNOTES.LIVE
+     Type                       What changes                                  Bandwidth
+(FM)            amplitude and phase stay the same. Done with a
+                voltage-controlled oscillator (VCO)
+Phase           The phase of the carrier follows the modulating   Same formula as FM, but β is lower
+modulation      signal. PM is the same as FM, but the frequency   (about 1 for narrowband and 3 for
+(PM)            change is proportional to the derivative of the   wideband)
+                amplitude. Done with a VCO and a derivative
+
+                                    Bandwidth of AM, BAM =2 B
+
+                                  Bandwidth of FM, BFM =2(1+β) B
+
+                                  Bandwidth of PM, BPM =2(1+β) B
+Where B is the bandwidth of the modulating (information) signal and β is a factor that depends on the
+modulation technique.
+
+
+
+
+About Figure: The modulating signal and a carrier go to a multiplier. The output is a carrier whose
+amplitude follows the modulating signal. The bandwidth is 2B centred on f c.
+
+
+
+
+About Figure: The audio signal controls a voltage-controlled oscillator. The FM signal has a constant
+amplitude and a changing frequency. The bandwidth is 2(1 + β)B.
+
+
+
+
+                               Downloaded from KTUNOTES.LIVE
+About Figure: The audio signal passes through a derivative block and controls a voltage-controlled
+oscillator. The PM signal has constant amplitude and changing phase.
+
+
+
+
+Bandwidth Utilisation
+Bandwidth is limited, so we must use it wisely. There are two main ideas.
+   • Multiplexing: goal is efficiency. Several channels are combined into one link.
+   • Spreading: goals are privacy and anti-jamming. The bandwidth is expanded to add redundancy.
+
+1. Multiplexing
+Multiplexing is a set of techniques that lets several signals be sent at the same time on one link. It is used
+when the bandwidth of the link is larger than the needs of the devices.
+    • n input lines go to a multiplexer (MUX), which makes one stream (many-to-one). At the other end
+      a demultiplexer (DEMUX) separates the stream into the original lines (one-to-many).
+    • Link means the physical path. Channel means the part of the link that carries one transmission.
+      One link can have n channels.
+
+
+
+
+About Figure: n input lines enter a MUX, share one link with n channels, and leave through a DEMUX on
+n output lines.
+
+There are three techniques: FDM, WDM and TDM. FDM and WDM are for analog signals and TDM is
+for digital signals. (FDMA, TDMA and CDMA are access methods at the data-link layer. FDM and TDM
+are used by them at the physical layer. CDMA has no physical-layer counterpart.)
+
+
+
+                                  Downloaded from KTUNOTES.LIVE
+A. Frequency-Division Multiplexing (FDM)
+    • An analog technique used when the link bandwidth (Hz) is greater than the total bandwidth of
+      the signals.
+    • Each source modulates a different carrier frequency. The modulated signals are added to make
+      one composite signal.
+    • The carriers are spaced so the modulated signals do not overlap. Guard bands (unused strips) may
+      separate the channels.
+    • Digital signals can also use FDM if they are first converted to analog.
+
+
+
+
+About Figure: Three input lines modulate three carriers and are combined by a MUX on one link, with a
+separate frequency band for each channel. A DEMUX at the other end separates them.
+
+Example: Three voice channels of 4 kHz each are combined on a link of 12 kHz (from 20 to 32 kHz). No
+guard bands.
+    • Channel 1 is shifted to 20 to 24 kHz, channel 2 to 24 to 28 kHz and channel 3 to 28 to 32 kHz.
+    • At the receiver, each channel uses a band-pass filter for its own range and then shifts the signal
+      back to start from 0.
+
+
+
+
+About Figure: Three 0 to 4 kHz signals are shifted to 20–24, 24–28 and 28–32 kHz and added. At the
+receiver, band-pass filters separate them and shift each back to 0–4 kHz.
+
+B. Wavelength-Division Multiplexing (WDM)
+    • Designed to use the high data rate of fibre-optic cable. One signal on a fibre would waste its
+      bandwidth.
+    • WDM is the same as FDM, but it multiplexes optical signals (very high frequencies).
+    • Very narrow bands of light of different wavelengths (λ₁, λ₂, λ₃) from different sources are combined
+      into a wider band and sent on one fibre. The demultiplexer separates them.
+    • Use: SONET networks multiplex many optical fibre lines using WDM.
+
+
+
+
+                                 Downloaded from KTUNOTES.LIVE
+About Figure: Three light sources of wavelengths λ₁, λ₂ and λ₃ enter a WDM multiplexer. One fibre
+carries λ₁ + λ₂ + λ₃. A demultiplexer separates them again.
+
+C. Time-Division Multiplexing (TDM)
+    • A digital process in which several connections share the link in time. Each connection occupies a
+      time slot on the link.
+    • Only multiplexing is done, not switching. All data from source 1 always goes to one fixed
+      destination.
+    • Analog data can be used with TDM if it is first sampled and digitised.
+
+
+
+
+About Figure: Portions of signals 1, 2, 3 and 4 share the link one after another in time, and a DEMUX
+separates them again.
+
+Synchronous TDM:
+    • Each input has a fixed slot in the output, even if it has no data to send.
+    • The data of each input is cut into units (1 bit, one character or a block). Each unit takes one output
+      slot.
+    • If an input slot is T seconds and there are n inputs, the output slot is T/n seconds. So the output link
+      must be n times faster than each input.
+    • A frame is one full round of slots, one for each input line. A frame has n slots and lasts T seconds.
+
+
+
+
+About Figure: Three input lines A, B and C send units A1, B1, C1 and so on. The MUX takes one unit
+from each line per round. Each frame has 3 slots, each T/3 long.
+
+                                                                        T
+                                   Output slot duration, Output slot=
+                                                                        n
+
+                                Output bit rate, Output rate=n×input rate
+
+
+
+
+                                  Downloaded from KTUNOTES.LIVE
+Example: Four inputs of 1 Mbps each, 1 bit per unit (synchronous TDM).
+    •   (a) Input bit duration: 1 / 1 Mbps = 1 µs.
+    •   (b) Output bit duration: one-fourth of the input duration = 1/4 µs.
+    •   (c) Output bit rate: 4 × 1 Mbps = 4 Mbps.
+    •   (d) Output frame rate: equal to the input rate = 1,000,000 frames per second. Check: 4 bits per
+        frame × 1,000,000 = 4 Mbps.
+
+
+
+
+About Figure: Four 1 Mbps streams enter a MUX. Frames of 4 bits (one from each input) leave on the
+output.
+
+Digital signal (DS) hierarchy (Example): Telephone companies use TDM in levels called DS service.
+The commercial lines are called T lines.
+
+    Level                 Rate                                   Made up of
+DS-0            64 kbps               A single digital channel
+DS-1 (T-1)      1.544 Mbps            24 DS-0 channels (24 × 64 kbps) + 8 kbps overhead
+DS-2            6.312 Mbps            4 DS-1 (or 96 DS-0) + 168 kbps overhead
+DS-3 (T-3)      44.376 Mbps           7 DS-2 (or 28 DS-1, or 672 DS-0) + 1.368 Mbps overhead
+DS-4            274.176 Mbps          6 DS-3 (or 42 DS-2, 168 DS-1, 4032 DS-0) + 16.128 Mbps
+                                      overhead
+
+
+
+
+About Figure: 24 DS-0 channels of 64 kbps feed a TDM to make DS-1. Further TDMs combine DS-1 into
+DS-2 (6.312 Mbps), DS-2 into DS-3 (44.376 Mbps) and DS-3 into DS-4 (274.176 Mbps).
+
+
+
+
+                                 Downloaded from KTUNOTES.LIVE
+Statistical TDM:
+    • In synchronous TDM, a slot is wasted if its input has nothing to send. In statistical TDM, slots are
+      given dynamically: an input gets a slot only when it has data.
+    • The number of slots in a frame is usually less than the number of input lines. The MUX checks
+      the lines round-robin and skips lines with no data.
+    • Because there are no fixed slots, each slot must carry the address of its destination along with the
+      data. For N output lines, an address needs n = log₂ N bits (8 lines need a 3-bit address).
+
+                               Address bits in statistical TDM, n = log 2 N
+
+
+
+
+About Figure: (a) In synchronous TDM some slots are empty because some lines have no data. (b) In
+statistical TDM no slot is empty, and each slot has an address (a, b, d, e) with its data.
+
+   Parameter                  Synchronous TDM                                 Statistical TDM
+Slot allocation    Fixed for each input                        Dynamic, only for inputs with data
+Empty slots        Possible                                    Avoided
+Addressing         Not needed (position gives the address)     Needed in every slot
+Slots per frame    One for each input                          Usually fewer than inputs
+Efficiency         Lower if inputs are idle                    Higher
+
+
+Spread Spectrum (SS)
+    • Spread spectrum is used in wireless applications. All stations use the air, so they must share it
+      without being intercepted (eavesdropping) and without being jammed by a malicious sender.
+    • To get this, SS adds redundancy by expanding the bandwidth of each station from B to B_ss,
+      much larger than B. Analogy: a delicate gift is put in a special box and sent by a better delivery
+      service.
+
+
+
+
+                                 Downloaded from KTUNOTES.LIVE
+About Figure: The original signal of bandwidth B passes through a spreading process driven by a
+spreading code. The output has a much larger bandwidth B_ss.
+Two principles
+    1. The bandwidth given to each station must be much larger than the signal needs. This gives
+       redundancy.
+    2. The expanding must be done by a process independent of the original signal, after the signal is
+       created. A spreading code (a series of numbers that look random, but are a pattern) is used.
+
+Two techniques: FHSS and DSSS,
+
+1. Frequency Hopping Spread Spectrum (FHSS)
+    • M different carrier frequencies are used. At any moment the signal modulates one carrier. At the
+      next hop it modulates another. So over time M frequencies are used.
+    • A pseudorandom code generator (PN, pseudorandom noise) makes a k-bit pattern for every
+      hopping period T_h. A frequency table maps the pattern to a frequency. A frequency synthesiser
+      makes that carrier, and the source signal modulates it.
+    • M = 2 k . The patterns are pseudorandom, so they repeat after M hops.
+
+
+
+
+About Figure: A pseudorandom code generator gives k-bit patterns. A frequency table turns each pattern
+into a frequency. A frequency synthesiser feeds the modulator, which makes the spread signal from the
+original signal.
+
+Example: (M = 8, k = 3, signal bandwidth 100 kHz).
+
+Pattern                      000      001      010       011      100      101       110      111
+Carrier (kHz)                200      300      400       500      600      700       800      900
+
+                                                                   • The hop pattern in the figure is
+                                                                     101, 110, 111, 001, 010, 011, 100,
+                                                                     000, then it repeats.
+
+                                                                   • So the carriers used are 700, 800,
+                                                                     900, 300, 400, 500, 600, 200 kHz,
+                                                                     one per hop. In hop 1 the signal
+                                                                     modulates the 700 kHz carrier.
+
+
+
+
+About Figure: The carrier frequency (200 to 900 kHz) is plotted against hop periods 1 to 16. The signal
+jumps from carrier to carrier following the pattern, which repeats in cycle 2.
+                                Downloaded from KTUNOTES.LIVE
+Why it gives privacy and anti-jamming:
+    • An intruder does not know the hopping sequence, so she can capture only a small piece of the data
+      before the next hop. This gives privacy.
+    • A malicious sender can jam only one hop period (by luck), not the whole transmission. This gives
+      anti-jamming.
+
+Bandwidth sharing:
+With M hopping frequencies, M stations can share the same B_ss, because each station uses just one
+frequency in each hop. In FDM each station uses a fixed 1/M of the bandwidth. In FHSS each station uses
+1/M of the bandwidth but the allocation changes from hop to hop.
+
+
+
+
+About Figure: (a) In FDM each of four stations stays on one frequency (f₁ to f₄). (b) In FHSS each station
+moves between frequencies as time passes.
+
+2. Direct Sequence Spread Spectrum (DSSS)
+    • Each data bit is replaced by n bits, called chips, using a spreading code. The chip rate is n times
+      the data rate.
+    • The original signal and the chips use polar NRZ. The data is multiplied by the chips.
+    • The spread signal needs n times the bandwidth of the original signal. It gives privacy (an intruder
+      does not know the code) and immunity from interference if each station uses its own code.
+
+
+
+
+About Figure: (a) The original signal and a chips generator feed a modulator to make the spread signal.
+(b) An example with the 11-chip Barker sequence for the bits 1 0 1.
+
+Example: the Barker sequence (n = 11) used in wireless LANs. The spreading code is the 11 chips
+10110111000.
+    •   Data bit 1 is sent as the chips 10110111000 (the code as it is).
+    •   Data bit 0 is sent as the inverted chips 01001000111 (multiplying by −1 in polar form).
+    •   The data 1 0 1 becomes 10110111000 01001000111 10110111000, which is 33 chips.
+    •   If the data rate is N, the chip rate is 11N, and the bandwidth is 11 times larger.
+
+
+
+                                  Downloaded from KTUNOTES.LIVE
+                                   Chip rate in DSSS: Chip rate=n×N
+
+Where n = number of chips per bit (11 for the Barker sequence) and N = data rate.
+
+  Parameter                        FHSS                                           DSSS
+Method          The signal hops between M carrier             Each bit is replaced by n chips using a
+                frequencies, one at a time                    spreading code
+Code used for Choosing the carrier (PN code, k-bit            Spreading each bit (for example the 11-chip
+              patterns, frequency table)                      Barker sequence)
+Bandwidth       B_FHSS much larger than B (M frequencies n times the bandwidth of the data
+                used over time)
+Privacy         The intruder does not know the hop            The intruder does not know the chip code
+                sequence
+Anti-jamming Jamming affects only one hop                     Interference spread over the wide band
+Sharing         M stations can share B_ss                     Different codes for different stations
+
+MODEL QUESTION (3 Marks): Explain the working of FHSS and DSSS with suitable examples.
+
+
+
+
+Transmission Media
+Transmission media lie below the physical layer (layer zero) and are controlled by it. A transmission
+medium is anything that can carry information from a source to a destination. In data communication the
+medium is free space, metallic cable or fibre-optic cable.
+
+
+
+
+About Figure: The physical layers of the sender and receiver are joined by a transmission medium (cable
+or air) below them.
+Media are of two broad types: guided (twisted pair, coaxial cable, fibre-optic cable) and unguided (free
+space).
+A. Guided Media
+Guided media give a physical path from one device to another. The signal is directed and contained by the
+limits of the medium. Twisted pair and coaxial cable carry signals as electric current (copper). Fibre-optic
+cable carries signals as light.
+1. Twisted-Pair Cable
+    • Two insulated copper conductors twisted together. One wire carries the signal and the other is a
+      ground reference. The receiver uses the difference between them.
+    • Why twisted? Noise and crosstalk affect both wires. If the wires were parallel, the noise would not
+      affect them equally (they are at different places), and a difference would appear. Twisting keeps the
+      effect balanced and so cancels it.
+
+
+
+                                 Downloaded from KTUNOTES.LIVE
+    • Two types: UTP (unshielded twisted pair), the most common, and STP (shielded twisted pair),
+      which has a metal foil or braid around each pair. STP gives better protection from noise and
+      crosstalk but is bulkier and costlier.
+
+
+
+
+About Figure: (a) UTP: two twisted insulated wires inside a plastic cover. (b) STP: the same with a metal
+shield. A graph shows attenuation (dB/km) against frequency for 18, 22, 24 and 26 gauge wires.
+    • Performance: it passes a wide range of frequencies, but attenuation rises sharply above about
+      100 kHz. (Gauge measures wire thickness, inversely.)
+    • Applications: telephone lines (the local loop), DSL, and LANs such as 10Base-T and 100Base-T.
+
+2. Coaxial Cable
+    • It carries higher frequencies than twisted pair. It has a central core conductor (solid or stranded
+      copper) in an insulating sheath, surrounded by an outer conductor (metal foil or braid), another
+      insulator and a plastic cover.
+    • The outer conductor is a shield against noise and the second conductor that completes the circuit.
+
+
+
+
+About Figure: Layers of a coaxial cable: inner conductor, insulator, outer conductor (shield) and plastic
+cover. A graph shows attenuation against frequency for three cable sizes.
+    • Performance: much higher bandwidth, but attenuation is higher than twisted pair, so repeaters
+      are needed more often.
+    • Applications: analog and digital telephone networks (now mostly replaced by fibre), cable TV
+      (RG-59 cable; hybrid networks use coax only near the customer) and traditional Ethernet LANs
+      (10Base5 and 10Base2).
+
+
+                                 Downloaded from KTUNOTES.LIVE
+3. Fibre-Optic Cable
+    • Made of glass or plastic, it sends signals as light.
+Nature of light
+    • Light travels in a straight line in one uniform substance. When it enters another substance of
+      different density, it changes direction.
+    • For light going from a denser to a less dense substance, with angle of incidence I:
+          • I < critical angle: the ray is refracted (it goes into the less dense substance).
+          • I = critical angle: the ray bends along the boundary.
+          • I > critical angle: the ray is reflected and stays in the denser substance.
+
+
+
+
+About Figure: Three cases of a light ray at the boundary of a dense and a less dense substance: refraction,
+bending along the boundary and reflection.
+    • An optical fibre uses reflection. A core of glass or plastic is surrounded by cladding of less dense
+      material. A beam in the core is reflected at the cladding boundary and does not leave the core.
+
+
+
+
+About Figure: Light from a sender is reflected repeatedly between the core and the cladding until it
+reaches the receiver.
+Propagation modes:
+       Mode                                                  Description
+Multimode         step- Many beams take different paths in a core of constant density. At the core-
+index                   cladding boundary there is a sudden change (the “step”). This causes distortion of
+                        the signal
+Multimode               The core density is highest at the centre and falls gradually to the edge. Beams
+graded-index            bend smoothly, so there is less distortion
+Single mode             A very thin core and a highly focused light source. Beams travel almost
+                        horizontally and take almost the same path, so they arrive together with negligible
+                        distortion
+
+
+
+
+                                   Downloaded from KTUNOTES.LIVE
+About Figure: Light paths in (a) multimode step-index fibre, (b) multimode graded-index fibre and (c)
+single-mode fibre. A graph shows fibre loss (dB/km) against wavelength.
+    • Performance: attenuation is flatter than in twisted pair and coax. About 10 times fewer repeaters
+      are needed.
+    • Applications: backbone networks (with WDM, up to 1600 Gbps), SONET, hybrid fibre-coax
+      cable TV, and LANs such as 100Base-FX, 1000Base-X and 10-Gigabit Ethernet.
+
+  Parameter             Twisted pair                   Coaxial cable             Fibre-optic cable
+Signal          Electric current              Electric current               Light
+Bandwidth       Low                           Higher                         Very high
+Attenuation     High at high frequency        Higher than twisted pair at the Low and flat
+                                              same distance
+Noise           UTP low, STP better           Good (shield)                  Not       affected      by
+protection                                                                   electrical noise
+Repeaters       Many                          Frequent                       About 10 times fewer
+Typical use     Telephone local loop, DSL, Cable TV, early Ethernet          Backbones, SONET, fast
+                10/100Base-T                                                 Ethernet
+
+
+
+Unguided Media: Wireless
+Unguided media carry electromagnetic waves without a physical conductor. The signal is broadcast
+through free space and can be received by anyone who has a suitable device. The spectrum used for
+wireless goes from 3 kHz to 900 THz.
+
+
+
+
+About Figure: The spectrum from 3 kHz to 900 THz, with radio waves and microwaves (3 kHz to 300
+GHz), infrared (300 GHz to 400 THz) and visible light above.
+
+Ways of propagation
+         Mode                                            Working
+Ground              Low-frequency radio waves travel low in the atmosphere, hugging the earth and
+propagation         following its curve. The distance depends on the power
+Sky propagation     Higher-frequency radio waves go up to the ionosphere and are reflected back to
+                    earth. They cover long distances with low power
+Line-of-sight       Very high-frequency signals go in straight lines from antenna to antenna. The
+propagation         antennas must face each other and be tall enough or close enough that the earth’s
+                    curve does not block them
+
+
+
+
+                                   Downloaded from KTUNOTES.LIVE
+Radio and microwave bands are named from VLF to EHF:
+
+           Band                 Range         Propagation                     Application
+VLF (very low frequency)    3–30 kHz       Ground              Long-range radio
+LF (low frequency)          30–300 kHz     Ground              Radio beacons
+MF (middle frequency)       300 kHz–3      Sky                 AM radio
+                            MHz
+HF (high frequency)         3–30 MHz       Sky                 Citizens band, ship and aircraft
+                                                               communication
+VHF (very high frequency) 30–300 MHz       Sky and line-of-    VHF TV, FM radio
+                                           sight
+UHF (ultrahigh frequency) 300 MHz–3        Line-of-sight       UHF TV, cellular phones, paging,
+                          GHz                                  satellite
+SHF (superhigh frequency) 3–30 GHz         Line-of-sight       Satellite communication
+EHF (extremely high         30–300 GHz     Line-of-sight       Radar, satellite
+frequency)
+
+Wireless transmission is of three groups: radio waves, microwaves and infrared.
+1. Radio waves (3 kHz to 1 GHz)
+    • Omnidirectional: they spread in all directions, so the sending and receiving antennas need not be
+      aligned.
+    • Can travel long distances (sky mode), so they suit long-distance broadcasting such as AM radio.
+    • Low and medium frequencies pass through walls. This is good (an AM radio works inside a
+      building) but also bad (communication cannot be kept inside or outside a building).
+    • Disadvantages: easy interference from other antennas using the same band. The band is narrow
+      (under 1 GHz), so the data rate for digital communication is low. Almost the whole band is
+      regulated (permission is needed).
+
+2. Microwaves (1 GHz to 300 GHz)
+    • Unidirectional: they can be narrowly focused, so the sending and receiving antennas must be
+      aligned. A pair of aligned antennas does not disturb another pair.
+    • Propagation is line-of-sight. Towers must see each other, so far-apart towers must be tall, and
+      repeaters are needed for long distances.
+    • Very high-frequency microwaves cannot pass through walls.
+    • The band is wide (almost 299 GHz), so high data rates are possible. Some parts need permission
+      from authorities.
+    • Applications: one-to-one (unicast) communication: cellular phones, satellite networks and
+      wireless LANs.
+
+3. Infrared (300 GHz to 400 THz, wavelength 1 mm to 770 nm)
+    • Used for short-range communication. It cannot pass through walls. This prevents interference
+      between systems in different rooms (for example, your TV remote does not affect your
+      neighbour’s).
+    • It is useless for long range and cannot be used outside buildings, because the sun’s rays contain
+      infrared waves that interfere.
+    • Applications: remote controls and short-range links between devices in one room.
+
+
+
+
+                                Downloaded from KTUNOTES.LIVE
+   Parameter                 Radio waves                          Microwaves                           Infrared
+Frequency           3 kHz – 1 GHz                       1 GHz – 300 GHz                      300 GHz – 400 THz
+Directionality      Omnidirectional (all                Unidirectional (narrow               Directional, short range
+                    directions)                         beam)
+Antenna             Not needed                          Needed                               Needed (line of sight)
+alignment
+Propagation         Ground and sky; long                Line-of-sight; repeaters             Short, line of sight
+                    distance                            needed
+Penetrates          Yes (low and medium                 No (very high frequencies)           No
+walls               frequencies)
+Interference        Easy (omnidirectional)              Low (focused beam)                   Low between rooms;
+                                                                                             sunlight interferes outdoors
+Typical             AM and FM radio, TV                 Cellular phones, satellite           TV and device remote
+applications        broadcasting, paging                networks, wireless LANs              controls, short-range device
+                                                                                             links
+
+MODEL QUESTION (3 Marks): Explain radio waves, microwaves and infrared as unguided media,
+highlighting their directionality and typical applications.
+
+
+
+
+MODEL QUESTIONS
+   1. Draw the NRZ-L, NRZ-I and Manchester waveforms for the bit sequence 0 1 0 0 1 1.                          (3 Marks)
+   2. Explain the roles of SNMP, SMI and MIB in network management.                               (3 Marks)
+   3. A digital bit stream 1 0 1 1 0 has to be sent over a bandpass channel using digital-to-analog
+      conversion. (i) Draw the modulated carrier waveforms for ASK, FSK and PSKfor this bit stream,
+      aligned with the data signal. Mark the bit intervals and label the parameter that changes in each. (ii)
+      Write the bandwidth formula for each technique.              (6 Marks)
+   4. Explain radio waves, microwaves and infrared as unguided media, highlighting their directionality
+      and typical applications.  (3 Marks)
+   5. The following ASN.1 declarations contain errors. Identify each error and write the corrected
+      declaration. Then define an enumerated type DayOfWeek (sun to sat), a subtype Weekend that
+      allows only sun or sat, and a variable holiday of type Weekend with the value sun.
+          numberOfStudents ::= INTEGER (15..40)
+          HerAge INTEGER ::= 35
+          classSize NumberOfStudents ::= 50
+      (Assume that the corrected first declaration defines the type used in the third declaration.)     (6 Marks)
+   6. Differentiate between a hub, a switch and a router with respect to the layer of operation of each.
+      (3 Marks)
+
+_____________________________________________________________________________________
+                                      © NOTES BY CLEARITT LEARNING
+                                       SUBSCRIBE ON YOUTUBE | DONATE TO US
+
+
+
+
+                                      Downloaded from KTUNOTES.LIVE
+                 CLICK HERE TO VISIT OUR WEBSITE
+
+
+
+KTUNOTES.LIVE
+  CLICK THE LOGO TO JOIN IN OUR SOCIAL MEDIAS FOR UPDATES
+
+
+
+
+                                               CLICK HERE TO CHECK
+PYQ   CLICK HERE TO GET ALL THE
+             PYQ OF KTU
+                                              IMPORTANT TOPICS FOR
+                                                      EXAM
+
+
+
+         CLICK HERE TO GET
+                                                   CLICK HERE TO GET THE
+      SYLLABUS OF 2024 SCHEME
+                                                   MODEL PAPPERS OF KTU
+          KTU SUBJECT WISE
+
+
+
+      CLICK HERE TO CHECK                       CLICK HERE TO JOIN OUR
+          THE LATEST                             WHATSAPP CHANNEL
+      ANNOUCEMENT OF KTU                      (FOR LATEST UPDATES FAST )
+
+
+
+
+      CLICK HERE TO CHECK
+                                                 CLICK HERE TO USE
+      ACTIVITY POINTS 2024
+                                              CGPA/SGPA CALCULATORS
+        SCHEME DETAILS
+

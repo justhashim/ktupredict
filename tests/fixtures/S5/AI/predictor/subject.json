@@ -1,0 +1,21 @@
+{
+ "code": "PECST522",
+ "name": "Artificial Intelligence",
+ "short": "AI",
+ "old_codes": [
+  "CST401",
+  "AIT307"
+ ],
+ "semester": "S5",
+ "modules": 4,
+ "pattern": {
+  "part_a": 8,
+  "part_a_marks": 3,
+  "part_b_marks": 9,
+  "subq": 26
+ },
+ "_pattern_note": "from the syllabus: 8 x 3 + 4 modules x 9",
+ "alpha_history": 0.25,
+ "course_boost": 3.0,
+ "new_topic_questions": {}
+}

@@ -1,0 +1,18 @@
+{
+ "pattern": {
+  "part_a": 8,
+  "part_a_marks": 3,
+  "part_b_marks": 9,
+  "subq": 26
+ },
+ "_pattern_note": "from the syllabus: 8 x 3 + 4 modules x 9",
+ "code": "GAMAT301",
+ "name": "Mathematics for Computer and Information Science - 3",
+ "short": "GAMAT301",
+ "old_codes": [],
+ "semester": "S3",
+ "modules": 4,
+ "alpha_history": 0.25,
+ "course_boost": 3.0,
+ "new_topic_questions": {}
+}

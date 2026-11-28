@@ -1,0 +1,1370 @@
+                      2024 SCHEME
+
+
+
+KTUNOTES.LIVESCAN THE QR CODES
+join our WhatsApp group                   get into our website
+
+
+
+
+ For WhatsApp group                   website for more materials
+
+             CLICK THE LOGO TO JOIN
+
+                OUR TELEGRAM CHANNEL
+                for notes and discussion and updates
+
+
+                 OUR WHATSAPP GROUP
+                 for note updates and notifications
+
+
+                 OUR WEBSITE
+                 get in and download all 2024 materials
+1     Random variable
+The sample space of a random experiment need not always be a set of numbers. To get over
+this limitation, we define a function on the sample space whose values are real numbers.
+
+    Random variable
+    Let Ω be the sample space associated with a random experiment. Then a random
+    variable is a function 𝑋 : Ω → R which associates to every outcome 𝜔 ∈ Ω a real
+    number 𝑋 (𝜔).
+
+   Informally, a random variable is a variable whose values depend on outcomes of a random
+experiment.
+
+    Discrete and continuous random variables
+    If the set of possible values of a random variable is finite or countably infinite (such as
+    0, 1, 2, 3, . . . etc. ), then it is called a discrete random variable.
+    If the set of possible values of a random variable is an interval (such as the set of all real
+    numbers between 1 and 2 denoted by (1, 2)) or a union of intervals, then it is called a
+    continuous random variable.
+
+    A discrete random variable usually results when the experiment involves counting, while
+a continuous random variable usually results when the experiment involves measuring.
+Examples
+    1. Consider the experiment of tossing a pair of fair coins. The sample space of the experiment
+       is Ω = {𝐻𝐻,𝑇 𝐻, 𝐻𝑇 ,𝑇𝑇 }. For each 𝜔 ∈ Ω, let 𝑋 (𝜔) = No. of heads in 𝜔. Then 𝑋 is a
+       random variable with possible values 0,1,2. More specifically we have
+                                           
+                                           
+                                            0        if 𝜔 = 𝑇𝑇
+                                           
+                                           
+                                    𝑋 (𝜔) = 1         if 𝜔 = 𝐻𝑇 or 𝑇 𝐻
+                                           
+                                           2
+                                           
+                                                      if 𝜔 = 𝐻𝐻
+                                           
+       Often we define the random variable without referring to the sample space and hence
+       omitting 𝜔 from the notation. In this example we could have defined the random variable
+       𝑋 simply as the ‘𝑋 = the number of heads obtained when two coins are tossed’.
+       Since the set of possible values of 𝑋 is finite, it is a discrete random variable.
+    2. Let 𝑌 denote the number of times a coin must be tossed until a head appears. The possible
+       values of 𝑌 are 𝑌 = 0, 1, 2, 3, . . .. This is a discrete random variable.
+    3. Let 𝑍 denote the lifetime (measured in hours) of a certain brand of bulb. We may take as
+       possible values of 𝑍 to be the set of all non-negative real numbers, i.e., [0, ∞). This is a
+       continuous random variable.
+
+
+2     Discrete random variable
+If 𝑋 is a discrete random variable, we can associate a probability with each value of 𝑋 by finding
+the probability of the corresponding event in the sample space.
+
+
+                                                  1
+
+                             Downloaded from KTUNOTES.LIVE
+    In example 1 of the previous section, the possible values that 𝑋 can take are 0, 1, and 2. The
+value 𝑋 = 0 corresponds to the event {𝑇𝑇 }, the value 𝑋 = 1 to the event {𝐻𝑇 ,𝑇 𝐻 } and value
+𝑋 = 2 to the event {𝐻𝐻 }. Hence we associate probabilities to values of 𝑋 as follows
+                          1                                   1                                   1
+   𝑃 (𝑋 = 0) = 𝑃 ({𝑇𝑇 }) = ;      𝑃 (𝑋 = 1) = 𝑃 ({𝐻𝑇 ,𝑇 𝐻 }) = ;       𝑃 (𝑋 = 2) = 𝑃 ({𝐻𝐻 }) =
+                          4                                   2                                   4
+
+   Probability distribution
+   The probability distribution of a discrete random variable is a list of probabilities
+   associated with each of its possible values.
+   It is also sometimes called the probability function or the probability mass function
+   (PMF).
+
+    Suppose a random variable 𝑋 may take 𝑛 different values, 𝑥 1, 𝑥 2, . . . 𝑥𝑛 with the probability
+that 𝑋 = 𝑥𝑖 defined to be 𝑃 (𝑋 = 𝑥𝑖 ) = 𝑝𝑖 . In this case we may represent the probability
+distribution as a table
+
+                                           𝑋 : 𝑥 1 𝑥 2 · · · 𝑥𝑛
+                                   𝑃 (𝑋 = 𝑥𝑖 ) : 𝑝 1 𝑝 2 · · · 𝑝𝑛
+If the possible values of 𝑋 are too long or infinite we may also represent the probability
+distribution as a formula as in
+                                             𝑛
+                                             1
+                                𝑃 (𝑋 = 𝑛) =      , 𝑛 = 1, 2, . . .
+                                             2
+
+   Properties of PMF
+   The probability distribution of a discrete random variable has the following properties
+
+     (1) 0 ≤ 𝑃 (𝑋 = 𝑥𝑖 ) = 𝑝𝑖 ≤ 1
+         ∑︁               ∑︁
+     (2)    𝑃 (𝑋 = 𝑥𝑖 ) =     𝑝𝑖 = 1.
+           𝑥𝑖
+
+
+    The probability that a random variable 𝑋 takes one of the values from the set {𝑥 1, 𝑥 2, . . . 𝑥𝑛 }
+is denoted by 𝑃 (𝑋 = 𝑥 1, 𝑥 2, . . . 𝑥𝑛 ). This probability is computed as follows
+
+   Computing probabilities
+   Let 𝑋 be a discrete random variable with range 𝑅𝑋 and 𝑆 ⊂ 𝑅𝑋 be finite or countably
+   infinite. Then The probability that 𝑋 takes any of the values 𝑦1, 𝑦2, . . . ∈ 𝑆 is
+                                                     ∑︁
+                             𝑃 (𝑋 = 𝑦1, 𝑦2, . . .) =    𝑃 (𝑋 = 𝑦𝑖 ).
+                                                      𝑦𝑖 ∈𝑆
+
+
+   Another way to represent the probability distribution as using Cumulative distribution
+function defined as follows.
+
+
+
+
+                                                  2
+
+                             Downloaded from KTUNOTES.LIVE
+   Cumulative distribution function (CDF)
+   Given a random variable 𝑋 , define a function 𝐹 by
+
+                                                𝐹 (𝑥) = 𝑃 (𝑋 ≤ 𝑥)
+
+   𝐹 (𝑥) is called the Cumulative distribution function (CDF) of 𝑋
+
+    For example, let 𝑋 denote the number that shows up when a fair die is rolled.
+    The possible values of 𝑋 are 1, 2, 3, 4, 5, 6 and each of these values are equally likely.
+    Hence we have 𝑃 (𝑋 = 𝑥) = 16 for each 𝑥 = 1, 2, . . . 6.
+    The PMF can be written as
+
+                                                𝑋:   1       2       3   4   5    6
+                                                     1       1       1   1   1    1
+                                     𝑃 (𝑋 = 𝑥):      6       6       6   6   6    6
+
+Some probability computations involving 𝑋 are as follows.
+
+                     𝑃 (𝑋 ≤ 3) = 𝑃 (𝑋 = 1) + 𝑃 (𝑋 = 2) + 𝑃 (𝑋 = 3) = 16 + 16 + 61 = 12
+                𝑃 (2 ≤ 𝑋 < 5) = 𝑃 (𝑋 = 2) + 𝑃 (𝑋 = 3) + 𝑃 (𝑋 = 4) = 61 + 16 + 61 = 12
+
+To compute the cumulative distribution function, 𝐹 (𝑥) = 𝑃 (𝑋 ≤ 𝑥), note that
+                                                                 1
+                   𝐹 (1) = 𝑃 (𝑋 ≤ 1) = 𝑃 (𝑋 = 1) =
+                                                                 6
+                                                                                 1 1 1
+                   𝐹 (2) = 𝑃 (𝑋 ≤ 2) = 𝑃 (𝑋 = 1) + 𝑃 (𝑋 = 2) =                    + = ,   etc.
+                                                                                 6 6 3
+Hence 𝐹 (𝑥) for 𝑥 = 1, 2, 3, . . . , 6. are as in the following table
+
+              𝑋:   1    2   3    4     5    6
+                   1    1   1    1     1    1
+     𝑃 (𝑋 = 𝑥):    6    6   6    6     6    6
+                   1    2   3    4     5    1
+          𝐹 (𝑥):   6    6   6    6     6    6
+
+    From this we can write 𝐹 (𝑥) for all 𝑥 ∈ R as follows
+                                                     
+                                                     
+                                                     
+                                                      0          𝑥<0
+                                                      1
+                                                     
+                                                     
+                                                     
+                                                      6         1≤𝑥 <2
+                                                      2
+                                                                2≤𝑥 <3
+                                                     6
+                                                     
+                                                     
+                                                     
+                                           𝐹 (𝑥) =       3
+                                                       6         3≤𝑥 <4
+                                                       4
+                                                     
+                                                                 4≤𝑥 <5
+                                                     
+                                                     
+                                                     
+                                                      6
+                                                       5
+                                                     
+                                                     
+                                                     
+                                                     
+                                                      6         5≤𝑥 <6
+                                                     
+                                                     1
+                                                     
+                                                                𝑥≥6
+
+Expectation of a discrete random variable
+ The mean or expected value of a random variable is a quantity that represent the average of
+the values assumed by the random variable in repeated trials of the experiment.
+
+                                                             3
+
+                                Downloaded from KTUNOTES.LIVE
+   Expectation
+   Let 𝑋 be a discrete random variable with the set of possible values 𝑆𝑋 = {𝑥 1, 𝑥 2, 𝑥 3, . . .}.
+   Then the mean or the expectation of 𝑋 is a real number denoted by 𝐸 (𝑋 ) or 𝜇𝑋 and is
+   defined as                                  ∑︁
+                                      𝐸 (𝑋 ) =      𝑥𝑖 𝑝𝑖
+                                                        𝑥𝑖 ∈𝑆𝑋
+
+   where 𝑝𝑖 = 𝑃 (𝑋 = 𝑥𝑖 ) .
+
+   We can calculate average values of functions of 𝑋 as well.
+
+   The expectation of a function of a random variable
+   Let 𝑋 be a discrete random variable with the set of possible values 𝑆𝑋 = {𝑥 1, 𝑥 2, 𝑥 3, . . .}
+   and 𝑔(𝑋 ) be a function of 𝑋 . Then
+                                                ∑︁
+                                    𝐸 [𝑔(𝑋 )] =    𝑔(𝑥𝑖 )𝑝𝑖 .
+                                                        𝑥𝑖 ∈𝑆𝑋
+
+   where 𝑝𝑖 = 𝑃 (𝑋 = 𝑥𝑖 ) .
+
+   For example, Let 𝑋 be a random variable with probability distribution of as follows;
+
+                                           𝑥𝑖      1    2    3       4
+                                                   1    2        2   1
+                                           𝑝𝑖      6    6        6   6
+
+
+                                           ∑︁
+                     Then,     𝐸 (𝑋 ) =         𝑥𝑖 𝑝𝑖
+                                           𝑥𝑖
+                                      = 1 × 61 + 2 × 26 + 3 × 26 + 4 × 16 = 25
+and                                        ∑︁
+                              𝐸 (𝑋 2 ) =        𝑥𝑖2𝑝𝑖
+                                           𝑥𝑖
+                                      = 1 × 16 + 22 × 26 + 32 × 26 + 42 × 61 = 43
+                                           2
+                                                                               6
+
+While the mean represent the average value of a random variable, the variance measures how
+faithful the mean is. It measures the average variation of the values of the random variable
+from the mean value.
+
+
+
+
+                                                        4
+
+                              Downloaded from KTUNOTES.LIVE
+   Variance of a random variable
+   The variance of a random variable 𝑋 is the expectation of the squared deviation of 𝑋
+   from the mean of 𝑋 and is denoted by var(𝑋 ). Thus,
+
+                                      Var(X) = 𝐸 [(𝑋 − 𝜇) 2 ],
+   which by algebra is equivalent to the formula
+                                Var(𝑋 ) = 𝐸 (𝑋 2 ) − [𝐸 (𝑋 )] 2
+
+   where 𝜇 = 𝐸 (𝑋 ). The variance is a non-negative number and is also denoted by 𝜎𝑋2 or
+   simply 𝜎 2 . The positive square root of variance is called standard deviation and is
+   denoted by 𝜎.
+
+We can calculate the mean and variance of a linear transformation of a random variable by the
+following formula.
+
+   Mean and variance of a linear transformation
+   If 𝑋 is a random variable and 𝑎 and 𝑏 are constants,
+
+                                     𝐸 (𝑎𝑋 + 𝑏) = 𝑎𝐸 (𝑋 ) + 𝑏.
+
+   In particular, with 𝑎 = 0, we have
+                                             𝐸 [𝑏] = 𝑏.
+   More generally , if 𝑔𝑘 (𝑋 ) are functions of 𝑋 and 𝑎𝑘 are constants,
+                                  " 𝑛           #   𝑛
+                                   ∑︁              ∑︁
+                                𝐸     𝑎𝑘 𝑔𝑘 (𝑋 ) =    𝑎𝑘 𝐸 [𝑔𝑘 (𝑋 )].
+                                  𝑘=1                 𝑘=1
+
+   Further,
+                                    Var(𝑎𝑋 + 𝑏) = 𝑎 2 Var(𝑋 )
+
+   We should note that expectation is a linear operator while variance is not.
+Example
+For example, let 𝑋 be random variable with probability distribution
+                                           𝑥    1 2 3 4
+                                      𝑃 (𝑋 = 𝑥) 16 26 26 16
+   It is easily found that 𝐸 [𝑋 ] = 25 . Now
+
+                         𝐸 [𝑋 2 ] = 12 × 16 + 22 × 62 + 32 × 26 + 42 × 16 = 43
+                                                                             6
+                                                                  2
+                        var(𝑋 ) = 𝐸 [𝑋 2 ] − (𝐸 [𝑋 ]) 2 = 43
+                                                           6 − 2
+                                                                  5
+                                                                      = 1112
+
+Now let 𝑌 = 2𝑋 + 3. Then
+
+                          𝐸 [𝑌 ] = 𝐸 [2𝑋 + 3] = 2𝐸 [𝑋 ] + 3 = 2 × 25 + 3 = 8
+                      var(𝑌 ) = var(2𝑋 + 3) = 22 var(𝑋 ) = 4 × 11
+                                                               2 = 22
+
+
+
+                                                  5
+
+                            Downloaded from KTUNOTES.LIVE
+Let 𝑍 = sin(𝑋 ). Now, 𝑍 is not a linear transformation of 𝑋 , so we use basic formula to find the
+mean and variance of 𝑍 .
+
+                     𝐸 [𝑍 ] = 𝐸 [sin(𝑋 )] = sin(1) × 61 + sin(2) × 26
+                                               + sin(3) × 62 + sin(4) × 16 = 0.3643
+                𝐸 [𝑍 2 ] = 𝐸 [sin2 (𝑋 )] = sin2 (1) × 61 + sin2 (2) × 62
+                                                 + sin2 (3) × 26 + sin2 (4) × 16 = 0.4957
+                                    var(𝑍 ) = 𝐸 [𝑍 2 ] − (𝐸 [𝑍 ]) 2 = 0.3630
+
+2.1   Sample problems
+   1. 𝑋 is a discrete random variable with PMF
+
+                                            𝑓 (𝑥) = 𝑘𝑥,    𝑥 = 1, 2, 3, 4.
+
+      Find
+      (i) the value of 𝑘 (ii) 𝑃 (𝑋 ≤ 2), (iii) 𝑃 ( 21 < 𝑋 < 25 |𝑋 > 1)
+      (iv) the cumulative distribution function (CDF) of 𝑋 .
+      (v) the smallest value of 𝜆 for which 𝑃 (𝑋 ≤ 𝜆) > 12
+
+      Solution.(i) Since 𝑓 (𝑥) is a PMF we have
+                              ∑︁                                                    1
+                                   𝑓 (𝑥) = 1 =⇒ 𝑘 (1 + 2 + 3 + 4) = 1 =⇒ 𝑘 =
+                              𝑥
+                                                                                    10
+
+      (ii) We have
+                                                                  1   2  3
+                                    𝑃 (𝑋 ≤ 2) = 𝑓 (1) + 𝑓 (2) =     +   = .
+                                                                  10 10 10
+
+      (iii) Using the conditional probability formula 𝑃 (𝐴|𝐵) = 𝑃 (𝐴∩𝐵)
+                                                                  𝑃 (𝐵) we have
+
+                                            𝑃 ({ 12 < 𝑋 < 52 } ∩ {𝑋 > 1})
+                                       
+                          1      5
+                        𝑃   < 𝑋 < |𝑋 > 1 =
+                          2      2                     𝑃 (𝑋 > 1)
+                                            𝑃 (1 < 𝑋 < 52 )
+                                          =
+                                               𝑃 (𝑋 > 1)
+                                                          𝑃 (𝑋 = 2)
+                                          =
+                                            𝑃 (𝑋 = 2) + 𝑃 (𝑋 = 3) + 𝑃 (𝑋 = 4)
+                                                          2         2
+                                                          10        10 2
+                                                   = 2    3    4
+                                                                  = 9 = .
+                                                     10 + 10 + 10   10
+                                                                       9
+
+      (iv) Let 𝐹 (𝑥) = 𝑃 (𝑋 ≤ 𝑥) denote the CDF. Then
+                                                            1
+                         𝐹 (1) = 𝑃 (𝑋 ≤ 1) = 𝑓 (1) =
+                                                           10
+                                                                  1   2  3
+                         𝐹 (2) = 𝑃 (𝑋 ≤ 2) = 𝑓 (1) + 𝑓 (2) =        +   = ,         etc.
+                                                                  10 10 10
+      Then for each 𝑥 ∈ 𝑆𝑋 = {1, 2, 3, 4} we have
+
+
+                                                       6
+
+                                  Downloaded from KTUNOTES.LIVE
+                                      𝑋 =𝑥           1      2      3      4
+                                                     1      2      3       4
+                          𝑓 (𝑥) = 𝑃 (𝑋 = 𝑥)          10     10     10     10
+                                                     1      3      6
+                          𝐹 (𝑥) = 𝑃 (𝑋 ≤ 𝑥)          10     10     10     1
+
+  From this table we can write the full CDF as
+                                              
+                                              
+                                              
+                                               0,        𝑥<1
+                                                1
+                                                         1≤𝑥 <2
+                                               10
+                                              
+                                              
+                                              
+                                    𝐹 (𝑥) =     3
+                                                10        2≤𝑥 <3
+                                                 6
+                                              
+                                                          3≤𝑥 <4
+                                              
+                                              
+                                              
+                                              
+                                               10
+                                              1
+                                              
+                                                         𝑥 ≥ 4.
+
+  (v) We want to find the smallest value of 𝜆 satisfying
+                                                        1
+                                     𝑃 (𝑋 ≤ 𝜆) = 𝐹 (𝜆) > .
+                                                        2
+  The easiest way to find this is to inspect the CDF 𝐹 (𝑥) of 𝑋 .
+                                                                            3          6
+  From the CDF we see that the value of 𝐹 (𝑥) = 𝑃 (𝑋 ≤ 𝑥) changes from 10      < 12 to 10 > 21
+  at 𝑥 = 3. Since 𝐹 (𝑥) is a non-decreasing function, it follows that the smallest value of 𝜆
+  with 𝑃 (𝑋 ≤ 𝜆) > 21 is 𝜆 = 3.                                                             □
+
+2. The possible values of a random variable 𝑋 are 0,1,2 and 3. If 𝑃 (𝑋 = 2) = 2𝑃 (𝑋 = 0) =
+   4𝑃 (𝑋 = 3) and 4𝑃 (𝑋 = 1) = 3𝑃 (𝑋 = 2), find the PMF and CDF of 𝑋 . Also calculate
+   𝑃 (𝑋 ≠ 0).
+
+  Solution. Let
+
+                           𝑃 (𝑋 = 2) = 2𝑃 (𝑋 = 0) = 4𝑃 (𝑋 = 3) = 𝑎
+                                       4𝑃 (𝑋 = 1) = 3𝑃 (𝑋 = 2) = 𝑏
+
+  From the first equation above we get 𝑃 (𝑋 = 0) = 𝑎/2, 𝑃 (𝑋 = 2) = 𝑎 and 𝑃 (𝑋 = 3) = 𝑎/4.
+  And from the second equation we have 𝑃 (𝑋 = 1) = 𝑏/4 and 𝑃 (𝑋 = 2) = 𝑏/3. We also
+  have 𝑃 (𝑋 = 2) = 𝑎 = 𝑏/3 =⇒ 𝑏 = 3𝑎.
+  Further since 𝑋 takes values 0,1,2,3 we also have
+
+                       𝑃 (𝑋 = 0) + 𝑃 (𝑋 = 1) + 𝑃 (𝑋 = 2) + 𝑃 (𝑋 = 3) = 1
+                           𝑎 𝑏         𝑎
+                            + + 𝑎 + = 1 =⇒ 2𝑎 + 𝑏 + 4𝑎 + 𝑎 = 4
+                           2 4         4
+                                              =⇒ 7𝑎 + 𝑏 = 4
+                                              =⇒ 7𝑎 + 3𝑎 = 10𝑎 = 4
+                                              =⇒ 𝑎 = 0.4
+
+  Thus the probability for each possible value of 𝑋 can be computed as
+
+                                𝑎                                       𝑏 3𝑎
+                  𝑃 (𝑋 = 0) =     = 0.2                   𝑃 (𝑋 = 1) =     =   = 0.3
+                                2                                       4   4
+
+                                               7
+
+                        Downloaded from KTUNOTES.LIVE
+                                                                      𝑎
+                  𝑃 (𝑋 = 2) = 𝑎 = 0.4                   𝑃 (𝑋 = 3) =     = 0.1
+                                                                      4
+   The cumulative distribution function is defined by 𝐹 (𝑥) = 𝑃 (𝑋 ≤ 𝑥). Then
+
+                   𝐹 (0) = 𝑃 (𝑋 ≤ 0) = 𝑃 (𝑋 = 0) = 0.2
+                   𝐹 (1) = 𝑃 (𝑋 ≤ 1) = 𝑃 (𝑋 = 0) + 𝑃 (𝑋 = 1) = 0.2 + 0.3 = 0.5
+   Similarly,
+                   𝐹 (2) = 𝑃 (𝑋 ≤ 2) = 0.2 + 0.3 + 0.4 = 0.9
+                   𝐹 (3) = 𝑃 (𝑋 ≤ 3) = 0.2 + 0.3 + 0.4 + 0.1 = 1
+
+   Thus for each 𝑥 ∈ 𝑆𝑋 = {0, 1, 2, 3} we have
+
+                                     𝑋 =𝑥         0       1     2        3
+                         𝑓 (𝑥) = 𝑃 (𝑋 = 𝑥)        0.2    0.3    0.4      0.1
+                         𝐹 (𝑥) = 𝑃 (𝑋 ≤ 𝑥)        0.2    0.5    0.9      1.0
+   From this table we can write the full PMF and CDF as
+                       
+                       
+                       
+                        0.2,     𝑥 =0                          
+                                                                
+                                                                
+                                                                 0,       𝑥<0
+                                                               
+                       
+                       
+                        0.3      𝑥 =1                          
+                                                                
+                                                                 0.2      0≤𝑥 <1
+                       
+                                                               
+                                                                
+                𝑓 (𝑥) = 0.4       𝑥 =2            and    𝐹 (𝑥) = 0.5       1≤𝑥 <2
+                                                               
+                         0.1      𝑥 =3                            0.9      2≤𝑥 <3
+                       
+                                                               
+                                                                
+                       
+                                                               
+                                                                
+                                                               
+                       0
+                       
+                                 otherwise                     1
+                                                                
+                                                                          𝑥 ≥ 3.
+
+  Also,
+                           𝑃 (𝑋 ≠ 0) = 1 − 𝑃 (𝑋 = 0) = 1 − 0.2 = 0.8.
+
+                                                                                               □
+
+3. A die is biased so that faces 1 to 5 are equally likely while face 6 is twice as likely as any
+   other. A game involves tossing this die. If the outcome is an odd number you win Rs. 10,
+   otherwise you lose Rs. 10. What is the expected amount you win or lose per game ?
+                                                                                    [KTU, 2017]
+
+   Solution. Let 𝑐 denote the probability of any face from 1 to 5 showing up when the die is
+   tossed. Then the probability of face 6 is 2𝑐. Hence if 𝑋 denote the outcome of tossing the
+   die
+                                  (
+                                   𝑐,     𝑥 = 1, 2, . . . 5
+                      𝑃 (𝑋 = 𝑥) =
+                                    2𝑐,   𝑥 =6
+               ∑︁                                                              1
+                    𝑃 (𝑋 = 𝑥) = 1 =⇒ 𝑐 + 𝑐 + 𝑐 + 𝑐 + 𝑐 + 2𝑐 = 7𝑐 = 1 =⇒ 𝑐 =
+                                                                               7
+   Let 𝑌 denote the amount you win or lose in one round of the game. Then 𝑌 is also a
+   random variable with possible values in the set 𝑆𝑌 = {−10, 10} with probabilities
+                                                                        3
+                         𝑃 (𝑌 = 10) = 𝑃 (𝑋 = 1, 3, 5) = 𝑐 + 𝑐 + 𝑐 = 3𝑐 =
+                                                                        7
+                                                                         4
+                       𝑃 (𝑌 = −10) = 𝑃 (𝑋 = 2, 4, 6) = 𝑐 + 𝑐 + 2𝑐 = 4𝑐 =
+                                                                          7
+
+                                              8
+
+                         Downloaded from KTUNOTES.LIVE
+   Hence the expected winnings is
+                                                         4       3    10
+                                   𝐸 (𝑌 ) = (−10) ×        + 10 × = −
+                                                         7       7    7
+   Hence on the average you stand to lose Rs. 10
+                                               7 per game.                                      □
+
+4. Consider the experiment of tossing a pair of fair die and let 𝑋 denote the minimum of
+   the numbers shown. Find the PMF of 𝑋 and also 𝐸 (𝑋 ) and var(𝑋 )
+
+   Solution. Each possible outcome of this experiment can be denoted by an ordered pair
+   (𝑥, 𝑦) where 𝑥 and 𝑦 can take any of the values 1 to 6. Hence the sample space is
+
+                                       Ω = {(𝑥, 𝑦) : 𝑥, 𝑦 = 1, 2, . . . 6}.
+
+  The sample space consists of 36 outcomes which are equally likely, so each of them has
+  probability 1/36 of occurring.
+  The random variable 𝑋 can take values 1 through 6, so 𝑆𝑋 = {1, 2, . . . , 6}
+
+            𝑃 (𝑋 = 1) = 𝑃 [{(1, 1), (1, 2), . . . , (1, 6), (6, 1), (5, 1), . . . (2, 1)}]
+                          1    1              1                        11
+                       =    +     +···+              (11 terms) =
+                         36 36               36                        36
+            𝑃 (𝑋 = 2) = 𝑃 [{(2, 2), (2, 3), . . . , (2, 6), (6, 2), (5, 2), . . . (3, 2)}]
+                          1    1              1                       9
+                       =    +     +···+              (9 terms) =
+                         36 36               36                       36
+   Similarly,
+                          7                       5                       3                 1
+            𝑃 (𝑋 = 3) = , 𝑃 (𝑋 = 4) = , 𝑃 (𝑋 = 5) = , 𝑃 (𝑋 = 6) =
+                         36                      36                      36                36
+   Hence,                ∑︁
+                𝐸 [𝑋 ] =    𝑥𝑃 (𝑋 = 𝑥)
+                             𝑥
+                                   11      9      7     5       3      1
+                        =1×           +2×    +3×    +4×    +5×    +6×
+                                   36     36     36     36     36     36
+                             91
+                        =
+                             36
+                             ∑︁
+                𝐸 [𝑋 2 ] =        𝑥 2𝑃 (𝑋 = 𝑥)
+                             𝑥
+                                   11        9         7          5         3         1
+                        = 12 ×        + 22 ×    + 32 ×    + 42 ×    + 52 ×    + 62 ×
+                                   36        36        36        36        36        36
+                             291
+                        =
+                             36
+                                                    2
+                                   2         291 2  91
+               var(𝑋 ) = 𝐸 [𝑋 ] − (𝐸 [𝑋 ]) =     −      = 1.69.
+                                             36     36
+
+                                                                                                □
+
+5. A fair coin is tossed until a head appears. Let 𝑋 denote the number of tosses. (a) Find the
+   probability mass function and the distribution function of 𝑋 . (b) What is the probability
+   that the number of tosses is an even number ? An odd number ? (c) Find the average
+   number of tosses until a head appears.
+
+
+                                                     9
+
+                             Downloaded from KTUNOTES.LIVE
+Solution. We assume that the tosses are independent. This means that the outcome of
+any toss does not affect the outcome any subsequent tosses.
+Any single trial of the experiment will result in an outcome consisting of a series of tails
+(T) preceding a final head (H). Hence the sample space of the experiment can be written
+as
+                              Ω = {𝐻,𝑇 𝐻,𝑇𝑇 𝐻,𝑇𝑇𝑇 𝐻, . . .}
+Here 𝑋 may take any of countably infinite possible values 1, 2, 3, . . . and 𝑋 takes value 𝑖
+if and only if the 𝑖-th toss is a head and all previous tosses are tails.
+                                                 1
+                    𝑃 (𝑋 = 1) = 𝑃 (𝐻 ) =
+                                                 2
+                    𝑃 (𝑋 = 2) = 𝑃 (𝑇 𝐻 )
+                              = 𝑃 (tail in first toss) × 𝑃 (head in second toss),
+                                   (by independence of tosses)
+                                1 1 1
+                              = × =
+                                2 2 4
+In general,
+                                  1
+                    𝑃 (𝑋 = 𝑥) =      ,       (𝑥 = 1, 2, . . .)    so that
+                                  2𝑥
+               ∞
+              ∑︁                         1 1            1/2
+                    𝑃 (𝑋 = 𝑥) = 1 +       + 2 +··· =           = 1.
+              𝑥=1
+                                         2 2         1 − (1/2)
+
+Hence this is a valid probability distribution.
+(a) The probability mass function is
+                                            1
+                                           
+                                           
+                                                                if 𝑥 = 1, 2, 3, . . .
+                        𝑓 (𝑥) = 𝑃 (𝑋 = 𝑥) = 2𝑥
+                                           0
+                                           
+                                                                 otherwise.
+                                           
+Now for any 𝑥 ≥ 1,
+                                         ∑︁                      1 1       1      1
+              𝐹 (𝑥) = 𝑃 (𝑋 ≤ 𝑥) =               𝑃 (𝑋 = 𝑖) =       + 2 +··· 𝑘 = 1− 𝑘
+                                         𝑖≤𝑥
+                                                                 2 2      2      2
+
+where 𝑘 is the largest positive integer ≤ 𝑥. Hence the distribution function is
+
+                                                0               if 𝑥 < 1
+                                                
+                                                
+                                                
+                                  𝐹 (𝑥) =            1                                   (a)
+                                                1 − 𝑘
+                                                                if 𝑥 ≥ 1
+                                                   2
+where 𝑘 is the largest positive integer ≤ 𝑥.
+(b) The probability that the number of tosses is an even number is
+                                        ∑︁
+                𝑃 (𝑋 = 2, 4, 6 . . .) =    𝑃 (𝑋 = 𝑥)
+                                             𝑥=2,4,...
+                                             1     1    1               1/22    1
+                                         =     2
+                                                 +  4
+                                                      +  6
+                                                           + · · · =         2
+                                                                               = .
+                                             2     2    2            1 − (1/2 ) 3
+
+                                                     10
+
+                       Downloaded from KTUNOTES.LIVE
+      The probability that the number of tosses is odd is
+                                                                                    1 2
+                        𝑃 (𝑋 = 1, 3, 5, . . .) = 1 − 𝑃 (𝑋 = 2, 4, 6, . . .) = 1 −    = .
+                                                                                    3 3
+      (c) The average number of tosses until a head appears is 𝐸 [𝑋 ] which we calculate as
+      follows.
+                                  ∞
+                                 ∑︁
+                      𝐸 [𝑋 ] =         𝑥𝑃 (𝑋 = 𝑥)
+                                 𝑥=1
+                             = 1 × 𝑃 (𝑋 = 1) + 2 × 𝑃 (𝑋 = 2) + 3 × 𝑃 (𝑋 = 3) + . . .
+                                       2       3
+                                 1       1          1
+                             =      +2         +3      +...
+                                 2       2          2
+                                               2     3      
+                               1         1        1       1
+                             = 1+2            +3      +4      +...
+                               2         2        2       2
+                                            
+                               1      1
+                             =                                                                     (a)
+                               2 (1 − 21 ) 2
+                             =2
+
+      where in eq. (a) we have applied the familiar binomial expansion
+                            1
+                                   = (1 − 𝑞) −2 = 1 + 2𝑞 + 3𝑞 2 + · · · ,      |𝑞| < 1.
+                         (1 − 𝑞) 2
+
+      with 𝑞 = 21 .
+                                                                                                    □
+
+2.2   Exercises
+  1. The probability mass function of a discrete random variable is given by
+                                         (
+                                           𝑘𝑥 2,    𝑥 = 1, 2, 3, 4
+                                 𝑓 (𝑥) =
+                                           0,       otherwise.
+
+      Find (i) the value of 𝑘 (ii) the distribution function of 𝑋 (iii) The smallest value of 𝑥 such
+      that 𝐹 (𝑥) > 13 . (iv) 𝐸 [𝑋 ] and var(𝑋 ).
+  2. A random variable 𝑋 takes values 1, 2, 3 and 4 such that 2𝑃 (𝑋 = 1) = 3𝑃 (𝑋 = 2) = 𝑃 (𝑋 =
+     3) = 5𝑃 (𝑋 = 4). Find the PMF, CDF and expected value of 𝑋 .
+  3. 𝑋 is a random variable that takes values 1,2 and 3 with probabilities 1/4,1/2 and 1/4
+     respectively. If 𝑌 = 3𝑋 + 2, find 𝐸 [𝑌 ] and var(𝑌 ).                    [KTU, 2017]
+  4. A box contains 10 spherical balls of radii 1, 2, 3, . . . , 10 respectively. What is the expected
+     value of the volume of a ball selected at random from the box ?
+  5. Consider the following game that involves tossing a fair die. If the outcome of a toss is
+     an even number, you win Rs. 2. If the outcome is 1 or 3 you lose Rs. 1. If the outcome is
+     5 you lose Rs. 3. What are the expected winnings per game? standard deviation of the
+     winnings ?
+
+
+                                                    11
+
+                             Downloaded from KTUNOTES.LIVE
+6. A communication system sends data in the form of packets of fixed length. Noise in the
+   communication channel may cause a packet to be received incorrectly. If this happens,
+   the packet is re transmitted. Let the probability that a packet is received incorrectly be 𝑞.
+   Determine the average number of transmissions that are necessary before a packet is
+   received correctly.
+7. Alice and Bob toss a fair coin in turn and the winner is the first one to get a Head. Suppose
+   that Alice goes first. What is the probability that (i) Alice wins (ii) Bob wins (iii) nobody
+   wins.
+8. A factory produces a batch of lightbulbs, and each lightbulb has a 10% probability of
+   being defective. The production process continues until the first defective bulb is found.
+   Let 𝑋 denote the number of lightbulbs produced before finding the first defective bulb.
+    (a) Write the probability mass function (PMF) of 𝑋 .
+    (b) Prove that the sum of all probabilities equals 1.
+    (c) Find the expected value 𝐸 [𝑋 ] and interpret its meaning.
+9. A researcher is studying the lifespan of a specific machine in terms of weeks. The number
+   of weeks the machine operates before breaking down is modeled as a random variable 𝑋 ,
+   which takes values in {1, 2, 3, . . . } with the following probability mass function (PMF):
+
+                                               6
+                               𝑃 (𝑋 = 𝑘) =            ,   𝑘 = 1, 2, 3, . . .
+                                             𝜋 2𝑘 2
+  where 𝐶 is a normalizing constant.
+
+    (a) Compute the expected value 𝐸 [𝑋 ] if it exists.
+    (b) Determine whether the variance Var(𝑋 ) exists, and explain why or why not.
+
+
+
+
+                                             12
+
+                         Downloaded from KTUNOTES.LIVE
+3     Binomial distribution
+A Bernoulli experiment is a random experiment with just two outcomes designated as
+success and failure. The probability of success is 𝑝 and of failure is 𝑞 = 1 − 𝑝
+
+    Let 𝑋 denote the number of successes in 𝑛 independent repetitions of a Bernoulii experi-
+    ment. Then 𝑋 is a discrete random variable having probability distribution
+
+                           𝑃 (𝑋 = 𝑥) = 𝑛𝐶𝑥 𝑝 𝑥 𝑞𝑛−𝑥 ,              𝑥 = 0, 1, 2, . . . 𝑛.
+
+    where 0 < 𝑝 < 1 and 𝑞 = 1 − 𝑝. Then 𝑋 is called a Binomial random variable with
+    parameters 𝑛 and 𝑝 and we write 𝑋 ∼ B(𝑛, 𝑝). We also say that 𝑋 follows a Binomial
+    distribution.
+
+
+Examples
+    1. Let 𝑋 denote the number of heads (successes) when a fair coin is tossed 20 times. Then
+       𝑋 is a binomial random variable with probability of success 𝑝 = 1/2 and 𝑛 = 20; 𝑋 ∼
+       𝐵(20, 1/2).
+    2. Let 𝑌 denote the number of times a 6 appears (success) when a die is rolled 10 times, then
+       𝑌 is a binomial random variable, 𝑌 ∼ 𝐵(10, 1/6).
+    3. The probability that a manufactured item is defective (success) is 0.01. If 𝐷 denotes the
+       number of defectives in a lot of 10,000 manufactured items,then 𝐷 ∼ 𝐵(10000, 0.05).
+    4. A communication set up consists of 10 components each of which may fail independently
+       with probability 𝑝 = 0.05. The number 𝑁 of components that fail (number of successes)
+       follows a 𝐵(10, 0.05) distribution.
+The mean and variance of a binomial RV
+
+
+                                𝑛
+                               ∑︁                     𝑛
+                                                     ∑︁
+                    𝐸 (𝑋 ) =         𝑥 𝑃 (𝑋 = 𝑥) =            𝑥 · 𝑛𝐶𝑥 𝑝 𝑥 𝑞𝑛−𝑥
+                               𝑥=0                      𝑥=0
+                                𝑛
+                               ∑︁             𝑛!
+                          =          𝑥·              𝑝 𝑥 𝑞𝑛−𝑥
+                               𝑥=1
+                                          𝑥!(𝑛 − 𝑥)!
+                                  𝑛
+                                 ∑︁     (𝑛 − 1)!
+                          = 𝑛𝑝                       𝑝 𝑥−1𝑞𝑛−𝑥
+                               𝑥=1
+                                   (𝑥 − 1)!(𝑛 − 𝑥)!
+                                𝑚                               𝑚
+                               ∑︁       (𝑚)!       𝑦 𝑚−𝑦
+                                                               ∑︁
+                                                                   𝑚
+                          = 𝑛𝑝                    𝑝 𝑞     = 𝑛𝑝       𝐶𝑦 𝑝𝑦 𝑞𝑚−𝑦
+                               𝑦=0
+                                   (𝑦)!(𝑚  −  𝑦)!              𝑦=0
+                                                                       ∑︁
+                            (taking 𝑚 = 𝑛 − 1 and 𝑦 = 𝑥 − 1 within           )
+                                             𝑚
+                                            ∑︁
+                                                𝑚                            
+                          = 𝑛𝑝       since        𝐶𝑦 𝑝𝑦 𝑞𝑚−𝑦 = (𝑞 + 𝑝)𝑚 = 1 .
+                                                  𝑦=0
+
+    To find 𝑋 2 , write 𝑋 2 = 𝑋 (𝑋 − 1) + 𝑋 so that
+
+                     𝐸 (𝑋 2 ) = 𝐸 [𝑋 (𝑋 − 1) + 𝑋 ] = 𝐸 [𝑋 (𝑋 − 1)] + 𝐸 (𝑋 )
+                              = 𝐸 [𝑋 (𝑋 − 1)] + 𝑛𝑝
+
+                                                        13
+
+                               Downloaded from KTUNOTES.LIVE
+                                   𝑛
+                                  ∑︁
+                              =         𝑥 (𝑥 − 1) 𝑃 (𝑋 = 𝑥) + 𝑛𝑝
+                                  𝑥=0
+                                   𝑛
+                                  ∑︁                        𝑛!
+                              =         𝑥 (𝑥 − 1) ·                𝑝 𝑥 𝑞𝑛−𝑥 + 𝑛𝑝
+                                  𝑥=0
+                                                        𝑥!(𝑛 − 𝑥)!
+                                                   𝑛
+                                                  ∑︁ (𝑛 − 2)!
+                              = 𝑛(𝑛 − 1)𝑝 2                       𝑝 𝑥−2𝑞𝑛−𝑥 + 𝑛𝑝
+                                            𝑥=2
+                                                (𝑥 −  2)!(𝑛 − 𝑥)!
+                                             𝑚
+                                            ∑︁
+                                          2     𝑚
+                              = 𝑛(𝑛 − 1)𝑝         𝐶𝑦 𝑝𝑦 𝑞𝑚−𝑦 + 𝑛𝑝
+                                                  𝑦=0
+                                              2
+                              = 𝑛(𝑛 − 1)𝑝 + 𝑛𝑝.
+                    𝐸 (𝑋 ) = 𝑛(𝑛 − 1)𝑝 2 + 𝑛𝑝.
+                          2
+
+                   var(𝑋 ) = 𝐸 (𝑋 2 ) − [𝐸 (𝑥)] 2
+                              = 𝑛(𝑛 − 1)𝑝 2 + 𝑛𝑝 − 𝑛 2𝑝 2
+                              = 𝑛𝑝 − 𝑛𝑝 2 = 𝑛𝑝 (1 − 𝑝) = 𝑛𝑝𝑞
+
+Thus for a binomial random variable 𝑋 ∼ 𝐵(𝑛, 𝑝)
+
+                                   𝐸 (𝑋 ) = 𝑛𝑝          and    var(𝑋 ) = 𝑛𝑝𝑞
+
+3.1   Sample problems
+   1. Ten fair coins are thrown simultaneously. Find the probability of getting at least 7 heads.
+
+      Solution. Let the random variable 𝑋 represent the number of heads obtained when ten fair
+      coins are tossed. Equivalently, we can regard 𝑋 as the number of heads when a single coin
+      is tossed 10 times. Then 𝑋 is a binomial random variable 𝐵(𝑛, 𝑝) with 𝑝 = 12 (probability
+      of head in a single toss) and 𝑛 = 10. Hence 𝑞 = 1 − 𝑝 = 12 . The probability distribution of
+      𝑋 is given by
+                                                                     1  10
+                   𝑃 (𝑋 = 𝑥) = 10𝐶𝑥 (𝑝)𝑥 (𝑞) 10−𝑥 = 10𝐶𝑥                       𝑥 = 0, 1, 2, . . . , 10.
+                                                                      2
+      The probability of getting at least 7 heads is
+
+                   𝑃 (𝑋 ≥ 7) = 𝑃 (𝑋 = 7) + 𝑃 (𝑋 = 8) + 𝑃 (𝑋 = 9) + 𝑃 (𝑋 = 10)
+                                       1  10          1  10          1  10           1  10
+                             = 10𝐶 7           + 10𝐶 8          + 10𝐶 9          + 10𝐶 10
+                                        2                2                2                 2
+                                1  10
+                             =          [120 + 45 + 10 + 1]
+                                 2
+                                1  10
+                             =          × 176
+                                 2
+                             = 0.171875
+
+                                                                                                          □
+
+   2. A communication set up consists of 5 components each of which may fail independently
+      with probability 0.15. The system will work if at least three of the components operate
+
+                                                          14
+
+                              Downloaded from KTUNOTES.LIVE
+   correctly. What is the probability that the system will work ? What is the expected
+   number of correclty working components ?
+
+  Solution. Let 𝑋 = The number of components that work correctly (successes). Then
+  𝑋 ∼ 𝐵(𝑛, 𝑝) with 𝑛 = 5 and 𝑝 = 0.85.
+
+               𝑃 (𝑋 = 𝑥) = 𝑛𝐶𝑥 𝑝 𝑥 𝑞𝑛−𝑥 = 5𝐶𝑥 (0.85)𝑥 (0.15) 5−𝑥 ,              𝑥 = 0, 1, . . . , 5.
+
+   Probability that the system work
+
+                          = 𝑃 (𝑋 ≥ 3) = 𝑃 (𝑋 = 3) + 𝑃 (𝑋 = 4) + 𝑃 (𝑋 = 5)
+                          = 5𝐶 3 (0.85) 3 (0.15) 2 + 5𝐶 4 (0.85) 4 (0.15) 1 + 5𝐶 5 (0.85) 5 (0.15) 0
+                          = 0.97
+
+  The expected number of properly working components is 𝐸 (𝑋 )
+
+                   𝐸 (𝑋 ) = 𝑛𝑝 = 5 × 0.85 = 4.25.
+
+                                                                                                       □
+
+3. Find the probability that in a family of 4 children there will be (a) at least 1 boy (b) 1 or
+   2 girls (c) no girls. Out of 1000 such families chosen at random how many would you
+   expect to have (i) at least one boy (ii) 1 or 2 girls (iii) no girls ?
+
+   Solution.
+  𝑋 = No. of boys in a family of 4 children.
+  Then 𝑋 ∼ 𝐵(𝑛, 𝑝) with 𝑛 = 4 and 𝑝 = 12 .
+                                                      1 4                                      1
+                  P(𝑋 = 𝑘) = 𝑛𝐶𝑘 𝑝 𝑘 𝑞𝑛−𝑘 = 4𝐶𝑘               ,   𝑘 = 0, 1, . . . 4.     (𝑝 = 𝑞 = )
+                                                        2                                        2
+
+   (a)   P(at least one boy) = P(𝑋 ≥ 1) = 1 − P(𝑋 < 1)
+                                                        1 4
+                             = 1 − P(𝑋 = 0) = 1 − 4𝐶 0
+                                                         2
+                               15
+                             =
+                               16
+
+   (b)   P(1 or 2 girls) = P(2 or 3 boys)
+                         = P(𝑋 = 2) + P(𝑋 = 3)
+                                1 4       1  4 10
+                           4            4
+                         = 𝐶2         + 𝐶3        =
+                                 2           2      16
+
+                                                                   1 4       1
+   (c) P(no girls) = P(all boys) = P(𝑋 = 4) = 4𝐶 4                         =      .
+                                                                   2           16
+
+
+   Out of 1000 families, number of families with
+                                                        15
+     (i) at least one boy=P(𝑋 ≥ 1) × 1000 =                × 1000 ≈ 936.
+                                                        16
+
+
+                                                   15
+
+                            Downloaded from KTUNOTES.LIVE
+                                                     10
+    (ii) 1 or 2 girls =P(𝑋 = 2 or 3) × 1000 =           × 1000 ≈ 625.
+                                                     16
+                                         1
+   (iii) no girls =P(𝑋 = 4) × 1000 =       × 1000 ≈ 63.
+                                        16
+                                                                                                            □
+
+4. In an examination a candidate has to answer 15 multiple choice questions each of which
+   has 4 choices for the answer. He knows the correct answer to 10 of these questions and
+   for the remaining 5 questions he choses an answer randomly. Let 𝑋 be the total number
+   of correct answers he gives.
+    (a) Find the PMF of 𝑋
+    (b) What is the probability that he answers 13 or more questions correctly ?
+    (c) What is the mean and variance of the number of correct answers he gives ?
+                                                                             [KTU, 2017]
+
+  Solution. Let 𝑌 denote the number of correct answers (successes) out of the five answers
+  he picks up randomly. Since there are 4 options to each question the probability that his
+  random choice is the correct answer is 1/4.
+  Then 𝑌 is a binomial 𝐵(𝑛, 𝑝) with 𝑛 = 5 and 𝑝 = 1/4. 𝑌 has the PMF
+                                                       1  𝑦  3  5−𝑦
+                 𝑃 (𝑌 = 𝑦) = 𝑛𝐶𝑦 𝑝𝑦 𝑞 1−𝑦 = 5𝐶𝑦                           ,   𝑦 = 0, 1, 2, . . . 5.
+                                                       4       4
+  (a) The total number of correct answers is 𝑋 = 𝑌 + 10 and hence 𝑆𝑋 = {10, 11, . . . , 15}.
+  Now
+                                        0   5−0
+                                   5
+          𝑃 (𝑋 = 10) = 𝑃 (𝑌 = 0) = 𝐶 0 14 43
+                                        1   5−1
+                                   5
+          𝑃 (𝑋 = 11) = 𝑃 (𝑌 = 1) = 𝐶 1 41 43        etc.
+
+  In general, we can write the PMF of 𝑋 as
+                                                          𝑥−10   15−𝑥
+                                            5
+           𝑃 (𝑋 = 𝑥) = 𝑃 (𝑌 = 𝑥 − 10) = 𝐶𝑥−10 14                     3
+                                                                     4          ,   𝑥 = 10, 11, . . . 15.
+
+  (b) The probability that he answers 13 or more questions correctly is
+
+                 𝑃 (𝑋 ≥ 13) = 𝑃 (𝑌 ≥ 3) = 𝑃 (𝑌 = 3, 4, 5)
+                                   1 3  3 2       1 4  3 1       1 5  3 0
+                              5                   5                  5
+                            = 𝐶3                + 𝐶𝑦               + 𝐶𝑦
+                                    4 4                4 4                4 4
+                            = 0.0879 + 0.0146 + 0.0010 = 0.1035.
+
+  The mean and variance of the number of correct answers are
+                                                          1        45
+                         𝐸 (𝑋 ) = 𝐸 (𝑌 ) + 10 = 𝑛𝑝 + 10 = 5 ×
+                                                            + 10 =
+                                                          4         4
+                                                              15
+                      var(𝑋 ) = var(𝑌 + 10) = var(𝑌 ) = 𝑛𝑝𝑞 = .
+                                                              16
+                                                                                                            □
+
+
+                                                16
+
+                        Downloaded from KTUNOTES.LIVE
+5. An urn contains 10 black and 8 white balls. Four balls are drawn from it and let 𝑋 denote
+   the number of black balls drawn. Find the probability distribution of 𝑋 when the balls
+   are drawn (i) with replacement (ii) without replacement.
+
+  Solution. Since there are 10 black balls in the urn, we may get 0 to 4 black balls when 4
+  balls are drawn, so 𝑆𝑋 = {0, 1, 2, 3, 4}.
+      (i) When the balls are drawn with replacement, each time a ball is drawn it is returned
+  to the urn before the next draw. So the probability of drawing a black ball remains the
+  same in each draw. Hence, if we regard drawing a black ball as a ‘success’, the number 𝑋
+  of black balls drawn is a binomial random variable 𝐵(𝑛, 𝑝) with 𝑛 = 4 and
+                                                                    8   4
+                         𝑝 = 𝑃 (drawing a black ball) =               =        and
+                                                                    18 9
+                                  5
+                         𝑞 = 1−𝑝 = .
+                                  9
+  Hence
+                                                      𝑥   4−𝑥
+                               𝑛       𝑥 𝑛−𝑥       4 4     5
+                 𝑃 (𝑋 = 𝑥) = 𝐶𝑥 𝑝 𝑞            = 𝐶𝑥               ,         𝑥 = 0, 1, 2, 3, 4.
+                                                     9     9
+      (ii) When the balls are drawn without replacement (i.e. without returning to the urn
+  before the next draw), the probability of drawing a black ball may vary from trial to trial.
+  So we cannot regard 𝑋 as a binomial random variable.
+      However, when the balls are drawn without replacement, it is as if we are drawing
+  the 4 balls simultaneously, which we can do in a total of 18𝐶 4 ways. If any such selection
+  contains 𝑥 black balls, the remaining 4 − 𝑥 balls must be white. We can choose 𝑥 black
+  balls in 10𝐶𝑥 ways and 4 − 𝑥 white balls in 8𝐶 4−𝑥 ways. Hence for each 𝑥 = 0, 1, 2, 3, 4 we
+  have
+                 𝑃 (𝑋 = 𝑥) = 𝑃 (choosing 𝑥 black balls and 4 − 𝑥 white balls)
+                               10𝐶       8
+                                     𝑥 × 𝐶 4−𝑥
+                           =          18𝐶
+                                               ,       𝑥 = 0, 1, 2, 3, 4.
+                                          4
+                                                                                                 □
+6. 4 coins are tossed 5 times. What is the probability of equal number of heads and tails
+   at least 3 times ? What is the expected number of times head and tail occur in equal
+   numbers ?
+
+  Solution. Let 𝑋 = No. of heads when 4 coins are tossed. Then 𝑋 ∼ (𝑛 1, 𝑝 1 ) with 𝑛 1 =
+  4, 𝑝 1 = 12
+                                          1  𝑥 1  4−𝑥 4   1 4
+                     P(𝑋 = 𝑥) = 4𝐶𝑥                    = 𝐶𝑥     𝑥 = 0, 1, . . . , 4.
+                                                                 ,
+                                          2 2               2
+                                                                         1 4 3
+                P(equal no. of heads and tails ) = P(𝑋 = 2) = 4𝐶 2            =
+                                                                          2      8
+  𝑌 = No. of times equal no. of heads and tails occur when 4 coins are tossed once 5 times.
+  Then 𝑌 ∼ (𝑛 2, 𝑝 2 ) with 𝑛 2 = 5 and
+  𝑝 2 = P(equal no. of heads and tails in a single toss ) = P(𝑋 = 2) = 38 .
+                                             ! 𝑦 ! 5−𝑦
+                                           3     5
+                          P(𝑌 = 𝑦) = 5𝐶𝑦               , 𝑦 = 0, 1, . . . 5.
+                                           8     8
+
+                                                17
+
+                        Downloaded from KTUNOTES.LIVE
+              Required probability = P(𝑌 ≥ 3)
+                                   = 1 − [P(𝑌 = 0) + P(𝑌 = 1) + P(𝑌 = 2) + P(𝑌 = 3)]
+                                   = 1 − [0.0954 + 0.2861 + 0.3433 + 0.2060]
+                                   = 0.0692
+          Expected number of times head and tail occur in equal numbers
+                                   = 𝐸 (𝑌 ) = 𝑛 2𝑝 2 = 1.875
+                                                                                                  □
+
+3.2   Exercises
+  1. In each of the following examine whether 𝑋 is a binomial random variable. Justify your
+     answers
+       (a) A fair coin is tossed 100 times. 𝑋 denotes the number of tails.
+       (b) Students in a college are sampled until four students with blood group B+ are found.
+           𝑋 is the number of students sampled.
+       (c) There are 15 fuses in a a box which may also contain defective ones. A quality
+           control inspector draws 5 fuses (without replacement). Let 𝑋 denote the number of
+           defective fuses found among those drawn.
+       (d) In the last example, the number of defective fuses in the box is known to be 4. As
+           above, 𝑋 is the number of defective fuses found among those drawn.
+  2. A block of 100 bits are is to be transmitted over a binary channel with a bit-error probability
+     0.001. What is the probability that 3 or more bits are received in error ?
+  3. Out of 800 families with 4 children each, how many families would be expected to have
+     (i) 2 boys and 2 girls (ii) at least one boy (iii) Children of both sexes ?
+  4. An airline knows that 5 percent of people making reservations on a certain flight will not
+     show up. Consequently their policy is to sell 52 tickets for a flight that can only hold 50
+     passengers. What is the probability that there will be a seat available for every passenger
+     that shows up ?
+  5. A binomial random variable has mean 12 and variance 3. Write the PMF.
+  6. A multiple-choice examination has 10 questions, each with five possible answers, only
+     one of which is correct. At least 8 answers need to be correct to pass the exam.
+      (a) Suppose that one of the students who takes the examination answers each of the
+      questions with an independent random guess. What is the probability that he will pass?
+      (b) Suppose another students knows the correct answer of 5 of the questions and employs
+      random guess for the remaining questions independently. What is the probability that he
+      will pass?
+  7. An early-warning detection system for aircraft consists of four identical radar units
+     operating independently of one another. Suppose that each has a probability of .95 of
+     detecting an intruding aircraft. When an intruding aircraft enters the scene, what is the
+     probability of at least one of the radars not detecting it?
+  8. A particular sale involves four items randomly selected from a large lot that is known to
+     contain 10% defectives. Let 𝑌 denote the number of defectives among the four sold. The
+     purchaser of the items will return the defectives for repair, and the repair cost is given by
+     𝐶 = 3𝑌 2 + 𝑌 + 2. Find the expected repair cost.
+
+                                                18
+
+                           Downloaded from KTUNOTES.LIVE
+4     Poisson distribution
+    A discrete random variable 𝑋 is said to be a Poisson random variable with parameter
+    𝜆 > 0, if
+                                                 𝑥
+                                            −𝜆 𝜆
+                             𝑃 (𝑋 = 𝑥) = 𝑒         , 𝑥 = 0, 1, 2, . . .
+                                               𝑥!
+    The possible values of 𝑋 are the non-negative integers 0, 1, 2, . . .. We also say that 𝑋
+    follows Poisson distribution with parameter 𝜆 and write 𝑋 ∼ Poisson(𝜆).
+
+
+    This indeed defines a probability distribution since P(𝑋 = 𝑥) ≥ 0 and
+                      ∞                     ∞                𝑥              ∞
+                     ∑︁                    ∑︁
+                                                      −𝜆 𝜆            −𝜆
+                                                                           ∑︁ 𝜆𝑥
+                            𝑃 (𝑋 = 𝑥) =           𝑒              =𝑒                  = 𝑒 −𝜆 𝑒 𝜆 = 1.
+                      𝑥=0                   𝑥=0
+                                                         𝑥!                𝑥=0
+                                                                               𝑥!
+
+The mean and variance of Poisson RV
+
+
+                                            ∞                               ∞
+                                           ∑︁                              ∑︁             𝜆𝑥
+                               𝐸 (𝑋 ) =           𝑥𝑃 (𝑋 = 𝑥) =                   𝑥 𝑒 −𝜆
+                                           𝑥=0                             𝑥=0
+                                                                                          𝑥!
+                                            ∞
+                                           ∑︁                    𝜆𝑥
+                                       =          𝑒 −𝜆
+                                           𝑥=1
+                                                         (𝑥 − 1)!
+                                                     𝜆 𝜆2
+                                       = 𝜆𝑒 −𝜆 (1 +     +  + ···)
+                                                     1! 2!
+                                       = 𝜆𝑒 −𝜆 𝑒 𝜆 = 𝜆.
+
+The Variance
+To find 𝑋 2 , write 𝑋 2 = 𝑋 (𝑋 − 1) + 𝑋 so that
+
+                        𝐸 (𝑋 2 ) = 𝐸 [𝑋 (𝑋 − 1) + 𝑋 ] = 𝐸 [𝑋 (𝑋 − 1)] + 𝐸 (𝑋 )
+                                 = 𝐸 [𝑋 (𝑋 − 1)] + 𝜆
+                                    ∞
+                                   ∑︁                 𝜆𝑥
+                                 =     𝑥 (𝑥 − 1) 𝑒 −𝜆    +𝜆
+                                   𝑥=2
+                                                      𝑥!
+                                      ∞
+                                     ∑︁              𝜆𝑥
+                                 =         𝑒 −𝜆            +𝜆
+                                     𝑥=2
+                                                  (𝑥 − 2)!
+                                                  𝜆 𝜆2
+                                 = 𝑒 −𝜆 𝜆 2 (1 +    +     + ···) +𝜆
+                                                 1! 2!
+                                 = 𝑒 −𝜆 𝜆 2𝑒 𝜆 + 𝜆 = 𝜆 2 + 𝜆
+                      var (𝑋 ) = 𝐸 (𝑋 2 ) − [𝐸 (𝑋 )] 2
+                                 = 𝜆2 + 𝜆 − 𝜆2 = 𝜆
+
+Hence for a Poisson random variable
+
+                     𝐸 (𝑋 ) = var (𝑋 ) = 𝜆 = parameter of the distribution.
+
+                                                             19
+
+                              Downloaded from KTUNOTES.LIVE
+  Poisson approximation to binomial
+
+      The probability distribution of a binomial random variable 𝑋 = 𝐵(𝑛, 𝑝) approaches that
+      of a Poisson random variable, Poisson(𝜆), as 𝑛 → ∞ and 𝑝 → 0 in such a way that 𝑛𝑝 = 𝜆
+      stays constant.
+
+Proof: Since 𝑝 = 𝜆/𝑛 we can write
+                              𝜆 𝑥       𝜆  𝑛−𝑥
+                        𝑛
+            P(𝑋 = 𝑥) = 𝐶𝑥             1−           ,     𝑥 = 0, 1, 2 . . . 𝑛.
+                               𝑛           𝑛
+                        𝑛(𝑛 − 1)(𝑛 − 2) · · · (𝑛 − (𝑥 − 1))  𝜆𝑥              𝜆  𝑛−𝑥
+                      =                                                    1 −
+                                            𝑥!                    𝑛𝑥            𝑛
+                              1       2           𝑥 −1               𝜆 𝑛
+                          1−         1−       ··· 1−                  1−
+                      =        𝑛         𝑛               𝑛      𝜆𝑥         𝑛 .
+                                           𝑥!                               𝜆 𝑥
+                                                                      1−
+                                                                            𝑛
+                        𝜆 𝑥             𝜆  𝑛
+        lim 𝑃 (𝑋 = 𝑥) =      lim 1 −
+       𝑛→∞              𝑥!  𝑛→∞          𝑛
+                        𝑒 −𝜆 𝜆𝑥                           𝜆 𝑛
+                      =                (since lim 1 −            = 𝑒 −𝜆 )
+                           𝑥!                   𝑛→∞        𝑛
+
+  A binomial success event satisfying the above conditions is called a rare event.
+
+  4.1     Sample Problems
+      1. There are 250 typographical errors in a book of 1000 pages. The number of errors per
+         page is supposed to follow a Poisson distribution. What is the probability a randomly
+         selected page will have more than 2 errors ?
+
+         Solution. Let 𝑋 = The number of errors per page. Given that 𝑋 follows a Poisson distribu-
+         tion, say with parameter 𝜆. Then
+                                                         250
+         𝜆 = 𝐸 (𝑋 ) = mean number of errors per page = 1000  = 0.25
+
+                                             𝑒 −𝜆 𝜆𝑥 𝑒 −0.25 (0.25)𝑥
+                               P(𝑋 = 𝑥) =           =                ,     𝑥 = 0, 1, 2, . . .
+                                                𝑥!          𝑥!
+         The probability that a random page will have more than 2 errors is
+
+                      P(𝑋 > 2) = 1 − P(𝑋 ≤ 2) = 1 − [P(𝑋 = 0) + P(𝑋 = 1) + P(𝑋 = 2)]
+                                     h 𝑒 −0.25 (0.25) 0 𝑒 −0.25 (0.25) 1 𝑒 −0.25 (0.25) 2 i
+                               =1−                     +                +
+                                              0!               1!               2!
+                               = 0.0021
+
+                                                                                                 □
+
+      2. If 3% of the electric bulbs produced by a company are defective, find the probability that
+         in a sample of 100 bulbs at most 3 are defective.
+
+         Solution. 𝑋 = No. of defective bulbs (successes).
+         Then 𝑋 ∼ 𝐵(𝑛, 𝑝) with 𝑛 = 100 and 𝑝 = 3% = 0.03.
+
+                                                        20
+
+                                  Downloaded from KTUNOTES.LIVE
+  But since 𝑛 is large (> 50) and 𝑝 is small we may use the Poisson approximation with
+  𝜆 = 𝑛𝑝 = 100 × 0.03 = 3.
+
+                                            𝑒 −3 3𝑥
+                              P(𝑋 = 𝑥) =            ,   𝑥 = 0, 1, 2, . . .
+                                               𝑥!
+  The required probability is then
+
+                                        𝑒 −3 30 𝑒 −3 31 𝑒 −3 32 𝑒 −3 34
+                         P(𝑋 ≤ 3) =            +       +       +
+                                           0!      1!      2!      4!
+                                      = 0.6472
+
+                                                                                           □
+
+3. If 𝑋 is a Poisson variable such that 𝑃 (𝑋 = 2) = 𝑃 (𝑋 = 3), find 𝑃 (𝑋 = 4).
+
+   Solution. Let 𝑋 ∼ Poisson(𝜆) so that
+
+                               𝑒 −𝜆 · 𝜆𝑥
+                     𝑃 (𝑋 = 𝑥) =         .
+                                  𝑥!
+                                    𝑒 −𝜆 · 𝜆 2 𝑒 −𝜆 · 𝜆 3
+   Then 𝑃 (𝑋 = 2) = 𝑃 (𝑋 = 3) =⇒              =
+                                        2!         3!
+                                         𝜆
+                              =⇒ 1 =
+                                         3
+                              =⇒ 𝜆 = 3.
+
+                           𝑒 −3 · 34
+     Hence 𝑃 (𝑋 = 4) =               = 0.1680                                              □
+                              4!
+4. Accidents occur at an intersection at a Poisson rate of 2 per day. What is the probability
+   that in January there would be at least 3 days (not necessarily consecutive) without any
+   accidents ?                                                                  [KTU, 2017]
+
+  Solution. Let 𝑋 denote the number of accidents per day. Then 𝑋 ∼ Poisson(𝜆) with 𝜆 = 2.
+  And we have
+                                      𝑒 −𝜆 (𝜆)𝑥 𝑒 −2 (2)𝑥
+                        𝑃 (𝑋 = 𝜆) =            =          ,     𝑥 = 0, 1, 2, . . .
+                                          𝑥!       𝑥!
+  The probability that there would be no accidents on a given day is
+
+                                            𝑒 −2 (2) 0
+                              𝑃 (𝑋 = 0) =              = 𝑒 −2 = 0.1353
+                                                0!
+  Let 𝑌 denote the number of days in January without any accidents. Regarding a day
+  without an accident as a success, 𝑌 has a binomial distribution 𝐵(𝑛, 𝑝) with 𝑛 = 31 (since
+  there are 31 days in January) and 𝑝 = 𝑃 (𝑋 = 0) = 0.1353
+   Here we have 𝑝 < 0.1 and 𝑛𝑝 = 𝜇 = 4.1943 < 10, so we may approximate 𝑌 as a Poisson
+   random variable with parameter 𝜇 = 4.1943. Thus,
+
+                             𝑒 −𝜇 𝜇𝑦 𝑒 −4.1943 (4.1943)𝑦
+                 𝑃 (𝑌 = 𝑦) =        =                    ,       𝑦 = 0, 1, 2, . . .
+                               𝑦!              𝑦!
+
+                                             21
+
+                         Downloaded from KTUNOTES.LIVE
+      The probability of having at least 3 days without accidents is
+
+                    𝑃 (𝑌 ≥ 3) = 1 − [𝑃 (𝑌 = 0) + 𝑃 (𝑌 = 1) + 𝑃 (𝑌 = 2)]
+                                              h (4.1943) 0 (4.1943) 1 (4.1943) 2 i
+                              = 1 − 𝑒 −4.1943             +          +
+                                                    0!         1!         2!
+                              = 0.7890
+
+                                                                                              □
+
+4.2   Exercises
+  1. A class has 50 students. What is the probability that 10 students have their birthday on
+     January 1 ?
+  2. An insurance company estimates that about 0.1% of the population is involved in road
+     accidents per year. The company has 10,000 policy holders who are insured against road
+     accidents. What is the probability that the company will get not more than 5 claims of
+     road accidents next year ?
+  3. If the probability that a person suffers from a disease is 0.001, find the probability that
+     out of 3000 persons (i) exactly 4 (ii) more than 2 persons will suffer from the disease.
+  4. If 𝑋 is a Poisson variate such that 𝑃 (𝑋 = 2) = 9𝑃 (𝑋 = 4) + 90𝑃 (𝑋 = 6), find the mean
+     and variance.
+  5. When a large number of flashlights leaving a factory is inspected it is found that the bulb
+     is faulty in 1% of the flashlights and the switch is faulty and in 1.5% of them. Assume
+     that the faults occur independently and at random. Find
+       (a) the probability that a sample of 10 flashlights contains no flashlights with a faulty
+           bulb
+       (b) the probability that a sample of 80 flashlights contains at least one flashlight with
+           both bulb and switch faulty
+       (c) the probability that a sample of 80 flashlights contains more than two defective
+           flashlights.
+
+
+
+
+                                              22
+
+                           Downloaded from KTUNOTES.LIVE
+                      2024 SCHEME
+
+
+
+KTUNOTES.LIVESCAN THE QR CODES
+join our WhatsApp group                   get into our website
+
+
+
+
+ For WhatsApp group                   website for more materials
+
+             CLICK THE LOGO TO JOIN
+
+                OUR TELEGRAM CHANNEL
+                for notes and discussion and updates
+
+
+                 OUR WHATSAPP GROUP
+                 for note updates and notifications
+
+
+                 OUR WEBSITE
+                 get in and download all 2024 materials
+

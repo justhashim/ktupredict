@@ -1,0 +1,4846 @@
+{
+ "generated": "2026-11-29",
+ "subject": {
+  "code": "PCCST501",
+  "name": "Computer Networks"
+ },
+ "target": {
+  "label": "next PCCST501 exam (regular)",
+  "type": "regular",
+  "course": "PCCST501"
+ },
+ "papers": [
+  {
+   "id": "D21",
+   "label": "Dec 2021",
+   "type": "regular",
+   "course": "CST303"
+  },
+  {
+   "id": "D22",
+   "label": "Dec 2022",
+   "type": "regular",
+   "course": "CST303"
+  },
+  {
+   "id": "D23",
+   "label": "Dec 2023",
+   "type": "regular",
+   "course": "CST303"
+  },
+  {
+   "id": "J24",
+   "label": "Jun 2024",
+   "type": "supplementary",
+   "course": "CST303"
+  },
+  {
+   "id": "N24",
+   "label": "Nov 2024",
+   "type": "regular",
+   "course": "CST303"
+  },
+  {
+   "id": "M25",
+   "label": "May 2025",
+   "type": "supplementary",
+   "course": "CST303"
+  },
+  {
+   "id": "N25",
+   "label": "Nov 2025",
+   "type": "regular",
+   "course": "CST303"
+  },
+  {
+   "id": "J26",
+   "label": "Jun 2026",
+   "type": "supplementary",
+   "course": "CST303"
+  },
+  {
+   "id": "N26",
+   "label": "Nov 2026",
+   "type": "regular",
+   "course": "PCCST501"
+  }
+ ],
+ "n_questions": 266,
+ "n_families": 192,
+ "rank_method": "marks",
+ "score_kind": "score",
+ "rank_k": null,
+ "history_weight": 0.0,
+ "alpha_history": 0.0,
+ "behaviour": {
+  "per_paper": [
+   {
+    "paper": "Dec 2022",
+    "type": "regular",
+    "course": "CST303",
+    "questions": 30,
+    "repeats": 2,
+    "rate": 0.06666666666666667
+   },
+   {
+    "paper": "Dec 2023",
+    "type": "regular",
+    "course": "CST303",
+    "questions": 30,
+    "repeats": 7,
+    "rate": 0.23333333333333334
+   },
+   {
+    "paper": "Jun 2024",
+    "type": "supplementary",
+    "course": "CST303",
+    "questions": 30,
+    "repeats": 13,
+    "rate": 0.43333333333333335
+   },
+   {
+    "paper": "Nov 2024",
+    "type": "regular",
+    "course": "CST303",
+    "questions": 30,
+    "repeats": 10,
+    "rate": 0.3333333333333333
+   },
+   {
+    "paper": "May 2025",
+    "type": "supplementary",
+    "course": "CST303",
+    "questions": 30,
+    "repeats": 8,
+    "rate": 0.26666666666666666
+   },
+   {
+    "paper": "Nov 2025",
+    "type": "regular",
+    "course": "CST303",
+    "questions": 30,
+    "repeats": 13,
+    "rate": 0.43333333333333335
+   },
+   {
+    "paper": "Jun 2026",
+    "type": "supplementary",
+    "course": "CST303",
+    "questions": 30,
+    "repeats": 17,
+    "rate": 0.5666666666666667
+   },
+   {
+    "paper": "Nov 2026",
+    "type": "regular",
+    "course": "PCCST501",
+    "questions": 26,
+    "repeats": 4,
+    "rate": 0.15384615384615385
+   }
+  ]
+ },
+ "backtest": {
+  "20%": {
+   "mean": 0.4311111111111111,
+   "worst": 0.37,
+   "random": 0.286925
+  },
+  "30%": {
+   "mean": 0.5516666666666666,
+   "worst": 0.5,
+   "random": 0.40678055555555553
+  },
+  "40%": {
+   "mean": 0.6966666666666667,
+   "worst": 0.62,
+   "random": 0.516325
+  },
+  "50%": {
+   "mean": 0.7577777777777778,
+   "worst": 0.6666666666666666,
+   "random": 0.624175
+  },
+  "60%": {
+   "mean": 0.8505555555555555,
+   "worst": 0.7833333333333333,
+   "random": 0.717125
+  },
+  "70%": {
+   "mean": 0.9038888888888889,
+   "worst": 0.7833333333333333,
+   "random": 0.8071833333333334
+  },
+  "80%": {
+   "mean": 0.9283333333333333,
+   "worst": 0.9,
+   "random": 0.8864777777777778
+  }
+ },
+ "holdout": [
+  {
+   "paper": "Nov 2026",
+   "n_topics": 64,
+   "curves": {
+    "marks": {
+     "20%": 0.4666666666666667,
+     "30%": 0.55,
+     "40%": 0.65,
+     "50%": 0.6666666666666666,
+     "60%": 0.7833333333333333,
+     "70%": 0.7833333333333333,
+     "80%": 0.9
+    },
+    "history only": {
+     "20%": 0.36666666666666664,
+     "30%": 0.4666666666666667,
+     "40%": 0.6,
+     "50%": 0.7833333333333333,
+     "60%": 0.7833333333333333,
+     "70%": 0.8333333333333334,
+     "80%": 1.0
+    },
+    "notes only": {
+     "20%": 0.3333333333333333,
+     "30%": 0.6333333333333333,
+     "40%": 0.7,
+     "50%": 0.8333333333333334,
+     "60%": 0.8333333333333334,
+     "70%": 0.9,
+     "80%": 0.95
+    },
+    "random": {
+     "20%": 0.29033333333333333,
+     "30%": 0.40750000000000003,
+     "40%": 0.5241666666666667,
+     "50%": 0.6213333333333333,
+     "60%": 0.7208333333333333,
+     "70%": 0.8103333333333333,
+     "80%": 0.8933888888888889
+    }
+   },
+   "optimistic": false
+  }
+ ],
+ "topics": [
+  {
+   "rank": 1,
+   "key": "OSI_TCPIP",
+   "name": "OSI vs TCP/IP, layering, encapsulation",
+   "module": 1,
+   "notes": [
+    "M1:5-13"
+   ],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 9,
+   "p": 1.0,
+   "p_history": 0.7659733675112914,
+   "p_notes": 0.7417513878775134,
+   "marks": 88.0
+  },
+  {
+   "rank": 2,
+   "key": "TCP",
+   "name": "TCP: services, header, connection, windows, congestion, timers",
+   "module": 2,
+   "notes": [
+    "M2:24-47"
+   ],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 9,
+   "p": 0.8185046911911429,
+   "p_history": 0.7659733675112914,
+   "p_notes": 0.93,
+   "marks": 72.0
+  },
+  {
+   "rank": 3,
+   "key": "ETHERNET",
+   "name": "Ethernet frame, MAC addresses, standards",
+   "module": 3,
+   "notes": [
+    "M3:36-42"
+   ],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 6,
+   "p": 0.681987930384524,
+   "p_history": 0.7305840608089349,
+   "p_notes": 0.6756140602206746,
+   "marks": 60.0
+  },
+  {
+   "rank": 4,
+   "key": "MEDIA",
+   "name": "Guided and unguided media, optical fibre",
+   "module": 4,
+   "notes": [
+    "M4:50-55"
+   ],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 7,
+   "p": 0.5116224221274828,
+   "p_history": 0.7394850310403611,
+   "p_notes": 0.6382824055287551,
+   "marks": 45.0
+  },
+  {
+   "rank": 5,
+   "key": "LS",
+   "name": "Link-state routing, Dijkstra",
+   "module": 2,
+   "notes": [
+    "M2:79-82"
+   ],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 7,
+   "p": 0.7954167299645949,
+   "p_history": 0.5879198604173252,
+   "p_notes": 0.5521859734417969,
+   "marks": 70.0
+  },
+  {
+   "rank": 6,
+   "key": "MAC",
+   "name": "Random access: ALOHA, CSMA persistence, CSMA/CD, CSMA/CA",
+   "module": 3,
+   "notes": [
+    "M3:18-25"
+   ],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 8,
+   "p": 0.511694042451002,
+   "p_history": 0.7427718454427373,
+   "p_notes": 0.7099558535223811,
+   "marks": 45.0
+  },
+  {
+   "rank": 7,
+   "key": "DNS",
+   "name": "DNS",
+   "module": 1,
+   "notes": [
+    "M1:37-43"
+   ],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 8,
+   "p": 0.44338952490095346,
+   "p_history": 0.6406081355775303,
+   "p_notes": 0.5365915146009637,
+   "marks": 39.0
+  },
+  {
+   "rank": 8,
+   "key": "SNMP",
+   "name": "SNMP, SMI, MIB, BER",
+   "module": 4,
+   "notes": [
+    "M4:3-13"
+   ],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 6,
+   "p": 0.409586140149997,
+   "p_history": 0.5724552200933215,
+   "p_notes": 0.7990421469995524,
+   "marks": 36.0
+  },
+  {
+   "rank": 9,
+   "key": "SUBNET",
+   "name": "Addressing: classful, CIDR, subnetting, special addresses",
+   "module": 2,
+   "notes": [
+    "M2:63-67"
+   ],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 9,
+   "p": 0.7727514734538374,
+   "p_history": 0.7670769770155621,
+   "p_notes": 0.5973902044835528,
+   "marks": 68.0
+  },
+  {
+   "rank": 10,
+   "key": "WWW",
+   "name": "WWW, HTTP (persistent, cookies, proxy)",
+   "module": 1,
+   "notes": [
+    "M1:18-24"
+   ],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 5,
+   "p": 0.432034311282778,
+   "p_history": 0.5906863796546797,
+   "p_notes": 0.5365915146009637,
+   "marks": 38.0
+  },
+  {
+   "rank": 11,
+   "key": "ARP",
+   "name": "Link-layer addressing, ARP",
+   "module": 3,
+   "notes": [
+    "M3:31-35"
+   ],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 6,
+   "p": 0.4205674321273311,
+   "p_history": 0.3900123535309796,
+   "p_notes": 0.42484314926221833,
+   "marks": 37.0
+  },
+  {
+   "rank": 12,
+   "key": "LINE_CODING",
+   "name": "Line coding: NRZ, RZ, Manchester, AMI, 2B1Q",
+   "module": 4,
+   "notes": [
+    "M4:27-30"
+   ],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 6,
+   "p": 0.4093394669466302,
+   "p_history": 0.575703517586195,
+   "p_notes": 0.5521859734417969,
+   "marks": 36.0
+  },
+  {
+   "rank": 13,
+   "key": "DV",
+   "name": "Distance vector, count to infinity, RIP",
+   "module": 2,
+   "notes": [
+    "M2:76-78",
+    "M2:86-87"
+   ],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 7,
+   "p": 0.704447772581717,
+   "p_history": 0.6322862459620084,
+   "p_notes": 0.42484314926221833,
+   "marks": 62.0
+  },
+  {
+   "rank": 14,
+   "key": "FTP",
+   "name": "FTP",
+   "module": 1,
+   "notes": [
+    "M1:25-27"
+   ],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 6,
+   "p": 0.3865785431352581,
+   "p_history": 0.5130943703543412,
+   "p_notes": 0.5016519425159996,
+   "marks": 34.0
+  },
+  {
+   "rank": 15,
+   "key": "CRC",
+   "name": "CRC",
+   "module": 3,
+   "notes": [
+    "M3:9-11"
+   ],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 5,
+   "p": 0.3865785431352581,
+   "p_history": 0.5582531386484577,
+   "p_notes": 0.5016519425159996,
+   "marks": 34.0
+  },
+  {
+   "rank": 16,
+   "key": "PERF",
+   "name": "Delay, BDP, throughput numericals",
+   "module": 4,
+   "notes": [
+    "M4:25-26",
+    "M2:53-54"
+   ],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 7,
+   "p": 0.352563398855753,
+   "p_history": 0.5803832262537736,
+   "p_notes": 0.5521859734417969,
+   "marks": 31.0
+  },
+  {
+   "rank": 17,
+   "key": "ARQ",
+   "name": "Stop-and-Wait, GBN, SR, utilisation",
+   "module": 2,
+   "notes": [
+    "M2:9-19"
+   ],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 7,
+   "p": 0.5117830627135759,
+   "p_history": 0.7395827266622698,
+   "p_notes": 0.7990421469995524,
+   "marks": 45.0
+  },
+  {
+   "rank": 18,
+   "key": "TOPOLOGY",
+   "name": "Physical topologies",
+   "module": 1,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 4,
+   "p": 0.340686386309215,
+   "p_history": 0.15583104556790375,
+   "p_notes": 0.03,
+   "marks": 30.0
+  },
+  {
+   "rank": 19,
+   "key": "HDLC",
+   "name": "HDLC",
+   "module": 3,
+   "notes": [
+    "M3:13-14"
+   ],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 5,
+   "p": 0.3067968450945278,
+   "p_history": 0.3769742289689633,
+   "p_notes": 0.2062302619913721,
+   "marks": 27.0
+  },
+  {
+   "rank": 20,
+   "key": "DUPLEX",
+   "name": "Transmission modes (simplex/duplex, cast)",
+   "module": 4,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 4,
+   "p": 0.23848946374563615,
+   "p_history": 0.22130269448939172,
+   "p_notes": 0.03,
+   "marks": 21.0
+  },
+  {
+   "rank": 21,
+   "key": "QOS",
+   "name": "QoS: scheduling, leaky/token bucket, IntServ, DiffServ",
+   "module": 2,
+   "notes": [
+    "M2:112-119"
+   ],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 7,
+   "p": 0.4888594027152403,
+   "p_history": 0.4095978335318539,
+   "p_notes": 0.5856512193176873,
+   "marks": 43.0
+  },
+  {
+   "rank": 22,
+   "key": "NET_TYPES",
+   "name": "Network types, switching, Internet structure",
+   "module": 1,
+   "notes": [
+    "M1:2-5"
+   ],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 6,
+   "p": 0.32966119357393714,
+   "p_history": 0.3807385294168285,
+   "p_notes": 0.3602656763454241,
+   "marks": 29.0
+  },
+  {
+   "rank": 23,
+   "key": "WLAN",
+   "name": "IEEE 802.11, hidden/exposed station",
+   "module": 3,
+   "notes": [
+    "M3:48-56"
+   ],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 5,
+   "p": 0.2731557324948415,
+   "p_history": 0.32986715927163657,
+   "p_notes": 0.6310734112535905,
+   "marks": 24.0
+  },
+  {
+   "rank": 24,
+   "key": "MUX_SPREAD",
+   "name": "FDM, WDM, TDM, FHSS, DSSS",
+   "module": 4,
+   "notes": [
+    "M4:43-50"
+   ],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 1,
+   "p": 0.0574854977239846,
+   "p_history": 0.6538039828629909,
+   "p_notes": 0.7099558535223811,
+   "marks": 5.0
+  },
+  {
+   "rank": 25,
+   "key": "CONGESTION",
+   "name": "Network-layer performance and congestion control",
+   "module": 2,
+   "notes": [
+    "M2:53-55"
+   ],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 6,
+   "p": 0.48856204626407723,
+   "p_history": 0.3822711144388449,
+   "p_notes": 0.2880742035942851,
+   "marks": 43.0
+  },
+  {
+   "rank": 26,
+   "key": "EMAIL",
+   "name": "Email: SMTP, POP3, IMAP, architecture",
+   "module": 1,
+   "notes": [
+    "M1:28-32",
+    "M1:36"
+   ],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 5,
+   "p": 0.3185837906185004,
+   "p_history": 0.7020979633550544,
+   "p_notes": 0.6382824055287551,
+   "marks": 28.0
+  },
+  {
+   "rank": 27,
+   "key": "FRAMING",
+   "name": "Framing, byte/bit stuffing",
+   "module": 3,
+   "notes": [
+    "M3:3-5"
+   ],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 4,
+   "p": 0.2616711933353283,
+   "p_history": 0.5430967032247653,
+   "p_notes": 0.5016519425159996,
+   "marks": 23.0
+  },
+  {
+   "rank": 28,
+   "key": "PCM",
+   "name": "PCM, sampling, quantisation, delta modulation",
+   "module": 4,
+   "notes": [
+    "M4:33-36"
+   ],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 1,
+   "p": 0.04578085311955123,
+   "p_history": 0.5054342612328441,
+   "p_notes": 0.3602656763454241,
+   "marks": 4.0
+  },
+  {
+   "rank": 29,
+   "key": "OSPF",
+   "name": "OSPF, autonomous systems",
+   "module": 2,
+   "notes": [
+    "M2:85",
+    "M2:88-91"
+   ],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 6,
+   "p": 0.43192264574550654,
+   "p_history": 0.6104293278140464,
+   "p_notes": 0.42484314926221833,
+   "marks": 38.0
+  },
+  {
+   "rank": 30,
+   "key": "ERROR_DET",
+   "name": "Error types, Hamming distance, parity, checksum",
+   "module": 3,
+   "notes": [
+    "M3:6-8",
+    "M3:12"
+   ],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 5,
+   "p": 0.2615299118648845,
+   "p_history": 0.5950185355608227,
+   "p_notes": 0.3602656763454241,
+   "marks": 23.0
+  },
+  {
+   "rank": 31,
+   "key": "MIME",
+   "name": "MIME",
+   "module": 1,
+   "notes": [
+    "M1:33-35"
+   ],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 2,
+   "p": 0.10248478324611242,
+   "p_history": 0.3210579113921205,
+   "p_notes": 0.2880742035942851,
+   "marks": 9.0
+  },
+  {
+   "rank": 32,
+   "key": "SCRAMBLING",
+   "name": "Scrambling: B8ZS, HDB3",
+   "module": 4,
+   "notes": [
+    "M4:32-33"
+   ],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 1,
+   "p": 0.045626931876492846,
+   "p_history": 0.5054342612328441,
+   "p_notes": 0.2062302619913721,
+   "marks": 4.0
+  },
+  {
+   "rank": 33,
+   "key": "DHCP",
+   "name": "DHCP",
+   "module": 2,
+   "notes": [
+    "M2:67-69"
+   ],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 5,
+   "p": 0.3863651237004983,
+   "p_history": 0.3324782775308557,
+   "p_notes": 0.2880742035942851,
+   "marks": 34.0
+  },
+  {
+   "rank": 34,
+   "key": "DEVICES",
+   "name": "Hub, switch, router",
+   "module": 3,
+   "notes": [
+    "M3:45-47"
+   ],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 2,
+   "p": 0.12540862991722307,
+   "p_history": 0.4547986190864155,
+   "p_notes": 0.5016519425159996,
+   "marks": 11.0
+  },
+  {
+   "rank": 35,
+   "key": "P2P",
+   "name": "Client-server vs P2P, Chord, BitTorrent",
+   "module": 1,
+   "notes": [
+    "M1:14-15",
+    "M1:44-49"
+   ],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 1,
+   "p": 0.03477507048763373,
+   "p_history": 0.6538039828629909,
+   "p_notes": 0.7099558535223811,
+   "marks": 3.0
+  },
+  {
+   "rank": 36,
+   "key": "BLOCK_CODING",
+   "name": "Block coding 4B/5B, 8B/10B",
+   "module": 4,
+   "notes": [
+    "M4:31"
+   ],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 1,
+   "p": 0.0341773063917978,
+   "p_history": 0.5054342612328441,
+   "p_notes": 0.1117483653387454,
+   "marks": 3.0
+  },
+  {
+   "rank": 37,
+   "key": "IPV6",
+   "name": "IPv6, transition",
+   "module": 2,
+   "notes": [
+    "M2:104-111"
+   ],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 5,
+   "p": 0.3355640188698719,
+   "p_history": 0.3714691166885307,
+   "p_notes": 0.5856512193176873,
+   "marks": 29.5
+  },
+  {
+   "rank": 38,
+   "key": "MOBILE_IP",
+   "name": "Mobile IP: agents, three phases, inefficiency",
+   "module": 3,
+   "notes": [
+    "M3:62-66"
+   ],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 2,
+   "p": 0.1141490835996622,
+   "p_history": 0.6635532725641644,
+   "p_notes": 0.5973902044835528,
+   "marks": 10.0
+  },
+  {
+   "rank": 39,
+   "key": "DATA_SIGNALS",
+   "name": "Signals, bandwidth, impairments, Nyquist, Shannon",
+   "module": 4,
+   "notes": [
+    "M4:17-25"
+   ],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 0,
+   "p": 0.0006306056586310975,
+   "p_history": 0.2021091286896183,
+   "p_notes": 0.6310734112535905,
+   "marks": 0.0
+  },
+  {
+   "rank": 40,
+   "key": "SOCKETS",
+   "name": "Socket interface, socket addresses",
+   "module": 1,
+   "notes": [
+    "M1:16-17"
+   ],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 0,
+   "p": 0.00020607740379109985,
+   "p_history": 0.2021091286896183,
+   "p_notes": 0.2062302619913721,
+   "marks": 0.0
+  },
+  {
+   "rank": 41,
+   "key": "MCAST",
+   "name": "Multicast routing, IGMP",
+   "module": 2,
+   "notes": [
+    "M2:96-103"
+   ],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 5,
+   "p": 0.2844655575880825,
+   "p_history": 0.3684539399899785,
+   "p_notes": 0.5856512193176873,
+   "marks": 25.0
+  },
+  {
+   "rank": 42,
+   "key": "PPP",
+   "name": "PPP: services, frame, phases, PAP/CHAP",
+   "module": 3,
+   "notes": [
+    "M3:14-17"
+   ],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 1,
+   "p": 0.03442563950137579,
+   "p_history": 0.5054342612328441,
+   "p_notes": 0.3602656763454241,
+   "marks": 3.0
+  },
+  {
+   "rank": 43,
+   "key": "ASN1",
+   "name": "ASN.1",
+   "module": 4,
+   "notes": [
+    "M4:13-17"
+   ],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 0,
+   "p": 0.0005969474179078298,
+   "p_history": 0.4414763900827329,
+   "p_notes": 0.5973902044835528,
+   "marks": 0.0
+  },
+  {
+   "rank": 44,
+   "key": "IPV4_HDR",
+   "name": "IPv4 header, fragmentation",
+   "module": 2,
+   "notes": [
+    "M2:57-62"
+   ],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 4,
+   "p": 0.23909729529127233,
+   "p_history": 0.6914160782966261,
+   "p_notes": 0.6382824055287551,
+   "marks": 21.0
+  },
+  {
+   "rank": 45,
+   "key": "MODULATION",
+   "name": "ASK, FSK, PSK, QAM",
+   "module": 4,
+   "notes": [
+    "M4:37-41"
+   ],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 0,
+   "p": 0.0005969474179078298,
+   "p_history": 0.4414763900827329,
+   "p_notes": 0.5973902044835528,
+   "marks": 0.0
+  },
+  {
+   "rank": 46,
+   "key": "BLUETOOTH",
+   "name": "Bluetooth",
+   "module": 3,
+   "notes": [
+    "M3:57-60"
+   ],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 0,
+   "p": 0.0003599986468494895,
+   "p_history": 0.2021091286896183,
+   "p_notes": 0.3602656763454241,
+   "marks": 0.0
+  },
+  {
+   "rank": 47,
+   "key": "UDP",
+   "name": "UDP, TCP vs UDP",
+   "module": 2,
+   "notes": [
+    "M2:20-23",
+    "M2:47"
+   ],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 6,
+   "p": 0.23905643339959198,
+   "p_history": 0.5718284466798845,
+   "p_notes": 0.5973902044835528,
+   "marks": 21.0
+  },
+  {
+   "rank": 48,
+   "key": "CHANNELIZATION",
+   "name": "FDMA, TDMA, CDMA",
+   "module": 3,
+   "notes": [
+    "M3:28-30"
+   ],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 0,
+   "p": 0.00028786068253350045,
+   "p_history": 0.2021091286896183,
+   "p_notes": 0.2880742035942851,
+   "marks": 0.0
+  },
+  {
+   "rank": 49,
+   "key": "ANALOG_MOD",
+   "name": "AM, FM, PM",
+   "module": 4,
+   "notes": [
+    "M4:41-43"
+   ],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 0,
+   "p": 0.00028786068253350045,
+   "p_history": 0.2021091286896183,
+   "p_notes": 0.2880742035942851,
+   "marks": 0.0
+  },
+  {
+   "rank": 50,
+   "key": "BGP",
+   "name": "BGP, path vector",
+   "module": 2,
+   "notes": [
+    "M2:82-83",
+    "M2:92-96"
+   ],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 5,
+   "p": 0.23899567977379566,
+   "p_history": 0.5678910916495143,
+   "p_notes": 0.5365915146009637,
+   "marks": 21.0
+  },
+  {
+   "rank": 51,
+   "key": "CONTROLLED_ACCESS",
+   "name": "Reservation, polling, token passing",
+   "module": 3,
+   "notes": [
+    "M3:26-27"
+   ],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 0,
+   "p": 0.00020607740379109985,
+   "p_history": 0.2021091286896183,
+   "p_notes": 0.2062302619913721,
+   "marks": 0.0
+  },
+  {
+   "rank": 52,
+   "key": "ICMP",
+   "name": "ICMP",
+   "module": 2,
+   "notes": [
+    "M2:75"
+   ],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 3,
+   "p": 0.1874726902371662,
+   "p_history": 0.26842605779149376,
+   "p_notes": 0.1117483653387454,
+   "marks": 16.5
+  },
+  {
+   "rank": 53,
+   "key": "VLAN",
+   "name": "Virtual LANs",
+   "module": 3,
+   "notes": [
+    "M3:43-44"
+   ],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 0,
+   "p": 0.00020607740379109985,
+   "p_history": 0.2021091286896183,
+   "p_notes": 0.2062302619913721,
+   "marks": 0.0
+  },
+  {
+   "rank": 54,
+   "key": "VC_DATAGRAM",
+   "name": "Network services, datagram vs virtual circuit",
+   "module": 2,
+   "notes": [
+    "M2:48-52"
+   ],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 3,
+   "p": 0.17075273252747153,
+   "p_history": 0.23552035452770378,
+   "p_notes": 0.42484314926221833,
+   "marks": 15.0
+  },
+  {
+   "rank": 55,
+   "key": "WIMAX",
+   "name": "WiMAX",
+   "module": 3,
+   "notes": [
+    "M3:61"
+   ],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 0,
+   "p": 0.00011166553727149617,
+   "p_history": 0.2021091286896183,
+   "p_notes": 0.1117483653387454,
+   "marks": 0.0
+  },
+  {
+   "rank": 56,
+   "key": "PRIMITIVES",
+   "name": "Transport service primitives",
+   "module": 2,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 4,
+   "p": 0.1703581820365835,
+   "p_history": 0.1748876607623288,
+   "p_notes": 0.03,
+   "marks": 15.0
+  },
+  {
+   "rank": 57,
+   "key": "PF_PACKET",
+   "name": "PF_PACKET, SOCK_PACKET, DLPI (hands-on)",
+   "module": 3,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 0,
+   "p": 2.997776395198315e-05,
+   "p_history": 0.2021091286896183,
+   "p_notes": 0.03,
+   "marks": 0.0
+  },
+  {
+   "rank": 58,
+   "key": "FLOODING",
+   "name": "Flooding",
+   "module": 2,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 2,
+   "p": 0.14764775480023265,
+   "p_history": 0.17868143034687,
+   "p_notes": 0.03,
+   "marks": 13.0
+  },
+  {
+   "rank": 59,
+   "key": "ROUTING_CLASS",
+   "name": "Routing algorithm types, DV vs LS vs PV",
+   "module": 2,
+   "notes": [
+    "M2:84"
+   ],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 3,
+   "p": 0.10230858810085042,
+   "p_history": 0.18789824045404563,
+   "p_notes": 0.1117483653387454,
+   "marks": 9.0
+  },
+  {
+   "rank": 60,
+   "key": "OPTIMALITY",
+   "name": "Optimality principle, sink tree",
+   "module": 2,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 3,
+   "p": 0.10222690032753091,
+   "p_history": 0.164798651109118,
+   "p_notes": 0.03,
+   "marks": 9.0
+  },
+  {
+   "rank": 61,
+   "key": "TRANSPORT_SVC",
+   "name": "Transport services: ports, flow/error control, conn-oriented",
+   "module": 2,
+   "notes": [
+    "M2:2-8"
+   ],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 2,
+   "p": 0.0686674755011641,
+   "p_history": 0.22224614698751485,
+   "p_notes": 0.5365915146009637,
+   "marks": 6.0
+  },
+  {
+   "rank": 62,
+   "key": "FORWARDING",
+   "name": "Forwarding, longest prefix, aggregation, MPLS",
+   "module": 2,
+   "notes": [
+    "M2:71-74"
+   ],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 0,
+   "p": 0.0003599986468494895,
+   "p_history": 0.2021091286896183,
+   "p_notes": 0.3602656763454241,
+   "marks": 0.0
+  },
+  {
+   "rank": 63,
+   "key": "NAT",
+   "name": "NAT",
+   "module": 2,
+   "notes": [
+    "M2:70"
+   ],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 0,
+   "p": 0.00011166553727149617,
+   "p_history": 0.2021091286896183,
+   "p_notes": 0.1117483653387454,
+   "marks": 0.0
+  },
+  {
+   "rank": 64,
+   "key": "LINUX_ROUTE",
+   "name": "Linux routing table, ip route (hands-on)",
+   "module": 2,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 0,
+   "p": 2.997776395198315e-05,
+   "p_history": 0.2021091286896183,
+   "p_notes": 0.03,
+   "marks": 0.0
+  }
+ ],
+ "questions": [
+  {
+   "family": 39,
+   "topic": "OSI_TCPIP",
+   "module": 1,
+   "p": 0.20381865610123795,
+   "times": 5,
+   "current_course": false,
+   "sessions": [
+    "Dec 2022",
+    "Jun 2024",
+    "Nov 2024",
+    "Nov 2025",
+    "Jun 2026"
+   ],
+   "latest": "Compare the layers in OSI and TCP/IP reference model with necessary diagrams. Write five differences between OSI and TCP/IP reference model.",
+   "checked": true,
+   "wordings": [
+    "Justify why TCP/IP reference model is called as a protocol stack model. Describe TCP/IP model with suitable diagrams.",
+    "Compare TCP/IP reference model and OSI reference model.",
+    "Compare OSI reference model with TCP/IP architecture.",
+    "Compare TCP/IP reference model with ISO OSI reference model.",
+    "Compare the layers in OSI and TCP/IP reference model with necessary diagrams. Write five differences between OSI and TCP/IP reference model."
+   ]
+  },
+  {
+   "family": 5,
+   "topic": "DV",
+   "module": 2,
+   "p": 0.19359976568044845,
+   "times": 4,
+   "current_course": true,
+   "sessions": [
+    "Dec 2021",
+    "Dec 2022",
+    "Nov 2025",
+    "Nov 2026"
+   ],
+   "latest": "Explain the count-to-infinity problem in the distance-vector routing protocol and provide its solutions.",
+   "checked": true,
+   "wordings": [
+    "Explain the count-to-infinity problem in distance vector routing.",
+    "What is count to infinity problem? Describe two techniques to solve the count to infinity problem in distance vector routing algorithm.",
+    "How to overcome the count-to-infinity problem in distance vector routing?",
+    "Explain the count-to-infinity problem in the distance-vector routing protocol and provide its solutions."
+   ]
+  },
+  {
+   "family": 72,
+   "topic": "LS",
+   "module": 2,
+   "p": 0.17151715636620837,
+   "times": 4,
+   "current_course": false,
+   "sessions": [
+    "Dec 2023",
+    "Jun 2024",
+    "Nov 2024",
+    "May 2025"
+   ],
+   "latest": "Illustrate link state routing with a proper example.",
+   "checked": true,
+   "wordings": [
+    "Explain how routing is performed using link state algorithm. Illustrate with an example.",
+    "Explain link state routing algorithm with an example.",
+    "Illustrate the working of link state routing algorithm.",
+    "Illustrate link state routing with a proper example."
+   ]
+  },
+  {
+   "family": 10,
+   "topic": "OSI_TCPIP",
+   "module": 1,
+   "p": 0.16305492488099038,
+   "times": 4,
+   "current_course": false,
+   "sessions": [
+    "Dec 2021",
+    "Dec 2023",
+    "Jun 2024",
+    "Jun 2026"
+   ],
+   "latest": "With a neat diagram, explain the OSI reference model. Describe the functions of each layer.",
+   "checked": true,
+   "wordings": [
+    "Draw ISO OSI reference model and explain the functionalities of each layer in the model.",
+    "Write the functions of data link and network layer of OSI reference model.",
+    "With neat diagram, explain OSI reference model.",
+    "With a neat diagram, explain the OSI reference model. Describe the functions of each layer."
+   ]
+  },
+  {
+   "family": 80,
+   "topic": "TCP",
+   "module": 2,
+   "p": 0.14048549572306318,
+   "times": 3,
+   "current_course": true,
+   "sessions": [
+    "Dec 2023",
+    "Jun 2026",
+    "Nov 2026"
+   ],
+   "latest": "Explain the three-way handshake in TCP connection establishment with a suitable diagram.",
+   "checked": true,
+   "wordings": [
+    "Three-way handshake procedure is used to establish a connection in TCP rather than two-way handshake. Justify.",
+    "Explain TCP connection management: three-way handshake for connection establishment and the four-segment exchange for connection termination.",
+    "Explain the three-way handshake in TCP connection establishment with a suitable diagram."
+   ]
+  },
+  {
+   "family": 15,
+   "topic": "CRC",
+   "module": 3,
+   "p": 0.12966898692655995,
+   "times": 4,
+   "current_course": false,
+   "sessions": [
+    "Dec 2021",
+    "Dec 2023",
+    "Nov 2025",
+    "Jun 2026"
+   ],
+   "latest": "A bit stream 1101011011 is to be transmitted using CRC with generator polynomial x4+x+1. Show the transmitted bit string.",
+   "checked": true,
+   "wordings": [
+    "A bit stream 10011101 is transmitted using the standard CRC method. The generator polynomial is x3+1. Show the actual bit string transmitted.",
+    "A bit stream 10011101 is transmitted using the CRC method. The generator polynomial is x3+1. Show the actual bit string transmitted.",
+    "A bit stream 1010001101 is transmitted using the standard CRC method. The generator polynomial used is 110101. Show the actual bit string transmitted.",
+    "A bit stream 1101011011 is to be transmitted using CRC with generator polynomial x4+x+1. Show the transmitted bit string."
+   ]
+  },
+  {
+   "family": 47,
+   "topic": "LS",
+   "module": 2,
+   "p": 0.12863786727465626,
+   "times": 3,
+   "current_course": false,
+   "sessions": [
+    "Dec 2022",
+    "Dec 2023",
+    "Jun 2026"
+   ],
+   "latest": "List any six differences between distance vector routing and link state routing.",
+   "checked": true,
+   "wordings": [
+    "Compare the features of link state routing with distance vector routing.",
+    "Explain distance vector routing algorithm with an example.",
+    "List any six differences between distance vector routing and link state routing."
+   ]
+  },
+  {
+   "family": 180,
+   "topic": "OSI_TCPIP",
+   "module": 1,
+   "p": 0.12229119366074279,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "Nov 2026"
+   ],
+   "latest": "With a suitable diagram, explain the different layers of the TCP/IP model and their functions.",
+   "checked": true,
+   "wordings": [
+    "With a suitable diagram, explain the different layers of the TCP/IP model and their functions."
+   ]
+  },
+  {
+   "family": 26,
+   "topic": "TCP",
+   "module": 2,
+   "p": 0.11238839657845054,
+   "times": 4,
+   "current_course": false,
+   "sessions": [
+    "Dec 2021",
+    "Jun 2024",
+    "Nov 2024",
+    "Nov 2025"
+   ],
+   "latest": "What is TCP? Draw and explain TCP segment header. Explain TCP connection establishment process.",
+   "checked": true,
+   "wordings": [
+    "What is TCP? Draw and explain TCP segment header. Explain TCP connection establishment process.",
+    "Explain the working of TCP.",
+    "Explain TCP connection establishment process.",
+    "What is TCP? Draw and explain TCP segment header. Explain TCP connection establishment process."
+   ]
+  },
+  {
+   "family": 32,
+   "topic": "ETHERNET",
+   "module": 3,
+   "p": 0.10484711985809975,
+   "times": 3,
+   "current_course": false,
+   "sessions": [
+    "Dec 2022",
+    "Jun 2024",
+    "May 2025"
+   ],
+   "latest": "Draw and explain Ethernet frame format.",
+   "checked": true,
+   "wordings": [
+    "Show how the data field is managed in the Ethernet frame format.",
+    "Draw the frame format of Ethernet.",
+    "Draw and explain Ethernet frame format."
+   ]
+  },
+  {
+   "family": 174,
+   "topic": "ETHERNET",
+   "module": 3,
+   "p": 0.10484711985809975,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "Nov 2026"
+   ],
+   "latest": "Identify the type (unicast, multicast, broadcast) of the following destination addresses: FF:FF:FF:FF:FF:FF, 47:20:1B:2E:08:EE, 4A:30:10:21:10:1A.",
+   "checked": true,
+   "wordings": [
+    "Identify the type (unicast, multicast, broadcast) of the following destination addresses: FF:FF:FF:FF:FF:FF, 47:20:1B:2E:08:EE, 4A:30:10:21:10:1A."
+   ]
+  },
+  {
+   "family": 186,
+   "topic": "ETHERNET",
+   "module": 3,
+   "p": 0.10484711985809975,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "Nov 2026"
+   ],
+   "latest": "Explain the different fields of Ethernet frames.",
+   "checked": true,
+   "wordings": [
+    "Explain the different fields of Ethernet frames."
+   ]
+  },
+  {
+   "family": 36,
+   "topic": "CONGESTION",
+   "module": 2,
+   "p": 0.1024231471113755,
+   "times": 3,
+   "current_course": false,
+   "sessions": [
+    "Dec 2022",
+    "Dec 2023",
+    "May 2025"
+   ],
+   "latest": "What is meant by congestion control using closed loop solutions? List and explain any two congestion control mechanisms using closed loop approach.",
+   "checked": true,
+   "wordings": [
+    "Differentiate between open loop and closed loop approaches for congestion control. Give one example for each.",
+    "Explain any three closed loop congestion control techniques.",
+    "What is meant by congestion control using closed loop solutions? List and explain any two congestion control mechanisms using closed loop approach."
+   ]
+  },
+  {
+   "family": 183,
+   "topic": "DV",
+   "module": 2,
+   "p": 0.09679988284022423,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "Nov 2026"
+   ],
+   "latest": "Compare the RIP, OSPF, and BGP routing protocols.",
+   "checked": true,
+   "wordings": [
+    "Compare the RIP, OSPF, and BGP routing protocols."
+   ]
+  },
+  {
+   "family": 23,
+   "topic": "ARP",
+   "module": 3,
+   "p": 0.08816861706803099,
+   "times": 3,
+   "current_course": false,
+   "sessions": [
+    "Dec 2021",
+    "Jun 2024",
+    "Jun 2026"
+   ],
+   "latest": "Explain the working of the address resolution protocol (ARP). Describe the ARP request-response cycle, ARP cache, and proxy ARP.",
+   "checked": true,
+   "wordings": [
+    "What is the function of ARP? Explain its working.",
+    "What is the use of ARP? Explain ARP operation and packet format.",
+    "Explain the working of the address resolution protocol (ARP). Describe the ARP request-response cycle, ARP cache, and proxy ARP."
+   ]
+  },
+  {
+   "family": 27,
+   "topic": "SNMP",
+   "module": 4,
+   "p": 0.08586647654715328,
+   "times": 3,
+   "current_course": false,
+   "sessions": [
+    "Dec 2021",
+    "Jun 2024",
+    "Nov 2025"
+   ],
+   "latest": "Explain SNMP basic components and their functions.",
+   "checked": true,
+   "wordings": [
+    "Explain SNMP basic components and their functions. Describe the basic commands used in SNMP.",
+    "Describe the basic commands of SNMP.",
+    "Explain SNMP basic components and their functions."
+   ]
+  },
+  {
+   "family": 69,
+   "topic": "LINE_CODING",
+   "module": 4,
+   "p": 0.08581476347203812,
+   "times": 3,
+   "current_course": false,
+   "sessions": [
+    "Dec 2023",
+    "Nov 2024",
+    "Nov 2025"
+   ],
+   "latest": "Discuss the different signal encoding schemes used in the physical layer. Sketch waveforms for the binary sequence 10100111001 using Manchester and differential Manchester encoding schemes.",
+   "checked": true,
+   "wordings": [
+    "Differentiate between Manchester encoding and differential Manchester encoding with suitable example.",
+    "Draw the binary encoding, Manchester encoding, and differential Manchester encoding of the following bit pattern: 0001110101.",
+    "Discuss the different signal encoding schemes used in the physical layer. Sketch waveforms for the binary sequence 10100111001 using Manchester and differential Manchester encoding schemes."
+   ]
+  },
+  {
+   "family": 94,
+   "topic": "LS",
+   "module": 2,
+   "p": 0.08575857818310419,
+   "times": 2,
+   "current_course": false,
+   "sessions": [
+    "Jun 2024",
+    "Nov 2024"
+   ],
+   "latest": "Compute shortest path from node A to node H using shortest path routing. Illustrate the steps involved.",
+   "checked": true,
+   "wordings": [
+    "Explain how shortest path routing is performed. Illustrate with an example.",
+    "Compute shortest path from node A to node H using shortest path routing. Illustrate the steps involved."
+   ]
+  },
+  {
+   "family": 173,
+   "topic": "SUBNET",
+   "module": 2,
+   "p": 0.08526378955648202,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "Nov 2026"
+   ],
+   "latest": "An organization is granted the block 130.56.0.0/16. The administrator wants to create 1024 subnets. a) Find the number of addresses in each subnet. b) Find the subnet prefix.",
+   "checked": true,
+   "wordings": [
+    "An organization is granted the block 130.56.0.0/16. The administrator wants to create 1024 subnets. a) Find the number of addresses in each subnet. b) Find the subnet prefix."
+   ]
+  },
+  {
+   "family": 184,
+   "topic": "SUBNET",
+   "module": 2,
+   "p": 0.08526378955648202,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "Nov 2026"
+   ],
+   "latest": "Consider the following IP addresses in CIDR notation: 172.16.5.100/20. Determine the network address and the number of usable host addresses available in the network.",
+   "checked": true,
+   "wordings": [
+    "Consider the following IP addresses in CIDR notation: 172.16.5.100/20. Determine the network address and the number of usable host addresses available in the network."
+   ]
+  },
+  {
+   "family": 8,
+   "topic": "TCP",
+   "module": 2,
+   "p": 0.08429129743383791,
+   "times": 3,
+   "current_course": false,
+   "sessions": [
+    "Dec 2021",
+    "Jun 2024",
+    "Jun 2026"
+   ],
+   "latest": "Write any eight differences between UDP and TCP header format.",
+   "checked": true,
+   "wordings": [
+    "What is UDP? Draw and explain UDP header format.",
+    "Differentiate between TCP and UDP header format.",
+    "Write any eight differences between UDP and TCP header format."
+   ]
+  },
+  {
+   "family": 172,
+   "topic": "TCP",
+   "module": 2,
+   "p": 0.08429129743383791,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "Nov 2026"
+   ],
+   "latest": "Explain any three services provided by TCP.",
+   "checked": true,
+   "wordings": [
+    "Explain any three services provided by TCP."
+   ]
+  },
+  {
+   "family": 22,
+   "topic": "IPV4_HDR",
+   "module": 2,
+   "p": 0.08354141040635654,
+   "times": 3,
+   "current_course": true,
+   "sessions": [
+    "Dec 2021",
+    "Nov 2025",
+    "Nov 2026"
+   ],
+   "latest": "Draw the header of IPv4 and explain any three fields.",
+   "checked": true,
+   "wordings": [
+    "Draw and explain the header format of IPv4 packets.",
+    "Draw and explain the header format of IPv4 packets.",
+    "Draw the header of IPv4 and explain any three fields."
+   ]
+  },
+  {
+   "family": 149,
+   "topic": "MEDIA",
+   "module": 4,
+   "p": 0.0817200544725816,
+   "times": 2,
+   "current_course": true,
+   "sessions": [
+    "Nov 2025",
+    "Nov 2026"
+   ],
+   "latest": "Explain the different unguided transmission media.",
+   "checked": true,
+   "wordings": [
+    "Discuss about guided and unguided media with appropriate diagram.",
+    "Explain the different unguided transmission media."
+   ]
+  },
+  {
+   "family": 45,
+   "topic": "HDLC",
+   "module": 3,
+   "p": 0.07718102207580303,
+   "times": 3,
+   "current_course": false,
+   "sessions": [
+    "Dec 2022",
+    "Nov 2024",
+    "Nov 2025"
+   ],
+   "latest": "Explain the working of HDLC protocol. Draw HDLC frame format and the different types of HDLC control frames.",
+   "checked": true,
+   "wordings": [
+    "Discuss about the frame formats of HDLC protocol.",
+    "Explain the working of HDLC protocol. Draw HDLC frame format and the different types of HDLC control frames.",
+    "Explain the working of HDLC protocol. Draw HDLC frame format and the different types of HDLC control frames."
+   ]
+  },
+  {
+   "family": 182,
+   "topic": "ARQ",
+   "module": 2,
+   "p": 0.07152749901096454,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "Nov 2026"
+   ],
+   "latest": "In a Stop-and-Wait protocol, a communication link has a bandwidth of 1 Mbps, and the round-trip propagation delay is 20 milliseconds. Calculate the bandwidth-delay product. If each data packet is 1,000 bits long, calculate the link utilization percentage using the Stop-and-Wait protocol. Calculate the link utilization percentage if a sliding-window protocol allows the sender to transmit up to 15 packets before waiting for acknowledgements.",
+   "checked": true,
+   "wordings": [
+    "In a Stop-and-Wait protocol, a communication link has a bandwidth of 1 Mbps, and the round-trip propagation delay is 20 milliseconds. Calculate the bandwidth-delay product. If each data packet is 1,000 bits long, calculate the link utilization percentage using the Stop-and-Wait protocol. Calculate the link utilization percentage if a sliding-window protocol allows the sender to transmit up to 15 packets before waiting for acknowledgements."
+   ]
+  },
+  {
+   "family": 11,
+   "topic": "PRIMITIVES",
+   "module": 2,
+   "p": 0.0714284757638671,
+   "times": 4,
+   "current_course": false,
+   "sessions": [
+    "Dec 2021",
+    "Dec 2023",
+    "May 2025",
+    "Jun 2026"
+   ],
+   "latest": "What are the primitives used for a simple transport service (connection oriented)?",
+   "checked": true,
+   "wordings": [
+    "List and explain the service primitives required to implement a connection-oriented service.",
+    "List the transport service primitives.",
+    "Identify the service primitives of transport layer.",
+    "What are the primitives used for a simple transport service (connection oriented)?"
+   ]
+  },
+  {
+   "family": 83,
+   "topic": "ETHERNET",
+   "module": 3,
+   "p": 0.06989807990539984,
+   "times": 2,
+   "current_course": false,
+   "sessions": [
+    "Jun 2024",
+    "May 2025"
+   ],
+   "latest": "Compare fast ethernet and gigabit ethernet.",
+   "checked": true,
+   "wordings": [
+    "List the features of fast ethernet.",
+    "Compare fast ethernet and gigabit ethernet."
+   ]
+  },
+  {
+   "family": 170,
+   "topic": "WWW",
+   "module": 1,
+   "p": 0.06916449813272879,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "Nov 2026"
+   ],
+   "latest": "Explain the persistence and non-persistence connection in HTTP. Consider a webpage has 1 HTML file and 11 images in it. How many TCP connections are required if it uses persistence and non-persistence connection.",
+   "checked": true,
+   "wordings": [
+    "Explain the persistence and non-persistence connection in HTTP. Consider a webpage has 1 HTML file and 11 images in it. How many TCP connections are required if it uses persistence and non-persistence connection."
+   ]
+  },
+  {
+   "family": 179,
+   "topic": "WWW",
+   "module": 1,
+   "p": 0.06916449813272879,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "Nov 2026"
+   ],
+   "latest": "In HTTP, draw and explain the scenario illustrating how an online shopping portal can benefit from the use of cookies.",
+   "checked": true,
+   "wordings": [
+    "In HTTP, draw and explain the scenario illustrating how an online shopping portal can benefit from the use of cookies."
+   ]
+  },
+  {
+   "family": 187,
+   "topic": "MAC",
+   "module": 3,
+   "p": 0.06704536632902552,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "Nov 2026"
+   ],
+   "latest": "Explain and compare different persistence methods used in CSMA with suitable diagrams.",
+   "checked": true,
+   "wordings": [
+    "Explain and compare different persistence methods used in CSMA with suitable diagrams."
+   ]
+  },
+  {
+   "family": 77,
+   "topic": "DHCP",
+   "module": 2,
+   "p": 0.06479870011366556,
+   "times": 2,
+   "current_course": false,
+   "sessions": [
+    "Dec 2023",
+    "Jun 2024"
+   ],
+   "latest": "Draw and explain BOOTP message format.",
+   "checked": true,
+   "wordings": [
+    "Draw and explain BOOTP message format.",
+    "Draw and explain BOOTP message format."
+   ]
+  },
+  {
+   "family": 18,
+   "topic": "DV",
+   "module": 2,
+   "p": 0.06453325522681616,
+   "times": 2,
+   "current_course": false,
+   "sessions": [
+    "Dec 2021",
+    "Jun 2026"
+   ],
+   "latest": "Distance vector routing is used and the following vectors have just come in to router F: from B (5,0,8,12,6,2); from D (16,12,6,0,9,10); from E (7,6,3,9,0,4). The new measured delays from F to B, D and E are 9, 6 and 4. What is F's new routing table? Give the outgoing line and expected delay.",
+   "checked": true,
+   "wordings": [
+    "Distance vector routing is used and the following vectors have just come in to router C: from B (5,0,8,12,6,2); from D (16,12,6,0,9,10); from E (7,6,3,9,0,4). The measured delays to B, D and E are 6, 3 and 5. What is C's new routing table? Give the outgoing line and expected delay.",
+    "Distance vector routing is used and the following vectors have just come in to router F: from B (5,0,8,12,6,2); from D (16,12,6,0,9,10); from E (7,6,3,9,0,4). The new measured delays from F to B, D and E are 9, 6 and 4. What is F's new routing table? Give the outgoing line and expected delay."
+   ]
+  },
+  {
+   "family": 76,
+   "topic": "DV",
+   "module": 2,
+   "p": 0.06453325522681616,
+   "times": 2,
+   "current_course": false,
+   "sessions": [
+    "Dec 2023",
+    "Nov 2024"
+   ],
+   "latest": "How does BGP solve the count to infinity problem?",
+   "checked": true,
+   "wordings": [
+    "Describe the features of BGP. How does BGP avoid count to infinity problem?",
+    "How does BGP solve the count to infinity problem?"
+   ]
+  },
+  {
+   "family": 93,
+   "topic": "FLOODING",
+   "module": 2,
+   "p": 0.06190635488862554,
+   "times": 2,
+   "current_course": false,
+   "sessions": [
+    "Jun 2024",
+    "May 2025"
+   ],
+   "latest": "What is flooding? Write any 3 applications of flooding.",
+   "checked": true,
+   "wordings": [
+    "What is flooding? Describe any two situations where flooding is advantageous.",
+    "What is flooding? Write any 3 applications of flooding."
+   ]
+  },
+  {
+   "family": 176,
+   "topic": "MEDIA",
+   "module": 4,
+   "p": 0.0612900408544362,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "Nov 2026"
+   ],
+   "latest": "Explain the working principle of a fiber-optic cable with a suitable diagram.",
+   "checked": true,
+   "wordings": [
+    "Explain the working principle of a fiber-optic cable with a suitable diagram."
+   ]
+  },
+  {
+   "family": 49,
+   "topic": "QOS",
+   "module": 2,
+   "p": 0.058563134586440316,
+   "times": 2,
+   "current_course": false,
+   "sessions": [
+    "Dec 2022",
+    "Nov 2025"
+   ],
+   "latest": "Identify and describe the scheduling techniques to improve the quality of service (QoS).",
+   "checked": true,
+   "wordings": [
+    "Identify and describe the scheduling techniques to improve the quality of service (QoS).",
+    "Identify and describe the scheduling techniques to improve the quality of service (QoS)."
+   ]
+  },
+  {
+   "family": 63,
+   "topic": "QOS",
+   "module": 2,
+   "p": 0.058563134586440316,
+   "times": 2,
+   "current_course": false,
+   "sessions": [
+    "Dec 2023",
+    "Jun 2024"
+   ],
+   "latest": "Explain the techniques for achieving good quality of service.",
+   "checked": true,
+   "wordings": [
+    "Describe any two techniques for achieving good quality of service.",
+    "Explain the techniques for achieving good quality of service."
+   ]
+  },
+  {
+   "family": 56,
+   "topic": "EMAIL",
+   "module": 1,
+   "p": 0.05724733523613143,
+   "times": 3,
+   "current_course": false,
+   "sessions": [
+    "Dec 2022",
+    "Dec 2023",
+    "Nov 2025"
+   ],
+   "latest": "Summarize the architecture of electronic mail system with neat diagram.",
+   "checked": true,
+   "wordings": [
+    "Summarize the architecture of electronic mail system with neat diagram.",
+    "Describe the working of electronic mail system.",
+    "Summarize the architecture of electronic mail system with neat diagram."
+   ]
+  },
+  {
+   "family": 171,
+   "topic": "EMAIL",
+   "module": 1,
+   "p": 0.05724733523613143,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "Nov 2026"
+   ],
+   "latest": "Differentiate between the email protocols SMTP and POP3.",
+   "checked": true,
+   "wordings": [
+    "Differentiate between the email protocols SMTP and POP3."
+   ]
+  },
+  {
+   "family": 6,
+   "topic": "SUBNET",
+   "module": 2,
+   "p": 0.056842526370988015,
+   "times": 2,
+   "current_course": false,
+   "sessions": [
+    "Dec 2021",
+    "Jun 2024"
+   ],
+   "latest": "A network on the Internet has a subnet mask of 255.255.240.0. What is the maximum number of hosts it can handle?",
+   "checked": true,
+   "wordings": [
+    "A network on the Internet has a subnet mask of 255.255.240.0. What is the maximum number of hosts it can handle?",
+    "A network on the Internet has a subnet mask of 255.255.240.0. What is the maximum number of hosts it can handle?"
+   ]
+  },
+  {
+   "family": 153,
+   "topic": "SUBNET",
+   "module": 2,
+   "p": 0.056842526370988015,
+   "times": 2,
+   "current_course": false,
+   "sessions": [
+    "Nov 2025",
+    "Jun 2026"
+   ],
+   "latest": "A company has been assigned the address block 192.168.10.0/24. It needs to create three subnets for different departments: subnet A 90 addresses, subnet B 30 addresses, subnet C 10 addresses. Find the number of addresses allocated, subnet mask and address range for each subnet. How many addresses are left unassigned?",
+   "checked": true,
+   "wordings": [
+    "A company has been assigned the address block 192.168.50.0/24. It needs to create four subnets for different departments with the following requirements: subnet A 100 hosts, subnet B 50 hosts, subnet C 25 hosts, subnet D 10 hosts. Find the subnet ID, subnet mask, and address range for each subnet.",
+    "A company has been assigned the address block 192.168.10.0/24. It needs to create three subnets for different departments: subnet A 90 addresses, subnet B 30 addresses, subnet C 10 addresses. Find the number of addresses allocated, subnet mask and address range for each subnet. How many addresses are left unassigned?"
+   ]
+  },
+  {
+   "family": 75,
+   "topic": "IPV6",
+   "module": 2,
+   "p": 0.05627866205786421,
+   "times": 2,
+   "current_course": false,
+   "sessions": [
+    "Dec 2023",
+    "Jun 2026"
+   ],
+   "latest": "Draw the IPv6 header format and what is the meaning of each field in the IPv6 header.",
+   "checked": true,
+   "wordings": [
+    "Draw the IPv6 header. Explain the significance of each field.",
+    "Draw the IPv6 header format and what is the meaning of each field in the IPv6 header."
+   ]
+  },
+  {
+   "family": 66,
+   "topic": "DNS",
+   "module": 1,
+   "p": 0.0557718523784303,
+   "times": 3,
+   "current_course": false,
+   "sessions": [
+    "Dec 2023",
+    "Jun 2024",
+    "Jun 2026"
+   ],
+   "latest": "Distinguish between iterative and recursive query resolution with suitable diagrams.",
+   "checked": true,
+   "wordings": [
+    "How recursive query resolution is performed in DNS?",
+    "How is iterative query resolution performed in DNS?",
+    "Distinguish between iterative and recursive query resolution with suitable diagrams."
+   ]
+  },
+  {
+   "family": 178,
+   "topic": "DNS",
+   "module": 1,
+   "p": 0.0557718523784303,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "Nov 2026"
+   ],
+   "latest": "A student in a college computer lab accesses a website by entering its domain name in a web browser. Explain how the domain name is resolved into an IP address using iterative DNS resolution. Draw suitable diagrams to illustrate the method.",
+   "checked": true,
+   "wordings": [
+    "A student in a college computer lab accesses a website by entering its domain name in a web browser. Explain how the domain name is resolved into an IP address using iterative DNS resolution. Draw suitable diagrams to illustrate the method."
+   ]
+  },
+  {
+   "family": 29,
+   "topic": "FTP",
+   "module": 1,
+   "p": 0.054028744552733314,
+   "times": 2,
+   "current_course": false,
+   "sessions": [
+    "Dec 2021",
+    "Nov 2024"
+   ],
+   "latest": "How does FTP work? Explain the FTP commands and replies.",
+   "checked": true,
+   "wordings": [
+    "What is FTP? Explain its working in detail with the commands involved.",
+    "How does FTP work? Explain the FTP commands and replies."
+   ]
+  },
+  {
+   "family": 78,
+   "topic": "FTP",
+   "module": 1,
+   "p": 0.054028744552733314,
+   "times": 2,
+   "current_course": false,
+   "sessions": [
+    "Dec 2023",
+    "May 2025"
+   ],
+   "latest": "Illustrate any three commands of file transfer protocol (FTP).",
+   "checked": true,
+   "wordings": [
+    "How does FTP handle file transfer operation?",
+    "Illustrate any three commands of file transfer protocol (FTP)."
+   ]
+  },
+  {
+   "family": 13,
+   "topic": "DUPLEX",
+   "module": 4,
+   "p": 0.04999741919479592,
+   "times": 2,
+   "current_course": false,
+   "sessions": [
+    "Dec 2021",
+    "Jun 2024"
+   ],
+   "latest": "Define simplex, half-duplex, full-duplex transmission modes. Give one example for each.",
+   "checked": true,
+   "wordings": [
+    "Differentiate between simplex, half duplex and full duplex mode of communication with diagrams. Give one example for each.",
+    "Define simplex, half-duplex, full-duplex transmission modes. Give one example for each."
+   ]
+  },
+  {
+   "family": 126,
+   "topic": "DUPLEX",
+   "module": 4,
+   "p": 0.04999741919479592,
+   "times": 2,
+   "current_course": false,
+   "sessions": [
+    "May 2025",
+    "Nov 2025"
+   ],
+   "latest": "With appropriate example and diagram explain different modes of communication.",
+   "checked": true,
+   "wordings": [
+    "Write short notes on different modes of communication with proper examples.",
+    "With appropriate example and diagram explain different modes of communication."
+   ]
+  },
+  {
+   "family": 185,
+   "topic": "ERROR_DET",
+   "module": 3,
+   "p": 0.049344899297058896,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "Nov 2026"
+   ],
+   "latest": "Consider a binary code that consists of only four valid codewords: 00000, 01011, 10101, 11110. Let the minimum Hamming distance of the code be p, and the maximum number of erroneous bits that can be corrected by the code be q. Calculate the values of p and q.",
+   "checked": true,
+   "wordings": [
+    "Consider a binary code that consists of only four valid codewords: 00000, 01011, 10101, 11110. Let the minimum Hamming distance of the code be p, and the maximum number of erroneous bits that can be corrected by the code be q. Calculate the values of p and q."
+   ]
+  },
+  {
+   "family": 48,
+   "topic": "VC_DATAGRAM",
+   "module": 2,
+   "p": 0.04772926967226979,
+   "times": 2,
+   "current_course": false,
+   "sessions": [
+    "Dec 2022",
+    "Nov 2024"
+   ],
+   "latest": "Compare virtual circuit and datagram subnets.",
+   "checked": true,
+   "wordings": [
+    "Differentiate between the implementation of datagram subnet and virtual circuit subnet.",
+    "Compare virtual circuit and datagram subnets."
+   ]
+  },
+  {
+   "family": 21,
+   "topic": "MCAST",
+   "module": 2,
+   "p": 0.0477087532701468,
+   "times": 2,
+   "current_course": false,
+   "sessions": [
+    "Dec 2021",
+    "Nov 2025"
+   ],
+   "latest": "Explain the steps involved in multicast routing.",
+   "checked": true,
+   "wordings": [
+    "Explain the steps involved in multicast routing.",
+    "Explain the steps involved in multicast routing."
+   ]
+  },
+  {
+   "family": 14,
+   "topic": "ARQ",
+   "module": 2,
+   "p": 0.047684999340643026,
+   "times": 2,
+   "current_course": false,
+   "sessions": [
+    "Dec 2021",
+    "Jun 2026"
+   ],
+   "latest": "Explain the go-back-N and selective repeat sliding window protocols with timing diagrams.",
+   "checked": true,
+   "wordings": [
+    "Explain the concept of sliding window protocols. Differentiate between the working of one-bit sliding window, selective repeat and go-back-N bidirectional protocols.",
+    "Explain the go-back-N and selective repeat sliding window protocols with timing diagrams."
+   ]
+  },
+  {
+   "family": 44,
+   "topic": "ARQ",
+   "module": 2,
+   "p": 0.047684999340643026,
+   "times": 2,
+   "current_course": false,
+   "sessions": [
+    "Dec 2022",
+    "Nov 2024"
+   ],
+   "latest": "Explain the working of go-back-N protocol.",
+   "checked": true,
+   "wordings": [
+    "Compare go back N protocol with selective repeat protocol using required diagrams.",
+    "Explain the working of go-back-N protocol."
+   ]
+  },
+  {
+   "family": 116,
+   "topic": "WWW",
+   "module": 1,
+   "p": 0.0461096654218192,
+   "times": 2,
+   "current_course": false,
+   "sessions": [
+    "Nov 2024",
+    "May 2025"
+   ],
+   "latest": "List out any three features of World Wide Web.",
+   "checked": true,
+   "wordings": [
+    "Explain the architecture of World Wide Web.",
+    "List out any three features of World Wide Web."
+   ]
+  },
+  {
+   "family": 118,
+   "topic": "NET_TYPES",
+   "module": 1,
+   "p": 0.04607389813232224,
+   "times": 2,
+   "current_course": false,
+   "sessions": [
+    "May 2025",
+    "Jun 2026"
+   ],
+   "latest": "List any six uses of computer networks.",
+   "checked": true,
+   "wordings": [
+    "Describe any three applications of computer networks.",
+    "List any six uses of computer networks."
+   ]
+  },
+  {
+   "family": 17,
+   "topic": "WLAN",
+   "module": 3,
+   "p": 0.04581194136969423,
+   "times": 2,
+   "current_course": false,
+   "sessions": [
+    "Dec 2021",
+    "Dec 2023"
+   ],
+   "latest": "Draw and explain the frame format of IEEE 802.11.",
+   "checked": true,
+   "wordings": [
+    "Draw and explain IEEE 802.11 wireless LAN frame structure.",
+    "Draw and explain the frame format of IEEE 802.11."
+   ]
+  },
+  {
+   "family": 109,
+   "topic": "WLAN",
+   "module": 3,
+   "p": 0.04581194136969423,
+   "times": 2,
+   "current_course": false,
+   "sessions": [
+    "Nov 2024",
+    "Nov 2025"
+   ],
+   "latest": "Explain the purpose and working of CSMA/CA in wireless LAN.",
+   "checked": true,
+   "wordings": [
+    "Explain the purpose and working of CSMA/CA in wireless LAN.",
+    "Explain the purpose and working of CSMA/CA in wireless LAN."
+   ]
+  },
+  {
+   "family": 52,
+   "topic": "OSPF",
+   "module": 2,
+   "p": 0.04527457364342069,
+   "times": 2,
+   "current_course": false,
+   "sessions": [
+    "Dec 2022",
+    "Jun 2026"
+   ],
+   "latest": "Explain the OSPF routing protocol. How does OSPF handle large networks using areas? List any three message types in OSPF.",
+   "checked": true,
+   "wordings": [
+    "Describe how does OSPF perform routing in larger networks? Also explain the different types of OSPF messages.",
+    "Explain the OSPF routing protocol. How does OSPF handle large networks using areas? List any three message types in OSPF."
+   ]
+  },
+  {
+   "family": 152,
+   "topic": "LS",
+   "module": 2,
+   "p": 0.04287928909155209,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Nov 2025"
+   ],
+   "latest": "Give detailed description about link state routing algorithm with appropriate diagram.",
+   "checked": true,
+   "wordings": [
+    "Give detailed description about link state routing algorithm with appropriate diagram."
+   ]
+  },
+  {
+   "family": 4,
+   "topic": "OPTIMALITY",
+   "module": 2,
+   "p": 0.042862113138142394,
+   "times": 3,
+   "current_course": false,
+   "sessions": [
+    "Dec 2021",
+    "Dec 2022",
+    "Jun 2026"
+   ],
+   "latest": "State the optimality principle and explain the concept of a sink tree in routing.",
+   "checked": true,
+   "wordings": [
+    "State optimality principle. What is a sink tree?",
+    "Illustrate the optimality principle in routing.",
+    "State the optimality principle and explain the concept of a sink tree in routing."
+   ]
+  },
+  {
+   "family": 42,
+   "topic": "MEDIA",
+   "module": 4,
+   "p": 0.0408600272362908,
+   "times": 2,
+   "current_course": false,
+   "sessions": [
+    "Dec 2022",
+    "Jun 2026"
+   ],
+   "latest": "What is the structure of optical fiber and draw the structure of optical fiber. List the advantages (any four) and disadvantages (any two) of optical fiber cable.",
+   "checked": true,
+   "wordings": [
+    "Illustrate the construction of optical fiber and justify how this reduces the interference. Draw the structure of optical fiber.",
+    "What is the structure of optical fiber and draw the structure of optical fiber. List the advantages (any four) and disadvantages (any two) of optical fiber cable."
+   ]
+  },
+  {
+   "family": 30,
+   "topic": "OSI_TCPIP",
+   "module": 1,
+   "p": 0.040763731220247595,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Dec 2022"
+   ],
+   "latest": "Illustrate layering principle with necessary diagrams.",
+   "checked": true,
+   "wordings": [
+    "Illustrate layering principle with necessary diagrams."
+   ]
+  },
+  {
+   "family": 98,
+   "topic": "OSI_TCPIP",
+   "module": 1,
+   "p": 0.040763731220247595,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Nov 2024"
+   ],
+   "latest": "Differentiate between the three concepts layers, protocols and interfaces in network architecture. Draw a diagram showing the relationship between the three.",
+   "checked": true,
+   "wordings": [
+    "Differentiate between the three concepts layers, protocols and interfaces in network architecture. Draw a diagram showing the relationship between the three."
+   ]
+  },
+  {
+   "family": 119,
+   "topic": "OSI_TCPIP",
+   "module": 1,
+   "p": 0.040763731220247595,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "May 2025"
+   ],
+   "latest": "Mention the relationship of services to protocols with suitable diagram.",
+   "checked": true,
+   "wordings": [
+    "Mention the relationship of services to protocols with suitable diagram."
+   ]
+  },
+  {
+   "family": 124,
+   "topic": "OSI_TCPIP",
+   "module": 1,
+   "p": 0.040763731220247595,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "May 2025"
+   ],
+   "latest": "Discuss the design issues of layered architecture.",
+   "checked": true,
+   "wordings": [
+    "Discuss the design issues of layered architecture."
+   ]
+  },
+  {
+   "family": 188,
+   "topic": "MOBILE_IP",
+   "module": 3,
+   "p": 0.03589567119946956,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "Nov 2026"
+   ],
+   "latest": "Explain, with a proper diagram, the three phases of Mobile IP.",
+   "checked": true,
+   "wordings": [
+    "Explain, with a proper diagram, the three phases of Mobile IP."
+   ]
+  },
+  {
+   "family": 41,
+   "topic": "TOPOLOGY",
+   "module": 1,
+   "p": 0.035711095582044716,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Dec 2022"
+   ],
+   "latest": "Compare the types of networks formed based on topology. Discuss the advantages and disadvantages of each type.",
+   "checked": true,
+   "wordings": [
+    "Compare the types of networks formed based on topology. Discuss the advantages and disadvantages of each type."
+   ]
+  },
+  {
+   "family": 67,
+   "topic": "TOPOLOGY",
+   "module": 1,
+   "p": 0.035711095582044716,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Dec 2023"
+   ],
+   "latest": "Explain the various physical topologies with neat sketches.",
+   "checked": true,
+   "wordings": [
+    "Explain the various physical topologies with neat sketches."
+   ]
+  },
+  {
+   "family": 106,
+   "topic": "TOPOLOGY",
+   "module": 1,
+   "p": 0.035711095582044716,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Nov 2024"
+   ],
+   "latest": "Draw different possible physical topologies in networks and compare their merits and demerits.",
+   "checked": true,
+   "wordings": [
+    "Draw different possible physical topologies in networks and compare their merits and demerits."
+   ]
+  },
+  {
+   "family": 148,
+   "topic": "TOPOLOGY",
+   "module": 1,
+   "p": 0.035711095582044716,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Nov 2025"
+   ],
+   "latest": "Write short notes on following topologies: mesh topology, bus topology.",
+   "checked": true,
+   "wordings": [
+    "Write short notes on following topologies: mesh topology, bus topology."
+   ]
+  },
+  {
+   "family": 43,
+   "topic": "ETHERNET",
+   "module": 3,
+   "p": 0.03494903995269992,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Dec 2022"
+   ],
+   "latest": "Summarize about the high-speed LANs specified in IEEE standard.",
+   "checked": true,
+   "wordings": [
+    "Summarize about the high-speed LANs specified in IEEE standard."
+   ]
+  },
+  {
+   "family": 91,
+   "topic": "ETHERNET",
+   "module": 3,
+   "p": 0.03494903995269992,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jun 2024"
+   ],
+   "latest": "Compare 10Base2, 10Base5, 10Base-T and 10Base-F ethernet cabling.",
+   "checked": true,
+   "wordings": [
+    "Compare 10Base2, 10Base5, 10Base-T and 10Base-F ethernet cabling."
+   ]
+  },
+  {
+   "family": 108,
+   "topic": "ETHERNET",
+   "module": 3,
+   "p": 0.03494903995269992,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Nov 2024"
+   ],
+   "latest": "Describe IEEE 802.3 Ethernet's cabling and frame format.",
+   "checked": true,
+   "wordings": [
+    "Describe IEEE 802.3 Ethernet's cabling and frame format."
+   ]
+  },
+  {
+   "family": 165,
+   "topic": "ETHERNET",
+   "module": 3,
+   "p": 0.03494903995269992,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jun 2026"
+   ],
+   "latest": "Draw and explain IEEE 802.3 MAC frame structure. Also mention the minimum and maximum frame length.",
+   "checked": true,
+   "wordings": [
+    "Draw and explain IEEE 802.3 MAC frame structure. Also mention the minimum and maximum frame length."
+   ]
+  },
+  {
+   "family": 20,
+   "topic": "CONGESTION",
+   "module": 2,
+   "p": 0.034141049037125164,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Dec 2021"
+   ],
+   "latest": "What is meant by congestion in networks? How does it affect network performance? Describe any five congestion control techniques for datagram networks.",
+   "checked": true,
+   "wordings": [
+    "What is meant by congestion in networks? How does it affect network performance? Describe any five congestion control techniques for datagram networks."
+   ]
+  },
+  {
+   "family": 54,
+   "topic": "CONGESTION",
+   "module": 2,
+   "p": 0.034141049037125164,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Dec 2022"
+   ],
+   "latest": "Describe the TCP congestion control approaches with necessary diagrams.",
+   "checked": true,
+   "wordings": [
+    "Describe the TCP congestion control approaches with necessary diagrams."
+   ]
+  },
+  {
+   "family": 73,
+   "topic": "CONGESTION",
+   "module": 2,
+   "p": 0.034141049037125164,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Dec 2023"
+   ],
+   "latest": "Write notes on load shedding.",
+   "checked": true,
+   "wordings": [
+    "Write notes on load shedding."
+   ]
+  },
+  {
+   "family": 85,
+   "topic": "CONGESTION",
+   "module": 2,
+   "p": 0.034141049037125164,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jun 2024"
+   ],
+   "latest": "Describe any two congestion control methods in virtual circuit subnets.",
+   "checked": true,
+   "wordings": [
+    "Describe any two congestion control methods in virtual circuit subnets."
+   ]
+  },
+  {
+   "family": 167,
+   "topic": "CONGESTION",
+   "module": 2,
+   "p": 0.034141049037125164,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jun 2026"
+   ],
+   "latest": "What is the use of hop-by-hop choke packets? What are the different ways to implement hop-by-hop choke packets?",
+   "checked": true,
+   "wordings": [
+    "What is the use of hop-by-hop choke packets? What are the different ways to implement hop-by-hop choke packets?"
+   ]
+  },
+  {
+   "family": 92,
+   "topic": "CRC",
+   "module": 3,
+   "p": 0.03241724673163999,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jun 2024"
+   ],
+   "latest": "Generate the CRC code for the data word of 110010101. The divisor is 10101.",
+   "checked": true,
+   "wordings": [
+    "Generate the CRC code for the data word of 110010101. The divisor is 10101."
+   ]
+  },
+  {
+   "family": 112,
+   "topic": "DHCP",
+   "module": 2,
+   "p": 0.03239935005683278,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Nov 2024"
+   ],
+   "latest": "What is DHCP? Explain its working by detailing the DHCP messages exchanged.",
+   "checked": true,
+   "wordings": [
+    "What is DHCP? Explain its working by detailing the DHCP messages exchanged."
+   ]
+  },
+  {
+   "family": 135,
+   "topic": "DHCP",
+   "module": 2,
+   "p": 0.03239935005683278,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "May 2025"
+   ],
+   "latest": "Criticize on DHCP protocol and its message format. Compare it with the bootstrap protocol.",
+   "checked": true,
+   "wordings": [
+    "Criticize on DHCP protocol and its message format. Compare it with the bootstrap protocol."
+   ]
+  },
+  {
+   "family": 155,
+   "topic": "DHCP",
+   "module": 2,
+   "p": 0.03239935005683278,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Nov 2025"
+   ],
+   "latest": "Illustrate the working of dynamic host configuration protocol (DHCP) with the sequence of message exchange between client and server.",
+   "checked": true,
+   "wordings": [
+    "Illustrate the working of dynamic host configuration protocol (DHCP) with the sequence of message exchange between client and server."
+   ]
+  },
+  {
+   "family": 151,
+   "topic": "DV",
+   "module": 2,
+   "p": 0.03226662761340808,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Nov 2025"
+   ],
+   "latest": "Use DVR algorithm and find out the distance vectors of the nodes A, B, C, D after second iteration.",
+   "checked": true,
+   "wordings": [
+    "Use DVR algorithm and find out the distance vectors of the nodes A, B, C, D after second iteration."
+   ]
+  },
+  {
+   "family": 132,
+   "topic": "FLOODING",
+   "module": 2,
+   "p": 0.03095317744431277,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "May 2025"
+   ],
+   "latest": "Determine the solutions for the duplicate packets produced during flooding.",
+   "checked": true,
+   "wordings": [
+    "Determine the solutions for the duplicate packets produced during flooding."
+   ]
+  },
+  {
+   "family": 7,
+   "topic": "ARP",
+   "module": 3,
+   "p": 0.029389539022676995,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Dec 2021"
+   ],
+   "latest": "What is the function of RARP?",
+   "checked": true,
+   "wordings": [
+    "What is the function of RARP?"
+   ]
+  },
+  {
+   "family": 53,
+   "topic": "ARP",
+   "module": 3,
+   "p": 0.029389539022676995,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Dec 2022"
+   ],
+   "latest": "Explain the purposes of using ARP and RARP in the network layer. Also describe the working of each.",
+   "checked": true,
+   "wordings": [
+    "Explain the purposes of using ARP and RARP in the network layer. Also describe the working of each."
+   ]
+  },
+  {
+   "family": 123,
+   "topic": "ARP",
+   "module": 3,
+   "p": 0.029389539022676995,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "May 2025"
+   ],
+   "latest": "Name one protocol used to translate logical address to physical address. Explain its working.",
+   "checked": true,
+   "wordings": [
+    "Name one protocol used to translate logical address to physical address. Explain its working."
+   ]
+  },
+  {
+   "family": 144,
+   "topic": "ARP",
+   "module": 3,
+   "p": 0.029389539022676995,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Nov 2025"
+   ],
+   "latest": "Discuss the functionalities of ARP and RARP protocols.",
+   "checked": true,
+   "wordings": [
+    "Discuss the functionalities of ARP and RARP protocols."
+   ]
+  },
+  {
+   "family": 102,
+   "topic": "QOS",
+   "module": 2,
+   "p": 0.029281567293220158,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Nov 2024"
+   ],
+   "latest": "How do leaky bucket algorithm ensure QoS in computer networks?",
+   "checked": true,
+   "wordings": [
+    "How do leaky bucket algorithm ensure QoS in computer networks?"
+   ]
+  },
+  {
+   "family": 110,
+   "topic": "QOS",
+   "module": 2,
+   "p": 0.029281567293220158,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Nov 2024"
+   ],
+   "latest": "What are the primary QoS parameters required for a flow in a computer network? Explain each of them. Explain any two techniques for providing good QoS.",
+   "checked": true,
+   "wordings": [
+    "What are the primary QoS parameters required for a flow in a computer network? Explain each of them. Explain any two techniques for providing good QoS."
+   ]
+  },
+  {
+   "family": 131,
+   "topic": "QOS",
+   "module": 2,
+   "p": 0.029281567293220158,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "May 2025"
+   ],
+   "latest": "How does the leaky bucket algorithm help to achieve good QoS requirements? Describe how it is implemented.",
+   "checked": true,
+   "wordings": [
+    "How does the leaky bucket algorithm help to achieve good QoS requirements? Describe how it is implemented."
+   ]
+  },
+  {
+   "family": 168,
+   "topic": "QOS",
+   "module": 2,
+   "p": 0.029281567293220158,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jun 2026"
+   ],
+   "latest": "What is leaky bucket and token bucket algorithms with suitable diagram. How does each regulate traffic entering a network?",
+   "checked": true,
+   "wordings": [
+    "What is leaky bucket and token bucket algorithms with suitable diagram. How does each regulate traffic entering a network?"
+   ]
+  },
+  {
+   "family": 79,
+   "topic": "SNMP",
+   "module": 4,
+   "p": 0.028622158849051095,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Dec 2023"
+   ],
+   "latest": "What is the significance of SNMP? Describe its components.",
+   "checked": true,
+   "wordings": [
+    "What is the significance of SNMP? Describe its components."
+   ]
+  },
+  {
+   "family": 138,
+   "topic": "SNMP",
+   "module": 4,
+   "p": 0.028622158849051095,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "May 2025"
+   ],
+   "latest": "Describe the functional areas of network management system.",
+   "checked": true,
+   "wordings": [
+    "Describe the functional areas of network management system."
+   ]
+  },
+  {
+   "family": 169,
+   "topic": "SNMP",
+   "module": 4,
+   "p": 0.028622158849051095,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jun 2026"
+   ],
+   "latest": "What is role of SNMP, SMI and MIB?",
+   "checked": true,
+   "wordings": [
+    "What is role of SNMP, SMI and MIB?"
+   ]
+  },
+  {
+   "family": 81,
+   "topic": "LINE_CODING",
+   "module": 4,
+   "p": 0.02860492115734604,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jun 2024"
+   ],
+   "latest": "Encode the bit pattern 01001100011 using differential Manchester encoding technique.",
+   "checked": true,
+   "wordings": [
+    "Encode the bit pattern 01001100011 using differential Manchester encoding technique."
+   ]
+  },
+  {
+   "family": 127,
+   "topic": "LINE_CODING",
+   "module": 4,
+   "p": 0.02860492115734604,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "May 2025"
+   ],
+   "latest": "Name two line coding schemes which provide self-synchronization. Justify your answer. Draw the patterns for the following data 10101111, 11110000, 00010110 for those line coding schemes.",
+   "checked": true,
+   "wordings": [
+    "Name two line coding schemes which provide self-synchronization. Justify your answer. Draw the patterns for the following data 10101111, 11110000, 00010110 for those line coding schemes."
+   ]
+  },
+  {
+   "family": 157,
+   "topic": "LINE_CODING",
+   "module": 4,
+   "p": 0.02860492115734604,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jun 2026"
+   ],
+   "latest": "Draw the waveform for the bit sequence 10001110 using differential Manchester encoding.",
+   "checked": true,
+   "wordings": [
+    "Draw the waveform for the bit sequence 10001110 using differential Manchester encoding."
+   ]
+  },
+  {
+   "family": 50,
+   "topic": "SUBNET",
+   "module": 2,
+   "p": 0.028421263185494008,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Dec 2022"
+   ],
+   "latest": "Illustrate the sub-netting concept. A company is granted the site address 181.56.0.0 (class B). The company needs 1000 subnets. Find the number of subnets possible and hosts which can be connected in each subnet.",
+   "checked": true,
+   "wordings": [
+    "Illustrate the sub-netting concept. A company is granted the site address 181.56.0.0 (class B). The company needs 1000 subnets. Find the number of subnets possible and hosts which can be connected in each subnet."
+   ]
+  },
+  {
+   "family": 65,
+   "topic": "SUBNET",
+   "module": 2,
+   "p": 0.028421263185494008,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Dec 2023"
+   ],
+   "latest": "List the IP address ranges and subnet masks of class A, class B and class C.",
+   "checked": true,
+   "wordings": [
+    "List the IP address ranges and subnet masks of class A, class B and class C."
+   ]
+  },
+  {
+   "family": 74,
+   "topic": "SUBNET",
+   "module": 2,
+   "p": 0.028421263185494008,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Dec 2023"
+   ],
+   "latest": "Illustrate subnetting with an example.",
+   "checked": true,
+   "wordings": [
+    "Illustrate subnetting with an example."
+   ]
+  },
+  {
+   "family": 86,
+   "topic": "SUBNET",
+   "module": 2,
+   "p": 0.028421263185494008,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jun 2024"
+   ],
+   "latest": "Explain the importance of classless inter domain routing.",
+   "checked": true,
+   "wordings": [
+    "Explain the importance of classless inter domain routing."
+   ]
+  },
+  {
+   "family": 103,
+   "topic": "SUBNET",
+   "module": 2,
+   "p": 0.028421263185494008,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Nov 2024"
+   ],
+   "latest": "Find the class of the following IP addresses given in binary.",
+   "checked": true,
+   "wordings": [
+    "Find the class of the following IP addresses given in binary."
+   ]
+  },
+  {
+   "family": 122,
+   "topic": "SUBNET",
+   "module": 2,
+   "p": 0.028421263185494008,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "May 2025"
+   ],
+   "latest": "Identify the range of private addresses used in classful addressing.",
+   "checked": true,
+   "wordings": [
+    "Identify the range of private addresses used in classful addressing."
+   ]
+  },
+  {
+   "family": 136,
+   "topic": "SUBNET",
+   "module": 2,
+   "p": 0.028421263185494008,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "May 2025"
+   ],
+   "latest": "Illustrate on CIDR addressing. An organization is granted with the site address as 201.70.64.0 (class C). The company needs six subnets. Design the subnets.",
+   "checked": true,
+   "wordings": [
+    "Illustrate on CIDR addressing. An organization is granted with the site address as 201.70.64.0 (class C). The company needs six subnets. Design the subnets."
+   ]
+  },
+  {
+   "family": 145,
+   "topic": "SUBNET",
+   "module": 2,
+   "p": 0.028421263185494008,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Nov 2025"
+   ],
+   "latest": "In the IPv4 addressing format, find out the number of networks allowed under class C address. Justify your answer.",
+   "checked": true,
+   "wordings": [
+    "In the IPv4 addressing format, find out the number of networks allowed under class C address. Justify your answer."
+   ]
+  },
+  {
+   "family": 162,
+   "topic": "SUBNET",
+   "module": 2,
+   "p": 0.028421263185494008,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jun 2026"
+   ],
+   "latest": "A host is configured with IP address 172.16.45.200 and subnet mask 255.255.224.0. Determine the network address and the number of usable hosts.",
+   "checked": true,
+   "wordings": [
+    "A host is configured with IP address 172.16.45.200 and subnet mask 255.255.224.0. Determine the network address and the number of usable hosts."
+   ]
+  },
+  {
+   "family": 87,
+   "topic": "IPV6",
+   "module": 2,
+   "p": 0.028139331028932103,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jun 2024"
+   ],
+   "latest": "Explain the features of ICMPv6.",
+   "checked": true,
+   "wordings": [
+    "Explain the features of ICMPv6."
+   ]
+  },
+  {
+   "family": 114,
+   "topic": "IPV6",
+   "module": 2,
+   "p": 0.028139331028932103,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Nov 2024"
+   ],
+   "latest": "Explain the extension headers in IPv6.",
+   "checked": true,
+   "wordings": [
+    "Explain the extension headers in IPv6."
+   ]
+  },
+  {
+   "family": 134,
+   "topic": "IPV6",
+   "module": 2,
+   "p": 0.028139331028932103,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "May 2025"
+   ],
+   "latest": "Analyze the features of IPv6 addressing compared with IPv4 addressing.",
+   "checked": true,
+   "wordings": [
+    "Analyze the features of IPv6 addressing compared with IPv4 addressing."
+   ]
+  },
+  {
+   "family": 161,
+   "topic": "IPV6",
+   "module": 2,
+   "p": 0.028139331028932103,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jun 2026"
+   ],
+   "latest": "List any three differences between IPv4 and IPv6.",
+   "checked": true,
+   "wordings": [
+    "List any three differences between IPv4 and IPv6."
+   ]
+  },
+  {
+   "family": 115,
+   "topic": "TCP",
+   "module": 2,
+   "p": 0.028097099144612635,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Nov 2024"
+   ],
+   "latest": "Draw and explain the fields in TCP segment header.",
+   "checked": true,
+   "wordings": [
+    "Draw and explain the fields in TCP segment header."
+   ]
+  },
+  {
+   "family": 137,
+   "topic": "TCP",
+   "module": 2,
+   "p": 0.028097099144612635,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "May 2025"
+   ],
+   "latest": "Compare the transport layer protocols TCP and UDP.",
+   "checked": true,
+   "wordings": [
+    "Compare the transport layer protocols TCP and UDP."
+   ]
+  },
+  {
+   "family": 146,
+   "topic": "TCP",
+   "module": 2,
+   "p": 0.028097099144612635,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Nov 2025"
+   ],
+   "latest": "Compare the UDP and TCP protocols in terms of reliability, connection type, and suitable application scenarios.",
+   "checked": true,
+   "wordings": [
+    "Compare the UDP and TCP protocols in terms of reliability, connection type, and suitable application scenarios."
+   ]
+  },
+  {
+   "family": 2,
+   "topic": "FRAMING",
+   "module": 3,
+   "p": 0.027428642211092827,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Dec 2021"
+   ],
+   "latest": "A bit string 0111101111101111110 needs to be transmitted at the data link layer. If the flag used is 01111110, what is the string actually transmitted after bit stuffing?",
+   "checked": true,
+   "wordings": [
+    "A bit string 0111101111101111110 needs to be transmitted at the data link layer. If the flag used is 01111110, what is the string actually transmitted after bit stuffing?"
+   ]
+  },
+  {
+   "family": 70,
+   "topic": "FRAMING",
+   "module": 3,
+   "p": 0.027428642211092827,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Dec 2023"
+   ],
+   "latest": "Explain the various framing methods used in data link layer.",
+   "checked": true,
+   "wordings": [
+    "Explain the various framing methods used in data link layer."
+   ]
+  },
+  {
+   "family": 100,
+   "topic": "FRAMING",
+   "module": 3,
+   "p": 0.027428642211092827,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Nov 2024"
+   ],
+   "latest": "The following character encoding is used in a data link protocol: A 01000111, B 11100011, FLAG 01111110, ESC 11100000. Show the bit sequence transmitted for the four-character frame A B ESC FLAG when flag bytes with byte stuffing is used.",
+   "checked": true,
+   "wordings": [
+    "The following character encoding is used in a data link protocol: A 01000111, B 11100011, FLAG 01111110, ESC 11100000. Show the bit sequence transmitted for the four-character frame A B ESC FLAG when flag bytes with byte stuffing is used."
+   ]
+  },
+  {
+   "family": 166,
+   "topic": "FRAMING",
+   "module": 3,
+   "p": 0.027428642211092827,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jun 2026"
+   ],
+   "latest": "List different techniques for framing. Explain any two techniques with example.",
+   "checked": true,
+   "wordings": [
+    "List different techniques for framing. Explain any two techniques with example."
+   ]
+  },
+  {
+   "family": 38,
+   "topic": "FTP",
+   "module": 1,
+   "p": 0.027014372276366657,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Dec 2022"
+   ],
+   "latest": "Describe the ports used by the FTP with suitable diagram.",
+   "checked": true,
+   "wordings": [
+    "Describe the ports used by the FTP with suitable diagram."
+   ]
+  },
+  {
+   "family": 96,
+   "topic": "FTP",
+   "module": 1,
+   "p": 0.027014372276366657,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jun 2024"
+   ],
+   "latest": "Give the significance of FTP.",
+   "checked": true,
+   "wordings": [
+    "Give the significance of FTP."
+   ]
+  },
+  {
+   "family": 16,
+   "topic": "DEVICES",
+   "module": 3,
+   "p": 0.026290921796460937,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Dec 2021"
+   ],
+   "latest": "Which are the devices operating in datalink layer and physical layer? Explain the function of each of them.",
+   "checked": true,
+   "wordings": [
+    "Which are the devices operating in datalink layer and physical layer? Explain the function of each of them."
+   ]
+  },
+  {
+   "family": 33,
+   "topic": "DEVICES",
+   "module": 3,
+   "p": 0.026290921796460937,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Dec 2022"
+   ],
+   "latest": "Differentiate between bridges and switches.",
+   "checked": true,
+   "wordings": [
+    "Differentiate between bridges and switches."
+   ]
+  },
+  {
+   "family": 111,
+   "topic": "ICMP",
+   "module": 2,
+   "p": 0.026201438934735696,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Nov 2024"
+   ],
+   "latest": "What is the function of ICMP protocol? Explain the principal ICMP message types.",
+   "checked": true,
+   "wordings": [
+    "What is the function of ICMP protocol? Explain the principal ICMP message types."
+   ]
+  },
+  {
+   "family": 133,
+   "topic": "ICMP",
+   "module": 2,
+   "p": 0.026201438934735696,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "May 2025"
+   ],
+   "latest": "Write down the purpose of using ICMP in network layer. What are the message types generated by ICMP? Identify different situations where destination unreachable control messages are generated.",
+   "checked": true,
+   "wordings": [
+    "Write down the purpose of using ICMP in network layer. What are the message types generated by ICMP? Identify different situations where destination unreachable control messages are generated."
+   ]
+  },
+  {
+   "family": 120,
+   "topic": "HDLC",
+   "module": 3,
+   "p": 0.025727007358601006,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "May 2025"
+   ],
+   "latest": "Differentiate asynchronous response mode and asynchronous balanced mode of operation in HDLC.",
+   "checked": true,
+   "wordings": [
+    "Differentiate asynchronous response mode and asynchronous balanced mode of operation in HDLC."
+   ]
+  },
+  {
+   "family": 159,
+   "topic": "HDLC",
+   "module": 3,
+   "p": 0.025727007358601006,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jun 2026"
+   ],
+   "latest": "Draw the frame structure of HDLC and what is the purpose of each field.",
+   "checked": true,
+   "wordings": [
+    "Draw the frame structure of HDLC and what is the purpose of each field."
+   ]
+  },
+  {
+   "family": 143,
+   "topic": "DUPLEX",
+   "module": 4,
+   "p": 0.02499870959739796,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Nov 2025"
+   ],
+   "latest": "Differentiate between unicast, broadcast, and multicast transmission modes with suitable examples.",
+   "checked": true,
+   "wordings": [
+    "Differentiate between unicast, broadcast, and multicast transmission modes with suitable examples."
+   ]
+  },
+  {
+   "family": 189,
+   "topic": "MUX_SPREAD",
+   "module": 4,
+   "p": 0.024102754748050247,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "Nov 2026"
+   ],
+   "latest": "A communication channel with a frequency range from 800 MHz to 810 MHz is used to multiplex five input signals using Frequency Division Multiplexing (FDM). A guard band of 100 kHz is required between adjacent signals. Assume that the remaining bandwidth is divided equally among the five signals. Find the total bandwidth, the bandwidth occupied by the guard bands, the usable bandwidth, the bandwidth allocated to each input signal and the frequency range allocated to each input signal.",
+   "checked": true,
+   "wordings": [
+    "A communication channel with a frequency range from 800 MHz to 810 MHz is used to multiplex five input signals using Frequency Division Multiplexing (FDM). A guard band of 100 kHz is required between adjacent signals. Assume that the remaining bandwidth is divided equally among the five signals. Find the total bandwidth, the bandwidth occupied by the guard bands, the usable bandwidth, the bandwidth allocated to each input signal and the frequency range allocated to each input signal."
+   ]
+  },
+  {
+   "family": 62,
+   "topic": "VC_DATAGRAM",
+   "module": 2,
+   "p": 0.023864634836134897,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Dec 2023"
+   ],
+   "latest": "Distinguish between routing and forwarding.",
+   "checked": true,
+   "wordings": [
+    "Distinguish between routing and forwarding."
+   ]
+  },
+  {
+   "family": 25,
+   "topic": "MCAST",
+   "module": 2,
+   "p": 0.0238543766350734,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Dec 2021"
+   ],
+   "latest": "What is internet multicasting? What is IGMP? Explain any three IGMP messages.",
+   "checked": true,
+   "wordings": [
+    "What is internet multicasting? What is IGMP? Explain any three IGMP messages."
+   ]
+  },
+  {
+   "family": 34,
+   "topic": "MCAST",
+   "module": 2,
+   "p": 0.0238543766350734,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Dec 2022"
+   ],
+   "latest": "Identify two methods by which multicast routing is handled by network layer.",
+   "checked": true,
+   "wordings": [
+    "Identify two methods by which multicast routing is handled by network layer."
+   ]
+  },
+  {
+   "family": 64,
+   "topic": "MCAST",
+   "module": 2,
+   "p": 0.0238543766350734,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Dec 2023"
+   ],
+   "latest": "Write notes on internet multicasting.",
+   "checked": true,
+   "wordings": [
+    "Write notes on internet multicasting."
+   ]
+  },
+  {
+   "family": 160,
+   "topic": "MCAST",
+   "module": 2,
+   "p": 0.0238543766350734,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jun 2026"
+   ],
+   "latest": "Define source-based tree multicast routing and core-based tree multicast routing approaches.",
+   "checked": true,
+   "wordings": [
+    "Define source-based tree multicast routing and core-based tree multicast routing approaches."
+   ]
+  },
+  {
+   "family": 128,
+   "topic": "ARQ",
+   "module": 2,
+   "p": 0.023842499670321513,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "May 2025"
+   ],
+   "latest": "Describe 1-bit sliding window protocol with proper diagrams.",
+   "checked": true,
+   "wordings": [
+    "Describe 1-bit sliding window protocol with proper diagrams."
+   ]
+  },
+  {
+   "family": 150,
+   "topic": "ARQ",
+   "module": 2,
+   "p": 0.023842499670321513,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Nov 2025"
+   ],
+   "latest": "Illustrate the operation of a go-back-N ARQ protocol with a suitable timing diagram showing data frames, acknowledgments, and retransmissions.",
+   "checked": true,
+   "wordings": [
+    "Illustrate the operation of a go-back-N ARQ protocol with a suitable timing diagram showing data frames, acknowledgments, and retransmissions."
+   ]
+  },
+  {
+   "family": 97,
+   "topic": "WWW",
+   "module": 1,
+   "p": 0.0230548327109096,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jun 2024"
+   ],
+   "latest": "With a neat diagram, explain the working of WWW.",
+   "checked": true,
+   "wordings": [
+    "With a neat diagram, explain the working of WWW."
+   ]
+  },
+  {
+   "family": 104,
+   "topic": "WWW",
+   "module": 1,
+   "p": 0.0230548327109096,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Nov 2024"
+   ],
+   "latest": "What is a URL? Write a URL and explain its constituent parts.",
+   "checked": true,
+   "wordings": [
+    "What is a URL? Write a URL and explain its constituent parts."
+   ]
+  },
+  {
+   "family": 156,
+   "topic": "WWW",
+   "module": 1,
+   "p": 0.0230548327109096,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Nov 2025"
+   ],
+   "latest": "Explain the purpose and functions of any four application layer protocols.",
+   "checked": true,
+   "wordings": [
+    "Explain the purpose and functions of any four application layer protocols."
+   ]
+  },
+  {
+   "family": 0,
+   "topic": "NET_TYPES",
+   "module": 1,
+   "p": 0.02303694906616112,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Dec 2021"
+   ],
+   "latest": "What are the different types of transmission technology widely used in computer networks? Explain.",
+   "checked": true,
+   "wordings": [
+    "What are the different types of transmission technology widely used in computer networks? Explain."
+   ]
+  },
+  {
+   "family": 40,
+   "topic": "NET_TYPES",
+   "module": 1,
+   "p": 0.02303694906616112,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Dec 2022"
+   ],
+   "latest": "Compare LAN, MAN, WAN.",
+   "checked": true,
+   "wordings": [
+    "Compare LAN, MAN, WAN."
+   ]
+  },
+  {
+   "family": 68,
+   "topic": "NET_TYPES",
+   "module": 1,
+   "p": 0.02303694906616112,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Dec 2023"
+   ],
+   "latest": "How computer networks are categorized based on scale? Explain the features of each network.",
+   "checked": true,
+   "wordings": [
+    "How computer networks are categorized based on scale? Explain the features of each network."
+   ]
+  },
+  {
+   "family": 105,
+   "topic": "NET_TYPES",
+   "module": 1,
+   "p": 0.02303694906616112,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Nov 2024"
+   ],
+   "latest": "Describe the classification of networks based on scale.",
+   "checked": true,
+   "wordings": [
+    "Describe the classification of networks based on scale."
+   ]
+  },
+  {
+   "family": 130,
+   "topic": "WLAN",
+   "module": 3,
+   "p": 0.022905970684847114,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "May 2025"
+   ],
+   "latest": "How are the hidden station problem and exposed station problem in wireless LANs solved?",
+   "checked": true,
+   "wordings": [
+    "How are the hidden station problem and exposed station problem in wireless LANs solved?"
+   ]
+  },
+  {
+   "family": 95,
+   "topic": "OSPF",
+   "module": 2,
+   "p": 0.022637286821710345,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jun 2024"
+   ],
+   "latest": "Explain OSPF routing algorithm.",
+   "checked": true,
+   "wordings": [
+    "Explain OSPF routing algorithm."
+   ]
+  },
+  {
+   "family": 113,
+   "topic": "OSPF",
+   "module": 2,
+   "p": 0.022637286821710345,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Nov 2024"
+   ],
+   "latest": "What is an autonomous system? What is meant by an interior gateway protocol? Explain the working of OSPF protocol.",
+   "checked": true,
+   "wordings": [
+    "What is an autonomous system? What is meant by an interior gateway protocol? Explain the working of OSPF protocol."
+   ]
+  },
+  {
+   "family": 154,
+   "topic": "OSPF",
+   "module": 2,
+   "p": 0.022637286821710345,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Nov 2025"
+   ],
+   "latest": "How does OSPF ensure efficient and reliable routing in large-scale networks compared to distance vector routing protocols?",
+   "checked": true,
+   "wordings": [
+    "How does OSPF ensure efficient and reliable routing in large-scale networks compared to distance vector routing protocols?"
+   ]
+  },
+  {
+   "family": 3,
+   "topic": "MAC",
+   "module": 3,
+   "p": 0.02234845544300851,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Dec 2021"
+   ],
+   "latest": "What is binary exponential backoff algorithm? Explain its working.",
+   "checked": true,
+   "wordings": [
+    "What is binary exponential backoff algorithm? Explain its working."
+   ]
+  },
+  {
+   "family": 46,
+   "topic": "MAC",
+   "module": 3,
+   "p": 0.02234845544300851,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Dec 2022"
+   ],
+   "latest": "Write short notes on any two carrier sense multiple access protocols used in IEEE standards.",
+   "checked": true,
+   "wordings": [
+    "Write short notes on any two carrier sense multiple access protocols used in IEEE standards."
+   ]
+  },
+  {
+   "family": 60,
+   "topic": "MAC",
+   "module": 3,
+   "p": 0.02234845544300851,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Dec 2023"
+   ],
+   "latest": "Differentiate between 1-persistent and p-persistent CSMA.",
+   "checked": true,
+   "wordings": [
+    "Differentiate between 1-persistent and p-persistent CSMA."
+   ]
+  },
+  {
+   "family": 82,
+   "topic": "MAC",
+   "module": 3,
+   "p": 0.02234845544300851,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jun 2024"
+   ],
+   "latest": "Differentiate between pure Aloha and slotted Aloha.",
+   "checked": true,
+   "wordings": [
+    "Differentiate between pure Aloha and slotted Aloha."
+   ]
+  },
+  {
+   "family": 107,
+   "topic": "MAC",
+   "module": 3,
+   "p": 0.02234845544300851,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Nov 2024"
+   ],
+   "latest": "What is the function of MAC sublayer of data link layer? Explain the working principles of different CSMA protocols for wired network.",
+   "checked": true,
+   "wordings": [
+    "What is the function of MAC sublayer of data link layer? Explain the working principles of different CSMA protocols for wired network."
+   ]
+  },
+  {
+   "family": 129,
+   "topic": "MAC",
+   "module": 3,
+   "p": 0.02234845544300851,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "May 2025"
+   ],
+   "latest": "Differentiate between contention based protocols and collision free protocols for medium access. Explain two protocols from each type.",
+   "checked": true,
+   "wordings": [
+    "Differentiate between contention based protocols and collision free protocols for medium access. Explain two protocols from each type."
+   ]
+  },
+  {
+   "family": 142,
+   "topic": "MAC",
+   "module": 3,
+   "p": 0.02234845544300851,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Nov 2025"
+   ],
+   "latest": "Explain the function of the medium access control sublayer and how it regulates access to a shared transmission medium.",
+   "checked": true,
+   "wordings": [
+    "Explain the function of the medium access control sublayer and how it regulates access to a shared transmission medium."
+   ]
+  },
+  {
+   "family": 117,
+   "topic": "MIME",
+   "module": 1,
+   "p": 0.021485119671822137,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Nov 2024"
+   ],
+   "latest": "What is the purpose of MIME? Explain its header fields.",
+   "checked": true,
+   "wordings": [
+    "What is the purpose of MIME? Explain its header fields."
+   ]
+  },
+  {
+   "family": 163,
+   "topic": "MIME",
+   "module": 1,
+   "p": 0.021485119671822137,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jun 2026"
+   ],
+   "latest": "What is the full form of MIME? What is the role of MIME?",
+   "checked": true,
+   "wordings": [
+    "What is the full form of MIME? What is the role of MIME?"
+   ]
+  },
+  {
+   "family": 1,
+   "topic": "PERF",
+   "module": 4,
+   "p": 0.021117746393710328,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Dec 2021"
+   ],
+   "latest": "What is the transmission time of a packet sent by a station if the length of the packet is 1 million bytes and the bandwidth of the channel is 200 Kbps?",
+   "checked": true,
+   "wordings": [
+    "What is the transmission time of a packet sent by a station if the length of the packet is 1 million bytes and the bandwidth of the channel is 200 Kbps?"
+   ]
+  },
+  {
+   "family": 31,
+   "topic": "PERF",
+   "module": 4,
+   "p": 0.021117746393710328,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Dec 2022"
+   ],
+   "latest": "What is the propagation delay if distance between two points is 12,000 km? Assume propagation speed to be 2.4x10^8 m/s in cable.",
+   "checked": true,
+   "wordings": [
+    "What is the propagation delay if distance between two points is 12,000 km? Assume propagation speed to be 2.4x10^8 m/s in cable."
+   ]
+  },
+  {
+   "family": 59,
+   "topic": "PERF",
+   "module": 4,
+   "p": 0.021117746393710328,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Dec 2023"
+   ],
+   "latest": "Define bandwidth-delay product with example.",
+   "checked": true,
+   "wordings": [
+    "Define bandwidth-delay product with example."
+   ]
+  },
+  {
+   "family": 88,
+   "topic": "PERF",
+   "module": 4,
+   "p": 0.021117746393710328,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jun 2024"
+   ],
+   "latest": "Explain the various performance indicators used in communication.",
+   "checked": true,
+   "wordings": [
+    "Explain the various performance indicators used in communication."
+   ]
+  },
+  {
+   "family": 99,
+   "topic": "PERF",
+   "module": 4,
+   "p": 0.021117746393710328,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Nov 2024"
+   ],
+   "latest": "How many bits can fit on a link with a 4 ms delay if the bandwidth of the link is 1 Mbps, 10 Mbps, 100 Mbps?",
+   "checked": true,
+   "wordings": [
+    "How many bits can fit on a link with a 4 ms delay if the bandwidth of the link is 1 Mbps, 10 Mbps, 100 Mbps?"
+   ]
+  },
+  {
+   "family": 140,
+   "topic": "PERF",
+   "module": 4,
+   "p": 0.021117746393710328,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Nov 2025"
+   ],
+   "latest": "A communication link has a bandwidth of 20 Mbps and transmits an average of 25,000 frames per minute, each carrying 10,000 bits of data. Find the throughput and efficiency of the network.",
+   "checked": true,
+   "wordings": [
+    "A communication link has a bandwidth of 20 Mbps and transmits an average of 25,000 frames per minute, each carrying 10,000 bits of data. Find the throughput and efficiency of the network."
+   ]
+  },
+  {
+   "family": 164,
+   "topic": "PERF",
+   "module": 4,
+   "p": 0.021117746393710328,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jun 2026"
+   ],
+   "latest": "What are the propagation time and the transmission time for a 10MB message if bandwidth of the network is 2Mbps? Assume that the distance between the sender and the receiver is 100000 km and that light travels at 2x10^8 m/s. Calculate the bandwidth-delay product.",
+   "checked": true,
+   "wordings": [
+    "What are the propagation time and the transmission time for a 10MB message if bandwidth of the network is 2Mbps? Assume that the distance between the sender and the receiver is 100000 km and that light travels at 2x10^8 m/s. Calculate the bandwidth-delay product."
+   ]
+  },
+  {
+   "family": 12,
+   "topic": "MEDIA",
+   "module": 4,
+   "p": 0.0204300136181454,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Dec 2021"
+   ],
+   "latest": "List the different guided media for communication. Explain the cable type, connectors, and applications of each of them.",
+   "checked": true,
+   "wordings": [
+    "List the different guided media for communication. Explain the cable type, connectors, and applications of each of them."
+   ]
+  },
+  {
+   "family": 89,
+   "topic": "MEDIA",
+   "module": 4,
+   "p": 0.0204300136181454,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jun 2024"
+   ],
+   "latest": "How does the construction of optical fibre help in reducing the interference? Draw the structure of optical fibre.",
+   "checked": true,
+   "wordings": [
+    "How does the construction of optical fibre help in reducing the interference? Draw the structure of optical fibre."
+   ]
+  },
+  {
+   "family": 125,
+   "topic": "MEDIA",
+   "module": 4,
+   "p": 0.0204300136181454,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "May 2025"
+   ],
+   "latest": "Compare twisted pair, coaxial cable and optical fibre cable. Write applications of each.",
+   "checked": true,
+   "wordings": [
+    "Compare twisted pair, coaxial cable and optical fibre cable. Write applications of each."
+   ]
+  },
+  {
+   "family": 190,
+   "topic": "PCM",
+   "module": 4,
+   "p": 0.019195183456447062,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "Nov 2026"
+   ],
+   "latest": "Explain the different steps involved in Pulse Code Modulation (PCM) encoding.",
+   "checked": true,
+   "wordings": [
+    "Explain the different steps involved in Pulse Code Modulation (PCM) encoding."
+   ]
+  },
+  {
+   "family": 191,
+   "topic": "SCRAMBLING",
+   "module": 4,
+   "p": 0.019130646727726984,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "Nov 2026"
+   ],
+   "latest": "Explain what is meant by scrambling and its different techniques.",
+   "checked": true,
+   "wordings": [
+    "Explain what is meant by scrambling and its different techniques."
+   ]
+  },
+  {
+   "family": 9,
+   "topic": "EMAIL",
+   "module": 1,
+   "p": 0.01908244507871048,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Dec 2021"
+   ],
+   "latest": "What are the basic functions supported by an e-mail?",
+   "checked": true,
+   "wordings": [
+    "What are the basic functions supported by an e-mail?"
+   ]
+  },
+  {
+   "family": 28,
+   "topic": "DNS",
+   "module": 1,
+   "p": 0.018590617459476766,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Dec 2021"
+   ],
+   "latest": "What is DNS? Explain resource record and name server. Illustrate DNS working.",
+   "checked": true,
+   "wordings": [
+    "What is DNS? Explain resource record and name server. Illustrate DNS working."
+   ]
+  },
+  {
+   "family": 57,
+   "topic": "DNS",
+   "module": 1,
+   "p": 0.018590617459476766,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Dec 2022"
+   ],
+   "latest": "Identify and describe the DNS attacks.",
+   "checked": true,
+   "wordings": [
+    "Identify and describe the DNS attacks."
+   ]
+  },
+  {
+   "family": 139,
+   "topic": "DNS",
+   "module": 1,
+   "p": 0.018590617459476766,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "May 2025"
+   ],
+   "latest": "Discover the different services of domain name system (DNS) and identify the reasons for having distributed concept in DNS instead of a centralized one.",
+   "checked": true,
+   "wordings": [
+    "Discover the different services of domain name system (DNS) and identify the reasons for having distributed concept in DNS instead of a centralized one."
+   ]
+  },
+  {
+   "family": 147,
+   "topic": "DNS",
+   "module": 1,
+   "p": 0.018590617459476766,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Nov 2025"
+   ],
+   "latest": "Describe the steps involved in DNS address resolution.",
+   "checked": true,
+   "wordings": [
+    "Describe the steps involved in DNS address resolution."
+   ]
+  },
+  {
+   "family": 35,
+   "topic": "IPV4_HDR",
+   "module": 2,
+   "p": 0.016708282081271307,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Dec 2022"
+   ],
+   "latest": "In IP, the checksum covers only the header and not the data. Identify the reason for selecting this design.",
+   "checked": true,
+   "wordings": [
+    "In IP, the checksum covers only the header and not the data. Identify the reason for selecting this design."
+   ]
+  },
+  {
+   "family": 55,
+   "topic": "UDP",
+   "module": 2,
+   "p": 0.01670542662440912,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Dec 2022"
+   ],
+   "latest": "Demonstrate the UDP segment structure.",
+   "checked": true,
+   "wordings": [
+    "Demonstrate the UDP segment structure."
+   ]
+  },
+  {
+   "family": 61,
+   "topic": "ERROR_DET",
+   "module": 3,
+   "p": 0.0164482997656863,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Dec 2023"
+   ],
+   "latest": "Assuming even parity, find the parity bit for each of the following data: 1011010, 000000, 10010001.",
+   "checked": true,
+   "wordings": [
+    "Assuming even parity, find the parity bit for each of the following data: 1011010, 000000, 10010001."
+   ]
+  },
+  {
+   "family": 71,
+   "topic": "ERROR_DET",
+   "module": 3,
+   "p": 0.0164482997656863,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Dec 2023"
+   ],
+   "latest": "Which are the different types of errors? Explain with examples.",
+   "checked": true,
+   "wordings": [
+    "Which are the different types of errors? Explain with examples."
+   ]
+  },
+  {
+   "family": 90,
+   "topic": "ERROR_DET",
+   "module": 3,
+   "p": 0.0164482997656863,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jun 2024"
+   ],
+   "latest": "Define Hamming distance and minimum Hamming distance. Calculate the pair wise Hamming distance and minimum Hamming distance among the following code words: 100000, 100110, 111101.",
+   "checked": true,
+   "wordings": [
+    "Define Hamming distance and minimum Hamming distance. Calculate the pair wise Hamming distance and minimum Hamming distance among the following code words: 100000, 100110, 111101."
+   ]
+  },
+  {
+   "family": 141,
+   "topic": "ERROR_DET",
+   "module": 3,
+   "p": 0.0164482997656863,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Nov 2025"
+   ],
+   "latest": "Explain the significance of Hamming distance in error detection and correction. What is the hamming distance between the code word 11001011 and 10000111?",
+   "checked": true,
+   "wordings": [
+    "Explain the significance of Hamming distance in error detection and correction. What is the hamming distance between the code word 11001011 and 10000111?"
+   ]
+  },
+  {
+   "family": 158,
+   "topic": "ERROR_DET",
+   "module": 3,
+   "p": 0.0164482997656863,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jun 2026"
+   ],
+   "latest": "State the relationship between the number of data bits and redundant parity bits in a Hamming code. How many redundant bits are needed to encode a four-bit dataword using an even-parity Hamming code?",
+   "checked": true,
+   "wordings": [
+    "State the relationship between the number of data bits and redundant parity bits in a Hamming code. How many redundant bits are needed to encode a four-bit dataword using an even-parity Hamming code?"
+   ]
+  },
+  {
+   "family": 181,
+   "topic": "P2P",
+   "module": 1,
+   "p": 0.014580633872808677,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "Nov 2026"
+   ],
+   "latest": "Differentiate between the client-server and peer-to-peer paradigms.",
+   "checked": true,
+   "wordings": [
+    "Differentiate between the client-server and peer-to-peer paradigms."
+   ]
+  },
+  {
+   "family": 175,
+   "topic": "PPP",
+   "module": 3,
+   "p": 0.014434123018826274,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "Nov 2026"
+   ],
+   "latest": "Explain the different authentication protocols of the point-to-point protocol.",
+   "checked": true,
+   "wordings": [
+    "Explain the different authentication protocols of the point-to-point protocol."
+   ]
+  },
+  {
+   "family": 37,
+   "topic": "TRANSPORT_SVC",
+   "module": 2,
+   "p": 0.014395590076640862,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Dec 2022"
+   ],
+   "latest": "Why is transport layer called true end to end layer? Why is flow control and error control used in transport layer in addition to data link layer?",
+   "checked": true,
+   "wordings": [
+    "Why is transport layer called true end to end layer? Why is flow control and error control used in transport layer in addition to data link layer?"
+   ]
+  },
+  {
+   "family": 58,
+   "topic": "TRANSPORT_SVC",
+   "module": 2,
+   "p": 0.014395590076640862,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Dec 2023"
+   ],
+   "latest": "Differentiate between connection-oriented and connection-less services.",
+   "checked": true,
+   "wordings": [
+    "Differentiate between connection-oriented and connection-less services."
+   ]
+  },
+  {
+   "family": 177,
+   "topic": "BLOCK_CODING",
+   "module": 4,
+   "p": 0.014330000896326469,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "Nov 2026"
+   ],
+   "latest": "Differentiate between the working principles of 4B/5B coding and 8B/10B coding with figures.",
+   "checked": true,
+   "wordings": [
+    "Differentiate between the working principles of 4B/5B coding and 8B/10B coding with figures."
+   ]
+  },
+  {
+   "family": 24,
+   "topic": "BGP",
+   "module": 2,
+   "p": 0.014315298102513361,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Dec 2021"
+   ],
+   "latest": "What is meant by exterior gateway routing protocol? Explain the working of BGP.",
+   "checked": true,
+   "wordings": [
+    "What is meant by exterior gateway routing protocol? Explain the working of BGP."
+   ]
+  },
+  {
+   "family": 51,
+   "topic": "BGP",
+   "module": 2,
+   "p": 0.014315298102513361,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Dec 2022"
+   ],
+   "latest": "Identify the characteristics of BGP.",
+   "checked": true,
+   "wordings": [
+    "Identify the characteristics of BGP."
+   ]
+  },
+  {
+   "family": 84,
+   "topic": "ROUTING_CLASS",
+   "module": 2,
+   "p": 0.01429878784068373,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jun 2024"
+   ],
+   "latest": "Differentiate between static and dynamic routing.",
+   "checked": true,
+   "wordings": [
+    "Differentiate between static and dynamic routing."
+   ]
+  },
+  {
+   "family": 101,
+   "topic": "ROUTING_CLASS",
+   "module": 2,
+   "p": 0.01429878784068373,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Nov 2024"
+   ],
+   "latest": "Differentiate between adaptive and non-adaptive routing algorithms. Give example for each type.",
+   "checked": true,
+   "wordings": [
+    "Differentiate between adaptive and non-adaptive routing algorithms. Give example for each type."
+   ]
+  },
+  {
+   "family": 121,
+   "topic": "ROUTING_CLASS",
+   "module": 2,
+   "p": 0.01429878784068373,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "May 2025"
+   ],
+   "latest": "Classify routing algorithms based on the information provided.",
+   "checked": true,
+   "wordings": [
+    "Classify routing algorithms based on the information provided."
+   ]
+  },
+  {
+   "family": 19,
+   "topic": "MOBILE_IP",
+   "module": 3,
+   "p": 0.01196522373315652,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Dec 2021"
+   ],
+   "latest": "Illustrate the packet routing process of mobile hosts.",
+   "checked": true,
+   "wordings": [
+    "Illustrate the packet routing process of mobile hosts."
+   ]
+  }
+ ],
+ "expected_repeats": 8.162790697674419,
+ "reuse_rate": 0.313953488372093,
+ "paper": {
+  "1": {
+   "A": [
+    {
+     "topic": "NET_TYPES",
+     "p": 0.32966119357393714,
+     "q_p": 0.04607389813232224,
+     "sessions": [
+      "May 2025",
+      "Jun 2026"
+     ],
+     "latest": "List any six uses of computer networks.",
+     "new": false,
+     "checked": true
+    },
+    {
+     "topic": "WWW",
+     "p": 0.432034311282778,
+     "q_p": 0.06916449813272879,
+     "sessions": [
+      "Nov 2026"
+     ],
+     "latest": "Explain the persistence and non-persistence connection in HTTP. Consider a webpage has 1 HTML file and 11 images in it. How many TCP connections are required if it uses persistence and non-persistence connection.",
+     "new": false,
+     "checked": true
+    }
+   ],
+   "B": [
+    [
+     {
+      "topic": "OSI_TCPIP",
+      "p": 1.0,
+      "q_p": 0.20381865610123795,
+      "sessions": [
+       "Dec 2022",
+       "Jun 2024",
+       "Nov 2024",
+       "Nov 2025",
+       "Jun 2026"
+      ],
+      "latest": "Compare the layers in OSI and TCP/IP reference model with necessary diagrams. Write five differences between OSI and TCP/IP reference model.",
+      "new": false,
+      "checked": true
+     },
+     {
+      "topic": "DNS",
+      "p": 0.44338952490095346,
+      "q_p": 0.0557718523784303,
+      "sessions": [
+       "Dec 2023",
+       "Jun 2024",
+       "Jun 2026"
+      ],
+      "latest": "Distinguish between iterative and recursive query resolution with suitable diagrams.",
+      "new": false,
+      "checked": true
+     }
+    ],
+    [
+     {
+      "topic": "FTP",
+      "p": 0.3865785431352581,
+      "q_p": 0.054028744552733314,
+      "sessions": [
+       "Dec 2021",
+       "Nov 2024"
+      ],
+      "latest": "How does FTP work? Explain the FTP commands and replies.",
+      "new": false,
+      "checked": true
+     },
+     {
+      "topic": "TOPOLOGY",
+      "p": 0.340686386309215,
+      "q_p": 0.035711095582044716,
+      "sessions": [
+       "Dec 2022"
+      ],
+      "latest": "Compare the types of networks formed based on topology. Discuss the advantages and disadvantages of each type.",
+      "new": false,
+      "checked": true
+     }
+    ]
+   ]
+  },
+  "2": {
+   "A": [
+    {
+     "topic": "SUBNET",
+     "p": 0.7727514734538374,
+     "q_p": 0.08526378955648202,
+     "sessions": [
+      "Nov 2026"
+     ],
+     "latest": "An organization is granted the block 130.56.0.0/16. The administrator wants to create 1024 subnets. a) Find the number of addresses in each subnet. b) Find the subnet prefix.",
+     "new": false,
+     "checked": true
+    },
+    {
+     "topic": "QOS",
+     "p": 0.4888594027152403,
+     "q_p": 0.058563134586440316,
+     "sessions": [
+      "Dec 2022",
+      "Nov 2025"
+     ],
+     "latest": "Identify and describe the scheduling techniques to improve the quality of service (QoS).",
+     "new": false,
+     "checked": true
+    }
+   ],
+   "B": [
+    [
+     {
+      "topic": "TCP",
+      "p": 0.8185046911911429,
+      "q_p": 0.14048549572306318,
+      "sessions": [
+       "Dec 2023",
+       "Jun 2026",
+       "Nov 2026"
+      ],
+      "latest": "Explain the three-way handshake in TCP connection establishment with a suitable diagram.",
+      "new": false,
+      "checked": true
+     },
+     {
+      "topic": "LS",
+      "p": 0.7954167299645949,
+      "q_p": 0.17151715636620837,
+      "sessions": [
+       "Dec 2023",
+       "Jun 2024",
+       "Nov 2024",
+       "May 2025"
+      ],
+      "latest": "Illustrate link state routing with a proper example.",
+      "new": false,
+      "checked": true
+     }
+    ],
+    [
+     {
+      "topic": "DV",
+      "p": 0.704447772581717,
+      "q_p": 0.19359976568044845,
+      "sessions": [
+       "Dec 2021",
+       "Dec 2022",
+       "Nov 2025",
+       "Nov 2026"
+      ],
+      "latest": "Explain the count-to-infinity problem in the distance-vector routing protocol and provide its solutions.",
+      "new": false,
+      "checked": true
+     },
+     {
+      "topic": "ARQ",
+      "p": 0.5117830627135759,
+      "q_p": 0.07152749901096454,
+      "sessions": [
+       "Nov 2026"
+      ],
+      "latest": "In a Stop-and-Wait protocol, a communication link has a bandwidth of 1 Mbps, and the round-trip propagation delay is 20 milliseconds. Calculate the bandwidth-delay product. If each data packet is 1,000 bits long, calculate the link utilization percentage using the Stop-and-Wait protocol. Calculate the link utilization percentage if a sliding-window protocol allows the sender to transmit up to 15 packets before waiting for acknowledgements.",
+      "new": false,
+      "checked": true
+     }
+    ]
+   ]
+  },
+  "3": {
+   "A": [
+    {
+     "topic": "ARP",
+     "p": 0.4205674321273311,
+     "q_p": 0.08816861706803099,
+     "sessions": [
+      "Dec 2021",
+      "Jun 2024",
+      "Jun 2026"
+     ],
+     "latest": "Explain the working of the address resolution protocol (ARP). Describe the ARP request-response cycle, ARP cache, and proxy ARP.",
+     "new": false,
+     "checked": true
+    },
+    {
+     "topic": "MAC",
+     "p": 0.511694042451002,
+     "q_p": 0.06704536632902552,
+     "sessions": [
+      "Nov 2026"
+     ],
+     "latest": "Explain and compare different persistence methods used in CSMA with suitable diagrams.",
+     "new": false,
+     "checked": true
+    }
+   ],
+   "B": [
+    [
+     {
+      "topic": "ETHERNET",
+      "p": 0.681987930384524,
+      "q_p": 0.10484711985809975,
+      "sessions": [
+       "Dec 2022",
+       "Jun 2024",
+       "May 2025"
+      ],
+      "latest": "Draw and explain Ethernet frame format.",
+      "new": false,
+      "checked": true
+     },
+     {
+      "topic": "CRC",
+      "p": 0.3865785431352581,
+      "q_p": 0.12966898692655995,
+      "sessions": [
+       "Dec 2021",
+       "Dec 2023",
+       "Nov 2025",
+       "Jun 2026"
+      ],
+      "latest": "A bit stream 1101011011 is to be transmitted using CRC with generator polynomial x4+x+1. Show the transmitted bit string.",
+      "new": false,
+      "checked": true
+     }
+    ],
+    [
+     {
+      "topic": "HDLC",
+      "p": 0.3067968450945278,
+      "q_p": 0.07718102207580303,
+      "sessions": [
+       "Dec 2022",
+       "Nov 2024",
+       "Nov 2025"
+      ],
+      "latest": "Explain the working of HDLC protocol. Draw HDLC frame format and the different types of HDLC control frames.",
+      "new": false,
+      "checked": true
+     },
+     {
+      "topic": "WLAN",
+      "p": 0.2731557324948415,
+      "q_p": 0.04581194136969423,
+      "sessions": [
+       "Dec 2021",
+       "Dec 2023"
+      ],
+      "latest": "Draw and explain the frame format of IEEE 802.11.",
+      "new": false,
+      "checked": true
+     }
+    ]
+   ]
+  },
+  "4": {
+   "A": [
+    {
+     "topic": "PERF",
+     "p": 0.352563398855753,
+     "q_p": 0.021117746393710328,
+     "sessions": [
+      "Dec 2021"
+     ],
+     "latest": "What is the transmission time of a packet sent by a station if the length of the packet is 1 million bytes and the bandwidth of the channel is 200 Kbps?",
+     "new": false,
+     "checked": true
+    },
+    {
+     "topic": "DUPLEX",
+     "p": 0.23848946374563615,
+     "q_p": 0.04999741919479592,
+     "sessions": [
+      "Dec 2021",
+      "Jun 2024"
+     ],
+     "latest": "Define simplex, half-duplex, full-duplex transmission modes. Give one example for each.",
+     "new": false,
+     "checked": true
+    }
+   ],
+   "B": [
+    [
+     {
+      "topic": "MEDIA",
+      "p": 0.5116224221274828,
+      "q_p": 0.0817200544725816,
+      "sessions": [
+       "Nov 2025",
+       "Nov 2026"
+      ],
+      "latest": "Explain the different unguided transmission media.",
+      "new": false,
+      "checked": true
+     },
+     {
+      "topic": "SNMP",
+      "p": 0.409586140149997,
+      "q_p": 0.08586647654715328,
+      "sessions": [
+       "Dec 2021",
+       "Jun 2024",
+       "Nov 2025"
+      ],
+      "latest": "Explain SNMP basic components and their functions.",
+      "new": false,
+      "checked": true
+     }
+    ],
+    [
+     {
+      "topic": "LINE_CODING",
+      "p": 0.4093394669466302,
+      "q_p": 0.08581476347203812,
+      "sessions": [
+       "Dec 2023",
+       "Nov 2024",
+       "Nov 2025"
+      ],
+      "latest": "Discuss the different signal encoding schemes used in the physical layer. Sketch waveforms for the binary sequence 10100111001 using Manchester and differential Manchester encoding schemes.",
+      "new": false,
+      "checked": true
+     },
+     {
+      "topic": "MUX_SPREAD",
+      "p": 0.0574854977239846,
+      "q_p": 0.024102754748050247,
+      "sessions": [
+       "Nov 2026"
+      ],
+      "latest": "A communication channel with a frequency range from 800 MHz to 810 MHz is used to multiplex five input signals using Frequency Division Multiplexing (FDM). A guard band of 100 kHz is required between adjacent signals. Assume that the remaining bandwidth is divided equally among the five signals. Find the total bandwidth, the bandwidth occupied by the guard bands, the usable bandwidth, the bandwidth allocated to each input signal and the frequency range allocated to each input signal.",
+      "new": false,
+      "checked": true
+     }
+    ]
+   ]
+  }
+ },
+ "warnings": [],
+ "materials": {
+  "syllabus": false,
+  "pattern": "8 x 3 + 4 x 9 (assumed)",
+  "notes_pdfs": 4,
+  "papers": {
+   "CST303": 8,
+   "PCCST501": 1
+  },
+  "model_paper": false,
+  "model_questions": 0
+ },
+ "materials_report": [
+  "Materials report (each download is tried up to 3 times):",
+  "- Past papers: 9 in papers.json (no download record: `ktu.py prepare` writes one)",
+  "- Used in the forecast: 9 papers (266 questions)",
+  "- Model paper: none",
+  "- Notes: 4 PDFs, 4 with text",
+  "- Syllabus: not found"
+ ],
+ "part_b_depth": {
+  "1": {
+   "median": 4,
+   "papers": 8
+  },
+  "2": {
+   "median": 6,
+   "papers": 9
+  },
+  "3": {
+   "median": 5,
+   "papers": 7
+  },
+  "4": {
+   "median": 5,
+   "papers": 3
+  }
+ }
+}
