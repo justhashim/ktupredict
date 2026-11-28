@@ -129,41 +129,96 @@ def build_set1(ci: CourseInput, vocab) -> tuple[PaperSet | None, list[str]]:
     return {"A": a, "B": b}, []
 
 
+def _norm(text: str) -> str:
+    return " ".join(strip_notes(text).split())
+
+
+def _parts_index(ci: CourseInput) -> dict[str, set[str]]:
+    """Past-paper question text -> the parts ('A' or 'B') it was printed in."""
+    idx: dict[str, set[str]] = {}
+    for p in ci.papers:
+        if not _usable_paper(p):
+            continue
+        for q in p.get("questions", []):
+            if q.get("text") and q.get("q"):
+                idx.setdefault(_norm(q["text"]), set()).add(str(q["q"])[0])
+    return idx
+
+
+def _family_wordings(fam: dict) -> list[str]:
+    return [w for w in [fam.get("latest", "")] + list(reversed(fam.get("wordings") or [])) if w]
+
+
+def _wording_for(fam: dict, part: str, vocab, parts: dict[str, set[str]], banned: set[str]) -> str | None:
+    """A clean wording of this family that a past paper printed in the given part."""
+    for w in _family_wordings(fam):
+        if MADE_UP.match(w) or not _clean_text(w, vocab):
+            continue
+        text = strip_notes(w)
+        if part in parts.get(_norm(text), set()) and _norm(text) not in banned:
+            return text
+    return None
+
+
+def _fill_module(fams: list[dict], need_a: int, prefer: str, vocab, parts, banned: set[str],
+                 used_topics: set[str], fresh: set[str]):
+    """Pick need_a Part A and 2 Part B families for one module, or None."""
+    want = {"A": need_a, "B": 2}
+    got: dict[str, list[tuple[dict, str]]] = {"A": [], "B": []}
+    topics: set[str] = set()
+    texts: set[str] = set()
+    order = (prefer, "B" if prefer == "A" else "A")
+    for pass_fresh in (True, False):
+        for fam in fams:
+            if all(len(got[k]) >= want[k] for k in want):
+                break
+            if fam["topic"] in topics or (pass_fresh and fam["topic"] in used_topics):
+                continue
+            if any(fam is f for lst in got.values() for f, _ in lst):
+                continue
+            for part in order:
+                if len(got[part]) >= want[part]:
+                    continue
+                text = _wording_for(fam, part, vocab, parts, banned | texts)
+                if text is not None:
+                    got[part].append((fam, text))
+                    topics.add(fam["topic"])
+                    texts.add(_norm(text))
+                    break
+    return got if all(len(got[k]) >= want[k] for k in want) else None
+
+
 def build_set2(ci: CourseInput, vocab, set1: PaperSet) -> PaperSet | None:
     pat = ci.subject["pattern"]
-    used = {q["topic"] for q in _flat(set1)}
-    used_texts = {q["text"] for q in _flat(set1)}
-    families = sorted(ci.results.get("questions", []), key=lambda f: -float(f.get("p", 0)))
+    used_topics = {q["topic"] for q in _flat(set1)}
+    set1_texts = {_norm(q["text"]) for q in _flat(set1)}
+    parts = _parts_index(ci)
+    # A family Set 1 used under any wording is off limits.
+    families = [f for f in sorted(ci.results.get("questions", []), key=lambda f: -float(f.get("p", 0)))
+                if f.get("checked") is not False and not _made_up(f)
+                and not ({_norm(w) for w in _family_wordings(f)} & set1_texts)]
     a: list[Question] = []
     b: list[dict] = []
     b_base = _b_numbers(ci)
     opt_idx = 0
+    s2_texts: set[str] = set()
     for blk in set1["B"]:
         m = blk["module"]
         need_a = len(ci.results["paper"][str(m)].get("A", []))
-        picked: list[tuple[dict, str]] = []
-        # Pass 1 takes topics Set 1 left out; pass 2 tops up from other questions on any topic when a
-        # module has too few such topics. Same question text is never used twice across the two sets.
-        for fresh_only in (True, False):
-            for fam in families:
-                if len(picked) >= need_a + 2:
-                    break
-                if fam.get("module") != m or (fresh_only and fam["topic"] in used):
-                    continue
-                text = _clean_wording(ci, vocab, {"topic": fam["topic"], "latest": fam.get("latest", ""),
-                                                  "checked": fam.get("checked", True)})
-                if text is None or text in used_texts:
-                    continue
-                used.add(fam["topic"])
-                used_texts.add(text)
-                picked.append((fam, text))
-        if len(picked) < need_a + 2:
+        mod_fams = [f for f in families if f.get("module") == m]
+        got = None
+        for prefer in ("A", "B"):
+            got = _fill_module(mod_fams, need_a, prefer, vocab, parts, set1_texts | s2_texts, used_topics, set())
+            if got:
+                break
+        if got is None:
             return None
-        for fam, text in picked[:need_a]:
+        s2_texts |= {_norm(t) for k in got for _, t in got[k]}
+        for fam, text in got["A"][:need_a]:
             a.append({"n": str(len(a) + 1), "text": text, "marks": pat["part_a_marks"], "topic": fam["topic"],
                       "seen": list(fam.get("sessions", []))})
         options = []
-        for fam, text in picked[need_a:need_a + 2]:
+        for fam, text in got["B"][:2]:
             options.append([{"n": _b_label(b_base, opt_idx, 0, 1), "text": text, "marks": pat["part_b_marks"],
                              "topic": fam["topic"], "seen": list(fam.get("sessions", []))}])
             opt_idx += 1

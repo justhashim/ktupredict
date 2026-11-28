@@ -200,6 +200,69 @@ class PaperTests(unittest.TestCase):
         s1, _ = build_set1(ci, V_DAA)
         self.assertEqual(s1["A"][2]["text"], "Define a graph. (Figure: graph on A-C)")
 
+    @staticmethod
+    def _parts_by_text(ci):
+        idx = {}
+        for p in ci.papers:
+            for q in p.get("questions", []):
+                idx.setdefault(" ".join(q.get("text", "").split()), set()).add(q["q"][0])
+        return idx
+
+    def test_set2_parts_match_past_parts(self):
+        for ci, v in ((DAA, V_DAA), (CN, V_CN)):
+            s1 = build_set1(ci, v)[0]
+            s2 = build_set2(ci, v, s1)
+            idx = self._parts_by_text(ci)
+            for q in s2["A"]:
+                self.assertIn("A", idx.get(" ".join(q["text"].replace("(Figure: ", "[").split()), set()) | self._fig(idx, q["text"]), q["text"])
+            for b in s2["B"]:
+                for opt in b["options"]:
+                    for q in opt:
+                        self.assertIn("B", self._fig(idx, q["text"]), q["text"])
+
+    @staticmethod
+    def _fig(idx, text):
+        # text may have had notes stripped: match on the stripped form of every past text
+        from exporter.garble import strip_notes
+        t = " ".join(text.split())
+        out = set()
+        for k, v in idx.items():
+            if " ".join(strip_notes(k).split()) == t:
+                out |= v
+        return out
+
+    def test_set2_none_when_no_past_part_b(self):
+        papers = copy.deepcopy(DAA.papers)
+        for p in papers:
+            for q in p["questions"]:
+                q["q"] = "A" + str(q["q"])[1:]
+        ci = dataclasses.replace(DAA, papers=papers)
+        s1 = build_set1(ci, V_DAA)[0]
+        self.assertIsNone(build_set2(ci, V_DAA, s1))
+
+    def test_set2_no_duplicate_topic_per_module_and_no_set1_family(self):
+        for ci, v in ((DAA, V_DAA), (CN, V_CN)):
+            s1 = build_set1(ci, v)[0]
+            s2 = build_set2(ci, v, s1)
+            s1_texts = {" ".join(q["text"].split()) for q in all_questions(s1)}
+            for fam in ci.results["questions"]:
+                words = {" ".join(w.split()) for w in [fam.get("latest", "")] + list(fam.get("wordings") or [])}
+                from exporter.garble import strip_notes
+                words |= {" ".join(strip_notes(w).split()) for w in words}
+                if words & s1_texts:
+                    self.assertFalse(words & {" ".join(q["text"].split()) for q in all_questions(s2)}, fam["family"])
+            for blk in s2["B"]:
+                m = blk["module"]
+                topics = [q["topic"] for q in s2["A"] if q["topic"] in {f["topic"] for f in ci.results["questions"] if f["module"] == m}]
+                bt = [q["topic"] for opt in blk["options"] for q in opt]
+                self.assertEqual(len(bt), len(set(bt)))
+
+    def test_daa_set2_vertex_cover_once(self):
+        s1 = build_set1(DAA, V_DAA)[0]
+        s2 = build_set2(DAA, V_DAA, s1)
+        vc = [q for q in all_questions(s2) if "vertex cover" in q["text"].lower() and "NP" in q["text"]]
+        self.assertLessEqual(len(vc), 1, [q["text"] for q in vc])
+
     def test_split_marks(self):
         self.assertEqual(split_marks(9, 2), [5, 4])
         self.assertEqual(split_marks(14, 2), [7, 7])
