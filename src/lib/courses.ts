@@ -1,0 +1,47 @@
+import fs from 'node:fs';
+import path from 'node:path';
+
+export interface NotesRef { module: number; pages: string; url: string | null; file: string | null }
+export interface Topic {
+  rank: number; name: string; module: number; tier: 'must' | 'high' | 'quick';
+  asked: number; papers: number; notes: NotesRef[];
+}
+export interface PaperQuestion { n: string; text: string; marks: number; topic_rank: number | null; seen: string[] }
+export interface PaperSet { A: PaperQuestion[]; B: { module: number; options: PaperQuestion[][] }[] }
+export interface Headline {
+  n: number; of: number; score: number; random: number; total: number;
+  basis: 'holdout' | 'backtest'; paper: string | null; share?: string;
+}
+export interface Course {
+  code: string; name: string; old_codes: string[]; branches: string[]; semester: string | null; scheme: string;
+  status: 'live' | 'preview'; generated: string | null; skill_version: string | null;
+  pattern: { part_a: number; part_a_marks: number; part_b_marks: number; modules: number; total: number };
+  headline: Headline | null; topics: Topic[]; predicted: PaperSet | null; backup: PaperSet | null;
+  module_notes: { module: number; text: string }[];
+  confidence: {
+    papers_used: string[]; basis: string | null; paper: string | null; optimistic?: boolean;
+    backtest: Record<string, { mean: number; worst: number; random: number }>; materials_report: string[] | string;
+  };
+  pdf: { set1: string | null; set2: string | null };
+  preview_reasons?: string[];
+}
+export interface CatalogueEntry { code: string; name: string; branches: string[]; semester: string; scheme: string }
+
+const coursesDir = () => process.env.COURSES_DIR ?? 'courses';
+const catalogueFile = () => process.env.CATALOGUE ?? 'data/catalogue.json';
+
+export function getCourses(): Course[] {
+  const dir = path.resolve(coursesDir());
+  if (!fs.existsSync(dir)) return [];
+  return fs.readdirSync(dir).filter((f) => f.endsWith('.json')).sort()
+    .map((f) => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')) as Course);
+}
+
+export function getCatalogue(): CatalogueEntry[] {
+  const file = path.resolve(catalogueFile());
+  return fs.existsSync(file) ? (JSON.parse(fs.readFileSync(file, 'utf8')) as CatalogueEntry[]) : [];
+}
+
+export function getCourse(code: string): Course | undefined {
+  return getCourses().find((c) => c.code === code);
+}
