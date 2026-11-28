@@ -5,7 +5,7 @@ import math
 import re
 
 from .garble import build_vocab
-from .gate import GateResult, gate, usable_papers
+from .gate import GateResult, gate
 from .headline import Headline, headline, modules_of
 from .links import notes_files, notes_links, notes_urls
 from .load import CourseInput
@@ -74,7 +74,7 @@ def build_course(ci: CourseInput, catalogue_entry: dict | None) -> tuple[dict, G
     ranks = {t["key"]: t["rank"] for t in res["topics"]}
     urls, files = notes_urls(ci.materials), notes_files(ci.materials)
     n_topics = len(res["topics"])
-    n_papers = usable_papers(ci)
+    n_papers = len(res.get("papers", []))  # same population as `asked`: the model paper counts
     topics = []
     for t in res["topics"]:
         meta = ci.topics.get(t["key"], {})

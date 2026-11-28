@@ -55,7 +55,8 @@ class ExportTests(unittest.TestCase):
         self.assertEqual(c["old_codes"], ["CST306", "CS302"])
         self.assertEqual(c["topics"][0]["rank"], 1)
         self.assertEqual(c["topics"][0]["tier"], "must")
-        self.assertEqual(c["topics"][0]["papers"], 8)
+        self.assertEqual(c["topics"][0]["papers"], 9)  # all papers, the model paper included
+        self.assertTrue(all(t["asked"] <= t["papers"] for t in c["topics"]))
         self.assertEqual(c["topics"][0]["notes"][0], {"module": 1, "pages": "42-52", "url": None, "file": "M1 DAA PCCST502 KTUNOTES.LIVE .pdf"})
         q = c["predicted"]["A"][0]
         self.assertIn("topic_rank", q)
