@@ -7,6 +7,13 @@ const { topics, code, modules } = Astro.props;
 <section id="topics" class="topics" data-course={code} aria-labelledby="topics-h">
   <h2 id="topics-h">Topics, ranked</h2>
   <p class="sub">Study from the top. Tick a topic when you are done; ticks stay in this browser only.</p>
+  <div class="controls" data-filters hidden>
+    <div class="seg" role="group" aria-label="Filter by module">
+      <button type="button" data-filter="all" aria-pressed="true">All</button>
+      {Array.from({ length: modules }, (_, i) => i + 1).map((m) => <button type="button" data-filter={String(m)} aria-pressed="false">M{m}</button>)}
+    </div>
+    <span class="progress" data-progress hidden aria-live="polite"></span>
+  </div>
   <ol class="list">
     {topics.map((t) => (
       <li class="topic" id={`t${t.rank}`} data-module={t.module} data-rank={t.rank}>
@@ -39,7 +46,17 @@ const { topics, code, modules } = Astro.props;
     ))}
   </ol>
 </section>
+<script>
+  import '../scripts/topics.ts';
+</script>
 <style>
+  .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; position: sticky; top: 0; background: var(--bg); padding: 10px 0; z-index: 5; border-bottom: 1px solid var(--line); }
+  .controls[hidden] { display: none; }
+  .seg { display: flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .seg button { font: inherit; font-size: 0.9rem; border: 0; background: transparent; color: var(--fg); padding: 6px 12px; cursor: pointer; }
+  .seg button[aria-pressed="true"] { background: var(--accent); color: var(--bg); font-weight: 700; }
+  .progress { margin-left: auto; font: 500 0.85rem var(--mono); color: var(--muted); }
+  .topic[hidden] { display: none; }
   .topics { display: grid; gap: 10px; }
   .list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
   .topic { display: grid; grid-template-columns: 2.2rem 1fr auto; gap: 8px 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; scroll-margin-top: 70px; }
