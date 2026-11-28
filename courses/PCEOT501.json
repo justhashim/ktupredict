@@ -1181,18 +1181,10 @@
     "random": 0.89746
    }
   },
-  "materials_report": [
-   "Materials report (each download is tried up to 3 times):",
-   "- Past papers: 11 in papers.json (no download record: `ktu.py prepare` writes one)",
-   "- Used in the forecast: 8 papers (219 questions)",
-   "- Not used:",
-   "  - 2024 RAT206: duplicate of Jan 2024 RAT206",
-   "  - Apr 2025 RAT206: duplicate of Apr 2025 RAT206",
-   "  - 2026 RAT206: duplicate of Jan 2026 RAT206",
-   "- Model paper: none",
-   "- Notes: 0 PDFs, 0 with text",
-   "- Syllabus: not found"
-  ]
+  "counts": {
+   "papers": 8,
+   "questions": 219
+  }
  },
  "pdf": {
   "set1": "/pdf/PCEOT501-set1.pdf",
