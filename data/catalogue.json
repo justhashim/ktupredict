@@ -1,0 +1,3539 @@
+[
+ {
+  "code": "AG201",
+  "name": "Crop Production & Protection Technologies",
+  "branches": [
+   "Mechanical Engineering"
+  ],
+  "semester": "S2",
+  "scheme": "2019"
+ },
+ {
+  "code": "CE201",
+  "name": "Fluid Mechanics",
+  "branches": [
+   "Civil Engineering"
+  ],
+  "semester": "S3",
+  "scheme": "2019"
+ },
+ {
+  "code": "CE202",
+  "name": "Structural Analysis – I",
+  "branches": [
+   "Civil Engineering"
+  ],
+  "semester": "S3",
+  "scheme": "2019"
+ },
+ {
+  "code": "CE203",
+  "name": "Surveying & Geomatics",
+  "branches": [
+   "Civil Engineering"
+  ],
+  "semester": "S3",
+  "scheme": "2019"
+ },
+ {
+  "code": "CE204",
+  "name": "Surveying and Geomatics Lab",
+  "branches": [
+   "Civil Engineering"
+  ],
+  "semester": "S3",
+  "scheme": "2019"
+ },
+ {
+  "code": "CE301",
+  "name": "Soil Mechanics",
+  "branches": [
+   "Civil Engineering"
+  ],
+  "semester": "S4",
+  "scheme": "2019"
+ },
+ {
+  "code": "CE302",
+  "name": "Structural Analysis – II",
+  "branches": [
+   "Civil Engineering"
+  ],
+  "semester": "S4",
+  "scheme": "2019"
+ },
+ {
+  "code": "CE303",
+  "name": "Design of Concrete Structures",
+  "branches": [
+   "Civil Engineering"
+  ],
+  "semester": "S4",
+  "scheme": "2019"
+ },
+ {
+  "code": "CE304",
+  "name": "Advanced Solid Mechanics",
+  "branches": [
+   "Civil Engineering"
+  ],
+  "semester": "S4",
+  "scheme": "2019"
+ },
+ {
+  "code": "CE305",
+  "name": "Concrete Technology",
+  "branches": [
+   "Civil Engineering"
+  ],
+  "semester": "S4",
+  "scheme": "2019"
+ },
+ {
+  "code": "CE306",
+  "name": "Mechanics of Fluid Flow",
+  "branches": [
+   "Civil Engineering"
+  ],
+  "semester": "S4",
+  "scheme": "2019"
+ },
+ {
+  "code": "CE307",
+  "name": "Cartography and GIS",
+  "branches": [
+   "Civil Engineering"
+  ],
+  "semester": "S4",
+  "scheme": "2019"
+ },
+ {
+  "code": "CE308",
+  "name": "Architecture and Building Services",
+  "branches": [
+   "Civil Engineering"
+  ],
+  "semester": "S4",
+  "scheme": "2019"
+ },
+ {
+  "code": "CE309",
+  "name": "Engineering Geology",
+  "branches": [
+   "Civil Engineering"
+  ],
+  "semester": "S4",
+  "scheme": "2019"
+ },
+ {
+  "code": "CE310",
+  "name": "Numerical Methods for Engineers",
+  "branches": [
+   "Civil Engineering"
+  ],
+  "semester": "S4",
+  "scheme": "2019"
+ },
+ {
+  "code": "CEL331",
+  "name": "Geotechnical Engineering Lab",
+  "branches": [
+   "Civil Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2019"
+ },
+ {
+  "code": "CEL333",
+  "name": "Concrete Lab (MT-2)",
+  "branches": [
+   "Civil Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2019"
+ },
+ {
+  "code": "CET301",
+  "name": "Hydrology and Water Resources Engineering",
+  "branches": [
+   "Civil Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2019"
+ },
+ {
+  "code": "CET303",
+  "name": "Foundation Engineering",
+  "branches": [
+   "Civil Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2019"
+ },
+ {
+  "code": "CET305",
+  "name": "Transportation Engineering",
+  "branches": [
+   "Civil Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2019"
+ },
+ {
+  "code": "CET309",
+  "name": "Environmental Engineering",
+  "branches": [
+   "Civil Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2019"
+ },
+ {
+  "code": "CET312",
+  "name": "Advanced Structural Analysis",
+  "branches": [
+   "Civil Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2019"
+ },
+ {
+  "code": "CET322",
+  "name": "Modern Construction Technology",
+  "branches": [
+   "Civil Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2019"
+ },
+ {
+  "code": "CET332",
+  "name": "Open Channel Hydraulics",
+  "branches": [
+   "Civil Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2019"
+ },
+ {
+  "code": "CET342",
+  "name": "Optimization Techniques and Operational Research",
+  "branches": [
+   "Civil Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2019"
+ },
+ {
+  "code": "CET352",
+  "name": "Town Planning",
+  "branches": [
+   "Civil Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2019"
+ },
+ {
+  "code": "CET362",
+  "name": "Applied Hydrology and Climatology",
+  "branches": [
+   "Civil Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2019"
+ },
+ {
+  "code": "CET413",
+  "name": "Design of Prestressed Concrete",
+  "branches": [
+   "Civil Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2019"
+ },
+ {
+  "code": "CET415",
+  "name": "Disaster Management",
+  "branches": [
+   "Civil Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2019"
+ },
+ {
+  "code": "CET423",
+  "name": "Modern Construction Technology",
+  "branches": [
+   "Civil Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2019"
+ },
+ {
+  "code": "CET435",
+  "name": "Applied Hydrology and Climatology",
+  "branches": [
+   "Civil Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2019"
+ },
+ {
+  "code": "CET443",
+  "name": "Town Planning",
+  "branches": [
+   "Civil Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2019"
+ },
+ {
+  "code": "CET463",
+  "name": "Optimization Techniques and Operational Research",
+  "branches": [
+   "Civil Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2019"
+ },
+ {
+  "code": "CS100",
+  "name": "Algorithmic Thinking with Python",
+  "branches": [
+   "Electronics and Communication Engineering"
+  ],
+  "semester": "S1",
+  "scheme": "2019"
+ },
+ {
+  "code": "CS101",
+  "name": "Programming in C",
+  "branches": [
+   "Computer Science and Engineering"
+  ],
+  "semester": "S2",
+  "scheme": "2019"
+ },
+ {
+  "code": "CS102",
+  "name": "Foundations of Computing: From Hardware Essentials to Web Design",
+  "branches": [
+   "Computer Science and Engineering"
+  ],
+  "semester": "S2",
+  "scheme": "2019"
+ },
+ {
+  "code": "CS103",
+  "name": "IT Workshop",
+  "branches": [
+   "Electronics and Communication Engineering"
+  ],
+  "semester": "S2",
+  "scheme": "2019"
+ },
+ {
+  "code": "CS201",
+  "name": "Introduction to Artificial Intelligence and Data Science",
+  "branches": [
+   "Electronics and Communication Engineering"
+  ],
+  "semester": "S3",
+  "scheme": "2019"
+ },
+ {
+  "code": "CS202",
+  "name": "Data Structures Lab",
+  "branches": [
+   "Computer Science and Engineering"
+  ],
+  "semester": "S3",
+  "scheme": "2019"
+ },
+ {
+  "code": "CS203",
+  "name": "Object Oriented Programming",
+  "branches": [
+   "Computer Science and Engineering"
+  ],
+  "semester": "S3",
+  "scheme": "2019"
+ },
+ {
+  "code": "CS208",
+  "name": "Database Management Systems",
+  "branches": [
+   "Computer Science and Engineering"
+  ],
+  "semester": "S4",
+  "scheme": "2019"
+ },
+ {
+  "code": "CS301",
+  "name": "Formal Languages and Automata Theory",
+  "branches": [
+   "Computer Science and Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2019"
+ },
+ {
+  "code": "CS302",
+  "name": "Algorithm Analysis and Design",
+  "branches": [
+   "Computer Science and Engineering"
+  ],
+  "semester": "S6",
+  "scheme": "2019"
+ },
+ {
+  "code": "CS303",
+  "name": "System Software",
+  "branches": [
+   "Computer Science and Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2019"
+ },
+ {
+  "code": "CS304",
+  "name": "Compiler Design",
+  "branches": [
+   "Computer Science and Engineering"
+  ],
+  "semester": "S6",
+  "scheme": "2019"
+ },
+ {
+  "code": "CS305",
+  "name": "Microprocessors and Microcontrollers",
+  "branches": [
+   "Computer Science and Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2019"
+ },
+ {
+  "code": "CS306",
+  "name": "Computer Networks",
+  "branches": [
+   "Computer Science and Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2019"
+ },
+ {
+  "code": "CS307",
+  "name": "Functional Programming",
+  "branches": [
+   "Computer Science and Engineering"
+  ],
+  "semester": "S4",
+  "scheme": "2019"
+ },
+ {
+  "code": "CS308",
+  "name": "Management of Software Systems",
+  "branches": [
+   "Computer Science and Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2019"
+ },
+ {
+  "code": "CS309",
+  "name": "VLSI Design",
+  "branches": [
+   "Computer Science and Engineering"
+  ],
+  "semester": "S4",
+  "scheme": "2019"
+ },
+ {
+  "code": "CS310",
+  "name": "Signals and Systems",
+  "branches": [
+   "Computer Science and Engineering"
+  ],
+  "semester": "S4",
+  "scheme": "2019"
+ },
+ {
+  "code": "CS311",
+  "name": "Soft Computing",
+  "branches": [
+   "Computer Science and Engineering"
+  ],
+  "semester": "S4",
+  "scheme": "2019"
+ },
+ {
+  "code": "CS312",
+  "name": "Computational Geometry",
+  "branches": [
+   "Computer Science and Engineering"
+  ],
+  "semester": "S4",
+  "scheme": "2019"
+ },
+ {
+  "code": "CS313",
+  "name": "Cyber Ethics, Privacy and Legal Issues",
+  "branches": [
+   "Computer Science and Engineering"
+  ],
+  "semester": "S4",
+  "scheme": "2019"
+ },
+ {
+  "code": "CS401",
+  "name": "Computer Graphics and Image Processing",
+  "branches": [
+   "Computer Science and Engineering"
+  ],
+  "semester": "S6",
+  "scheme": "2019"
+ },
+ {
+  "code": "CS402",
+  "name": "Data Mining and Warehousing",
+  "branches": [
+   "Computer Science and Engineering"
+  ],
+  "semester": "S8",
+  "scheme": "2019"
+ },
+ {
+  "code": "CS404",
+  "name": "Embedded Systems",
+  "branches": [
+   "Computer Science and Engineering"
+  ],
+  "semester": "S8",
+  "scheme": "2019"
+ },
+ {
+  "code": "CS407",
+  "name": "Distributed Computing",
+  "branches": [
+   "Computer Science and Engineering"
+  ],
+  "semester": "S7",
+  "scheme": "2019"
+ },
+ {
+  "code": "CS409",
+  "name": "Cryptography and Network Security",
+  "branches": [
+   "Computer Science and Engineering"
+  ],
+  "semester": "S7",
+  "scheme": "2019"
+ },
+ {
+  "code": "CS461",
+  "name": "Artificial Intelligence",
+  "branches": [
+   "Computer Science and Engineering"
+  ],
+  "semester": "S7",
+  "scheme": "2019"
+ },
+ {
+  "code": "CS463",
+  "name": "Computer Graphics and Image Processing",
+  "branches": [
+   "Computer Science and Engineering"
+  ],
+  "semester": "S6",
+  "scheme": "2019"
+ },
+ {
+  "code": "CST204",
+  "name": "Database Management Systems",
+  "branches": [
+   "Computer Science and Engineering"
+  ],
+  "semester": "S4",
+  "scheme": "2019"
+ },
+ {
+  "code": "CST206",
+  "name": "Data Structures",
+  "branches": [
+   "Electrical and Electronics Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2019"
+ },
+ {
+  "code": "CST301",
+  "name": "Formal Languages and Automata Theory",
+  "branches": [
+   "Computer Science and Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2019"
+ },
+ {
+  "code": "CST302",
+  "name": "Compiler Design",
+  "branches": [
+   "Computer Science and Engineering"
+  ],
+  "semester": "S6",
+  "scheme": "2019"
+ },
+ {
+  "code": "CST303",
+  "name": "Computer Networks",
+  "branches": [
+   "Computer Science and Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2019"
+ },
+ {
+  "code": "CST304",
+  "name": "Computer Graphics and Image Processing",
+  "branches": [
+   "Computer Science and Engineering"
+  ],
+  "semester": "S6",
+  "scheme": "2019"
+ },
+ {
+  "code": "CST305",
+  "name": "System Software",
+  "branches": [
+   "Computer Science and Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2019"
+ },
+ {
+  "code": "CST306",
+  "name": "Algorithm Analysis and Design",
+  "branches": [
+   "Computer Science and Engineering"
+  ],
+  "semester": "S6",
+  "scheme": "2019"
+ },
+ {
+  "code": "CST307",
+  "name": "Microprocessors and Microcontrollers",
+  "branches": [
+   "Computer Science and Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2019"
+ },
+ {
+  "code": "CST309",
+  "name": "Management of Software Systems",
+  "branches": [
+   "Computer Science and Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2019"
+ },
+ {
+  "code": "CST312",
+  "name": "Introduction to Machine Learning",
+  "branches": [
+   "Electrical and Electronics Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2019"
+ },
+ {
+  "code": "CST321",
+  "name": "Software Project Management",
+  "branches": [
+   "Computer Science and Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2019"
+ },
+ {
+  "code": "CST325",
+  "name": "Data Analytics",
+  "branches": [
+   "Computer Science and Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2019"
+ },
+ {
+  "code": "CST352",
+  "name": "Digital Signal Processing",
+  "branches": [
+   "Computer Science and Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2019"
+ },
+ {
+  "code": "CST362",
+  "name": "Data Mining",
+  "branches": [
+   "Computer Science and Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2019"
+ },
+ {
+  "code": "CST383",
+  "name": "Advanced Java Programming",
+  "branches": [
+   "Computer Science and Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2019"
+ },
+ {
+  "code": "CST401",
+  "name": "Artificial Intelligence",
+  "branches": [
+   "Computer Science and Engineering"
+  ],
+  "semester": "S7",
+  "scheme": "2019"
+ },
+ {
+  "code": "CST402",
+  "name": "Data Mining and Warehousing",
+  "branches": [
+   "Computer Science and Engineering"
+  ],
+  "semester": "S8",
+  "scheme": "2019"
+ },
+ {
+  "code": "CST403",
+  "name": "Distributed Computing",
+  "branches": [
+   "Computer Science and Engineering"
+  ],
+  "semester": "S7",
+  "scheme": "2019"
+ },
+ {
+  "code": "CST404",
+  "name": "Embedded Systems",
+  "branches": [
+   "Computer Science and Engineering"
+  ],
+  "semester": "S8",
+  "scheme": "2019"
+ },
+ {
+  "code": "CST405",
+  "name": "Cryptography and Network Security",
+  "branches": [
+   "Computer Science and Engineering"
+  ],
+  "semester": "S7",
+  "scheme": "2019"
+ },
+ {
+  "code": "CST413",
+  "name": "Introduction to Machine Learning",
+  "branches": [
+   "Electrical and Electronics Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2019"
+ },
+ {
+  "code": "CST443",
+  "name": "Data Compression",
+  "branches": [
+   "Computer Science and Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2019"
+ },
+ {
+  "code": "CY100",
+  "name": "Chemistry for Physical Science",
+  "branches": [
+   "Mechanical Engineering"
+  ],
+  "semester": "S1",
+  "scheme": "2019"
+ },
+ {
+  "code": "CY101",
+  "name": "Chemistry for Information Science and Electrical Science",
+  "branches": [
+   "Computer Science and Engineering"
+  ],
+  "semester": "S2",
+  "scheme": "2019"
+ },
+ {
+  "code": "EC201",
+  "name": "Solid State Devices",
+  "branches": [
+   "Electronics and Communication Engineering"
+  ],
+  "semester": "S3",
+  "scheme": "2019"
+ },
+ {
+  "code": "EC202",
+  "name": "Analog Circuits",
+  "branches": [
+   "Electronics and Communication Engineering"
+  ],
+  "semester": "S3",
+  "scheme": "2019"
+ },
+ {
+  "code": "EC203",
+  "name": "Logic Circuit Design",
+  "branches": [
+   "Electronics and Communication Engineering"
+  ],
+  "semester": "S3",
+  "scheme": "2019"
+ },
+ {
+  "code": "EC204",
+  "name": "Analog Circuits and Simulation Lab",
+  "branches": [
+   "Electronics and Communication Engineering"
+  ],
+  "semester": "S3",
+  "scheme": "2019"
+ },
+ {
+  "code": "EC301",
+  "name": "Digital Communication",
+  "branches": [
+   "Electronics and Communication Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2019"
+ },
+ {
+  "code": "EC302",
+  "name": "Electromagnetics",
+  "branches": [
+   "Electronics and Communication Engineering"
+  ],
+  "semester": "S6",
+  "scheme": "2019"
+ },
+ {
+  "code": "EC303",
+  "name": "Digital Signal Processing",
+  "branches": [
+   "Electronics and Communication Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2019"
+ },
+ {
+  "code": "EC304",
+  "name": "VLSI Design",
+  "branches": [
+   "Electronics and Communication Engineering"
+  ],
+  "semester": "S6",
+  "scheme": "2019"
+ },
+ {
+  "code": "EC305",
+  "name": "Microprocessors and Microcontrollers",
+  "branches": [
+   "Computer Science and Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2019"
+ },
+ {
+  "code": "EC306",
+  "name": "Digital System Design",
+  "branches": [
+   "Electronics and Communication Engineering"
+  ],
+  "semester": "S4",
+  "scheme": "2019"
+ },
+ {
+  "code": "EC307",
+  "name": "Microcontroller and Embedded System Lab",
+  "branches": [
+   "Electronics and Communication Engineering"
+  ],
+  "semester": "S4",
+  "scheme": "2019"
+ },
+ {
+  "code": "EC401",
+  "name": "Microwaves and Antennas",
+  "branches": [
+   "Electronics and Communication Engineering"
+  ],
+  "semester": "S7",
+  "scheme": "2019"
+ },
+ {
+  "code": "ECL331",
+  "name": "Digital Signal Processing Lab",
+  "branches": [
+   "Electronics and Communication Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2019"
+ },
+ {
+  "code": "ECL333",
+  "name": "Communication Lab I",
+  "branches": [
+   "Electronics and Communication Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2019"
+ },
+ {
+  "code": "ECT206",
+  "name": "Data Structures",
+  "branches": [
+   "Electronics and Communication Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2019"
+ },
+ {
+  "code": "ECT301",
+  "name": "Digital Communication",
+  "branches": [
+   "Electronics and Communication Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2019"
+ },
+ {
+  "code": "ECT302",
+  "name": "Electromagnetics",
+  "branches": [
+   "Electronics and Communication Engineering"
+  ],
+  "semester": "S6",
+  "scheme": "2019"
+ },
+ {
+  "code": "ECT303",
+  "name": "Microprocessors and Microcontrollers",
+  "branches": [
+   "Computer Science and Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2019"
+ },
+ {
+  "code": "ECT304",
+  "name": "VLSI Design",
+  "branches": [
+   "Electronics and Communication Engineering"
+  ],
+  "semester": "S6",
+  "scheme": "2019"
+ },
+ {
+  "code": "ECT305",
+  "name": "Digital Signal Processing",
+  "branches": [
+   "Electronics and Communication Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2019"
+ },
+ {
+  "code": "ECT307",
+  "name": "Control Systems",
+  "branches": [
+   "Electrical and Electronics Engineering"
+  ],
+  "semester": "S6",
+  "scheme": "2019"
+ },
+ {
+  "code": "ECT342",
+  "name": "Sensors and Actuators",
+  "branches": [
+   "Electronics and Communication Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2019"
+ },
+ {
+  "code": "ECT352",
+  "name": "ARM Architecture, Programming and Interfacing",
+  "branches": [
+   "Electronics and Communication Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2019"
+ },
+ {
+  "code": "ECT401",
+  "name": "Microwaves and Antennas",
+  "branches": [
+   "Electronics and Communication Engineering"
+  ],
+  "semester": "S7",
+  "scheme": "2019"
+ },
+ {
+  "code": "ECT415",
+  "name": "ARM Architecture, Programming and Interfacing",
+  "branches": [
+   "Electronics and Communication Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2019"
+ },
+ {
+  "code": "ECT425",
+  "name": "Biomedical Engineering",
+  "branches": [
+   "Electronics and Communication Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2019"
+ },
+ {
+  "code": "ECT453",
+  "name": "Sensors and Actuators",
+  "branches": [
+   "Electronics and Communication Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2019"
+ },
+ {
+  "code": "ECT465",
+  "name": "High Speed Digital Design",
+  "branches": [
+   "Electronics and Communication Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2019"
+ },
+ {
+  "code": "ECT473",
+  "name": "Estimation and Detection",
+  "branches": [
+   "Electronics and Communication Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2019"
+ },
+ {
+  "code": "EE100",
+  "name": "Basic Electrical & Electronics Engineering",
+  "branches": [
+   "Mechanical Engineering"
+  ],
+  "semester": "S2",
+  "scheme": "2019"
+ },
+ {
+  "code": "EE201",
+  "name": "Circuits & Networks",
+  "branches": [
+   "Electrical and Electronics Engineering"
+  ],
+  "semester": "S3",
+  "scheme": "2019"
+ },
+ {
+  "code": "EE202",
+  "name": "DC Machines & Transformers",
+  "branches": [
+   "Electrical and Electronics Engineering"
+  ],
+  "semester": "S3",
+  "scheme": "2019"
+ },
+ {
+  "code": "EE203",
+  "name": "Analog Electronics",
+  "branches": [
+   "Electrical and Electronics Engineering"
+  ],
+  "semester": "S3",
+  "scheme": "2019"
+ },
+ {
+  "code": "EE204",
+  "name": "Electrical Machines Lab - I",
+  "branches": [
+   "Electrical and Electronics Engineering"
+  ],
+  "semester": "S3",
+  "scheme": "2019"
+ },
+ {
+  "code": "EE301",
+  "name": "Power Generation Transmission and Protection",
+  "branches": [
+   "Electrical and Electronics Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2019"
+ },
+ {
+  "code": "EE302",
+  "name": "Power Electronics and Drives",
+  "branches": [
+   "Electrical and Electronics Engineering"
+  ],
+  "semester": "S4",
+  "scheme": "2019"
+ },
+ {
+  "code": "EE303",
+  "name": "Digital Electronics",
+  "branches": [
+   "Electrical and Electronics Engineering"
+  ],
+  "semester": "S4",
+  "scheme": "2019"
+ },
+ {
+  "code": "EE304",
+  "name": "Control Systems",
+  "branches": [
+   "Electrical and Electronics Engineering"
+  ],
+  "semester": "S6",
+  "scheme": "2019"
+ },
+ {
+  "code": "EE305",
+  "name": "Renewable Energy Sources",
+  "branches": [
+   "Electrical and Electronics Engineering"
+  ],
+  "semester": "S4",
+  "scheme": "2019"
+ },
+ {
+  "code": "EE306",
+  "name": "Power Electronics",
+  "branches": [
+   "Electrical and Electronics Engineering"
+  ],
+  "semester": "S6",
+  "scheme": "2019"
+ },
+ {
+  "code": "EE307",
+  "name": "Microprocessors and Microcontrollers",
+  "branches": [
+   "Computer Science and Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2019"
+ },
+ {
+  "code": "EE401",
+  "name": "Power System Analysis",
+  "branches": [
+   "Electrical and Electronics Engineering"
+  ],
+  "semester": "S7",
+  "scheme": "2019"
+ },
+ {
+  "code": "EEL331",
+  "name": "Microprocessors and Embedded Systems Lab",
+  "branches": [
+   "Electrical and Electronics Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2019"
+ },
+ {
+  "code": "EEL333",
+  "name": "AC Machines Lab",
+  "branches": [
+   "Electrical and Electronics Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2019"
+ },
+ {
+  "code": "EET203",
+  "name": "Electromagnetic Theory",
+  "branches": [
+   "Electrical and Electronics Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2019"
+ },
+ {
+  "code": "EET301",
+  "name": "Power Generation Transmission and Protection",
+  "branches": [
+   "Electrical and Electronics Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2019"
+ },
+ {
+  "code": "EET302",
+  "name": "Control Systems",
+  "branches": [
+   "Electrical and Electronics Engineering"
+  ],
+  "semester": "S6",
+  "scheme": "2019"
+ },
+ {
+  "code": "EET303",
+  "name": "Microprocessors and Microcontrollers",
+  "branches": [
+   "Computer Science and Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2019"
+ },
+ {
+  "code": "EET304",
+  "name": "Power Electronics",
+  "branches": [
+   "Electrical and Electronics Engineering"
+  ],
+  "semester": "S6",
+  "scheme": "2019"
+ },
+ {
+  "code": "EET305",
+  "name": "Signals and Systems",
+  "branches": [
+   "Electrical and Electronics Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2019"
+ },
+ {
+  "code": "EET307",
+  "name": "Microprocessors and Embedded Systems",
+  "branches": [
+   "Electrical and Electronics Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2019"
+ },
+ {
+  "code": "EET312",
+  "name": "Digital System Design",
+  "branches": [
+   "Electrical and Electronics Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2019"
+ },
+ {
+  "code": "EET333",
+  "name": "Energy Storage Systems",
+  "branches": [
+   "Electrical and Electronics Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2019"
+ },
+ {
+  "code": "EET401",
+  "name": "Power System Analysis",
+  "branches": [
+   "Electrical and Electronics Engineering"
+  ],
+  "semester": "S7",
+  "scheme": "2019"
+ },
+ {
+  "code": "EET415",
+  "name": "Electric Vehicles",
+  "branches": [
+   "Electrical and Electronics Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2019"
+ },
+ {
+  "code": "EET445",
+  "name": "Energy Storage Systems",
+  "branches": [
+   "Electrical and Electronics Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2019"
+ },
+ {
+  "code": "GAEST305",
+  "name": "Digital Electronics and Logic Design",
+  "branches": [
+   "Computer Science and Engineering"
+  ],
+  "semester": "S3",
+  "scheme": "2024"
+ },
+ {
+  "code": "GAMAT201",
+  "name": "Mathematics for Information Science - 2",
+  "branches": [
+   "Computer Science and Engineering"
+  ],
+  "semester": "S2",
+  "scheme": "2024"
+ },
+ {
+  "code": "GAMAT301",
+  "name": "Mathematics for Computer and Information Science - 3",
+  "branches": [
+   "Computer Science and Engineering"
+  ],
+  "semester": "S3",
+  "scheme": "2024"
+ },
+ {
+  "code": "GAMAT401",
+  "name": "Mathematics for Computer and Information Science - 4",
+  "branches": [
+   "Computer Science and Engineering"
+  ],
+  "semester": "S4",
+  "scheme": "2024"
+ },
+ {
+  "code": "GAPHT121",
+  "name": "Physics for Information Science",
+  "branches": [
+   "Computer Science and Engineering"
+  ],
+  "semester": "S1",
+  "scheme": "2024"
+ },
+ {
+  "code": "GBEST213",
+  "name": "Engineering Mechanics",
+  "branches": [
+   "Electronics and Communication Engineering"
+  ],
+  "semester": "S2",
+  "scheme": "2024"
+ },
+ {
+  "code": "GBMAT401",
+  "name": "Mathematics for Electrical Science - 4",
+  "branches": [
+   "Electronics and Communication Engineering"
+  ],
+  "semester": "S4",
+  "scheme": "2024"
+ },
+ {
+  "code": "GBPHT121",
+  "name": "Physics for Electrical Science",
+  "branches": [
+   "Electronics and Communication Engineering"
+  ],
+  "semester": "S1",
+  "scheme": "2024"
+ },
+ {
+  "code": "GCCYT122",
+  "name": "Chemistry for Physical Science",
+  "branches": [
+   "Mechanical Engineering"
+  ],
+  "semester": "S1",
+  "scheme": "2024"
+ },
+ {
+  "code": "GCEST103",
+  "name": "Engineering Mechanics",
+  "branches": [
+   "Electronics and Communication Engineering"
+  ],
+  "semester": "S2",
+  "scheme": "2024"
+ },
+ {
+  "code": "GCEST104",
+  "name": "Introduction to Mechanical Engineering & Civil Engineering",
+  "branches": [
+   "Mechanical Engineering"
+  ],
+  "semester": "S1",
+  "scheme": "2024"
+ },
+ {
+  "code": "GCMAT401",
+  "name": "Mathematics for Physical Science - 4",
+  "branches": [
+   "Mechanical Engineering"
+  ],
+  "semester": "S4",
+  "scheme": "2024"
+ },
+ {
+  "code": "GMEST103",
+  "name": "Engineering Graphics and Computer Aided Drawing",
+  "branches": [
+   "Computer Science and Engineering"
+  ],
+  "semester": "S1",
+  "scheme": "2024"
+ },
+ {
+  "code": "GNEST305",
+  "name": "Introduction to Artificial Intelligence and Data Science",
+  "branches": [
+   "Electronics and Communication Engineering"
+  ],
+  "semester": "S3",
+  "scheme": "2024"
+ },
+ {
+  "code": "GXCYT122",
+  "name": "Chemistry for Information Science and Electrical Science",
+  "branches": [
+   "Computer Science and Engineering"
+  ],
+  "semester": "S2",
+  "scheme": "2024"
+ },
+ {
+  "code": "GXESL208",
+  "name": "IT Workshop",
+  "branches": [
+   "Electronics and Communication Engineering"
+  ],
+  "semester": "S2",
+  "scheme": "2024"
+ },
+ {
+  "code": "GXEST104",
+  "name": "Introduction to Electrical and Electronics Engineering",
+  "branches": [
+   "Computer Science and Engineering"
+  ],
+  "semester": "S1",
+  "scheme": "2024"
+ },
+ {
+  "code": "GXEST203",
+  "name": "Foundations of Computing: From Hardware Essentials to Web Design",
+  "branches": [
+   "Computer Science and Engineering"
+  ],
+  "semester": "S2",
+  "scheme": "2024"
+ },
+ {
+  "code": "GXEST204",
+  "name": "Programming in C",
+  "branches": [
+   "Computer Science and Engineering"
+  ],
+  "semester": "S2",
+  "scheme": "2024"
+ },
+ {
+  "code": "GYMAT101",
+  "name": "Mathematics for Electrical Science and Physical Science - 1",
+  "branches": [
+   "Electronics and Communication Engineering"
+  ],
+  "semester": "S1",
+  "scheme": "2024"
+ },
+ {
+  "code": "GYMAT201",
+  "name": "Mathematics for Electrical Science and Physical Science - 2",
+  "branches": [
+   "Electronics and Communication Engineering"
+  ],
+  "semester": "S2",
+  "scheme": "2024"
+ },
+ {
+  "code": "GYMAT301",
+  "name": "Mathematics for Electrical Science and Physical Science - 3",
+  "branches": [
+   "Electronics and Communication Engineering"
+  ],
+  "semester": "S3",
+  "scheme": "2024"
+ },
+ {
+  "code": "GZEST204",
+  "name": "Basic Electrical & Electronics Engineering",
+  "branches": [
+   "Mechanical Engineering"
+  ],
+  "semester": "S2",
+  "scheme": "2024"
+ },
+ {
+  "code": "GZPHT121",
+  "name": "Physics for Physical Science and Life Science",
+  "branches": [
+   "Mechanical Engineering"
+  ],
+  "semester": "S1",
+  "scheme": "2024"
+ },
+ {
+  "code": "HS100",
+  "name": "Life Skills and Professional Communication",
+  "branches": [
+   "Electronics and Communication Engineering"
+  ],
+  "semester": "S1",
+  "scheme": "2019"
+ },
+ {
+  "code": "HS101",
+  "name": "Health and Wellness",
+  "branches": [
+   "Computer Science and Engineering"
+  ],
+  "semester": "S1",
+  "scheme": "2019"
+ },
+ {
+  "code": "HS200",
+  "name": "Engineering Entrepreneurship and IPR",
+  "branches": [
+   "Computer Science and Engineering"
+  ],
+  "semester": "S2",
+  "scheme": "2019"
+ },
+ {
+  "code": "HS300",
+  "name": "Engineering Economics",
+  "branches": [
+   "Electronics and Communication Engineering"
+  ],
+  "semester": "S3",
+  "scheme": "2019"
+ },
+ {
+  "code": "HS301",
+  "name": "Engineering Ethics and Sustainable Development",
+  "branches": [
+   "Electrical and Electronics Engineering"
+  ],
+  "semester": "S3",
+  "scheme": "2019"
+ },
+ {
+  "code": "HUT300",
+  "name": "Management for Engineers",
+  "branches": [
+   "Mechanical Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2019"
+ },
+ {
+  "code": "HUT302",
+  "name": "Human Resources Management",
+  "branches": [
+   "Mechanical Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2019"
+ },
+ {
+  "code": "HUT310",
+  "name": "Management for Engineers",
+  "branches": [
+   "Mechanical Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2019"
+ },
+ {
+  "code": "MA101",
+  "name": "Mathematics for Electrical Science and Physical Science - 1",
+  "branches": [
+   "Electronics and Communication Engineering"
+  ],
+  "semester": "S1",
+  "scheme": "2019"
+ },
+ {
+  "code": "MA102",
+  "name": "Mathematics for Electrical Science and Physical Science - 2",
+  "branches": [
+   "Electronics and Communication Engineering"
+  ],
+  "semester": "S2",
+  "scheme": "2019"
+ },
+ {
+  "code": "MA201",
+  "name": "Mathematics for Electrical Science and Physical Science - 3",
+  "branches": [
+   "Electronics and Communication Engineering"
+  ],
+  "semester": "S3",
+  "scheme": "2019"
+ },
+ {
+  "code": "MA202",
+  "name": "Mathematics for Physical Science - 4",
+  "branches": [
+   "Mechanical Engineering"
+  ],
+  "semester": "S4",
+  "scheme": "2019"
+ },
+ {
+  "code": "MAT102",
+  "name": "Mathematics for Electrical Science and Physical Science - 2",
+  "branches": [
+   "Electronics and Communication Engineering"
+  ],
+  "semester": "S2",
+  "scheme": "2019"
+ },
+ {
+  "code": "MCN301",
+  "name": "Disaster Management",
+  "branches": [
+   "Civil Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2019"
+ },
+ {
+  "code": "ME100",
+  "name": "Engineering Mechanics",
+  "branches": [
+   "Electronics and Communication Engineering"
+  ],
+  "semester": "S2",
+  "scheme": "2019"
+ },
+ {
+  "code": "ME101",
+  "name": "Introduction to Mechanical Engineering & Civil Engineering",
+  "branches": [
+   "Mechanical Engineering"
+  ],
+  "semester": "S1",
+  "scheme": "2019"
+ },
+ {
+  "code": "ME202",
+  "name": "Internal Combustion Engines",
+  "branches": [
+   "Mechanical Engineering"
+  ],
+  "semester": "S2",
+  "scheme": "2019"
+ },
+ {
+  "code": "ME203",
+  "name": "Mechanics of Solids",
+  "branches": [
+   "Mechanical Engineering"
+  ],
+  "semester": "S3",
+  "scheme": "2019"
+ },
+ {
+  "code": "ME204",
+  "name": "Fluid Mechanics and Machinery",
+  "branches": [
+   "Mechanical Engineering"
+  ],
+  "semester": "S3",
+  "scheme": "2019"
+ },
+ {
+  "code": "ME205",
+  "name": "Manufacturing Processes",
+  "branches": [
+   "Mechanical Engineering"
+  ],
+  "semester": "S3",
+  "scheme": "2019"
+ },
+ {
+  "code": "ME206",
+  "name": "Computer Aided Machine Drawing & Modelling",
+  "branches": [
+   "Mechanical Engineering"
+  ],
+  "semester": "S3",
+  "scheme": "2019"
+ },
+ {
+  "code": "ME301",
+  "name": "Machine Tools and Metrology",
+  "branches": [
+   "Mechanical Engineering"
+  ],
+  "semester": "S4",
+  "scheme": "2019"
+ },
+ {
+  "code": "ME302",
+  "name": "Engineering Thermodynamics",
+  "branches": [
+   "Mechanical Engineering"
+  ],
+  "semester": "S4",
+  "scheme": "2019"
+ },
+ {
+  "code": "ME303",
+  "name": "Mechanics of Machinery",
+  "branches": [
+   "Mechanical Engineering"
+  ],
+  "semester": "S4",
+  "scheme": "2019"
+ },
+ {
+  "code": "ME304",
+  "name": "Turbo Machinery",
+  "branches": [
+   "Mechanical Engineering"
+  ],
+  "semester": "S4",
+  "scheme": "2019"
+ },
+ {
+  "code": "ME305",
+  "name": "Nuclear Energy",
+  "branches": [
+   "Mechanical Engineering"
+  ],
+  "semester": "S4",
+  "scheme": "2019"
+ },
+ {
+  "code": "ME306",
+  "name": "Composite Materials",
+  "branches": [
+   "Mechanical Engineering"
+  ],
+  "semester": "S4",
+  "scheme": "2019"
+ },
+ {
+  "code": "ME307",
+  "name": "Components of Intelligent Systems",
+  "branches": [
+   "Mechanical Engineering"
+  ],
+  "semester": "S4",
+  "scheme": "2019"
+ },
+ {
+  "code": "ME308",
+  "name": "Advanced Mechanics of Solids",
+  "branches": [
+   "Mechanical Engineering"
+  ],
+  "semester": "S4",
+  "scheme": "2019"
+ },
+ {
+  "code": "ME309",
+  "name": "Advanced Welding Technology",
+  "branches": [
+   "Mechanical Engineering"
+  ],
+  "semester": "S4",
+  "scheme": "2019"
+ },
+ {
+  "code": "ME310",
+  "name": "Technology Management",
+  "branches": [
+   "Mechanical Engineering"
+  ],
+  "semester": "S4",
+  "scheme": "2019"
+ },
+ {
+  "code": "ME311",
+  "name": "Fluid Mechanics & Machines Lab",
+  "branches": [
+   "Mechanical Engineering"
+  ],
+  "semester": "S4",
+  "scheme": "2019"
+ },
+ {
+  "code": "MEL331",
+  "name": "Thermal Engineering Lab-1",
+  "branches": [
+   "Mechanical Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2019"
+ },
+ {
+  "code": "MEL333",
+  "name": "Mechanical Engineering Lab",
+  "branches": [
+   "Mechanical Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2019"
+ },
+ {
+  "code": "MET301",
+  "name": "Dynamics of Machinery",
+  "branches": [
+   "Mechanical Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2019"
+ },
+ {
+  "code": "MET302",
+  "name": "Heat and Mass Transfer",
+  "branches": [
+   "Mechanical Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2019"
+ },
+ {
+  "code": "MET303",
+  "name": "Advanced Manufacturing Engineering",
+  "branches": [
+   "Mechanical Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2019"
+ },
+ {
+  "code": "MET312",
+  "name": "Computational Fluid Dynamics",
+  "branches": [
+   "Mechanical Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2019"
+ },
+ {
+  "code": "MET322",
+  "name": "Design for Manufacture and Assembly",
+  "branches": [
+   "Mechanical Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2019"
+ },
+ {
+  "code": "MET332",
+  "name": "Computer Aided Design and Analysis",
+  "branches": [
+   "Mechanical Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2019"
+ },
+ {
+  "code": "MET342",
+  "name": "Additive Manufacturing",
+  "branches": [
+   "Mechanical Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2019"
+ },
+ {
+  "code": "MET352",
+  "name": "Instrumentation and Control Systems",
+  "branches": [
+   "Mechanical Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2019"
+ },
+ {
+  "code": "MET362",
+  "name": "Energy Economics and Policy",
+  "branches": [
+   "Mechanical Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2019"
+ },
+ {
+  "code": "MET372",
+  "name": "Human Resources Management",
+  "branches": [
+   "Mechanical Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2019"
+ },
+ {
+  "code": "MET382",
+  "name": "Operations Research",
+  "branches": [
+   "Mechanical Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2019"
+ },
+ {
+  "code": "MET413",
+  "name": "Computational Fluid Dynamics",
+  "branches": [
+   "Mechanical Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2019"
+ },
+ {
+  "code": "MET415",
+  "name": "Operations Research",
+  "branches": [
+   "Mechanical Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2019"
+ },
+ {
+  "code": "MET425",
+  "name": "Design for Manufacture and Assembly",
+  "branches": [
+   "Mechanical Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2019"
+ },
+ {
+  "code": "MET435",
+  "name": "Computer Aided Design and Analysis",
+  "branches": [
+   "Mechanical Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2019"
+ },
+ {
+  "code": "MET445",
+  "name": "Additive Manufacturing",
+  "branches": [
+   "Mechanical Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2019"
+ },
+ {
+  "code": "MET455",
+  "name": "Instrumentation and Control Systems",
+  "branches": [
+   "Mechanical Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2019"
+ },
+ {
+  "code": "MET465",
+  "name": "Energy Economics and Policy",
+  "branches": [
+   "Mechanical Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2019"
+ },
+ {
+  "code": "NS201",
+  "name": "Basic Ship Theory",
+  "branches": [
+   "Mechanical Engineering"
+  ],
+  "semester": "S2",
+  "scheme": "2019"
+ },
+ {
+  "code": "PBCET304",
+  "name": "Surveying & Geomatics",
+  "branches": [
+   "Civil Engineering"
+  ],
+  "semester": "S3",
+  "scheme": "2024"
+ },
+ {
+  "code": "PBCET404",
+  "name": "Design of Concrete Structures",
+  "branches": [
+   "Civil Engineering"
+  ],
+  "semester": "S4",
+  "scheme": "2024"
+ },
+ {
+  "code": "PBCET504",
+  "name": "Foundation Engineering",
+  "branches": [
+   "Civil Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2024"
+ },
+ {
+  "code": "PBCST304",
+  "name": "Object Oriented Programming",
+  "branches": [
+   "Computer Science and Engineering"
+  ],
+  "semester": "S3",
+  "scheme": "2024"
+ },
+ {
+  "code": "PBCST404",
+  "name": "Computer Organization and Architecture",
+  "branches": [
+   "Computer Science and Engineering"
+  ],
+  "semester": "S4",
+  "scheme": "2024"
+ },
+ {
+  "code": "PBCST504",
+  "name": "Microcontrollers",
+  "branches": [
+   "Computer Science and Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2024"
+ },
+ {
+  "code": "PBECL507",
+  "name": "Digital Signal Processing Lab",
+  "branches": [
+   "Electronics and Communication Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2024"
+ },
+ {
+  "code": "PBECT304",
+  "name": "Logic Circuit Design",
+  "branches": [
+   "Electronics and Communication Engineering"
+  ],
+  "semester": "S3",
+  "scheme": "2024"
+ },
+ {
+  "code": "PBECT404",
+  "name": "Microcontrollers",
+  "branches": [
+   "Electronics and Communication Engineering"
+  ],
+  "semester": "S4",
+  "scheme": "2024"
+ },
+ {
+  "code": "PBECT504",
+  "name": "Digital Signal Processing",
+  "branches": [
+   "Electronics and Communication Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2024"
+ },
+ {
+  "code": "PBEET304",
+  "name": "Analog Electronics",
+  "branches": [
+   "Electrical and Electronics Engineering"
+  ],
+  "semester": "S3",
+  "scheme": "2024"
+ },
+ {
+  "code": "PBEET404",
+  "name": "Digital Electronics",
+  "branches": [
+   "Electrical and Electronics Engineering"
+  ],
+  "semester": "S4",
+  "scheme": "2024"
+ },
+ {
+  "code": "PBEET504",
+  "name": "Microprocessors and Embedded Systems",
+  "branches": [
+   "Electrical and Electronics Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2024"
+ },
+ {
+  "code": "PBMET304",
+  "name": "Manufacturing Processes",
+  "branches": [
+   "Mechanical Engineering"
+  ],
+  "semester": "S3",
+  "scheme": "2024"
+ },
+ {
+  "code": "PBMET404",
+  "name": "Mechanics of Machinery",
+  "branches": [
+   "Mechanical Engineering"
+  ],
+  "semester": "S4",
+  "scheme": "2024"
+ },
+ {
+  "code": "PBMET504",
+  "name": "Management for Engineers",
+  "branches": [
+   "Mechanical Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2024"
+ },
+ {
+  "code": "PCAGT205",
+  "name": "Crop Production & Protection Technologies",
+  "branches": [
+   "Mechanical Engineering"
+  ],
+  "semester": "S2",
+  "scheme": "2024"
+ },
+ {
+  "code": "PCAUT205",
+  "name": "Internal Combustion Engines",
+  "branches": [
+   "Mechanical Engineering"
+  ],
+  "semester": "S2",
+  "scheme": "2024"
+ },
+ {
+  "code": "PCCEL307",
+  "name": "Surveying and Geomatics Lab",
+  "branches": [
+   "Civil Engineering"
+  ],
+  "semester": "S3",
+  "scheme": "2024"
+ },
+ {
+  "code": "PCCEL308",
+  "name": "Fluid Mechanics Lab",
+  "branches": [
+   "Civil Engineering"
+  ],
+  "semester": "S3",
+  "scheme": "2024"
+ },
+ {
+  "code": "PCCEL407",
+  "name": "Materials Testing Lab (Group C)",
+  "branches": [
+   "Civil Engineering"
+  ],
+  "semester": "S4",
+  "scheme": "2024"
+ },
+ {
+  "code": "PCCEL408",
+  "name": "Civil Engineering Modelling Lab",
+  "branches": [
+   "Civil Engineering"
+  ],
+  "semester": "S4",
+  "scheme": "2024"
+ },
+ {
+  "code": "PCCEL507",
+  "name": "Geotechnical Engineering Lab",
+  "branches": [
+   "Civil Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2024"
+ },
+ {
+  "code": "PCCEL508",
+  "name": "Concrete Lab (MT-2)",
+  "branches": [
+   "Civil Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2024"
+ },
+ {
+  "code": "PCCET205",
+  "name": "Mechanics of Solids (Civil Engineering)",
+  "branches": [
+   "Mechanical Engineering"
+  ],
+  "semester": "S2",
+  "scheme": "2024"
+ },
+ {
+  "code": "PCCET302",
+  "name": "Fluid Mechanics",
+  "branches": [
+   "Civil Engineering"
+  ],
+  "semester": "S3",
+  "scheme": "2024"
+ },
+ {
+  "code": "PCCET303",
+  "name": "Structural Analysis – I",
+  "branches": [
+   "Civil Engineering"
+  ],
+  "semester": "S3",
+  "scheme": "2024"
+ },
+ {
+  "code": "PCCET402",
+  "name": "Soil Mechanics",
+  "branches": [
+   "Civil Engineering"
+  ],
+  "semester": "S4",
+  "scheme": "2024"
+ },
+ {
+  "code": "PCCET403",
+  "name": "Structural Analysis – II",
+  "branches": [
+   "Civil Engineering"
+  ],
+  "semester": "S4",
+  "scheme": "2024"
+ },
+ {
+  "code": "PCCET501",
+  "name": "Hydrology and Water Resources Engineering",
+  "branches": [
+   "Civil Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2024"
+ },
+ {
+  "code": "PCCET502",
+  "name": "Transportation Engineering",
+  "branches": [
+   "Civil Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2024"
+ },
+ {
+  "code": "PCCET503",
+  "name": "Environmental Engineering",
+  "branches": [
+   "Civil Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2024"
+ },
+ {
+  "code": "PCCSL307",
+  "name": "Data Structures Lab",
+  "branches": [
+   "Computer Science and Engineering"
+  ],
+  "semester": "S3",
+  "scheme": "2024"
+ },
+ {
+  "code": "PCCSL308",
+  "name": "Digital Lab",
+  "branches": [
+   "Computer Science and Engineering"
+  ],
+  "semester": "S3",
+  "scheme": "2024"
+ },
+ {
+  "code": "PCCSL407",
+  "name": "Operating Systems Lab",
+  "branches": [
+   "Computer Science and Engineering"
+  ],
+  "semester": "S4",
+  "scheme": "2024"
+ },
+ {
+  "code": "PCCSL408",
+  "name": "DBMS Lab",
+  "branches": [
+   "Computer Science and Engineering"
+  ],
+  "semester": "S4",
+  "scheme": "2024"
+ },
+ {
+  "code": "PCCSL507",
+  "name": "Networks Lab",
+  "branches": [
+   "Computer Science and Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2024"
+ },
+ {
+  "code": "PCCSL508",
+  "name": "Machine Learning Lab",
+  "branches": [
+   "Computer Science and Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2024"
+ },
+ {
+  "code": "PCCST205",
+  "name": "Discrete Mathematical Structures",
+  "branches": [
+   "Computer Science and Engineering"
+  ],
+  "semester": "S2",
+  "scheme": "2024"
+ },
+ {
+  "code": "PCCST302",
+  "name": "Theory of Computation",
+  "branches": [
+   "Computer Science and Engineering"
+  ],
+  "semester": "S3",
+  "scheme": "2024"
+ },
+ {
+  "code": "PCCST303",
+  "name": "Data Structures and Algorithms",
+  "branches": [
+   "Computer Science and Engineering"
+  ],
+  "semester": "S3",
+  "scheme": "2024"
+ },
+ {
+  "code": "PCCST402",
+  "name": "Database Management Systems",
+  "branches": [
+   "Computer Science and Engineering"
+  ],
+  "semester": "S4",
+  "scheme": "2024"
+ },
+ {
+  "code": "PCCST403",
+  "name": "Operating Systems",
+  "branches": [
+   "Computer Science and Engineering"
+  ],
+  "semester": "S4",
+  "scheme": "2024"
+ },
+ {
+  "code": "PCCST501",
+  "name": "Computer Networks",
+  "branches": [
+   "Computer Science and Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2024"
+ },
+ {
+  "code": "PCCST502",
+  "name": "Design and Analysis of Algorithms",
+  "branches": [
+   "Computer Science and Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2024"
+ },
+ {
+  "code": "PCCST503",
+  "name": "Machine Learning",
+  "branches": [
+   "Computer Science and Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2024"
+ },
+ {
+  "code": "PCECL307",
+  "name": "Analog Circuits and Simulation Lab",
+  "branches": [
+   "Electronics and Communication Engineering"
+  ],
+  "semester": "S3",
+  "scheme": "2024"
+ },
+ {
+  "code": "PCECL308",
+  "name": "Logic Circuit Design Laboratory",
+  "branches": [
+   "Electronics and Communication Engineering"
+  ],
+  "semester": "S3",
+  "scheme": "2024"
+ },
+ {
+  "code": "PCECL407",
+  "name": "Linear Integrated Circuits Lab",
+  "branches": [
+   "Electronics and Communication Engineering"
+  ],
+  "semester": "S4",
+  "scheme": "2024"
+ },
+ {
+  "code": "PCECL408",
+  "name": "Microcontroller and Embedded System Lab",
+  "branches": [
+   "Electronics and Communication Engineering"
+  ],
+  "semester": "S4",
+  "scheme": "2024"
+ },
+ {
+  "code": "PCECL508",
+  "name": "Communication Lab I",
+  "branches": [
+   "Electronics and Communication Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2024"
+ },
+ {
+  "code": "PCECT302",
+  "name": "Solid State Devices",
+  "branches": [
+   "Electronics and Communication Engineering"
+  ],
+  "semester": "S3",
+  "scheme": "2024"
+ },
+ {
+  "code": "PCECT303",
+  "name": "Analog Circuits",
+  "branches": [
+   "Electronics and Communication Engineering"
+  ],
+  "semester": "S3",
+  "scheme": "2024"
+ },
+ {
+  "code": "PCECT402",
+  "name": "Signals and Systems",
+  "branches": [
+   "Computer Science and Engineering"
+  ],
+  "semester": "S4",
+  "scheme": "2024"
+ },
+ {
+  "code": "PCECT403",
+  "name": "Linear Integrated Circuits",
+  "branches": [
+   "Electronics and Communication Engineering"
+  ],
+  "semester": "S4",
+  "scheme": "2024"
+ },
+ {
+  "code": "PCECT501",
+  "name": "Electromagnetics",
+  "branches": [
+   "Electronics and Communication Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2024"
+ },
+ {
+  "code": "PCECT502",
+  "name": "Analog and Digital Communication",
+  "branches": [
+   "Electronics and Communication Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2024"
+ },
+ {
+  "code": "PCECT503",
+  "name": "Control Systems",
+  "branches": [
+   "Electronics and Communication Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2024"
+ },
+ {
+  "code": "PCEEL307",
+  "name": "Electrical Machines Lab - I",
+  "branches": [
+   "Electrical and Electronics Engineering"
+  ],
+  "semester": "S3",
+  "scheme": "2024"
+ },
+ {
+  "code": "PCEEL308",
+  "name": "Analog Electronics Lab",
+  "branches": [
+   "Electrical and Electronics Engineering"
+  ],
+  "semester": "S3",
+  "scheme": "2024"
+ },
+ {
+  "code": "PCEEL407",
+  "name": "DC Machines & Transformers Lab",
+  "branches": [
+   "Electrical and Electronics Engineering"
+  ],
+  "semester": "S4",
+  "scheme": "2024"
+ },
+ {
+  "code": "PCEEL408",
+  "name": "Power Electronics and Drives Lab",
+  "branches": [
+   "Electrical and Electronics Engineering"
+  ],
+  "semester": "S4",
+  "scheme": "2024"
+ },
+ {
+  "code": "PCEEL507",
+  "name": "AC Machines Lab",
+  "branches": [
+   "Electrical and Electronics Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2024"
+ },
+ {
+  "code": "PCEEL508",
+  "name": "Microprocessors and Embedded Systems Lab",
+  "branches": [
+   "Electrical and Electronics Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2024"
+ },
+ {
+  "code": "PCEET302",
+  "name": "Circuits & Networks",
+  "branches": [
+   "Electrical and Electronics Engineering"
+  ],
+  "semester": "S3",
+  "scheme": "2024"
+ },
+ {
+  "code": "PCEET303",
+  "name": "DC Machines & Transformers",
+  "branches": [
+   "Electrical and Electronics Engineering"
+  ],
+  "semester": "S3",
+  "scheme": "2024"
+ },
+ {
+  "code": "PCEET402",
+  "name": "Synchronous & Induction Machines",
+  "branches": [
+   "Electrical and Electronics Engineering"
+  ],
+  "semester": "S4",
+  "scheme": "2024"
+ },
+ {
+  "code": "PCEET403",
+  "name": "Power Electronics and Drives",
+  "branches": [
+   "Electrical and Electronics Engineering"
+  ],
+  "semester": "S4",
+  "scheme": "2024"
+ },
+ {
+  "code": "PCEET501",
+  "name": "Power Generation, Transmission and Protection",
+  "branches": [
+   "Electrical and Electronics Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2024"
+ },
+ {
+  "code": "PCEET502",
+  "name": "Electromagnetic Theory",
+  "branches": [
+   "Electrical and Electronics Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2024"
+ },
+ {
+  "code": "PCEET503",
+  "name": "Signals and Systems",
+  "branches": [
+   "Electrical and Electronics Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2024"
+ },
+ {
+  "code": "PCMAT302",
+  "name": "Foundation of Machine Learning",
+  "branches": [
+   "Computer Science and Engineering"
+  ],
+  "semester": "S3",
+  "scheme": "2024"
+ },
+ {
+  "code": "PCMEL307",
+  "name": "Computer Aided Machine Drawing & Modelling",
+  "branches": [
+   "Mechanical Engineering"
+  ],
+  "semester": "S3",
+  "scheme": "2024"
+ },
+ {
+  "code": "PCMEL308",
+  "name": "Materials Testing Lab",
+  "branches": [
+   "Mechanical Engineering"
+  ],
+  "semester": "S3",
+  "scheme": "2024"
+ },
+ {
+  "code": "PCMEL407",
+  "name": "Fluid Mechanics & Machines Lab",
+  "branches": [
+   "Mechanical Engineering"
+  ],
+  "semester": "S4",
+  "scheme": "2024"
+ },
+ {
+  "code": "PCMEL408",
+  "name": "Manufacturing Technology Lab",
+  "branches": [
+   "Mechanical Engineering"
+  ],
+  "semester": "S4",
+  "scheme": "2024"
+ },
+ {
+  "code": "PCMEL507",
+  "name": "Thermal Engineering Lab-1",
+  "branches": [
+   "Mechanical Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2024"
+ },
+ {
+  "code": "PCMEL508",
+  "name": "Mechanical Engineering Lab",
+  "branches": [
+   "Mechanical Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2024"
+ },
+ {
+  "code": "PCMET302",
+  "name": "Mechanics of Solids",
+  "branches": [
+   "Mechanical Engineering"
+  ],
+  "semester": "S3",
+  "scheme": "2024"
+ },
+ {
+  "code": "PCMET303",
+  "name": "Fluid Mechanics and Machinery",
+  "branches": [
+   "Mechanical Engineering"
+  ],
+  "semester": "S3",
+  "scheme": "2024"
+ },
+ {
+  "code": "PCMET402",
+  "name": "Machine Tools and Metrology",
+  "branches": [
+   "Mechanical Engineering"
+  ],
+  "semester": "S4",
+  "scheme": "2024"
+ },
+ {
+  "code": "PCMET403",
+  "name": "Engineering Thermodynamics",
+  "branches": [
+   "Mechanical Engineering"
+  ],
+  "semester": "S4",
+  "scheme": "2024"
+ },
+ {
+  "code": "PCMET501",
+  "name": "Dynamics of Machinery",
+  "branches": [
+   "Mechanical Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2024"
+ },
+ {
+  "code": "PCMET502",
+  "name": "Advanced Manufacturing Engineering",
+  "branches": [
+   "Mechanical Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2024"
+ },
+ {
+  "code": "PCMET503",
+  "name": "Heat and Mass Transfer",
+  "branches": [
+   "Mechanical Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2024"
+ },
+ {
+  "code": "PCNST205",
+  "name": "Basic Ship Theory",
+  "branches": [
+   "Mechanical Engineering"
+  ],
+  "semester": "S2",
+  "scheme": "2024"
+ },
+ {
+  "code": "PECET411",
+  "name": "Advanced Solid Mechanics",
+  "branches": [
+   "Civil Engineering"
+  ],
+  "semester": "S4",
+  "scheme": "2024"
+ },
+ {
+  "code": "PECET412",
+  "name": "Concrete Technology",
+  "branches": [
+   "Civil Engineering"
+  ],
+  "semester": "S4",
+  "scheme": "2024"
+ },
+ {
+  "code": "PECET413",
+  "name": "Mechanics of Fluid Flow",
+  "branches": [
+   "Civil Engineering"
+  ],
+  "semester": "S4",
+  "scheme": "2024"
+ },
+ {
+  "code": "PECET414",
+  "name": "Cartography and GIS",
+  "branches": [
+   "Civil Engineering"
+  ],
+  "semester": "S4",
+  "scheme": "2024"
+ },
+ {
+  "code": "PECET415",
+  "name": "Architecture and Building Services",
+  "branches": [
+   "Civil Engineering"
+  ],
+  "semester": "S4",
+  "scheme": "2024"
+ },
+ {
+  "code": "PECET416",
+  "name": "Engineering Geology",
+  "branches": [
+   "Civil Engineering"
+  ],
+  "semester": "S4",
+  "scheme": "2024"
+ },
+ {
+  "code": "PECET417",
+  "name": "Numerical Methods for Engineers",
+  "branches": [
+   "Civil Engineering"
+  ],
+  "semester": "S4",
+  "scheme": "2024"
+ },
+ {
+  "code": "PECET418",
+  "name": "Environmental Law and Policy",
+  "branches": [
+   "Civil Engineering"
+  ],
+  "semester": "S4",
+  "scheme": "2024"
+ },
+ {
+  "code": "PECET521",
+  "name": "Advanced Structural Analysis",
+  "branches": [
+   "Civil Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2024"
+ },
+ {
+  "code": "PECET522",
+  "name": "Modern Construction Technology",
+  "branches": [
+   "Civil Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2024"
+ },
+ {
+  "code": "PECET523",
+  "name": "Open Channel Hydraulics",
+  "branches": [
+   "Civil Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2024"
+ },
+ {
+  "code": "PECET524",
+  "name": "Disaster Management",
+  "branches": [
+   "Civil Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2024"
+ },
+ {
+  "code": "PECET525",
+  "name": "Design of Prestressed Concrete",
+  "branches": [
+   "Civil Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2024"
+ },
+ {
+  "code": "PECET526",
+  "name": "Applied Hydrology and Climatology",
+  "branches": [
+   "Civil Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2024"
+ },
+ {
+  "code": "PECET527",
+  "name": "Town Planning",
+  "branches": [
+   "Civil Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2024"
+ },
+ {
+  "code": "PECET528",
+  "name": "Optimization Techniques and Operational Research",
+  "branches": [
+   "Civil Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2024"
+ },
+ {
+  "code": "PECST411",
+  "name": "Software Engineering",
+  "branches": [
+   "Computer Science and Engineering"
+  ],
+  "semester": "S4",
+  "scheme": "2024"
+ },
+ {
+  "code": "PECST412",
+  "name": "Pattern Recognition",
+  "branches": [
+   "Computer Science and Engineering"
+  ],
+  "semester": "S4",
+  "scheme": "2024"
+ },
+ {
+  "code": "PECST413",
+  "name": "Functional Programming",
+  "branches": [
+   "Computer Science and Engineering"
+  ],
+  "semester": "S4",
+  "scheme": "2024"
+ },
+ {
+  "code": "PECST414",
+  "name": "Coding Theory",
+  "branches": [
+   "Computer Science and Engineering"
+  ],
+  "semester": "S4",
+  "scheme": "2024"
+ },
+ {
+  "code": "PECST415",
+  "name": "VLSI Design",
+  "branches": [
+   "Computer Science and Engineering"
+  ],
+  "semester": "S4",
+  "scheme": "2024"
+ },
+ {
+  "code": "PECST416",
+  "name": "Signals and Systems",
+  "branches": [
+   "Computer Science and Engineering"
+  ],
+  "semester": "S4",
+  "scheme": "2024"
+ },
+ {
+  "code": "PECST417",
+  "name": "Soft Computing",
+  "branches": [
+   "Computer Science and Engineering"
+  ],
+  "semester": "S4",
+  "scheme": "2024"
+ },
+ {
+  "code": "PECST418",
+  "name": "Computational Geometry",
+  "branches": [
+   "Computer Science and Engineering"
+  ],
+  "semester": "S4",
+  "scheme": "2024"
+ },
+ {
+  "code": "PECST419",
+  "name": "Cyber Ethics, Privacy and Legal Issues",
+  "branches": [
+   "Computer Science and Engineering"
+  ],
+  "semester": "S4",
+  "scheme": "2024"
+ },
+ {
+  "code": "PECST495",
+  "name": "Advanced Data Structures",
+  "branches": [
+   "Computer Science and Engineering"
+  ],
+  "semester": "S4",
+  "scheme": "2024"
+ },
+ {
+  "code": "PECST521",
+  "name": "Software Project Management",
+  "branches": [
+   "Computer Science and Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2024"
+ },
+ {
+  "code": "PECST522",
+  "name": "Artificial Intelligence",
+  "branches": [
+   "Computer Science and Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2024"
+ },
+ {
+  "code": "PECST523",
+  "name": "Data Analytics",
+  "branches": [
+   "Computer Science and Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2024"
+ },
+ {
+  "code": "PECST524",
+  "name": "Data Compression",
+  "branches": [
+   "Computer Science and Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2024"
+ },
+ {
+  "code": "PECST525",
+  "name": "Data Mining",
+  "branches": [
+   "Computer Science and Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2024"
+ },
+ {
+  "code": "PECST526",
+  "name": "Digital Signal Processing",
+  "branches": [
+   "Computer Science and Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2024"
+ },
+ {
+  "code": "PECST527",
+  "name": "Computer Graphics & Multimedia",
+  "branches": [
+   "Computer Science and Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2024"
+ },
+ {
+  "code": "PECST528",
+  "name": "Advanced Java Programming",
+  "branches": [
+   "Computer Science and Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2024"
+ },
+ {
+  "code": "PECST595",
+  "name": "Advanced Graph Algorithms",
+  "branches": [
+   "Computer Science and Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2024"
+ },
+ {
+  "code": "PEECT411",
+  "name": "Instrumentation",
+  "branches": [
+   "Electronics and Communication Engineering"
+  ],
+  "semester": "S4",
+  "scheme": "2024"
+ },
+ {
+  "code": "PEECT412",
+  "name": "Power Electronics",
+  "branches": [
+   "Electronics and Communication Engineering"
+  ],
+  "semester": "S4",
+  "scheme": "2024"
+ },
+ {
+  "code": "PEECT413",
+  "name": "Machine Learning",
+  "branches": [
+   "Electronics and Communication Engineering"
+  ],
+  "semester": "S4",
+  "scheme": "2024"
+ },
+ {
+  "code": "PEECT414",
+  "name": "Object Oriented Programming",
+  "branches": [
+   "Computer Science and Engineering"
+  ],
+  "semester": "S3",
+  "scheme": "2024"
+ },
+ {
+  "code": "PEECT415",
+  "name": "Digital System Design",
+  "branches": [
+   "Electronics and Communication Engineering"
+  ],
+  "semester": "S4",
+  "scheme": "2024"
+ },
+ {
+  "code": "PEECT416",
+  "name": "Digital System Design",
+  "branches": [
+   "Electronics and Communication Engineering"
+  ],
+  "semester": "S4",
+  "scheme": "2024"
+ },
+ {
+  "code": "PEECT521",
+  "name": "Biomedical Engineering",
+  "branches": [
+   "Electronics and Communication Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2024"
+ },
+ {
+  "code": "PEECT522",
+  "name": "Data Structures",
+  "branches": [
+   "Electronics and Communication Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2024"
+ },
+ {
+  "code": "PEECT523",
+  "name": "Sensors and Actuators",
+  "branches": [
+   "Electronics and Communication Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2024"
+ },
+ {
+  "code": "PEECT524",
+  "name": "ARM Architecture and Programming",
+  "branches": [
+   "Electronics and Communication Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2024"
+ },
+ {
+  "code": "PEECT525",
+  "name": "ARM Architecture, Programming and Interfacing",
+  "branches": [
+   "Electronics and Communication Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2024"
+ },
+ {
+  "code": "PEECT526",
+  "name": "High Speed Digital Design",
+  "branches": [
+   "Electronics and Communication Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2024"
+ },
+ {
+  "code": "PEECT527",
+  "name": "Estimation and Detection",
+  "branches": [
+   "Electronics and Communication Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2024"
+ },
+ {
+  "code": "PEEET411",
+  "name": "Electronic Instrumentation",
+  "branches": [
+   "Electrical and Electronics Engineering"
+  ],
+  "semester": "S4",
+  "scheme": "2024"
+ },
+ {
+  "code": "PEEET412",
+  "name": "Renewable Energy Sources",
+  "branches": [
+   "Electrical and Electronics Engineering"
+  ],
+  "semester": "S4",
+  "scheme": "2024"
+ },
+ {
+  "code": "PEEET413",
+  "name": "Mathematics for Machine Learning",
+  "branches": [
+   "Electrical and Electronics Engineering"
+  ],
+  "semester": "S4",
+  "scheme": "2024"
+ },
+ {
+  "code": "PEEET414",
+  "name": "Theory of Computation",
+  "branches": [
+   "Computer Science and Engineering"
+  ],
+  "semester": "S3",
+  "scheme": "2024"
+ },
+ {
+  "code": "PEEET416",
+  "name": "Computer Organization",
+  "branches": [
+   "Electrical and Electronics Engineering"
+  ],
+  "semester": "S4",
+  "scheme": "2024"
+ },
+ {
+  "code": "PEEET417",
+  "name": "Analog Integrated Circuits",
+  "branches": [
+   "Electrical and Electronics Engineering"
+  ],
+  "semester": "S4",
+  "scheme": "2024"
+ },
+ {
+  "code": "PEEET418",
+  "name": "Illumination Technology",
+  "branches": [
+   "Electrical and Electronics Engineering"
+  ],
+  "semester": "S4",
+  "scheme": "2024"
+ },
+ {
+  "code": "PEEET419",
+  "name": "Object Oriented Programming",
+  "branches": [
+   "Computer Science and Engineering"
+  ],
+  "semester": "S3",
+  "scheme": "2024"
+ },
+ {
+  "code": "PEEET521",
+  "name": "Energy Storage Systems",
+  "branches": [
+   "Electrical and Electronics Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2024"
+ },
+ {
+  "code": "PEEET522",
+  "name": "Electric Vehicles",
+  "branches": [
+   "Electrical and Electronics Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2024"
+ },
+ {
+  "code": "PEEET523",
+  "name": "Digital System Design",
+  "branches": [
+   "Electrical and Electronics Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2024"
+ },
+ {
+  "code": "PEEET524",
+  "name": "Software Engineering",
+  "branches": [
+   "Electrical and Electronics Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2024"
+ },
+ {
+  "code": "PEEET526",
+  "name": "Data Structures",
+  "branches": [
+   "Electrical and Electronics Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2024"
+ },
+ {
+  "code": "PEEET527",
+  "name": "Introduction to Machine Learning",
+  "branches": [
+   "Electrical and Electronics Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2024"
+ },
+ {
+  "code": "PEEET528",
+  "name": "Computer Network Systems",
+  "branches": [
+   "Electrical and Electronics Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2024"
+ },
+ {
+  "code": "PEMET411",
+  "name": "Turbo Machinery",
+  "branches": [
+   "Mechanical Engineering"
+  ],
+  "semester": "S4",
+  "scheme": "2024"
+ },
+ {
+  "code": "PEMET412",
+  "name": "Nuclear Energy",
+  "branches": [
+   "Mechanical Engineering"
+  ],
+  "semester": "S4",
+  "scheme": "2024"
+ },
+ {
+  "code": "PEMET413",
+  "name": "Composite Materials",
+  "branches": [
+   "Mechanical Engineering"
+  ],
+  "semester": "S4",
+  "scheme": "2024"
+ },
+ {
+  "code": "PEMET414",
+  "name": "Components of Intelligent Systems",
+  "branches": [
+   "Mechanical Engineering"
+  ],
+  "semester": "S4",
+  "scheme": "2024"
+ },
+ {
+  "code": "PEMET415",
+  "name": "Advanced Mechanics of Solids",
+  "branches": [
+   "Mechanical Engineering"
+  ],
+  "semester": "S4",
+  "scheme": "2024"
+ },
+ {
+  "code": "PEMET416",
+  "name": "Advanced Welding Technology",
+  "branches": [
+   "Mechanical Engineering"
+  ],
+  "semester": "S4",
+  "scheme": "2024"
+ },
+ {
+  "code": "PEMET417",
+  "name": "Technology Management",
+  "branches": [
+   "Mechanical Engineering"
+  ],
+  "semester": "S4",
+  "scheme": "2024"
+ },
+ {
+  "code": "PEMET418",
+  "name": "Supply Chain and Logistics Management",
+  "branches": [
+   "Mechanical Engineering"
+  ],
+  "semester": "S4",
+  "scheme": "2024"
+ },
+ {
+  "code": "PEMET419",
+  "name": "Supply Chain Management",
+  "branches": [
+   "Mechanical Engineering"
+  ],
+  "semester": "S4",
+  "scheme": "2024"
+ },
+ {
+  "code": "PEMET521",
+  "name": "Computational Fluid Dynamics",
+  "branches": [
+   "Mechanical Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2024"
+ },
+ {
+  "code": "PEMET522",
+  "name": "Design for Manufacture and Assembly",
+  "branches": [
+   "Mechanical Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2024"
+ },
+ {
+  "code": "PEMET523",
+  "name": "Computer Aided Design and Analysis",
+  "branches": [
+   "Mechanical Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2024"
+ },
+ {
+  "code": "PEMET524",
+  "name": "Additive Manufacturing",
+  "branches": [
+   "Mechanical Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2024"
+ },
+ {
+  "code": "PEMET525",
+  "name": "Instrumentation and Control Systems",
+  "branches": [
+   "Mechanical Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2024"
+ },
+ {
+  "code": "PEMET526",
+  "name": "Energy Economics and Policy",
+  "branches": [
+   "Mechanical Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2024"
+ },
+ {
+  "code": "PEMET527",
+  "name": "Human Resources Management",
+  "branches": [
+   "Mechanical Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2024"
+ },
+ {
+  "code": "PEMET528",
+  "name": "Operations Research",
+  "branches": [
+   "Mechanical Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2024"
+ },
+ {
+  "code": "PH100",
+  "name": "Physics for Physical Science and Life Science",
+  "branches": [
+   "Mechanical Engineering"
+  ],
+  "semester": "S1",
+  "scheme": "2019"
+ },
+ {
+  "code": "PH101",
+  "name": "Physics for Electrical Science",
+  "branches": [
+   "Electronics and Communication Engineering"
+  ],
+  "semester": "S1",
+  "scheme": "2019"
+ },
+ {
+  "code": "UCEST105",
+  "name": "Algorithmic Thinking with Python",
+  "branches": [
+   "Electronics and Communication Engineering"
+  ],
+  "semester": "S1",
+  "scheme": "2024"
+ },
+ {
+  "code": "UCEST206",
+  "name": "Engineering Entrepreneurship and IPR",
+  "branches": [
+   "Computer Science and Engineering"
+  ],
+  "semester": "S2",
+  "scheme": "2024"
+ },
+ {
+  "code": "UCHUT128",
+  "name": "Life Skills and Professional Communication",
+  "branches": [
+   "Electronics and Communication Engineering"
+  ],
+  "semester": "S1",
+  "scheme": "2024"
+ },
+ {
+  "code": "UCHUT346",
+  "name": "Engineering Economics",
+  "branches": [
+   "Electronics and Communication Engineering"
+  ],
+  "semester": "S3",
+  "scheme": "2024"
+ },
+ {
+  "code": "UCHUT347",
+  "name": "Engineering Ethics and Sustainable Development",
+  "branches": [
+   "Electrical and Electronics Engineering"
+  ],
+  "semester": "S3",
+  "scheme": "2024"
+ },
+ {
+  "code": "UCHWT127",
+  "name": "Health and Wellness",
+  "branches": [
+   "Computer Science and Engineering"
+  ],
+  "semester": "S1",
+  "scheme": "2024"
+ }
+]

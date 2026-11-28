@@ -1,0 +1,50 @@
+import unittest
+
+from exporter.catalogue import CORE_BRANCHES, filter_catalogue, normalise_branch, scheme_of
+
+
+class CatalogueTests(unittest.TestCase):
+    def test_core_branches_exact(self):
+        self.assertEqual(CORE_BRANCHES, (
+            "Computer Science and Engineering", "Electronics and Communication Engineering",
+            "Electrical and Electronics Engineering", "Mechanical Engineering", "Civil Engineering"))
+
+    def test_normalise_observed_spellings(self):
+        # distinct `branch` values seen in the live ktunotes viewer bundle on 2026-11-29
+        seen = {"CSE": "Computer Science and Engineering", "ECE": "Electronics and Communication Engineering",
+                "EEE": "Electrical and Electronics Engineering", "MECH": "Mechanical Engineering",
+                "CIVIL": "Civil Engineering"}
+        for raw, want in seen.items():
+            self.assertEqual(normalise_branch(raw), want, raw)
+        for raw in ("Computer Science and Engineering", "civil", " Mech "):
+            self.assertIn(normalise_branch(raw), CORE_BRANCHES)
+
+    def test_non_core_is_none(self):
+        for raw in ("IT", "AIDS", "CHEMICAL", "CSD", "AI", "", "Information Technology", None):
+            self.assertIsNone(normalise_branch(raw), raw)  # type: ignore[arg-type]
+
+    def test_scheme(self):
+        for c in ("PCCST501", "GAMAT301", "PBCST601", "PECST522"):
+            self.assertEqual(scheme_of(c), "2024", c)
+        for c in ("CST303", "MA101", "HUT200", "EC201"):
+            self.assertEqual(scheme_of(c), "2019", c)
+
+    def test_filter_merges_and_drops(self):
+        raw = [
+            {"code": "MA101", "name": "Maths 1", "sem": "S1", "branch": "ECE"},
+            {"code": "MA101", "name": "Maths 1", "sem": "S1", "branch": "CSE"},
+            {"code": "ITT201", "name": "IT thing", "sem": "S3", "branch": "IT"},
+            {"code": "PCCST502", "name": "Design and Analysis of Algorithms", "sem": "S5", "branch": "CSE"},
+            {"code": "GAMAT301", "name": "Maths 3", "sem": "S3", "branch": "CSE"},
+        ]
+        out = filter_catalogue(raw)
+        self.assertEqual([e["code"] for e in out], ["GAMAT301", "MA101", "PCCST502"])
+        ma = out[1]
+        self.assertEqual(ma, {"code": "MA101", "name": "Maths 1", "branches": [
+            "Computer Science and Engineering", "Electronics and Communication Engineering"],
+            "semester": "S1", "scheme": "2019"})
+        self.assertEqual(out[2]["scheme"], "2024")
+
+
+if __name__ == "__main__":
+    unittest.main()

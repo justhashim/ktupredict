@@ -5,7 +5,9 @@
   "CST306",
   "CS302"
  ],
- "branches": [],
+ "branches": [
+  "Computer Science and Engineering"
+ ],
  "semester": "S5",
  "scheme": "2024",
  "status": "live",
