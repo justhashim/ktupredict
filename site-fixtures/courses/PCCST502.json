@@ -1223,17 +1223,10 @@
     "random": 0.8890055555555555
    }
   },
-  "materials_report": [
-   "Materials report (each download is tried up to 3 times):",
-   "- Past papers: 10 selected of 21 available; 10 downloaded; read: 8 with text, 2 scans (images only)",
-   "- Used in the forecast: 8 papers (240 questions)",
-   "- Not used:",
-   "  - May 2024 CST306: duplicate of 2024 CST306",
-   "  - Apr 2025 CST306: duplicate of 2025 CST306",
-   "- Model paper: 26 questions used",
-   "- Notes: 6 PDFs found, 6 downloaded, 4 with text; 4 used for topics and ranking; 2 scans (not used until read from notes/img/)",
-   "- Syllabus: read (4 modules)"
-  ]
+  "counts": {
+   "papers": 9,
+   "questions": 240
+  }
  },
  "pdf": {
   "set1": "/pdf/PCCST502-set1.pdf",

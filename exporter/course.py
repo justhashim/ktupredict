@@ -114,7 +114,7 @@ def build_course(ci: CourseInput, catalogue_entry: dict | None) -> tuple[dict, G
             "paper": h.paper if h else None,
             "optimistic": bool(holdout and holdout[-1].get("optimistic")),
             "backtest": res.get("backtest", {}),
-            "materials_report": res.get("materials_report", []),
+            "counts": {"papers": len(res.get("papers", [])), "questions": int(res.get("n_questions") or 0)},
         },
         "pdf": {"set1": f"/pdf/{code}-set1.pdf" if set1 else None,
                 "set2": f"/pdf/{code}-set2.pdf" if set2 else None},

@@ -71,6 +71,17 @@ class ExportTests(unittest.TestCase):
         self.assertEqual({p.name: p.read_bytes() for p in d.glob("*.json")}, before)
         self.assertEqual([p.name for p in self.tmp.glob(".keep*")], [])
 
+    def test_raw_materials_report_not_exported(self):
+        for code in LIVE:
+            text = (self.tmp / "courses" / f"{code}.json").read_text()
+            self.assertNotIn("materials_report", text)
+            self.assertNotIn("ktu.py", text)
+            self.assertNotIn("prepare", text)
+            conf = self.course(code)["confidence"]
+            self.assertEqual(sorted(conf["counts"]), ["papers", "questions"])
+            self.assertEqual(conf["counts"]["papers"], len(conf["papers_used"]))
+            self.assertIsInstance(conf["counts"]["questions"], int)
+
     def test_contract_fields(self):
         c = self.course("PCCST502")
         for k in ["code", "name", "branches", "semester", "scheme", "status", "generated", "skill_version", "pattern",

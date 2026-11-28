@@ -4,7 +4,6 @@ interface Props { c: Course }
 const { c } = Astro.props;
 const bt = Object.entries(c.confidence.backtest ?? {});
 const pct = (x: number) => `${Math.round(x * 100)}%`;
-const report = Array.isArray(c.confidence.materials_report) ? c.confidence.materials_report : String(c.confidence.materials_report ?? '').split('\n');
 const basisText = c.confidence.basis === 'holdout'
   ? `The headline score predicts ${/model/i.test(c.confidence.paper ?? '') ? 'the official model paper' : `the real ${c.confidence.paper ?? 'latest'} paper`} from the earlier papers only.`
   : c.confidence.basis === 'backtest' ? 'The headline score is the average of predicting each past paper from the papers before it.' : '';
@@ -21,9 +20,7 @@ const basisText = c.confidence.basis === 'holdout'
         <tbody>{bt.map(([s, v]) => <tr><td>{s}</td><td>{pct(v.mean)}</td><td>{pct(v.worst)}</td><td>{pct(v.random)}</td></tr>)}</tbody>
       </table>
     )}
-    {report.filter(Boolean).length > 0 && (
-      <ul>{report.filter(Boolean).map((l) => <li>{l.replace(/^\s*-\s*/, '')}</li>)}</ul>
-    )}
+    <p>Built from {c.confidence.counts.papers} papers and {c.confidence.counts.questions} questions.</p>
     <p class="sub">Generated {c.generated ?? 'unknown date'}. Forecasts are predictions: use them to decide what to read first, not what to skip.</p>
   </div>
 </details>
