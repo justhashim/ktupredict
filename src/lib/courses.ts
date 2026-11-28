@@ -34,7 +34,8 @@ export function getCourses(): Course[] {
   const dir = path.resolve(coursesDir());
   if (!fs.existsSync(dir)) return [];
   return fs.readdirSync(dir).filter((f) => f.endsWith('.json')).sort()
-    .map((f) => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')) as Course);
+    .map((f) => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')) as Course)
+    .filter((c) => c.status === 'live');
 }
 
 export function getCatalogue(): CatalogueEntry[] {
