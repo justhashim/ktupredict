@@ -1,0 +1,52 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# Read-only token; pull requests get no secrets (plain pull_request, never pull_request_target).
+permissions:
+  contents: read
+
+jobs:
+  python:
+    name: python (${{ matrix.python }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.12", "3.14"]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      # Exporter tests use committed fixtures only: no study folder, no network.
+      - name: Exporter tests
+        run: python -m unittest discover -s tests -v
+
+  site:
+    name: site
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install poppler (PDF text checks)
+        run: sudo apt-get update && sudo apt-get install -y poppler-utils
+      - run: npm ci
+      - name: Test build (site fixtures, including the hostile-text course)
+        run: npm run build:test
+      - name: Site tests
+        run: npm run test:site
+      - name: Production build
+        run: npm run build
