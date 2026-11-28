@@ -119,6 +119,8 @@ test('study plan copy', () => {
 
 test('how sure are we is collapsed', () => {
   assert.match(html, /<details[^>]*id="confidence"/);
+  assert.doesNotMatch(html, /ktu\.py|prepare/);
+  assert.match(textOf(html), /Built from \d+ papers and \d+ questions/);
   assert.match(text, /How sure are we\?/);
 });
 

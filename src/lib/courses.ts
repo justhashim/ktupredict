@@ -20,7 +20,7 @@ export interface Course {
   module_notes: { module: number; text: string }[];
   confidence: {
     papers_used: string[]; basis: string | null; paper: string | null; optimistic?: boolean;
-    backtest: Record<string, { mean: number; worst: number; random: number }>; materials_report: string[] | string;
+    backtest: Record<string, { mean: number; worst: number; random: number }>; counts: { papers: number; questions: number };
   };
   pdf: { set1: string | null; set2: string | null };
   preview_reasons?: string[];
