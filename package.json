@@ -9,10 +9,14 @@
     "preview": "astro preview",
     "astro": "astro",
     "test:site": "npm run build:test && node --test --test-concurrency=1 \"tests-site/*.test.ts\"",
-    "build:test": "COURSES_DIR=site-fixtures/courses CATALOGUE=site-fixtures/catalogue.json astro build --outDir dist-test"
+    "build:test": "COURSES_DIR=site-fixtures/courses CATALOGUE=site-fixtures/catalogue.json astro build --outDir dist-test",
+    "pdf": "node scripts/pdf.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "3.7.6",
     "astro": "7.4.1"
+  },
+  "devDependencies": {
+    "playwright": "1.65.1"
   }
 }
