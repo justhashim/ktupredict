@@ -1,0 +1,1279 @@
+{
+ "_note": "Drafted automatically: 81 from past questions. Edit freely: merge, split, rename, add topics from scanned notes. | 2026-11-25: modules re-mapped to the real PCEOT501 Nov 2026 paper (module_rat206 keeps the old one); ARM and 8051-program topics added.",
+ "topics": {
+  "M1_RATE_BAUD": {
+   "name": "Module 1: rate, baud",
+   "module": 3,
+   "syllabus": "in",
+   "model": false,
+   "notes": [],
+   "weight_hint": 0.707,
+   "examples": [
+    "Define baud rate."
+   ],
+   "source": "past questions",
+   "module_rat206": 1
+  },
+  "M1_FEATURES_MICROCONTROLLER": {
+   "name": "Module 1: features, microcontroller",
+   "module": 1,
+   "syllabus": "in",
+   "model": false,
+   "notes": [],
+   "weight_hint": 1.225,
+   "examples": [
+    "List few features of 8051 microcontroller?",
+    "List the main features of 8051 Microcontroller.",
+    "Describe the unique features of an 8051 microcontroller with a neat diagram showing its architecture and related hardware."
+   ],
+   "source": "past questions",
+   "module_rat206": 1
+  },
+  "M1_USED_MICROCONTROLLER": {
+   "name": "Module 1: used, microcontroller",
+   "module": 1,
+   "syllabus": "in",
+   "model": false,
+   "notes": [],
+   "weight_hint": 1.0,
+   "examples": [
+    "Briefly explain the registers used in the 8051 microcontroller.",
+    "Describe the different types of buses used in 8051 Microcontroller."
+   ],
+   "source": "past questions",
+   "module_rat206": 1
+  },
+  "M1_PIN_MICROCONTROLLER": {
+   "name": "Module 1: pin, microcontroller",
+   "module": 1,
+   "syllabus": "in",
+   "model": false,
+   "notes": [],
+   "weight_hint": 0.707,
+   "examples": [
+    "Draw the pin diagram of 8051 microcontroller."
+   ],
+   "source": "past questions",
+   "module_rat206": 1
+  },
+  "M1_MODES_ADDRESSING": {
+   "name": "Module 1: modes, addressing",
+   "module": 2,
+   "syllabus": "in",
+   "model": false,
+   "notes": [],
+   "weight_hint": 1.414,
+   "examples": [
+    "Explain briefly the five addressing modes of 8051 with example for each.",
+    "Compare an immediate addressing mode with an indexed addressing mode in 8051 with suitable examples.",
+    "Describe the different types of addressing modes in 8051.",
+    "CPU can access data in various ways which are called addressing modes. Explain the various addressing modes used by the 8051 microcontroller."
+   ],
+   "source": "past questions",
+   "module_rat206": 1
+  },
+  "M1_AFTER_CONTAINS_SKETCH": {
+   "name": "Module 1: after, contains, sketch",
+   "module": 1,
+   "syllabus": "in",
+   "model": false,
+   "notes": [],
+   "weight_hint": 0.707,
+   "examples": [
+    "After reset, the contents of internal memory of 8051 with address 0AH and 0BH contains data 22H and 33H, respectively. Sketch the contents of internal memory from address 07H to 0BH and the value of register SP, after executing the following code:\nPUSH 0AH\n:\nMOV 81H, #0BH\nPOP 09H."
+   ],
+   "source": "past questions",
+   "module_rat206": 1
+  },
+  "M1_COMPONENTS_MICROCONTROLLER": {
+   "name": "Module 1: components, microcontroller",
+   "module": 1,
+   "syllabus": "in",
+   "model": false,
+   "notes": [],
+   "weight_hint": 0.707,
+   "examples": [
+    "What are the components of an 8051 microcontroller?"
+   ],
+   "source": "past questions",
+   "module_rat206": 1
+  },
+  "M1_BETWEEN_MICROPROCESSOR_MICROCONTROLLE": {
+   "name": "Module 1: between, microprocessor, microcontroller",
+   "module": 1,
+   "syllabus": "in",
+   "model": false,
+   "notes": [],
+   "weight_hint": 1.225,
+   "examples": [
+    "Differentiate between Microcontroller and Microprocessor.",
+    "Differentiate between a microprocessor and a microcontroller.",
+    "Differentiate between RISC and CISC architectures."
+   ],
+   "source": "past questions",
+   "module_rat206": 1
+  },
+  "M1_PROCESS_WRITING_DOWN": {
+   "name": "Module 1: process, writing, down",
+   "module": 2,
+   "syllabus": "in",
+   "model": false,
+   "notes": [],
+   "weight_hint": 0.707,
+   "examples": [
+    "Write down the step by step process of writing an Assembly Language Program (ALP) with the help of a suitable example."
+   ],
+   "source": "past questions",
+   "module_rat206": 1
+  },
+  "M1_ARCHITECTURE_MICROCONTROLLER": {
+   "name": "Module 1: architecture, microcontroller",
+   "module": 1,
+   "syllabus": "in",
+   "model": false,
+   "notes": [],
+   "weight_hint": 1.414,
+   "examples": [
+    "Draw and compare Von-Neumann and Harvard architecture.",
+    "Explain the architecture of 8051 microcontroller with neat diagram.",
+    "Explain the architecture of 8051 Microcontroller with neat block diagram.",
+    "Define the term 'computer architecture' and summarize the type of computer architecture and instruction type of 8051 microcontroller."
+   ],
+   "source": "past questions",
+   "module_rat206": 1
+  },
+  "M1_PINS_YOUR_ANSWER": {
+   "name": "Module 1: pins, your, answer",
+   "module": 1,
+   "syllabus": "in",
+   "model": false,
+   "notes": [],
+   "weight_hint": 0.707,
+   "examples": [
+    "How are ports and pins associated in 8051 Microcontroller? Draw a suitable diagram to illustrate your answer."
+   ],
+   "source": "past questions",
+   "module_rat206": 1
+  },
+  "M1_POINTER_ABOUT_DATA": {
+   "name": "Module 1: pointer, about, data",
+   "module": 1,
+   "syllabus": "in",
+   "model": false,
+   "notes": [],
+   "weight_hint": 0.707,
+   "examples": [
+    "Explain about data pointer in 8051."
+   ],
+   "source": "past questions",
+   "module_rat206": 1
+  },
+  "M1_ORGANIZATION_MEMORY_MICROCONTROLLER": {
+   "name": "Module 1: organization, memory, microcontroller",
+   "module": 1,
+   "syllabus": "in",
+   "model": false,
+   "notes": [],
+   "weight_hint": 1.414,
+   "examples": [
+    "Explain the memory organization in 8051 microcontrollers.",
+    "Explain in detail the internal memory organization of 8051 microcontroller.",
+    "Explain in detail about the memory organization of 8051 Microcontroller.",
+    "Describe the memory organization of 8051 with a list of any 5 SFR and its role."
+   ],
+   "source": "past questions",
+   "module_rat206": 1
+  },
+  "M1_LOCATION_NUMBERS_ADD": {
+   "name": "Module 1: location, numbers, add",
+   "module": 2,
+   "syllabus": "in",
+   "model": false,
+   "notes": [],
+   "weight_hint": 1.414,
+   "examples": [
+    "Write an assembly language program to add the first 20 natural numbers and store the sum in a RAM location.",
+    "Write an assembly language program to add 10 numbers stored from 4601H to 460AH, store the result at location 460BH.",
+    "Write an ALP to add two 8 bit numbers which are stored in the memory locations 4550H and 4551H whose result should be stored in the locations 4552H and 4553H respectively.",
+    "Write an ALP program to transfer a block of data from internal memory location to external memory location."
+   ],
+   "source": "past questions",
+   "module_rat206": 1
+  },
+  "M1_STACK_R6_WHERE": {
+   "name": "Module 1: stack, r6, where",
+   "module": 2,
+   "syllabus": "in",
+   "model": false,
+   "notes": [],
+   "weight_hint": 0.707,
+   "examples": [
+    "Write an assembly language code to push R5, R6 and A onto the stack and then pop them back into R2, R3 and B, where register B=register A, R2=R6 and R3=R5."
+   ],
+   "source": "past questions",
+   "module_rat206": 1
+  },
+  "M1_MOV_DPTR_INSTRUCTION": {
+   "name": "Module 1: mov, dptr, instruction",
+   "module": 2,
+   "syllabus": "in",
+   "model": false,
+   "notes": [],
+   "weight_hint": 1.0,
+   "examples": [
+    "Consider the instruction MOV DPTR, A. Is this a valid one? Comment with reason.",
+    "Identify the addressing modes used in the following instructions of 8051: a) MOVX @DPTR, A b) PUSH 0E0H c) ADD A, R5 d) MOV @R1, A e) MOVC A, @A+DPTR f) MOV A, #10001001B."
+   ],
+   "source": "past questions",
+   "module_rat206": 1
+  },
+  "M1_CLOCK_SYSTEM_BUSES": {
+   "name": "Module 1: clock, system, buses",
+   "module": 1,
+   "syllabus": "in",
+   "model": false,
+   "notes": [],
+   "weight_hint": 0.707,
+   "examples": [
+    "Define the terms a) system clock b) system buses of a computer."
+   ],
+   "source": "past questions",
+   "module_rat206": 1
+  },
+  "M1_PORT1_STRUCTURE_MICROCONTROLLERS": {
+   "name": "Module 1: port1, structure, microcontrollers",
+   "module": 1,
+   "syllabus": "in",
+   "model": false,
+   "notes": [],
+   "weight_hint": 0.707,
+   "examples": [
+    "Draw the structure of I/O Port1 of 8051 microcontrollers."
+   ],
+   "source": "past questions",
+   "module_rat206": 1
+  },
+  "M1_PSW_FORMAT_BIT": {
+   "name": "Module 1: psw, format, bit",
+   "module": 1,
+   "syllabus": "in",
+   "model": false,
+   "notes": [],
+   "weight_hint": 0.707,
+   "examples": [
+    "Illustrate the register format of PSW with functions of each bit."
+   ],
+   "source": "past questions",
+   "module_rat206": 1
+  },
+  "M1_BASIC_COMPUTER_BLOCK": {
+   "name": "Module 1: basic, computer, block",
+   "module": 1,
+   "syllabus": "in",
+   "model": false,
+   "notes": [],
+   "weight_hint": 0.707,
+   "examples": [
+    "Describe the basic block diagram of a computer."
+   ],
+   "source": "past questions",
+   "module_rat206": 1
+  },
+  "M1_P3_P0_ALTERNATE": {
+   "name": "Module 1: p3, p0, alternate",
+   "module": 1,
+   "syllabus": "in",
+   "model": false,
+   "notes": [],
+   "weight_hint": 0.707,
+   "examples": [
+    "With the help of the pinout of 8051 microcontroller, Illustrate the alternate functions of I/O ports P3, P2 and P0."
+   ],
+   "source": "past questions",
+   "module_rat206": 1
+  },
+  "M1_OUT_TYPE_INSTRUCTIONS": {
+   "name": "Module 1: out, type, instructions",
+   "module": 2,
+   "syllabus": "in",
+   "model": false,
+   "notes": [],
+   "weight_hint": 0.707,
+   "examples": [
+    "List out the type of instructions in 8051 microcontrollers."
+   ],
+   "source": "past questions",
+   "module_rat206": 1
+  },
+  "M1_ABOVE_MUL_ACCUMULATOR": {
+   "name": "Module 1: above, mul, accumulator",
+   "module": 2,
+   "syllabus": "in",
+   "model": false,
+   "notes": [],
+   "weight_hint": 0.707,
+   "examples": [
+    "a) MUL AB c) DIV AB d) MOVX A, @DPTR explain the functions of register Accumulator in the above given instructions."
+   ],
+   "source": "past questions",
+   "module_rat206": 1
+  },
+  "M1_ADDITION_OPERATIONS_ARITHMETIC": {
+   "name": "Module 1: addition, operations, arithmetic",
+   "module": 2,
+   "syllabus": "in",
+   "model": false,
+   "notes": [],
+   "weight_hint": 0.707,
+   "examples": [
+    "Write an assembly language program to perform the following arithmetic operations a) addition b) subtraction"
+   ],
+   "source": "past questions",
+   "module_rat206": 1
+  },
+  "M2_INTERRUPT_MICROCONTROLLER_PRIORITY": {
+   "name": "Module 2: interrupt, microcontroller, priority",
+   "module": 3,
+   "syllabus": "in",
+   "model": false,
+   "notes": [],
+   "weight_hint": 1.732,
+   "examples": [
+    "Name the interrupts of 8051 microcontroller.",
+    "Discuss about Interrupt Enable (IE) and Interrupt Priority (IP) register in 8051 microcontroller.",
+    "Define an interrupt of 8051.",
+    "Explain the various interrupts in 8051 microcontrollers with their priority.",
+    "Summarize the interrupt sources of 8051 microcontroller.",
+    "What are the steps followed by the Microcontroller upon activation of an interrupt? How can an interrupt be enabled or disabled?",
+    "Describe the steps to be done by the microcontroller to handle the occurrence of an interrupt."
+   ],
+   "source": "past questions",
+   "module_rat206": 2
+  },
+  "M2_DATA_PROGRAMMED_TRANSFER": {
+   "name": "Module 2: data, programmed, transfer",
+   "module": 3,
+   "syllabus": "in",
+   "model": false,
+   "notes": [],
+   "weight_hint": 0.707,
+   "examples": [
+    "What is the various programmed data transfer method?"
+   ],
+   "source": "past questions",
+   "module_rat206": 2
+  },
+  "M2_ADDRESSES_VECTOR_INDICATE": {
+   "name": "Module 2: addresses, vector, indicate",
+   "module": 3,
+   "syllabus": "in",
+   "model": false,
+   "notes": [],
+   "weight_hint": 0.707,
+   "examples": [
+    "Explain briefly the interrupts of 8051, indicate their vector addresses."
+   ],
+   "source": "past questions",
+   "module_rat206": 2
+  },
+  "M2_DISPLAY_LCD_MESSAGE": {
+   "name": "Module 2: display, lcd, message",
+   "module": 3,
+   "syllabus": "in",
+   "model": false,
+   "notes": [],
+   "weight_hint": 1.581,
+   "examples": [
+    "Interface an LCD display to 8051 and write an ALP to display the message 'VERY GOOD'.",
+    "Explain about the interfacing of LCD peripheral with 8051 Microcontroller. Write an ALP to display the message 'HELLO' in LCD Display.",
+    "Explain the interfacing of a seven segment display with 8051 microcontroller.",
+    "Write an embedded C program to display 'MCES END SEM EXAM'25' on an LCD interfaced with ports P2 and P1 of 8051.",
+    "Write a program (embedded C) to display numbers \"0 to 9\" continuously on a 7-segment display interfaced with Port 2 of 8051."
+   ],
+   "source": "past questions",
+   "module_rat206": 2
+  },
+  "M2_TIMER_OPERATION_COUNTER": {
+   "name": "Module 2: timer, operation, counter",
+   "module": 3,
+   "syllabus": "in",
+   "model": false,
+   "notes": [],
+   "weight_hint": 1.414,
+   "examples": [
+    "What is the difference between timer and counter operation of 8051? How to start/stop the timer/counter of 8051 when i) GATE control is not used ii) GATE control is used.",
+    "8051 uses certain timers/counters. What are those timers and which register is used to set the various timer operation modes?",
+    "What is a TMOD register? Explain the different modes of timer used in 8051.",
+    "Describe in detail 4 different operating modes of Timer and counter operation of 16-bit Timer0/1 in 8051."
+   ],
+   "source": "past questions",
+   "module_rat206": 2
+  },
+  "M2_PINS_RS_232_CONNECTOR": {
+   "name": "Module 2: pins, rs-232, connector",
+   "module": 3,
+   "syllabus": "in",
+   "model": false,
+   "notes": [],
+   "weight_hint": 0.707,
+   "examples": [
+    "Explain the function of the pins of 9-pin RS-232 connector."
+   ],
+   "source": "past questions",
+   "module_rat206": 2
+  },
+  "M2_THERE_MANY_MICROPROCESSORS": {
+   "name": "Module 2: there, many, microprocessors",
+   "module": 2,
+   "syllabus": "in",
+   "model": false,
+   "notes": [],
+   "weight_hint": 0.707,
+   "examples": [
+    "In many microprocessors there are two different instructions for subtraction. What instruction does 8051 use and which circuitry is used to perform subtraction?"
+   ],
+   "source": "past questions",
+   "module_rat206": 2
+  },
+  "M2_CONNECTED_P2": {
+   "name": "Module 2: connected, p2",
+   "module": 2,
+   "syllabus": "in",
+   "model": false,
+   "notes": [],
+   "weight_hint": 1.0,
+   "examples": [
+    "LEDs are connected to ports P1 and P2. Write an 8051 C programming code that shows the count from 0 to FFH (0000 0000 to 1111 1111 in binary) on the LEDs.",
+    "Illustrate how an LED can be connected to pin P2.3 of 8051."
+   ],
+   "source": "past questions",
+   "module_rat206": 2
+  },
+  "M2_MEANS_HIGH_GOES": {
+   "name": "Module 2: means, high, goes",
+   "module": 2,
+   "syllabus": "in",
+   "model": false,
+   "notes": [],
+   "weight_hint": 0.707,
+   "examples": [
+    "Assume that bit P2.3 is an input and represents the condition of an oven. If it goes high, it means that the oven is hot. Monitor the bit continuously. Whenever it goes high, send a high-to-low pulse to port P1.5 to turn on a buzzer."
+   ],
+   "source": "past questions",
+   "module_rat206": 2
+  },
+  "M2_HELP_MICROCONTROLLER_LCD": {
+   "name": "Module 2: help, microcontroller, lcd",
+   "module": 3,
+   "syllabus": "in",
+   "model": false,
+   "notes": [],
+   "weight_hint": 1.225,
+   "examples": [
+    "With the help of a suitable example explain how LCD interfacing is done in 8051 microcontroller.",
+    "With the help of a diagram explain in detail the interrupt structure of 8051 microcontroller.",
+    "Explain LCD interfacing with 8051 microcontroller. Write an embedded C program to send letters B, C and E to the LCD using delays."
+   ],
+   "source": "past questions",
+   "module_rat206": 2
+  },
+  "M2_FUNCTION_REGISTER_SPECIAL": {
+   "name": "Module 2: function, register, special",
+   "module": 3,
+   "syllabus": "in",
+   "model": false,
+   "notes": [],
+   "weight_hint": 1.0,
+   "examples": [
+    "Describe the function of TCON special function register.",
+    "Explain PCON special function register.",
+    "Describe register format and functions of each bit of IE register."
+   ],
+   "source": "past questions",
+   "module_rat206": 2
+  },
+  "M2_LED_OFF_MICROCONTROLLER": {
+   "name": "Module 2: led, off, microcontroller",
+   "module": 2,
+   "syllabus": "in",
+   "model": false,
+   "notes": [],
+   "weight_hint": 1.225,
+   "examples": [
+    "Explain the interfacing of an LED with 8051 microcontroller using a connection diagram. Write an embedded C program to blink an LED with 8051 microcontroller.",
+    "Write an ALP to turn on and turn off an LED with 8051 microcontroller.",
+    "Write an ALP to turn on and turn off an LED by interfacing with 8051 microcontroller"
+   ],
+   "source": "past questions",
+   "module_rat206": 2
+  },
+  "M2_MUL_DIV_AB": {
+   "name": "Module 2: mul, div, ab",
+   "module": 2,
+   "syllabus": "in",
+   "model": false,
+   "notes": [],
+   "weight_hint": 0.707,
+   "examples": [
+    "Explain the function of the instructions in 8051 microcontroller: MUL AB & DIV AB."
+   ],
+   "source": "past questions",
+   "module_rat206": 2
+  },
+  "M2_PROGRAMMING_EMBEDDED": {
+   "name": "Module 2: programming, embedded",
+   "module": 2,
+   "syllabus": "in",
+   "model": false,
+   "notes": [],
+   "weight_hint": 1.0,
+   "examples": [
+    "Differentiate ALP & embedded C programming.",
+    "What is embedded C programming? How is it different from assembly level programming?"
+   ],
+   "source": "past questions",
+   "module_rat206": 2
+  },
+  "M2_TMOD_STRUCTURE_REGISTER": {
+   "name": "Module 2: tmod, structure, register",
+   "module": 3,
+   "syllabus": "in",
+   "model": false,
+   "notes": [],
+   "weight_hint": 0.707,
+   "examples": [
+    "Explain the structure of TMOD register."
+   ],
+   "source": "past questions",
+   "module_rat206": 2
+  },
+  "M2_COMMUNICATION_SERIAL_REGISTERS": {
+   "name": "Module 2: communication, serial, registers",
+   "module": 3,
+   "syllabus": "in",
+   "model": false,
+   "notes": [],
+   "weight_hint": 1.225,
+   "examples": [
+    "Explain about the serial communication registers in 8051 Microcontroller.",
+    "Describe the 8051 serial communication procedure and its registers in detail.",
+    "Explain the role of SCON register in selecting different modes of serial communication in 8051."
+   ],
+   "source": "past questions",
+   "module_rat206": 2
+  },
+  "M2_MHZ_LOADED_HEXADECIMAL": {
+   "name": "Module 2: mhz, loaded, hexadecimal",
+   "module": 3,
+   "syllabus": "in",
+   "model": false,
+   "notes": [],
+   "weight_hint": 0.707,
+   "examples": [
+    "Given the clock frequency = 11.0592MHz of 8051, calculate the hexadecimal value to be loaded into the Timer0 register to generate a delay of 1ms."
+   ],
+   "source": "past questions",
+   "module_rat206": 2
+  },
+  "M3_ELECTRONICS_COMPONENTS_APPLICATIONS": {
+   "name": "Module 3: electronics, components, applications",
+   "module": 1,
+   "syllabus": "in",
+   "model": false,
+   "notes": [],
+   "weight_hint": 1.581,
+   "examples": [
+    "What is an embedded system? What are the components of embedded system?",
+    "Define an Embedded system.",
+    "Define an Embedded System and describe the components also.",
+    "List the advantages of Embedded Systems.",
+    "Define an embedded system and list any four features of an embedded system. Explain the applications of embedded system in consumer electronics and robotics.",
+    "List 3 examples of embedded systems from consumer electronics.",
+    "Illustrate the application of Embedded System in Automotive Electronics."
+   ],
+   "source": "past questions",
+   "module_rat206": 3
+  },
+  "M3_DOG_WATCH_TIMER": {
+   "name": "Module 3: dog, watch, timer",
+   "module": 1,
+   "syllabus": "in",
+   "model": false,
+   "notes": [],
+   "weight_hint": 0.707,
+   "examples": [
+    "What is watch dog timer?"
+   ],
+   "source": "past questions",
+   "module_rat206": 3
+  },
+  "M3_PROCESS_DESIGN_STEPS": {
+   "name": "Module 3: process, design, steps",
+   "module": 1,
+   "syllabus": "in",
+   "model": false,
+   "notes": [],
+   "weight_hint": 1.581,
+   "examples": [
+    "Explain in detail the design process in embedded system.",
+    "Explain in detail the embedded system design process.",
+    "Explain in detail the steps involved in embedded system design process with neat diagram.",
+    "Identify the different steps involved in the Embedded System Design Process.",
+    "Describe the hardware-software co-design steps in the Embedded System development process."
+   ],
+   "source": "past questions",
+   "module_rat206": 3
+  },
+  "M3_HARDWARE_SYSTEMS_EMBEDDED": {
+   "name": "Module 3: hardware, systems, embedded",
+   "module": 1,
+   "syllabus": "in",
+   "model": false,
+   "notes": [],
+   "weight_hint": 1.0,
+   "examples": [
+    "List the hardware units that must be present in the embedded systems.",
+    "Draw and explain in detail the Embedded System Hardware Architecture."
+   ],
+   "source": "past questions",
+   "module_rat206": 3
+  },
+  "M3_GENERAL_PURPOSE_SYSTEM": {
+   "name": "Module 3: general, purpose, system",
+   "module": 1,
+   "syllabus": "in",
+   "model": false,
+   "notes": [],
+   "weight_hint": 1.225,
+   "examples": [
+    "Define kernel? What are the different functions handled by a general purpose kernel?",
+    "List the general features of an embedded system.",
+    "Compare general purpose computer system with an Embedded System."
+   ],
+   "source": "past questions",
+   "module_rat206": 3
+  },
+  "M3_ADDRESS_TECHNIQUES_TRANSLATION": {
+   "name": "Module 3: address, techniques, translation",
+   "module": 1,
+   "syllabus": "in",
+   "model": false,
+   "notes": [],
+   "weight_hint": 0.707,
+   "examples": [
+    "Explain the memory management units and address translation techniques."
+   ],
+   "source": "past questions",
+   "module_rat206": 3
+  },
+  "M3_CHARACTERISTICS_SYSTEM_EMBEDDED": {
+   "name": "Module 3: characteristics, system, embedded",
+   "module": 1,
+   "syllabus": "in",
+   "model": false,
+   "notes": [],
+   "weight_hint": 1.0,
+   "examples": [
+    "What are the important characteristics of an Embedded System?",
+    "Discuss the desirable features and characteristics of an Embedded System."
+   ],
+   "source": "past questions",
+   "module_rat206": 3
+  },
+  "M3_PRODUCT_MODEL_DEVELOPMENT": {
+   "name": "Module 3: product, model, development",
+   "module": 1,
+   "syllabus": "in",
+   "model": false,
+   "notes": [],
+   "weight_hint": 1.414,
+   "examples": [
+    "Developing an embedded system mainly goes through various phases of the development life cycle. List down the various stages of the Embedded Product Development life cycle.",
+    "Explain in detail any two embedded product life cycle models with necessary diagrams.",
+    "Draw the waterfall model of the embedded product development process and explain it.",
+    "Discuss the waterfall model of embedded product development lifecycle.",
+    "Summarize the embedded system development Water-fall lifecycle model."
+   ],
+   "source": "past questions",
+   "module_rat206": 3
+  },
+  "M3_ASSUMPTIONS_RESOURCES_REQUIRED": {
+   "name": "Module 3: assumptions, resources, required",
+   "module": 1,
+   "syllabus": "in",
+   "model": false,
+   "notes": [],
+   "weight_hint": 0.707,
+   "examples": [
+    "What hardware and software resources are required for designing an embedded system for an alarm clock? List your assumptions and support your answer with the help of a suitable block diagram."
+   ],
+   "source": "past questions",
+   "module_rat206": 3
+  },
+  "M3_TOOLS_CHAIN_SOFTWARE": {
+   "name": "Module 3: tools, chain, software",
+   "module": 1,
+   "syllabus": "in",
+   "model": false,
+   "notes": [],
+   "weight_hint": 1.414,
+   "examples": [
+    "List the software development tools in an embedded system and state the function of Compiler and Debugger.",
+    "Explain in detail the software development tools used in Embedded System design process.",
+    "Explain Tool chain in embedded system architecture.",
+    "Explain the need of Tool chains in embedded system."
+   ],
+   "source": "past questions",
+   "module_rat206": 3
+  },
+  "M3_DEVICE_DRIVERS_SYSTEMS": {
+   "name": "Module 3: device, drivers, systems",
+   "module": 1,
+   "syllabus": "in",
+   "model": false,
+   "notes": [],
+   "weight_hint": 1.0,
+   "examples": [
+    "Describe the parallel port and serial port device drivers in embedded systems.",
+    "Describe middleware and device drivers in embedded system software.",
+    "Explain about memory and device peripherals in embedded systems."
+   ],
+   "source": "past questions",
+   "module_rat206": 3
+  },
+  "M3_SOC": {
+   "name": "Module 3: soc",
+   "module": 1,
+   "syllabus": "in",
+   "model": false,
+   "notes": [],
+   "weight_hint": 1.0,
+   "examples": [
+    "Explain the concept of SoC.",
+    "What is SoC? Give example."
+   ],
+   "source": "past questions",
+   "module_rat206": 3
+  },
+  "M3_ASSEMBLER_BETWEEN_INTERPRETER": {
+   "name": "Module 3: assembler, between, interpreter",
+   "module": 1,
+   "syllabus": "in",
+   "model": false,
+   "notes": [],
+   "weight_hint": 0.707,
+   "examples": [
+    "Differentiate between an assembler and an interpreter."
+   ],
+   "source": "past questions",
+   "module_rat206": 3
+  },
+  "M3_OPERATING_SYSTEM": {
+   "name": "Module 3: operating, system",
+   "module": 1,
+   "syllabus": "in",
+   "model": false,
+   "notes": [],
+   "weight_hint": 0.707,
+   "examples": [
+    "Define an Operating System. Give examples."
+   ],
+   "source": "past questions",
+   "module_rat206": 3
+  },
+  "M3_TYPES_IDENTIFY_SYSTEMS": {
+   "name": "Module 3: types, identify, systems",
+   "module": 1,
+   "syllabus": "in",
+   "model": false,
+   "notes": [],
+   "weight_hint": 0.707,
+   "examples": [
+    "Identify the different types of Embedded Systems."
+   ],
+   "source": "past questions",
+   "module_rat206": 3
+  },
+  "M4_WE_ARDUINO_IDE": {
+   "name": "Module 4: we, arduino, ide",
+   "module": 1,
+   "syllabus": "old",
+   "model": false,
+   "notes": [],
+   "weight_hint": 1.414,
+   "examples": [
+    "What is Arduino?",
+    "What is an IDE? What are the features of Arduino IDE?",
+    "Describe how we can program Arduino using the Arduino IDE.",
+    "Why we should use Arduino?",
+    "Why should we use Arduino? In which language was the Arduino software written?",
+    "How can we configure Arduino Uno pins as input and output. Give examples."
+   ],
+   "source": "past questions",
+   "module_rat206": 4
+  },
+  "M4_RTOS": {
+   "name": "Module 4: rtos",
+   "module": 1,
+   "syllabus": "partial",
+   "model": false,
+   "notes": [],
+   "weight_hint": 1.225,
+   "examples": [
+    "What is called RTOS?",
+    "Explain RTOS and compare RTOS with General purpose OS.",
+    "List 3 examples for RTOS.",
+    "Compare GPIO with RTOS."
+   ],
+   "source": "past questions",
+   "module_rat206": 4
+  },
+  "M4_KERNEL_MONOLITHIC_FUNCTION": {
+   "name": "Module 4: kernel, monolithic, function",
+   "module": 1,
+   "syllabus": "old",
+   "model": false,
+   "notes": [],
+   "weight_hint": 1.414,
+   "examples": [
+    "What do you meant by kernel function?",
+    "Define the term kernel. What are its functions? Discuss the two types of kernels with suitable examples.",
+    "List the advantage and disadvantages of Monolithic Kernel.",
+    "Differentiate between microkernel and monolithic kernel."
+   ],
+   "source": "past questions",
+   "module_rat206": 4
+  },
+  "M4_BOARD_ARDUINO_UNO": {
+   "name": "Module 4: board, arduino, uno",
+   "module": 1,
+   "syllabus": "old",
+   "model": false,
+   "notes": [],
+   "weight_hint": 1.732,
+   "examples": [
+    "Briefly explain the architecture of Arduino board with neat block diagram.",
+    "Explain different pins/parts of Arduino Board.",
+    "Explain the different pins of Arduino Uno Board.",
+    "Draw the board level schematic representation of Arduino Uno and explain each component.",
+    "Explain the components of Arduino Uno board with the help of block level schematic diagram.",
+    "With the help of a board level schematic explain the different elements of Arduino UNO board.",
+    "Justify the recommendation for Arduino Uno board over other boards for beginners."
+   ],
+   "source": "past questions",
+   "module_rat206": 4
+  },
+  "M4_MOTOR_STEPPER_DIRECTION": {
+   "name": "Module 4: motor, stepper, direction",
+   "module": 3,
+   "syllabus": "in",
+   "model": false,
+   "notes": [],
+   "weight_hint": 1.225,
+   "examples": [
+    "Briefly explain how the stepper motor is controlled with the aid of Arduino.",
+    "Write a program to rotate stepper motor in the clockwise direction in a loop.",
+    "Write an Arduino sketch to control speed and direction of spin of a dc motor."
+   ],
+   "source": "past questions",
+   "module_rat206": 4
+  },
+  "M4_OPERATING_SYSTEM_TIME": {
+   "name": "Module 4: operating, system, time",
+   "module": 1,
+   "syllabus": "partial",
+   "model": false,
+   "notes": [],
+   "weight_hint": 1.414,
+   "examples": [
+    "What is an Embedded operating system? Briefly explain the types of embedded operating system.",
+    "Explain the characteristics of a Real Time embedded operating system.",
+    "What are the services provided by the Real Time Operating System (RTOS)? Explain the difference between RTOS and general operating system.",
+    "Describe the functions performed by an operating system.",
+    "Describe the function of a Task scheduler in an Operating System."
+   ],
+   "source": "past questions",
+   "module_rat206": 4
+  },
+  "M4_PROTOCOL_SPI_COMMUNICATION": {
+   "name": "Module 4: protocol, spi, communication",
+   "module": 3,
+   "syllabus": "in",
+   "model": false,
+   "notes": [],
+   "weight_hint": 1.732,
+   "examples": [
+    "Briefly explain the SPI and USB protocol with example.",
+    "Compare I2C and SPI protocols.",
+    "Explain the term SPI protocol.",
+    "Explain SPI communication protocol.",
+    "Discuss the features of the communication protocols RS 232 and SPI.",
+    "Identify the features of communication protocols a) USB b) I2C."
+   ],
+   "source": "past questions",
+   "module_rat206": 4
+  },
+  "M4_NOT_WHEN_NECESSARY": {
+   "name": "Module 4: not, when, necessary",
+   "module": 1,
+   "syllabus": "old",
+   "model": false,
+   "notes": [],
+   "weight_hint": 0.707,
+   "examples": [
+    "When is RTOS necessary and when is it not necessary in an embedded system?"
+   ],
+   "source": "past questions",
+   "module_rat206": 4
+  },
+  "M4_TASK": {
+   "name": "Module 4: task",
+   "module": 1,
+   "syllabus": "partial",
+   "model": false,
+   "notes": [],
+   "weight_hint": 1.225,
+   "examples": [
+    "Define task and task state.",
+    "Compare a preemptible task and a non-preemptible task.",
+    "Describe a task with the help of a state transition diagram. List the various types of tasks.",
+    "Differentiate between hard-Realtime and soft-Realtime task.",
+    "Write a short note on Context Switch and Task Synchronization."
+   ],
+   "source": "past questions",
+   "module_rat206": 4
+  },
+  "M4_THEY_WORLD_PHYSICAL": {
+   "name": "Module 4: they, world, physical",
+   "module": 1,
+   "syllabus": "old",
+   "model": false,
+   "notes": [],
+   "weight_hint": 0.707,
+   "examples": [
+    "Define sensors and actuators. Explain how they interact with the physical world."
+   ],
+   "source": "past questions",
+   "module_rat206": 4
+  },
+  "M4_SPECIFICATIONS_TECHNICAL_UNO": {
+   "name": "Module 4: specifications, technical, uno",
+   "module": 1,
+   "syllabus": "old",
+   "model": false,
+   "notes": [],
+   "weight_hint": 1.0,
+   "examples": [
+    "Give technical specifications of Arduino Uno.",
+    "Describe the technical specifications of Arduino UNO."
+   ],
+   "source": "past questions",
+   "module_rat206": 4
+  },
+  "M4_SOUND_BUZZER_PLAY": {
+   "name": "Module 4: sound, buzzer, play",
+   "module": 3,
+   "syllabus": "old",
+   "model": false,
+   "notes": [],
+   "weight_hint": 0.707,
+   "examples": [
+    "Write a program to play buzzer sound using Arduino Uno."
+   ],
+   "source": "past questions",
+   "module_rat206": 4
+  },
+  "M4_BASIC": {
+   "name": "Module 4: basic",
+   "module": 1,
+   "syllabus": "old",
+   "model": false,
+   "notes": [],
+   "weight_hint": 1.0,
+   "examples": [
+    "State the function of Scheduler. Also illustrate the basic mechanism of pre-emptive scheduling.",
+    "Describe the basic commands in Arduino."
+   ],
+   "source": "past questions",
+   "module_rat206": 4
+  },
+  "M4_FEATURES": {
+   "name": "Module 4: features",
+   "module": 1,
+   "syllabus": "old",
+   "model": false,
+   "notes": [],
+   "weight_hint": 1.0,
+   "examples": [
+    "List the main features of Atmega328.",
+    "List out the features of Atmega328P in Arduino UNO."
+   ],
+   "source": "past questions",
+   "module_rat206": 4
+  },
+  "M4_POSIX": {
+   "name": "Module 4: posix",
+   "module": 1,
+   "syllabus": "old",
+   "model": false,
+   "notes": [],
+   "weight_hint": 1.0,
+   "examples": [
+    "Explain the POSIX standard.",
+    "Define the term POSIX."
+   ],
+   "source": "past questions",
+   "module_rat206": 4
+  },
+  "M4_PROGRAM_LM35_TEMPERATURE": {
+   "name": "Module 4: program, lm35, temperature",
+   "module": 3,
+   "syllabus": "in",
+   "model": false,
+   "notes": [],
+   "weight_hint": 1.414,
+   "examples": [
+    "Explain in detail the interfacing of temperature sensor LM35 with relevant program and circuit connection.",
+    "Write a program to monitor the room temperature by interfacing LM35 and seven segment display with Arduino Uno board.",
+    "Write an embedded C program to monitor the temperature of a system using LM35 and seven segment display with the aid of Arduino Uno board.",
+    "Write a program to display numbers 0 to 9 using a 7-segment display interfaced with Arduino UNO."
+   ],
+   "source": "past questions",
+   "module_rat206": 4
+  },
+  "M4_FUNCTIONAL_LAYERS_COMPUTER": {
+   "name": "Module 4: functional, layers, computer",
+   "module": 1,
+   "syllabus": "old",
+   "model": false,
+   "notes": [],
+   "weight_hint": 1.225,
+   "examples": [
+    "Explain the functional layers of a computer system.",
+    "Explain the different functional layers of a computer system?",
+    "Explain the functional block diagram of an OS.",
+    "Describe the functional layers of an OS in detail."
+   ],
+   "source": "past questions",
+   "module_rat206": 4
+  },
+  "M4_MEMORY": {
+   "name": "Module 4: memory",
+   "module": 1,
+   "syllabus": "old",
+   "model": false,
+   "notes": [],
+   "weight_hint": 1.0,
+   "examples": [
+    "Describe the memory allocations in Arduino Uno.",
+    "Explain in detail memory hierarchy and virtual memory concept in an OS."
+   ],
+   "source": "past questions",
+   "module_rat206": 4
+  },
+  "M4_OS_PROCESS": {
+   "name": "Module 4: os, process",
+   "module": 1,
+   "syllabus": "old",
+   "model": false,
+   "notes": [],
+   "weight_hint": 1.225,
+   "examples": [
+    "Compare General Purpose OS and Real Time OS.",
+    "Describe the functions of an OS.",
+    "Draw and explain state transition diagram/process life cycle of a process in an OS.",
+    "Differentiate Task/process Vs Thread in an OS."
+   ],
+   "source": "past questions",
+   "module_rat206": 4
+  },
+  "M4_RS232_HELPS_COMMUNICATION": {
+   "name": "Module 4: rs232, helps, communication",
+   "module": 3,
+   "syllabus": "in",
+   "model": false,
+   "notes": [],
+   "weight_hint": 0.707,
+   "examples": [
+    "Explain how RS232 helps in communication."
+   ],
+   "source": "past questions",
+   "module_rat206": 4
+  },
+  "M4_BLINK_LED_PROGRAM": {
+   "name": "Module 4: blink, led, program",
+   "module": 3,
+   "syllabus": "old",
+   "model": false,
+   "notes": [],
+   "weight_hint": 1.225,
+   "examples": [
+    "Write a sketch to blink an LED using Arduino.",
+    "Write a program to blink an LED continuously.",
+    "Write a program to blink an LED with a push button switch interfaced with Arduino UNO."
+   ],
+   "source": "past questions",
+   "module_rat206": 4
+  },
+  "M4_ABSTRACTION": {
+   "name": "Module 4: abstraction",
+   "module": 1,
+   "syllabus": "old",
+   "model": false,
+   "notes": [],
+   "weight_hint": 0.707,
+   "examples": [
+    "What is abstraction?"
+   ],
+   "source": "past questions",
+   "module_rat206": 4
+  },
+  "M4_NO_PIN_MODE": {
+   "name": "Module 4: no, pin, mode",
+   "module": 1,
+   "syllabus": "old",
+   "model": false,
+   "notes": [],
+   "weight_hint": 0.707,
+   "examples": [
+    "Describe different mode options available in the pin function of Arduino UNO: pinMode (pin no, Mode)"
+   ],
+   "source": "past questions",
+   "module_rat206": 4
+  },
+  "M4_GPIO_FUNCTIONS": {
+   "name": "Module 4: gpio, functions",
+   "module": 1,
+   "syllabus": "old",
+   "model": false,
+   "notes": [],
+   "weight_hint": 1.0,
+   "examples": [
+    "Define GPIO and its associated functions.",
+    "Illustrate basic GPIO functions available in Arduino UNO."
+   ],
+   "source": "past questions",
+   "module_rat206": 4
+  },
+  "M4_DIGITAL_PWM_FEATURE": {
+   "name": "Module 4: digital, pwm, feature",
+   "module": 1,
+   "syllabus": "old",
+   "model": false,
+   "notes": [],
+   "weight_hint": 0.707,
+   "examples": [
+    "Identify the digital I/O pins of Arduino UNO which has the PWM feature."
+   ],
+   "source": "past questions",
+   "module_rat206": 4
+  },
+  "OFF_SYLLABUS": {
+   "name": "Not in the current syllabus (old-course questions)",
+   "module": 0,
+   "syllabus": "old",
+   "model": false,
+   "notes": [],
+   "source": "bucket"
+  },
+  "ARM_ARCH_RISC": {
+   "name": "ARM architecture: RISC vs CISC, why ARM is RISC, features",
+   "module": 4,
+   "syllabus": "new",
+   "model": false,
+   "notes": [],
+   "weight_hint": 1.5,
+   "source": "real paper Nov 2026 (added after the exam)"
+  },
+  "ARM_PROGRAMMERS_MODEL": {
+   "name": "ARM programmer's model: registers R0-R15, SP/LR/PC, CPSR",
+   "module": 4,
+   "syllabus": "new",
+   "model": false,
+   "notes": [],
+   "weight_hint": 1.5,
+   "source": "real paper Nov 2026 (added after the exam)"
+  },
+  "ARM_MODES": {
+   "name": "ARM operating modes: privileged and unprivileged, exceptions",
+   "module": 4,
+   "syllabus": "new",
+   "model": false,
+   "notes": [],
+   "weight_hint": 1.5,
+   "source": "real paper Nov 2026 (added after the exam)"
+  },
+  "ARM_CONDITIONAL": {
+   "name": "ARM conditional execution and condition flags (N, Z, C, V)",
+   "module": 4,
+   "syllabus": "new",
+   "model": false,
+   "notes": [],
+   "weight_hint": 1.5,
+   "source": "real paper Nov 2026 (added after the exam)"
+  },
+  "ARM_ALP": {
+   "name": "ARM assembly programs: GCD, counting 1s, loops on registers",
+   "module": 4,
+   "syllabus": "new",
+   "model": false,
+   "notes": [],
+   "weight_hint": 1.5,
+   "source": "real paper Nov 2026 (added after the exam)"
+  },
+  "ASM_DIRECTIVES": {
+   "name": "8051 assembler directives (ORG, EQU, DB, END) vs instructions",
+   "module": 2,
+   "syllabus": "new",
+   "model": false,
+   "notes": [],
+   "weight_hint": 1.5,
+   "source": "real paper Nov 2026 (added after the exam)"
+  },
+  "FLAGS_NUMERICAL": {
+   "name": "8051 flags after arithmetic: CY, AC, OV, P worked examples",
+   "module": 2,
+   "syllabus": "new",
+   "model": false,
+   "notes": [],
+   "weight_hint": 1.5,
+   "source": "real paper Nov 2026 (added after the exam)"
+  },
+  "DELAY_PROGRAMS": {
+   "name": "8051 programs with software delays: toggling ports, delay loops",
+   "module": 2,
+   "syllabus": "new",
+   "model": false,
+   "notes": [],
+   "weight_hint": 1.5,
+   "source": "real paper Nov 2026 (added after the exam)"
+  },
+  "TIMER_PROGRAMS": {
+   "name": "8051 timer programs: delay / square wave with Timer modes 1 and 2",
+   "module": 3,
+   "syllabus": "new",
+   "model": false,
+   "notes": [],
+   "weight_hint": 1.5,
+   "source": "real paper Nov 2026 (added after the exam)"
+  },
+  "SERIAL_PROGRAMS": {
+   "name": "8051 serial programs and baud-rate calculation (TH1, SMOD)",
+   "module": 3,
+   "syllabus": "new",
+   "model": false,
+   "notes": [],
+   "weight_hint": 1.5,
+   "source": "real paper Nov 2026 (added after the exam)"
+  },
+  "INTERRUPT_PROGRAMS": {
+   "name": "8051 interrupt programs: Timer ISR square wave, IE bit setting",
+   "module": 3,
+   "syllabus": "new",
+   "model": false,
+   "notes": [],
+   "weight_hint": 1.5,
+   "source": "real paper Nov 2026 (added after the exam)"
+  }
+ }
+}

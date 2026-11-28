@@ -1,0 +1,645 @@
+{
+ "_note": "Fill questions[] for each paper: {q: A1|B11a, marks, topics: [keys from topics.json], text}. Remove a paper if it is a duplicate session.",
+ "papers": [
+  {
+   "id": "Y25_GAMAT301",
+   "label": "2025 GAMAT301",
+   "type": "regular",
+   "course": "GAMAT301",
+   "source": "pyq/KTUNOTES_LIVE_GAMAT301_MATHEMATICS_FOR_INFORMATION_SCIENCE_3_2025_REGULAR.pdf",
+   "questions": [
+    {
+     "q": "A1",
+     "marks": 3,
+     "topics": [
+      "STANDARD_NORMAL_DISTRIBUTION_TABLE"
+     ],
+     "text": "2024 SCHEME SCAN THE QR CODES join our WhatsApp group get into our website For WhatsApp group website for more materials CLICK THE LOGO TO JOIN OUR TELEGRAM CHANNEL for notes and discussion and updates OUR WHATSAPP GROUP for note updates and notifications OUR WEBSITE get in and download all 2024 materials Re8NO.: Course Co ARAT301 ame: MATIIEMATICS TION SCIENCE-3 nswer all questions. Each 3 marks) CO Marks distribution function of inomial given that the",
+     "tag_score": 0.716,
+     "auto_tag": true
+    },
+    {
+     "q": "A2",
+     "marks": 3,
+     "topics": [
+      "DISCRETE_RANDOM_VARIABLES_EXPECTATION_VA"
+     ],
+     "text": "and the sum of its mean A discrete random variable X has the probability distribution I Find (i) the value of k (ii) the probability that X takes an even value.",
+     "tag_score": 0.34,
+     "auto_tag": true
+    },
+    {
+     "q": "A3",
+     "marks": 3,
+     "topics": [
+      "UNIFORM_DISTRIBUTION_WAITING_TIMES",
+      "BIVARIATE_NORMAL_JOINT_CONTINUOUS_DISTRI"
+     ],
+     "text": "distribution function of a co uous random variable x is defined xS2 2<x<6. Find(i (ii) POE > 4) x26",
+     "tag_score": 0.166,
+     "auto_tag": true
+    },
+    {
+     "q": "A4",
+     "marks": 3,
+     "topics": [
+      "EXPONENTIAL_DISTRIBUTION_LIFETIMES"
+     ],
+     "text": "ponential distribution wit P O{ > I), find mean",
+     "tag_score": 0.091,
+     "auto_tag": true
+    },
+    {
+     "q": "A5",
+     "marks": 3,
+     "topics": [
+      "STOCHASTIC_PROCESSES_CLASSIFICATION"
+     ],
+     "text": "examples for the classifi processes.",
+     "tag_score": 0.212,
+     "auto_tag": true
+    },
+    {
+     "q": "A6",
+     "marks": 3,
+     "topics": [
+      "CHEBYSHEV_S_MARKOV_S_INEQUALITIES_INDEPENDENT_BO"
+     ],
+     "text": "be independent Poisson r in vari swithmeanl.Usethe inequality to get a bound on PO(I + X2 +. . . + Xio 2 15).",
+     "tag_score": 0.148,
+     "auto_tag": true
+    },
+    {
+     "q": "A7",
+     "marks": 3,
+     "topics": [
+      "HIGHER_ORDER_MARKOV_CHAINS_STATE_TRANSIT"
+     ],
+     "text": "State Chapman-Kolmogorov theorem in homogeneous Markov Chain.",
+     "tag_score": 0.265,
+     "auto_tag": true
+    },
+    {
+     "q": "A8",
+     "marks": 3,
+     "topics": [
+      "HIGHER_ORDER_MARKOV_CHAINS_STATE_TRANSIT"
+     ],
+     "text": "If the transition probability matrix of a Markov chain is the steady state distribut of the chain. r24us question carries 9 marks)",
+     "tag_score": 0.394,
+     "auto_tag": true
+    },
+    {
+     "q": "B9a",
+     "marks": 4,
+     "topics": [
+      "HYPERGEOMETRIC_GEOMETRIC_DISTRIBUTIONS"
+     ],
+     "text": "Derive the mean and variance of the poisson Distribution. i",
+     "tag_score": 0.265,
+     "auto_tag": true
+    },
+    {
+     "q": "B9b",
+     "marks": 5,
+     "topics": [
+      "DISCRETE_RANDOM_VARIABLES_EXPECTATION_VA"
+     ],
+     "text": "Thejoint probability mass function of two random variables x and Y is given by k (x + 2y); x = 0,I, 2 ; y = 0,I, 2, i) the value of k. marglna ensity functions of x and a candidate is required to each havi possible options. He knows ect answers to 10 of these ns, an he remaining 5 questions, nswer at random. what is t probability that he answe 3 or more estions correctly? e mean and variance of the r of correct answers he gives?",
+     "tag_score": 0.209,
+     "auto_tag": true
+    },
+    {
+     "q": "B10b",
+     "marks": 4,
+     "topics": [
+      "JOINT_PROBABILITY_MASS_FUNCTIONS_MARGINA"
+     ],
+     "text": "- It is knoun that 2% of the bolts produced by a company are defective. The bo)ts are supplied in boxes of 200 bolts. What is the probability that a randomly chosen ains no more than 5 defective b n a consignment of 1000 such an be expected to have in ive bolts?",
+     "tag_score": 0.087,
+     "auto_tag": true
+    },
+    {
+     "q": "B10c",
+     "marks": 5,
+     "topics": [
+      "POISSON_BINOMIAL_DISTRIBUTIONS_IN_SYSTEM"
+     ],
+     "text": "If three independent them are negative?",
+     "tag_score": 0.039,
+     "auto_tag": true
+    },
+    {
+     "q": "B10c",
+     "marks": 4,
+     "topics": [
+      "JOINT_PROBABILITY_MASS_FUNCTIONS_MARGINA",
+      "STANDARD_NORMAL_DISTRIBUTION_TABLE"
+     ],
+     "text": "tube light bulbs produced b are normally distributed Can 100 s and standard deviation hrs. Is th ompany correct when s that 9 of its light bulbs last at le 0 hrs?",
+     "tag_score": 0.046,
+     "auto_tag": true
+    },
+    {
+     "q": "B11a",
+     "marks": 5,
+     "topics": [
+      "UNIFORM_DISTRIBUTION_WAITING_TIMES"
+     ],
+     "text": "The Pro ability distribution function of 0Con lnuous random variable x and Y is: 8xy ' 0 < y < x < 1 flx]x'yh- ( 0 , otherwise indp(X+Y < 1) (ii)Checkwhet and Y are independent",
+     "tag_score": 0.13,
+     "auto_tag": true
+    },
+    {
+     "q": "B11b",
+     "marks": 4,
+     "topics": [
+      "EXPONENTIAL_DISTRIBUTION_LIFETIMES"
+     ],
+     "text": "achine is put into operat Its lifetime is an ously for one day? (ii) Suppose the machine has not failed by the end of the first day, what is the probability that it will work for the whole of the next day?",
+     "tag_score": 0.353,
+     "auto_tag": true
+    },
+    {
+     "q": "B13a",
+     "marks": 5,
+     "topics": [
+      "CENTRAL_LIMIT_THEOREM_BATTERY_LIFE_STOCK"
+     ],
+     "text": "Ina e involving repeated throws of a ie, a person receives €3 if the r obtained is greater than or equal to and loses €3 otherwise. Using the rein, find the probability ws, the person's total",
+     "tag_score": 0.065,
+     "auto_tag": true
+    },
+    {
+     "q": "B13b",
+     "marks": 4,
+     "topics": [
+      "POISSON_PROCESS_ARRIVAL_INTERARRIVAL_DIS"
+     ],
+     "text": "minute in accordance with a Poisson rocess. Each particle emitted has a of 0.6 of being recorded nd the pro ility that 10 particles are orded in a r-minute period. e how many particles go un one-hour period? (iii) What is the expected time until loth the particle is recorded?",
+     "tag_score": 0.235,
+     "auto_tag": true
+    },
+    {
+     "q": "B14a",
+     "marks": 4,
+     "topics": [
+      "CHEBYSHEV_S_MARKOV_S_INEQUALITIES_NUMBER_WEEK_FA"
+     ],
+     "text": "Suppose the number of items produced in a factory during a week is a random variable with a mean of 500 and a variance of loo. What is the probability that the Pro tion in a given week will be between and 600?",
+     "tag_score": 0.195,
+     "auto_tag": true
+    },
+    {
+     "q": "B14b",
+     "marks": 5,
+     "topics": [
+      "POISSON_PROCESS_ARRIVAL_INTERARRIVAL_DIS"
+     ],
+     "text": "res occurring in a computer ws a poisson process. ure occurs every four hours+. Fin ability of: re occurring in the first 8 h,Ours. ure occurring in the first 8 ^hiours st two failures e next 8 hours. Mod",
+     "tag_score": 0.129,
+     "auto_tag": true
+    },
+    {
+     "q": "B15a",
+     "marks": 5,
+     "topics": [
+      "HIGHER_ORDER_MARKOV_CHAINS_STATE_TRANSIT"
+     ],
+     "text": "Th and C - are throwing ther. A alwaysthrows the ball to 8, and 8 always throws the ball to C, but C is equally likely to throw the ball to either A or 8. (i) Considering this process as a Markov chain, construct the transition bility matrix. he ball is initially with C, find the pro ility that it is with 8 after t`ro ding the ball with",
+     "tag_score": 0.154,
+     "auto_tag": true
+    },
+    {
+     "q": "B15b",
+     "marks": 4,
+     "topics": [
+      "HIGHER_ORDER_MARKOV_CHAINS_STATE_TRANSIT"
+     ],
+     "text": "Consider a Markov chain with state space s = {l, 2, 3, 4, 5} and the following transition matrix: Identi the communicating classes of the Markov chain. each communicating cla r transient. etermine whether the Markov c is Erred b]e and aperiodic.",
+     "tag_score": 0.374,
+     "auto_tag": true
+    },
+    {
+     "q": "B16a",
+     "marks": 4,
+     "topics": [
+      "MARKOV_PROPERTY_MULTI_STEP_TRANSITION_PR"
+     ],
+     "text": "AMa {Xn, n = 0,1, 2 ,... } is define te space s = {1,2, 3} wit e initial ribution = 1,2,3; andTPM P= Find (i)PO(2=3) (ii)PO(i= 1,X2=2,X3=3) (iii) PO(2=2,X3=3|Xi= 1)",
+     "tag_score": 0.033,
+     "auto_tag": true
+    },
+    {
+     "q": "B16b",
+     "marks": 5,
+     "topics": [
+      "STATIONARY_DISTRIBUTIONS_STEADY_STATE_PR"
+     ],
+     "text": "A gambler starts with a capital of ae and plays a fair coin-toss betting game. ch round, he wins {1 if a head ap d loses €1 if a tail appears. playing as soon as his eases to €4 or reduces 2024 SCHEME SCAN THE QR CODES join our WhatsApp group get into our website For WhatsApp group website for more materials CLICK THE LOGO TO JOIN OUR TELEGRAM CHANNEL for notes and discussion and updates OUR WHATSAPP GROUP for note updates and notifications OUR WEBSITE get in and download all 2024 materials",
+     "tag_score": 0.12,
+     "auto_tag": true
+    }
+   ],
+   "auto": true,
+   "scheme": "2024",
+   "extract_status": "review: Part B questions not totalling 9: {10: 13}; Part B has 7 questions, expected 8 ([9, 10, 11, 13, 14, 15, 16])"
+  },
+  {
+   "id": "NOV25_GAMAT301",
+   "label": "Nov 2025 GAMAT301",
+   "type": "regular",
+   "course": "GAMAT301",
+   "source": "pyq/KTUNOTES_LIVE_GAMAT301_MATHEMATICS_FOR_INFORMATION_SCIENCE_3_NOV_2025_REGULAR.pdf",
+   "questions": [
+    {
+     "q": "A1",
+     "marks": 3,
+     "topics": [],
+     "text": "CLICK TO JOIN SOCIAL MEDIAS Whatsapp (For notes updates get instantly and for discussion) Telegram (For notes updates and discussions internship offers) Instagram (For notification updates) Website (enter and get more resources from our website ) Search bot (to search notes very fastly) Re8NO.: Course Co ARAT301 ame: MATIIEMATICS TION SCIENCE-3 nswer all questions. Each 3 marks) CO Marks distribution function of inomial given that the"
+    },
+    {
+     "q": "A2",
+     "marks": 3,
+     "topics": [],
+     "text": "and the sum of its mean A discrete random variable X has the probability distribution I Find (i) the value of k (ii) the probability that X takes an even value."
+    },
+    {
+     "q": "A3",
+     "marks": 3,
+     "topics": [],
+     "text": "distribution function of a co uous random variable x is defined xS2 2<x<6. Find(i (ii) POE > 4) x26"
+    },
+    {
+     "q": "A4",
+     "marks": 3,
+     "topics": [],
+     "text": "ponential distribution wit P O{ > I), find mean"
+    },
+    {
+     "q": "A5",
+     "marks": 3,
+     "topics": [],
+     "text": "examples for the classifi processes."
+    },
+    {
+     "q": "A6",
+     "marks": 3,
+     "topics": [],
+     "text": "be independent Poisson r in vari swithmeanl.Usethe inequality to get a bound on PO(I + X2 +. . . + Xio 2 15)."
+    },
+    {
+     "q": "A7",
+     "marks": 3,
+     "topics": [],
+     "text": "State Chapman-Kolmogorov theorem in homogeneous Markov Chain."
+    },
+    {
+     "q": "A8",
+     "marks": 3,
+     "topics": [],
+     "text": "If the transition probability matrix of a Markov chain is the steady state distribut of the chain. r24us question carries 9 marks)"
+    },
+    {
+     "q": "B9a",
+     "marks": 4,
+     "topics": [],
+     "text": "Derive the mean and variance of the poisson Distribution. i"
+    },
+    {
+     "q": "B9b",
+     "marks": 5,
+     "topics": [],
+     "text": "Thejoint probability mass function of two random variables x and Y is given by k (x + 2y); x = 0,I, 2 ; y = 0,I, 2, i) the value of k. marglna ensity functions of x and a candidate is required to each havi possible options. He knows ect answers to 10 of these ns, an he remaining 5 questions, nswer at random. what is t probability that he answe 3 or more estions correctly? e mean and variance of the r of correct answers he gives?"
+    },
+    {
+     "q": "B10b",
+     "marks": 4,
+     "topics": [],
+     "text": "- It is knoun that 2% of the bolts produced by a company are defective. The bo)ts are supplied in boxes of 200 bolts. What is the probability that a randomly chosen ains no more than 5 defective b n a consignment of 1000 such an be expected to have in ive bolts?"
+    },
+    {
+     "q": "B10c",
+     "marks": 5,
+     "topics": [],
+     "text": "If three independent them are negative?"
+    },
+    {
+     "q": "B10c",
+     "marks": 4,
+     "topics": [],
+     "text": "tube light bulbs produced b are normally distributed Can 100 s and standard deviation hrs. Is th ompany correct when s that 9 of its light bulbs last at le 0 hrs?"
+    },
+    {
+     "q": "B11a",
+     "marks": 5,
+     "topics": [],
+     "text": "The Pro ability distribution function of 0Con lnuous random variable x and Y is: 8xy ' 0 < y < x < 1 flx]x'yh- ( 0 , otherwise indp(X+Y < 1) (ii)Checkwhet and Y are independent"
+    },
+    {
+     "q": "B11b",
+     "marks": 4,
+     "topics": [],
+     "text": "achine is put into operat Its lifetime is an ously for one day? (ii) Suppose the machine has not failed by the end of the first day, what is the probability that it will work for the whole of the next day?"
+    },
+    {
+     "q": "B13a",
+     "marks": 5,
+     "topics": [],
+     "text": "Ina e involving repeated throws of a ie, a person receives €3 if the r obtained is greater than or equal to and loses €3 otherwise. Using the rein, find the probability ws, the person's total"
+    },
+    {
+     "q": "B13b",
+     "marks": 4,
+     "topics": [],
+     "text": "minute in accordance with a Poisson rocess. Each particle emitted has a of 0.6 of being recorded nd the pro ility that 10 particles are orded in a r-minute period. e how many particles go un one-hour period? (iii) What is the expected time until loth the particle is recorded?"
+    },
+    {
+     "q": "B14a",
+     "marks": 4,
+     "topics": [],
+     "text": "Suppose the number of items produced in a factory during a week is a random variable with a mean of 500 and a variance of loo. What is the probability that the Pro tion in a given week will be between and 600?"
+    },
+    {
+     "q": "B14b",
+     "marks": 5,
+     "topics": [],
+     "text": "res occurring in a computer ws a poisson process. ure occurs every four hours+. Fin ability of: re occurring in the first 8 h,Ours. ure occurring in the first 8 ^hiours st two failures e next 8 hours. Mod"
+    },
+    {
+     "q": "B15a",
+     "marks": 5,
+     "topics": [],
+     "text": "Th and C - are throwing ther. A alwaysthrows the ball to 8, and 8 always throws the ball to C, but C is equally likely to throw the ball to either A or 8. (i) Considering this process as a Markov chain, construct the transition bility matrix. he ball is initially with C, find the pro ility that it is with 8 after t`ro ding the ball with"
+    },
+    {
+     "q": "B15b",
+     "marks": 4,
+     "topics": [],
+     "text": "Consider a Markov chain with state space s = {l, 2, 3, 4, 5} and the following transition matrix: Identi the communicating classes of the Markov chain. each communicating cla r transient. etermine whether the Markov c is Erred b]e and aperiodic."
+    },
+    {
+     "q": "B16a",
+     "marks": 4,
+     "topics": [],
+     "text": "AMa {Xn, n = 0,1, 2 ,... } is define te space s = {1,2, 3} wit e initial ribution = 1,2,3; andTPM P= Find (i)PO(2=3) (ii)PO(i= 1,X2=2,X3=3) (iii) PO(2=2,X3=3|Xi= 1)"
+    },
+    {
+     "q": "B16b",
+     "marks": 5,
+     "topics": [],
+     "text": "A gambler starts with a capital of ae and plays a fair coin-toss betting game. ch round, he wins {1 if a head ap d loses €1 if a tail appears. playing as soon as his eases to €4 or reduces CLICK HERE TO VISIT OUR WEBSITE CLICK THE LOGO TO JOIN IN OUR SOCIAL MEDIAS FOR UPDATES CLICK HERE TO CHECK PYQ CLICK HERE TO GET ALL THE PYQ OF KTU IMPORTANT TOPICS FOR EXAM CLICK HERE TO GET CLICK HERE TO GET THE SYLLABUS OF 2024 SCHEME MODEL PAPPERS OF KTU KTU SUBJECT WISE CLICK HERE TO CHECK CLICK HERE TO JOIN OUR THE LATEST WHATSAPP CHANNEL ANNOUCEMENT OF KTU (FOR LATEST UPDATES FAST ) CLICK HERE TO CHECK CLICK HERE TO USE ACTIVITY POINTS 2024 CGPA/SGPA CALCULATORS SCHEME DETAILS"
+    }
+   ],
+   "auto": true,
+   "scheme": "2024",
+   "extract_status": "review: Part B questions not totalling 9: {10: 13}; Part B has 7 questions, expected 8 ([9, 10, 11, 13, 14, 15, 16])",
+   "duplicate_of": "Y25_GAMAT301"
+  },
+  {
+   "id": "MAY26_GAMAT301",
+   "label": "May 2026 GAMAT301",
+   "type": "supplementary",
+   "course": "GAMAT301",
+   "source": "pyq/KTUNOTES_LIVE_GAMAT301_MATHEMATICS_FOR_INFORMATION_SCIENCE_3_MAY_2026_REGULAR.pdf",
+   "questions": [],
+   "auto": true,
+   "extract_status": "review: scanned or no text - transcribe from pyq/img"
+  },
+  {
+   "id": "MODEL_GAMAT301",
+   "label": "Model paper",
+   "type": "regular",
+   "course": "GAMAT301",
+   "model": true,
+   "source": "model/GAMAT301_model.pdf",
+   "questions": [
+    {
+     "q": "A1",
+     "marks": 3,
+     "topics": [
+      "DISCRETE_RANDOM_VARIABLES_EXPECTATION_VA"
+     ],
+     "text": "PART A 1 The p.m.f. of the amount of memory X (GB) in a purchased flash drive is given. x 1 2 4 8 16 P(x) .05 .10 .35 .40 .10 Find the mean and Variance",
+     "tag_score": 0.108,
+     "auto_tag": true
+    },
+    {
+     "q": "A2",
+     "marks": 3,
+     "topics": [
+      "POISSON_BINOMIAL_DISTRIBUTIONS_IN_SYSTEM"
+     ],
+     "text": "Coins are tossed 256 times. In how many tosses do you expect no heads ?",
+     "tag_score": 0.212,
+     "auto_tag": true
+    },
+    {
+     "q": "A3",
+     "marks": 3,
+     "topics": [
+      "EXPONENTIAL_DISTRIBUTION_LIFETIMES"
+     ],
+     "text": "The mileage which car owners get with a certain kind of radial tire is a random variable having an exponential distribution with mean 40000 km. Find the probability that one of these tires will last at least 20000 km.",
+     "tag_score": 0.374,
+     "auto_tag": true
+    },
+    {
+     "q": "A4",
+     "marks": 3,
+     "topics": [
+      "UNIFORM_DISTRIBUTION_WAITING_TIMES"
+     ],
+     "text": "If 𝑋 follows 𝑁(3,2), find the value of 𝑘 such that 𝑃(|𝑋 − 3| > 𝑘) = 0.05",
+     "tag_score": 0.151,
+     "auto_tag": true
+    },
+    {
+     "q": "A5",
+     "marks": 3,
+     "topics": [
+      "CHEBYSHEV_S_MARKOV_S_INEQUALITIES_NUMBER_WEEK_FA"
+     ],
+     "text": "Suppose we know that the number of items produced in a factory during a week is a random variable with mean 500. If the variance of a week’s production is known to equal 100, then what can be said about the probability that this week’s production will be between 400 and 600?",
+     "tag_score": 0.224,
+     "auto_tag": true
+    },
+    {
+     "q": "A6",
+     "marks": 3,
+     "topics": [
+      "STOCHASTIC_PROCESSES_CLASSIFICATION"
+     ],
+     "text": "Classify stochastic processes with examples.",
+     "tag_score": 0.378,
+     "auto_tag": true
+    },
+    {
+     "q": "A7",
+     "marks": 3,
+     "topics": [
+      "MARKOV_PROPERTY_MULTI_STEP_TRANSITION_PR"
+     ],
+     "text": "Whether or not it rains follows a 2 state Markov chain. If it rains one day, then it will rain the next with probability 1/2 or will be dry with probability 1/2. Overall, 40 percent of days are rainy. If it is raining on Monday, find the probability that it will rain on Thursday.",
+     "tag_score": 0.504,
+     "auto_tag": true
+    },
+    {
+     "q": "A8",
+     "marks": 3,
+     "topics": [
+      "STATIONARY_DISTRIBUTIONS_STEADY_STATE_PR"
+     ],
+     "text": "J plays a new game every day. If J wins a game, then she wins the next one with probability 0.6; if she has lost the last game but won the one preceding it, then she wins the next with probability 0.7; if she has lost the last 2 games, then she wins the next with probability 0.2. What proportion of games does J win?",
+     "tag_score": 0.683,
+     "auto_tag": true
+    },
+    {
+     "q": "B9a",
+     "marks": 4,
+     "topics": [
+      "POISSON_BINOMIAL_DISTRIBUTIONS_IN_SYSTEM"
+     ],
+     "text": "Suppose that the number of drivers who travel between a particular origin and destination during a designated time period has a Poisson distribution with parameter 𝜇 = 20. What is the probability that the number of drivers will be at most 3 ?",
+     "tag_score": 0.254,
+     "auto_tag": true
+    },
+    {
+     "q": "B9b",
+     "marks": 5,
+     "topics": [
+      "JOINT_PROBABILITY_MASS_FUNCTIONS_MARGINA"
+     ],
+     "text": "If the joint probability density function of random variables of 𝑋 and 𝑌 is given by 𝑓(𝑥, 𝑦) = 𝑐(2𝑥 + 3𝑦), 𝑥 = 0,1,2; 𝑦 = 1,2,3. Find (i) the value of 𝑐 (ii) the marginal probability distributions of 𝑋 and 𝑌 (iii) the probability distribution of 𝑋 + 𝑌.",
+     "tag_score": 0.445,
+     "auto_tag": true
+    },
+    {
+     "q": "B10a",
+     "marks": 4,
+     "topics": [
+      "JOINT_PROBABILITY_MASS_FUNCTIONS_MARGINA"
+     ],
+     "text": "If 6 of 18 new buildings in a city violate the building code, what is the probability that a building inspector, who randomly selects 4 of the new buildings, will catch (i) none (ii) exactly one of the new buildings that violate the building code?",
+     "tag_score": 0.287,
+     "auto_tag": true
+    },
+    {
+     "q": "B10b",
+     "marks": 5,
+     "topics": [
+      "DISCRETE_RANDOM_VARIABLES_EXPECTATION_VA"
+     ],
+     "text": "A random variable 𝑋 takes values -3, -2, -1, 0, 1, 2, 3 such that 𝑃(𝑋 = 0) = 𝑃(𝑋 > 0) = 𝑃(𝑋 < 0) and 𝑃(𝑋 = −3) = 𝑃(𝑋 = −2) = Obtain the probability mass function and distribution function of 𝑋.",
+     "tag_score": 0.475,
+     "auto_tag": true
+    },
+    {
+     "q": "B11a",
+     "marks": 4,
+     "topics": [
+      "UNIFORM_DISTRIBUTION_WAITING_TIMES"
+     ],
+     "text": "Buses arrive at a specified stop at 15 min intervals starting at 7 am, that is they arrive at 7, 7:15, 7:30, 7:45 and so on. If a passenger arrives at the stop at a random time that is uniformly distributed between 7 and 7:30 am, find the probability that he waits (i) less than 5 min for a bus (ii) at least 12 min for a bus.",
+     "tag_score": 0.336,
+     "auto_tag": true
+    },
+    {
+     "q": "B11b",
+     "marks": 5,
+     "topics": [
+      "UNIFORM_DISTRIBUTION_WAITING_TIMES",
+      "BIVARIATE_NORMAL_JOINT_CONTINUOUS_DISTRI"
+     ],
+     "text": "The joint pdf of a two-dimensional random variable (𝑋, 𝑌) is given by Find (i) the value of 𝑘, (ii) 𝑃(𝑋 < 1, 𝑌 < 3) , (iii) 𝑃(𝑋 + 𝑌 < 3)",
+     "tag_score": 0.279,
+     "auto_tag": true
+    },
+    {
+     "q": "B12a",
+     "marks": 4,
+     "topics": [
+      "EXPONENTIAL_DISTRIBUTION_LIFETIMES"
+     ],
+     "text": "Let 𝑋 follows exponential distribution with pdf Evaluate (i) 𝐸(𝑋) (ii) 𝐸(𝑌) (iii) 𝑃(𝑋 + 𝑌 ≥ 1)",
+     "tag_score": 0.381,
+     "auto_tag": true
+    },
+    {
+     "q": "B12b",
+     "marks": 5,
+     "topics": [
+      "NORMAL_DISTRIBUTION_TOLERANCE_LIMITS"
+     ],
+     "text": "Suppose the Rockwell hardness of a particular alloy is normally distributed with mean 70 and standard deviation 3. If a specimen is acceptable only if its hardness is between 67 and 75, what is the probability that a randomly chosen specimen has an acceptable hardness?",
+     "tag_score": 0.343,
+     "auto_tag": true
+    },
+    {
+     "q": "B13a",
+     "marks": 5,
+     "topics": [
+      "POISSON_PROCESS_ARRIVAL_INTERARRIVAL_DIS"
+     ],
+     "text": "Suppose that people immigrate into a territory according to a Poisson process with rate λ = 2 per day. (a) Find the probability there are 10 arrivals in the following week (of 7 days). (b) Find the expected number of days until there have been 20 arrivals.",
+     "tag_score": 0.408,
+     "auto_tag": true
+    },
+    {
+     "q": "B13b",
+     "marks": 4,
+     "topics": [
+      "CENTRAL_LIMIT_THEOREM_BATTERY_LIFE_STOCK"
+     ],
+     "text": "The lifetime of a special type of battery is a random variable with mean 40 hours and standard deviation 20 hours. A battery is used until it fails, at which point it is replaced by a new one. Assuming a stockpile of 25 such batteries, the lifetimes of which are independent, approximate the probability that over 1100 hours of use can be obtained.",
+     "tag_score": 0.415,
+     "auto_tag": true
+    },
+    {
+     "q": "B14a",
+     "marks": 6,
+     "topics": [
+      "POISSON_PROCESS_ARRIVAL_INTERARRIVAL_DIS"
+     ],
+     "text": "If people arrive at a book stall in accordance with a Poisson process with mean rate of 3 per minute, find the probability that the interval between 2 consecutive arrivals is (i) more than 1 minute (ii) between 1 minute and 2 minutes (iii) 4 minutes or less.",
+     "tag_score": 0.444,
+     "auto_tag": true
+    },
+    {
+     "q": "B14b",
+     "marks": 3,
+     "topics": [
+      "CHEBYSHEV_S_MARKOV_S_INEQUALITIES_INDEPENDENT_BO"
+     ],
+     "text": "Let 𝑋 , 𝑋 , … , , 𝑋 be independent Poisson random variables with mean 1. Use the Markov inequality to get a bound on P{ 𝑋 , 𝑋 , … , , 𝑋 ≥ 15}.",
+     "tag_score": 0.398,
+     "auto_tag": true
+    },
+    {
+     "q": "B15a",
+     "marks": 9,
+     "topics": [
+      "MARKOV_PROPERTY_MULTI_STEP_TRANSITION_PR",
+      "HIGHER_ORDER_MARKOV_CHAINS_STATE_TRANSIT"
+     ],
+     "text": "The TPM of a Markov chain {𝑋 , 𝑛 ≥ 0} having 3 states 1,2 and 3 is and the initial probability distribution is 𝑃(0) = [0.5 0.3 0.3]. Find (ii) 𝑃{𝑋 = 3, 𝑋 = 2, 𝑋 = 1, 𝑋 = 3} (iii) 𝑝( ) , the 2 step TPM 16",
+     "tag_score": 0.296,
+     "auto_tag": true
+    },
+    {
+     "q": "B15b",
+     "marks": 9,
+     "topics": [
+      "STATIONARY_DISTRIBUTIONS_STEADY_STATE_PR"
+     ],
+     "text": "Capa plays either one or two chess games every day, with the number of games that she plays on successive days being a Markov chain with transition probabilities Capa wins each game with probability p. Suppose she plays two games on Monday. (a) What is the probability that she wins all the games she plays on Tuesday? (b) What is the expected number of games that she plays on Wednesday? (c) In the long run, on what proportion of days does Capa win all her games.",
+     "tag_score": 0.695,
+     "auto_tag": true
+    }
+   ],
+   "auto": true,
+   "scheme": "2024",
+   "extract_status": "review: Part B questions not totalling 9: {15: 18}; Part B has 7 questions, expected 8 ([9, 10, 11, 12, 13, 14, 15])"
+  }
+ ]
+}

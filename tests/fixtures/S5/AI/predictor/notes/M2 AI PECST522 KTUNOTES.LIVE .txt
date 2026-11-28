@@ -1,0 +1,612 @@
+KTUNOTES.LIVE                           2024 SCHEME NOTES
+
+
+
+
+CLICK TO JOIN
+ SOCIAL MEDIAS
+
+
+
+
+   Whatsapp
+   (For notes updates get instantly
+         and for discussion)
+
+
+
+    Telegram
+   (For notes updates and discussions
+            internship offers)
+
+
+
+    Instagram
+    (For notification updates)
+
+
+
+
+      Website
+     (enter and get more resources
+          from our website )
+
+
+
+    Search bot
+    (to search notes very fastly)
+PECST522
+ARTIFICIAL INTELLIGENCE
+MODULE 2
+
+
+
+
+           Downloaded from KTUNOTES.LIVE   1
+Module 2 SYLLABUS- (Searching) - Part 2
+Searching:-
+Depth First Search, Breadth First Search, Iterative Deepening Search.
+Heuristic Search strategies - Heuristic functions, The effect of heuristic accuracy on performance;
+Generate and test,
+Greedy best first search, A* algorithm,
+Constraint satisfaction problems,
+Adversarial search - Games, Optimal Decision in games, The minimax algorithm, Alpha–beta pruning.
+
+
+
+
+                                    Downloaded from KTUNOTES.LIVE                              2
+ADVESARIAL SEARCH
+
+
+     Downloaded from KTUNOTES.LIVE
+Downloaded from KTUNOTES.LIVE
+     DIFFERENCE BETWEEN NORMAL AND ADVESARIAL SEARCH
+• The search strategies which are only associated with a single agent
+  aims to find the solution which often expressed in the form of a
+  sequence of actions.
+• But, there might be some situations where more than one agent is
+  searching for the solution in the same search space, and this situation
+  usually occurs in game playing.
+• The environment with more than one agent is termed as multi-agent
+  environment, in which each agent is an opponent of other agent and
+  playing against each other. Each agent needs to consider the action of
+  other agent and effect of that action on their performance.
+      Searching in a multi agent competitive environment is known a
+             adversarial searches, often known as Games
+• ie, Searches in which two or more players with conflicting goals are
+  trying to explore the same search space for the solution, are called
+  adversarial searches, often known as Games.
+                                                                       5
+                         Downloaded from KTUNOTES.LIVE
+Downloaded from KTUNOTES.LIVE
+Downloaded from KTUNOTES.LIVE
+MINI-MAX
+
+
+ Downloaded from KTUNOTES.LIVE
+Problem formulation in Games/adversarial
+search Search Problem
+ Ø Consider the games with two players(MIN and MAX) & fully observable,
+   deterministic ,turn taking games .The problem formulation specifies following
+   components
+
+         1. S0: The initial state, which specifies how the game is set up at the start.
+         2. PLAYER(s): Defines which player has the move in a state.
+         3. ACTIONS(s): Returns the set of legal moves in a state.
+         4. RESULT(s, a): The transition model, which defines the result of a move.
+         5. TERMINAL-TEST(s): A terminal test, which is true when the game is over
+             and false otherwise. States where the game has ended are called terminal
+             states.
+         6. UTILITY(s, p): A utility function (also called an objective function or
+             payoff function),defines the final numeric value for a game that ends in terminal
+             state s for a player p.
+              Eg:- Win, Draw, Loss may be assigned 1, 0, -1
+    Ø The initial state, actions, results define a game tree,in which nodes
+      are game states and edges are moves
+                                 Downloaded from KTUNOTES.LIVE
+Game tree (2-player, deterministic, turns)
+for a TIC-TAC-TOE game
+
+
+
+
+                                              Here the utility function specifies
+                                              the utility of MAX player. Assume
+                                              that utility of min player is equal
+                                              and opposite to the MAX player
+
+
+              Downloaded from KTUNOTES.LIVE
+   OPTIMAL decision in GAME TREES
+Ø In a normal search problem, the optimal solution would be a sequence of actions leading to a
+  goal state—a terminal state that is a win.
+
+Ø In adversarial search, MIN has something to say about it. MAX therefore must find a
+  contingent strategy, which specifies MAX’s move in the initial state, then MAX’s moves in
+  the states resulting from every possible response by MIN, then MAX’s moves in the states
+  resulting from every possible response by MIN to those moves, and so on.
+
+
+Ø So to find optimal strategy in Game tree we use   minimax algorithm
+
+
+
+
+                                  Downloaded from KTUNOTES.LIVE
+Downloaded from KTUNOTES.LIVE
+           Minimax Algorithm
+Ø Given a game tree, the optimal strategy can be determined from the minimax
+  value of each node, which we write as MINIMAX(n).
+
+Ø The minimax value of a node is the utility (for MAX) of being in the
+  corresponding state, assuming that both players play optimally from
+  there to the end of the game.
+
+Ø The conditions for finding minimax of node is as follows;
+        Ø The minimax value of a terminal state is just its utility.
+        Ø For nonterminal states
+                  Ø Minimax value of node is minimum of all its child’s minimax
+                      value if player is a MIN player
+                  Ø Minimax value of node is maximum of all its child’s
+                      minimax value if player is a MAX player
+
+Ø MAX initiate the action that provides its MINIMAX value
+                                                                               13
+                            Downloaded from KTUNOTES.LIVE
+     Example
+
+
+
+
+                                14
+Downloaded from KTUNOTES.LIVE
+Step1: Maximizer will choose the best
+      values from its children
+
+
+
+
+                                               15
+               Downloaded from KTUNOTES.LIVE
+Step 2: Minimizer will choose the minimum
+        values from its children
+
+
+
+
+                                              16
+              Downloaded from KTUNOTES.LIVE
+Step 3: Maximizer will choose the maximum
+        values from its children
+
+
+
+
+                                              17
+              Downloaded from KTUNOTES.LIVE
+Minimax.Example
+
+
+
+
+ Downloaded from KTUNOTES.LIVE
+   Implementation of MINIMAX algorithm
+• The minimax algorithm works similar to Depth first search of the game tree.
+
+
+
+
+                               Downloaded from KTUNOTES.LIVE
+Minimax Algorithm
+
+
+
+
+            Downloaded from KTUNOTES.LIVE
+Properties of Mini-Max algorithm:
+
+• Complete- Min-Max algorithm is Complete. It will definitely find a
+  solution (if exist), in the finite search tree.
+
+• Optimal- Min-Max algorithm is optimal if both opponents are
+   playing optimally.
+• Time complexity- As it performs DFS for the game-tree, so the time complexity of Min-
+  Max algorithm is O(bm), where b is branching factor of the game-tree, and m is the
+  maximum depth of the tree.
+
+  •Space complexity- As it performs DFS for the game-tree, so the space complexity of
+  Min-Max algorithm is O(bm),
+                                                                         21
+                                 Downloaded from KTUNOTES.LIVE
+Downloaded from KTUNOTES.LIVE
+Limitation of the Mini max Algorithm:
+  • The main drawback of the minmax algorithm is that it gets really slow
+     for complex games such as Chess, go, etc. This type of games has a
+     huge branching factor, and the player has lots of choices to decide.
+     This limitation of the minmax algorithm can be improved from alpha-
+     beta pruning
+
+
+
+
+                                                                       23
+                          Downloaded from KTUNOTES.LIVE
+Downloaded from KTUNOTES.LIVE
+Downloaded from KTUNOTES.LIVE
+ALPHA-BETA
+ PRUNING
+
+
+  Downloaded from KTUNOTES.LIVE
+             Alpha Beta
+• Alpha-betaPruning
+              pruning is a modified version of the minimax algorithm. It
+  is an optimization technique for the minimax algorithm.
+
+• As we have seen in the minimax search algorithm that the number of
+  game states it has to examine are exponential in depth of the tree.
+  Since we cannot eliminate the exponent, but we can cut it to
+  half.Hence there is a technique by which without checking each
+  node of the game tree we can compute the correct minmax decision,
+  and this technique is called pruning. This involves two threshold
+  parameter Alpha and beta for future expansion, so it is called alpha-
+  beta pruning. It is also called as Alpha-Beta Algorithm.
+
+• Alpha-beta pruning can be applied at any depth of a tree, and
+  sometimes it not only prune the tree leaves but also entire sub-tree.
+
+                                                                      27
+                         Downloaded from KTUNOTES.LIVE
+    Minimax with alpha-beta pruning: The algorithm
+
+• The two-parameter can be defined as:
+   – Alpha: The best (highest-value) choice we have found so far at any
+      point along the path of Maximizer. The initial value of alpha is -∞.
+   – Beta: The best (lowest-value) choice we have found so far at any
+      point along the path of Minimizer. The initial value of beta is +∞.
+• The Alpha-beta pruning to a standard minmax algorithm returns the
+  same move as the standard algorithm does, but it removes all the
+  nodes which are not really affecting the final decision but making
+  algorithm slow. Hence by pruning these nodes, it makes the algorithm
+  fast.
+•     The main condition which required for alpha-beta pruning is:
+                                        α>=β
+                                                                        28
+                          Downloaded from KTUNOTES.LIVE
+             Key points
+• The Max player will only update the value of alpha.
+
+• The Min player will only update the value of beta.
+
+
+
+• While backtracking the tree, the node values will be passed to upper
+   nodes instead of values of alpha and beta.
+
+• We will only pass the alpha, beta values to the child nodes.
+
+
+
+
+                                                                         29
+                         Downloaded from KTUNOTES.LIVE
+                                       Step 1
+
+
+
+
+At the first step the, Max player will start first move from node A where α= -∞
+and β= +∞, these value of alpha and beta passed down to node B where again
+α= -∞ and β= +∞, and Node B passes the same value to its child D.
+
+                                                                                  30
+                             Downloaded from KTUNOTES.LIVE
+                                         Step 2
+
+
+
+
+At Node D, the value of α will be calculated as its turn for Max. The value of α is
+compared with firstly 2 and then 3, and the max (2, 3) = 3 will be the value of α
+at node D and node value will also 3.                                                 18
+                              Downloaded from KTUNOTES.LIVE
+                            Step 3
+
+
+
+
+ Now algorithm backtrack to node B, where the value of β will
+change as this is a turn of Min, Now β= +∞, will compare with the
+available subsequent nodes value, i.e. min (∞, 3) = 3, hence at 19
+node B now α= -∞, and    β= 3. from KTUNOTES.LIVE
+                       Downloaded
+                                     Step 4
+
+
+
+
+ At node E, Max will take its turn, and the value of alpha will change. The
+current value of alpha will be compared with 5, so max (-∞, 5) = 5, hence at
+node E α= 5 and β= 3, where α>=β, so the right successor of E will be pruned,   20
+and algorithm will not traverse it, and from
+                             Downloaded the KTUNOTES.LIVE
+                                             value at node E will be 5.
+                                  Step 5
+
+
+• At next step, algorithm again backtrack the tree, from node B to node
+  A. At node A, the value of alpha will be changed the maximum
+  available value is 3 as max (-∞, 3)= 3, and β= +∞, these two values now
+  passes to right successor of A which is Node C.
+• At node C, α=3 and β= +∞, and the same values will be passed on to
+  node F.
+
+
+
+
+                                                                       21
+                         Downloaded from KTUNOTES.LIVE
+                                    Step 6
+
+
+
+
+At node F, again the value of α will be compared with left child which is
+0, and max(3,0)= 3, and then compared with right child which is 1, and
+max(3,1)= 3 still α remains 3, but the node value of F will become 1.       22
+                            Downloaded from KTUNOTES.LIVE
+                                     Step 7
+
+
+
+
+Node F returns the node value 1 to node C, at C α= 3 and β= +∞, here the value
+of beta will be changed, it will compare with 1 so min (∞, 1) = 1. Now at C, α=3
+and β= 1, and again it satisfies the condition α>=β, so the next child of C which
+is G will be pruned, and the algorithm will not compute the entire sub-tree G.      23
+                            Downloaded from KTUNOTES.LIVE
+Step 8
+
+
+
+
+C now returns the value of 1 to A here the best value for A is max (3, 1) = 3.
+Following is the final game tree which is the showing the nodes which are
+computed and nodes which has never computed. Hence the optimal value for the
+maximizer is 3 for this example.                                             24
+                       Downloaded from KTUNOTES.LIVE
+Tutorial : Perform Alpha-Beta Pruning on
+the following tree
+
+
+
+
+                Downloaded from KTUNOTES.LIVE
+Answer:-
+
+
+
+
+           Downloaded from KTUNOTES.LIVE
+Downloaded from KTUNOTES.LIVE
+Downloaded from KTUNOTES.LIVE
+Downloaded from KTUNOTES.LIVE
+Downloaded from KTUNOTES.LIVE
+Downloaded from KTUNOTES.LIVE
+Downloaded from KTUNOTES.LIVE
+Downloaded from KTUNOTES.LIVE
+Downloaded from KTUNOTES.LIVE
+Downloaded from KTUNOTES.LIVE
+Downloaded from KTUNOTES.LIVE
+Downloaded from KTUNOTES.LIVE
+Downloaded from KTUNOTES.LIVE
+Downloaded from KTUNOTES.LIVE
+Downloaded from KTUNOTES.LIVE
+Downloaded from KTUNOTES.LIVE
+Downloaded from KTUNOTES.LIVE
+Downloaded from KTUNOTES.LIVE
+Downloaded from KTUNOTES.LIVE
+Downloaded from KTUNOTES.LIVE
+Downloaded from KTUNOTES.LIVE
+Downloaded from KTUNOTES.LIVE
+Downloaded from KTUNOTES.LIVE
+Downloaded from KTUNOTES.LIVE
+Downloaded from KTUNOTES.LIVE
+Downloaded from KTUNOTES.LIVE
+Downloaded from KTUNOTES.LIVE
+Downloaded from KTUNOTES.LIVE
+Downloaded from KTUNOTES.LIVE
+Downloaded from KTUNOTES.LIVE
+Downloaded from KTUNOTES.LIVE
+Downloaded from KTUNOTES.LIVE
+Downloaded from KTUNOTES.LIVE
+Downloaded from KTUNOTES.LIVE
+Downloaded from KTUNOTES.LIVE
+Downloaded from KTUNOTES.LIVE
+Downloaded from KTUNOTES.LIVE
+Downloaded from KTUNOTES.LIVE
+Downloaded from KTUNOTES.LIVE
+Downloaded from KTUNOTES.LIVE
+Downloaded from KTUNOTES.LIVE
+Downloaded from KTUNOTES.LIVE
+Downloaded from KTUNOTES.LIVE
+Downloaded from KTUNOTES.LIVE
+Downloaded from KTUNOTES.LIVE
+Downloaded from KTUNOTES.LIVE
+Downloaded from KTUNOTES.LIVE
+Downloaded from KTUNOTES.LIVE
+Downloaded from KTUNOTES.LIVE
+Downloaded from KTUNOTES.LIVE
+Downloaded from KTUNOTES.LIVE
+Downloaded from KTUNOTES.LIVE
+Downloaded from KTUNOTES.LIVE
+Downloaded from KTUNOTES.LIVE
+Downloaded from KTUNOTES.LIVE
+Downloaded from KTUNOTES.LIVE
+Downloaded from KTUNOTES.LIVE
+Downloaded from KTUNOTES.LIVE
+Downloaded from KTUNOTES.LIVE
+Downloaded from KTUNOTES.LIVE
+Downloaded from KTUNOTES.LIVE
+Downloaded from KTUNOTES.LIVE
+Downloaded from KTUNOTES.LIVE
+Downloaded from KTUNOTES.LIVE
+Downloaded from KTUNOTES.LIVE
+Downloaded from KTUNOTES.LIVE
+Downloaded from KTUNOTES.LIVE
+Downloaded from KTUNOTES.LIVE
+Downloaded from KTUNOTES.LIVE
+Downloaded from KTUNOTES.LIVE
+Downloaded from KTUNOTES.LIVE
+Tutorial
+
+
+
+
+           Downloaded from KTUNOTES.LIVE
+HEURISTICS
+
+
+
+  Downloaded from KTUNOTES.LIVE
+       HEURISTIC FUNCTIONS
+•8-puzzle search space
+
+◦Typical solution length: 20 steps
+◦Average branching factor: 3
+◦Exhaustive search: 320=3.5 x 109
+◦Bound on unique states: 9! = 362,880
+
+
+
+
+                                   Downloaded from KTUNOTES.LIVE   112
+Admissible Heuristics
+h1 = the number of misplaced tiles. For Figure 3.28, all of the eight tiles are out
+of position, so the start state would have h1 = 8. h1 is an admissible heuristic
+because it is clear that any tile that is out of place must be moved at least once.
+•h2 = the sum of the distances of the tiles from their goal positions. Because
+tiles cannot move along diagonals, the distance we will count is the sum of the
+horizontal and vertical distances. This is sometimes called the city block distance
+or Manhattan distance. h2 is also admissible because all any move can do is
+move one tile one step closer to the goal. Tiles 1 to 8 in the start state give a
+Manhattan distance of
+   ◦h2 = 3 + 1 + 2 + 2 + 2 + 3 + 3 + 2 = 18
+
+
+
+                               Downloaded from KTUNOTES.LIVE                      113
+Heuristic Performance
+Experiments on sample problems can determine the number of nodes searched and CPU time
+for different strategies.
+One other useful measure is effective branching factor: If a method expands N nodes to find
+solution of depth d, and a uniform tree of depth d would require a branching factor of b* to
+contain N nodes, the effective branching factor is b*
+ ◦N = 1 + b* + (b*)2 + ...+ (b*)d
+
+
+
+
+                                    Downloaded from KTUNOTES.LIVE                              114
+Experimental Results on 8-puzzle problems
+
+
+
+
+                Downloaded from KTUNOTES.LIVE   115
+Quality of Heuristics
+Since A* expands all nodes whose f value is less than that of an optimal solution, it is always
+better to use a heuristic with a higher value as long as it does not over-estimate.
+Therefore h2 is uniformly better than h1 , or h2 dominates h1 .
+A heuristic should also be easy to compute, otherwise the overhead of computing the heuristic
+could outweigh the time saved by reducing search (e.g. using full breadth-first search to
+estimate distance wouldn’t help)
+
+
+
+
+                                     Downloaded from KTUNOTES.LIVE                                116
+Inventing Heuristics
+Many good heuristics can be invented by considering relaxed versions of the problem
+(abstractions).
+For 8-puzzle: A tile can move from square A to B if A is adjacent to B and B is blank
+ ◦(a) A tile can move from square A to B if A is adjacent to B.
+ ◦(b) A tile can move from square A to B if B is blank. (c) A tile can move from square A to B.
+
+If there are a number of features that indicate a promising or unpromising state, a weighted sum
+of these features can be useful. Learning methods can be used to set weights.
+
+
+
+
+                                        Downloaded from KTUNOTES.LIVE                             117
+Heuristic Search Strategy
+Heuristic search uses problem specific knowledge while searching in state space.
+This helps to improve average search performance.
+
+
+They use evaluation function which denote relative desirability (goodness) of a
+expanding node set. This makes the search more efficient and faster. One should
+go for heuristic search because it has power to solve large, hard problems in
+affordable times.
+
+
+
+
+                              Downloaded from KTUNOTES.LIVE
+Generate and Test Search
+
+https://www.geeksforgeeks.org/machine-learning/generate-and-test-search/
+
+https://www.scribd.com/document/860944409/generate-and-
+test#google_vignette
+
+
+
+
+                            Downloaded from KTUNOTES.LIVE
+MODULE 2 Part 1 ENDS
+THANK YOU
+
+
+                  Downloaded from KTUNOTES.LIVE   120
+                 CLICK HERE TO VISIT OUR WEBSITE
+
+
+
+KTUNOTES.LIVE
+  CLICK THE LOGO TO JOIN IN OUR SOCIAL MEDIAS FOR UPDATES
+
+
+
+
+                                               CLICK HERE TO CHECK
+PYQ   CLICK HERE TO GET ALL THE
+             PYQ OF KTU
+                                              IMPORTANT TOPICS FOR
+                                                      EXAM
+
+
+
+         CLICK HERE TO GET
+                                                   CLICK HERE TO GET THE
+      SYLLABUS OF 2024 SCHEME
+                                                   MODEL PAPPERS OF KTU
+          KTU SUBJECT WISE
+
+
+
+      CLICK HERE TO CHECK                       CLICK HERE TO JOIN OUR
+          THE LATEST                             WHATSAPP CHANNEL
+      ANNOUCEMENT OF KTU                      (FOR LATEST UPDATES FAST )
+
+
+
+
+      CLICK HERE TO CHECK
+                                                 CLICK HERE TO USE
+      ACTIVITY POINTS 2024
+                                              CGPA/SGPA CALCULATORS
+        SCHEME DETAILS
+

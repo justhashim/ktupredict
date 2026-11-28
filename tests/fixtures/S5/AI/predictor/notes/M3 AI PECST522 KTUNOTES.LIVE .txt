@@ -1,0 +1,764 @@
+KTUNOTES.LIVE                           2024 SCHEME NOTES
+
+
+
+
+CLICK TO JOIN
+ SOCIAL MEDIAS
+
+
+
+
+   Whatsapp
+   (For notes updates get instantly
+         and for discussion)
+
+
+
+    Telegram
+   (For notes updates and discussions
+            internship offers)
+
+
+
+    Instagram
+    (For notification updates)
+
+
+
+
+      Website
+     (enter and get more resources
+          from our website )
+
+
+
+    Search bot
+    (to search notes very fastly)
+PECST522
+ARTIFICIAL INTELLIGENCE
+MODULE 3
+
+
+
+
+           Downloaded from KTUNOTES.LIVE   1
+Module 3 SYLLABUS- (KBA)
+Knowledge Based Agents:-
+The Wumpus World, Logic,
+Propositional Logic, Reasoning Patterns in Propositional Logic,
+First order logic, Inference in first order logic,
+Propositional vs. first order inference,
+Unification & lifts forward chaining,
+Backward chaining
+
+
+
+
+                                        Downloaded from KTUNOTES.LIVE   2
+  Logics
+
+Downloaded from KTUNOTES.LIVE
+Logical Agents
+
+Humans can know “things” and “reason”
+            Representation: How are things stored?
+            Reasoning: How is the knowledge used?
+                • To solve a problem…
+                • To generate more knowledge…
+• Knowledge and reasoning are important to artificial agents because they
+enable successful behaviors difficult to achieve otherwise
+                – Useful in partially observable environments
+
+
+
+9/23/2026                         Downloaded from
+                                      KNOWLEDGE     KTUNOTES.LIVE
+                                                REPRESENTATION - AI         4
+        Logical Agents
+“Logical AI:
+                    The idea is that an agent can represent knowledge of its world,
+                    its goals and the current situation by sentences in logic and decide
+                    what to do by inferring that a certain action or course of action is
+                    appropriate to achieve its goals.”
+
+
+
+
+        9/23/2026                           Downloaded from
+                                                KNOWLEDGE     KTUNOTES.LIVE
+                                                          REPRESENTATION - AI              5
+        Knowledge-Based Agents
+Ø Central component of a Knowledge-Based Agent is a Knowledge-Base
+Ø A set of sentences in a formal language
+Ø Sentences are expressed using a knowledge representation language
+Ø Two generic functions:
+              – TELL - add new sentences (facts) to the KB • “Tell it what it needs to know”
+              – ASK - query what is known from the KB • “Ask what to do next”
+
+
+
+
+        9/23/2026                     Downloaded from
+                                          KNOWLEDGE     KTUNOTES.LIVE
+                                                    REPRESENTATION - AI                 6
+Knowledge Base
+
+
+
+
+9/23/2026        Downloaded from
+                     KNOWLEDGE     KTUNOTES.LIVE
+                               REPRESENTATION - AI   7
+  Knowledge Base
+Ø Performance Measure: Performance measure is the unit to define the success
+  of an agent. Performance varies with agents based on their different precepts.
+
+Ø Environment: Environment is the surrounding of an agent at every instant. It
+  keeps changing with time if the agent is set in motion.
+
+Ø Actuator: An actuator is a part of the agent that delivers the output of action to
+  the environment.
+
+Ø Sensor: Sensors are the receptive parts of an agent that takes in the input for
+  the agent.
+
+  9/23/2026                      Downloaded from
+                                     KNOWLEDGE     KTUNOTES.LIVE
+                                               REPRESENTATION - AI                     8
+A simple knowledge-based agent
+
+
+
+
+9/23/2026           Downloaded from
+                        KNOWLEDGE     KTUNOTES.LIVE
+                                  REPRESENTATION - AI   9
+Logic as a KR language
+
+
+                   Multi-valued        Modal                 Temporal   Non-monotonic
+                     Logic                                                  Logic
+
+                                            Higher Order
+            Probabilistic
+               Logic                           First Order
+
+                      Fuzzy            Propositional Logic
+                      Logic
+
+
+
+
+9/23/2026                         Downloaded from
+                                      KNOWLEDGE     KTUNOTES.LIVE
+                                                REPRESENTATION - AI                     10
+       Logics
+ØLogics are formal languages for representing information such that conclusions can be drawn
+ØSyntax defines the sentences in the language
+ØSemantics define the "meaning" of sentences; define truth of a sentence in a world
+    E.g., the language of arithmetic
+       v          x+2 ≥ y is a sentence
+       v          x2+y > {} is not a sentence
+       v          x+2 ≥ y is true iff the number x+2 is no less than the number y
+       v          x+2 ≥ y is true in a world where x = 7, y = 1
+
+
+
+       9/23/2026                      Downloaded from
+                                          KNOWLEDGE     KTUNOTES.LIVE
+                                                    REPRESENTATION - AI               11
+9/23/2026   Downloaded from
+                KNOWLEDGE     KTUNOTES.LIVE
+                          REPRESENTATION - AI   12
+Knowledge Representation
+
+
+
+
+9/23/2026          Downloaded from
+                       KNOWLEDGE     KTUNOTES.LIVE
+                                 REPRESENTATION - AI   13
+Entailment
+ Ø Entailment means that one thing follows logically from another: KB ╞ α
+
+ Ø Knowledge base KB entails sentence α if and only if α is true in all worlds
+   where KB is true
+
+ Ø Eg. the KB containing “the Phillies won” and “the Reds won” entails “Either
+   the Phillies won or the Reds won”
+
+ Ø Eg. x+y = 4 entails 4 = x+y
+
+ Ø Entailment is a relationship between sentences (i. e. , syntax) that is based
+   on semantics
+9/23/2026                        Downloaded from
+                                     KNOWLEDGE     KTUNOTES.LIVE
+                                               REPRESENTATION - AI                 14
+9/23/2026   Downloaded from
+                KNOWLEDGE     KTUNOTES.LIVE
+                          REPRESENTATION - AI   15
+Inference and Entailment
+
+Ø Inference is a procedure that allows new sentences to be derived from a
+  knowledge base.
+
+Ø Understanding inference and entailment: think of
+
+            Set of all consequences of a KB as a haystack
+            α as the needle
+
+Entailment is like the needle being in the haystack
+Inference is like finding it
+
+
+
+9/23/2026                      Downloaded from
+                                   KNOWLEDGE     KTUNOTES.LIVE
+                                             REPRESENTATION - AI            16
+9/23/2026   Downloaded from
+                KNOWLEDGE     KTUNOTES.LIVE
+                          REPRESENTATION - AI   17
+Inference and Entailment
+
+Ø M is a model of a sentence α if α is true in M
+
+Ø M(α) is the set of all models of α
+
+
+
+
+9/23/2026                    Downloaded from
+                                 KNOWLEDGE     KTUNOTES.LIVE
+                                           REPRESENTATION - AI   18
+Technical Terms: Soundness and
+Completeness
+  Soundness: inference proves only true things.
+  Completeness: all true things can be proved.
+  More formally,
+  KB |=i α means that sentence α can be derived from KB by a procedure i.
+  Soundness: i is sound if:
+     whenever KB |=i α, it is also true that KB |= α.
+  Completeness: i is complete if:
+    whenever KB |= α, it is also true that KB |=i α.
+
+     9/23/2026                Downloaded from
+                                  KNOWLEDGE     KTUNOTES.LIVE
+                                            REPRESENTATION - AI    19
+9/23/2026   Downloaded from
+                KNOWLEDGE     KTUNOTES.LIVE
+                          REPRESENTATION - AI   20
+9/23/2026   Downloaded from
+                KNOWLEDGE     KTUNOTES.LIVE
+                          REPRESENTATION - AI   21
+9/23/2026   Downloaded from
+                KNOWLEDGE     KTUNOTES.LIVE
+                          REPRESENTATION - AI   22
+The Wumpus World
+
+     Downloaded from KTUNOTES.LIVE
+9/23/2026   Downloaded from
+                KNOWLEDGE     KTUNOTES.LIVE
+                          REPRESENTATION - AI   24
+9/23/2026   Downloaded from
+                KNOWLEDGE     KTUNOTES.LIVE
+                          REPRESENTATION - AI   25
+Propositional Logic
+
+     Downloaded from KTUNOTES.LIVE
+Propositional Logic simplest logic
+Ø Syntax of PL: defines the allowable sentences or propositions.
+
+Ø Definition (Proposition): A proposition is a declarative statement (True or False).
+           A fact, like “the Sun is hot.” The Sun cannot be both hot and not hot at the same
+time. This declarative statement could also be referred to as a proposition.
+
+Ø Atomic proposition: single proposition symbol. Each symbol is a proposition.
+               Notation: upper case letters and may contain subscripts. Eg:- W13
+
+Ø Compound proposition: constructed from atomic propositions using parentheses and
+  logical connectives.
+
+
+    9/23/2026                     Downloaded from
+                                      KNOWLEDGE     KTUNOTES.LIVE
+                                                REPRESENTATION - AI                 27
+Atomic Proposition
+Examples of atomic propositions:
+
+            Ø 2+2=4 is a true proposition
+
+            Ø W1,3 is a proposition. It is true if there is a Wumpus in [1,3]
+
+            Ø “If there is a stench in [1,2] then there is a Wumpus in [1,3]”
+               is a proposition
+
+            Ø “How are you?” or “Hello!” are not propositions. In general,
+            statement that are questions, commands, or opinions are not
+            propositions.
+
+9/23/2026                          Downloaded from
+                                       KNOWLEDGE     KTUNOTES.LIVE
+                                                 REPRESENTATION - AI            28
+Examples of compound/complex propositions
+
+ Let p, p1, and p2 be propositions
+
+ • Negation ¬p is also a proposition. A literal is either an atomic proposition or
+ its negation.
+      E.g., W1,3 is a positive literal, and ¬W1,3 is a negative literal.
+
+ • Conjunction p1 ∧ p2.         E.g., W1,3 ∧ P3,1
+
+  • Disjunction p1 ∨ p2         E.g., W1,3 ∨ P3,1
+
+ • Implication p1 → p2.         E.g., W1,3 ∧ P3,1 → ¬W2,2              (⇒)
+
+ • If and only if p1 ↔ p2.      E.g., W1,3 ↔ ¬W2,2                    ( ⇔)
+ 9/23/2026                      Downloaded from
+                                    KNOWLEDGE     KTUNOTES.LIVE
+                                              REPRESENTATION - AI                    29
+9/23/2026   Downloaded from
+                KNOWLEDGE     KTUNOTES.LIVE
+                          REPRESENTATION - AI   30
+  Truth Table
+The semantics define the rules to determine the truth of a sentence.
+
+• Semantics can be specified by truth tables.
+
+• Boolean values domain: True ,False
+       n-tuple: (x1, x2, ..., xn)
+       Operator on n-tuples : g(x1 = v1, x2 = v2, ..., xn = vn)
+           Eg :- m1 = {P1,2 =false, P2,2 =false, P3,1 =true}
+
+• A truth table defines an operator g on n- tuples by specifying a boolean value for each
+tuple.
+
+• Number of rows in a truth table? R = 2n
+  9/23/2026                      Downloaded from
+                                     KNOWLEDGE     KTUNOTES.LIVE
+                                               REPRESENTATION - AI                 31
+Building Propositions
+
+        Negation         Conjunction                        If and only if
+
+
+
+
+       Exclusive OR      Disjunction                             Implication
+
+
+
+
+9/23/2026               Downloaded from
+                            KNOWLEDGE     KTUNOTES.LIVE
+                                      REPRESENTATION - AI                    32
+Precedence of operators
+1. Expressions in parentheses are processed (inside to outside)
+2. Negation
+3. AND
+4. OR
+5. Implication
+6. Biconditional
+7. Left to right
+• Use parentheses whenever you have any doubt!
+
+
+9/23/2026                     Downloaded from
+                                  KNOWLEDGE     KTUNOTES.LIVE
+                                            REPRESENTATION - AI   33
+Building proposition
+
+
+
+
+9/23/2026              Downloaded from
+                           KNOWLEDGE     KTUNOTES.LIVE
+                                     REPRESENTATION - AI   34
+Logical Equivalence
+Two propositions p and q are logically equivalent if and only if the columns in
+the truth table giving their truth values agree.
+
+• We write this as p ⇔ q or p ≡ q.
+
+
+
+
+9/23/2026                     Downloaded from
+                                  KNOWLEDGE     KTUNOTES.LIVE
+                                            REPRESENTATION - AI                   35
+  Properties
+• Commutativity:                                • ¬(¬p) = p
+        p∧q=q∧p                                 •p∧p=p               p∨p=p
+
+          p∨q=q∨p                               • Distributivity:
+• Associativity:                                  p ∧ (q ∨ r) = (p ∧ q) ∨ (p ∧ r)
+                                                  p ∨ (q ∧ r) = (p ∨ q) ∧ (p ∨ r)
+      p ∧ q) ∧ r = p ∧ (q ∧ r)
+     (p ∨ q) ∨ r = p ∨ (q ∨ r)                  • p ∧ (¬p) = False and p ∨ (¬p) = True
+• Identity element:
+                                                • DeMorgan’s laws:
+        p ∧ True = p                              ¬(p ∧ q) = (¬p) ∨ (¬q)
+        p ∨ True = True                           ¬(p ∨ q) = (¬p) ∧ (¬q)
+  9/23/2026                      Downloaded from
+                                     KNOWLEDGE     KTUNOTES.LIVE
+                                               REPRESENTATION - AI                       36
+Tautology and contradiction
+• Tautology is a proposition which is always true
+• Contradiction is a proposition which is always false
+• Contingency is a proposition which is neither a tautology or a contradiction
+
+
+
+
+9/23/2026                      Downloaded from
+                                   KNOWLEDGE     KTUNOTES.LIVE
+                                             REPRESENTATION - AI                 37
+     Contrapositive and Inverse
+                             Conditional statement: “If it is raining, then the grass is wet.”
+Given an implication p → q
+• The converse is: q → p     The first step is to identify the hypothesis and conclusion statements.
+                             Hypothesis, p: it is raining
+• The contrapositive is:     Conclusion, q: grass is wet
+¬q → ¬p
+                             Converse statement would be: “If the grass is wet, then it is raining.”
+• The inverse is: ¬p → ¬q
+                             Inverse statement would be: “If it is NOT raining, then the grass is
+                             NOT wet.”
+
+                             Contrapositive statement would be: “If the grass is NOT wet, then it
+                             is NOT raining.”
+
+     9/23/2026                    Downloaded from
+                                      KNOWLEDGE     KTUNOTES.LIVE
+                                                REPRESENTATION - AI                         38
+Inference (Modus Ponens)
+
+
+
+
+9/23/2026           Downloaded from
+                        KNOWLEDGE     KTUNOTES.LIVE
+                                  REPRESENTATION - AI   39
+Modus ponens- Truth Table
+
+
+
+
+                                                       Implication
+
+
+
+
+9/23/2026          Downloaded from
+                       KNOWLEDGE     KTUNOTES.LIVE
+                                 REPRESENTATION - AI                 40
+Modus Tollens
+
+
+
+
+9/23/2026       Downloaded from
+                    KNOWLEDGE     KTUNOTES.LIVE
+                              REPRESENTATION - AI   41
+And Elimination, Unit Resolution
+
+
+
+   from a conjunction, any of the conjuncts can be inferred.
+   For example, from (WumpusAhead ∧ WumpusAlive), WumpusAlive can be inferred.
+
+
+
+
+9/23/2026                   Downloaded from
+                                KNOWLEDGE     KTUNOTES.LIVE
+                                          REPRESENTATION - AI           42
+DNF and CNF
+        A normal form is a canonical way to write a logical sentence. It turns out
+        that any sentence can be written in either of the universal forms:
+
+
+
+
+9/23/2026                         Downloaded from
+                                      KNOWLEDGE     KTUNOTES.LIVE
+                                                REPRESENTATION - AI                  43
+9/23/2026   Downloaded from
+                KNOWLEDGE     KTUNOTES.LIVE
+                          REPRESENTATION - AI   44
+9/23/2026   Downloaded from
+                KNOWLEDGE     KTUNOTES.LIVE
+                          REPRESENTATION - AI   45
+9/23/2026   Downloaded from
+                KNOWLEDGE     KTUNOTES.LIVE
+                          REPRESENTATION - AI   46
+9/23/2026   Downloaded from
+                KNOWLEDGE     KTUNOTES.LIVE
+                          REPRESENTATION - AI   47
+Resolution
+Theorem proving by means of contradiction
+Many statements and we need conclusions
+
+
+
+
+9/23/2026                         Downloaded from
+                                      KNOWLEDGE     KTUNOTES.LIVE
+                                                REPRESENTATION - AI   48
+9/23/2026   Downloaded from
+                KNOWLEDGE     KTUNOTES.LIVE
+                          REPRESENTATION - AI   49
+9/23/2026   Downloaded from
+                KNOWLEDGE     KTUNOTES.LIVE
+                          REPRESENTATION - AI   50
+9/23/2026   Downloaded from
+                KNOWLEDGE     KTUNOTES.LIVE
+                          REPRESENTATION - AI   51
+9/23/2026   Downloaded from
+                KNOWLEDGE     KTUNOTES.LIVE
+                          REPRESENTATION - AI   52
+9/23/2026   Downloaded from
+                KNOWLEDGE     KTUNOTES.LIVE
+                          REPRESENTATION - AI   53
+        FOL
+
+Downloaded from KTUNOTES.LIVE
+9/23/2026   Downloaded from
+                KNOWLEDGE     KTUNOTES.LIVE
+                          REPRESENTATION - AI   55
+9/23/2026   Downloaded from
+                KNOWLEDGE     KTUNOTES.LIVE
+                          REPRESENTATION - AI   56
+9/23/2026   Downloaded from
+                KNOWLEDGE     KTUNOTES.LIVE
+                          REPRESENTATION - AI   57
+9/23/2026   Downloaded from
+                KNOWLEDGE     KTUNOTES.LIVE
+                          REPRESENTATION - AI   58
+9/23/2026   Downloaded from
+                KNOWLEDGE     KTUNOTES.LIVE
+                          REPRESENTATION - AI   59
+9/23/2026   Downloaded from
+                KNOWLEDGE     KTUNOTES.LIVE
+                          REPRESENTATION - AI   60
+9/23/2026   Downloaded from
+                KNOWLEDGE     KTUNOTES.LIVE
+                          REPRESENTATION - AI   61
+9/23/2026   Downloaded from
+                KNOWLEDGE     KTUNOTES.LIVE
+                          REPRESENTATION - AI   62
+9/23/2026   Downloaded from
+                KNOWLEDGE     KTUNOTES.LIVE
+                          REPRESENTATION - AI   63
+9/23/2026   Downloaded from
+                KNOWLEDGE     KTUNOTES.LIVE
+                          REPRESENTATION - AI   64
+9/23/2026   Downloaded from
+                KNOWLEDGE     KTUNOTES.LIVE
+                          REPRESENTATION - AI   65
+9/23/2026   Downloaded from
+                KNOWLEDGE     KTUNOTES.LIVE
+                          REPRESENTATION - AI   66
+9/23/2026   Downloaded from
+                KNOWLEDGE     KTUNOTES.LIVE
+                          REPRESENTATION - AI   67
+9/23/2026   Downloaded from
+                KNOWLEDGE     KTUNOTES.LIVE
+                          REPRESENTATION - AI   68
+9/23/2026   Downloaded from
+                KNOWLEDGE     KTUNOTES.LIVE
+                          REPRESENTATION - AI   69
+9/23/2026   Downloaded from
+                KNOWLEDGE     KTUNOTES.LIVE
+                          REPRESENTATION - AI   70
+9/23/2026   Downloaded from
+                KNOWLEDGE     KTUNOTES.LIVE
+                          REPRESENTATION - AI   71
+9/23/2026   Downloaded from
+                KNOWLEDGE     KTUNOTES.LIVE
+                          REPRESENTATION - AI   72
+9/23/2026   Downloaded from
+                KNOWLEDGE     KTUNOTES.LIVE
+                          REPRESENTATION - AI   73
+9/23/2026   Downloaded from
+                KNOWLEDGE     KTUNOTES.LIVE
+                          REPRESENTATION - AI   74
+9/23/2026   Downloaded from
+                KNOWLEDGE     KTUNOTES.LIVE
+                          REPRESENTATION - AI   75
+9/23/2026   Downloaded from
+                KNOWLEDGE     KTUNOTES.LIVE
+                          REPRESENTATION - AI   76
+9/23/2026   Downloaded from
+                KNOWLEDGE     KTUNOTES.LIVE
+                          REPRESENTATION - AI   77
+9/23/2026   Downloaded from
+                KNOWLEDGE     KTUNOTES.LIVE
+                          REPRESENTATION - AI   78
+9/23/2026   Downloaded from
+                KNOWLEDGE     KTUNOTES.LIVE
+                          REPRESENTATION - AI   79
+9/23/2026   Downloaded from
+                KNOWLEDGE     KTUNOTES.LIVE
+                          REPRESENTATION - AI   80
+9/23/2026   Downloaded from
+                KNOWLEDGE     KTUNOTES.LIVE
+                          REPRESENTATION - AI   81
+9/23/2026   Downloaded from
+                KNOWLEDGE     KTUNOTES.LIVE
+                          REPRESENTATION - AI   82
+9/23/2026   Downloaded from
+                KNOWLEDGE     KTUNOTES.LIVE
+                          REPRESENTATION - AI   83
+9/23/2026   Downloaded from
+                KNOWLEDGE     KTUNOTES.LIVE
+                          REPRESENTATION - AI   84
+9/23/2026   Downloaded from
+                KNOWLEDGE     KTUNOTES.LIVE
+                          REPRESENTATION - AI   85
+9/23/2026   Downloaded from
+                KNOWLEDGE     KTUNOTES.LIVE
+                          REPRESENTATION - AI   86
+9/23/2026   Downloaded from
+                KNOWLEDGE     KTUNOTES.LIVE
+                          REPRESENTATION - AI   87
+9/23/2026   Downloaded from
+                KNOWLEDGE     KTUNOTES.LIVE
+                          REPRESENTATION - AI   88
+9/23/2026   Downloaded from
+                KNOWLEDGE     KTUNOTES.LIVE
+                          REPRESENTATION - AI   89
+9/23/2026   Downloaded from
+                KNOWLEDGE     KTUNOTES.LIVE
+                          REPRESENTATION - AI   90
+9/23/2026   Downloaded from
+                KNOWLEDGE     KTUNOTES.LIVE
+                          REPRESENTATION - AI   91
+9/23/2026   Downloaded from
+                KNOWLEDGE     KTUNOTES.LIVE
+                          REPRESENTATION - AI   92
+Module 3 SYLLABUS- (KBA)
+Knowledge Based Agents:-
+The Wumpus World, Logic,
+Propositional Logic, Reasoning Patterns in Propositional Logic,
+First order logic, Inference in first order logic,
+Propositional vs. first order inference,
+Unification
+lifts forward chaining,
+Backward chaining
+
+
+
+                                        Downloaded from KTUNOTES.LIVE   93
+19-11-2024   Downloaded from
+                 KNOWLEDGE     KTUNOTES.LIVE
+                           REPRESENTATION - AI   94
+19-11-2024   Downloaded from
+                 KNOWLEDGE     KTUNOTES.LIVE
+                           REPRESENTATION - AI   95
+19-11-2024   Downloaded from
+                 KNOWLEDGE     KTUNOTES.LIVE
+                           REPRESENTATION - AI   96
+19-11-2024   Downloaded from
+                 KNOWLEDGE     KTUNOTES.LIVE
+                           REPRESENTATION - AI   97
+19-11-2024   Downloaded from
+                 KNOWLEDGE     KTUNOTES.LIVE
+                           REPRESENTATION - AI   98
+19-11-2024   Downloaded from
+                 KNOWLEDGE     KTUNOTES.LIVE
+                           REPRESENTATION - AI   99
+19-11-2024   Downloaded from
+                 KNOWLEDGE     KTUNOTES.LIVE
+                           REPRESENTATION - AI   100
+19-11-2024   Downloaded from
+                 KNOWLEDGE     KTUNOTES.LIVE
+                           REPRESENTATION - AI   101
+Forward Chaining
+
+                                          RULES
+
+
+
+
+                FACTS
+
+
+
+
+   19-11-2024           Downloaded from
+                            KNOWLEDGE     KTUNOTES.LIVE
+                                      REPRESENTATION - AI   102
+19-11-2024   Downloaded from
+                 KNOWLEDGE     KTUNOTES.LIVE
+                           REPRESENTATION - AI   103
+19-11-2024   Downloaded from
+                 KNOWLEDGE     KTUNOTES.LIVE
+                           REPRESENTATION - AI   104
+19-11-2024   Downloaded from
+                 KNOWLEDGE     KTUNOTES.LIVE
+                           REPRESENTATION - AI   105
+19-11-2024   Downloaded from
+                 KNOWLEDGE     KTUNOTES.LIVE
+                           REPRESENTATION - AI   106
+19-11-2024   Downloaded from
+                 KNOWLEDGE     KTUNOTES.LIVE
+                           REPRESENTATION - AI   107
+19-11-2024   Downloaded from
+                 KNOWLEDGE     KTUNOTES.LIVE
+                           REPRESENTATION - AI   108
+19-11-2024   Downloaded from
+                 KNOWLEDGE     KTUNOTES.LIVE
+                           REPRESENTATION - AI   109
+19-11-2024   Downloaded from
+                 KNOWLEDGE     KTUNOTES.LIVE
+                           REPRESENTATION - AI   110
+Backward Chaining
+  Back
+
+
+
+
+  19-11-2024    Downloaded from
+                    KNOWLEDGE     KTUNOTES.LIVE
+                              REPRESENTATION - AI   111
+                 CLICK HERE TO VISIT OUR WEBSITE
+
+
+
+KTUNOTES.LIVE
+  CLICK THE LOGO TO JOIN IN OUR SOCIAL MEDIAS FOR UPDATES
+
+
+
+
+                                               CLICK HERE TO CHECK
+PYQ   CLICK HERE TO GET ALL THE
+             PYQ OF KTU
+                                              IMPORTANT TOPICS FOR
+                                                      EXAM
+
+
+
+         CLICK HERE TO GET
+                                                   CLICK HERE TO GET THE
+      SYLLABUS OF 2024 SCHEME
+                                                   MODEL PAPPERS OF KTU
+          KTU SUBJECT WISE
+
+
+
+      CLICK HERE TO CHECK                       CLICK HERE TO JOIN OUR
+          THE LATEST                             WHATSAPP CHANNEL
+      ANNOUCEMENT OF KTU                      (FOR LATEST UPDATES FAST )
+
+
+
+
+      CLICK HERE TO CHECK
+                                                 CLICK HERE TO USE
+      ACTIVITY POINTS 2024
+                                              CGPA/SGPA CALCULATORS
+        SCHEME DETAILS
+

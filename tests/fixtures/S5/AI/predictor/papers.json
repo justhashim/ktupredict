@@ -1,0 +1,1765 @@
+{
+ "_note": "Fill questions[] for each paper: {q: A1|B11a, marks, topics: [keys from topics.json], text}. Remove a paper if it is a duplicate session.",
+ "papers": [
+  {
+   "id": "MAY24_CST401",
+   "label": "May 2024 CST401",
+   "type": "supplementary",
+   "course": "CST401",
+   "source": "pyq/KTUNOTES_LIVE_CST401_ARTIFICIAL_INTELLIGENCE_MAY_2024_REGULAR.pdf",
+   "questions": [
+    {
+     "q": "A1",
+     "marks": 3,
+     "topics": [
+      "AGENT_STRUCTURES_DIAGRAMMATIC_STRUCTURE_REPRESEN"
+     ],
+     "text": "Explain the structure of an agent.",
+     "tag_score": 0.699,
+     "auto_tag": true
+    },
+    {
+     "q": "A2",
+     "marks": 3,
+     "topics": [
+      "FOUNDATIONS_HISTORY"
+     ],
+     "text": "Define artificial intelligence.",
+     "tag_score": 0.135,
+     "auto_tag": true
+    },
+    {
+     "q": "A3",
+     "marks": 3,
+     "topics": [
+      "HEURISTICS"
+     ],
+     "text": "Describe the difference between admissible heuristic and consistent heuristic with the help of an example.",
+     "tag_score": 0.475,
+     "auto_tag": true
+    },
+    {
+     "q": "A4",
+     "marks": 3,
+     "topics": [
+      "UNINFORMED_SEARCH",
+      "INFORMED_SEARCH"
+     ],
+     "text": "List the differences between tree search algorithm and graph search algorithm.",
+     "tag_score": 0.366,
+     "auto_tag": true
+    },
+    {
+     "q": "A5",
+     "marks": 3,
+     "topics": [
+      "CSP_INFERENCE"
+     ],
+     "text": "How can you use arc consistency to reduce domain size? Explain with an example",
+     "tag_score": 0.255,
+     "auto_tag": true
+    },
+    {
+     "q": "A6",
+     "marks": 3,
+     "topics": [
+      "WUMPUS"
+     ],
+     "text": "How do you formally define agame?",
+     "tag_score": 0.0,
+     "auto_tag": true
+    },
+    {
+     "q": "A7",
+     "marks": 3,
+     "topics": [
+      "UNIFICATION"
+     ],
+     "text": "Find a most general unifier for the set W: {P(a, x, f (g(y))), P(z,f (z), f (u))}",
+     "tag_score": 0.582,
+     "auto_tag": true
+    },
+    {
+     "q": "A8",
+     "marks": 3,
+     "topics": [
+      "NORMAL_FORMS"
+     ],
+     "text": "Define horn clause and definite clause",
+     "tag_score": 0.085,
+     "auto_tag": true
+    },
+    {
+     "q": "A9",
+     "marks": 3,
+     "topics": [
+      "GENERALIZATION"
+     ],
+     "text": "generalization? What is overfitting and underfitting? How does it affect",
+     "tag_score": 0.209,
+     "auto_tag": true
+    },
+    {
+     "q": "A10",
+     "marks": 3,
+     "topics": [
+      "INFORMED_SEARCH"
+     ],
+     "text": "How do you choose and evaluate the best hypothesis?",
+     "tag_score": 0.081,
+     "auto_tag": true
+    },
+    {
+     "q": "B11a",
+     "marks": 8,
+     "topics": [
+      "AGENT_STRUCTURES_TYPE"
+     ],
+     "text": "a) Explain the various type of agents.",
+     "tag_score": 0.368,
+     "auto_tag": true
+    },
+    {
+     "q": "B11b",
+     "marks": 6,
+     "topics": [
+      "PEAS"
+     ],
+     "text": "Explain the task environment PEAS for the following agents a) Robots play soccer b) Netflix on-line recommendation system c) Expert system for medical diagnosis",
+     "tag_score": 0.298,
+     "auto_tag": true
+    },
+    {
+     "q": "B12a",
+     "marks": 8,
+     "topics": [
+      "TASK_ENVIRONMENT_PROPERTIES"
+     ],
+     "text": "Explain the various task environment types with examples.",
+     "tag_score": 0.39,
+     "auto_tag": true
+    },
+    {
+     "q": "B12b",
+     "marks": 6,
+     "topics": [
+      "INTELLIGENT_AGENTS_RATIONALITY"
+     ],
+     "text": "Llesign a rational vacuum cleaner agent. Describe a rational agent function for the case in which each movement costs one point. l000csT 401122201",
+     "tag_score": 0.283,
+     "auto_tag": true
+    },
+    {
+     "q": "B13a",
+     "marks": 5,
+     "topics": [
+      "UNINFORMED_SEARCH"
+     ],
+     "text": "For the following figurg S is the start state, G is the goal state. Show the order in (e) which nodes are explored, solution path and path cost for uniform cost search. Give an algorithm for uniform cost search. 'I b) Explain the algorithm for depth limited search with an example.",
+     "tag_score": 0.47,
+     "auto_tag": true
+    },
+    {
+     "q": "B14a",
+     "marks": 5,
+     "topics": [
+      "UNINFORMED_SEARCH"
+     ],
+     "text": "For the following figure S is the start state and G is the goal state. Show the order (e) in which nodes are explored, solution path and path cost for A* algorithm. Explain the A* algorithm. [in case of tie use lexicographic order] b) Explain th.e algorithm for iterative deepening search with an example.",
+     "tag_score": 0.255,
+     "auto_tag": true
+    },
+    {
+     "q": "B15a",
+     "marks": 5,
+     "topics": [
+      "ALPHA_BETA"
+     ],
+     "text": "Explain Alpha-Beta Pruning. Perform alpha beta pruning on the minimax tree (e) given below. Move ordering from leftft right. ' b) Formulate the following problem as a CSP. Class scheduling: There is a fixed number of professors and classrooms, a list of classes to be offered, and a list of possible time slots for clasqps. Each professor has a set of classes that he or she can teach",
+     "tag_score": 0.404,
+     "auto_tag": true
+    },
+    {
+     "q": "B16a",
+     "marks": 7,
+     "topics": [
+      "INFORMED_SEARCH",
+      "UNINFORMED_SEARCH"
+     ],
+     "text": "Explain Back Tracking Search in CSPs with the help of an example.",
+     "tag_score": 0.172,
+     "auto_tag": true
+    },
+    {
+     "q": "B16b",
+     "marks": 7,
+     "topics": [
+      "BACKWARD_CHAINING",
+      "MINIMAX"
+     ],
+     "text": "Explain Minimax algorithm. Use the Minimax algorithm to compute the minimax value at each node for the game tree below Module [V l7 a) Explain how backward chaining can be used for inference in First order Logic? (S) Consider the following set of rules for identiffing animals. Rl: IF x gives milk, THEN x is a mammal Rl: IF x has feathers AND x flies AND x lays eggs THEN x is a bird R3: IF x eats rneat AND x is a mammal THEN x is a carnivore R4: IF x 6as black stripes AND x is a carnivore THEN x is a tiger The working memory contains the following assertions: A1: hobbes has black stripes A2: hobbes eats meat A3: tweety has feathers A4: hobbes gives milk A3: tweety flies Use backward chaining to determine whether or not hobbes is a tiger. rooocsr 4orrzzzol",
+     "tag_score": 0.229,
+     "auto_tag": true
+    },
+    {
+     "q": "B17b",
+     "marks": 6,
+     "topics": [
+      "FOL"
+     ],
+     "text": "What is a quantifier in First Order Logic? Differentiate between the two types of quantifiers, giving examples for each. ,.OR",
+     "tag_score": 0.531,
+     "auto_tag": true
+    },
+    {
+     "q": "B18a",
+     "marks": 6,
+     "topics": [
+      "NORMAL_FORMS"
+     ],
+     "text": "Considerthe following statements: (S) . .r a) Everyone who loves all animals is loved by someone ' b) Anyone who kills an animal is loved by no one. c) Jack loves all animals. d) Either Jack or Curiosity killed the cat who is named Tuna Represent the sentences using First Order Logic. Answer the following question using proof by resolution. \"Did Curiosity kill the cat?\" ' b) What do you mean by Conjunctive Normal Form? List the steps for converting a propositional logic statement to CNF. Convert (P R) to CNF using these rules.",
+     "tag_score": 0.156,
+     "auto_tag": true
+    },
+    {
+     "q": "B19a",
+     "marks": 8,
+     "topics": [
+      "ADVERSARIAL_SEARCH"
+     ],
+     "text": "Explain Decision Tree Leaming Algorithm with the help ofan example.",
+     "tag_score": 0.1,
+     "auto_tag": true
+    },
+    {
+     "q": "B19b",
+     "marks": 6,
+     "topics": [
+      "RL_FRAMEWORK",
+      "TD_LEARNING"
+     ],
+     "text": "List and explain the different typ€s of learning.",
+     "tag_score": 0.158,
+     "auto_tag": true
+    },
+    {
+     "q": "B20b",
+     "marks": 6,
+     "topics": [
+      "ADVERSARIAL_SEARCH"
+     ],
+     "text": "Explain, with the help of an example, how i4portant attributes are selected in a Decision Tree: Pape 4of 4",
+     "tag_score": 0.078,
+     "auto_tag": true
+    }
+   ],
+   "auto": true,
+   "scheme": "2019",
+   "extract_status": "review: Part B questions not totalling 14: {13: 5, 14: 5, 15: 5, 17: 6, 18: 6}"
+  },
+  {
+   "id": "JUN24_AIT307",
+   "label": "Jun 2024 AIT307",
+   "type": "supplementary",
+   "course": "AIT307",
+   "source": "pyq/KTUNOTES_LIVE_AIT307_INTRODUCTION_TO_ARTIFICIAL_INTELLIGENCE_JUN_2024_REGULAR.pdf",
+   "questions": [],
+   "auto": true,
+   "extract_status": "review: scanned or no text - transcribe from pyq/img"
+  },
+  {
+   "id": "NOV24_CST401",
+   "label": "Nov 2024 CST401",
+   "type": "regular",
+   "course": "CST401",
+   "source": "pyq/KTUNOTES_LIVE_CST401_ARTIFICIAL_INTELLIGENCE_NOV_2024_REGULAR.pdf",
+   "questions": [
+    {
+     "q": "A1",
+     "marks": 3,
+     "topics": [
+      "AI_DEFINITIONS_APPROACHES"
+     ],
+     "text": "PART A I Explain the significance of Turing test in the field of Artificial Intelligence.",
+     "tag_score": 0.217,
+     "auto_tag": true
+    },
+    {
+     "q": "A2",
+     "marks": 3,
+     "topics": [
+      "RL_FRAMEWORK"
+     ],
+     "text": "Discuss any three applications of ArtificialIntelligence",
+     "tag_score": 0.061,
+     "auto_tag": true
+    },
+    {
+     "q": "A3",
+     "marks": 3,
+     "topics": [
+      "INFORMED_SEARCH",
+      "UNINFORMED_SEARCH"
+     ],
+     "text": "How do you evaluate the performance of a search algorithm?",
+     "tag_score": 0.195,
+     "auto_tag": true
+    },
+    {
+     "q": "A4",
+     "marks": 3,
+     "topics": [
+      "UNINFORMED_SEARCH"
+     ],
+     "text": "Explain the concept of Uniform cost search.",
+     "tag_score": 0.486,
+     "auto_tag": true
+    },
+    {
+     "q": "A5",
+     "marks": 3,
+     "topics": [
+      "CSP_INFERENCE"
+     ],
+     "text": ") Explain node consistency in CSP.",
+     "tag_score": 0.566,
+     "auto_tag": true
+    },
+    {
+     "q": "A7",
+     "marks": 3,
+     "topics": [
+      "NORMAL_FORMS"
+     ],
+     "text": "What do you mean by Conjunctive Normal Form?",
+     "tag_score": 0.288,
+     "auto_tag": true
+    },
+    {
+     "q": "A8",
+     "marks": 3,
+     "topics": [
+      "UNIFICATION"
+     ],
+     "text": "Define Unification with an example.",
+     "tag_score": 0.519,
+     "auto_tag": true
+    },
+    {
+     "q": "A9",
+     "marks": 3,
+     "topics": [
+      "ADVERSARIAL_SEARCH"
+     ],
+     "text": "Explain the term entropy in Decision tree classification algorithm.",
+     "tag_score": 0.1,
+     "auto_tag": true
+    },
+    {
+     "q": "A10",
+     "marks": 3,
+     "topics": [
+      "RL_FRAMEWORK"
+     ],
+     "text": "Explain any three applications of Machine Learning.",
+     "tag_score": 0.21,
+     "auto_tag": true
+    },
+    {
+     "q": "B11a",
+     "marks": 8,
+     "topics": [
+      "AGENT_STRUCTURES_GOAL_BASED_INTELLIGENT"
+     ],
+     "text": "a) With the help of diagram Explain Goal based reflex agent in Intelligent Systems",
+     "tag_score": 0.374,
+     "auto_tag": true
+    },
+    {
+     "q": "B11b",
+     "marks": 6,
+     "topics": [
+      "PEAS",
+      "AGENT_STRUCTURES"
+     ],
+     "text": "Define PEAS representation. ItlustratC the PEAS representation of the following agent types (i) Part Picking Robot (ii)Interactive English tutor.",
+     "tag_score": 0.144,
+     "auto_tag": true
+    },
+    {
+     "q": "B12a",
+     "marks": 8,
+     "topics": [
+      "TASK_ENVIRONMENT_PROPERTIES"
+     ],
+     "text": "Explain the various task environment types with examples.",
+     "tag_score": 0.39,
+     "auto_tag": true
+    },
+    {
+     "q": "B12b",
+     "marks": 6,
+     "topics": [
+      "PROBLEM_FORMULATION"
+     ],
+     "text": "Explain the components of a well-defined AI problem with an example.",
+     "tag_score": 0.507,
+     "auto_tag": true
+    },
+    {
+     "q": "B13a",
+     "marks": 8,
+     "topics": [
+      "UNINFORMED_SEARCH"
+     ],
+     "text": "Illustrate A* algorithm with an example. Also explain the optimality of At algorithm. lqxl€sT4o1112401 v' Discuss any two uninformed search strategies \"oR",
+     "tag_score": 0.278,
+     "auto_tag": true
+    },
+    {
+     "q": "B14a",
+     "marks": 8,
+     "topics": [
+      "INFORMED_SEARCH"
+     ],
+     "text": "Explain the working of Best Firs Search with an example.",
+     "tag_score": 0.309,
+     "auto_tag": true
+    },
+    {
+     "q": "B14b",
+     "marks": 6,
+     "topics": [
+      "UNINFORMED_SEARCH"
+     ],
+     "text": "Discuss the iterative deepening search with an example. Module III :",
+     "tag_score": 0.468,
+     "auto_tag": true
+    },
+    {
+     "q": "B15b",
+     "marks": 6,
+     "topics": [
+      "ADVERSARIAL_SEARCH",
+      "INFORMED_SEARCH"
+     ],
+     "text": "Explain the Min Max Search with an example.",
+     "tag_score": 0.25,
+     "auto_tag": true
+    },
+    {
+     "q": "B16a",
+     "marks": 8,
+     "topics": [
+      "CSP_INFERENCE"
+     ],
+     "text": "Discuss AC-3 algorithm with example.",
+     "tag_score": 0.094,
+     "auto_tag": true
+    },
+    {
+     "q": "B16b",
+     "marks": 6,
+     "topics": [
+      "ALPHA_BETA"
+     ],
+     "text": "Explain Alpha Beta pruning with an example.",
+     "tag_score": 0.762,
+     "auto_tag": true
+    },
+    {
+     "q": "B17a",
+     "marks": 4,
+     "topics": [
+      "KBA"
+     ],
+     "text": "Consider the following facts in a Knowledge (t0) Base: a. John likes all kind of food. b. Apple and vegetable ale food c. Anything anyone eats and not killedis food d. Anil eats peanuts and still alive e. Harry eats everything that Anil eats. Pnove by Resolution that :John likes pcanu$ b) Explain Entailment with an example.",
+     "tag_score": 0.111,
+     "auto_tag": true
+    },
+    {
+     "q": "B18a",
+     "marks": 10,
+     "topics": [
+      "FORWARD_CHAINING"
+     ],
+     "text": "consider the given knowledge base:The hw says that it is a crime for an American to sell weapons to hostile nations. The country Nono, an enemy Americ4 has some missiles, and all of its missiles were sold to it by col. west, who is an American.using (i) forward chaining and (ii)Backward chiaining hove that Col. West is a criminal",
+     "tag_score": 0.223,
+     "auto_tag": true
+    },
+    {
+     "q": "B18b",
+     "marks": 4,
+     "topics": [
+      "INFERENCE_RULES"
+     ],
+     "text": "Dscuss Modus ponens and Modus Tollens with examples. lffietfiFll12{O1 IlHrhV 19 a) Exphinany4 fonndpdstoprcvqltovcrfitrkginMrc{rineleanring. (t}",
+     "tag_score": 0.511,
+     "auto_tag": true
+    },
+    {
+     "q": "B19b",
+     "marks": 6,
+     "topics": [
+      "WUMPUS"
+     ],
+     "text": "DifFrentiate b€t$r€cn chsrification ard rcgession.",
+     "tag_score": 0.0,
+     "auto_tag": true
+    },
+    {
+     "q": "B20b",
+     "marks": 6,
+     "topics": [
+      "WUMPUS"
+     ],
+     "text": "ItMtFttrediffercnttlpesoflcarni141;':''':ir' '1\"11'i'11 fr*t j\":i:':' :'i' ' .r i:4lfillxi5:-. :li:: ,:.;ri;r Prye f;oJ3 .7",
+     "tag_score": 0.0,
+     "auto_tag": true
+    }
+   ],
+   "auto": true,
+   "scheme": "2019",
+   "extract_status": "review: Part B questions not totalling 14: {13: 8, 17: 4, 19: 6}"
+  },
+  {
+   "id": "NOV24_AIT307",
+   "label": "Nov 2024 AIT307",
+   "type": "regular",
+   "course": "AIT307",
+   "source": "pyq/KTUNOTES_LIVE_AIT307_INTRODUCTION_TO_ARTIFICIAL_INTELLIGENCE_NOV_2024_REGULAR.pdf",
+   "questions": [
+    {
+     "q": "A1",
+     "marks": 3,
+     "topics": [
+      "FOUNDATIONS_HISTORY",
+      "AI_DEFINITIONS_APPROACHES"
+     ],
+     "text": "PART A I List out the disciplines that contributed to AI. 2 How are the definitions of Artificial Intelligence organized into three categories? J",
+     "tag_score": 0.136,
+     "auto_tag": true
+    },
+    {
+     "q": "A2",
+     "marks": 3,
+     "topics": [
+      "CSP_FORMULATION"
+     ],
+     "text": "Mention the conditions that made A* algorithm the optimal one. 4 What are the different methods used to represent states and the transitions between 3 components in agent programs? 5 Explain the term Constraint Satisfaction Problem in terms of Graph Colouring Problem 6 Give definitions for local and global heuristics. a",
+     "tag_score": 0.365,
+     "auto_tag": true
+    },
+    {
+     "q": "A3",
+     "marks": 3,
+     "topics": [
+      "FOL"
+     ],
+     "text": "What are the different types of quantifiers? Give examples for same",
+     "tag_score": 0.324,
+     "auto_tag": true
+    },
+    {
+     "q": "A4",
+     "marks": 3,
+     "topics": [
+      "FORWARD_CHAINING"
+     ],
+     "text": "Write a note on forward chaining with an example.",
+     "tag_score": 0.833,
+     "auto_tag": true
+    },
+    {
+     "q": "B11a",
+     "marks": 5,
+     "topics": [
+      "PEAS"
+     ],
+     "text": "Give the PEAS description for the foilowing. Also explain the task environment and their characteristics. i) Robot Vacuum Cleaner.",
+     "tag_score": 0.296,
+     "auto_tag": true
+    },
+    {
+     "q": "B11b",
+     "marks": 5,
+     "topics": [
+      "ADVERSARIAL_SEARCH"
+     ],
+     "text": "Soccer Game",
+     "tag_score": 0.436,
+     "auto_tag": true
+    },
+    {
+     "q": "B12b",
+     "marks": 4,
+     "topics": [
+      "AGENT_STRUCTURES_DIAGRAMMATIC_STRUCTURE_REPRESEN"
+     ],
+     "text": "with diagrammatic representation explain Model based reflex agent program.",
+     "tag_score": 0.522,
+     "auto_tag": true
+    },
+    {
+     "q": "B13b",
+     "marks": 5,
+     "topics": [
+      "AGENT_STRUCTURES_GOAL_BASED_INTELLIGENT"
+     ],
+     "text": "Goal based agent programs",
+     "tag_score": 0.636,
+     "auto_tag": true
+    },
+    {
+     "q": "B14b",
+     "marks": 4,
+     "topics": [
+      "AGENT_STRUCTURES_DIAGRAMMATIC_STRUCTURE_REPRESEN"
+     ],
+     "text": "'Explain the structure of Agent Program with diagrammatic rcprescntations . Module -2",
+     "tag_score": 0.473,
+     "auto_tag": true
+    },
+    {
+     "q": "B15a",
+     "marks": 4,
+     "topics": [
+      "UNINFORMED_SEARCH",
+      "PROBLEM_FORMULATION"
+     ],
+     "text": "Elucidate the steps performed by a problem-solving agent by explaining the follbwing Route-finding problem using DFS algorithm Given Source- London and Destination-Liverpool. b) Choose the appropriate search technique among BFS, DFS, Ar for the following. Also mention the reason: D GPS Navigation System. iD Network routing",
+     "tag_score": 0.177,
+     "auto_tag": true
+    },
+    {
+     "q": "B16a",
+     "marks": 6,
+     "topics": [
+      "UNINFORMED_SEARCH",
+      "INFORMED_SEARCH"
+     ],
+     "text": "Explain the following Travelling salesman problem using Greedy BFS algorithm. State h(n) b) Gcnerate algorithm for the following uninformed search strategies D Breadth First Search iD Depth Limited Search rt",
+     "tag_score": 0.428,
+     "auto_tag": true
+    },
+    {
+     "q": "B17b",
+     "marks": 3,
+     "topics": [
+      "FORWARD_CHAINING"
+     ],
+     "text": "Forward Checking Moduk t'",
+     "tag_score": 0.291,
+     "auto_tag": true
+    },
+    {
+     "q": "B18a",
+     "marks": 2,
+     "topics": [
+      "WUMPUS"
+     ],
+     "text": "Consider a4x4 cave with a Wumpus, a treasure, a player. i) Give the diagrammatic representation of the cave environment.",
+     "tag_score": 0.368,
+     "auto_tag": true
+    },
+    {
+     "q": "B18b",
+     "marks": 2,
+     "topics": [
+      "PEAS"
+     ],
+     "text": "List the PEAS description for Wumps World.",
+     "tag_score": 0.29,
+     "auto_tag": true
+    },
+    {
+     "q": "B18c",
+     "marks": 2,
+     "topics": [
+      "WUMPUS"
+     ],
+     "text": "Also explain the task environment and characteristics of Wumpus World",
+     "tag_score": 0.509,
+     "auto_tag": true
+    },
+    {
+     "q": "B18c",
+     "marks": 2,
+     "topics": [
+      "WUMPUS"
+     ],
+     "text": "iv) Derive the axiom on how the Wumpus world is designed. l100AIT307tt240l b) Generate First Order Predicate Logic for D Every man nespects his parent ii) Not all students like both Mathematics and Science iii) Only one student failed in Mathematics",
+     "tag_score": 0.241,
+     "auto_tag": true
+    },
+    {
+     "q": "B19a",
+     "marks": 8,
+     "topics": [
+      "KBA"
+     ],
+     "text": "What is knowledge base agent? How does it work? Write an algorithm for knowledge base agent.",
+     "tag_score": 0.734,
+     "auto_tag": true
+    },
+    {
+     "q": "B19b",
+     "marks": 2,
+     "topics": [
+      "BACKWARD_CHAINING"
+     ],
+     "text": "Define backward chaining",
+     "tag_score": 0.844,
+     "auto_tag": true
+    },
+    {
+     "q": "B19c",
+     "marks": 2,
+     "topics": [
+      "BACKWARD_CHAINING",
+      "FORWARD_CHAINING"
+     ],
+     "text": "Differentiate between forward and backward chaining",
+     "tag_score": 0.595,
+     "auto_tag": true
+    },
+    {
+     "q": "B19c",
+     "marks": 2,
+     "topics": [
+      "BACKWARD_CHAINING"
+     ],
+     "text": "Give examples backward chaining",
+     "tag_score": 0.844,
+     "auto_tag": true
+    }
+   ],
+   "auto": true,
+   "scheme": "?",
+   "extract_status": "review: Part A has 6 items with marks [3, 3, 3, 3, 3, 3]"
+  },
+  {
+   "id": "APR25_CST401",
+   "label": "Apr 2025 CST401",
+   "type": "supplementary",
+   "course": "CST401",
+   "source": "pyq/KTUNOTES_LIVE_CST401_ARTIFICIAL_INTELLIGENCE_APR_2025_REGULAR.pdf",
+   "questions": [
+    {
+     "q": "A1",
+     "marks": 3,
+     "topics": [
+      "TASK_ENVIRONMENT_PROPERTIES"
+     ],
+     "text": "PART A For the following activities, give a PEAS description of the task environment and characterize it in terms of the task environment properties. a) Part picking robot.",
+     "tag_score": 0.449,
+     "auto_tag": true
+    },
+    {
+     "q": "A2",
+     "marks": 3,
+     "topics": [
+      "AGENT_STRUCTURES"
+     ],
+     "text": "Describe any two ways to represent states and the transitions between components rn agent programs.",
+     "tag_score": 0.267,
+     "auto_tag": true
+    },
+    {
+     "q": "A3",
+     "marks": 3,
+     "topics": [
+      "INFORMED_SEARCH",
+      "UNINFORMED_SEARCH"
+     ],
+     "text": "How to evaluate the performance of a search algorithm",
+     "tag_score": 0.256,
+     "auto_tag": true
+    },
+    {
+     "q": "A4",
+     "marks": 3,
+     "topics": [
+      "INFORMED_SEARCH"
+     ],
+     "text": "Differentiate informed and uninformed search",
+     "tag_score": 0.543,
+     "auto_tag": true
+    },
+    {
+     "q": "A5",
+     "marks": 3,
+     "topics": [
+      "CSP_FORMULATION"
+     ],
+     "text": "What are the components of a Constraint Satisfaction Problem? Illustrate with an examile.",
+     "tag_score": 0.558,
+     "auto_tag": true
+    },
+    {
+     "q": "A6",
+     "marks": 3,
+     "topics": [
+      "CSP_FORMULATION"
+     ],
+     "text": "Formulate the following problem as a csp. class scheduling: There is a fixed number of professors and classrooms, a list of classes to be offered, and a list of possible time slots for classes. Each professor has a set of classes that he or she can teach",
+     "tag_score": 0.087,
+     "auto_tag": true
+    },
+    {
+     "q": "A7",
+     "marks": 3,
+     "topics": [
+      "UNIFICATION"
+     ],
+     "text": "For each of the following pairs of atomic sentences, give the most general unifier, if it exists: Olde(Father(y), y), Older(Fathe(x), John)",
+     "tag_score": 0.34,
+     "auto_tag": true
+    },
+    {
+     "q": "A9",
+     "marks": 3,
+     "topics": [
+      "RL_FRAMEWORK",
+      "TD_LEARNING"
+     ],
+     "text": "Explain how overfiffing occurs during machine learning.",
+     "tag_score": 0.108,
+     "auto_tag": true
+    },
+    {
+     "q": "A10",
+     "marks": 3,
+     "topics": [
+      "RL_FRAMEWORK"
+     ],
+     "text": "Differentiate between unsupervised learning and reinforcement learning.",
+     "tag_score": 0.401,
+     "auto_tag": true
+    },
+    {
+     "q": "B11a",
+     "marks": 6,
+     "topics": [
+      "AGENT_STRUCTURES_GOAL_BASED_INTELLIGENT"
+     ],
+     "text": "a) With the help of diagrams, compare goal based agent and utility based agent (g) programs in intelligent systems. b) List and explain any three disciplines that contributed ideas, viewpoints, and techniques to AI.",
+     "tag_score": 0.421,
+     "auto_tag": true
+    },
+    {
+     "q": "B12a",
+     "marks": 8,
+     "topics": [
+      "TASK_ENVIRONMENT_PROPERTIES"
+     ],
+     "text": "List and explain the different types of task environments.",
+     "tag_score": 0.407,
+     "auto_tag": true
+    },
+    {
+     "q": "B12b",
+     "marks": 6,
+     "topics": [
+      "AGENT_STRUCTURES"
+     ],
+     "text": "Explain the working of a leaming agent with help of a diagram.",
+     "tag_score": 0.269,
+     "auto_tag": true
+    },
+    {
+     "q": "B13a",
+     "marks": 8,
+     "topics": [
+      "INFORMED_SEARCH",
+      "UNINFORMED_SEARCH"
+     ],
+     "text": "Discuss the difference between Tree Search and Graph search strategies for finding solutions to AI problems. Write the pseudocodes for Tree Search and ' Graph Search.",
+     "tag_score": 0.386,
+     "auto_tag": true
+    },
+    {
+     "q": "B13b",
+     "marks": 6,
+     "topics": [
+      "INFORMED_SEARCH",
+      "UNINFORMED_SEARCH"
+     ],
+     "text": "List and explain the parameters for evaluating the performance of an AI search algorithm.",
+     "tag_score": 0.178,
+     "auto_tag": true
+    },
+    {
+     "q": "B14a",
+     "marks": 8,
+     "topics": [
+      "UNINFORMED_SEARCH",
+      "INFORMED_SEARCH"
+     ],
+     "text": "How is Depth Limited Search different from Depth First Search? Explain the steps followed in both cases, using an example.",
+     "tag_score": 0.268,
+     "auto_tag": true
+    },
+    {
+     "q": "B14b",
+     "marks": 6,
+     "topics": [
+      "EXAMPLE_PROBLEMS"
+     ],
+     "text": "Illustrate how a heuristic can be derived from a relaxed problem, using the example of 8 puzzle problem. Module lll .",
+     "tag_score": 0.288,
+     "auto_tag": true
+    },
+    {
+     "q": "B15a",
+     "marks": 8,
+     "topics": [
+      "ALPHA_BETA"
+     ],
+     "text": "Discuss Alpha-beta pruning algorithm with an example",
+     "tag_score": 0.776,
+     "auto_tag": true
+    },
+    {
+     "q": "B15b",
+     "marks": 6,
+     "topics": [
+      "CSP_INFERENCE"
+     ],
+     "text": "What is local consistency in CSP constraint propagation? Explain the different types of local consistencies.",
+     "tag_score": 0.454,
+     "auto_tag": true
+    },
+    {
+     "q": "B16a",
+     "marks": 8,
+     "topics": [
+      "CSP_FORMULATION",
+      "CSP_INFERENCE"
+     ],
+     "text": "How will you construct a tree from a given CSP graph? List the steps for doing this and illustrate using an example.",
+     "tag_score": 0.082,
+     "auto_tag": true
+    },
+    {
+     "q": "B16b",
+     "marks": 6,
+     "topics": [
+      "MINIMAX"
+     ],
+     "text": "lllustrate the working of Minimax search procedure with a simple example.",
+     "tag_score": 0.351,
+     "auto_tag": true
+    },
+    {
+     "q": "B17a",
+     "marks": 8,
+     "topics": [
+      "INFERENCE_RULES"
+     ],
+     "text": "Convert the following sentences i4E first order logic: ' i)Everyone who loves all animals is loved by someone. ii)Anyone who kills an animal is loved by no one. iii)Jack loves all animals. iv)Either Jack or Curiosity killed the cat who is named Tuna. Convert to CNF and answer the following question using proof by resolution \"Did Curiosity kill the cat?\"",
+     "tag_score": 0.083,
+     "auto_tag": true
+    },
+    {
+     "q": "B17b",
+     "marks": 6,
+     "topics": [
+      "PROPOSITIONAL_LOGIC",
+      "LOGIC_ENTAILMENT"
+     ],
+     "text": "Discuss any three inference rules used in propositional logic.",
+     "tag_score": 0.313,
+     "auto_tag": true
+    },
+    {
+     "q": "B18a",
+     "marks": 6,
+     "topics": [
+      "FORWARD_CHAINING"
+     ],
+     "text": "Consider the following statements : ThetawstysthatitisacrimeforanAmericantosellweaponstohostilenations. ThecountryNono,anenemyofAmerica,hassomemissiles,andallofitsmissiles were sold to it by Colonel West, who is American' Represent this information using First order Logic sentences' use Forward is a Criminal' Chaining Algorithm to prove that Colonel West logic b) Represent the following sentences using first order a) Some children PlaY cricket' Science b) Not all students like both Mathematics and c) A sibling is another child of one's parents",
+     "tag_score": 0.163,
+     "auto_tag": true
+    },
+    {
+     "q": "B19a",
+     "marks": 8,
+     "topics": [
+      "FORWARD_CHAINING"
+     ],
+     "text": "calculate the information 19 a) Given the following example data set with l2 samples, of these would be an gain obtained by choosing attributes Pat and Type' Which ideal choice to split the data set? Why? Ooal Inprt Anributes Lrmple WillWait No ilo lc.t Sonrc $$5 ilo l'cs Frcnch 0,.n Ut = l'e'r I1 Ies No ,Vo l'cs Full $ ilo rYo Tlu'i 30.f, lh=No X2 Yes X3 No Ies No iln Sontc $ No No Burger 0-/,0 !fi = Yrs Xr Yes No !'c.t I/e.r t'ull $ Ie.r lio Tltg,i luio Ur = Yes X; Ic.t rVo Yr.r ,\\r0 Fall s$$ ilo l'e^r Frcnch >(fr Y1 - i\\n Xc rVo Yes iVo Yes Solnc $$ Yes Ycs kaliut urc fi, = l'eS ffo .{o None $ Ics No Burger a-10 Y', = No X7 No Yes No No ilb fes Some $$ fes Yes Tlni 0-rc !A = Icr xri Ycs !'es r\\o Full s Ir.r rVrl Barger >ffi Ue=4lr X9 No fe.r Ics lall s$$ No Yes Italio,r I0-30 !/lu = lVo xlo Yes Yes xrl No No rVo Nct Noue $ IVtr Nu Tlu,i al0 Utt = lYo xrl Ies Ies fe.r Ics Full $ IVo Arrr Burger 3M yr, = Yes b) Explain Linear classification with logi3fic regression",
+     "tag_score": 0.012,
+     "auto_tag": true
+    }
+   ],
+   "auto": true,
+   "scheme": "2019",
+   "extract_status": "review: Part B questions not totalling 14: {11: 6, 18: 6, 19: 8}; Part B has 9 questions, expected 10 ([11, 12, 13, 14, 15, 16, 17, 18, 19])"
+  },
+  {
+   "id": "MAY25_AIT307",
+   "label": "May 2025 AIT307",
+   "type": "supplementary",
+   "course": "AIT307",
+   "source": "pyq/KTUNOTES_LIVE_AIT307_INTRODUCTION_TO_ARTIFICIAL_INTELLIGENCE_MAY_2025_REGULAR.pdf",
+   "questions": [
+    {
+     "q": "A1",
+     "marks": 3,
+     "topics": [
+      "AGENT_STRUCTURES"
+     ],
+     "text": "PART A I Dct`ine the term agent. Explain with an cxalT€ple.",
+     "tag_score": 0.168,
+     "auto_tag": true
+    },
+    {
+     "q": "A2",
+     "marks": 3,
+     "topics": [
+      "PEAS"
+     ],
+     "text": "?EI I)et`ine PEAS and explain with an example.",
+     "tag_score": 0.113,
+     "auto_tag": true
+    },
+    {
+     "q": "A3",
+     "marks": 3,
+     "topics": [
+      "INFORMED_SEARCH",
+      "UNINFORMED_SEARCH"
+     ],
+     "text": "State the searching process with an examp!c.",
+     "tag_score": 0.224,
+     "auto_tag": true
+    },
+    {
+     "q": "A4",
+     "marks": 3,
+     "topics": [
+      "INFORMED_SEARCH"
+     ],
+     "text": "Dil`ferentiate between Breadth First Search iind Best I.`irst Search.",
+     "tag_score": 0.335,
+     "auto_tag": true
+    },
+    {
+     "q": "A5",
+     "marks": 3,
+     "topics": [
+      "PROBLEM_FORMULATION"
+     ],
+     "text": "State the components of a CSP problem",
+     "tag_score": 0.353,
+     "auto_tag": true
+    },
+    {
+     "q": "A6",
+     "marks": 3,
+     "topics": [
+      "CSP_INFERENCE"
+     ],
+     "text": "Def`me path consistency with an e,\\ampie",
+     "tag_score": 0.149,
+     "auto_tag": true
+    },
+    {
+     "q": "A7",
+     "marks": 3,
+     "topics": [
+      "LOGIC_ENTAILMENT"
+     ],
+     "text": "Deft.n,e the term Logic and Entailment",
+     "tag_score": 0.352,
+     "auto_tag": true
+    },
+    {
+     "q": "B13a",
+     "marks": 7,
+     "topics": [
+      "UNINFORMED_SEARCH"
+     ],
+     "text": "a} Explain Uniform cost search with the search evaluation strategies such as completeness, optimality, space and time complexities.",
+     "tag_score": 0.456,
+     "auto_tag": true
+    },
+    {
+     "q": "B13b",
+     "marks": 7,
+     "topics": [
+      "UNINFORMED_SEARCH"
+     ],
+     "text": "Compare Depth first search and iterative deepening search strategy with example.",
+     "tag_score": 0.607,
+     "auto_tag": true
+    },
+    {
+     "q": "B14a",
+     "marks": 14,
+     "topics": [
+      "HEURISTICS"
+     ],
+     "text": "Statethe advantageand disadvantageofA* algorithm and how it usesthe heuristic function with an example. Also explain its evaluation strategies such as completeness, optimality, space and time complexities.",
+     "tag_score": 0.155,
+     "auto_tag": true
+    },
+    {
+     "q": "B15a",
+     "marks": 8,
+     "topics": [
+      "CSP_INFERENCE",
+      "PROBLEM_FORMULATION"
+     ],
+     "text": "Solve the following cr}.pi arithmetic problem by hand, using the strategy of io backtracking with for``ar`--i`hccL-:r.i and the MRV (Minimum Remaining Value) & least-constraining-v all:+_ *euri`! i``` TWO+TWO=Fol; R b) What is node consistenc} -i`l\\\\ it :i ±irTer i-rom Arc consistency. 16 a) Explain backtrac'hing >L-d.-.r. `in C `.` \\`ith a;4] €.`ample of4 queens problem. b) Illustrate the working Li!` Li--aha-h=!i= pruri;r:g. \\Tndu'€ + 17 a) State the architecture of-knowledge base agent and functions used in the agent. b) Explain unificatii`n a!gl`riiL:n.in wil.:n. an example. 18 a) Convert the follouJing ser„.€nces !r!{o FOL. • If someone studies, they pass the exam. • There exists a student who takes both Math and physics. • Everyone has at least one friend. • A student who studies hard passes the exam. • There isacatthatisblack. • All passengers on a flight must have aticket. • A motheris a female parent.",
+     "tag_score": 0.116,
+     "auto_tag": true
+    },
+    {
+     "q": "B16a",
+     "marks": 8,
+     "topics": [
+      "PROBLEM_FORMULATION"
+     ],
+     "text": "Give the significance ofleaming from example. Explain various type ofleaming in problem solving.",
+     "tag_score": 0.163,
+     "auto_tag": true
+    },
+    {
+     "q": "B17a",
+     "marks": 4,
+     "topics": [
+      "ADVERSARIAL_SEARCH"
+     ],
+     "text": "Explain Decision Tree with example.",
+     "tag_score": 0.189,
+     "auto_tag": true
+    },
+    {
+     "q": "B17b",
+     "marks": 10,
+     "topics": [
+      "ADVERSARIAL_SEARCH"
+     ],
+     "text": "Consider the following data set comprised of three binary input attributes (Al , A2 , and A3 ) and one binary output® Use the DECIS=33`T-TREE-LEARNING algorithm to learn a decision tree ±`|ir these data. Shc)i+i. the cc¥rrLpiitatio!n.s made to determine the attribute to split :]t each node.",
+     "tag_score": 0.054,
+     "auto_tag": true
+    }
+   ],
+   "auto": true,
+   "scheme": "2024",
+   "extract_status": "review: Part B questions not totalling 9: {13: 14, 14: 14, 15: 8, 16: 14, 17: 14}; Part B has 5 questions, expected 8 ([13, 14, 15, 16, 17])"
+  },
+  {
+   "id": "NOV25_CST401",
+   "label": "Nov 2025 CST401",
+   "type": "regular",
+   "course": "CST401",
+   "source": "pyq/KTUNOTES_LIVE_CST401_ARTIFICIAL_INTELLIGENCE_NOV_2025_REGULAR.pdf",
+   "questions": [],
+   "auto": true,
+   "extract_status": "review: PART A/PART B not found"
+  },
+  {
+   "id": "NOV25_AIT307",
+   "label": "Nov 2025 AIT307",
+   "type": "regular",
+   "course": "AIT307",
+   "source": "pyq/KTUNOTES_LIVE_AIT307_INTRODUCTION_TO_ARTIFICIAL_INTELLIGENCE_NOV_2025_REGULAR.pdf",
+   "questions": [
+    {
+     "q": "A1",
+     "marks": 3,
+     "topics": [
+      "AI_DEFINITIONS_APPROACHES"
+     ],
+     "text": ":dirt:£~;`-;fi:. Ap] ABDUL KALAn¢ TECHNOLOGlcAL uNlvEE T!de!L;¥i'i,.,*-;ji*,.qu`; =#*de3RT..,.i,,,,+ c`±ffL£.-:`.Tfi£, Course AIT307 me: INTRODUCTIO CIAL INTELLIGENCE Turing test approach.",
+     "tag_score": 0.153,
+     "auto_tag": true
+    },
+    {
+     "q": "A2",
+     "marks": 3,
+     "topics": [
+      "AGENT_STRUCTURES_DIAGRAMMATIC_STRUCTURE_REPRESEN"
+     ],
+     "text": "e structure of an agent®",
+     "tag_score": 0.697,
+     "auto_tag": true
+    },
+    {
+     "q": "A3",
+     "marks": 3,
+     "topics": [
+      "EXAMPLE_PROBLEMS"
+     ],
+     "text": "How the 8 Puzzle formulated as a to oblem?",
+     "tag_score": 0.209,
+     "auto_tag": true
+    },
+    {
+     "q": "A4",
+     "marks": 3,
+     "topics": [
+      "EXAMPLE_PROBLEMS"
+     ],
+     "text": "tate any three real world problems of",
+     "tag_score": 0.31,
+     "auto_tag": true
+    },
+    {
+     "q": "A5",
+     "marks": 3,
+     "topics": [
+      "CSP_FORMULATION"
+     ],
+     "text": "State the different types of constraints®",
+     "tag_score": 0.335,
+     "auto_tag": true
+    },
+    {
+     "q": "A6",
+     "marks": 3,
+     "topics": [
+      "CSP_FORMULATION"
+     ],
+     "text": "State global constraints with an algorithmo",
+     "tag_score": 0.304,
+     "auto_tag": true
+    },
+    {
+     "q": "A7",
+     "marks": 3,
+     "topics": [
+      "PROPOSITIONAL_LOGIC"
+     ],
+     "text": "How first order logic differs from propositional logic?",
+     "tag_score": 0.386,
+     "auto_tag": true
+    },
+    {
+     "q": "A8",
+     "marks": 3,
+     "topics": [
+      "BACKWARD_CHAINING",
+      "FORWARD_CHAINING"
+     ],
+     "text": "ifferentiate between forward chaini backward chainingo",
+     "tag_score": 0.243,
+     "auto_tag": true
+    },
+    {
+     "q": "A9",
+     "marks": 3,
+     "topics": [
+      "AGENT_STRUCTURES_TYPE"
+     ],
+     "text": "xplain the different types of",
+     "tag_score": 0.041,
+     "auto_tag": true
+    },
+    {
+     "q": "A10",
+     "marks": 3,
+     "topics": [
+      "WUMPUS"
+     ],
+     "text": "Defineoverfittingo",
+     "tag_score": 0.0,
+     "auto_tag": true
+    },
+    {
+     "q": "B11a",
+     "marks": 9,
+     "topics": [
+      "AGENT_STRUCTURES"
+     ],
+     "text": "Sketch and explain the structure of L ln8 age",
+     "tag_score": 0.131,
+     "auto_tag": true
+    },
+    {
+     "q": "B11b",
+     "marks": 5,
+     "topics": [
+      "AGENT_STRUCTURES"
+     ],
+     "text": "Write a brief description about the st ture of Uti based agent.",
+     "tag_score": 0.252,
+     "auto_tag": true
+    },
+    {
+     "q": "B11c",
+     "marks": 9,
+     "topics": [
+      "TASK_ENVIRONMENT_PROPERTIES"
+     ],
+     "text": "xplain the properties of task environ",
+     "tag_score": 0.416,
+     "auto_tag": true
+    },
+    {
+     "q": "B12b",
+     "marks": 5,
+     "topics": [
+      "RL_FRAMEWORK",
+      "FOUNDATIONS_HISTORY"
+     ],
+     "text": "List any five applications of Artificial Intelligenceo",
+     "tag_score": 0.054,
+     "auto_tag": true
+    },
+    {
+     "q": "B13a",
+     "marks": 6,
+     "topics": [
+      "INFORMED_SEARCH",
+      "UNINFORMED_SEARCH"
+     ],
+     "text": "Define Depth first search with the, search evaluation strategieso create a graph with he following nodes and search for G node G. A: [8, C], 8: [D, E], C: [F9 G],",
+     "tag_score": 0.463,
+     "auto_tag": true
+    },
+    {
+     "q": "B13b",
+     "marks": 8,
+     "topics": [
+      "PROBLEM_FORMULATION",
+      "EXAMPLE_PROBLEMS"
+     ],
+     "text": "what are the components of a well-d lem? Explain each component based on 16 puzzle problem.",
+     "tag_score": 0.241,
+     "auto_tag": true
+    },
+    {
+     "q": "B14a",
+     "marks": 14,
+     "topics": [
+      "HEURISTICS"
+     ],
+     "text": "State the advantage and disadvantage ofA* algorithm and how it uses the heuristic function with an example. Also explain its evaluation strategies such as completeness, optimality, space and time complexities.",
+     "tag_score": 0.179,
+     "auto_tag": true
+    },
+    {
+     "q": "B14b",
+     "marks": 14,
+     "topics": [
+      "ALPHA_BETA"
+     ],
+     "text": "Compare the Min-max algorithm an pha-beta pruning with an example.",
+     "tag_score": 0.343,
+     "auto_tag": true
+    },
+    {
+     "q": "B14c",
+     "marks": 8,
+     "topics": [
+      "CSP_INFERENCE"
+     ],
+     "text": "complexity of Arc consi: with an example.",
+     "tag_score": 0.172,
+     "auto_tag": true
+    },
+    {
+     "q": "B14c",
+     "marks": 6,
+     "topics": [
+      "CSP_INFERENCE"
+     ],
+     "text": "term Hyperarc consisten ncy and K-Path consistency®",
+     "tag_score": 0.154,
+     "auto_tag": true
+    },
+    {
+     "q": "B14c",
+     "marks": 14,
+     "topics": [
+      "UNIFICATION"
+     ],
+     "text": "e following sentences: likes all kinds of food. `are food.",
+     "tag_score": 0.035,
+     "auto_tag": true
+    },
+    {
+     "q": "B14c",
+     "marks": 8,
+     "topics": [
+      "KBA"
+     ],
+     "text": "Chick€*` is food. g anyone eats and isn't kil peanuts and is still alive. 6. Sue eats everything Bill eats. Give a resolution proof to answer the question \"John likes peanuts\"a 18 a) Find the MGU of@rother (Tom, x), Bother (Tom9 John)). at is knowledge base agent? Ho oes it work? Write an algorithm for knowledge base agent. u mean by Linear classification ;tic regression? opy? What is its significance in the de ion tree. Explain d`froision tree leaming algoritha. binary input attributes (A 1 9 to learn a decision tree for the attribute to split at PYQ OF KTU IMPORTANT TOPICS FOR EXAM SYLLABUS OF 2024 SCHEME MODEL PAPPERS OF KTU KTU SUBJECT WISE SCHEME DETAILS",
+     "tag_score": 0.24,
+     "auto_tag": true
+    }
+   ],
+   "auto": true,
+   "extract_status": "review: Part B questions not totalling 14: {11: 23, 12: 5, 14: 64}; Part B has 4 questions, expected 10 ([11, 12, 13, 14])",
+   "scheme": "2019"
+  },
+  {
+   "id": "MAY26_CST401",
+   "label": "May 2026 CST401",
+   "type": "supplementary",
+   "course": "CST401",
+   "source": "pyq/KTUNOTES_LIVE_CST401_ARTIFICIAL_INTELLIGENCE_MAY_2026_REGULAR.pdf",
+   "questions": [],
+   "auto": true,
+   "extract_status": "review: scanned or no text - transcribe from pyq/img"
+  },
+  {
+   "id": "JUN26_AIT307",
+   "label": "Jun 2026 AIT307",
+   "type": "supplementary",
+   "course": "AIT307",
+   "source": "pyq/KTUNOTES_LIVE_AIT307_INTRODUCTION_TO_ARTIFICIAL_INTELLIGENCE_JUN_2026_REGULAR.pdf",
+   "questions": [
+    {
+     "q": "A1",
+     "marks": 3,
+     "topics": [
+      "FOUNDATIONS_HISTORY"
+     ],
+     "text": "PART A I List out the disciplines that contributed to AI.",
+     "tag_score": 0.126,
+     "auto_tag": true
+    },
+    {
+     "q": "A2",
+     "marks": 3,
+     "topics": [
+      "CSP_FORMULATION"
+     ],
+     "text": "How are the definitions of Artificial Intelligence oiganized into three categories? 3 J Mention the conditions that made A* algorithm the optimal one. 4 What are the different methods used to represent states and the transitions between 3 components in agent programs? 5 Explain the term Constraint Satisfaction Problem in terms of Graph Colouring 3 Problem",
+     "tag_score": 0.347,
+     "auto_tag": true
+    },
+    {
+     "q": "A3",
+     "marks": 3,
+     "topics": [
+      "HEURISTICS"
+     ],
+     "text": "Give definitions for local and global heuristics.",
+     "tag_score": 0.285,
+     "auto_tag": true
+    },
+    {
+     "q": "A4",
+     "marks": 3,
+     "topics": [
+      "FOL"
+     ],
+     "text": "What are the different types of quantifiers? Give examples for same",
+     "tag_score": 0.324,
+     "auto_tag": true
+    },
+    {
+     "q": "A5",
+     "marks": 3,
+     "topics": [
+      "FORWARD_CHAINING"
+     ],
+     "text": "Write a,note on forward chaining with an example.,'",
+     "tag_score": 0.833,
+     "auto_tag": true
+    },
+    {
+     "q": "B11a",
+     "marks": 5,
+     "topics": [
+      "PEAS"
+     ],
+     "text": "Give the PEAS description for the following. Also explain the task environment and their characteristics. D Robot Vacuum Cleaner.",
+     "tag_score": 0.319,
+     "auto_tag": true
+    },
+    {
+     "q": "B11b",
+     "marks": 5,
+     "topics": [
+      "ADVERSARIAL_SEARCH"
+     ],
+     "text": "Soccer Game",
+     "tag_score": 0.436,
+     "auto_tag": true
+    },
+    {
+     "q": "B12b",
+     "marks": 4,
+     "topics": [
+      "AGENT_STRUCTURES_DIAGRAMMATIC_STRUCTURE_REPRESEN"
+     ],
+     "text": "With diagrammatic representation explain Model based reflex agent program.",
+     "tag_score": 0.522,
+     "auto_tag": true
+    },
+    {
+     "q": "B13a",
+     "marks": 5,
+     "topics": [
+      "AGENT_STRUCTURES_GOAL_BASED_INTELLIGENT"
+     ],
+     "text": "Write a note on i) Utility based agent programs.",
+     "tag_score": 0.639,
+     "auto_tag": true
+    },
+    {
+     "q": "B13b",
+     "marks": 5,
+     "topics": [
+      "AGENT_STRUCTURES_GOAL_BASED_INTELLIGENT"
+     ],
+     "text": "Goal based agent progrzrms",
+     "tag_score": 0.392,
+     "auto_tag": true
+    },
+    {
+     "q": "B14b",
+     "marks": 4,
+     "topics": [
+      "AGENT_STRUCTURES_DIAGRAMMATIC_STRUCTURE_REPRESEN"
+     ],
+     "text": "Explain the structure of Agent Program with diagrammatic representations",
+     "tag_score": 0.586,
+     "auto_tag": true
+    },
+    {
+     "q": "B15a",
+     "marks": 2,
+     "topics": [
+      "WUMPUS"
+     ],
+     "text": "Elucidate bv a problem solving agent by explaining the F.rr?.,r{\"qf following Route finding problem using DFS algorithm \\!1i ,:rl|:* i.iii'::i{, . ti#; iiil ,: Y1*4. 14 a) Explain the followhg Travelringsalesnran problem using Greedy BFS algorithm. State h(n) :. I t. j; :,.j\",4jr.tt4ij llti.. raa.: b*,ffi! ru-riqformeQgcarch strategies i) Breadth First Search ii) Depth Lirnited Search Moduh -3 15 a) Outline the algorithrn for Minimax search procedure and solne the following exarnple. For the same tree prune the nodes that accepg the condition @-p. .,:'ir:: :ii.!t:1t{;!i}iiii{#ip,:a|ii ilt:i.::itij\"i.:t:i:;, \"i :'ri,,:r;.* ;;p.tjn ;i i:::..!:r':a:t: 'i ii.' :ta;P, j,:alt iiir: n t:lii ii-r: {iii li,:: I ii:: Page tr,6f 4 r t,jt::;: flAX :, '::j:\" ' 'r,, ,N,liri . i,. r: ,..\",iiij.l;f;,u;,,.1:t.,,' . b1;:':'56tve the following crypt arithmetic probtein arid identiff the digits corresponding :,: to each leter in each of the given problem tf,iii, ,1, i) . rui,1: YOUR BASE +YOU +BALL H EART GAMES l6 ai.1,r,$lucidateLocal Searchalgorithm in CSP,,andpprfo..r,m backtracking sarch for ttre qtreens Ql, Q2, Q3, Q4 arranged on a4x4 square board. b) Bridfty exblain the inference techniques . :,'i) Are'Consistency , , ii)FonYard Checking ,\" ii:l ' ':r . ir :' ,.,,,4, ModUil'J\"- \"r,,i,,rr, 't7 a) Considera 4x4 cave with a Wumpusr,a treasure, a jflayer. tlit,liri, i) ,6ive the diagrammatic representation of,'*iti cave environment. ' i' ii) List tl€ PEAsdescription for Mxnps World. ' iii) Also explain the task environment and-characteristics of Wumpus World ,2",
+     "tag_score": 0.142,
+     "auto_tag": true
+    },
+    {
+     "q": "B15b",
+     "marks": 2,
+     "topics": [
+      "WUMPUS"
+     ],
+     "text": "iv) Derive the axiom on how the Wumpus world is designed.",
+     "tag_score": 0.579,
+     "auto_tag": true
+    },
+    {
+     "q": "B16b",
+     "marks": 2,
+     "topics": [
+      "FOL"
+     ],
+     "text": "Generate First Order Predicate Logic for D Every man respects his parent i.,,, iii) Only one student failed in Mathemltics .",
+     "tag_score": 0.135,
+     "auto_tag": true
+    },
+    {
+     "q": "B17b",
+     "marks": 2,
+     "topics": [
+      "BACKWARD_CHAINING"
+     ],
+     "text": "Define backward chaining Page 3, of 4",
+     "tag_score": 0.607,
+     "auto_tag": true
+    },
+    {
+     "q": "B17c",
+     "marks": 2,
+     "topics": [
+      "BACKWARD_CHAINING",
+      "FORWARD_CHAINING"
+     ],
+     "text": "Differentiate between forward and backward chaining",
+     "tag_score": 0.595,
+     "auto_tag": true
+    },
+    {
+     "q": "B17c",
+     "marks": 2,
+     "topics": [
+      "BACKWARD_CHAINING"
+     ],
+     "text": "Give examples backward chaining",
+     "tag_score": 0.844,
+     "auto_tag": true
+    },
+    {
+     "q": "B20b",
+     "marks": 6,
+     "topics": [
+      "FOUNDATIONS_HISTORY"
+     ],
+     "text": "With proper examples distinguish be$een overfitting and underfitting. How can ,.tit, -,trodel generalizafion? r \":' ;i1ti ? .' .: ..,.,,,.-,,.,.,, i**.;!;rr;,.;,1,,u,1,;*1gy, r,::ii ::'i:: faia, j;i .,iii '..', ai::: ,;R :l:: ' AVi .li. ,!il 711j1; :,!;;1.:; :: ;.::;,:1.:::,ii,12.. 'l ' \\lfir:i::l a4l ia,tF;:' .il ..11:!:: ili' 'iir: 'jr rY;: .+ii: :'r1:. :,;a jill 'fi;, xi 1r. '.a: :, ii:r Page46t4 CLICK HERE TO VISIT OUR WEBSITE CLICK THE LOGO TO JOIN IN OUR SOCIAL MEDIAS FOR UPDATES CLICK HERE TO CHECK PYQ CLICK HERE TO GET ALL THE PYQ OF KTU IMPORTANT TOPICS FOR EXAM CLICK HERE TO GET CLICK HERE TO GET THE SYLLABUS OF 2024 SCHEME MODEL PAPPERS OF KTU KTU SUBJECT WISE CLICK HERE TO CHECK CLICK HERE TO JOIN OUR THE LATEST WHATSAPP CHANNEL ANNOUCEMENT OF KTU (FOR LATEST UPDATES FAST ) CLICK HERE TO CHECK CLICK HERE TO USE ACTIVITY POINTS 2024 CGPA/SGPA CALCULATORS SCHEME DETAILS",
+     "tag_score": 0.013,
+     "auto_tag": true
+    }
+   ],
+   "auto": true,
+   "scheme": "?",
+   "extract_status": "review: Part A has 6 items with marks [3, 3, 3, 3, 3, 20]"
+  },
+  {
+   "id": "MODEL_NOV26",
+   "label": "Model Paper Nov 2026",
+   "type": "model",
+   "course": "PECST522",
+   "scheme": "2024",
+   "source": "official KTU 2024-scheme model paper, November 2026",
+   "questions": [
+    {
+     "q": "A1",
+     "marks": 3,
+     "topics": [
+      "PROBLEM_FORMULATION",
+      "EXAMPLE_PROBLEMS"
+     ],
+     "text": "Formulate the 8-puzzle problem as a search problem by specifying its components, where the initial and goal states can be any valid configurations."
+    },
+    {
+     "q": "A2",
+     "marks": 3,
+     "topics": [
+      "TASK_ENVIRONMENT_PROPERTIES"
+     ],
+     "text": "Distinguish between deterministic and stochastic task environments, supporting your answer with one example of each."
+    },
+    {
+     "q": "A3",
+     "marks": 3,
+     "topics": [
+      "ALPHA_BETA"
+     ],
+     "text": "State how move ordering affects the number of nodes explored by Alpha-Beta pruning."
+    },
+    {
+     "q": "A4",
+     "marks": 3,
+     "topics": [
+      "CSP_FORMULATION"
+     ],
+     "text": "Formulate class scheduling as a CSP: fixed number of professors and classrooms, list of classes and possible time slots, and each professor can teach a set of classes."
+    },
+    {
+     "q": "A5",
+     "marks": 3,
+     "topics": [
+      "LOGIC_ENTAILMENT"
+     ],
+     "text": "Define entailment in propositional logic."
+    },
+    {
+     "q": "A6",
+     "marks": 3,
+     "topics": [
+      "UNIFICATION"
+     ],
+     "text": "Find the MGU of knows(Richard, x) and knows(Richard, John)."
+    },
+    {
+     "q": "A7",
+     "marks": 3,
+     "topics": [
+      "RL_FRAMEWORK",
+      "ACTIVE_RL"
+     ],
+     "text": "Name three real-world applications of Reinforcement Learning and the technique used in each."
+    },
+    {
+     "q": "A8",
+     "marks": 3,
+     "topics": [
+      "TD_LEARNING"
+     ],
+     "text": "TD update: U(s)=2.0, R=1, U(s')=3.0, gamma=0.9, alpha=0.1. Compute the TD target, TD error and the new U(s)."
+    },
+    {
+     "q": "B9",
+     "marks": 9,
+     "topics": [
+      "AI_DEFINITIONS_APPROACHES"
+     ],
+     "text": "Explain the four approaches to defining Artificial Intelligence: Acting Humanly, Thinking Humanly, Thinking Rationally and Acting Rationally, with suitable examples for each approach."
+    },
+    {
+     "q": "B10",
+     "marks": 9,
+     "topics": [
+      "PEAS",
+      "TASK_ENVIRONMENT_PROPERTIES"
+     ],
+     "text": "Develop the PEAS description for (1) a soccer-playing agent, (2) a Netflix online recommendation system and (3) an interactive English tutor. Also classify the types of environment for each."
+    },
+    {
+     "q": "B11",
+     "marks": 9,
+     "topics": [
+      "INFORMED_SEARCH",
+      "HEURISTICS"
+     ],
+     "text": "For the given graph, S is the start and G is the goal. Show the order in which nodes are explored, the solution path and the path cost for A* search. Explain the A* algorithm."
+    },
+    {
+     "q": "B12",
+     "marks": 9,
+     "topics": [
+      "ALPHA_BETA",
+      "MINIMAX"
+     ],
+     "text": "Apply alpha-beta pruning to the given game tree (left to right, A is a MAX node). Which nodes or subtrees get pruned, and what is the final value returned at the root?"
+    },
+    {
+     "q": "B13",
+     "marks": 9,
+     "topics": [
+      "WUMPUS",
+      "PEAS",
+      "TASK_ENVIRONMENT_PROPERTIES"
+     ],
+     "text": "Consider a 4x4 cave with a Wumpus, a treasure and a player. Give the diagrammatic representation, the PEAS description, the task environment characteristics, and derive the axiom on how the Wumpus world is designed."
+    },
+    {
+     "q": "B14",
+     "marks": 9,
+     "topics": [
+      "FOL",
+      "INFERENCE_RULES",
+      "NORMAL_FORMS"
+     ],
+     "text": "Express the statements as predicates: all people who are not poor and are smart are happy; those who read are not stupid; John can read and is wealthy; happy people have exciting lives. Prove by resolution: Can anyone be found with an exciting life?"
+    },
+    {
+     "q": "B15",
+     "marks": 9,
+     "topics": [
+      "PASSIVE_RL_DUE",
+      "ACTIVE_RL",
+      "EXPLORATION"
+     ],
+     "text": "Differentiate passive reinforcement learning and active reinforcement learning with suitable examples. Explain exploration and exploitation in active RL."
+    },
+    {
+     "q": "B16",
+     "marks": 9,
+     "topics": [
+      "GENERALIZATION",
+      "RL_FRAMEWORK"
+     ],
+     "text": "Explain the need for generalization in reinforcement learning. Discuss feature-based representation, function approximation and state abstraction."
+    }
+   ]
+  },
+  {
+   "id": "MODEL_PECST522",
+   "label": "Model paper",
+   "type": "regular",
+   "course": "PECST522",
+   "model": true,
+   "source": "model/PECST522_model.pdf",
+   "questions": [],
+   "auto": true,
+   "extract_status": "review: scanned or no text - transcribe from pyq/img"
+  }
+ ]
+}

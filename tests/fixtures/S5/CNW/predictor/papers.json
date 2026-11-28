@@ -1,0 +1,2220 @@
+{
+ "_note": "KTU CST303 Computer Networks end-semester papers, transcribed from the PDFs indexed at pyq.ktunotes.live. Each question is tagged with one or more topic keys from topics.json. type: regular = Nov/Dec main exam, supplementary = May/June exam. | N26 = first PCCST501 paper (2024 scheme, 60 marks): Part A 8 x 3, Part B one of two per module, 9 marks each. Marks of B15b, B16a, B16b are cut off in the scan and inferred (each question totals 9).",
+ "papers": [
+  {
+   "id": "D21",
+   "label": "Dec 2021",
+   "type": "regular",
+   "questions": [
+    {
+     "q": "A1",
+     "marks": 3,
+     "topics": [
+      "NET_TYPES"
+     ],
+     "text": "What are the different types of transmission technology widely used in computer networks? Explain."
+    },
+    {
+     "q": "A2",
+     "marks": 3,
+     "topics": [
+      "PERF"
+     ],
+     "text": "What is the transmission time of a packet sent by a station if the length of the packet is 1 million bytes and the bandwidth of the channel is 200 Kbps?"
+    },
+    {
+     "q": "A3",
+     "marks": 3,
+     "topics": [
+      "FRAMING"
+     ],
+     "text": "A bit string 0111101111101111110 needs to be transmitted at the data link layer. If the flag used is 01111110, what is the string actually transmitted after bit stuffing?"
+    },
+    {
+     "q": "A4",
+     "marks": 3,
+     "topics": [
+      "MAC"
+     ],
+     "text": "What is binary exponential backoff algorithm? Explain its working."
+    },
+    {
+     "q": "A5",
+     "marks": 3,
+     "topics": [
+      "OPTIMALITY"
+     ],
+     "text": "State optimality principle. What is a sink tree?"
+    },
+    {
+     "q": "A6",
+     "marks": 3,
+     "topics": [
+      "DV"
+     ],
+     "text": "Explain the count-to-infinity problem in distance vector routing."
+    },
+    {
+     "q": "A7",
+     "marks": 3,
+     "topics": [
+      "SUBNET"
+     ],
+     "text": "A network on the Internet has a subnet mask of 255.255.240.0. What is the maximum number of hosts it can handle?"
+    },
+    {
+     "q": "A8",
+     "marks": 3,
+     "topics": [
+      "ARP"
+     ],
+     "text": "What is the function of RARP?"
+    },
+    {
+     "q": "A9",
+     "marks": 3,
+     "topics": [
+      "UDP"
+     ],
+     "text": "What is UDP? Draw and explain UDP header format."
+    },
+    {
+     "q": "A10",
+     "marks": 3,
+     "topics": [
+      "EMAIL"
+     ],
+     "text": "What are the basic functions supported by an e-mail?"
+    },
+    {
+     "q": "B11a",
+     "marks": 8,
+     "topics": [
+      "OSI_TCPIP"
+     ],
+     "text": "Draw ISO OSI reference model and explain the functionalities of each layer in the model."
+    },
+    {
+     "q": "B11b",
+     "marks": 6,
+     "topics": [
+      "PRIMITIVES"
+     ],
+     "text": "List and explain the service primitives required to implement a connection-oriented service."
+    },
+    {
+     "q": "B12a",
+     "marks": 8,
+     "topics": [
+      "MEDIA"
+     ],
+     "text": "List the different guided media for communication. Explain the cable type, connectors, and applications of each of them."
+    },
+    {
+     "q": "B12b",
+     "marks": 6,
+     "topics": [
+      "DUPLEX"
+     ],
+     "text": "Differentiate between simplex, half duplex and full duplex mode of communication with diagrams. Give one example for each."
+    },
+    {
+     "q": "B13a",
+     "marks": 8,
+     "topics": [
+      "ARQ"
+     ],
+     "text": "Explain the concept of sliding window protocols. Differentiate between the working of one-bit sliding window, selective repeat and go-back-N bidirectional protocols."
+    },
+    {
+     "q": "B13b",
+     "marks": 6,
+     "topics": [
+      "CRC"
+     ],
+     "text": "A bit stream 10011101 is transmitted using the standard CRC method. The generator polynomial is x3+1. Show the actual bit string transmitted."
+    },
+    {
+     "q": "B14a",
+     "marks": 8,
+     "topics": [
+      "DEVICES"
+     ],
+     "text": "Which are the devices operating in datalink layer and physical layer? Explain the function of each of them."
+    },
+    {
+     "q": "B14b",
+     "marks": 6,
+     "topics": [
+      "WLAN"
+     ],
+     "text": "Draw and explain IEEE 802.11 wireless LAN frame structure."
+    },
+    {
+     "q": "B15a",
+     "marks": 8,
+     "topics": [
+      "DV"
+     ],
+     "text": "Distance vector routing is used and the following vectors have just come in to router C: from B (5,0,8,12,6,2); from D (16,12,6,0,9,10); from E (7,6,3,9,0,4). The measured delays to B, D and E are 6, 3 and 5. What is C's new routing table? Give the outgoing line and expected delay."
+    },
+    {
+     "q": "B15b",
+     "marks": 6,
+     "topics": [
+      "MOBILE_IP"
+     ],
+     "text": "Illustrate the packet routing process of mobile hosts."
+    },
+    {
+     "q": "B16a",
+     "marks": 8,
+     "topics": [
+      "CONGESTION"
+     ],
+     "text": "What is meant by congestion in networks? How does it affect network performance? Describe any five congestion control techniques for datagram networks."
+    },
+    {
+     "q": "B16b",
+     "marks": 6,
+     "topics": [
+      "MCAST"
+     ],
+     "text": "Explain the steps involved in multicast routing."
+    },
+    {
+     "q": "B17a",
+     "marks": 8,
+     "topics": [
+      "IPV4_HDR"
+     ],
+     "text": "Draw and explain the header format of IPv4 packets."
+    },
+    {
+     "q": "B17b",
+     "marks": 6,
+     "topics": [
+      "ARP"
+     ],
+     "text": "What is the function of ARP? Explain its working."
+    },
+    {
+     "q": "B18a",
+     "marks": 8,
+     "topics": [
+      "BGP"
+     ],
+     "text": "What is meant by exterior gateway routing protocol? Explain the working of BGP."
+    },
+    {
+     "q": "B18b",
+     "marks": 6,
+     "topics": [
+      "MCAST"
+     ],
+     "text": "What is internet multicasting? What is IGMP? Explain any three IGMP messages."
+    },
+    {
+     "q": "B19a",
+     "marks": 8,
+     "topics": [
+      "TCP"
+     ],
+     "text": "What is TCP? Draw and explain TCP segment header. Explain TCP connection establishment process."
+    },
+    {
+     "q": "B19b",
+     "marks": 6,
+     "topics": [
+      "SNMP"
+     ],
+     "text": "Explain SNMP basic components and their functions. Describe the basic commands used in SNMP."
+    },
+    {
+     "q": "B20a",
+     "marks": 8,
+     "topics": [
+      "DNS"
+     ],
+     "text": "What is DNS? Explain resource record and name server. Illustrate DNS working."
+    },
+    {
+     "q": "B20b",
+     "marks": 6,
+     "topics": [
+      "FTP"
+     ],
+     "text": "What is FTP? Explain its working in detail with the commands involved."
+    }
+   ],
+   "course": "CST303"
+  },
+  {
+   "id": "D22",
+   "label": "Dec 2022",
+   "type": "regular",
+   "questions": [
+    {
+     "q": "A1",
+     "marks": 3,
+     "topics": [
+      "OSI_TCPIP"
+     ],
+     "text": "Illustrate layering principle with necessary diagrams."
+    },
+    {
+     "q": "A2",
+     "marks": 3,
+     "topics": [
+      "PERF"
+     ],
+     "text": "What is the propagation delay if distance between two points is 12,000 km? Assume propagation speed to be 2.4x10^8 m/s in cable."
+    },
+    {
+     "q": "A3",
+     "marks": 3,
+     "topics": [
+      "ETHERNET"
+     ],
+     "text": "Show how the data field is managed in the Ethernet frame format."
+    },
+    {
+     "q": "A4",
+     "marks": 3,
+     "topics": [
+      "DEVICES"
+     ],
+     "text": "Differentiate between bridges and switches."
+    },
+    {
+     "q": "A5",
+     "marks": 3,
+     "topics": [
+      "OPTIMALITY"
+     ],
+     "text": "Illustrate the optimality principle in routing."
+    },
+    {
+     "q": "A6",
+     "marks": 3,
+     "topics": [
+      "MCAST"
+     ],
+     "text": "Identify two methods by which multicast routing is handled by network layer."
+    },
+    {
+     "q": "A7",
+     "marks": 3,
+     "topics": [
+      "IPV4_HDR"
+     ],
+     "text": "In IP, the checksum covers only the header and not the data. Identify the reason for selecting this design."
+    },
+    {
+     "q": "A8",
+     "marks": 3,
+     "topics": [
+      "CONGESTION"
+     ],
+     "text": "Differentiate between open loop and closed loop approaches for congestion control. Give one example for each."
+    },
+    {
+     "q": "A9",
+     "marks": 3,
+     "topics": [
+      "TRANSPORT_SVC"
+     ],
+     "text": "Why is transport layer called true end to end layer? Why is flow control and error control used in transport layer in addition to data link layer?"
+    },
+    {
+     "q": "A10",
+     "marks": 3,
+     "topics": [
+      "FTP"
+     ],
+     "text": "Describe the ports used by the FTP with suitable diagram."
+    },
+    {
+     "q": "B11a",
+     "marks": 8,
+     "topics": [
+      "OSI_TCPIP"
+     ],
+     "text": "Justify why TCP/IP reference model is called as a protocol stack model. Describe TCP/IP model with suitable diagrams."
+    },
+    {
+     "q": "B11b",
+     "marks": 6,
+     "topics": [
+      "NET_TYPES"
+     ],
+     "text": "Compare LAN, MAN, WAN."
+    },
+    {
+     "q": "B12a",
+     "marks": 8,
+     "topics": [
+      "TOPOLOGY"
+     ],
+     "text": "Compare the types of networks formed based on topology. Discuss the advantages and disadvantages of each type."
+    },
+    {
+     "q": "B12b",
+     "marks": 6,
+     "topics": [
+      "MEDIA"
+     ],
+     "text": "Illustrate the construction of optical fiber and justify how this reduces the interference. Draw the structure of optical fiber."
+    },
+    {
+     "q": "B13a",
+     "marks": 6,
+     "topics": [
+      "ETHERNET"
+     ],
+     "text": "Summarize about the high-speed LANs specified in IEEE standard."
+    },
+    {
+     "q": "B13b",
+     "marks": 8,
+     "topics": [
+      "ARQ"
+     ],
+     "text": "Compare go back N protocol with selective repeat protocol using required diagrams."
+    },
+    {
+     "q": "B14a",
+     "marks": 8,
+     "topics": [
+      "HDLC"
+     ],
+     "text": "Discuss about the frame formats of HDLC protocol."
+    },
+    {
+     "q": "B14b",
+     "marks": 6,
+     "topics": [
+      "MAC"
+     ],
+     "text": "Write short notes on any two carrier sense multiple access protocols used in IEEE standards."
+    },
+    {
+     "q": "B15a",
+     "marks": 8,
+     "topics": [
+      "LS",
+      "DV"
+     ],
+     "text": "Compare the features of link state routing with distance vector routing."
+    },
+    {
+     "q": "B15b",
+     "marks": 6,
+     "topics": [
+      "VC_DATAGRAM"
+     ],
+     "text": "Differentiate between the implementation of datagram subnet and virtual circuit subnet."
+    },
+    {
+     "q": "B16a",
+     "marks": 6,
+     "topics": [
+      "DV"
+     ],
+     "text": "What is count to infinity problem? Describe two techniques to solve the count to infinity problem in distance vector routing algorithm."
+    },
+    {
+     "q": "B16b",
+     "marks": 8,
+     "topics": [
+      "QOS"
+     ],
+     "text": "Identify and describe the scheduling techniques to improve the quality of service (QoS)."
+    },
+    {
+     "q": "B17a",
+     "marks": 8,
+     "topics": [
+      "SUBNET"
+     ],
+     "text": "Illustrate the sub-netting concept. A company is granted the site address 181.56.0.0 (class B). The company needs 1000 subnets. Find the number of subnets possible and hosts which can be connected in each subnet."
+    },
+    {
+     "q": "B17b",
+     "marks": 6,
+     "topics": [
+      "BGP"
+     ],
+     "text": "Identify the characteristics of BGP."
+    },
+    {
+     "q": "B18a",
+     "marks": 7,
+     "topics": [
+      "OSPF"
+     ],
+     "text": "Describe how does OSPF perform routing in larger networks? Also explain the different types of OSPF messages."
+    },
+    {
+     "q": "B18b",
+     "marks": 7,
+     "topics": [
+      "ARP"
+     ],
+     "text": "Explain the purposes of using ARP and RARP in the network layer. Also describe the working of each."
+    },
+    {
+     "q": "B19a",
+     "marks": 8,
+     "topics": [
+      "TCP",
+      "CONGESTION"
+     ],
+     "text": "Describe the TCP congestion control approaches with necessary diagrams."
+    },
+    {
+     "q": "B19b",
+     "marks": 6,
+     "topics": [
+      "UDP"
+     ],
+     "text": "Demonstrate the UDP segment structure."
+    },
+    {
+     "q": "B20a",
+     "marks": 9,
+     "topics": [
+      "EMAIL"
+     ],
+     "text": "Summarize the architecture of electronic mail system with neat diagram."
+    },
+    {
+     "q": "B20b",
+     "marks": 5,
+     "topics": [
+      "DNS"
+     ],
+     "text": "Identify and describe the DNS attacks."
+    }
+   ],
+   "course": "CST303"
+  },
+  {
+   "id": "D23",
+   "label": "Dec 2023",
+   "type": "regular",
+   "questions": [
+    {
+     "q": "A1",
+     "marks": 3,
+     "topics": [
+      "TRANSPORT_SVC"
+     ],
+     "text": "Differentiate between connection-oriented and connection-less services."
+    },
+    {
+     "q": "A2",
+     "marks": 3,
+     "topics": [
+      "PERF"
+     ],
+     "text": "Define bandwidth-delay product with example."
+    },
+    {
+     "q": "A3",
+     "marks": 3,
+     "topics": [
+      "MAC"
+     ],
+     "text": "Differentiate between 1-persistent and p-persistent CSMA."
+    },
+    {
+     "q": "A4",
+     "marks": 3,
+     "topics": [
+      "ERROR_DET"
+     ],
+     "text": "Assuming even parity, find the parity bit for each of the following data: 1011010, 000000, 10010001."
+    },
+    {
+     "q": "A5",
+     "marks": 3,
+     "topics": [
+      "VC_DATAGRAM"
+     ],
+     "text": "Distinguish between routing and forwarding."
+    },
+    {
+     "q": "A6",
+     "marks": 3,
+     "topics": [
+      "QOS"
+     ],
+     "text": "Describe any two techniques for achieving good quality of service."
+    },
+    {
+     "q": "A7",
+     "marks": 3,
+     "topics": [
+      "MCAST"
+     ],
+     "text": "Write notes on internet multicasting."
+    },
+    {
+     "q": "A8",
+     "marks": 3,
+     "topics": [
+      "SUBNET"
+     ],
+     "text": "List the IP address ranges and subnet masks of class A, class B and class C."
+    },
+    {
+     "q": "A9",
+     "marks": 3,
+     "topics": [
+      "PRIMITIVES"
+     ],
+     "text": "List the transport service primitives."
+    },
+    {
+     "q": "A10",
+     "marks": 3,
+     "topics": [
+      "DNS"
+     ],
+     "text": "How recursive query resolution is performed in DNS?"
+    },
+    {
+     "q": "B11a",
+     "marks": 4,
+     "topics": [
+      "OSI_TCPIP"
+     ],
+     "text": "Write the functions of data link and network layer of OSI reference model."
+    },
+    {
+     "q": "B11b",
+     "marks": 10,
+     "topics": [
+      "TOPOLOGY"
+     ],
+     "text": "Explain the various physical topologies with neat sketches."
+    },
+    {
+     "q": "B12a",
+     "marks": 8,
+     "topics": [
+      "NET_TYPES"
+     ],
+     "text": "How computer networks are categorized based on scale? Explain the features of each network."
+    },
+    {
+     "q": "B12b",
+     "marks": 6,
+     "topics": [
+      "LINE_CODING"
+     ],
+     "text": "Differentiate between Manchester encoding and differential Manchester encoding with suitable example."
+    },
+    {
+     "q": "B13a",
+     "marks": 10,
+     "topics": [
+      "FRAMING"
+     ],
+     "text": "Explain the various framing methods used in data link layer."
+    },
+    {
+     "q": "B13b",
+     "marks": 4,
+     "topics": [
+      "ERROR_DET"
+     ],
+     "text": "Which are the different types of errors? Explain with examples."
+    },
+    {
+     "q": "B14a",
+     "marks": 7,
+     "topics": [
+      "WLAN"
+     ],
+     "text": "Draw and explain the frame format of IEEE 802.11."
+    },
+    {
+     "q": "B14b",
+     "marks": 7,
+     "topics": [
+      "CRC"
+     ],
+     "text": "A bit stream 10011101 is transmitted using the CRC method. The generator polynomial is x3+1. Show the actual bit string transmitted."
+    },
+    {
+     "q": "B15a",
+     "marks": 8,
+     "topics": [
+      "DV"
+     ],
+     "text": "Explain distance vector routing algorithm with an example."
+    },
+    {
+     "q": "B15b",
+     "marks": 6,
+     "topics": [
+      "CONGESTION"
+     ],
+     "text": "Explain any three closed loop congestion control techniques."
+    },
+    {
+     "q": "B16a",
+     "marks": 10,
+     "topics": [
+      "LS"
+     ],
+     "text": "Explain how routing is performed using link state algorithm. Illustrate with an example."
+    },
+    {
+     "q": "B16b",
+     "marks": 4,
+     "topics": [
+      "CONGESTION"
+     ],
+     "text": "Write notes on load shedding."
+    },
+    {
+     "q": "B17a",
+     "marks": 7,
+     "topics": [
+      "SUBNET"
+     ],
+     "text": "Illustrate subnetting with an example."
+    },
+    {
+     "q": "B17b",
+     "marks": 7,
+     "topics": [
+      "IPV6"
+     ],
+     "text": "Draw the IPv6 header. Explain the significance of each field."
+    },
+    {
+     "q": "B18a",
+     "marks": 9,
+     "topics": [
+      "BGP",
+      "DV"
+     ],
+     "text": "Describe the features of BGP. How does BGP avoid count to infinity problem?"
+    },
+    {
+     "q": "B18b",
+     "marks": 5,
+     "topics": [
+      "DHCP"
+     ],
+     "text": "Draw and explain BOOTP message format."
+    },
+    {
+     "q": "B19a",
+     "marks": 6,
+     "topics": [
+      "FTP"
+     ],
+     "text": "How does FTP handle file transfer operation?"
+    },
+    {
+     "q": "B19b",
+     "marks": 8,
+     "topics": [
+      "SNMP"
+     ],
+     "text": "What is the significance of SNMP? Describe its components."
+    },
+    {
+     "q": "B20a",
+     "marks": 7,
+     "topics": [
+      "TCP"
+     ],
+     "text": "Three-way handshake procedure is used to establish a connection in TCP rather than two-way handshake. Justify."
+    },
+    {
+     "q": "B20b",
+     "marks": 7,
+     "topics": [
+      "EMAIL"
+     ],
+     "text": "Describe the working of electronic mail system."
+    }
+   ],
+   "course": "CST303"
+  },
+  {
+   "id": "J24",
+   "label": "Jun 2024",
+   "type": "supplementary",
+   "questions": [
+    {
+     "q": "A1",
+     "marks": 3,
+     "topics": [
+      "DUPLEX"
+     ],
+     "text": "Define simplex, half-duplex, full-duplex transmission modes. Give one example for each."
+    },
+    {
+     "q": "A2",
+     "marks": 3,
+     "topics": [
+      "LINE_CODING"
+     ],
+     "text": "Encode the bit pattern 01001100011 using differential Manchester encoding technique."
+    },
+    {
+     "q": "A3",
+     "marks": 3,
+     "topics": [
+      "MAC"
+     ],
+     "text": "Differentiate between pure Aloha and slotted Aloha."
+    },
+    {
+     "q": "A4",
+     "marks": 3,
+     "topics": [
+      "ETHERNET"
+     ],
+     "text": "List the features of fast ethernet."
+    },
+    {
+     "q": "A5",
+     "marks": 3,
+     "topics": [
+      "ROUTING_CLASS"
+     ],
+     "text": "Differentiate between static and dynamic routing."
+    },
+    {
+     "q": "A6",
+     "marks": 3,
+     "topics": [
+      "CONGESTION"
+     ],
+     "text": "Describe any two congestion control methods in virtual circuit subnets."
+    },
+    {
+     "q": "A7",
+     "marks": 3,
+     "topics": [
+      "SUBNET"
+     ],
+     "text": "Explain the importance of classless inter domain routing."
+    },
+    {
+     "q": "A8",
+     "marks": 3,
+     "topics": [
+      "ICMP",
+      "IPV6"
+     ],
+     "text": "Explain the features of ICMPv6."
+    },
+    {
+     "q": "A9",
+     "marks": 3,
+     "topics": [
+      "DNS"
+     ],
+     "text": "How is iterative query resolution performed in DNS?"
+    },
+    {
+     "q": "A10",
+     "marks": 3,
+     "topics": [
+      "SNMP"
+     ],
+     "text": "Describe the basic commands of SNMP."
+    },
+    {
+     "q": "B11a",
+     "marks": 4,
+     "topics": [
+      "OSI_TCPIP"
+     ],
+     "text": "Compare TCP/IP reference model and OSI reference model."
+    },
+    {
+     "q": "B11b",
+     "marks": 10,
+     "topics": [
+      "PERF"
+     ],
+     "text": "Explain the various performance indicators used in communication."
+    },
+    {
+     "q": "B12a",
+     "marks": 10,
+     "topics": [
+      "OSI_TCPIP"
+     ],
+     "text": "With neat diagram, explain OSI reference model."
+    },
+    {
+     "q": "B12b",
+     "marks": 4,
+     "topics": [
+      "MEDIA"
+     ],
+     "text": "How does the construction of optical fibre help in reducing the interference? Draw the structure of optical fibre."
+    },
+    {
+     "q": "B13a",
+     "marks": 6,
+     "topics": [
+      "ERROR_DET"
+     ],
+     "text": "Define Hamming distance and minimum Hamming distance. Calculate the pair wise Hamming distance and minimum Hamming distance among the following code words: 100000, 100110, 111101."
+    },
+    {
+     "q": "B13b",
+     "marks": 8,
+     "topics": [
+      "ETHERNET"
+     ],
+     "text": "Compare 10Base2, 10Base5, 10Base-T and 10Base-F ethernet cabling."
+    },
+    {
+     "q": "B14a",
+     "marks": 7,
+     "topics": [
+      "ETHERNET"
+     ],
+     "text": "Draw the frame format of Ethernet."
+    },
+    {
+     "q": "B14b",
+     "marks": 7,
+     "topics": [
+      "CRC"
+     ],
+     "text": "Generate the CRC code for the data word of 110010101. The divisor is 10101."
+    },
+    {
+     "q": "B15a",
+     "marks": 10,
+     "topics": [
+      "LS"
+     ],
+     "text": "Explain link state routing algorithm with an example."
+    },
+    {
+     "q": "B15b",
+     "marks": 4,
+     "topics": [
+      "FLOODING"
+     ],
+     "text": "What is flooding? Describe any two situations where flooding is advantageous."
+    },
+    {
+     "q": "B16a",
+     "marks": 8,
+     "topics": [
+      "LS"
+     ],
+     "text": "Explain how shortest path routing is performed. Illustrate with an example."
+    },
+    {
+     "q": "B16b",
+     "marks": 6,
+     "topics": [
+      "QOS"
+     ],
+     "text": "Explain the techniques for achieving good quality of service."
+    },
+    {
+     "q": "B17a",
+     "marks": 7,
+     "topics": [
+      "OSPF"
+     ],
+     "text": "Explain OSPF routing algorithm."
+    },
+    {
+     "q": "B17b",
+     "marks": 7,
+     "topics": [
+      "DHCP"
+     ],
+     "text": "Draw and explain BOOTP message format."
+    },
+    {
+     "q": "B18a",
+     "marks": 8,
+     "topics": [
+      "ARP"
+     ],
+     "text": "What is the use of ARP? Explain ARP operation and packet format."
+    },
+    {
+     "q": "B18b",
+     "marks": 6,
+     "topics": [
+      "SUBNET"
+     ],
+     "text": "A network on the Internet has a subnet mask of 255.255.240.0. What is the maximum number of hosts it can handle?"
+    },
+    {
+     "q": "B19a",
+     "marks": 8,
+     "topics": [
+      "TCP"
+     ],
+     "text": "Explain the working of TCP."
+    },
+    {
+     "q": "B19b",
+     "marks": 6,
+     "topics": [
+      "FTP"
+     ],
+     "text": "Give the significance of FTP."
+    },
+    {
+     "q": "B20a",
+     "marks": 6,
+     "topics": [
+      "TCP",
+      "UDP"
+     ],
+     "text": "Differentiate between TCP and UDP header format."
+    },
+    {
+     "q": "B20b",
+     "marks": 8,
+     "topics": [
+      "WWW"
+     ],
+     "text": "With a neat diagram, explain the working of WWW."
+    }
+   ],
+   "course": "CST303"
+  },
+  {
+   "id": "N24",
+   "label": "Nov 2024",
+   "type": "regular",
+   "questions": [
+    {
+     "q": "A1",
+     "marks": 3,
+     "topics": [
+      "OSI_TCPIP"
+     ],
+     "text": "Differentiate between the three concepts layers, protocols and interfaces in network architecture. Draw a diagram showing the relationship between the three."
+    },
+    {
+     "q": "A2",
+     "marks": 3,
+     "topics": [
+      "PERF"
+     ],
+     "text": "How many bits can fit on a link with a 4 ms delay if the bandwidth of the link is 1 Mbps, 10 Mbps, 100 Mbps?"
+    },
+    {
+     "q": "A3",
+     "marks": 3,
+     "topics": [
+      "FRAMING"
+     ],
+     "text": "The following character encoding is used in a data link protocol: A 01000111, B 11100011, FLAG 01111110, ESC 11100000. Show the bit sequence transmitted for the four-character frame A B ESC FLAG when flag bytes with byte stuffing is used."
+    },
+    {
+     "q": "A4",
+     "marks": 3,
+     "topics": [
+      "ARQ"
+     ],
+     "text": "Explain the working of go-back-N protocol."
+    },
+    {
+     "q": "A5",
+     "marks": 3,
+     "topics": [
+      "ROUTING_CLASS"
+     ],
+     "text": "Differentiate between adaptive and non-adaptive routing algorithms. Give example for each type."
+    },
+    {
+     "q": "A6",
+     "marks": 3,
+     "topics": [
+      "QOS"
+     ],
+     "text": "How do leaky bucket algorithm ensure QoS in computer networks?"
+    },
+    {
+     "q": "A7",
+     "marks": 3,
+     "topics": [
+      "SUBNET"
+     ],
+     "text": "Find the class of the following IP addresses given in binary."
+    },
+    {
+     "q": "A8",
+     "marks": 3,
+     "topics": [
+      "BGP",
+      "DV"
+     ],
+     "text": "How does BGP solve the count to infinity problem?"
+    },
+    {
+     "q": "A9",
+     "marks": 3,
+     "topics": [
+      "TCP"
+     ],
+     "text": "Explain TCP connection establishment process."
+    },
+    {
+     "q": "A10",
+     "marks": 3,
+     "topics": [
+      "WWW"
+     ],
+     "text": "What is a URL? Write a URL and explain its constituent parts."
+    },
+    {
+     "q": "B11a",
+     "marks": 8,
+     "topics": [
+      "OSI_TCPIP"
+     ],
+     "text": "Compare OSI reference model with TCP/IP architecture."
+    },
+    {
+     "q": "B11b",
+     "marks": 6,
+     "topics": [
+      "NET_TYPES"
+     ],
+     "text": "Describe the classification of networks based on scale."
+    },
+    {
+     "q": "B12a",
+     "marks": 8,
+     "topics": [
+      "TOPOLOGY"
+     ],
+     "text": "Draw different possible physical topologies in networks and compare their merits and demerits."
+    },
+    {
+     "q": "B12b",
+     "marks": 6,
+     "topics": [
+      "LINE_CODING"
+     ],
+     "text": "Draw the binary encoding, Manchester encoding, and differential Manchester encoding of the following bit pattern: 0001110101."
+    },
+    {
+     "q": "B13a",
+     "marks": 7,
+     "topics": [
+      "MAC"
+     ],
+     "text": "What is the function of MAC sublayer of data link layer? Explain the working principles of different CSMA protocols for wired network."
+    },
+    {
+     "q": "B13b",
+     "marks": 7,
+     "topics": [
+      "HDLC"
+     ],
+     "text": "Explain the working of HDLC protocol. Draw HDLC frame format and the different types of HDLC control frames."
+    },
+    {
+     "q": "B14a",
+     "marks": 8,
+     "topics": [
+      "ETHERNET"
+     ],
+     "text": "Describe IEEE 802.3 Ethernet's cabling and frame format."
+    },
+    {
+     "q": "B14b",
+     "marks": 6,
+     "topics": [
+      "MAC",
+      "WLAN"
+     ],
+     "text": "Explain the purpose and working of CSMA/CA in wireless LAN."
+    },
+    {
+     "q": "B15a",
+     "marks": 8,
+     "topics": [
+      "LS"
+     ],
+     "text": "Illustrate the working of link state routing algorithm."
+    },
+    {
+     "q": "B15b",
+     "marks": 6,
+     "topics": [
+      "VC_DATAGRAM"
+     ],
+     "text": "Compare virtual circuit and datagram subnets."
+    },
+    {
+     "q": "B16a",
+     "marks": 8,
+     "topics": [
+      "LS"
+     ],
+     "text": "Compute shortest path from node A to node H using shortest path routing. Illustrate the steps involved."
+    },
+    {
+     "q": "B16b",
+     "marks": 6,
+     "topics": [
+      "QOS"
+     ],
+     "text": "What are the primary QoS parameters required for a flow in a computer network? Explain each of them. Explain any two techniques for providing good QoS."
+    },
+    {
+     "q": "B17a",
+     "marks": 7,
+     "topics": [
+      "ICMP"
+     ],
+     "text": "What is the function of ICMP protocol? Explain the principal ICMP message types."
+    },
+    {
+     "q": "B17b",
+     "marks": 7,
+     "topics": [
+      "DHCP"
+     ],
+     "text": "What is DHCP? Explain its working by detailing the DHCP messages exchanged."
+    },
+    {
+     "q": "B18a",
+     "marks": 8,
+     "topics": [
+      "OSPF"
+     ],
+     "text": "What is an autonomous system? What is meant by an interior gateway protocol? Explain the working of OSPF protocol."
+    },
+    {
+     "q": "B18b",
+     "marks": 6,
+     "topics": [
+      "IPV6"
+     ],
+     "text": "Explain the extension headers in IPv6."
+    },
+    {
+     "q": "B19a",
+     "marks": 8,
+     "topics": [
+      "TCP"
+     ],
+     "text": "Draw and explain the fields in TCP segment header."
+    },
+    {
+     "q": "B19b",
+     "marks": 6,
+     "topics": [
+      "FTP"
+     ],
+     "text": "How does FTP work? Explain the FTP commands and replies."
+    },
+    {
+     "q": "B20a",
+     "marks": 8,
+     "topics": [
+      "WWW"
+     ],
+     "text": "Explain the architecture of World Wide Web."
+    },
+    {
+     "q": "B20b",
+     "marks": 6,
+     "topics": [
+      "MIME"
+     ],
+     "text": "What is the purpose of MIME? Explain its header fields."
+    }
+   ],
+   "course": "CST303"
+  },
+  {
+   "id": "M25",
+   "label": "May 2025",
+   "type": "supplementary",
+   "questions": [
+    {
+     "q": "A1",
+     "marks": 3,
+     "topics": [
+      "NET_TYPES"
+     ],
+     "text": "Describe any three applications of computer networks."
+    },
+    {
+     "q": "A2",
+     "marks": 3,
+     "topics": [
+      "OSI_TCPIP"
+     ],
+     "text": "Mention the relationship of services to protocols with suitable diagram."
+    },
+    {
+     "q": "A3",
+     "marks": 3,
+     "topics": [
+      "HDLC"
+     ],
+     "text": "Differentiate asynchronous response mode and asynchronous balanced mode of operation in HDLC."
+    },
+    {
+     "q": "A4",
+     "marks": 3,
+     "topics": [
+      "ETHERNET"
+     ],
+     "text": "Compare fast ethernet and gigabit ethernet."
+    },
+    {
+     "q": "A5",
+     "marks": 3,
+     "topics": [
+      "ROUTING_CLASS"
+     ],
+     "text": "Classify routing algorithms based on the information provided."
+    },
+    {
+     "q": "A6",
+     "marks": 3,
+     "topics": [
+      "FLOODING"
+     ],
+     "text": "What is flooding? Write any 3 applications of flooding."
+    },
+    {
+     "q": "A7",
+     "marks": 3,
+     "topics": [
+      "SUBNET"
+     ],
+     "text": "Identify the range of private addresses used in classful addressing."
+    },
+    {
+     "q": "A8",
+     "marks": 3,
+     "topics": [
+      "ARP"
+     ],
+     "text": "Name one protocol used to translate logical address to physical address. Explain its working."
+    },
+    {
+     "q": "A9",
+     "marks": 3,
+     "topics": [
+      "PRIMITIVES"
+     ],
+     "text": "Identify the service primitives of transport layer."
+    },
+    {
+     "q": "A10",
+     "marks": 3,
+     "topics": [
+      "WWW"
+     ],
+     "text": "List out any three features of World Wide Web."
+    },
+    {
+     "q": "B11a",
+     "marks": 7,
+     "topics": [
+      "OSI_TCPIP"
+     ],
+     "text": "Discuss the design issues of layered architecture."
+    },
+    {
+     "q": "B11b",
+     "marks": 7,
+     "topics": [
+      "MEDIA"
+     ],
+     "text": "Compare twisted pair, coaxial cable and optical fibre cable. Write applications of each."
+    },
+    {
+     "q": "B12a",
+     "marks": 6,
+     "topics": [
+      "DUPLEX"
+     ],
+     "text": "Write short notes on different modes of communication with proper examples."
+    },
+    {
+     "q": "B12b",
+     "marks": 8,
+     "topics": [
+      "LINE_CODING"
+     ],
+     "text": "Name two line coding schemes which provide self-synchronization. Justify your answer. Draw the patterns for the following data 10101111, 11110000, 00010110 for those line coding schemes."
+    },
+    {
+     "q": "B13a",
+     "marks": 7,
+     "topics": [
+      "ARQ"
+     ],
+     "text": "Describe 1-bit sliding window protocol with proper diagrams."
+    },
+    {
+     "q": "B13b",
+     "marks": 7,
+     "topics": [
+      "ETHERNET"
+     ],
+     "text": "Draw and explain Ethernet frame format."
+    },
+    {
+     "q": "B14a",
+     "marks": 9,
+     "topics": [
+      "MAC"
+     ],
+     "text": "Differentiate between contention based protocols and collision free protocols for medium access. Explain two protocols from each type."
+    },
+    {
+     "q": "B14b",
+     "marks": 5,
+     "topics": [
+      "WLAN"
+     ],
+     "text": "How are the hidden station problem and exposed station problem in wireless LANs solved?"
+    },
+    {
+     "q": "B15a",
+     "marks": 9,
+     "topics": [
+      "LS"
+     ],
+     "text": "Illustrate link state routing with a proper example."
+    },
+    {
+     "q": "B15b",
+     "marks": 5,
+     "topics": [
+      "QOS"
+     ],
+     "text": "How does the leaky bucket algorithm help to achieve good QoS requirements? Describe how it is implemented."
+    },
+    {
+     "q": "B16a",
+     "marks": 8,
+     "topics": [
+      "CONGESTION"
+     ],
+     "text": "What is meant by congestion control using closed loop solutions? List and explain any two congestion control mechanisms using closed loop approach."
+    },
+    {
+     "q": "B16b",
+     "marks": 6,
+     "topics": [
+      "FLOODING"
+     ],
+     "text": "Determine the solutions for the duplicate packets produced during flooding."
+    },
+    {
+     "q": "B17a",
+     "marks": 8,
+     "topics": [
+      "ICMP"
+     ],
+     "text": "Write down the purpose of using ICMP in network layer. What are the message types generated by ICMP? Identify different situations where destination unreachable control messages are generated."
+    },
+    {
+     "q": "B17b",
+     "marks": 6,
+     "topics": [
+      "IPV6"
+     ],
+     "text": "Analyze the features of IPv6 addressing compared with IPv4 addressing."
+    },
+    {
+     "q": "B18a",
+     "marks": 8,
+     "topics": [
+      "DHCP"
+     ],
+     "text": "Criticize on DHCP protocol and its message format. Compare it with the bootstrap protocol."
+    },
+    {
+     "q": "B18b",
+     "marks": 6,
+     "topics": [
+      "SUBNET"
+     ],
+     "text": "Illustrate on CIDR addressing. An organization is granted with the site address as 201.70.64.0 (class C). The company needs six subnets. Design the subnets."
+    },
+    {
+     "q": "B19a",
+     "marks": 7,
+     "topics": [
+      "TCP",
+      "UDP"
+     ],
+     "text": "Compare the transport layer protocols TCP and UDP."
+    },
+    {
+     "q": "B19b",
+     "marks": 7,
+     "topics": [
+      "FTP"
+     ],
+     "text": "Illustrate any three commands of file transfer protocol (FTP)."
+    },
+    {
+     "q": "B20a",
+     "marks": 7,
+     "topics": [
+      "SNMP"
+     ],
+     "text": "Describe the functional areas of network management system."
+    },
+    {
+     "q": "B20b",
+     "marks": 7,
+     "topics": [
+      "DNS"
+     ],
+     "text": "Discover the different services of domain name system (DNS) and identify the reasons for having distributed concept in DNS instead of a centralized one."
+    }
+   ],
+   "course": "CST303"
+  },
+  {
+   "id": "N25",
+   "label": "Nov 2025",
+   "type": "regular",
+   "questions": [
+    {
+     "q": "A1",
+     "marks": 3,
+     "topics": [
+      "PERF"
+     ],
+     "text": "A communication link has a bandwidth of 20 Mbps and transmits an average of 25,000 frames per minute, each carrying 10,000 bits of data. Find the throughput and efficiency of the network."
+    },
+    {
+     "q": "A2",
+     "marks": 3,
+     "topics": [
+      "DUPLEX"
+     ],
+     "text": "With appropriate example and diagram explain different modes of communication."
+    },
+    {
+     "q": "A3",
+     "marks": 3,
+     "topics": [
+      "ERROR_DET"
+     ],
+     "text": "Explain the significance of Hamming distance in error detection and correction. What is the hamming distance between the code word 11001011 and 10000111?"
+    },
+    {
+     "q": "A4",
+     "marks": 3,
+     "topics": [
+      "MAC"
+     ],
+     "text": "Explain the function of the medium access control sublayer and how it regulates access to a shared transmission medium."
+    },
+    {
+     "q": "A5",
+     "marks": 3,
+     "topics": [
+      "DV"
+     ],
+     "text": "How to overcome the count-to-infinity problem in distance vector routing?"
+    },
+    {
+     "q": "A6",
+     "marks": 3,
+     "topics": [
+      "DUPLEX"
+     ],
+     "text": "Differentiate between unicast, broadcast, and multicast transmission modes with suitable examples."
+    },
+    {
+     "q": "A7",
+     "marks": 3,
+     "topics": [
+      "ARP"
+     ],
+     "text": "Discuss the functionalities of ARP and RARP protocols."
+    },
+    {
+     "q": "A8",
+     "marks": 3,
+     "topics": [
+      "SUBNET"
+     ],
+     "text": "In the IPv4 addressing format, find out the number of networks allowed under class C address. Justify your answer."
+    },
+    {
+     "q": "A9",
+     "marks": 3,
+     "topics": [
+      "TCP",
+      "UDP"
+     ],
+     "text": "Compare the UDP and TCP protocols in terms of reliability, connection type, and suitable application scenarios."
+    },
+    {
+     "q": "A10",
+     "marks": 3,
+     "topics": [
+      "DNS"
+     ],
+     "text": "Describe the steps involved in DNS address resolution."
+    },
+    {
+     "q": "B11a",
+     "marks": 10,
+     "topics": [
+      "LINE_CODING"
+     ],
+     "text": "Discuss the different signal encoding schemes used in the physical layer. Sketch waveforms for the binary sequence 10100111001 using Manchester and differential Manchester encoding schemes."
+    },
+    {
+     "q": "B11b",
+     "marks": 4,
+     "topics": [
+      "TOPOLOGY"
+     ],
+     "text": "Write short notes on following topologies: mesh topology, bus topology."
+    },
+    {
+     "q": "B12a",
+     "marks": 8,
+     "topics": [
+      "OSI_TCPIP"
+     ],
+     "text": "Compare TCP/IP reference model with ISO OSI reference model."
+    },
+    {
+     "q": "B12b",
+     "marks": 6,
+     "topics": [
+      "MEDIA"
+     ],
+     "text": "Discuss about guided and unguided media with appropriate diagram."
+    },
+    {
+     "q": "B13a",
+     "marks": 6,
+     "topics": [
+      "HDLC"
+     ],
+     "text": "Explain the working of HDLC protocol. Draw HDLC frame format and the different types of HDLC control frames."
+    },
+    {
+     "q": "B13b",
+     "marks": 8,
+     "topics": [
+      "ARQ"
+     ],
+     "text": "Illustrate the operation of a go-back-N ARQ protocol with a suitable timing diagram showing data frames, acknowledgments, and retransmissions."
+    },
+    {
+     "q": "B14a",
+     "marks": 6,
+     "topics": [
+      "MAC",
+      "WLAN"
+     ],
+     "text": "Explain the purpose and working of CSMA/CA in wireless LAN."
+    },
+    {
+     "q": "B14b",
+     "marks": 8,
+     "topics": [
+      "CRC"
+     ],
+     "text": "A bit stream 1010001101 is transmitted using the standard CRC method. The generator polynomial used is 110101. Show the actual bit string transmitted."
+    },
+    {
+     "q": "B15a",
+     "marks": 10,
+     "topics": [
+      "DV"
+     ],
+     "text": "Use DVR algorithm and find out the distance vectors of the nodes A, B, C, D after second iteration."
+    },
+    {
+     "q": "B15b",
+     "marks": 4,
+     "topics": [
+      "QOS"
+     ],
+     "text": "Identify and describe the scheduling techniques to improve the quality of service (QoS)."
+    },
+    {
+     "q": "B16a",
+     "marks": 10,
+     "topics": [
+      "LS"
+     ],
+     "text": "Give detailed description about link state routing algorithm with appropriate diagram."
+    },
+    {
+     "q": "B16b",
+     "marks": 4,
+     "topics": [
+      "MCAST"
+     ],
+     "text": "Explain the steps involved in multicast routing."
+    },
+    {
+     "q": "B17a",
+     "marks": 8,
+     "topics": [
+      "SUBNET"
+     ],
+     "text": "A company has been assigned the address block 192.168.50.0/24. It needs to create four subnets for different departments with the following requirements: subnet A 100 hosts, subnet B 50 hosts, subnet C 25 hosts, subnet D 10 hosts. Find the subnet ID, subnet mask, and address range for each subnet."
+    },
+    {
+     "q": "B17b",
+     "marks": 6,
+     "topics": [
+      "IPV4_HDR"
+     ],
+     "text": "Draw and explain the header format of IPv4 packets."
+    },
+    {
+     "q": "B18a",
+     "marks": 7,
+     "topics": [
+      "OSPF"
+     ],
+     "text": "How does OSPF ensure efficient and reliable routing in large-scale networks compared to distance vector routing protocols?"
+    },
+    {
+     "q": "B18b",
+     "marks": 7,
+     "topics": [
+      "DHCP"
+     ],
+     "text": "Illustrate the working of dynamic host configuration protocol (DHCP) with the sequence of message exchange between client and server."
+    },
+    {
+     "q": "B19a",
+     "marks": 8,
+     "topics": [
+      "TCP"
+     ],
+     "text": "What is TCP? Draw and explain TCP segment header. Explain TCP connection establishment process."
+    },
+    {
+     "q": "B19b",
+     "marks": 6,
+     "topics": [
+      "SNMP"
+     ],
+     "text": "Explain SNMP basic components and their functions."
+    },
+    {
+     "q": "B20a",
+     "marks": 8,
+     "topics": [
+      "WWW"
+     ],
+     "text": "Explain the purpose and functions of any four application layer protocols."
+    },
+    {
+     "q": "B20b",
+     "marks": 6,
+     "topics": [
+      "EMAIL"
+     ],
+     "text": "Summarize the architecture of electronic mail system with neat diagram."
+    }
+   ],
+   "course": "CST303"
+  },
+  {
+   "id": "J26",
+   "label": "Jun 2026",
+   "type": "supplementary",
+   "questions": [
+    {
+     "q": "A1",
+     "marks": 3,
+     "topics": [
+      "NET_TYPES"
+     ],
+     "text": "List any six uses of computer networks."
+    },
+    {
+     "q": "A2",
+     "marks": 3,
+     "topics": [
+      "LINE_CODING"
+     ],
+     "text": "Draw the waveform for the bit sequence 10001110 using differential Manchester encoding."
+    },
+    {
+     "q": "A3",
+     "marks": 3,
+     "topics": [
+      "ERROR_DET"
+     ],
+     "text": "State the relationship between the number of data bits and redundant parity bits in a Hamming code. How many redundant bits are needed to encode a four-bit dataword using an even-parity Hamming code?"
+    },
+    {
+     "q": "A4",
+     "marks": 3,
+     "topics": [
+      "HDLC"
+     ],
+     "text": "Draw the frame structure of HDLC and what is the purpose of each field."
+    },
+    {
+     "q": "A5",
+     "marks": 3,
+     "topics": [
+      "OPTIMALITY"
+     ],
+     "text": "State the optimality principle and explain the concept of a sink tree in routing."
+    },
+    {
+     "q": "A6",
+     "marks": 3,
+     "topics": [
+      "MCAST"
+     ],
+     "text": "Define source-based tree multicast routing and core-based tree multicast routing approaches."
+    },
+    {
+     "q": "A7",
+     "marks": 3,
+     "topics": [
+      "IPV6"
+     ],
+     "text": "List any three differences between IPv4 and IPv6."
+    },
+    {
+     "q": "A8",
+     "marks": 3,
+     "topics": [
+      "SUBNET"
+     ],
+     "text": "A host is configured with IP address 172.16.45.200 and subnet mask 255.255.224.0. Determine the network address and the number of usable hosts."
+    },
+    {
+     "q": "A9",
+     "marks": 3,
+     "topics": [
+      "PRIMITIVES"
+     ],
+     "text": "What are the primitives used for a simple transport service (connection oriented)?"
+    },
+    {
+     "q": "A10",
+     "marks": 3,
+     "topics": [
+      "MIME"
+     ],
+     "text": "What is the full form of MIME? What is the role of MIME?"
+    },
+    {
+     "q": "B11a",
+     "marks": 8,
+     "topics": [
+      "OSI_TCPIP"
+     ],
+     "text": "With a neat diagram, explain the OSI reference model. Describe the functions of each layer."
+    },
+    {
+     "q": "B11b",
+     "marks": 6,
+     "topics": [
+      "MEDIA"
+     ],
+     "text": "What is the structure of optical fiber and draw the structure of optical fiber. List the advantages (any four) and disadvantages (any two) of optical fiber cable."
+    },
+    {
+     "q": "B12a",
+     "marks": 8,
+     "topics": [
+      "OSI_TCPIP"
+     ],
+     "text": "Compare the layers in OSI and TCP/IP reference model with necessary diagrams. Write five differences between OSI and TCP/IP reference model."
+    },
+    {
+     "q": "B12b",
+     "marks": 6,
+     "topics": [
+      "PERF"
+     ],
+     "text": "What are the propagation time and the transmission time for a 10MB message if bandwidth of the network is 2Mbps? Assume that the distance between the sender and the receiver is 100000 km and that light travels at 2x10^8 m/s. Calculate the bandwidth-delay product."
+    },
+    {
+     "q": "B13a",
+     "marks": 8,
+     "topics": [
+      "ARQ"
+     ],
+     "text": "Explain the go-back-N and selective repeat sliding window protocols with timing diagrams."
+    },
+    {
+     "q": "B13b",
+     "marks": 6,
+     "topics": [
+      "CRC"
+     ],
+     "text": "A bit stream 1101011011 is to be transmitted using CRC with generator polynomial x4+x+1. Show the transmitted bit string."
+    },
+    {
+     "q": "B14a",
+     "marks": 7,
+     "topics": [
+      "ETHERNET"
+     ],
+     "text": "Draw and explain IEEE 802.3 MAC frame structure. Also mention the minimum and maximum frame length."
+    },
+    {
+     "q": "B14b",
+     "marks": 7,
+     "topics": [
+      "FRAMING"
+     ],
+     "text": "List different techniques for framing. Explain any two techniques with example."
+    },
+    {
+     "q": "B15a",
+     "marks": 7,
+     "topics": [
+      "DV"
+     ],
+     "text": "Distance vector routing is used and the following vectors have just come in to router F: from B (5,0,8,12,6,2); from D (16,12,6,0,9,10); from E (7,6,3,9,0,4). The new measured delays from F to B, D and E are 9, 6 and 4. What is F's new routing table? Give the outgoing line and expected delay."
+    },
+    {
+     "q": "B15b",
+     "marks": 7,
+     "topics": [
+      "CONGESTION"
+     ],
+     "text": "What is the use of hop-by-hop choke packets? What are the different ways to implement hop-by-hop choke packets?"
+    },
+    {
+     "q": "B16a",
+     "marks": 8,
+     "topics": [
+      "QOS"
+     ],
+     "text": "What is leaky bucket and token bucket algorithms with suitable diagram. How does each regulate traffic entering a network?"
+    },
+    {
+     "q": "B16b",
+     "marks": 6,
+     "topics": [
+      "DV",
+      "LS"
+     ],
+     "text": "List any six differences between distance vector routing and link state routing."
+    },
+    {
+     "q": "B17a",
+     "marks": 7,
+     "topics": [
+      "ARP"
+     ],
+     "text": "Explain the working of the address resolution protocol (ARP). Describe the ARP request-response cycle, ARP cache, and proxy ARP."
+    },
+    {
+     "q": "B17b",
+     "marks": 7,
+     "topics": [
+      "SUBNET"
+     ],
+     "text": "A company has been assigned the address block 192.168.10.0/24. It needs to create three subnets for different departments: subnet A 90 addresses, subnet B 30 addresses, subnet C 10 addresses. Find the number of addresses allocated, subnet mask and address range for each subnet. How many addresses are left unassigned?"
+    },
+    {
+     "q": "B18a",
+     "marks": 8,
+     "topics": [
+      "OSPF"
+     ],
+     "text": "Explain the OSPF routing protocol. How does OSPF handle large networks using areas? List any three message types in OSPF."
+    },
+    {
+     "q": "B18b",
+     "marks": 6,
+     "topics": [
+      "IPV6"
+     ],
+     "text": "Draw the IPv6 header format and what is the meaning of each field in the IPv6 header."
+    },
+    {
+     "q": "B19a",
+     "marks": 8,
+     "topics": [
+      "TCP"
+     ],
+     "text": "Explain TCP connection management: three-way handshake for connection establishment and the four-segment exchange for connection termination."
+    },
+    {
+     "q": "B19b",
+     "marks": 6,
+     "topics": [
+      "DNS"
+     ],
+     "text": "Distinguish between iterative and recursive query resolution with suitable diagrams."
+    },
+    {
+     "q": "B20a",
+     "marks": 8,
+     "topics": [
+      "TCP",
+      "UDP"
+     ],
+     "text": "Write any eight differences between UDP and TCP header format."
+    },
+    {
+     "q": "B20b",
+     "marks": 6,
+     "topics": [
+      "SNMP"
+     ],
+     "text": "What is role of SNMP, SMI and MIB?"
+    }
+   ],
+   "course": "CST303"
+  },
+  {
+   "id": "N26",
+   "label": "Nov 2026",
+   "type": "regular",
+   "course": "PCCST501",
+   "pattern": "8 x 3 Part A + 4 modules x 9 Part B (B9/B10 ... B15/B16)",
+   "questions": [
+    {
+     "q": "A1",
+     "marks": 3,
+     "topics": [
+      "WWW"
+     ],
+     "text": "Explain the persistence and non-persistence connection in HTTP. Consider a webpage has 1 HTML file and 11 images in it. How many TCP connections are required if it uses persistence and non-persistence connection."
+    },
+    {
+     "q": "A2",
+     "marks": 3,
+     "topics": [
+      "EMAIL"
+     ],
+     "text": "Differentiate between the email protocols SMTP and POP3."
+    },
+    {
+     "q": "A3",
+     "marks": 3,
+     "topics": [
+      "TCP"
+     ],
+     "text": "Explain any three services provided by TCP."
+    },
+    {
+     "q": "A4",
+     "marks": 3,
+     "topics": [
+      "SUBNET"
+     ],
+     "text": "An organization is granted the block 130.56.0.0/16. The administrator wants to create 1024 subnets. a) Find the number of addresses in each subnet. b) Find the subnet prefix."
+    },
+    {
+     "q": "A5",
+     "marks": 3,
+     "topics": [
+      "ETHERNET"
+     ],
+     "text": "Identify the type (unicast, multicast, broadcast) of the following destination addresses: FF:FF:FF:FF:FF:FF, 47:20:1B:2E:08:EE, 4A:30:10:21:10:1A."
+    },
+    {
+     "q": "A6",
+     "marks": 3,
+     "topics": [
+      "PPP"
+     ],
+     "text": "Explain the different authentication protocols of the point-to-point protocol."
+    },
+    {
+     "q": "A7",
+     "marks": 3,
+     "topics": [
+      "MEDIA"
+     ],
+     "text": "Explain the working principle of a fiber-optic cable with a suitable diagram."
+    },
+    {
+     "q": "A8",
+     "marks": 3,
+     "topics": [
+      "BLOCK_CODING"
+     ],
+     "text": "Differentiate between the working principles of 4B/5B coding and 8B/10B coding with figures."
+    },
+    {
+     "q": "B9a",
+     "marks": 4,
+     "topics": [
+      "DNS"
+     ],
+     "text": "A student in a college computer lab accesses a website by entering its domain name in a web browser. Explain how the domain name is resolved into an IP address using iterative DNS resolution. Draw suitable diagrams to illustrate the method."
+    },
+    {
+     "q": "B9b",
+     "marks": 5,
+     "topics": [
+      "WWW"
+     ],
+     "text": "In HTTP, draw and explain the scenario illustrating how an online shopping portal can benefit from the use of cookies."
+    },
+    {
+     "q": "B10a",
+     "marks": 6,
+     "topics": [
+      "OSI_TCPIP"
+     ],
+     "text": "With a suitable diagram, explain the different layers of the TCP/IP model and their functions."
+    },
+    {
+     "q": "B10b",
+     "marks": 3,
+     "topics": [
+      "P2P"
+     ],
+     "text": "Differentiate between the client-server and peer-to-peer paradigms."
+    },
+    {
+     "q": "B11a",
+     "marks": 3,
+     "topics": [
+      "ARQ"
+     ],
+     "text": "In a Stop-and-Wait protocol, a communication link has a bandwidth of 1 Mbps, and the round-trip propagation delay is 20 milliseconds. Calculate the bandwidth-delay product. If each data packet is 1,000 bits long, calculate the link utilization percentage using the Stop-and-Wait protocol. Calculate the link utilization percentage if a sliding-window protocol allows the sender to transmit up to 15 packets before waiting for acknowledgements."
+    },
+    {
+     "q": "B11b",
+     "marks": 3,
+     "topics": [
+      "DV",
+      "OSPF",
+      "BGP"
+     ],
+     "text": "Compare the RIP, OSPF, and BGP routing protocols."
+    },
+    {
+     "q": "B11c",
+     "marks": 3,
+     "topics": [
+      "DV"
+     ],
+     "text": "Explain the count-to-infinity problem in the distance-vector routing protocol and provide its solutions."
+    },
+    {
+     "q": "B12a",
+     "marks": 3,
+     "topics": [
+      "TCP"
+     ],
+     "text": "Explain the three-way handshake in TCP connection establishment with a suitable diagram."
+    },
+    {
+     "q": "B12b",
+     "marks": 4,
+     "topics": [
+      "IPV4_HDR"
+     ],
+     "text": "Draw the header of IPv4 and explain any three fields."
+    },
+    {
+     "q": "B12c",
+     "marks": 2,
+     "topics": [
+      "SUBNET"
+     ],
+     "text": "Consider the following IP addresses in CIDR notation: 172.16.5.100/20. Determine the network address and the number of usable host addresses available in the network."
+    },
+    {
+     "q": "B13a",
+     "marks": 4,
+     "topics": [
+      "ERROR_DET"
+     ],
+     "text": "Consider a binary code that consists of only four valid codewords: 00000, 01011, 10101, 11110. Let the minimum Hamming distance of the code be p, and the maximum number of erroneous bits that can be corrected by the code be q. Calculate the values of p and q."
+    },
+    {
+     "q": "B13b",
+     "marks": 5,
+     "topics": [
+      "ETHERNET"
+     ],
+     "text": "Explain the different fields of Ethernet frames."
+    },
+    {
+     "q": "B14a",
+     "marks": 5,
+     "topics": [
+      "MAC"
+     ],
+     "text": "Explain and compare different persistence methods used in CSMA with suitable diagrams."
+    },
+    {
+     "q": "B14b",
+     "marks": 4,
+     "topics": [
+      "MOBILE_IP"
+     ],
+     "text": "Explain, with a proper diagram, the three phases of Mobile IP."
+    },
+    {
+     "q": "B15a",
+     "marks": 5,
+     "topics": [
+      "MUX_SPREAD"
+     ],
+     "text": "A communication channel with a frequency range from 800 MHz to 810 MHz is used to multiplex five input signals using Frequency Division Multiplexing (FDM). A guard band of 100 kHz is required between adjacent signals. Assume that the remaining bandwidth is divided equally among the five signals. Find the total bandwidth, the bandwidth occupied by the guard bands, the usable bandwidth, the bandwidth allocated to each input signal and the frequency range allocated to each input signal."
+    },
+    {
+     "q": "B15b",
+     "marks": 4,
+     "topics": [
+      "PCM"
+     ],
+     "text": "Explain the different steps involved in Pulse Code Modulation (PCM) encoding."
+    },
+    {
+     "q": "B16a",
+     "marks": 5,
+     "topics": [
+      "MEDIA"
+     ],
+     "text": "Explain the different unguided transmission media."
+    },
+    {
+     "q": "B16b",
+     "marks": 4,
+     "topics": [
+      "SCRAMBLING"
+     ],
+     "text": "Explain what is meant by scrambling and its different techniques."
+    }
+   ]
+  }
+ ]
+}

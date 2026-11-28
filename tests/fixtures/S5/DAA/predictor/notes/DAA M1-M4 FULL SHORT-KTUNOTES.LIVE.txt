@@ -1,0 +1,2761 @@
+KTUNOTES.LIVE                           2024 SCHEME NOTES
+
+
+
+
+CLICK TO JOIN
+ SOCIAL MEDIAS
+
+
+
+
+   Whatsapp
+   (For notes updates get instantly
+         and for discussion)
+
+
+
+    Telegram
+   (For notes updates and discussions
+            internship offers)
+
+
+
+    Instagram
+    (For notification updates)
+
+
+
+
+      Website
+     (enter and get more resources
+          from our website )
+
+
+
+    Search bot
+    (to search notes very fastly)
+Clearitt Learning
+
+
+
+                                                       Module 1
+1. Algorithm: Basics
+  Algorithm: a finite set of instructions (steps) that accomplishes a particular task. Think of it as a recipe: clear
+  steps, in order, that always end with a result.
+Five characteristics (an algorithm must satisfy all five):
+ Property                                Meaning                                                Example
+ Input              Zero or more values are supplied from outside.    Array A and its size n.
+ Output             At least one result is produced.                  The sum, the index of the key.
+ Definiteness       Every step is clear and unambiguous.              “add 6 or 7 to x” and “compute 5/0” are not allowed.
+ Finiteness         It stops after a finite number of steps.          A loop that never ends is not an algorithm.
+                    Every step is so basic that it can be done with
+ Effectiveness                                                        Addition, comparison, assignment.
+                    pencil and paper in finite time.
+Program is the expression of an algorithm in a programming language. An algorithm is language independent; a
+program (for example an operating system waiting for jobs) may even run forever, so it need not satisfy finiteness.
+Recursive algorithms
+• A recursive function is defined in terms of itself; an algorithm is recursive if the same algorithm is invoked in its
+  own body.
+• Direct recursion: the algorithm calls itself. Indirect recursion: algorithm A calls B and B in turn calls A.
+• Every recursive algorithm needs a base case (where it stops) and a call on a smaller input.
+     int fact(int n)                    // direct recursion
+     {
+         if (n <= 1) return 1;          // base case
+         return n * fact(n-1);          // smaller input
+     }
+
+
+2. Performance Analysis
+Two algorithms can solve the same problem; we pick the better one by comparing the memory they need (space
+complexity) and the work they do (time complexity). We do not measure seconds (they change with the
+computer); we count steps as a function of the input size n.
+2.1 Space complexity
+  Space complexity = amount of memory an algorithm needs to run to completion.
+  S(P) = c + SP (c = fixed part, SP = variable part)
+
+ Fixed part (independent of input)                                           Variable part (depends on input)
+                                                                Arrays whose size depends on n, referenced variables,
+ Instruction (code) space, simple variables, constants.
+                                                                recursion stack space.
+Method: add the space of every parameter and local variable (for recursion, also the return address, for every
+call).
+Example 1: Sum(A, n)
+     Algorithm Sum(A, n)
+     {
+         s = 0
+         for i = 0 to n-1 do
+             s = s + A[i]
+         return s
+     }
+A → n, n → 1, s → 1, i → 1. Space = n + 3 = O(n).
+
+
+                                        Downloaded from1KTUNOTES.LIVE
+Clearitt Learning
+
+
+Example 2: Matrix addition mAdd(a, b, c, m, n) (c[i,j] = a[i,j] + b[i,j] for all i, j)
+a, b, c each hold m·n elements → 3mn; variables m, n, i, j → 4. Space = 3mn + 4.
+Example 3: Recursive sum RSum(a, n) (returns a[n] + RSum(a, n−1), stops when n ≤ 0)
+Every call keeps its own stack frame: parameters a → 1, n → 1, return address → 1, so 3 per call. The calls are for
+n, n−1, … , 0, which is n + 1 calls. Space = 3(n + 1) = O(n).
+2.2 Time complexity
+  Time complexity = amount of computer time needed to run to completion (compile time is not counted).
+  Time = Frequency count × time of one statement. Frequency count = number of times a statement executes.
+Counting rules: a simple statement executes 1 time. A loop for i = 1 to n tests its condition n + 1 times (the last test
+fails) but its body runs n times.
+Example 1: Sum(A, n)
+                                                  Statement                        Frequency count
+                         s=0                                                              1
+                         for i = 0 to n−1                                                n+1
+                         s = s + A[i]                                                     n
+                         return s                                                         1
+                         Total                                                       2n + 3 = O(n)
+
+Example 2: mAdd (two nested loops)
+                                                Statement                          Frequency count
+                     for i = 1 to m                                                     m+1
+                     for j = 1 to n                                               m(n + 1) = mn + m
+                     c[i,j] = a[i,j] + b[i,j]                                            mn
+                     Total                                                       2mn + 2m + 1 = O(mn)
+(Some books count the last test of the outer loop separately and write 2mn + 2m + 2. The order O(mn) is the same.)
+Example 3: Recursive sum RSum(a, n)
+When n ≤ 0 only the if test and return 0 run (2 steps). Otherwise the test (1), the addition and return (1) and the
+recursive call T(n−1) run.
+                                          T(n) = 2 if n ≤ 0;   T(n) = 2 + T(n−1) otherwise
+Expanding: T(n) = 2 + 2 + … + 2 + T(0) = 2n + 2, so T(n) = O(n). (Solving such recurrences properly is Section 6.)
+
+3. Best, Worst and Average Case
+For some algorithms the running time is not fixed for a given n; it depends on which input arrives. So we look at
+three situations:
+• Best case: minimum number of steps (luckiest input).
+• Worst case: maximum number of steps (unluckiest input). This is what we usually quote, because it is a
+   guarantee.
+• Average case: the steps needed for a typical input.
+
+Linear search
+     Algorithm Search(a, n, x)
+     {
+         for i = 1 to n do
+             if a[i] == x then return i
+         return -1
+     }
+
+         Statement                         Best case                Worst case                        Average case
+ for i = 1 to n                                   1                    n+1                                n/2
+
+
+
+                                                Downloaded from2KTUNOTES.LIVE
+Clearitt Learning
+
+
+            Statement                  Best case                   Worst case                Average case
+ if a[i] == x                               1                           n                          n/2
+ return i                                   1                           0                           1
+ return −1                                  0                           1                           0
+ Total                                      3                         2n + 2                      n+1
+ Situation                      x is at the first position     x is not in the array        x is in the middle
+Best case O(1), worst case O(n), average case O(n).
+
+Binary search (array must be sorted)
+     Algorithm BinarySearch(A, low, high, key)
+     {
+         while (low <= high)
+         {
+             mid = (low + high) / 2
+             if (A[mid] == key) return mid        // found
+             else if (A[mid] > key) high = mid - 1 // go left
+             else                   low = mid + 1 // go right
+         }
+         return -1                                  // not found
+     }
+• Best case: key is at the middle index, so only 1 iteration. O(1).
+                                                                                 2                               k−1
+• Worst case: each iteration halves the array. Lengths are n, n/2, n/2 , … ; at iteration k the length is n/2      . The
+    search ends when the length becomes 1:
+                            n / 2k−1 = 1 → n = 2k−1 → log2n = k − 1 → k = log2n + 1
+So the worst case is O(log n).
+• Average case: about k/2 = (log n + 1)/2 iterations, which is O(log n).
+                                       2
+
+  Model Paper Q1 (3 marks)
+  Explain the best case and worst case of a search operation in a binary search tree.
+Binary search tree (BST): for every node, all keys in the left subtree are smaller and all keys in the right subtree are
+larger. Searching starts at the root and moves left or right at each node, so the work is at most the height of the
+tree.
+
+
+
+
+                                           Fig 1: Balanced and skewed binary search trees
+
+• Best case: O(1). The key is at the root, found in the first comparison.
+• Worst case: O(n). The tree is skewed (a chain), which happens when keys are inserted in sorted order (10, 20,
+  30, 40, 50). The key is at the deepest node or not present, so all n nodes are compared (height = n).
+• If the tree is balanced (height ≈ log n) the worst case improves to O(log n). This is exactly why AVL trees
+                                       2
+  (Section 7) are used: they keep the height at O(log n) always.
+
+
+
+                                           Downloaded from3KTUNOTES.LIVE
+Clearitt Learning
+
+
+
+4. Asymptotic Notations
+Counting every step exactly (like 3n + 2) is unnecessary. What matters is how the time grows when n becomes
+very large. So we ignore constants and smaller terms: 3n + 2 behaves like n, and 4n3 + 2n + 3 behaves like n3.
+Asymptotic notations are the mathematical way to write this.
+
+
+
+
+                             Fig 2: Big O (upper bound), Omega (lower bound) and Theta (tight bound)
+
+ Notation                              Meaning                                      Definition (for all n ≥ n0)                      Like
+                           upper bound (at most), worst
+ Big Oh O(g(n))                                                 0 ≤ f(n) ≤ c·g(n)                                                ≤
+                           case
+                           lower bound (at least), best
+ Omega Ω(g(n))                                                  f(n) ≥ c·g(n) ≥ 0                                                ≥
+                           case
+                           tight bound (both), average
+ Theta Θ(g(n))                                                  0 ≤ c1·g(n) ≤ f(n) ≤ c2·g(n)                                     =
+                           case
+ Little oh o(g(n))         loose (strict) upper bound           f(n) < c·g(n) for every c > 0                                    <
+ Little omega ω(g(n))      loose (strict) lower bound           f(n) > c·g(n) ≥ 0 for every c > 0                                >
+Here c, c1, c2 are positive constants and n0 is a positive starting point (the graph is allowed to behave badly before n0). Note: strictly,
+O, Ω, Θ describe upper, lower and tight bounds; the usual exam statement “O = worst case, Ω = best case, Θ = average case” is how
+the course connects them to algorithms.
+
+4.1 Big Oh (O)
+f(n) = O(g(n)) if there exist positive constants c and n0 such that 0 ≤ f(n) ≤ c·g(n) for all n ≥ n0. O(1) constant, O(n)
+linear, O(n2) quadratic, O(n3) cubic, O(2n) exponential.
+  How to prove f(n) = O(g(n)) (4 steps):
+  1. Take g(n) = the highest-order term of f(n) (without its coefficient).
+  2. Choose c slightly larger than the leading coefficient (or the sum of all coefficients, which always works).
+  3. Substitute n = 1, 2, 3, … until f(n) ≤ c·g(n) becomes true and stays true; that n is n0.
+  4. Write: f(n) = O(g(n)) with these c and n0.
+Example 1. Find the O notation of f(n) = 3n + 2.
+g(n) = n, choose c = 4. Need 3n + 2 ≤ 4n, i.e. n ≥ 2. Check: n = 1 → 5 ≤ 4 False; n = 2 → 8 ≤ 8 True; n = 3 → 11 ≤ 12
+True. So c = 4, n0 = 2 and 3n + 2 = O(n).
+Example 2. f(n) = 4n3 + 2n + 3.
+g(n) = n3, c = 5 (4 + 1). n = 1 → 9 ≤ 5 False; n = 2 → 39 ≤ 40 True; n = 3 → 117 ≤ 135 True. c = 5, n0 = 2 → 4n3 + 2n +
+3 = O(n3).
+Example 3. f(n) = 2n+1.
+2n+1 = 2·2n ≤ 2·2n. So c = 2, n0 = 1 and 2n+1 = O(2n). (A constant in the exponent as added is just a constant factor.)
+Example 4. f(n) = 2n + 6n2 + 3n.
+g(n) = 2n, c = 7 (1 + 6, the exponential is the largest term). Need 2n + 6n2 + 3n ≤ 7·2n. n = 4 → 124 ≤ 112 False; n = 5
+→ 197 ≤ 224 True; n = 6 → 298 ≤ 448 True. c = 7, n0 = 5 → O(2n).
+Example 5 (trap). Is 22n = O(2n)?
+
+
+                                           Downloaded from4KTUNOTES.LIVE
+Clearitt Learning
+
+
+22n = 2n·2n ≤ c·2n would need 2n ≤ c, which is false for large n whatever c we pick. So 22n ≠ O(2n), but 2n+1 = O(2n).
+4.2 Omega (Ω)
+f(n) = Ω(g(n)) if there exist positive constants c and n0 such that f(n) ≥ c·g(n) ≥ 0 for all n ≥ n0. It is the lower bound
+(best case). Method: take c as the leading coefficient and drop the other (positive) terms.
+Example 1. f(n) = 27n2 + 16n + 25. g(n) = n2, c = 27: 27n2 + 16n + 25 ≥ 27n2 for all n ≥ 1 (n = 1 → 68 ≥ 27). So c =
+27, n0 = 1, f(n) = Ω(n2).
+Example 2. f(n) = 3n + 6n2 + 3n. g(n) = 3n, c = 1: n = 1 → 12 ≥ 3 True; n = 2 → 39 ≥ 9 True. c = 1, n0 = 1, f(n) = Ω(3n).
+4.3 Theta (Θ)
+f(n) = Θ(g(n)) if there exist positive constants c1, c2, n0 such that c1·g(n) ≤ f(n) ≤ c2·g(n) for all n ≥ n0. f is squeezed
+between two multiples of g. f(n) = Θ(g(n)) exactly when f(n) = O(g(n)) and f(n) = Ω(g(n)).
+Example 1. f(n) = 3n + 2, g(n) = n.
+• Lower: 3n ≤ 3n + 2 for all n ≥ 1, so c = 3.
+                                           1
+• Upper: 3n + 2 ≤ 4n for all n ≥ 2, so c = 4.
+                                           2
+• Take n = the larger of the two = 2. Therefore 3n ≤ 3n + 2 ≤ 4n for n ≥ 2 and 3n + 2 = Θ(n).
+             0
+Example 2. f(n) = 3·2n + 4n2 + 5n + 2, g(n) = 2n. Lower: 3·2n ≤ f(n), c1 = 3. Upper: f(n) ≤ 10·2n for n ≥ 1 (n = 1 → 17 ≤
+20; n = 2 → 40 ≤ 40; n = 3 → 77 ≤ 80), c2 = 10. n0 = 1, so f(n) = Θ(2n).
+4.4 Little oh (o) and little omega (ω)
+• f(n) = o(g(n)) if for every constant c > 0 there is an n with f(n) < c·g(n) for all n ≥ n . Equivalent test: lim
+                                                                0                               0
+   f(n)/g(n) = 0 as n → ∞ (g grows much faster than f). Example: n = o(n2), but n2 ≠ o(n2).
+                                                                                                            2
+ • f(n) = ω(g(n)) if for every c > 0, f(n) > c·g(n) ≥ 0 for all large n. Test: lim f(n)/g(n) = ∞. Example: n = ω(n).
+Example. f(n) = 7n + 8. Is f(n) = o(n)? Need 7n + 8 < c·n for every c. For c = 1 this is never true, so f(n) ≠ o(n). Is f(n)
+= o(n2)? For c = 1: 7n + 8 < n2 holds from n0 = 9; for c = 8 from n0 = 2; for smaller c a larger n0 exists. A suitable n0
+exists for every c, so f(n) = o(n2).
+4.5 Properties of asymptotic notations
+ Property                                                                 Statement
+ Reflexive               f(n) = O(f(n)); f(n) = Ω(f(n)); f(n) = Θ(f(n))
+ Symmetric               f(n) = Θ(g(n)) if and only if g(n) = Θ(f(n))
+ Transpose symmetry      f(n) = O(g(n)) iff g(n) = Ω(f(n)); f(n) = o(g(n)) iff g(n) = ω(f(n))
+ Transitive              f = O(g) and g = O(h) imply f = O(h). The same holds for Ω, Θ, o and ω.
+Polynomial theorem: if f(n) = amnm + … + a1n + a0 and am > 0, then f(n) = O(nm), f(n) = Ω(nm) and so f(n) = Θ(nm).
+In words: for a polynomial keep only the highest power and drop its coefficient.
+Two standard proofs.
+(a) max(f(n), g(n)) = Θ(f(n) + g(n)) for non-negative f, g. Since max(f, g) ≤ f + g, we get O with c = 1. Since f + g ≤
+2·max(f, g), we have max(f, g) ≥ ½(f + g), so Ω with c = ½. Hence ½(f+g) ≤ max(f, g) ≤ (f+g): Θ with c1 = ½, c2 = 1.
+(b) (n + a)b = Θ(nb) for b > 0. For n ≥ |a|: n + a ≤ 2n and n + a ≥ ½n. Raising to the power b: (½)bnb ≤ (n + a)b ≤ 2bnb.
+So c1 = (½)b, c2 = 2b, n0 = 2|a|.
+4.6 Classifying functions by growth rate
+  O(1) < O(log n) < O(n) < O(n log n) < O(n2) < O(n3) < O(2n) < O(n!) < O(nn)
+  constant < logarithmic < linear < n log n < quadratic < cubic < exponential < factorial
+
+Logarithmic algorithms are very fast; exponential and factorial ones become unusable even for small n.
+
+
+
+
+                                        Downloaded from5KTUNOTES.LIVE
+Clearitt Learning
+
+
+
+
+     n          log2 n           n           n log2 n            n2                    2n                     n!
+    10              3.3         10              33              100                1024                    3.6 × 106
+    100             6.6        100             664               104             1.3 × 1030               9.3 × 10157
+   1000             10         1000            9966              106              ≈ 10301                     —
+
+
+                                      Fig: growth of common functions (table: values; graph: shape)
+
+  Model Paper Q9(a) (4 marks)
+  Explain with examples different notations used in the asymptotic analysis.
+Answer (write this in the exam): Asymptotic notations describe how the running time f(n) of an algorithm grows
+for large n, ignoring constants. Five are used:
+1. Big Oh, O: f(n) = O(g(n)) if f(n) ≤ c·g(n) for all n ≥ n ; upper bound (worst case). Example: 3n + 2 = O(n) with c =
+                                                                  0
+  4, n0 = 2.
+                                                                                                      2                 2
+2. Omega, Ω: f(n) = Ω(g(n)) if f(n) ≥ c·g(n) for all n ≥ n ; lower bound (best case). Example: 27n + 16n + 25 = Ω(n )
+                                                           0
+  with c = 27, n0 = 1.
+3. Theta, Θ: f(n) = Θ(g(n)) if c ·g(n) ≤ f(n) ≤ c ·g(n) for all n ≥ n ; tight bound. Example: 3n + 2 = Θ(n) with c = 3, c
+                                1                2                   0                                            1       2
+  = 4, n0 = 2.
+                                                                                                      2
+4. Little oh, o: strict upper bound; f(n) < c·g(n) for every c > 0, i.e. lim f/g = 0. Example: n = o(n ).
+                                                                                                      2
+5. Little omega, ω: strict lower bound; f(n) > c·g(n) for every c > 0, i.e. lim f/g = ∞. Example: n = ω(n).
+(Draw the three graphs of Fig 2 with n0, c·g(n) and f(n) labelled; this is where the marks are.)
+
+5. Time and Space Complexity of Simple Algorithms
+5.1 Rules for reading loops
+1. A simple statement (assignment, print, compare) takes O(1).
+2. A loop takes (number of iterations) × (cost of its body).
+3. Nested loops multiply their counts. If the inner loop depends on the outer variable, add up the series (1 + 2 +
+  … + n).
+4. Statements one after another add; keep only the largest.
+5. if / else / switch: take the costliest branch.
+6. If the loop variable is multiplied or divided each time (i = i*2, i = i/2) the loop runs log n times; if it is added (i =
+  i+2) it runs about n/2 times.
+5.2 Common loop patterns
+ Code                                                                             Executions of the body                   Complexity
+ for(i=0; i<n; i++) s=s+i;                                                 n (condition tested n + 1 times)             O(n)
+                                                                            2
+ for(i=0; i<n*n; i++) s=s+i;                                               n                                            O(n2)
+ i=1; while(i<=n){ s=s+i; i=i*2; }                                         i = 1, 2, 4, 8, … , so log2n                 O(log n)
+ for(i=0;i<m;i++) for(j=0;j<n;j++)                                         m×n                                          O(mn)
+ for(i=1;i<=n;i++) for(j=1;j<=n;j=j*2)                                     n × log n                                    O(n log n)
+ i=1; while(i<=n){ j=1; while(j<=n) j=j*2; i=i+1; }                        n × log n                                    O(n log n)
+ for(i=1;i<=n;i++) for(j=1;j<=i;j++)                                       1 + 2 + … + n = n(n+1)/2                     O(n2)
+ for(i=1;i<=n;i++) for(j=i;j<0;j++)                                        inner loop never runs; outer n               O(n)
+ for(i=k; i<n; i=i*m)                                                      about logm(n/k) times                        O(log n)
+ switch(key){ case 1: loop of n; case 2: two nested loops of n }           largest branch                               O(n2)
+For i = k, km, km2, … the count is ceil(logm(n/k)) when the test is i < n, and floor(logm(n/k)) + 1 when it is i ≤ n.
+
+5.3 Worked examples
+
+                                            Downloaded from6KTUNOTES.LIVE
+Clearitt Learning
+
+
+
+  Model Paper Q2 (3 marks)
+  Find the time complexity of the following code:             int fun(int n){ int i, j; for(i=0; i<n; i++){ for(j=0; j<i; j*2){
+  printf("%d%d", i, j); } } }
+Note on the question: as printed, j starts at 0 and j*2 never changes j (0 × 2 = 0), so the inner loop would never
+end. The intended loop is j = 1; j < i; j = j*2. Solve it this way and mention the correction.
+• Outer loop: i = 0, 1, … , n−1, so n iterations.
+• For a given i the inner variable takes the values 1, 2, 4, 8, … while it is below i, so the inner loop runs about log
+                                                                                                                                    2
+  i times.
+• Total = log 1 + log 2 + … + log (n−1) = log((n−1)!) ≈ n log n (since log n! is between (n/2)·log(n/2) and n·log n).
+                                            Time complexity = O(n log n)
+Other solved examples (same ideas):
+1. Recursive functions. fun1(n): if n ≤ 1 return n; return 2*fun1(n−1) makes one call on n−1, so T(n) = T(n−1) + 2
+and T(n) ≈ 2n = O(n). fun2(n): return fun2(n−1) * fun2(n−1) makes two calls, so T(n) = 2T(n−1) + 2, which solves to
+T(n) = 2n+1 − 2 = O(2n). The only difference is one call versus two.
+2. Loop calling a function. for(i=1; i<=n; i=i*2) sum = sum + i + func(i); with func(m) containing a loop of m steps. i
+takes 1, 2, 4, … , n (log n values) and func(i) costs i, so total = 1 + 2 + 4 + … + n = 2n − 1 = O(n).
+3. Three loops. for(i=n/2; i<=n; i++) for(j=1; j<=n; j=2*j) for(k=1; k<=n; k=k*2) count++; i runs n/2 times, j runs log n
+times, k runs log n times: (n/2)·log n·log n = O(n log2 n).
+4. Break inside the inner loop. for(i=1;i<=n;i++) for(j=1;j<=n;j++){ printf("*"); break; } the inner loop stops after
+one pass, so total = n = O(n).
+5. Growing step. i = 1; s = 1; while(s <= n){ i++; s = s + i; } s becomes 1, 3, 6, 10, … = k(k+1)/2 after k rounds. The
+loop stops when k(k+1)/2 > n, i.e. k ≈ √(2n). So O(√n). Likewise mystery(n): for(i=1; j<=n; i++){ total++; j = j + 2*i; }
+adds 2·(1 + 2 + … + k) = k(k+1) ≤ n, so k ≈ √n and the time is Θ(√n).
+6. Dependent step. for(i=1; i<=n; i++) for(j=1; j<n; j=j+i) printf("%d", i+j); the inner loop runs n/i times, so total =
+n(1 + 1/2 + 1/3 + … + 1/n) ≈ n ln n = O(n log n).
+5.4 Complexity of some standard algorithms
+ Algorithm                                                 Time                 Space                      Remark
+ Sum of n elements of an array                 O(n)                           O(n)        one loop
+ n-th Fibonacci, iterative                     O(n)                           O(1)        three variables reused
+                                                                                          T(n) = T(n−1) + T(n−2) + 1; stack depth
+ n-th Fibonacci, recursive                     O(2n)                          O(n)
+                                                                                          n
+ 2k by recursion, p(k) = 2·p(k−1)              O(k)                           O(k)        T(k) = T(k−1) + 1
+ Largest element of an array                   O(n)                           O(1)        one pass
+ Factorial, recursive                          O(n)                           O(n)        n + 1 stack frames
+                                                    2
+ Bubble sort                                   O(n ) worst; O(n) best         O(1)        best case needs a “no swap” flag
+                                                    2
+ Insertion sort                                O(n ) worst; O(n) best         O(1)        best case: already sorted
+                                                    2
+ Selection sort                                O(n ) in all cases             O(1)        always scans the remaining array
+
+6. Analysis of Recursive Algorithms
+6.1 Recurrence relations
+  A recurrence relation is an equation that describes a function T(n) in terms of its values on smaller inputs. It is
+  how we write the running time of a recursive algorithm.
+
+ Algorithm                                  Recurrence                                            Why
+ Factorial / RSum              T(n) = T(n−1) + 1                        one call on n−1, constant work
+ Binary search                 T(n) = T(n/2) + 1                        one call on half the array, one comparison
+ Merge sort                    T(n) = 2T(n/2) + n                       two halves, then n work to merge
+
+
+                                         Downloaded from7KTUNOTES.LIVE
+Clearitt Learning
+
+
+ Algorithm                                  Recurrence                                            Why
+ Recursive Fibonacci           T(n) = T(n−1) + T(n−2) + 1             two calls
+To solve a recurrence means to find T(n) in O-form. Four methods are in the syllabus: iteration, recursion tree,
+substitution, Master's theorem. Always remember a base value such as T(1) = 1.
+  Formulas you will need
+  • 1 + 2 + 3 + … + n = n(n+1)/2        • Geometric series (ratio r ≠ 1): 1 + r + r2 + … + rk−1 = (rk − 1)/(r − 1)
+  • Infinite series with r < 1: 1 + r + r2 + … ≤ 1/(1 − r)     • n/2k = 1 gives k = log2n      • 2log2n = n
+  • alogcb = blogca (for example 3log4n = nlog43)
+
+6.2 Iteration method
+Idea: keep expanding T(n) by substituting the recurrence into itself, spot the pattern after k steps, find the k at
+which the argument reaches the base case, then substitute.
+  Steps: (1) expand 2–3 times; (2) write the k-th term; (3) set the argument equal to the base (n/2k = 1, or n − k
+  = 1) and find k; (4) put k back, add up the series, write O().
+(a) T(n) = T(n−1) + 1, T(1) = 1.
+T(n) = 1 + T(n−1) = 2 + T(n−2) = 3 + T(n−3) = … = k + T(n−k). Put n − k = 1, so k = n − 1: T(n) = (n − 1) + T(1) = n. O(n).
+(b) T(n) = 2T(n/2) + n, T(1) = 1 (merge sort).
+T(n) = n + 2T(n/2) = n + 2[n/2 + 2T(n/4)] = 2n + 4T(n/4) = 3n + 8T(n/8) = … = kn + 2kT(n/2k). Put n/2k = 1, so 2k = n
+and k = log2n: T(n) = n log2n + n·T(1) = n log2n + n. O(n log n).
+(c) T(n) = T(n/2) + 1, T(1) = 1 (binary search).
+T(n) = 1 + T(n/2) = 2 + T(n/4) = 3 + T(n/8) = … = k + T(n/2k). With k = log2n: T(n) = log2n + 1. O(log n).
+(d) T(n) = 2T(n−1) + 1, T(1) = 1 (two calls on n−1).
+T(n) = 1 + 2T(n−1) = 1 + 2 + 4T(n−2) = 1 + 2 + 4 + 8T(n−3) = … = (1 + 2 + … + 2k−1) + 2kT(n−k). Put n − k = 1, k = n − 1:
+(2n−1 − 1) + 2n−1 = 2n − 1. O(2n).
+(e) T(n) = 4T(n/2) + n2, T(1) = 1.
+T(n) = n2 + 4[(n/2)2 + 4T(n/4)] = 2n2 + 16T(n/4) = 3n2 + 64T(n/8) = … = kn2 + 4kT(n/2k). k = log2n and 4k = (2k)2 = n2:
+T(n) = n2log2n + n2. O(n2 log n).
+(f) T(n) = T(n/3) + n, T(1) = 1.
+T(n) = n + T(n/3) = n + n/3 + T(n/9) = … = n[1 + 1/3 + (1/3)2 + …] + T(1). The bracket is a decreasing series ≤ 1/(1 −
+1/3) = 3/2. So T(n) ≤ (3/2)n + 1. O(n) (the first term dominates).
+(g) T(n) = 3T(n/4) + n.
+T(n) = n + (3/4)n + (3/4)2n + … + (3/4)k−1n + 3kT(n/4k), with k = log4n. Series ≤ n/(1 − 3/4) = 4n; and 3k = 3log4n =
+nlog43 ≈ n0.79. So T(n) ≤ 4n + n0.79. O(n).
+(h) T(n) = 4T(n/3) + n.
+T(n) = n[1 + 4/3 + (4/3)2 + … + (4/3)k−1] + 4kT(1), k = log3n. The ratio 4/3 is greater than 1, so the series is
+dominated by its last term: n·((4/3)k − 1)/(1/3) = 3n·(nlog34/n − 1) = 3nlog34 − 3n, and 4k = nlog34. Total = 4nlog34 −
+3n. O(nlog34) ≈ O(n1.26).
+(i) T(2k) = 3T(2k−1) + 1, T(1) = 1.
+Let n = 2k. T(2k) = 1 + 3T(2k−1) = 1 + 3 + 9T(2k−2) = … = (1 + 3 + 32 + … + 3k−1) + 3kT(1) = (3k − 1)/2 + 3k = (3/2)·3k −
+1/2. O(3k) = O(nlog23).
+ Other forms solved the same way                                                                       Result
+ T(n) = 2T(n/2) + 2, T(2) = 1 (n > 2)                                             T(n) = 3(n/2) − 2 = O(n)
+ T(n) = 2T(n/2) + 2n + 3, T(1) = 2                                                T(n) = 5n − 3 + 2n log2n = O(n log n)
+
+6.3 Recursion tree method
+The recursion tree is the picture of the iteration method. Each node shows the work done by one call (not
+counting the calls below it); the children are the recursive calls.
+
+
+                                          Downloaded from8KTUNOTES.LIVE
+Clearitt Learning
+
+
+
+  Steps: (1) draw the root with cost f(n); (2) draw its children with their smaller sizes and costs; repeat for a few
+  levels; (3) write the total cost of each level; (4) find the depth (size becomes 1: n/bk = 1, k = logbn); (5) add all
+  levels.
+
+
+
+
+                                Fig 3: Recursion tree of T(n) = 2T(n/2) + n; every level costs n
+
+Each level costs n and there are log2n + 1 levels, so T(n) = n log2n + n = O(n log n). Shortcut for judging the
+answer: equal cost on every level gives (cost) × (levels); a level cost that decreases geometrically is dominated by
+the root; one that increases geometrically is dominated by the leaves.
+Unbalanced tree. When the two children have different sizes, as in T(n) = T(n/3) + T(2n/3) + n, the leftmost path is
+the shortest (n/3k = 1, k = log3n) and the rightmost path is the longest ((2/3)kn = 1, k = log3/2n). Every full level
+costs n, so T(n) ≤ n·(longest depth + 1).
+
+
+
+
+                                             Fig 4: Recursion tree of T(n) = T(n/3) + T(2n/3) + n
+
+Solved recurrences (level-wise). Level i has the number of nodes shown, each of the size shown; k is the depth.
+ Recurrence                              Cost of level i                             Sum of levels                           Result
+                            i            i
+ 3T(n/3) + cn              3 · c(n/3 ) = cn                           (k + 1)cn, k = log3n                           O(n log n)
+                   2        i            i2            i   2               2                    2                2
+ 3T(n/4) + cn              3 · c(n/4 ) = (3/16) cn                    cn · [1 + 3/16 + (3/16) + …] ≤ (16/13)cn       O(n2)
+ T(n/3) + T(2n/3) + n      n (every full level)                       n(k + 1), k = log3/2n                          O(n log n)
+               2            i       i2         2   i                   2                            2
+ 2T(n/2) + n               2 (n/2 ) = n /2                            n [1 + 1/2 + 1/4 + …] ≤ 2n                     O(n2)
+ 4T(n/2) + n               4i(n/2i) = 2in                             n(1 + 2 + … + 2k) = n(2n − 1) = 2n2 − n        O(n2)
+ T(n/2) + n2               (n/2i)2 = n2/4i                            n2[1 + 1/4 + …] ≤ (4/3)n2                      O(n2)
+ 3T(n/2) + n               3i(n/2i) = (3/2)in                         n[((3/2)k+1 − 1)/(1/2)] = 3nlog23 − 2n         O(nlog23)
+ 8T(n/2) + n2              8i(n/2i)2 = 2in2                           n2(2k+1 − 1) = 2n3 − n2                        O(n3)
+ 2T(n−1) + c               2i · c                                     c(1 + 2 + … + 2n−1) = c(2n − 1)                O(2n)
+                           level costs grow by (2 + 9)/10 =                                                          O(n2) (safe upper
+ 2T(n/10) + T(9n/10) + n                                    n·Σ(11/10)i, depth ≤ log10/9n
+                           11/10 per level                                                                           bound)
+
+
+
+
+                                             Downloaded from9KTUNOTES.LIVE
+Clearitt Learning
+
+
+
+  Model Paper Q10(a) (4 marks)
+  Solve the following recurrence using the recursion tree method (i, ii).
+The two recurrences did not show in the question-paper image. Every standard form is solved above; for the ones
+in your paper follow the same five steps and use this answer format: (1) draw the tree for 3 levels with the cost of
+each node; (2) write the cost of each level (a column on the right of the figure); (3) depth from n/bk = 1; (4) sum
+the levels using the geometric series; (5) state the answer in O/Θ. The figure and the working carry about 3 of the
+4 marks.
+6.4 Substitution method
+Idea: guess the answer, then prove it by induction.
+  Steps: (1) guess the form, e.g. T(n) ≤ c·n log n; (2) assume it is true for all smaller values (induction
+  hypothesis); (3) substitute into the recurrence and show it is true for n; (4) check the base case and fix c and
+  n0.
+Example 1. T(n) = 2T(n/2) + n. Guess T(n) = O(n log n), i.e. T(n) ≤ c·n·log2n.
+Assume it holds for n/2: T(n/2) ≤ c(n/2)log2(n/2). Then T(n) ≤ 2·c(n/2)log2(n/2) + n = c·n(log2n − 1) + n = c·n·log2n −
+c·n + n ≤ c·n·log2n for c ≥ 1. Base: T(1) = 1 gives c·1·log 1 = 0, so start at n0 = 2: T(2) = 2T(1) + 2 = 4 ≤ c·2·1 needs c ≥
+2. Choose c = 2, n0 = 2. So T(n) = O(n log n).
+Example 2. T(n) = T(n−1) + n. Guess T(n) ≤ c·n2.
+T(n) ≤ c(n−1)2 + n = cn2 − 2cn + c + n = cn2 − [(2c − 1)n − c]. The bracket is ≥ 0 when c ≥ 1 and n ≥ 1, so T(n) ≤ cn2.
+T(n) = O(n2).
+Example 3. T(n) = T(n/2) + 1. Guess T(n) ≤ c·log2n.
+T(n) ≤ c·log2(n/2) + 1 = c·log2n − c + 1 ≤ c·log2n for c ≥ 1. T(n) = O(log n).
+If the proof fails by a small term (common trap). T(n) = 2T(n/2) + 1, guess T(n) ≤ cn. Then T(n) ≤ 2c(n/2) + 1 = cn +
+1, which is not ≤ cn. Strengthen the guess: T(n) ≤ cn − d. Then T(n) ≤ 2(c·n/2 − d) + 1 = cn − 2d + 1 ≤ cn − d for d ≥ 1.
+So T(n) = O(n).
+6.5 Master's theorem
+A ready-made formula for recurrences of the divide-and-conquer form (the proof is not expected).
+  T(n) = a·T(n/b) + Θ(nk logpn) where a ≥ 1, b > 1, k ≥ 0 and p is a real number.
+  Compare a with bk:
+  Case 1: if a > bk then T(n) = Θ(nlogba).
+  Case 2: if a = bk then (a) p > −1: T(n) = Θ(nlogba · logp+1n); (b) p = −1: T(n) = Θ(nlogba · log log n); (c) p < −1:
+  T(n) = Θ(nlogba).
+  Case 3: if a < bk then (a) p ≥ 0: T(n) = Θ(nk logpn); (b) p < 0: T(n) = O(nk).
+Meaning (for understanding): nlogba is the work at the leaves and nklogpn is the work at the root. Whichever is
+bigger wins (cases 1 and 3); if they are equal every level costs the same and we multiply by the number of levels
+(case 2).
+  How to apply: (1) read a and b; (2) write f(n) as nk logpn and read k, p (no log term means p = 0); (3) calculate
+  bk; (4) compare a with bk and pick the case; (5) write the answer. Not applicable when a is not a constant, a <
+  1, or f(n) is negative or not of the form nklogpn.
+Solved examples
+ Recurrence               a, b       f(n) = nklogpn       bk                Case                         Answer
+             2                                                       k                       log27
+ 7T(n/2) + n            7, 2       k = 2, p = 0       4         a > b (1)                Θ(n      ) ≈ Θ(n2.81)
+ 2T(n/2) + n log n      2, 2       k = 1, p = 1       2         a = bk, p > −1 (2a)      Θ(n log2n)
+ 2T(n/4) + √n           2, 4       k = ½, p = 0       4½ = 2    a = bk, p > −1 (2a)      Θ(√n · log n)
+                                                                     k
+ 2T(n/2) + n/log n      2, 2       k = 1, p = −1      2         a = b , p = −1 (2b)      Θ(n log log n)
+             2                                                       k
+ 3T(n/2) + n            3, 2       k = 2, p = 0       4         a < b , p ≥ 0 (3a)       Θ(n2)
+
+
+                                       Downloaded from10KTUNOTES.LIVE
+Clearitt Learning
+
+
+ Recurrence                                a, b     f(n) = nklogpn                  bk                    Case                             Answer
+  n                n                   n
+ 2 T(n/2) + n                         2 ,2        —                             —         a is not a constant              Master's theorem cannot be used
+
+  Model Paper Q9(b) (5 marks)
+  State and explain Master's theorem. Using Master's theorem find the complexity of the given functions (i, ii).
+The two functions are not visible in the paper image. Write the statement in the box above with its meaning, then
+take each function through the 5 steps (a, b, k, p, bk, case, answer) exactly as in the solved table; one worked
+function per mark-block is enough. Strassen's recurrence 7T(n/2) + n2 and merge sort 2T(n/2) + n are the most
+likely ones, and both are solved above (merge sort: a = 2 = bk = 21, p = 0 → Θ(n log n)).
+Practice set with answers (apply the 5 steps):
+ T(n) =                                                            Answer                                   T(n) =                             Answer
+               2                                       2                                              2                                2
+ 3T(n/2) + n                                      Θ(n )                                  T(n/2) + n                                Θ(n )
+               2                                       2
+ 4T(n/2) + n                                      Θ(n log n)                             16T(n/4) + n                              Θ(n2)
+ 2T(n/4) + n0.51                                  Θ(n0.51)                               0.5T(n/2) + 1/n                           not applicable (a < 1)
+                                                                                                                                   not applicable (f(n)
+ 6T(n/3) + n2log n                                Θ(n2 log n)                            64T(n/8) − n2log n
+                                                                                                                                   negative)
+                                                  not applicable (f(n)
+ 7T(n/3) − n2                                                                            4T(n/2) + log n                           Θ(n2)
+                                                  negative)
+ √2·T(n/2) + log n                                Θ(√n)                                  2T(n/2) + √n                              Θ(n)
+                                                       log23
+ 3T(n/2) + n                                      Θ(n       )                            3T(n/3) + √n                              Θ(n)
+                                                       2
+ 4T(n/2) + cn                                     Θ(n )                                  9T(n/3) + n                               Θ(n2)
+ T(2n/3) + 1                                      Θ(log n)                               3T(n/4) + n log n                         Θ(n log n)
+                       2                               3                                                    2
+ 8T(n/2) + Θ(n )                                  Θ(n )                                  7T(n/2) + Θ(n )                           Θ(nlog27)
+ 2T(n/4) + 1                                      Θ(√n)                                  2T(n/4) + n                               Θ(n)
+               2                                       2
+ 2T(n/4) + n                                      Θ(n )                                  T(n/2) + Θ(1)                             Θ(log n)
+               2                                       2       2
+ 4T(n/2) + n log n                                Θ(n log n)                             2T(n/2) + n log n                         Θ(n log2n)
+                                                                    k                             log24
+                                                                                                          = n . T(2n/3) + 1 has b = 3/2, a = 1 = b0, p = 0 → case
+                                                                                                             2
+Check of a few: 4T(n/2) + log n has k = 0, p = 1, b = 1 < a = 4 → case 1 → n
+2a → n0·log n = log n.
+
+7. Balanced Search Trees: AVL Trees
+A binary search tree is fast only when it is balanced. Inserting sorted keys makes it a chain and every search costs
+O(n) (Fig 1). An AVL tree (Adelson-Velsky and Landis) repairs the tree after every insertion or deletion so that its
+height always stays about log n.
+  AVL tree: a binary search tree in which, for every node, the heights of the left and right subtrees differ by at
+  most 1.
+  Balance factor BF(node) = height(left subtree) − height(right subtree), and it must be −1, 0 or +1 for every
+  node. A node with BF = +2 or −2 is unbalanced and is repaired by a rotation.
+• Height of an empty tree is taken as −1 (or 0); only the difference matters. Search, insertion and deletion all take
+  O(log n) because height ≤ 1.44·log2(n + 2).
+• In the figures the number next to a node is its BF, and a bold circle marks the unbalanced node.
+
+7.1 Minimum and maximum height
+Let N(h) be the fewest nodes an AVL tree of height h can have (single node = height 0). A thinnest tree has a root,
+one subtree of height h−1 and one of height h−2:
+                                                      N(h) = N(h−1) + N(h−2) + 1, N(0) = 1, N(1) = 2
+                   h                               0                        1                 2                      3                4                   5
+       least nodes N(h)                            1                        2                 4                      7                12                20
+                           h+1
+      most nodes 2               −1                1                        3                 7                      15               31                63
+
+
+                                                        Downloaded from11KTUNOTES.LIVE
+Clearitt Learning
+
+
+• Maximum height for n nodes: the largest h with N(h) ≤ n. Minimum height = ceil(log (n + 1)) − 1 (a full tree).
+                                                                                                        2
+• 7 nodes: N(3) = 7 ≤ 7 < N(4) = 12, so maximum height = 3; a perfect tree of 7 nodes has height 2 = minimum.
+                                                                                  3
+• 11 nodes: N(3) = 7 ≤ 11 < 12, so maximum height = 3; minimum: 2 = 8 < 12 ≤ 15, so minimum height = 3.
+
+7.2 Rotations
+When an insertion or deletion makes some node z unbalanced (take the lowest such node), look at the path from z
+toward the changed place. It is one of four shapes:
+ Case                       Shape                     BF of z, and of the heavy child                        Repair
+                                                     z = +2, left child +1 (or 0 in
+ LL         new node in left subtree of left child                                         one right rotation at z
+                                                     deletion)
+            new node in right subtree of right       z = −2, right child −1 (or 0 in
+ RR                                                                                        one left rotation at z
+            child                                    deletion)
+            new node in right subtree of left                                              left rotation at the left child, then right
+ LR                                                  z = +2, left child −1
+            child                                                                          rotation at z
+            new node in left subtree of right                                              right rotation at the right child, then
+ RL                                                  z = −2, right child +1
+            child                                                                          left rotation at z
+• Right rotation at z: the left child y becomes the root of this part; y's old right subtree becomes z's left subtree;
+  z becomes y's right child.
+• Left rotation at z: the right child y becomes the root; y's old left subtree becomes z's right subtree; z becomes
+  y's left child.
+• Rotations keep the binary-search-tree order and take O(1) time.
+
+
+
+
+                             Fig 5: Single rotations: LL case (right rotation) and RR case (left rotation)
+
+
+
+
+                                         Downloaded from12KTUNOTES.LIVE
+Clearitt Learning
+
+
+
+
+                                       Fig 6: Double rotations: LR case and RL case
+
+7.3 Insertion and deletion
+Insertion:
+1. Insert the key as a leaf exactly as in a binary search tree.
+2. Go back up toward the root, recalculating heights and balance factors.
+3. At the first node z with BF = ±2, identify the case (LL, RR, LR or RL) from the table and rotate. One rotation
+   (single or double) restores the whole tree.
+Deletion:
+1. Delete as in a binary search tree: a leaf is removed; a node with one child is replaced by that child; a node with
+   two children is replaced by its inorder successor (smallest key of the right subtree) or inorder predecessor, and
+   that node is then deleted.
+ 2. Go up recalculating balance factors. At every node with BF = ±2 rotate; if the heavy child has BF = 0 use a single
+   rotation (LL or RR). Unlike insertion, several rotations (up to O(log n)) may be needed on the way up.
+Both operations take O(log n) time.
+
+  Model Paper Q10(b) (5 marks)
+  Construct an AVL tree with the following data: 45, 17, 42, 79, 55, 93, 89, 43, 84, 92, 80, 82. Also delete the
+  elements 45, 79 and 17. Explain each step.
+
+Part A: Insertions (keys are inserted in the given order)
+
+
+
+
+45 becomes the root.
+
+                                        17 < 45, so it is the left child of 45. BF(45) = +1,
+                                        fine.
+
+                                                                                               42 < 45 and 42 > 17, so it is the right child of
+                                                                                               17. BF(45) = +2 and its left child 17 has BF −1:
+                                                                                               Left–Right (LR) case.
+
+
+
+
+                                     Downloaded from13KTUNOTES.LIVE
+Clearitt Learning
+
+
+
+
+LR: left rotation at 17 (42 rises), then right
+rotation at 45. 42 is the root, 17 and 45 its
+children.
+                                                  79 > 42 and > 45: right child of 45. All BFs are
+                                                  within −1 to +1.
+
+                                                                                                     55 goes right of 42, right of 45, left of 79.
+                                                                                                     BF(45) = −2 and its right child 79 has BF +1:
+                                                                                                     Right–Left (RL) case.
+
+
+
+
+RL: right rotation at 79 (55 rises), then left                                                       RR: one left rotation at 42. 55 becomes the
+rotation at 45. 55 now has children 45 and 79.                                                       root; 42 is its left child and takes 45 as its right
+                                                                                                     child.
+                                                  93 goes right of 42, 55, 79. BF(42) = −2 and its
+                                                  right child 55 has BF −1: Right–Right (RR) case.
+
+
+
+
+                                                  RL: right rotation at 93 (89 rises), then left
+                                                  rotation at 79. 89 now has children 79 and 93.
+
+89 goes right of 55, right of 79, left of 93.                                                        43: path 55, 42, 45, then left of 45. No
+BF(79) = −2, its right child 93 has BF +1: RL                                                        imbalance.
+case.
+
+
+
+
+                                                 Downloaded from14KTUNOTES.LIVE
+Clearitt Learning
+
+
+
+
+                                                     92: path 55, 89, 93, then left of 93. No
+84: path 55, 89, 79, then right of 79. No
+                                                     imbalance.
+imbalance.
+                                                                                                        80 goes via 55, 89, 79, 84 to the left of 84.
+                                                                                                        BF(79) = −2, its right child 84 has BF +1: RL
+                                                                                                        case.
+
+
+
+
+RL: right rotation at 84 (80 rises), then left
+rotation at 79. 80 now has children 79 and 84.
+
+                                                     82: path 55, 89, 80, 84, then left of 84. No
+                                                     imbalance. This is the AVL tree after all 12
+                                                     insertions.
+
+
+Part B: Deletions of 45, 79 and 17
+None of the three nodes has two children, so choosing the successor or the predecessor makes no difference here.
+
+
+
+
+                                                     RL: right rotation at 89 (80 rises), then left     Delete 79 (a leaf). BF(55) = +2 and its left child
+                                                     rotation at 55. 80 is the root; 55 (children 42,   42 has BF 0. A zero child BF means one single
+                                                     79) is its left child, 89 its right child.         rotation: LL case.
+Delete 45. It has one child (43), so 43 takes its
+place. Going up, BF(55) = −2 (left height 2, right
+height 4) and its right child 89 has BF +1: RL
+case.
+
+
+
+
+                                                Downloaded from15KTUNOTES.LIVE
+Clearitt Learning
+
+
+
+
+LL: right rotation at 55. 42 rises; 55 becomes        Delete 17 (a leaf). Node 42 has only a right      RL: right rotation at 55 (43 rises), then left
+its right child and receives 43 as its left child.    subtree: BF(42) = −2, its right child 55 has BF   rotation at 42. Final tree: root 80; left 43 (42,
+                                                      +1: RL case.                                      55); right 89 (84 with child 82, 93 with child
+                                                                                                        92).
+
+Rotations used: insertion: LR, RL, RR, RL, RL; deletion: RL, LL, RL. Exam tip: for every step write (1) where the key
+goes, (2) which node has BF = ±2, (3) the case name, (4) the rotation, and draw the tree before and after the
+rotation, exactly as above.
+Practice (check your answers):
+• Insert 14, 17, 11, 7, 53, 4, 13: only one rotation (LL at 11 when 4 is inserted). Final tree: root 14; left 7 (children
+  4 and 11, with 13 right of 11); right 17 (right child 53).
+• Insert 1, 2, 3, 4, 5, 6, 7, 8: four RR rotations (at 1, 3, 2, 5). Final tree: root 4; left 2 (1, 3); right 6 (children 5 and 7,
+  with 8 right of 7).
+• Insert 10, 20, 30, 40, 50, 25: RR at 10, RR at 30, RL at 20. Final tree: root 30; left 20 (10, 25); right 40 (right child
+  50).
+
+8. Expected Questions
+  How Module 1 is asked (from the model paper): Part A has 2 questions of 3 marks from this module: one on
+  case analysis (Q1, search in a tree) and one on time complexity of a code (Q2). Part B gives two full questions,
+  of which one is answered (9 marks): Q9 = notations (4 marks, theory with examples) + Master's theorem (5
+  marks, theory and problems); Q10 = recursion-tree problem (4 marks) + AVL construction with deletion (5
+  marks). Total about 15 of 60 marks, so all four topics need to be ready.
+
+Part A (3 marks each)
+1. Define an algorithm. List its characteristics. (Section 1)
+2. Differentiate best, worst and average case using linear search. (Section 3)
+3. Define space complexity and calculate it for Sum(A, n) / recursive sum. (2.1)
+4. Find the time complexity of a given loop (nested loop with i = i*2, dependent inner loop, etc.). (Section 5)
+5. Define Big Oh, Omega and Theta with graphs. (Section 4)
+                                               2                       2
+6. Show that 3n + 2 = O(n) / 27n + 16n + 25 = Ω(n ) by finding c and n . (4.1, 4.2)
+                                                                                                  0
+7. Solve T(n) = T(n/2) + 1 or T(n) = T(n−1) + 1 by the iteration method. (6.2)
+8. Define balance factor of an AVL tree. Which rotation repairs an RL imbalance? (Section 7)
+9. Find the minimum and maximum height of an AVL tree with 11 nodes. (7.1)
+Part B (4 + 5 marks)
+1. (a) Explain the asymptotic notations with examples. (b) State Master's theorem and solve 2T(n/2) + n log n and
+  7T(n/2) + n2. (4.x, 6.5)
+                                2
+2. (a) Solve T(n) = 3T(n/4) + cn using the recursion tree method. (b) Insert a given sequence of 10 to 12 keys into
+  an AVL tree and delete 2 or 3 of them, explaining each step. (6.3, Section 7)
+3. (a) Solve a recurrence by the substitution method (prove T(n) = 2T(n/2) + n is O(n log n)). (b) Explain AVL
+  rotations with figures and insert the practice sequences. (6.4, 7.2)
+
+
+
+
+                                                     Downloaded from16KTUNOTES.LIVE
+Clearitt Learning
+
+
+
+                                                         Module 2
+1. Disjoint Sets
+  Disjoint sets: two or more sets with nothing in common. S1 and S2 are disjoint if S1 ∩ S2 = ∅ (the empty set).
+  Example: S1 = {1, 2, 3, 4}, S2 = {5, 6, 7}, S3 = {8, 9}.
+  The data structure that stores a collection of disjoint sets and supports Make-set, Find and Union is called the
+  disjoint-set data structure (also union-find or merge-find set).
+
+1.1 Representations
+Every set is stored as a tree in which each node points to its parent and the root is the name (representative) of
+the set. (Your notes call this the linked-list or tree representation.) The same set can be drawn as different trees,
+as in Fig 1; any element may be the root.
+
+
+
+
+                                         Fig 1: Tree (linked) representation of disjoint sets
+
+Array representation: store the parent of element i in p[i]; the root stores −1. For S1 = {1,2,3,4}, S2 = {5,6,7} (the
+trees of Fig 1, right):
+                              i            1         2          3         4          5          6        7
+                            p[i]          −1         1          1         1          6          −1       6
+Reading: p[2] = 1 means the parent of 2 is 1; p[1] = −1 means 1 is a root. Roots are 1 and 6, so the two sets are named 1 and 6.
+
+  Model Paper Q4 (3 marks)
+  Explain disjoint sets and illustrate the array representation of a disjoint set.
+Answer: write the definition box above, give the example sets S1, S2, draw the two trees of Fig 1 (right) and show
+the array p above, adding one line on how to read it. That covers the 3 marks.
+1.2 Operations
+Make-set(x) creates a set containing only x: a new node with data = x and parent = NULL (in the array form, p[x] =
+−1). Time O(1).
+Find(x) returns the representative (root) of the set containing x. Walk up the parent pointers until a node with no
+parent. It is used to test whether two elements are in the same set (Find(a) = Find(b)).
+     Algorithm Find(i)                     // array form
+     {
+         while p[i] > 0 do                 // i is not a root
+             i = p[i]
+         return i
+     }
+Example (Fig 1): Find(3) returns 1 and Find(6) returns 6. Worst case time = O(d), where d is the depth of the tree.
+Union(i, j) joins the two sets containing i and j. First find the two roots; if they are the same, the elements are
+already in one set and nothing is done. Otherwise make one root the parent of the other.
+
+
+
+
+                                         Downloaded from1KTUNOTES.LIVE
+Clearitt Learning
+
+
+     Algorithm Union(i, j)
+     {
+         X = Find(i)
+         Y = Find(j)
+         if X != Y then
+             p[Y] = X                        // root Y becomes a child of root X
+     }
+
+
+
+
+                                          Fig 2: Union of S1 and S2: p[6] changes from −1 to 1
+
+                              i                  1         2         3         4         5       6   7
+                       p[i] after union         −1         1         1         1         6       1   6
+Union takes two Finds, so its worst case is also O(d).
+
+  Model Paper Q12(c) (2 marks)
+  Describe the basic operations performed on disjoint sets. Explain the implementation of the UNION operation
+  using linked-list representation with a suitable example.
+• Operations: Make-set(x), Find(x), Union(x, y), as described above, with their algorithms.
+• Union with the linked (tree) representation: Union(a, b) calls Find(a) and Find(b) to get the two roots X and Y;
+  if X ≠ Y the parent pointer of Y is set to X. In Fig 2, Union(1, 6) sets p[6] = 1, so the tree of S2 hangs below the
+  root of S1 and the set is now {1,2,3,4,5,6,7}.
+• Classical list form (also acceptable): each set is a linked list whose nodes point to the head (the representative).
+  Union appends the list of one set to the tail of the other and updates the head pointer of every moved node, so
+  one union costs O(length of the moved list). Appending the shorter list to the longer (weighted union) makes
+  any sequence of m operations on n elements cost O(m + n log n).
+1.3 Improving Find and Union
+With the plain Union, a sequence such as Union(2,1), Union(3,2), Union(4,3), … makes the tree a chain of height n
+− 1, so a Find can cost O(n). Two heuristics fix this: union by rank (weighted rule) and path compression
+(collapsing rule).
+Union by rank (weighted rule)
+• Decide which tree is attached under which, so the depth stays small.
+• Every root carries a rank (an upper bound of the height of its tree; a single node has rank 0).
+• Union of two roots: the smaller rank is attached under the larger rank. If the ranks are equal, either may go
+  under the other and the new root's rank becomes one larger. If the ranks differ, the rank of the result is the
+  larger of the two.
+
+
+
+
+                                           Downloaded from2KTUNOTES.LIVE
+Clearitt Learning
+
+
+
+
+                                 Fig 3: Union by rank: equal ranks (top) and unequal ranks (bottom)
+
+     Algorithm Union(i, j)          // union by rank
+     {
+         X = Find(i); Y = Find(j)
+         if X != Y then
+             if rank[X] > rank[Y]      then p[Y] = X
+             else if rank[X] < rank[Y] then p[X] = Y
+             else { p[Y] = X; rank[X] = rank[X] + 1 }
+     }
+Why the height is at most log n: a tree whose root has rank r contains at least 2r nodes (a rank r is created only by
+joining two trees of rank r − 1, each with at least 2r−1 nodes). So 2r ≤ n, i.e. r ≤ log2n. Hence Find and Union cost
+O(log n).
+Path compression (collapsing rule)
+ • While executing Find(x), every node on the path from x to the root is made a direct child of the root.
+ • All those nodes belong to the same set, so this is safe, and later Finds on them take one step.
+
+
+
+
+                    Fig 4: Path compression during Find(7): the nodes 7, 6 and 4 are attached directly to the root
+
+     Algorithm Find(i)                          // with path compression
+     {
+         if p[i] < 0 then return i                   // root
+         p[i] = Find(p[i])                           // attach i directly to the root
+         return p[i]
+     }
+Before compression Find(6) in the first tree needs 4 steps (6, 4, 2, 1); afterwards it needs 1 step.
+
+
+
+
+                                          Downloaded from3KTUNOTES.LIVE
+Clearitt Learning
+
+
+Analysis
+ Method                                             Cost of Find / Union                Cost of m operations on n elements
+ Plain union (no heuristic)                   O(n) in the worst case (chain)      O(m·n)
+ Union by rank only                           O(log n)                            O(m log n)
+ Path compression only                        O(log n) amortized                  O(m log n)
+ Union by rank + path compression             almost constant                     O(m·α(n)), α = inverse Ackermann function
+α(n) grows so slowly that α(n) ≤ 4 for every n that can occur in practice, so the cost is practically linear. (The proof
+of the α(n) bound is not expected.) Make-set always takes O(1). In short: union by rank keeps trees shallow, path
+compression flattens them further, and together the two rules make union-find nearly constant time per
+operation.
+1.4 Application: connected components of a graph
+A connected component of an undirected graph is a maximum set of vertices that are all reachable from one
+another. A graph may have several (Fig 5). Disjoint sets give a very simple algorithm: treat every vertex as a set
+and merge the sets of the two ends of every edge.
+      Algorithm ConnectedComponents(G)
+      {
+          for each vertex v in G do
+              Make-set(v)
+          for each edge (u, v) in G do
+              if Find(u) != Find(v) then
+                  Union(u, v)
+      }
+      // afterwards: u and v are in the same component                     iff   Find(u) == Find(v)
+Time: V Make-sets, then two Finds (and maybe one Union) per edge, so O((V + E)·α(V)), practically O(V + E).
+     Model Paper Q12(a) (4 marks)
+     Give an algorithm for computing connected components in a graph using Disjoint Set data structure
+     operations. Explain the working of this algorithm on the graph given below.
+
+
+
+
+                                 Fig 5: Graph of Q12(a): vertices a to g, edges ab, ac, bc, bd, ef, eg
+
+Working (edges taken in the order ab, ac, bc, bd, ef, eg; Union(u, v) makes the root of v's set a child of the root of
+u's set):
+ Step        Edge         Find(u), Find(v)                   Action                                        Sets now
+ 0        —           —                         Make-set for all 7 vertices        {a} {b} {c} {d} {e} {f} {g}
+ 1        (a, b)      a, b                      different: Union                   {a,b} {c} {d} {e} {f} {g}
+ 2        (a, c)      a, c                      different: Union                   {a,b,c} {d} {e} {f} {g}
+ 3        (b, c)      a, a                      same set: skip                     {a,b,c} {d} {e} {f} {g}
+ 4        (b, d)      a, d                      different: Union                   {a,b,c,d} {e} {f} {g}
+ 5        (e, f)      e, f                      different: Union                   {a,b,c,d} {e,f} {g}
+ 6        (e, g)      e, g                      different: Union                   {a,b,c,d} {e,f,g}
+
+
+
+
+                                             Downloaded from4KTUNOTES.LIVE
+Clearitt Learning
+
+
+
+
+                Fig 6: Final trees: a, with children b, c, d, represents one component; e, with children f, g, the other
+
+Result: two connected components, {a, b, c, d} and {e, f, g}. In array form p = [a: −1, b: a, c: a, d: a, e: −1, f: e, g: e].
+(For the graph of your notes with the extra vertices h–i joined and j isolated the answer is 4 components: {a,b,c,d}, {e,f,g}, {h,i}, {j}.)
+
+
+2. Graphs: Representation and Traversal
+  Graph G = (V, E), where V is the set of vertices and E the set of edges. In an undirected graph an edge {u, v}
+  has no direction; in a directed graph (digraph) an edge (u, v) goes from u to v.
+
+ Type                                                                                Meaning
+ Undirected / Directed graph             all edges undirected / all edges directed
+ Directed acyclic graph (DAG)            directed graph with no cycle
+ Cyclic graph                            directed graph with at least one cycle
+ Weighted graph                          every edge has a numerical weight
+                                         undirected graph in which every vertex can be reached from every other / one in which
+ Connected / Disconnected
+                                         that is not so
+
+2.1 Representations
+
+
+
+
+                                              Fig 7: Undirected graph used in the examples
+
+Adjacency matrix: a |V| × |V| array adj[][]; adj[i][j] = 1 if there is an edge from i to j (for a weighted graph adj[i][j]
+= weight). For an undirected graph the matrix is symmetric.
+Adjacency list: an array of |V| linked lists; the list of vertex i holds the vertices adjacent to i (weights can be stored
+in the list nodes).
+            A       B       C     D       E                         Vertex                 List
+   A        0       1       1     1       0                        A                  B→C→D
+   B        1       0       0     1       1                        B                  A→D→E
+   C        1       0       0     1       0                        C                     A→D
+   D        1       1       1     0       1                        D                A→B→C→E
+   E        0       1       0     1       0                        E                     B→D
+
+                                                     Adjacency matrix                                      Adjacency list
+                                          2
+ Space                                O(V )                                               O(V + E)
+ Is there an edge (u, v)?             O(1)                                                O(degree of u)
+ List all neighbours of u             O(V)                                                O(degree of u)
+                                                                   2
+ Best for                             dense graphs (E close to V )                        sparse graphs
+Question in your notes: “construct the complete undirected graph on {0,1,2,3,4} from the weight matrix W”: draw the 5 vertices,
+join every pair (10 edges) and write Wij on edge {i, j} (Fig 8: 0-1:1, 0-2:8, 0-3:1, 0-4:4, 1-2:12, 1-3:4, 1-4:9, 2-3:7, 2-4:3, 3-4:2).
+
+                                              Downloaded from5KTUNOTES.LIVE
+Clearitt Learning
+
+
+
+
+                                       Fig 8: Complete graph on 5 vertices with the weights of W
+
+2.2 Breadth First Search (BFS)
+BFS visits the start vertex, then all its neighbours, then their neighbours, and so on: level by level, using a queue.
+     Algorithm BFS(G, u)
+     1. Mark all vertices unvisited
+     2. Mark u visited and insert it into an empty queue Q
+     3. while Q is not empty
+            v = dequeue(Q)
+            for each unvisited neighbour w of v
+                mark w visited; enqueue(w)
+     4. if some vertex x is still unvisited (disconnected graph):
+            mark x visited, enqueue it, go to step 3
+Example (directed graph of Fig 9, left; neighbours taken in alphabetical order, start A):
+ Step           Dequeued v          Newly visited (enqueued)                Queue after                  BFS order so far
+ 1          —                   A                                     [A]                    A
+ 2          A                   B, C                                  [B, C]                 ABC
+ 3          B                   D, E                                  [C, D, E]              ABCDE
+ 4          C                   none (D already visited)              [D, E]                 ABCDE
+ 5          D                   none (A, E visited)                   [E]                    ABCDE
+ 6          E                   none                                  []                     ABCDE
+BFS traversal: A B C D E.
+
+
+
+
+                    Fig 9: BFS (left) and DFS (right) examples; the small number beside a vertex is its visiting order
+
+Complexity. With an adjacency list: every vertex is enqueued and dequeued at most once and each queue
+operation is O(1), so the queue work is O(V); the adjacency list of a vertex is scanned only when it is dequeued, so
+all lists together are scanned once, O(E). Time = O(V) + O(E) = O(V + E). With an adjacency matrix every one of the
+V2 entries is checked once: O(V2) (for a dense graph E = O(V2) and the list version is also O(V2)).
+Applications: shortest path between two vertices measured in number of edges, testing whether a graph is
+bipartite, spanning tree of an unweighted graph, finding the vertices of a connected component, serialization of a
+
+
+                                           Downloaded from6KTUNOTES.LIVE
+Clearitt Learning
+
+
+binary tree.
+2.3 Depth First Search (DFS)
+DFS goes as deep as possible along one path, and when stuck it backtracks to the last vertex that still has an
+unvisited neighbour. It uses recursion (the system stack) or an explicit stack.
+     Algorithm DFS(G, u)
+     {
+         mark u visited
+         for each neighbour v of u
+             if v is not visited then
+                 DFS(G, v)
+     }
+     Algorithm main(G, u)
+     {
+         mark all vertices unvisited
+         DFS(G, u)
+         for each vertex x not yet visited                             // other components
+             DFS(G, x)
+     }
+Example (directed graph of Fig 9, right; start A; neighbours in alphabetical order; edges A→B, A→D, A→E, B→F,
+C→B, D→C, D→H, E→H, F→G, F→I, G→B, G→C, I→H):
+• A is visited; its first unvisited neighbour is B. B → F (B's only neighbour). F's neighbours are G and I: go to G.
+• G's neighbours B (visited) and C: go to C. C's only neighbour B is visited, so backtrack to G, then to F.
+• F's next neighbour I: go to I, then to H (I → H). H has no outgoing edge: backtrack all the way to A.
+• A's next unvisited neighbour is D (its neighbours C and H are visited), then E.
+• DFS traversal: A B F G C I H D E.
+Complexity. Adjacency list: each vertex is visited once, O(V), and each list is scanned once, O(E), so O(V + E).
+Adjacency matrix: V2 entries each checked once, O(V2).
+Applications: connected components, topological sorting of a DAG, cycle detection, strongly connected
+components, bridges, biconnected components, scheduling problems, solving mazes.
+  Model Paper Q11(c) (3 marks)
+  With an example, explain the difference between DFS and BFS graph traversal.
+
+                                                          BFS                                            DFS
+ Strategy                           visits all neighbours first (level by level)    goes deep along one path, then backtracks
+ Data structure                     queue (FIFO)                                    stack / recursion (LIFO)
+ Order on the graph of Fig 9
+                                    ABCDE                                           ABDEC
+ (left), start A
+ Shortest path (edge count)         finds it                                        does not guarantee it
+                                                      2
+ Time                               O(V + E) list, O(V ) matrix                     O(V + E) list, O(V2) matrix
+ Typical use                        shortest path, bipartite test                   topological sort, SCC, cycle detection
+DFS order for the example: A → B → D (D's neighbour A is visited) → E (from D → E), then back up to A and on to C: A B D E C.
+
+
+3. Strongly Connected Components (SCC)
+• Connected component (undirected graph): a maximum connected subgraph.
+• Strong connectivity applies only to directed graphs. A strongly connected component of a digraph is a
+   maximal set of vertices such that every vertex of the set can be reached from every other vertex of the set
+   (following edge directions).
+Example: in the graph 1→0, 0→2, 2→1, 0→3, 3→4 the SCCs are {0, 1, 2}, {3} and {4}: from 3 you can never get
+back to 0, so 3 is alone.
+3.1 Kosaraju's algorithm (two passes of DFS)
+
+
+
+                                         Downloaded from7KTUNOTES.LIVE
+Clearitt Learning
+
+
+
+     Pass 1 (on G):
+     1. Mark all vertices unvisited and create an empty stack S.
+     2. Do DFS from every unvisited vertex. When a vertex has no unvisited neighbour left (it finishes), push it on
+     S.
+     Pass 2 (on the reversed graph GR):
+     3. Reverse the direction of every edge of G to get GR; mark all vertices unvisited.
+     4. While S is not empty: pop a vertex v. If v is not visited, run DFS from v in GR; all vertices reached form one
+     strongly connected component (print them).
+Why it works: the vertex that finishes last in pass 1 belongs to a “source” component (one that no other
+component points into). In the reversed graph the edges between components point the other way, so the DFS
+from that vertex can reach only its own component. Removing it and repeating peels off the components one by
+one.
+3.2 Worked example
+Find the strongly connected components of the digraph of Fig 10 (edges 1→4, 4→7, 7→1, 9→7, 6→9, 9→3, 3→6,
+8→6, 2→8, 8→5, 5→2), taking neighbours in increasing order.
+
+
+
+
+                             Fig 10: The digraph G and its reverse G^R; dashed ovals mark the three SCCs
+
+Pass 1: DFS on G, pushing vertices as they finish.
+• DFS from 1: 1 → 4 → 7 (7's neighbour 1 is visited). 7 finishes → push 7; then 4 → push 4; then 1 → push 1.
+• Next unvisited vertex 2: 2 → 8. 8's neighbours are 5 and 6. Go to 5 (5's neighbour 2 is visited): push 5.
+• 8 → 6 → 9. 9's neighbours are 3 and 7: go to 3 (3's neighbour 6 is visited): push 3; 7 is visited: push 9, then 6,
+   then 8, then 2.
+ • Stack (bottom to top): 7, 4, 1, 5, 3, 9, 6, 8, 2.
+Pass 2: reverse the edges, then pop from the stack.
+ Pop                Visited already?                            DFS in GR from it                               Component
+ 2             no                       2 → 5 → 8 (8 → 2 visited)                                          {2, 5, 8}
+ 8, 5          yes                      skip
+ 6             no                       6 → 3 → 9 (9 → 6 visited)                                          {6, 3, 9}
+ 9, 3          yes                      skip
+ 1             no                       1 → 7 → 4 (4 → 1 visited)                                          {1, 7, 4}
+ 4, 7          yes                      skip
+
+
+                                          Downloaded from8KTUNOTES.LIVE
+Clearitt Learning
+
+
+Answer: three SCCs, {2, 5, 8}, {6, 3, 9} and {1, 4, 7}.
+Time complexity: pass 1 is a DFS, O(V + E); reversing the graph takes O(V + E); pass 2 is another DFS, O(V + E).
+Total O(V + E). Application: in a social network the members of a strongly connected group usually like common
+pages or games, so SCC algorithms are used to find such groups and recommend pages to them.
+
+4. Topological Sorting
+     Topological sort of a directed acyclic graph (DAG) is a linear ordering of its vertices such that for every edge
+     (u, v), u comes before v. Drawn on a horizontal line, all edges go from left to right. If the graph has a cycle no
+     such ordering exists, so topological sorting is possible only for a DAG.
+
+4.1 Algorithm (remove vertices of in-degree 0)
+The in-degree of a vertex is the number of edges coming into it.
+1. Find a vertex with in-degree 0 (no incoming edge).
+2. Add it to the ordering.
+3. Remove this vertex and all its outgoing edges from the graph (the in-degree of its neighbours drops by 1).
+4. Repeat steps 1 to 3 until the graph is empty. If vertices remain but none has in-degree 0, the graph has a cycle.
+
+
+
+
+                                       Fig 11: Graphs used in the topological sorting examples
+
+Example 1 (Fig 11, left). In-degrees: 1:0, 2:1, 3:1, 4:2, 5:2, 6:2.
+ Step           Remove (in-degree 0)          In-degrees that change                                  Ordering so far
+ 1          1                            2 → 0, 3 → 0                            1
+ 2          2                            4 → 1, 5 → 1                            1, 2
+ 3          3                            4 → 0, 6 → 1                            1, 2, 3
+ 4          4                            5 → 0, 6 → 0                            1, 2, 3, 4
+ 5          5                            —                                       1, 2, 3, 4, 5
+ 6          6                            —                                       1, 2, 3, 4, 5, 6
+Topological order: 1, 2, 3, 4, 5, 6. When two vertices have in-degree 0 together (here 2 and 3 after step 1) either
+may be chosen, so a DAG usually has several valid orderings.
+Example 2: all possible orderings (Fig 11, middle; edges a→b, a→c, c→d, b→e, d→e). Only a has in-degree 0 at
+the start. After removing a, both b and c are free. Choosing b first, then c, d, e gives one ordering; taking c, then b
+or d in either way gives the others. The three valid orderings are:
+                                             a, b, c, d, e   a, c, b, d, e      a, c, d, b, e
+
+     Model Paper Q11(b) (3 marks)
+     Obtain the topological sort order of the given graph G = (V, E).
+Edges read from the figure (Fig 11, right): E→A, E→C, B→C, A→C, A→D, C→D. In-degrees: A:1, B:0, C:3, D:2, E:0.
+ Step           Remove              In-degrees that change                                          Ordering so far
+ 1          B               C: 3 → 2                                     B
+ 2          E               A: 1 → 0, C: 2 → 1                           B, E
+ 3          A               C: 1 → 0, D: 2 → 1                           B, E, A
+
+
+
+                                          Downloaded from9KTUNOTES.LIVE
+Clearitt Learning
+
+
+ Step           Remove            In-degrees that change                             Ordering so far
+ 4          C             D: 1 → 0                              B, E, A, C
+ 5          D             —                                     B, E, A, C, D
+Topological order: B, E, A, C, D. (B and E may be taken in either order and A may also come before B, so E, B, A, C,
+D and E, A, B, C, D are also correct; C and D always come last, in that order.)
+4.2 Complexity, DFS method and applications
+• Finding the in-degree of every vertex means looking at each edge once: O(E). Finding the vertices with no
+  incoming edge: O(V), so step 1 costs O(V + E).
+• The loop removes one vertex per round, at most V rounds, and every edge is removed once in total: O(V + E).
+  Total time = O(V + E).
+• DFS method: run DFS on the graph and list the vertices in the reverse order of their finishing; this also gives a
+  valid topological order in O(V + E).
+• Applications: scheduling jobs from their dependencies, instruction scheduling, deciding the order of
+  compilation tasks in makefiles, data serialization.
+
+5. Divide and Conquer
+Divide and conquer solves a problem in three steps:
+1. Divide the problem into smaller instances of the same problem.
+2. Conquer: solve each sub-problem recursively; if it is small enough, solve it directly (base case).
+3. Combine the solutions of the sub-problems into the solution of the original problem.
+
+5.1 Control abstraction
+A control abstraction is a procedure whose flow of control is clear but whose primary operations are specified by
+other procedures whose precise meaning is left undefined.
+     Model Paper Q11(a) (3 marks)
+     Give the control abstraction of divide and conquer algorithm design strategy.
+
+       Algorithm DAndC(P)
+       {
+           if Small(P) then
+                return S(P)                       // solve directly
+           else
+           {
+                divide P into smaller instances P1, P2, ..., Pk, k >= 1
+                apply DAndC to each of these sub-problems
+                return Combine( DAndC(P1), DAndC(P2), ..., DAndC(Pk) )
+           }
+       }
+• Small(P): tells whether the input is small enough to be solved without dividing. S(P): the direct solution for a
+  small input. Combine: joins the k sub-solutions.
+• Time: let g(n) be the time for a small input and f(n) the time for dividing and combining. Then
+                    T(n) = g(n) if n is small; T(n) = T(n1) + T(n2) + … + T(nk) + f(n) otherwise
+Many algorithms give the form T(n) = a·T(n/b) + f(n) with T(1) a constant, solved by the iteration method or
+Master's theorem (Module 1).
+5.2 Two-way merge sort
+Split the n elements into two halves, sort each half recursively, then merge the two sorted halves into one sorted
+sequence.
+
+
+
+
+                                      Downloaded from10KTUNOTES.LIVE
+Clearitt Learning
+
+
+     Algorithm MergeSort(low, high)
+     {
+         if (low < high) then                  // more than one element
+         {
+             mid = (low + high) / 2
+             MergeSort(low, mid)
+             MergeSort(mid+1, high)
+             Merge(low, mid, high)
+         }
+     }
+     Algorithm Merge(low, mid, high)           // a[] is the array, b[] a temporary array
+     {
+         i = low; x = low; y = mid + 1
+         while (x <= mid and y <= high) do
+         {
+             if (a[x] <= a[y]) then { b[i] = a[x]; x = x + 1 }
+             else                    { b[i] = a[y]; y = y + 1 }
+             i = i + 1
+         }
+         for k = x to mid   do { b[i] = a[k]; i = i + 1 }       // left half remaining
+         for k = y to high do { b[i] = a[k]; i = i + 1 }        // right half remaining
+         for k = low to high do a[k] = b[k]                     // copy back
+     }
+
+  Model Paper Q5 (3 marks)
+  Apply the 2-way Merge Sort algorithm to the array [27, 18, 35, 12, 9, 24, 31, 15]. Show the major division and
+  merging steps. Also write the recurrence relation and time complexity of Merge Sort.
+
+
+
+
+                    Fig 12: Merge sort of [27, 18, 35, 12, 9, 24, 31, 15]: dividing (left) and merging (right)
+
+• Divide: [27 18 35 12 9 24 31 15] → [27 18 35 12] and [9 24 31 15] → [27 18], [35 12], [9 24], [31 15] → single
+  elements.
+• Merge: [27],[18] → [18 27]; [35],[12] → [12 35]; [9],[24] → [9 24]; [31],[15] → [15 31].
+• [18 27] + [12 35] → [12 18 27 35]; [9 24] + [15 31] → [9 15 24 31].
+• Last merge, comparing the front elements: 9 < 12 take 9; 12 ≤ 15 take 12; 15 < 18 take 15; 18 ≤ 24 take 18; 24 <
+  27 take 24; 27 ≤ 31 take 27; 31 < 35 take 31; copy the rest, 35.
+• Sorted array: [9, 12, 15, 18, 24, 27, 31, 35].
+Recurrence: let a be the time to sort one element and c·n the time to merge two halves of total size n:
+                                    T(n) = a if n = 1;     T(n) = 2T(n/2) + c·n if n > 1
+(2T(n/2) is the two recursive calls; c·n is the merge.) Solution by iteration:
+       T(n) = 2T(n/2) + cn = 2[2T(n/4) + c(n/2)] + cn = 22T(n/22) + 2cn = 23T(n/23) + 3cn = … = 2kT(n/2k) + k·cn
+Put n/2k = 1, i.e. k = log2n: T(n) = n·T(1) + cn log2n = an + cn log2n = O(n log n). (Master's theorem: a = 2 = bk = 21,
+p = 0 gives Θ(n log n).)
+The array is always halved and always merged, so the best, average and worst cases are all O(n log n). Extra space
+for b[] is O(n). Merge sort is stable.
+
+
+
+                                       Downloaded from11KTUNOTES.LIVE
+Clearitt Learning
+
+
+5.3 Matrix multiplication and Strassen's algorithm
+Conventional method: C = A × B for n × n matrices uses three nested loops: n3 multiplications, O(n3).
+Divide and conquer version: assume n is a power of 2 (if not, pad A and B with rows and columns of zeros). Split
+each matrix into four n/2 × n/2 blocks:
+                            A=    a          b             B=         e        f               C=       C1       C2
+                                  c          d                        g        h                        C3       C4
+C1 = ae + bg, C2 = af + bh, C3 = ce + dg, C4 = cf + dh. This needs 8 multiplications of n/2 × n/2 matrices and 4
+additions (O(n2)):
+                        T(n) = 8T(n/2) + cn2 → (Master: a = 8 > 22 = 4) → O(nlog28) = O(n3), no gain.
+Strassen's idea: compute the same four blocks with only 7 multiplications, paying with more additions (which cost
+only O(n2)):
+  P1 = a(f − h) P2 = h(a + b) P3 = e(c + d) P4 = d(g − e)
+  P5 = (a + d)(e + h) P6 = (b − d)(g + h) P7 = (a − c)(e + f)
+  C1 = P4 + P5 + P6 − P2 C2 = P1 + P2 C3 = P3 + P4 C4 = P1 − P3 + P5 − P7
+  7 multiplications; 10 additions/subtractions to form the P's and 8 more to form C1…C4.
+
+  Model Paper Q12(b) (3 marks)
+  Apply Strassen's matrix multiplication algorithm to multiply the following matrices. Compare its complexity
+  with the conventional matrix multiplication algorithm.
+The matrices are not visible in the paper image, so here is the full method on the example of your notes; use the
+same steps for the matrices in your paper. A = [6 8; 9 7], B = [2 5; 3 6]. Here n = 2 is a power of 2 and the blocks are
+single numbers: a = 6, b = 8, c = 9, d = 7, e = 2, f = 5, g = 3, h = 6.
+ P1 = a(f − h) = 6(5 − 6) = −6        P2 = h(a + b) = 6(6 + 8) = 84       P3 = e(c + d) = 2(9 + 7) = 32      P4 = d(g − e) = 7(3 − 2) = 7
+ P5 = (a + d)(e + h) = 13 × 8 =                                           P7 = (a − c)(e + f) = (−3)(7) =
+                                      P6 = (b − d)(g + h) = 1 × 9 = 9
+ 104                                                                      −21
+• C = P + P + P − P = 7 + 104 + 9 − 84 = 36
+     1     4        5   6    2
+• C = P + P = −6 + 84 = 78
+     2     1        2
+• C = P + P = 32 + 7 = 39
+     3     3        4
+• C = P − P + P − P = −6 − 32 + 104 + 21 = 87
+     4     1        3   5    7
+A × B = [ 36 78 ; 39 87 ] (check with the usual method: 6·2 + 8·3 = 36, 6·5 + 8·6 = 78, 9·2 + 7·3 = 39, 9·5 + 7·6 =
+                                                    87)
+For a 4 × 4 problem: split into four 2 × 2 blocks a, b, c, d and e, f, g, h; form P1 … P7 with block additions and block
+products, and find each block product again by Strassen's method on 2 × 2 matrices (as above).
+Complexity of Strassen: 7 multiplications of half-size matrices plus O(n2) additions:
+                                        T(n) = b if n < 2;      T(n) = 7T(n/2) + cn2 otherwise
+Master's theorem: a = 7 > 22 = 4, so T(n) = Θ(nlog27) = O(n2.81). By iteration: T(n) = 7kT(n/2k) + cn2[1 + 7/4 + (7/4)2 +
+… + (7/4)k−1] = 7kT(n/2k) + (4/3)cn2[(7/4)k − 1]; with 2k = n (k = log2n) we get 7k = nlog27, so T(n) = b·nlog 7 +
+(4/3)c·nlog 7 − (4/3)c·n2 = O(nlog 7).
+                                            Conventional                  Divide and conquer (8 products)                   Strassen
+ Multiplications of n/2 blocks                     —                                       8                                    7
+                                                                                                    2
+ Recurrence                                        —                                8T(n/2) + cn                          7T(n/2) + cn2
+ Time complexity                                 O(n3)                                  O(n3)                               O(n2.81)
+So Strassen's algorithm is asymptotically faster than the conventional O(n3) method (the gain shows for large n
+because of the extra additions).
+
+
+
+
+                                             Downloaded from12KTUNOTES.LIVE
+Clearitt Learning
+
+
+
+6. Expected Questions
+  How Module 2 is asked (from the model paper): Part A has 2 questions of 3 marks: Q4 (disjoint sets, array
+  representation) and Q5 (merge sort on an array with recurrence). Part B gives two full questions of 9 marks
+  and one is answered: Q11 = control abstraction (3) + topological sort of a graph (3) + DFS vs BFS (3); Q12 =
+  connected components with disjoint sets on a graph (4) + Strassen on given matrices (3) + disjoint set
+  operations and UNION (2). Practise one complete question of each pattern.
+
+Part A (3 marks each)
+1. Explain disjoint sets and show the array representation for {1,2,3} and {4,5,6,7}. (1.1)
+2. Write the Find and Union algorithms for disjoint sets. What is their worst-case time? (1.2)
+3. Apply merge sort to a given array of 8 numbers; write the recurrence and its solution. (5.2)
+4. Explain union by rank and path compression with a figure. (1.3)
+5. Show the BFS and DFS traversal of a given graph. Give the time complexity with an adjacency list. (2.2, 2.3)
+6. Define a strongly connected component and give the steps of Kosaraju's algorithm. (Section 3)
+7. Give the topological ordering of a given DAG using in-degrees. (Section 4)
+8. Multiply two 2 × 2 matrices using Strassen's method. (5.3)
+Part B
+1. (a) Control abstraction of divide and conquer. (b) Topological order of a given graph. (c) Difference between
+    DFS and BFS with an example. (5.1, 4.1, 2.3)
+ 2. (a) Connected components using disjoint-set operations, worked on a given graph. (b) Strassen's
+    multiplication of given matrices and its complexity versus the conventional method. (c) Disjoint-set operations
+    and UNION. (1.4, 5.3, 1.2)
+ 3. (a) State and explain the weighted rule and the collapsing rule; how do they improve the efficiency of
+    disjoint-set operations? (b) Find the strongly connected components of a given digraph, showing the stack.
+    (1.3, 3.2)
+Previous university questions listed in your notes, and where they are answered: Implement UNION using
+linked-list representation and show the UNION operation (1.2); explain union and find, and the complexity (1.2,
+1.3); define MAKE_SET, UNION and FIND_SET with an example (1.2); connected components of an undirected
+graph using disjoint sets (1.4); state the weighted and collapsing rules and how they improve efficiency, and
+discuss the two heuristics (1.3).
+
+
+
+
+                                    Downloaded from13KTUNOTES.LIVE
+Clearitt Learning
+
+
+
+                                                 Module 3
+1. Greedy Strategy
+A greedy algorithm builds the answer step by step. At every step it picks the choice that looks best right now (the
+locally best choice) and never changes it later. It works when such local choices add up to a globally best answer
+(an optimal solution).
+• Feasible solution: a solution that satisfies the constraints of the problem.
+• Optimal solution: a feasible solution that gives the best (maximum or minimum) value of the objective
+   function.
+1.1 Control abstraction
+     Algorithm Greedy(a, n)         // a[1..n] contains the n inputs
+     {
+         solution = Φ                // empty set
+         for i = 1 to n do
+         {
+             x = Select(a)           // pick the best remaining input
+             if Feasible(solution, x) then
+                 solution = Union(solution, x)    // keep it
+         }
+         return solution
+     }
+Select chooses an input from a[] and removes it; Feasible checks that adding x keeps the solution valid; Union
+adds x to the solution. Only the way Select is defined changes from problem to problem (largest profit per kg,
+smallest edge cost, and so on).
+1.2 Fractional knapsack problem
+  Problem: there are n objects with profits p1…pn and weights w1…wn, and a knapsack of capacity m. An object
+  may be taken in part: a fraction xi (0 ≤ xi ≤ 1). Choose the fractions to
+  maximize Σ pixi subject to Σ wixi ≤ m, 0 ≤ xi ≤ 1, 1 ≤ i ≤ n
+  A solution satisfying the two constraints is feasible; a feasible solution with maximum Σ pixi is optimal.
+Greedy rule: the best object is the one with the largest profit per unit weight, pi/wi. Sort the objects so that pi/wi
+≥ pi+1/wi+1, take whole objects in that order while they fit, then take the fraction of the next object that fills the
+knapsack exactly.
+  Model Paper Q13(a) (3 marks)
+  Formally state the fractional knapsack problem. Give an algorithm for computing an optimal solution to this
+  problem using greedy strategy. What is its time complexity? Justify your answer.
+Answer. Statement: as in the box above. Algorithm (objects already sorted by p/w, largest first):
+     Algorithm GreedyKnapsack(m, n)     // m = capacity, x[1..n] = solution vector
+     {
+         for i = 1 to n do x[i] = 0.0
+         U = m                          // remaining capacity
+         for i = 1 to n do
+         {
+             if w[i] > U then break     // object i does not fit completely
+             x[i] = 1.0                 // take it whole
+             U = U - w[i]
+         }
+         if i <= n then x[i] = U / w[i] // take the fitting fraction of object i
+     }
+• Time complexity: the loop runs at most n times and does O(1) work per round, so the algorithm itself is O(n).
+   Sorting the objects by p/w takes O(n log n), which dominates, so the complete method takes O(n log n) time.
+
+
+
+
+                                    Downloaded from1KTUNOTES.LIVE
+Clearitt Learning
+
+
+• Why the greedy answer is optimal (justification): suppose an optimal solution leaves part of an object i (larger
+    p/w) unused while it carries part of an object j (smaller p/w). Replace a small weight Δ of j by Δ of i: the weight
+    is unchanged and the profit changes by Δ(pi/wi − pj/wj) ≥ 0. Repeating this exchange turns any optimal solution
+    into the greedy one without losing profit, so the greedy solution is optimal. (This works only because fractions
+    are allowed; for the 0/1 knapsack greedy can fail.)
+Example 1. n = 4, m = 60, P = (280, 100, 120, 120), W = (40, 10, 20, 24). Ratios p/w = 7, 10, 6, 5. Sorted order: item
+2, item 1, item 3, item 4.
+   Item i           pi             wi        pi/wi             xi                        Remaining U = U − wi
+      2             100         10            10               1                              60 − 10 = 50
+      1             280         40            7                1                              50 − 40 = 10
+      3             120         20            6           10/20 = 1/2                          10 − 10 = 0
+      4             120         24            5                0                                     0
+Solution vector (x1, x2, x3, x4) = (1, 1, ½, 0). Total profit = 280×1 + 100×1 + 120×½ = 440.
+Example 2. n = 7, m = 15, P = (10, 5, 15, 7, 6, 18, 3), W = (2, 3, 5, 7, 1, 4, 1). Ratios = 5, 1.67, 3, 1, 6, 4.5, 3. Sorted
+order: 5, 1, 6, 3, 7, 2, 4.
+                          Item i        pi           wi         pi/wi            xi           U after
+                            5           6            1              6            1              14
+                            1           10           2              5            1              12
+                            6           18           4              4.5          1               8
+                            3           15           5              3            1               3
+                            7           3            1              3            1               2
+                            2           5            3          1.67            2/3              0
+                            4           7            7              1            0               0
+x = (1, 2/3, 1, 0, 1, 1, 1). Profit = 6 + 10 + 18 + 15 + 3 + 5×(2/3) = 52 + 3.33 = 55.33. (Items 3 and 7 have the same
+ratio 3; either may be taken first.)
+
+2. Minimum Cost Spanning Tree
+  A spanning tree of a connected undirected graph G = (V, E) is a subgraph that is a tree and contains all the
+  vertices of G with the minimum possible number of edges.
+  A minimum cost (minimum) spanning tree, MST is the spanning tree whose total edge weight is the smallest
+  among all spanning trees of the graph.
+• A connected graph can have more than one spanning tree; all of them have the same vertices and the same
+   number of edges, n − 1 for n vertices.
+ • A spanning tree has no cycle. It is minimally connected (removing any edge disconnects it) and maximally
+   acyclic (adding any edge creates a cycle).
+                                          n−2
+ • A complete graph on n vertices has n       spanning trees; for example K6 has 64 = 1296. (For other graphs: form
+   the adjacency matrix, put each vertex's degree on the diagonal, change every other 1 to −1; the number of
+   spanning trees is any cofactor of this matrix.)
+ • Applications: civil network planning (roads, cables, pipelines), computer-network routing protocols, cluster
+   analysis, handwriting recognition, image segmentation.
+Two greedy algorithms build an MST: Prim's and Kruskal's.
+2.1 Prim's algorithm
+• Builds the tree edge by edge, always staying connected: start with the minimum cost edge, then repeatedly
+  add the cheapest edge that joins a vertex inside the tree to a vertex outside it.
+• Greedy choice: the cheapest edge leaving the current tree. Stop when n − 1 edges are chosen.
+
+
+
+
+                                        Downloaded from2KTUNOTES.LIVE
+Clearitt Learning
+
+
+     Algorithm Prims(E, cost, n, t)       // cost[1:n,1:n] cost matrix, t[1:n-1,1:2] result
+     {
+         let (k, l) be an edge of minimum cost in E
+         mincost = cost[k,l]; t[1,1] = k; t[1,2] = l
+         for i = 1 to n do                          // near[i] = tree vertex nearest to i
+             if cost[i,l] < cost[i,k] then near[i] = l else near[i] = k
+         near[k] = near[l] = 0                      // 0 means "already in the tree"
+         for i = 2 to n-1 do
+         {
+             let j be an index with near[j] != 0 and cost[j, near[j]] minimum
+             t[i,1] = j; t[i,2] = near[j]
+             mincost = mincost + cost[j, near[j]]
+             near[j] = 0
+             for k = 1 to n do                      // update the nearest tree vertex
+                 if near[k] != 0 and cost[k, near[k]] > cost[k, j] then near[k] = j
+         }
+         return mincost
+     }
+Complexity: finding the first edge takes O(E); the first for loop takes O(n); the main loop runs n − 2 times and each
+round has one O(n) search and one O(n) update loop, so the inner work is O(n2). Prim's algorithm takes O(n2)
+with the cost matrix (O(E log V) if a heap and adjacency lists are used).
+
+
+
+
+                              Fig 1: Prim's example: graph and its minimum spanning tree (cost 22)
+
+Example (Fig 1). Start with the cheapest edge (c, f) = 1.
+ Step        Edge added       Cost              Tree vertices                           Why this edge
+ 1          (c, f)        1           c, f                      minimum cost edge of the graph
+ 2          (c, d)        2           c, d, f                   cheapest edge leaving the tree (tie with (f, g) = 2)
+ 3          (f, g)        2           c, d, f, g                cheapest edge leaving the tree
+ 4          (e, f)        5           c, d, e, f, g             candidates: e-f 5, e-g 6, d-e 7
+ 5          (a, c)        8           a, c, d, e, f, g          candidates: a-c 8, b-d 8, b-c 9, b-e 10
+ 6          (a, b)        4           all 7                     b is now reached cheapest through a
+MST: 7 vertices, 6 edges, cost 1 + 2 + 2 + 5 + 8 + 4 = 22. (Choosing (b, d) = 8 instead of (a, c) at step 5 gives another
+MST of the same cost 22.)
+2.2 Kruskal's algorithm
+• Builds the tree edge by edge by looking at all edges in increasing order of cost.
+• If the selected edge would form a cycle with the edges already chosen, it is discarded; otherwise it is added.
+  The partial result may be a forest that joins up at the end.
+• Stop when n − 1 edges have been chosen. A cycle test is done with disjoint sets (Module 2): the edge (u, v)
+  forms a cycle exactly when Find(u) = Find(v).
+
+
+
+
+                                        Downloaded from3KTUNOTES.LIVE
+Clearitt Learning
+
+
+     Algorithm Kruskals(E, cost, n, t)
+     {
+         construct a min-heap of the edge costs using Heapify()
+         for i = 1 to n do parent[i] = -1           // n separate sets
+         i = 1; mincost = 0
+         while (i < n) and (heap not empty) do
+         {
+             delete a minimum cost edge (u, v) from the heap and re-heapify using Adjust()
+             j = Find(u); k = Find(v)
+             if j != k then                          // different sets: no cycle
+             {
+                 t[i,1] = u; t[i,2] = v
+                 mincost = mincost + cost[u,v]
+                 Union(j, k)
+                 i = i + 1
+             }
+         }
+         if i != n then write("No spanning tree")    // graph not connected
+         else return mincost
+     }
+
+  Model Paper Q14(b) (5 marks)
+  Write Kruskal's algorithm to find the minimum cost spanning tree of a given weighted connected graph. What
+  is the time complexity of the algorithm? Justify your answer.
+Answer: the algorithm above (add one line: “sort the edges by cost, take them in that order, add an edge only if its
+ends are in different sets”). Time complexity:
+• Building the heap of E edges takes O(E). Each “delete minimum and re-heapify” takes O(log E).
+• The while loop may examine all E edges, so it costs O(E log E) (the Find and Union operations are almost
+  constant time with union by rank and path compression).
+                                                2
+• A graph has at most V(V − 1)/2 edges, so E ≤ V and log E ≤ 2 log V = O(log V).
+• Therefore the overall time complexity is O(E log V) (equivalently O(E log E)).
+
+
+
+
+                             Fig 2: Kruskal's example: graph and its minimum spanning tree (cost 39)
+
+Example (Fig 2). Edges in increasing order of cost:
+   Edge         (0,3)   (2,4)       (3,5)     (0,1)      (1,4)     (1,2)      (4,5)     (1,3)      (4,6)   (5,6)   (3,4)
+   Cost             5    5           6          7         7          8          8         9            9    11      15
+  Action        add     add         add        add       add       cycle      cycle     cycle      add     cycle   cycle
+MST edges (0,3), (2,4), (3,5), (0,1), (1,4), (4,6); 7 vertices and 6 edges; cost 5 + 5 + 6 + 7 + 7 + 9 = 39. (Why a
+discarded edge makes a cycle: (1,2) would close the cycle 1-4-2; (4,5) closes 4-1-0-3-5; (1,3) closes 1-0-3.)
+Second example: edges 1-6 (10), 3-4 (12), 2-7 (14), 2-3 (16), 4-7 (18, cycle), 4-5 (22), 5-7 (24, cycle), 5-6 (25), 1-2
+(28, cycle): MST = {1-6, 3-4, 2-7, 2-3, 4-5, 5-6}, cost 99.
+
+
+
+
+                                          Downloaded from4KTUNOTES.LIVE
+Clearitt Learning
+
+
+2.3 Prim versus Kruskal, and short results
+                                            Prim                                            Kruskal
+ Growth             one tree grows from a start edge                a forest of trees that finally join
+ Choice             cheapest edge leaving the tree                  cheapest remaining edge that makes no cycle
+ Needs              cost matrix (near[] array)                      sorted edges + union-find
+                       2
+ Time               O(n ) matrix; O(E log V) with a heap            O(E log V)
+ Good for           dense graphs                                    sparse graphs
+• If every edge weight is increased by the same value, the MST does not change: Kruskal sorts the edges first,
+  and adding the same number to all weights does not change their order. (The shortest path can change: if
+  s-a-b-c-d-t has edges 1, 2, 3, 4, 5 (cost 15) and s-e-t has edges 12 and 13 (cost 25), the path via a…d is shorter;
+  adding 10 to every edge gives 65 against 45, so the other path wins.)
+• MST with a given vertex as a leaf: for the complete graph on {0,…,4} with the weight matrix of Module 2, the
+  ordinary MST costs 7 (vertex 0 has two tree edges). If vertex 0 must be a leaf, use only its cheapest edge (0,1) =
+  1 and build the rest from the other vertices (1-3 = 4, 3-4 = 2, 2-4 = 3): cost 10.
+• Complete graph on v …v with edge weight 2|i − j|: MST joins consecutive vertices, cost 2(n − 1).
+                        1 n
+
+3. Shortest Path: Dijkstra's Algorithm
+The weight of a path is the sum of the weights of its edges; the shortest path from u to v is the path of minimum
+weight. Three problems:
+• Single-source shortest paths: from one source vertex to all other vertices (Dijkstra, Bellman-Ford).
+• Single-destination shortest paths: from all vertices to one destination vertex.
+• All-pairs shortest paths: between every pair of vertices (Floyd-Warshall, Section 5).
+
+3.1 Dijkstra's algorithm
+Dijkstra's algorithm solves the single-source problem for a weighted graph whose edge weights are non-negative.
+It keeps for every vertex a distance estimate (initially ∞, and 0 for the source). It repeatedly picks the unvisited
+vertex with the smallest distance, makes it final, and relaxes (improves) the distances of its neighbours.
+     Algorithm Dijkstra(G, W, S)
+     1. for each vertex v in G do
+            distance[v] = infinity; previous[v] = Null
+     2. distance[S] = 0
+     3. Q = set of all vertices of G
+     4. while Q is not empty do
+            u = vertex in Q with minimum distance
+            remove u from Q
+            for each neighbour v of u that is still in Q do
+                alt = distance[u] + W(u, v)
+                if alt < distance[v] then
+                    distance[v] = alt; previous[v] = u
+     5. return distance[], previous[]
+Complexity: it depends on how Q is stored. With an array or linked list, extract-minimum is a linear search over
+the V vertices, done V times: O(V2). With an adjacency list and a binary heap it reduces to O(E log V). The shortest
+path to a vertex is read backwards with the previous[] array.
+  Model Paper Q3 (3 marks)
+  For the given graph find the shortest path from the source 5 to all other nodes.
+
+
+
+
+                                       Downloaded from5KTUNOTES.LIVE
+Clearitt Learning
+
+
+
+
+                  Fig 3: Graph of Q3: edges 2→1 (3), 1→3 (6), 1→4 (3), 4→2 (1), 4→3 (1), 3→4 (2), 5→2 (4), 5→4 (2)
+
+   Vertex made final         d[1]         d[2]     d[3]       d[4]      d[5]                         Update done
+ start                        ∞           ∞            ∞       ∞         0                                   —
+ 5 (distance 0)               ∞            4           ∞       2         0                          5→2: 4; 5→4: 2
+ 4 (distance 2)               ∞            3           3       2         0                   4→2: 2+1 = 3 < 4; 4→3: 2+1 = 3
+ 2 (distance 3)                6           3           3       2         0                            2→1: 3+3 = 6
+ 3 (distance 3)                6           3           3       2         0                       3→4: 4 is already final
+ 1 (distance 6)                6           3           3       2         0                    1→3: 12, no gain; 1→4 final
+                             Destination                        Shortest path                       Distance
+                        4                                             5→4                               2
+                        2                                           5→4→2                               3
+                        3                                           5→4→3                               3
+                        1                                      5→4→2→1                                  6
+(The direct edge 5 → 2 costs 4, but going through 4 costs only 3, so the path to 2 goes through 4.)
+Second example (graph of your notes, source S):
+
+
+
+
+                                                 Fig 4: Dijkstra's example graph, source S
+
+The vertices become final in the order S, B, A, C, E, D, G, T, F (distances 0, 3, 4, 5, 6, 7, 8, 10, 12). For example D
+first gets 7 directly from S, and E gets 6 through C.
+            Vertex                  A              B            C              D         E             F             G            T
+ Shortest distance from S           4              3            5              7         6             12            8           10
+ Previous node                      S              S            A              S         C             D             E            E
+ Path                               S-A           S-B         S-A-C          S-D      S-A-C-E        S-D-F       S-A-C-E-G    S-A-C-E-T
+Negative edge weights are not allowed in Dijkstra's algorithm (a vertex already made final could later get a shorter path); the
+Bellman-Ford algorithm handles them.
+
+
+
+
+                                               Downloaded from6KTUNOTES.LIVE
+Clearitt Learning
+
+
+
+4. Dynamic Programming
+Dynamic programming (DP) is an optimisation over plain recursion. When a recursive solution calls itself again
+and again on the same smaller inputs, DP stores the answer of each sub-problem in a table the first time it is
+solved and simply looks it up afterwards, so nothing is computed twice.
+ Property                                                                      Meaning
+                                     the same sub-problems are needed again and again; their answers are stored in a table
+ Overlapping sub-problems
+                                     and combined
+ Optimal substructure                the optimal solution of the problem is built from optimal solutions of its sub-problems
+
+  Principle of optimality: an optimal sequence of decisions has the property that, whatever the initial state and
+  first decision are, the remaining decisions must form an optimal sequence of decisions for the state that
+  results from the first decision.
+  Example: the shortest path problem satisfies it. If a, x1, …, xn, b is a shortest path from a to b, then the part
+  from xi to xj is itself a shortest path from xi to xj.
+
+Control abstraction: steps in dynamic programming
+ 1. Characterise the structure of an optimal solution (what are the sub-problems?).
+ 2. Define recursively the value of an optimal solution (the recurrence).
+ 3. Compute the values bottom-up, from the smallest sub-problems upwards, filling a table.
+ 4. Construct the optimal solution itself from the table (by remembering which choice gave each entry).
+                               Divide and conquer                        Greedy                      Dynamic programming
+ Sub-problems           independent                         one choice, never revised           overlap, answers stored
+                                                            may be optimal only for some        always optimal when the
+ Result                 solves directly
+                                                            problems                            principle of optimality holds
+ Examples here          merge sort, Strassen                knapsack, MST, Dijkstra             matrix chain, Floyd-Warshall
+
+4.1 Matrix chain multiplication
+Multiplying a p × q matrix by a q × r matrix takes p·q·r scalar multiplications. Matrix multiplication is associative,
+so a chain A1A2…An can be bracketed in many ways, and the cost depends greatly on the bracketing. Example: A1
+= 10×100, A2 = 100×5, A3 = 5×50:
+• (A A )A : 10·100·5 + 10·5·50 = 5000 + 2500 = 7500
+      1 2    3
+• A (A A ): 100·5·50 + 10·100·50 = 25000 + 50000 = 75000, ten times more.
+     1    2 3
+  Matrix-chain problem: given a chain A1, A2, …, An where Ai has dimension pi−1 × pi (so the dimensions are
+  given as p0, p1, …, pn), fully bracket the product so that the number of scalar multiplications is minimum. We
+  do not multiply the matrices; we only find the best order.
+Recurrence. Let m[i, j] be the minimum number of scalar multiplications needed for Ai…Aj. The last multiplication
+splits the chain at some k (i ≤ k < j) into Ai…Ak and Ak+1…Aj:
+                    m[i, i] = 0;   m[i, j] = min over i ≤ k < j of { m[i, k] + m[k+1, j] + pi−1·pk·pj } for i < j
+s[i, j] stores the k that gave the minimum. The table is filled diagonal by diagonal (chains of length 2, then 3, …, n).
+
+
+
+
+                                          Downloaded from7KTUNOTES.LIVE
+Clearitt Learning
+
+
+      Algorithm MatrixChainOrder(p, n)
+      {
+          for i = 1 to n do m[i,i] = 0
+          for L = 2 to n do                        // L = length of the chain
+              for i = 1 to n-L+1 do
+              {
+                  j = i + L - 1;    m[i,j] = infinity
+                  for k = i to j-1 do
+                  {
+                      q = m[i,k] + m[k+1,j] + p[i-1]*p[k]*p[j]
+                      if q < m[i,j] then { m[i,j] = q; s[i,j] = k }
+                  }
+              }
+          return m, s
+      }
+      Algorithm Print_Optimal_Parens(s, i, j)      // initial call: Print_Optimal_Parens(s, 1, n)
+      {
+          if i == j then print "A" i
+          else { print "("; Print_Optimal_Parens(s, i, s[i,j]);
+                 Print_Optimal_Parens(s, s[i,j]+1, j); print ")" }
+      }
+Analysis: the table has n(n − 1)/2 entries m[i, j] and each takes at most n steps (the choices of k), so the time is
+O(n·n(n − 1)/2) = O(n3); the space for m and s is O(n2).
+Example (your notes): A1 = 5×4, A2 = 4×6, A3 = 6×2, A4 = 2×7, so p = (5, 4, 6, 2, 7).
+Length 2: m[1,2] = 5·4·6 = 120; m[2,3] = 4·6·2 = 48; m[3,4] = 6·2·7 = 84. Length 3: m[1,3] = min(k=1: 0 + 48 + 5·4·2
+= 88; k=2: 120 + 0 + 5·6·2 = 180) = 88; m[2,4] = min(k=2: 0 + 84 + 4·6·7 = 252; k=3: 48 + 0 + 4·2·7 = 104) = 104.
+Length 4: m[1,4] = min(k=1: 0 + 104 + 5·4·7 = 244; k=2: 120 + 84 + 5·6·7 = 414; k=3: 88 + 0 + 5·2·7 = 158) = 158.
+  m         1        2          3         4                         s       2           3    4
+  1         0       120        88        158                        1       1           1    3
+  2                  0         48        104                        2                   2    3
+  3                             0         84                        3                        3
+  4                                       0
+Minimum number of scalar multiplications = 158. From s[1,4] = 3 the chain splits as (A1A2A3)(A4); s[1,3] = 1 gives
+A1(A2A3). Optimal order: ((A1(A2A3))A4).
+  Model Paper Q13(b) (6 marks)
+  Find an optimal parenthesization of a matrix-chain product whose sequence of dimensions is 4×10, 10×3,
+  3×12, 12×20, 20×7 using dynamic programming.
+The matrices are A1 = 4×10, A2 = 10×3, A3 = 3×12, A4 = 12×20, A5 = 20×7, so p = (4, 10, 3, 12, 20, 7) and n = 5. Fill
+m[i, j] by chain length using the recurrence.
+Length 2 (single product): m[1,2] = 4·10·3 = 120; m[2,3] = 10·3·12 = 360; m[3,4] = 3·12·20 = 720; m[4,5] = 12·20·7 =
+1680.
+Length 3:
+    m[1,3] = min( k = 1: 0 + 360 + 4·10·12 = 840; k = 2: 120 + 0 + 4·3·12 = 264 ) = 264, s[1,3] = 2
+    m[2,4] = min( k = 2: 0 + 720 + 10·3·20 = 1320; k = 3: 360 + 0 + 10·12·20 = 2760 ) = 1320, s[2,4] = 2
+    m[3,5] = min( k = 3: 0 + 1680 + 3·12·7 = 1932; k = 4: 720 + 0 + 3·20·7 = 1140 ) = 1140, s[3,5] = 4
+Length 4:
+    m[1,4] = min( k = 1: 0 + 1320 + 4·10·20 = 2120; k = 2: 120 + 720 + 4·3·20 = 1080; k = 3: 264 + 0 + 4·12·20 =
+    1224 ) = 1080, s[1,4] = 2
+    m[2,5] = min( k = 2: 0 + 1140 + 10·3·7 = 1350; k = 3: 360 + 1680 + 10·12·7 = 2880; k = 4: 1320 + 0 + 10·20·7 =
+    2720 ) = 1350, s[2,5] = 2
+Length 5:
+      m[1,5] = min( k = 1: 0 + 1350 + 4·10·7 = 1630; k = 2: 120 + 1140 + 4·3·7 = 1344; k = 3: 264 + 1680 + 4·12·7 =
+      2280; k = 4: 1080 + 0 + 4·20·7 = 1640 ) = 1344, s[1,5] = 2
+
+
+                                     Downloaded from8KTUNOTES.LIVE
+Clearitt Learning
+
+
+
+  m          1           2                3           4         5               s       2         3        4         5
+  1          0          120           264         1080         1344             1       1         2        2         2
+  2                      0            360         1320         1350             2                 2        2         2
+  3                                       0       720          1140             3                          3         4
+  4                                                   0        1680             4                                    4
+  5                                                             0
+
+Constructing the order: s[1,5] = 2 splits the chain into (A1A2) and (A3A4A5); s[3,5] = 4 splits the second part into
+(A3A4) and A5.
+           Optimal parenthesization: (A1 A2) ((A3 A4) A5) with minimum cost 1344 scalar multiplications
+(Check: A1A2 = 4×3 costs 120; A3A4 = 3×20 costs 720; (A3A4)A5 = 3×7 costs 3·20·7 = 420; the final 4×3 by 3×7 costs 84. Total 120 + 720
++ 420 + 84 = 1344.)
+
+
+5. All Pairs Shortest Path: Floyd-Warshall Algorithm
+• Finds the shortest distance between every pair of vertices in a weighted directed graph. Negative edge
+   weights are allowed (but no negative cycle).
+• The result is a matrix D in which D[i][j] is the shortest distance from vertex i to vertex j.
+                                           k
+• Idea (dynamic programming): let D [i][j] be the shortest distance from i to j that uses only the vertices 1, …, k
+   as intermediate vertices. Either the best path avoids k, or it goes i → k → j:
+D [i, j] = min { Dk−1[i, j], Dk−1[i, k] + Dk−1[k, j] }, with D0 = the cost (adjacency) matrix, ∞ where there is no edge,
+ k
+
+                                                       0 on the diagonal
+       Algorithm FloydWarshall(cost[][], n)
+       {
+           for i = 1 to n do
+               for j = 1 to n do
+                    D[i,j] = cost[i,j]
+           for k = 1 to n do
+               for i = 1 to n do
+                    for j = 1 to n do
+                         D[i,j] = min( D[i,j],                D[i,k] + D[k,j] )
+           return D
+       }
+Time complexity: O(n ) (three nested loops of n steps); space O(n2). Hand method for Dk: copy the k-th row, the
+                       3
+
+k-th column and the diagonal of Dk−1 unchanged; every other entry (i, j) becomes min{Dk−1[i,j], Dk−1[i,k] +
+Dk−1[k,j]}.
+Example from your notes (4 vertices, one negative edge)
+
+
+
+
+                                  Fig 5: Graph: 1→2 (9), 2→1 (6), 1→3 (−4), 3→2 (5), 2→4 (2), 4→3 (1)
+
+  D0        1       2         3       4          D1       1         2   3       4           D2        1      2       3       4
+   1        0       9        −4       ∞          1        0         9   −4      ∞           1         0      9      −4      11
+   2        6       0        ∞        2          2        6         0   2       2           2         6      0       2       2
+   3       ∞        5         0       ∞          3        ∞         5   0       ∞           3         11     5       0       7
+   4       ∞        ∞         1       0          4        ∞      ∞      1       0           4         ∞     ∞        1       0
+
+
+
+                                              Downloaded from9KTUNOTES.LIVE
+Clearitt Learning
+
+
+
+  D3           1        2        3       4      D4       1        2       3       4
+   1           0        1        −4      3      1        0        1       −4      3
+   2           6        0        2       2      2        6        0       2       2
+   3           11       5        0       7      3        11       5       0       7
+   4           12       6        1       0      4        12       6       1       0
+
+Changed entries are in bold. Sample steps: D1(2,3) = min{∞, D0(2,1) + D0(1,3)} = min{∞, 6 + (−4)} = 2; D2(1,4) =
+min{∞, 9 + 2} = 11; D3(1,2) = min{9, −4 + 5} = 1; D3(4,1) = min{∞, 1 + 11} = 12. D4 = D3 (nothing improves).
+Result (shortest distances): D4 = [0 1 −4 3; 6 0 2 2; 11 5 0 7; 12 6 1 0].
+  Model Paper Q14(a) (4 marks)
+  Using Floyd-Warshall algorithm, find the shortest path distance between every pair of vertices.
+Edges read from the figure: 1→2 (3), 2→1 (2), 1→3 (6), 1→4 (3), 2→4 (1), 3→4 (1), 4→3 (2), 4→5 (4), 5→4 (2),
+5→2 (4). (If an edge in your paper differs, only the matrix D0 changes; the method is the same.)
+
+
+
+
+                                                         Fig 6: Graph of Q14(a)
+
+  D0       1        2       3        4   5     D1    1        2       3       4   5   D2   1    2    3     4     5
+  1        0        3       6        3   ∞      1    0        3       6       3   ∞   1    0    3    6     3    ∞
+  2        2        0       ∞        1   ∞      2    2        0       8       1   ∞   2    2    0    8     1    ∞
+  3        ∞        ∞       0        1   ∞      3    ∞        ∞       0       1   ∞   3    ∞    ∞    0     1    ∞
+  4        ∞        ∞       2        0   4      4    ∞        ∞       2       0   4   4    ∞    ∞    2     0     4
+  5        ∞        4       ∞        2   0      5    ∞        4       ∞       2   0   5    6    4   12     2     0
+
+  D3       1        2       3        4   5     D4    1        2       3       4   5   D5   1    2    3     4     5
+  1        0        3       6        3   ∞      1    0        3       5       3   7   1    0    3    5     3     7
+  2        2        0       8        1   ∞      2    2        0       3       1   5   2    2    0    3     1     5
+  3        ∞        ∞       0        1   ∞      3    ∞        ∞       0       1   5   3    11   9    0     1     5
+  4        ∞        ∞       2        0   4      4    ∞        ∞       2       0   4   4    10   8    2     0     4
+  5        6        4       12       2   0      5    6        4       4       2   0   5    6    4    4     2     0
+
+Working of each step (only the changed entries):
+       1
+• D (through 1): D(2,3) = min{∞, D(2,1) + D(1,3)} = 2 + 6 = 8.
+       2
+• D (through 2): D(5,1) = min{∞, D(5,2) + D(2,1)} = 4 + 2 = 6; D(5,3) = 4 + 8 = 12.
+       3
+• D (through 3): nothing improves (3 has only the edge 3→4).
+       4
+• D (through 4): D(1,5) = 3 + 4 = 7; D(1,3) = min{6, 3 + 2} = 5; D(2,3) = min{8, 1 + 2} = 3; D(2,5) = 1 + 4 = 5; D(3,5) =
+  1 + 4 = 5; D(5,3) = min{12, 2 + 2} = 4.
+    5
+• D (through 5): D(3,1) = D(3,5) + D(5,1) = 5 + 6 = 11; D(3,2) = 5 + 4 = 9; D(4,1) = 4 + 6 = 10; D(4,2) = 4 + 4 = 8.
+
+
+
+
+                                             Downloaded from10KTUNOTES.LIVE
+Clearitt Learning
+
+
+Shortest path distances (D5): rows are the source vertex, columns the destination.
+                                   D5         1         2          3         4          5
+                                    1         0         3          5         3          7
+                                    2         2         0          3         1          5
+                                    3        11         9          0         1          5
+                                    4        10         8          2         0          4
+                                    5         6         4          4         2          0
+
+6. Backtracking
+Backtracking solves problems in which the answer is a tuple (x1, x2, …, xn) of choices. It builds the tuple one
+position at a time, and as soon as a partial tuple cannot lead to an answer it abandons that path and goes back
+(backtracks) to the previous position to try another value. It is a depth-first search of the solution space with
+pruning.
+ Term                                                                   Meaning
+                         tree organisation of the solution space; each node is a problem state, each path from the root is
+ State space tree
+                         a (partial) tuple
+                         rules that restrict each xi to a set Si (for n-queens Si = {1, …, n}); they define the whole solution
+ Explicit constraints
+                         space
+ Implicit constraints    rules saying how the xi must relate to one another; they decide which tuples are answers
+ Solution states         nodes whose path from the root is a tuple of the solution space (all leaves for permutation trees)
+ Answer states           solution states whose tuple satisfies all the implicit constraints
+                         a test that kills a node (and its whole subtree) as soon as the partial tuple can never become an
+ Bounding function Bk
+                         answer
+ Live / E-node / dead    live: generated but its children not all generated; E-node: the node being expanded now; dead:
+ node                    all children done or killed
+Backtracking = depth-first generation of problem states with bounding functions. (Breadth-first generation with
+bounding functions is called branch and bound, Module 4.)
+6.1 Control abstraction
+Generating function T(x1, …, xk−1) gives all possible values of xk; the bounding function Bk(x1, …, xk) is false for a
+path that cannot reach an answer node.
+     Algorithm Backtrack(k)                  // x[1..k-1] already chosen; initial call Backtrack(1)
+     {
+         for each x[k] in T(x[1], ..., x[k-1]) do
+         {
+             if B_k(x[1], ..., x[k]) != false then
+             {
+                 if (x[1..k] is a path to an answer node) then
+                     write(x[1..k])
+                 if (k < n) then
+                     Backtrack(k + 1)
+             }
+         }
+     }
+
+6.2 N-Queens problem
+Place n queens on an n × n chessboard so that no two queens are in the same row, the same column or the same
+diagonal (no two attack each other).
+• Put queen k in row k; then the solution is a tuple (x , …, x ) where x is the column of the queen in row k. Rows
+                                                            1     n           k
+  are automatically different.
+                                                           n
+• Explicit constraint: S = {1, 2, …, n}, so the space has n tuples.
+                        i
+• Implicit constraints: no two x are equal (different columns, which cuts the space to n! tuples) and no two
+                                  i
+  queens on a diagonal.
+
+
+                                        Downloaded from11KTUNOTES.LIVE
+Clearitt Learning
+
+
+• Diagonal test: queens at (i, j) and (k, l) are on the same diagonal if i − j = k − l (positive diagonal) or i + j = k + l
+   (negative diagonal). Both mean |i − k| = |j − l|: the column difference equals the row difference.
+     Algorithm Place(k, i)       // can a queen go in row k, column i ?   Already placed: (j, x[j]), j < k
+     {
+         for j = 1 to k-1 do
+             if ( x[j] == i ) or ( Abs(x[j] - i) == Abs(j - k) ) then
+                 return false             // same column or same diagonal
+         return true
+     }
+     Algorithm NQueens(k, n)
+     {
+         for i = 1 to n do
+         {
+             if Place(k, i) then
+             {
+                 x[k] = i
+                 if (k == n) then write(x[1..n])      // all n queens placed: a solution
+                 else NQueens(k+1, n)                 // go to the next row
+             }
+         }
+     }
+The call NQueens(1, n) prints every solution. In the worst case the algorithm examines about n! partial
+placements, but the bounding function Place prunes most of them.
+  Model Paper Q6 (3 marks)
+  How can the 4-queens problem be solved using backtracking?
+Queen k is placed in row k; we try columns 1, 2, 3, 4 from left to right and keep a column only if Place(k, i) says it is
+safe. If no column is safe for a row, we backtrack to the previous queen and move it to its next column.
+1. x = 1 (queen 1 at row 1, column 1). Queen 2: column 1 (same column) and column 2 (diagonal) fail; x = 3.
+      1                                                                                                             2
+2. Queen 3: columns 1 (same column as Q1), 2 (diagonal with Q2), 3 (same column), 4 (diagonal with Q2) all fail.
+  Dead end: backtrack to queen 2.
+3. Queen 2 moves to column 4 (x = 4). Queen 3: column 1 fails, x = 2. Queen 4: columns 1, 2, 3 (diagonal with
+                                 2                                 3
+  Q3) and 4 fail. Dead end: backtrack to queen 3, which has no more columns, then to queen 2 (no more), then
+  to queen 1.
+4. x = 2. Queen 2: columns 1, 2, 3 fail; x = 4. Queen 3: x = 1. Queen 4: x = 3. All 4 queens placed: solution (2,
+    1                                     2               3                4
+  4, 1, 3).
+5. Backtracking further finds x = 3 with x = 1, x = 4, x = 2: solution (3, 1, 4, 2). With x = 4 every branch fails.
+                               1            2    3      4                                  1
+
+
+
+
+                                      Downloaded from12KTUNOTES.LIVE
+Clearitt Learning
+
+
+
+
+Fig 7: State space tree of 4-queens with the bounding function: only safe placements are generated; × = dead end, dark node =
+                                             solution (edge labels = column chosen)
+
+
+
+
+                        Fig 8: The two solutions of the 4-queens problem (mirror images of each other)
+                                                                                  4
+• The full permutation tree has 4! = 24 leaves (and the unrestricted tree 4 = 256); with the bounding function
+  only 16 nodes are generated, 4 of them dead ends.
+• Number of solutions: 4-queens has 2, 6-queens has 4, 8-queens has 92 (12 essentially different).
+
+7. Expected Questions
+  How Module 3 is asked (from the model paper): Part A has 2 questions of 3 marks: Q3 (shortest path from a
+  source, Dijkstra) and Q6 (4-queens by backtracking). Part B has two full questions of 9 marks, one is
+  answered: Q13 = fractional knapsack (3) + matrix-chain multiplication (6); Q14 = Floyd-Warshall all-pairs
+  shortest path (4) + Kruskal's algorithm with complexity (5). Prim's algorithm, Dijkstra's algorithm and the
+  control abstractions are also likely.
+
+Part A (3 marks each)
+1. Give the control abstraction of the greedy method. (1.1)
+2. Solve a fractional knapsack instance (n = 3 or 4) and give the solution vector and profit. (1.2)
+3. Find the minimum spanning tree of a given graph using Prim's algorithm. (2.1)
+4. Find the shortest paths from a source to all other vertices using Dijkstra's algorithm. (Section 3)
+5. State the principle of optimality and the two properties needed for dynamic programming. (Section 4)
+6. Find the optimal bracketing and cost for three or four matrices of given sizes. (4.1)
+7. Write the Floyd-Warshall algorithm and its time complexity. (Section 5)
+
+
+                                       Downloaded from13KTUNOTES.LIVE
+Clearitt Learning
+
+
+8. How is the 4-queens problem solved by backtracking? Draw the state space tree. (6.2)
+Part B (4 + 5, 3 + 6 marks)
+1. (a) State the fractional knapsack problem and give the greedy algorithm and its complexity. (b) Optimal
+  parenthesization of five matrices. (1.2, 4.1)
+2. (a) Floyd-Warshall on a directed graph of 4 or 5 vertices. (b) Kruskal's algorithm, an example, and its time
+  complexity. (5, 2.2)
+3. (a) Prim's algorithm with complexity and an example. (b) Dijkstra's algorithm with an example and its
+  complexity. (2.1, 3.1)
+4. (a) Explain backtracking, its control abstraction and the terms bounding function and state space tree. (b) The
+  N-Queens algorithm with the Place function; solve 4-queens. (Section 6)
+
+
+
+
+                                   Downloaded from14KTUNOTES.LIVE
+Clearitt Learning
+
+
+
+                                                   Module 4
+1. Branch and Bound
+Branch and bound (B&B) is a method for optimisation problems (find the minimum or maximum). It searches the
+state space tree like backtracking, but all children of the current E-node are generated at once, and the E-node
+stays the E-node until it is dead. A bound is computed for every node; a node whose bound is not better than the
+best answer found so far is killed (bounded), so its whole subtree is never explored.
+                                          Backtracking                                Branch and bound
+                       finding answers that satisfy constraints
+ Used for                                                              optimisation problems (shortest tour)
+                       (n-queens)
+                                                                       all children of the E-node at once; any order of
+ Node generation       depth first, one child at a time
+                                                                       choosing the next E-node
+                                                                       cost bound compared with the best solution so
+ Pruning by            bounding function (constraints violated)
+                                                                       far
+Ways of choosing the next E-node (live nodes are generated nodes whose children are not yet generated):
+• FIFO branch and bound (breadth first): live nodes are kept in a queue; the node at the front becomes the next
+  E-node.
+• LIFO branch and bound (D-search, depth first): live nodes are kept in a stack; the node at the top becomes the
+  next E-node.
+• LC (least cost) search: a ranking function ĉ(x) (an estimate of the cost of the best answer below node x) is
+  computed for each live node, and the live node with the least ĉ becomes the next E-node. FIFO and LIFO are
+  special cases of LC search. LC search together with a bounding function is called LC branch and bound.
+     Algorithm LCSearch(t)               // t = root of the state space tree
+     {
+         if t is an answer node then { output t; return }
+         E = t                           // E-node
+         initialise the list of live nodes to empty
+         repeat
+         {
+             for each child x of E do
+             {
+                 if x is an answer node then { output the path from x to t; return }
+                 Add(x)                  // add x to the list of live nodes
+                 x.parent = E
+             }
+             if there are no more live nodes then { write("no answer node"); return }
+             E = Least()                 // live node with the least c-hat(.)
+         } until (false)
+     }
+The control abstractions of FIFO, LIFO and LC search are almost the same; only the list of live nodes differs: a
+queue for FIFO (Add inserts at the rear, Least deletes the front), a stack for LIFO, and a priority list for LC (Least
+returns the node with the least ĉ).
+1.1 Travelling salesman problem (TSP) by branch and bound
+TSP: given n cities and the distance between every pair of cities, find the shortest tour that visits every city
+exactly once and returns to the starting city. Write the distances in a cost matrix (∞ on the diagonal: a city
+cannot go to itself).
+
+
+
+
+                                      Downloaded from1KTUNOTES.LIVE
+Clearitt Learning
+
+
+
+  The method: reduced cost matrix as the bound
+  1. Reduce the matrix: row reduction (subtract the smallest entry of each row from that row), then column
+  reduction (the same for each column). The total amount subtracted, r, is a lower bound on the cost of any
+  tour. The root node has ĉ = r.
+  2. For the child of node E reached by the edge (i, j): take E's matrix M; set row i and column j to ∞; set M[j,
+  start] = ∞ (the tour must not return to the start too early); reduce this matrix, with reduction r′.
+  3. Cost of the child = cost of E + M[i, j] + r′.
+  4. Choose the live node with the least cost as the next E-node and repeat. When a node represents a
+  complete tour and its cost is the least among all live nodes, it is the optimal tour; nodes with cost ≥ that are
+  killed.
+
+  Model Paper Q15(a) (5 marks)
+  Explain Branch and Bound method for solving Travelling Salesman Problem.
+Answer: write the idea of branch and bound (LC search with a bound), the method box above, and the worked
+example below. Example: cities a, b, c, d with distances ab = 2, ac = 5, ad = 7, bc = 8, bd = 3, cd = 1.
+                                                        a       b        c       d
+                                                a      ∞        2        5       7
+                                                b       2       ∞        8       3
+                                                c       5       8       ∞        1
+                                                d       7       3        1       ∞
+Root (node 1). Row minima are 2, 2, 1, 1, so the row reduction is 2 + 2 + 1 + 1 = 6. After this every column already
+contains a 0, so the column reduction is 0. ĉ(1) = 6, with the reduced matrix M1 below. Node 1 is the first E-node
+and its children are node 2 (go to b), node 3 (go to c) and node 4 (go to d).
+Children of node 1 (set row a and the column of the new city to ∞, set M1[city, a] = ∞, reduce):
+• Node 2 (a→b): M [a,b] = 0; reduction r = 5; cost = 6 + 0 + 5 = 11.
+                      1
+• Node 3 (a→c): M [a,c] = 3; reduction r = 2; cost = 6 + 3 + 2 = 11.
+                      1
+• Node 4 (a→d): M [a,d] = 5; reduction r = 6; cost = 6 + 5 + 6 = 17.
+                      1
+Live nodes 2, 3, 4 have costs 11, 11, 17. Take node 2 (a tie with node 3) as the next E-node. Children of node 2:
+• Node 5 (a→b→c): M [b,c] = 5; r = 2; cost = 11 + 5 + 2 = 18.
+                          2
+• Node 6 (a→b→d): M [b,d] = 0; r = 0; cost = 11 + 0 + 0 = 11.
+                          2
+Live nodes are 3 (11), 4 (17), 5 (18) and 6 (11); node 6 is chosen (least cost, and furthest along). Its only child: node
+7 (a→b→d→c): M6[d,c] = 0; r = 0; cost = 11 + 0 + 0 = 11. Node 7 uses all four cities, so closing the tour with c→a
+gives a complete tour.
+
+
+
+
+                              Fig 1: State space tree of the TSP example with the cost ĉ of every node
+
+
+
+
+                                         Downloaded from2KTUNOTES.LIVE
+Clearitt Learning
+
+
+
+ M1       a    b    c       d                    M2     a    b     c    d                   M3     a     b     c     d
+  a      ∞     0    3       5                    a      ∞    ∞    ∞     ∞                    a    ∞     ∞     ∞      ∞
+  b      0    ∞     6       1                    b      ∞    ∞     5    0                    b     0    ∞     ∞      1
+  c      4     7    ∞       0                    c      0    ∞    ∞     0                    c    ∞      7    ∞      0
+  d      6     2    0       ∞                    d      2    ∞     0    ∞                    d     4     0    ∞      ∞
+
+ M4       a    b    c       d                    M5     a    b     c    d                   M6     a     b     c     d
+  a      ∞    ∞     ∞       ∞                    a      ∞    ∞    ∞     ∞                    a    ∞     ∞     ∞      ∞
+  b      0    ∞     6       ∞                    b      ∞    ∞    ∞     ∞                    b    ∞     ∞     ∞      ∞
+  c      0     1    ∞       ∞                    c      ∞    ∞    ∞     0                    c     0    ∞     ∞      ∞
+  d      ∞     0    0       ∞                    d      0    ∞    ∞     ∞                    d    ∞     ∞      0     ∞
+
+Node 7 has cost 11, which is not larger than any other live node (3: 11, 4: 17, 5: 18), so no unexplored branch can
+give a cheaper tour (their lower bounds are at least 11). Optimal tour: a → b → d → c → a with cost 2 + 3 + 1 + 5 =
+11.
+Complexity: trying all tours costs (n−1)!; dynamic programming gives O(n22n). Branch and bound still takes
+exponential time in the worst case, but the bounds kill many nodes, so it is usually much faster in practice.
+
+2. Complexity Classes: P, NP, NP-Hard, NP-Complete
+ Tractable problems                                                                       Intractable problems
+ solved by algorithms of polynomial complexity;             need exponential time with the known algorithms, which
+ implemented in practice. Example: PATH problem (is there a grows much faster. Examples: knapsack O(2n), travelling
+ path from s to t?) in O(n).                                salesman O(n22n).
+Cook-Karp thesis: a problem in P is called tractable; a problem not in P is called intractable. The classes below are defined for
+decision problems (answer yes or no).
+
+2.1 Class P
+P is the class of decision problems that can be solved in polynomial time, O(nk) for some constant k (n = input
+size).
+• Example: PATH. Mark s and enqueue it; repeatedly dequeue a node and mark and enqueue its unmarked
+      neighbours; accept if t gets marked. The loop runs at most n times, so the time is O(n).
+• More problems in P: single-source shortest path (Dijkstra), minimum spanning tree (Prim, Kruskal), multistage
+      graph (dynamic programming), network flow (Ford-Fulkerson), sorting, searching.
+2.2 Class NP
+NP (nondeterministic polynomial time) is the class of decision problems whose solutions can be verified in
+polynomial time: given a proposed solution (a certificate), a polynomial-time verifier can check that the answer
+“yes” is right. For many of these problems no polynomial-time solving algorithm is known. Every problem in P is
+also in NP (P ⊆ NP).
+Example 1: HAMPATH. A Hamiltonian path from s to t is a directed path that goes through every node exactly
+once. HAMPATH asks whether G has one. No polynomial algorithm is known, but a path P1, …, Pm can be verified
+quickly:
+1. Check that s = P and t = P ; else reject.
+                        1          m
+2. Check that no node repeats in P; else reject.
+3. For each i = 1 … m−1 check that (P , P             ) is an edge of G; else reject.
+                                             i    i+1
+4. If all tests pass, accept.
+This takes polynomial time, so HAMPATH ∈ NP.
+Example 2: CLIQUE. A clique is a set of vertices of an undirected graph in which every two vertices are joined by
+an edge; a k-clique has k vertices. Verifier for ⟨G, k, V′⟩: test that V′ has k vertices of G; test that every pair (u, v) in
+V′ is an edge of G; accept if both pass. Polynomial time, so CLIQUE ∈ NP.
+
+
+
+                                          Downloaded from3KTUNOTES.LIVE
+Clearitt Learning
+
+
+Other NP problems: CIRCUIT-SAT, 3-CNF-SAT, vertex cover, independent set, travelling salesman (decision
+version), 3-colouring.
+P = NP ? Nobody knows whether every problem that can be verified quickly can also be solved quickly. This is one
+of the greatest open problems of computer science.
+2.3 Polynomial-time reduction, NP-hard and NP-complete
+  Polynomial-time reduction A ≤p B: to solve problem A, transform every instance α of A into an instance β of B
+  such that (1) the transformation takes polynomial time, and (2) the answer for α is “yes” if and only if the
+  answer for β is “yes”. Then a polynomial algorithm for B gives a polynomial algorithm for A, so B is at least as
+  hard as A.
+
+
+
+
+                                        Fig 2: Relation of the classes (assuming P ≠ NP)
+
+ Class                                                              Definition
+                    A problem X is NP-hard if every problem Y in NP is polynomial-time reducible to X (Y ≤p X). X is as hard
+ NP-hard
+                    as all problems in NP: if X is solved in polynomial time, all NP problems are. X need not itself be in NP.
+                    A problem that is both in NP and NP-hard. If any one NP-complete problem is solved in polynomial
+ NP-complete
+                    time, then P = NP.
+
+  Model Paper Q7 (3 marks)
+  Explain P, NP and NP-Hard problems with examples.
+Answer (3 marks): P: solvable in polynomial time, e.g. PATH, shortest path, minimum spanning tree. NP: solutions
+verifiable in polynomial time, e.g. HAMPATH, CLIQUE (verifier above); P ⊆ NP. NP-hard: every NP problem
+reduces to it in polynomial time, e.g. the optimisation version of the travelling salesman problem; an NP-hard
+problem that is also in NP is NP-complete, e.g. SAT, 3-CNF-SAT, CLIQUE, vertex cover. Add the Venn diagram of Fig
+2.
+Satisfiability problems
+ • CIRCUIT-SAT: given a Boolean circuit, is there an assignment of the inputs that makes the output 1? (the first
+   problem proved NP-complete).
+ • SAT: given a Boolean formula φ, is there an assignment of its variables that makes φ true? Example φ = (x ∧
+                                                                                                                 1
+   ¬x2) ∧ (x1 ∨ x2).
+ • 3-CNF-SAT: literal = a variable or its negation; clause = OR of literals; CNF = AND of clauses; 3-CNF = every
+   clause has exactly 3 distinct literals, e.g. (x1 ∨ ¬x2 ∨ x3) ∧ (x1 ∨ x2 ∨ x3) ∧ (¬x1 ∨ x2 ∨ x3). Is there an
+   assignment making it true?
+How to prove that a problem X is NP-complete (two steps)
+1. Show X ∈ NP: write a polynomial-time verification algorithm for a given certificate.
+2. Show X is NP-hard: write a polynomial-time reduction from a problem already known to be NP-complete to X
+  (and prove that the reduction is correct in both directions).
+
+
+
+
+                                       Downloaded from4KTUNOTES.LIVE
+Clearitt Learning
+
+
+
+
+                           Fig 3: Chain of reductions used in the proofs (arrow A → B means A ≤p B)
+
+
+3. NP-Completeness Proofs
+3.1 CLIQUE is NP-complete
+  Model Paper Q16(b) (5 marks)
+  Prove that the Clique problem is NP-Complete.
+CLIQUE problem: given an undirected graph G = (V, E) and an integer k, does G contain a clique of size k?
+Step 1: CLIQUE ∈ NP. The certificate is a set V′ of vertices. Verifier for ⟨G, k, V′⟩: (1) test that V′ consists of k
+vertices of G; (2) test that for every pair u, v in V′ the edge (u, v) belongs to E; (3) accept if both tests pass,
+otherwise reject. There are at most k(k−1)/2 pairs, so this takes polynomial time. Hence CLIQUE is in NP.
+Step 2: CLIQUE is NP-hard. We reduce the NP-complete problem 3-CNF-SAT ≤p CLIQUE.
+Construction. Let φ = C1 ∧ C2 ∧ … ∧ Ck be a 3-CNF formula with k clauses, Cr = (lr1 ∨ lr2 ∨ lr3). Build a graph G:
+• For every clause C put a triple of vertices v , v , v    in V (one vertex per literal).
+                       r                           r1   r2   r3
+ • Join v and v by an edge if (a) they are in different triples (r ≠ s) and (b) their literals are consistent, i.e. l is
+         ri    sj                                                                                                    ri
+   not the negation of lsj.
+ • The question for G is: does G have a clique of size k (the number of clauses)?
+G has 3k vertices and at most (3k)2 edges and is built by looking at each pair once, so the reduction takes
+polynomial time.
+Correctness: φ is satisfiable ⇔ G has a k-clique.
+• (⇒) Let φ have a satisfying assignment. Then every clause has at least one literal that is true; pick one such
+    literal from each clause. These k vertices are in different triples, and two true literals cannot be negations of
+    each other, so every two of them are joined by an edge. They form a k-clique.
+ • (⇐) Let G have a k-clique V′. There are no edges inside a triple, so V′ has exactly one vertex from each triple,
+    that is one literal from each clause. No two chosen literals are complementary (there is no edge between x and
+    ¬x), so we can make all of them true at once (set x = 1 if x is chosen, x = 0 if ¬x is chosen; other variables
+    arbitrary). Every clause then has a true literal, so φ is satisfied.
+Example. φ = (x1 ∨ ¬x2 ∨ ¬x3) ∧ (¬x1 ∨ x2 ∨ x3) ∧ (x1 ∨ x2 ∨ x3), k = 3. In Fig 4 the bold triangle x1 (C1), x2 (C2), x1
+(C3) is a clique of size 3, giving the satisfying assignment x1 = 1, x2 = 1 (x3 arbitrary): C1 is true by x1, C2 by x2, C3 by
+x1.
+
+
+
+
+                                       Downloaded from5KTUNOTES.LIVE
+Clearitt Learning
+
+
+
+
+  Fig 4: Graph built from φ: one triple per clause, an edge joins consistent literals of different clauses (only edges to the other
+                                                          columns exist)
+
+Conclusion: CLIQUE is in NP and is NP-hard, so CLIQUE is NP-complete.
+3.2 VERTEX COVER is NP-hard (and NP-complete)
+  Model Paper Q15(b) (4 marks)
+  Let G = (V, E) be an undirected graph. Define the Vertex Cover problem. Prove that the decision version of the
+  Vertex Cover problem is NP-Hard using a suitable polynomial-time reduction.
+Vertex cover: a vertex cover of an undirected graph G = (V, E) is a subset V′ ⊆ V such that every edge of G has at
+least one end vertex in V′. Decision version (VERTEX-COVER): given G and a positive integer k, does G have a
+vertex cover of size at most k?
+VERTEX-COVER ∈ NP (needed for NP-completeness): the certificate is V′. Verifier: count the vertices of V′, then
+remove from E every edge touching a vertex of V′; accept if the count is at most k and no edge is left. This takes
+polynomial time.
+NP-hard: reduction CLIQUE ≤p VERTEX-COVER. Given an instance ⟨G = (V, E), k⟩ of CLIQUE, build the complement
+graph Gc = (V, Ec), where (u, v) ∈ Ec exactly when u ≠ v and (u, v) ∉ E. Output the instance ⟨Gc, |V| − k⟩ of
+VERTEX-COVER. Building the complement looks at every pair of vertices once, O(|V|2): polynomial.
+Correctness: G has a clique of size k ⇔ Gc has a vertex cover of size |V| − k.
+                                                                c
+• (⇒) Let V′ be a k-clique of G. Take an edge (u, v) of G . If both u and v were in V′ they would be joined in G (V′ is
+  a clique), so (u, v) would not be in G . Hence at least one of u, v is in V − V′. So V − V′ covers every edge of Gc
+                                             c
+
+  and has size |V| − k.
+                                     c
+• (⇐) Let V″ be a vertex cover of G with |V″| ≤ |V| − k. For any two vertices u, v in V − V″, the edge (u, v) cannot
+         c
+  be in G (it would be uncovered), so (u, v) is in E. Thus V − V″ is a clique of G, and |V − V″| ≥ k.
+
+
+
+
+   Fig 5: Reduction example: G has the 3-clique {1, 2, 3}; the complement graph has the vertex cover {4, 5} of size |V| − k = 2
+
+Conclusion: since CLIQUE is NP-complete and CLIQUE ≤p VERTEX-COVER, VERTEX-COVER is NP-hard; together
+with VERTEX-COVER ∈ NP it is NP-complete.
+3.3 TSP is NP-complete (HAM-CYCLE ≤p TSP)
+• TSP ∈ NP: certificate = a tour P …P and a bound k. Verifier: every city appears exactly once; the edges (P ,
+                                       1    n                                                                                  i
+   Pi+1) and (Pn, P1) exist; the sum of the costs is at most k. Polynomial time.
+
+
+                                           Downloaded from6KTUNOTES.LIVE
+Clearitt Learning
+
+
+• TSP is NP-hard: reduce HAM-CYCLE. For G = (V, E) build the complete graph G′ on V with cost c(i, j) = 0 if (i, j) ∈
+   E and c(i, j) = 1 otherwise, and ask for a tour of cost at most 0. G has a Hamiltonian cycle ⇔ G′ has a tour of cost
+   ≤ 0 (the tour then uses only edges of G). The construction is polynomial, so TSP is NP-hard and hence
+   NP-complete.
+
+4. Approximation Algorithms
+For many NP-complete optimisation problems no polynomial-time algorithm for the exact optimum is known. An
+approximation algorithm returns a feasible solution close to the optimal one. It has two properties: it runs in
+polynomial time, and it produces solutions close to optimal. It is also useful for getting fast approximations to
+problems that are solvable in polynomial time.
+  Approximation ratio. Let C be the value produced by the algorithm and C* the optimal value.
+  Minimisation problem: ratio = C / C*              Maximisation problem: ratio = C* / C
+  The ratio is never less than 1. An algorithm with ratio k is a k-approximation algorithm; a 1-approximation is
+  optimal. A larger ratio can mean a much worse answer; a smaller ratio needs more computation time.
+
+ Type                                                                                 Condition
+ Absolute approximation                |C* − C| ≤ k for some constant k
+ f(n)-approximation                    |C* − C| / C* ≤ f(n), for C* > 0
+ ε-approximation                       an f(n)-approximation with f(n) ≤ ε for a constant ε
+
+4.1 Bin packing
+Problem: given n items of different sizes and bins of capacity c each, assign every item to a bin so that the number
+of bins used is minimum (every item is smaller than c). Lower bound: minimum number of bins ≥ ⌈(total size) / c⌉.
+Applications: loading trucks and containers, storing data on several disks, job scheduling, packing advertisements
+into fixed-length TV breaks.
+ Algorithm                                                    Rule for the next item                                       Time
+ Next Fit (online)                put it in the current (last) bin if it fits, otherwise open a new bin         Θ(n)
+                                  scan the bins in order and put it in the first bin where it fits, else open   O(n2) (O(n log n) with
+ First Fit (online)
+                                  a new bin                                                                     a tree)
+ Best Fit (online)                put it in the bin that fits it with the least remaining space                 O(n2) (O(n log n))
+ Worst Fit (online)               put it in the bin with the most remaining space that fits it                  O(n2) (O(n log n))
+ First Fit Decreasing
+                                  sort the items in decreasing order, then apply First Fit                      sorting + First Fit
+ (offline)
+ Best Fit Decreasing
+                                  sort the items in decreasing order, then apply Best Fit                       sorting + Best Fit
+ (offline)
+Online algorithms place each item as it arrives; offline algorithms see all items first, so they can sort them.
+Example. Items {5, 7, 5, 2, 4, 2, 5, 1, 6}, bin capacity c = 10. Total = 37, so at least ⌈37/10⌉ = 4 bins are needed.
+                                                                                                                           Number of
+ Algorithm                                                                   Bins (contents)
+                                                                                                                             bins
+ Next Fit                                 [5] [7] [5, 2] [4, 2] [5, 1] [6]                                             6
+ First Fit                                [5, 5] [7, 2, 1] [4, 2] [5] [6]                                              5
+ Best Fit                                 [5, 5] [7, 2, 1] [4, 2] [5] [6]                                              5
+ Worst Fit                                [5, 5] [7, 2] [4, 2] [5, 1] [6]                                              5
+ First Fit Decreasing (7, 6, 5, 5, 5, 4,
+                                         [7, 2, 1] [6, 4] [5, 5] [5, 2]                                                4
+ 2, 2, 1)
+ Best Fit Decreasing                      [7, 2, 1] [6, 4] [5, 5] [5, 2]                                               4
+
+
+
+
+                                            Downloaded from7KTUNOTES.LIVE
+Clearitt Learning
+
+
+
+
+                           Fig 6: Bins used by four of the algorithms (each box is a bin of capacity 10)
+
+• Next Fit never goes back to an earlier bin, so it wastes space (6 bins). The decreasing versions place the big
+  items first and reach the lower bound, 4 bins, here.
+• Performance (known results): Next Fit uses at most 2 × OPT bins; First Fit and Best Fit at most about 1.7 × OPT;
+  First Fit Decreasing and Best Fit Decreasing at most (11/9) × OPT + 6/9.
+• Why Next Fit ≤ 2·OPT: any two consecutive bins together hold more than c (otherwise the second bin's first
+  item would have been put in the first bin). So the total size is greater than half the number of bins times c,
+  giving (number of bins) < 2 × (total/c) + 1, i.e. at most 2 × ⌈total/c⌉ ≤ 2 × OPT.
+
+5. Randomized Algorithms
+ Deterministic algorithm                                                              Randomized algorithm
+ the output and the running time are functions of the input       the output or the running time are functions of the input
+ only                                                             and random bits chosen during the run
+A randomized algorithm uses random numbers to decide what to do next at some point of its logic. The
+randomness is typically used to reduce the time or space of a standard algorithm.
+  Model Paper Q8 (3 marks)
+  Explain the need for randomized algorithms. Differentiate Las Vegas and Monte Carlo algorithms.
+Need (advantages): for many problems a randomized algorithm is the simplest and the fastest known; many hard
+(NP-hard) problems become easy to handle approximately; and since no fixed input is always bad, an adversary
+cannot choose an input that makes the algorithm slow (for example randomized quick sort has no bad input).
+                                    Las Vegas algorithm                                    Monte Carlo algorithm
+ Output             always correct (and optimal)                            correct only with some probability; may be wrong
+                    a random number; not bounded (expected time is
+ Running time                                                               fixed number of steps; deterministic bound
+                    analysed)
+                                                                            gives a wrong answer with small probability, which
+ Failure            never gives a wrong answer; may just take long
+                                                                            falls as the number of runs rises
+                                                                            finding an ‘a’ with k trials; randomized primality
+ Example            randomized quick sort
+                                                                            test
+Example: finding an ‘a’ in an array of n ≥ 2 elements in which half are ‘a’ and half are ‘b’ (each random pick is an
+‘a’ with probability ½).
+     Algorithm findingA_LV(A, n)          // Las Vegas
+     {
+         repeat
+             pick one element of A at random
+         until ('a' is found)
+     }
+     Algorithm findingA_MC(A, n, k)       // Monte Carlo
+     {
+         i = 0
+         repeat
+         {
+             pick one element of A at random; i = i + 1
+         } until (i == k or 'a' is found)
+     }
+
+
+                                        Downloaded from8KTUNOTES.LIVE
+Clearitt Learning
+
+                                                                                              i
+• Las Vegas: succeeds with probability 1; the expected number of picks is Σ i/2 = 2, so the expected time is O(1).
+  The answer is always an ‘a’, but the number of picks is random.
+• Monte Carlo: at most k picks, so the time is O(k), fixed. It fails only if all k picks are ‘b’: Pr[find an ‘a’] = 1 −
+  (1/2)k. It does not guarantee success.
+5.1 Randomized quick sort
+Deterministic quick sort (first element as pivot): the time depends only on the order of the input. If the array is
+already sorted the splits are 0 and n − 1, so the worst case is O(n2); the average case over all inputs is O(n log n).
+  Model Paper Q16(a) (4 marks)
+  Explain with algorithm the randomized version of quick sort. Also perform its complexity analysis.
+Idea: choose the pivot at random, and accept it only if it is a central pivot: at least n/4 elements smaller and at
+least n/4 larger. Then both sub-arrays have at most 3n/4 elements, so the recursion is balanced whatever the
+input.
+     Algorithm randQuickSort(A[], low, high)
+     1. if low >= high then exit
+     2. while pivot x is not a central pivot do
+        {
+            2.1 choose x uniformly at random from A[low..high]
+            2.2 sc = number of elements of A[low..high] smaller than x
+            2.3 gc = number of elements of A[low..high] greater than x
+            2.4 n = high - low + 1
+                 if sc >= n/4 and gc >= n/4 then x is a central pivot
+        }
+     3. partition A[low..high] into the elements less than x and the elements greater than x;
+        let pos = the final index of x
+     4. randQuickSort(A, low, pos-1)
+     5. randQuickSort(A, pos+1, high)
+Complexity analysis (it is a Las Vegas algorithm: the output is always sorted; only the time is random).
+1. Probability of a central pivot. The elements whose rank lies between n/4 and 3n/4 are about n/2 of the n
+   elements, so each random pick is central with probability about 1/2.
+ 2. Step 2. Each trial (choose x, count sc and gc) costs O(n). With success probability ½, the expected number of
+   trials is 2, so the expected time of step 2 is O(n). The partition in step 3 also takes O(n).
+ 3. Recurrence. A central pivot leaves each side with at most 3n/4 elements (and at least n/4), so the expected
+   time satisfies T(n) ≤ T(n/4) + T(3n/4) + cn.
+ 4. Solving it (recursion tree): every level of the tree costs at most cn in total; the longest path shrinks the size by
+   3/4 each time, so the depth is log4/3 n = O(log n). Hence T(n) = O(n log n).
+Result: the expected running time of randomized quick sort is O(n log n) for every input (no input is bad,
+because the randomness is inside the algorithm). Space O(log n) for the recursion.
+Note. Your slide gives the probability of a central pivot as 1/n (so n expected trials) and calls O(n log n) the worst case. A central
+pivot is in fact any element of the middle half, which has probability about ½, so the expected number of trials is 2 (as above); and
+O(n log n) is the expected time. In the more common implementation the pivot is picked randomly once per call (no central test);
+then the expected number of comparisons is about 2n ln n ≈ 1.39 n log2n, because two elements of rank i < j are compared only if
+one of them is the first pivot chosen among the elements ranked i … j, which has probability 2/(j − i + 1); summing over all pairs gives
+O(n log n).
+
+
+6. Expected Questions
+  How Module 4 is asked (from the model paper): Part A has 2 questions of 3 marks: Q7 (P, NP and NP-hard
+  with examples) and Q8 (need for randomized algorithms; Las Vegas vs Monte Carlo). Part B has two full
+  questions of 9 marks, one is answered: Q15 = branch and bound for TSP (5) + Vertex Cover is NP-hard (4); Q16
+  = randomized quick sort with analysis (4) + Clique is NP-complete (5). Bin packing and the control abstraction
+  of branch and bound are also likely.
+
+Part A (3 marks each)
+1. Explain P, NP and NP-hard problems with examples. (Section 2)
+
+
+
+                                          Downloaded from9KTUNOTES.LIVE
+Clearitt Learning
+
+
+2. Differentiate Las Vegas and Monte Carlo algorithms with an example. (Section 5)
+3. What is a polynomial-time reduction? What are NP-hard and NP-complete problems? (2.3)
+4. Define the approximation ratio. Apply First Fit and Best Fit bin packing to a given list of items. (4.1)
+5. Differentiate backtracking and branch and bound; explain FIFO, LIFO and LC search. (Section 1)
+6. Give the control abstraction of LC branch and bound. (Section 1)
+7. Show that HAMPATH (or CLIQUE) is in NP by writing a verifier. (2.2)
+Part B (5 + 4, 4 + 5 marks)
+1. (a) Branch and bound for TSP, with a worked example on a 4-city matrix. (b) Define vertex cover and prove it
+   NP-hard by reduction from CLIQUE. (1.1, 3.2)
+2. (a) Randomized quick sort: algorithm and complexity analysis. (b) Prove that CLIQUE is NP-complete (verifier +
+  reduction from 3-CNF-SAT). (5.1, 3.1)
+3. (a) Bin packing algorithms (Next, First, Best, Worst Fit and the decreasing versions) with an example and their
+  ratios. (b) Prove that TSP is NP-complete. (4.1, 3.3)
+4. (a) Explain the need for randomized algorithms; Las Vegas and Monte Carlo with the ‘finding an a’ example. (b)
+  Explain P, NP, NP-hard and NP-complete with the Venn diagram. (Section 5, Section 2)
+
+
+
+
+                                    Downloaded from10KTUNOTES.LIVE
+                 CLICK HERE TO VISIT OUR WEBSITE
+
+
+
+KTUNOTES.LIVE
+  CLICK THE LOGO TO JOIN IN OUR SOCIAL MEDIAS FOR UPDATES
+
+
+
+
+                                               CLICK HERE TO CHECK
+PYQ   CLICK HERE TO GET ALL THE
+             PYQ OF KTU
+                                              IMPORTANT TOPICS FOR
+                                                      EXAM
+
+
+
+         CLICK HERE TO GET
+                                                   CLICK HERE TO GET THE
+      SYLLABUS OF 2024 SCHEME
+                                                   MODEL PAPPERS OF KTU
+          KTU SUBJECT WISE
+
+
+
+      CLICK HERE TO CHECK                       CLICK HERE TO JOIN OUR
+          THE LATEST                             WHATSAPP CHANNEL
+      ANNOUCEMENT OF KTU                      (FOR LATEST UPDATES FAST )
+
+
+
+
+      CLICK HERE TO CHECK
+                                                 CLICK HERE TO USE
+      ACTIVITY POINTS 2024
+                                              CGPA/SGPA CALCULATORS
+        SCHEME DETAILS
+

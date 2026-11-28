@@ -1,0 +1,404 @@
+===== M1 AI PECST522 KTUNOTES.LIVE .pdf
+  1 CLICK TO JOIN | SOCIAL MEDIAS | Whatsapp
+  2 PECST 522 | ARTIFICIAL INTELLIGENCE | MODULE 1
+  3 Course Outcomes
+  4 Textbook | Stuart Russell and Peter Norvig. Artificial | Intelligence: A Modern Approach, 3rd Edition.
+  5 SYLLABUS | Introduction to Artificial Intelligence:- | Introduction, CO1: Explain how intelligent agents can
+  6 ARTIFICIAL INTELLIGENCE | Artificial intelligence allows machines to replicate the capabilities of the human m
+  7 What is AI | The definitions on the left measure success in terms of | fidelity to human performance,
+  8 Turing Test | (Human) judge communicates with a human and a machine | over text-only channel,
+  9 What is the Turing Test in Artificial | Intelligence? | NLP to communicate successfully.
+ 10 Turing Test on unsuspecting judges | It is possible to (temporarily) fool humans who do not realize they may b
+ 11 Modern variant: AOLiza | [fragment from | http://archives.cnn.com/2000/TECH/computing/08/29/aoliza.idg/]
+ 12 Acting humanly: The Turing Test | approach | A computer passes the test if a human interrogator, after posing 
+ 13 Thinking humanly: The cognitive | modeling approach |  introspection—trying to catch our own thoughts as they
+ 14 Thinking rationally: The “laws of | thought” approach | SYLLOGISM: an instance of a form of reasoning in
+ 15 Acting rationally: The rational agent approach | An agent is just something that acts | Rational behavior is d
+ 16 REQUIREMENTS | NATURAL LANGUAGE PROCESSING | To enable it to communicate successfully
+ 17 How do we measure if Artificial Intelligence is | acting like a human? |  Turing Test
+ 18 Artificial Intelligence |  An intelligent entity created by humans. |  Capable of performing tasks intellige
+ 19 SYLLABUS | Introduction to Artificial Intelligence:- | Introduction, CO1: Explain how intelligent agents can
+ 20 Foundation & History | of AI
+ 21 Fields in AI
+ 22 THE FOUNDATIONS OF ARTIFICIAL INTELLIGENCE
+ 23 Philosophy |  Can formal rules be used to draw valid conclusions? |  How does the mind arise from a physical
+ 24 Mathematics | • What are the formal rules to draw valid conclusions? | • What can be computed?
+ 25 Tractability: problem is called intractable if the time required to solve instances of the problem grows | exp
+ 26 Economics | • How should we make decisions so as to maximize payoff? | • How should we do this when others may
+ 27 Neuroscience | • How do brains process information? | Neuroscience is the study of the nervous system, particu
+ 28 Psychology | • How do humans and animals think and act?
+ 29 Computer Engineering | • How can we build an efficient computer?
+ 30 Control theory and cybernetics | • How can artifacts operate under their own control?
+ 31 Linguistics | How does language relate to thought?
+ 32 History of AI
+ 33 Founding Fathers
+ 34 Gestation of Artificial Intelligence (1943- | 1955) | •Year 1943: The first work which is now recognized as AI
+ 35 The birth of artificial intelligence (1956) | The word "Artificial Intelligence" first adopted by American Com
+ 36 Deep Networks-A Brief history
+ 37 SYLLABUS | Introduction to Artificial Intelligence:- | Introduction, CO1: Explain how intelligent agents can
+ 38 INTELLIGENT AGENTS - | Concept Of Rationality
+ 39 Agents and Environments | An agent is anything that can be viewed as perceiving its environment through | sens
+ 40 The term percept to refer to the agent’s perceptual inputs at any given instant | An agent’s percept sequence 
+ 41 The Vacuum Cleaner World | •This particular world has just two locations: squares A and B. | •The vacuum agent
+ 42 
+ 43 Good Behaviour: Concept of Rationality | •A rational agent is one that does the right thing | •What does it me
+ 44 Example- Vacuum Cleaner Revisited | • We might propose to measure performance by the amount of dirt cleaned up
+ 45 Performance measure: An objective criterion for success of an agent's behavior. | Performance measures of a va
+ 46 Rationality | •What is rational at any given time depends on four things: | – Performance measuring success
+ 47 Example- Vacuum Cleaner | • The performance measure awards one point for each clean square at each time step |
+ 48 Rational Agent | For each possible percept sequence, a rational agent should select an | action that is expect
+ 49 Omniscience, learning, and autonomy | Omniscient agent: knows the actual outcome of its actions and can act ac
+ 50 SYLLABUS | Introduction to Artificial Intelligence:- | Introduction, CO1: Explain how intelligent agents can
+ 51 Nature Of Environments
+ 52 Task Environment PEAS | PEAS (Performance, Environment, | Actuators, Sensors)
+ 53 
+ 54 Task Environment Types | •Fully observable (vs. partially observable) | •Single agent(vs. Multi agent)
+ 55 Fully observable vs. partially observable | If an agent’s sensors give it access to the complete state of the 
+ 56 Single agent vs. multiagent | • If only one agent is involved in an environment, and operating by | itself the
+ 57 Deterministic vs. stochastic | • If the next state of the environment is completely determined by the current 
+ 58 Episodic vs. sequential | Episodic task environment: | ◦ the agent’s experience is divided into atomic episode
+ 59 Static vs. dynamic | If the environment can change while an agent is deliberating, then we say the environment
+ 60 Discrete vs. continuous | • If the number of distinct percepts and actions is limited, the environment is disc
+ 61 Known vs. unknown | In a known environment, the outcomes (or outcome probabilities if the environment is stoch
+ 62 
+ 63 SYLLABUS | Introduction to Artificial Intelligence:- | Introduction, CO1: Explain how intelligent agents can
+ 64 Structure of Agents
+ 65 Structure of Agent | The job of AI is to design an agent program that implements the agent function | the mapp
+ 66 Agent programs | Agent program: use current percept as input from the sensors and return an action to the actu
+ 67 Let P be the set of possible percepts and let T be the lifetime of the agent (the total number of percepts | i
+ 68 Types of Agent Programs | Four basic kinds of agent programs that embody the principles underlying almost | al
+ 69 Simple reflex agents | Select actions on the basis of the current percept, ignoring the rest of the percept hi
+ 70 If tail-light of car in front is | red, then brake. | condition–action rule
+ 71 The INTERPRET-INPUT function generates an abstracted description of the | current state from the percept, and 
+ 72 This will work only if the correct decision can be made on the basis of only the | current percept—that is, on
+ 73 Model-based reflex agents | Key difference (wrt simple reflex agents): | ◦ Agents have internal state, which i
+ 74 represents the | agent’s “best | guess”
+ 75 internal state information as time goes by requires two kinds of knowledge to be | encoded in the agent progra
+ 76 UPDATE-STATE, which is responsible for creating the new internal state description.
+ 77 Goal-based agents | Key difference wrt Model-Based Agents: | In addition to state information, have goal infor
+ 78 
+ 79 Utility-based agents | Goals alone are not enough to generate high-quality behavior in most | environments
+ 80 Utility Based Agents
+ 81 Learning agents
+ 82 A learning agent can be divided into four conceptual components | 1. learning element, which is responsible fo
+ 83 SYLLABUS | Introduction to Artificial Intelligence:- | Introduction, CO1: Explain how intelligent agents can
+ 84 PROBLEM-SOLVING AGENTS
+ 85 PROBLEM-SOLVING AGENTS | • Goal Based Agent | o Agent adopt a goal and aim at satisfying them
+ 86 Steps required to solve a Problem | 1. Goal Formulation | • It organizes finite steps to formulate a target/go
+ 87 1.Goal formulation | First step in problem solving is goal formulation | • It is based on the current situatio
+ 88 2.Problem formulation | • The process of deciding | ◦ what actions and states to consider
+ 89 Components for problem formulation
+ 90 An agent with several immediate options of unknown | values can decide what to do by first examining future | 
+ 91 Properties of the Environment | ◦ Observable: agent always knows the current state | ◦ Discrete: at any given 
+ 92 Search | • The process of looking for a sequence of actions that reaches the goal is called Search | • A searc
+ 93 Searching Process | 1. Formulate a goal and a problem to solve, | 2. Agent calls a search procedure to solve i
+ 94 Open-loop system | • While the agent is executing the solution sequence it ignores its percepts | when choosin
+ 95 SYLLABUS | Introduction to Artificial Intelligence:- | Introduction,
+ 96 Well-defined problems and solutions | A problem can be defined formally by following components: | 1. The init
+ 97 6. A path in the state space is a sequence of states connected by a sequence of actions | 7. The goal test, wh
+ 98 Formulating problems | Component for problem formulation | Abstraction
+ 99 Evaluation Criteria | Formulation of a problem as search task | Basic search strategies
+100 Example: Romania | On holiday in Romania; currently in Arad. | Flight leaves tomorrow from Bucharest
+101 
+102 Single-state problem formulation | A problem is defined by four items: | 1. initial state e.g., "at Arad"
+103 SYLLABUS | Introduction to Artificial Intelligence:- | Introduction, CO1: Explain how intelligent agents can
+104 EXAMPLE PROBLEMS
+105 Example Problems | Distinguishing between toy and real-world problems | Toy Problem is intended to illustrate 
+106 Toy problems- Vacuum World | Compared with the real world, this toy problem has discrete locations, discrete d
+107 Number of states: 8 | Initial state: Any | Number of actions: 4
+108 The State space for the Vacuum World | 8
+109 8-puzzle | A tile adjacent to the blank space can slide into the space. The object is to reach a specified goa
+110 0
+111 The 8-puzzle has 9!/2 = 181, 440 reachable states and is easily solved. | The 15-puzzle (on a 4×4 board) has a
+112 8-queens problem | The goal of the 8-queens problem is to place eight queens on a chessboard such that no quee
+113 There are two main kinds of formulation | ◦ An incremental formulation |  involves operators that augment the
+114 Incremental formulation | In this formulation, we have 64 · 63 ··· 57 ≈ 1.8 × 1014 possible sequences to inves
+115 TUTORIAL | Real-world problems- Route-Finding problem |  Route-finding problems
+116 Airline travel problems | A really good system should include contingency plans such as backup reservations on
+117 Touring problems | “Visit every city in at least once, starting and ending in Bucharest.” | Actions correspond
+118 Traveling salesperson problem | The traveling salesperson problem (TSP) is a touring problem in which each cit
+119 VLSI layout | VLSI layout problem requires positioning millions of components and connections on a chip to | m
+120 Robot navigation | Robot navigation is a generalization of the route-finding problem | Rather than following a
+121 Automatic assembly sequencing | Aim is to find an order in which to assemble the parts of some object. | If th
+122 MODULE 1 ENDS | THANK YOU
+123 MODULE 1 ENDS | THANK YOU
+124 CLICK HERE TO VISIT OUR WEBSITE | CLICK THE LOGO TO JOIN IN OUR SOCIAL MEDIAS FOR UPDATES | CLICK HERE TO CHEC
+125 
+===== M2 AI PECST522 KTUNOTES.LIVE .pdf
+  1 CLICK TO JOIN | SOCIAL MEDIAS | Whatsapp
+  2 PECST522 | ARTIFICIAL INTELLIGENCE | MODULE 2
+  3 Module 2 SYLLABUS- (Searching) - Part 2 | Searching:- | Depth First Search, Breadth First Search, Iterative De
+  4 ADVESARIAL SEARCH
+  5 
+  6 DIFFERENCE BETWEEN NORMAL AND ADVESARIAL SEARCH | • The search strategies which are only associated with a sin
+  7 
+  8 
+  9 MINI-MAX
+ 10 Problem formulation in Games/adversarial | search Search Problem | Ø Consider the games with two players(MIN a
+ 11 Game tree (2-player, deterministic, turns) | for a TIC-TAC-TOE game | Here the utility function specifies
+ 12 OPTIMAL decision in GAME TREES | Ø In a normal search problem, the optimal solution would be a sequence of act
+ 13 
+ 14 Minimax Algorithm | Ø Given a game tree, the optimal strategy can be determined from the minimax | value of ea
+ 15 Example | 14
+ 16 Step1: Maximizer will choose the best | values from its children | 15
+ 17 Step 2: Minimizer will choose the minimum | values from its children | 16
+ 18 Step 3: Maximizer will choose the maximum | values from its children | 17
+ 19 Minimax.Example
+ 20 Implementation of MINIMAX algorithm | • The minimax algorithm works similar to Depth first search of the game 
+ 21 Minimax Algorithm
+ 22 Properties of Mini-Max algorithm: | • Complete- Min-Max algorithm is Complete. It will definitely find a | sol
+ 23 
+ 24 Limitation of the Mini max Algorithm: | • The main drawback of the minmax algorithm is that it gets really slo
+ 25 
+ 26 
+ 27 ALPHA-BETA | PRUNING
+ 28 Alpha Beta | • Alpha-betaPruning | pruning is a modified version of the minimax algorithm. It
+ 29 Minimax with alpha-beta pruning: The algorithm | • The two-parameter can be defined as: | – Alpha: The best (h
+ 30 Key points | • The Max player will only update the value of alpha. | • The Min player will only update the val
+ 31 Step 1 | At the first step the, Max player will start first move from node A where α= -∞ | and β= +∞, these va
+ 32 Step 2 | At Node D, the value of α will be calculated as its turn for Max. The value of α is | compared with f
+ 33 Step 3 | Now algorithm backtrack to node B, where the value of β will | change as this is a turn of Min, Now β
+ 34 Step 4 | At node E, Max will take its turn, and the value of alpha will change. The | current value of alpha w
+ 35 Step 5 | • At next step, algorithm again backtrack the tree, from node B to node | A. At node A, the value of 
+ 36 Step 6 | At node F, again the value of α will be compared with left child which is | 0, and max(3,0)= 3, and t
+ 37 Step 7 | Node F returns the node value 1 to node C, at C α= 3 and β= +∞, here the value | of beta will be chan
+ 38 Step 8 | C now returns the value of 1 to A here the best value for A is max (3, 1) = 3. | Following is the fin
+ 39 Tutorial : Perform Alpha-Beta Pruning on | the following tree
+ 40 Answer:-
+ 41 
+ 42 
+ 43 
+ 44 
+ 45 
+ 46 
+ 47 
+ 48 
+ 49 
+ 50 
+ 51 
+ 52 
+ 53 
+ 54 
+ 55 
+ 56 
+ 57 
+ 58 
+ 59 
+ 60 
+ 61 
+ 62 
+ 63 
+ 64 
+ 65 
+ 66 
+ 67 
+ 68 
+ 69 
+ 70 
+ 71 
+ 72 
+ 73 
+ 74 
+ 75 
+ 76 
+ 77 
+ 78 
+ 79 
+ 80 
+ 81 
+ 82 
+ 83 
+ 84 
+ 85 
+ 86 
+ 87 
+ 88 
+ 89 
+ 90 
+ 91 
+ 92 
+ 93 
+ 94 
+ 95 
+ 96 
+ 97 
+ 98 
+ 99 
+100 
+101 
+102 
+103 
+104 
+105 
+106 
+107 
+108 
+109 
+110 
+111 Tutorial
+112 HEURISTICS
+113 HEURISTIC FUNCTIONS | •8-puzzle search space | ◦Typical solution length: 20 steps
+114 Admissible Heuristics | h1 = the number of misplaced tiles. For Figure 3.28, all of the eight tiles are out | 
+115 Heuristic Performance | Experiments on sample problems can determine the number of nodes searched and CPU time
+116 Experimental Results on 8-puzzle problems
+117 Quality of Heuristics | Since A* expands all nodes whose f value is less than that of an optimal solution, it 
+118 Inventing Heuristics | Many good heuristics can be invented by considering relaxed versions of the problem | (
+119 Heuristic Search Strategy | Heuristic search uses problem specific knowledge while searching in state space. |
+120 Generate and Test Search | https://www.geeksforgeeks.org/machine-learning/generate-and-test-search/ | https://
+121 MODULE 2 Part 1 ENDS | THANK YOU
+122 CLICK HERE TO VISIT OUR WEBSITE | CLICK THE LOGO TO JOIN IN OUR SOCIAL MEDIAS FOR UPDATES | CLICK HERE TO CHEC
+123 
+===== M3 AI PECST522 KTUNOTES.LIVE .pdf
+  1 CLICK TO JOIN | SOCIAL MEDIAS | Whatsapp
+  2 PECST522 | ARTIFICIAL INTELLIGENCE | MODULE 3
+  3 Module 3 SYLLABUS- (KBA) | Knowledge Based Agents:- | The Wumpus World, Logic,
+  4 Logics
+  5 Logical Agents | Humans can know “things” and “reason” | Representation: How are things stored?
+  6 Logical Agents | “Logical AI: | The idea is that an agent can represent knowledge of its world,
+  7 Knowledge-Based Agents | Ø Central component of a Knowledge-Based Agent is a Knowledge-Base | Ø A set of sente
+  8 Knowledge Base | REPRESENTATION - AI 7
+  9 Knowledge Base | Ø Performance Measure: Performance measure is the unit to define the success | of an agent. P
+ 10 A simple knowledge-based agent | REPRESENTATION - AI 9
+ 11 Logic as a KR language | Multi-valued Modal Temporal Non-monotonic | Logic Logic
+ 12 Logics | ØLogics are formal languages for representing information such that conclusions can be drawn | ØSynta
+ 13 REPRESENTATION - AI 12
+ 14 Knowledge Representation | REPRESENTATION - AI 13
+ 15 Entailment | Ø Entailment means that one thing follows logically from another: KB ╞ α | Ø Knowledge base KB en
+ 16 REPRESENTATION - AI 15
+ 17 Inference and Entailment | Ø Inference is a procedure that allows new sentences to be derived from a | knowled
+ 18 REPRESENTATION - AI 17
+ 19 Inference and Entailment | Ø M is a model of a sentence α if α is true in M | Ø M(α) is the set of all models 
+ 20 Technical Terms: Soundness and | Completeness | Soundness: inference proves only true things.
+ 21 REPRESENTATION - AI 20
+ 22 REPRESENTATION - AI 21
+ 23 REPRESENTATION - AI 22
+ 24 The Wumpus World
+ 25 REPRESENTATION - AI 24
+ 26 REPRESENTATION - AI 25
+ 27 Propositional Logic
+ 28 Propositional Logic simplest logic | Ø Syntax of PL: defines the allowable sentences or propositions. | Ø Defi
+ 29 Atomic Proposition | Examples of atomic propositions: | Ø 2+2=4 is a true proposition
+ 30 Examples of compound/complex propositions | Let p, p1, and p2 be propositions | • Negation ¬p is also a propos
+ 31 REPRESENTATION - AI 30
+ 32 Truth Table | The semantics define the rules to determine the truth of a sentence. | • Semantics can be specif
+ 33 Building Propositions | Negation Conjunction If and only if | Exclusive OR Disjunction Implication
+ 34 Precedence of operators | 1. Expressions in parentheses are processed (inside to outside) | 2. Negation
+ 35 Building proposition | REPRESENTATION - AI 34
+ 36 Logical Equivalence | Two propositions p and q are logically equivalent if and only if the columns in | the tr
+ 37 Properties | • Commutativity: • ¬(¬p) = p | p∧q=q∧p •p∧p=p p∨p=p
+ 38 Tautology and contradiction | • Tautology is a proposition which is always true | • Contradiction is a proposi
+ 39 Contrapositive and Inverse | Conditional statement: “If it is raining, then the grass is wet.” | Given an impl
+ 40 Inference (Modus Ponens) | REPRESENTATION - AI 39
+ 41 Modus ponens- Truth Table | Implication | REPRESENTATION - AI 40
+ 42 Modus Tollens | REPRESENTATION - AI 41
+ 43 And Elimination, Unit Resolution | from a conjunction, any of the conjuncts can be inferred. | For example, fr
+ 44 DNF and CNF | A normal form is a canonical way to write a logical sentence. It turns out | that any sentence c
+ 45 REPRESENTATION - AI 44
+ 46 REPRESENTATION - AI 45
+ 47 REPRESENTATION - AI 46
+ 48 REPRESENTATION - AI 47
+ 49 Resolution | Theorem proving by means of contradiction | Many statements and we need conclusions
+ 50 REPRESENTATION - AI 49
+ 51 REPRESENTATION - AI 50
+ 52 REPRESENTATION - AI 51
+ 53 REPRESENTATION - AI 52
+ 54 REPRESENTATION - AI 53
+ 55 FOL
+ 56 REPRESENTATION - AI 55
+ 57 REPRESENTATION - AI 56
+ 58 REPRESENTATION - AI 57
+ 59 REPRESENTATION - AI 58
+ 60 REPRESENTATION - AI 59
+ 61 REPRESENTATION - AI 60
+ 62 REPRESENTATION - AI 61
+ 63 REPRESENTATION - AI 62
+ 64 REPRESENTATION - AI 63
+ 65 REPRESENTATION - AI 64
+ 66 REPRESENTATION - AI 65
+ 67 REPRESENTATION - AI 66
+ 68 REPRESENTATION - AI 67
+ 69 REPRESENTATION - AI 68
+ 70 REPRESENTATION - AI 69
+ 71 REPRESENTATION - AI 70
+ 72 REPRESENTATION - AI 71
+ 73 REPRESENTATION - AI 72
+ 74 REPRESENTATION - AI 73
+ 75 REPRESENTATION - AI 74
+ 76 REPRESENTATION - AI 75
+ 77 REPRESENTATION - AI 76
+ 78 REPRESENTATION - AI 77
+ 79 REPRESENTATION - AI 78
+ 80 REPRESENTATION - AI 79
+ 81 REPRESENTATION - AI 80
+ 82 REPRESENTATION - AI 81
+ 83 REPRESENTATION - AI 82
+ 84 REPRESENTATION - AI 83
+ 85 REPRESENTATION - AI 84
+ 86 REPRESENTATION - AI 85
+ 87 REPRESENTATION - AI 86
+ 88 REPRESENTATION - AI 87
+ 89 REPRESENTATION - AI 88
+ 90 REPRESENTATION - AI 89
+ 91 REPRESENTATION - AI 90
+ 92 REPRESENTATION - AI 91
+ 93 REPRESENTATION - AI 92
+ 94 Module 3 SYLLABUS- (KBA) | Knowledge Based Agents:- | The Wumpus World, Logic,
+ 95 19-11-2024 Downloaded from | REPRESENTATION - AI 94
+ 96 19-11-2024 Downloaded from | REPRESENTATION - AI 95
+ 97 19-11-2024 Downloaded from | REPRESENTATION - AI 96
+ 98 19-11-2024 Downloaded from | REPRESENTATION - AI 97
+ 99 19-11-2024 Downloaded from | REPRESENTATION - AI 98
+100 19-11-2024 Downloaded from | REPRESENTATION - AI 99
+101 19-11-2024 Downloaded from | REPRESENTATION - AI 100
+102 19-11-2024 Downloaded from | REPRESENTATION - AI 101
+103 Forward Chaining | RULES | FACTS
+104 19-11-2024 Downloaded from | REPRESENTATION - AI 103
+105 19-11-2024 Downloaded from | REPRESENTATION - AI 104
+106 19-11-2024 Downloaded from | REPRESENTATION - AI 105
+107 19-11-2024 Downloaded from | REPRESENTATION - AI 106
+108 19-11-2024 Downloaded from | REPRESENTATION - AI 107
+109 19-11-2024 Downloaded from | REPRESENTATION - AI 108
+110 19-11-2024 Downloaded from | REPRESENTATION - AI 109
+111 19-11-2024 Downloaded from | REPRESENTATION - AI 110
+112 Backward Chaining | Back | 19-11-2024 Downloaded from
+113 CLICK HERE TO VISIT OUR WEBSITE | CLICK THE LOGO TO JOIN IN OUR SOCIAL MEDIAS FOR UPDATES | CLICK HERE TO CHEC
+114 
+===== M4 AI PECST522 KTUNOTES.LIVE .pdf
+  1 CLICK TO JOIN | SOCIAL MEDIAS | Whatsapp
+  2 PECST522 ARTIFICIAL INTELLIGENCE | MODULE 4: REINFORCEMENT LEARNING | Part A. Foundations You Need First
+  3 A reward today is usually worth more than the same reward in future. We multiply a reward | received t steps l
+  4 If we know all the probabilities and rewards, the Bellman equations are just simple equations that we | can so
+  5 Column 1 Column 2 Column 3 Column 4 | Row 3 0.8516 0.9078 0.9578 +1 | Row 2 0.8016 wall 0.7003 −1
+  6 • In a new game the program soon meets positions that are very different from the database, | and its learned 
+  7 • Action-utility learning. Learn Q(s, a) (the quality function): the sum of rewards from s onwards | if action
+  8 In very simple words | Passive = passenger in a taxi that always takes a fixed route. The passenger cannot cha
+  9 Direct estimation is like judging a restaurant only by the average score of the meals you ate there. It | work
+ 10 Why does this work? | With more trials the counts get closer to the true 0.8 / 0.1 / 0.1 probabilities. With o
+ 11 It is called temporal difference because it uses the difference between utility estimates at successive | time
+ 12 A subtle point the book raises | TD uses only the observed successor s′, whereas the Bellman equation involves
+ 13 2. The utilities it needs are those of the optimal policy, which obey Equation 23.4: U(s) = max | over a of Σ 
+ 14 Time step t 1 10 100 1000 | Probability of random action 1/t 1 (always random) 0.1 0.01 0.001 | It converges t
+ 15 3.3 Safe exploration | Until now bad outcomes only teach the agent something. Losing a chess game costs only p
+ 16 Two policies: “ignore red light” and “obey”. Two possible worlds: h1 (ignoring is harmless) and h2 | (ignoring
+ 17 Episode Step Calculation New Q | 1 S1 to S2 0 + 0.5 × (0 + 0.9 × 0 − 0) = 0 Q(S1,R) = 0 | 1 S2 to S3 0 + 0.5 ×
+ 18 Point Q-learning SARSA | Policy type Off-policy On-policy | Question it answers What would this action be wort
+ 19 • It also gives inductive generalization: the agent can generalise from visited states to states | never visit
+ 20 Check another square: before, Û(3,3) = 0.5 + 0.6 + 0.3 = 1.4; after, 0.46 + 0.48 + 0.18 = 1.12. It | changed t
+ 21 5. Now any small non-zero weight on the linear features makes the car slide towards one side, | and it crashes
+ 22 Reward shaping (a method from animal training) adds extra rewards, called pseudorewards, for | making progress
+ 23 choose( A(s) ) | Learning converts the partial program into a complete program by learning how each choice sho
+ 24 Remember for exam | Tools for generalization: function approximation (linear or deep), reward shaping (pseudor
+ 25 The parameter β > 0 sets the “softness”. For large β compared to the gaps between Q-values, | softmax approach
+ 26 In plain words: after each trial, look at the actions you took. If the reward after an action was high, | make
+ 27 Two remedies: (1) test in simulation, notice bad behaviour, and adjust the reward; (2) find extra | informatio
+ 28 policies, so rewards can be recovered only up to shaping, which is not a serious problem | because a robot usi
+ 29 Intuition with two features (our example) | Features: f1 = average excess speed, f2 = average closeness to obs
+ 30 NEUROGAMMON (1990) TD-GAMMON (1992) | Training data 400 games Tesauro played against himself Self-play, 300,00
+ 31 • The four state variables are continuous, but the actions are discrete: jerk left or jerk right. This | is ca
+ 32 Wrong idea Correct idea | “TD gives the same answer as ADP after Only in the limit. TD makes one small adjustm
+ 33 stuck with the lower route from Trial 8 onwards and never found the better upper route; | policy loss 0.235. |
+ 34 Year / person Contribution | Sutton (1988, 1990) Mathematical understanding of TD methods; DYNA (TD with | sim
+ 35 Q8. f(u,n) with R⁺ = 2, N_e = 4. What is f(0.6, 2) and f(0.6, 4)? | Answer: f(0.6, 2) = 2 because 2 < 4. f(0.6
+ 36 Name Formula Where used | Approx. TD (23.11) θ_i ← θ_i + α [R + γÛ(s′) − Û(s)] ∂Û(s)/∂θ_i Approximation | Appr
+ 37 CLICK HERE TO VISIT OUR WEBSITE | CLICK THE LOGO TO JOIN IN OUR SOCIAL MEDIAS FOR UPDATES | CLICK HERE TO CHEC
+ 38 

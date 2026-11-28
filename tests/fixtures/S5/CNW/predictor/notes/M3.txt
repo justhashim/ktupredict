@@ -1,0 +1,2679 @@
+KTUNOTES.LIVE                           2024 SCHEME NOTES
+
+
+
+
+CLICK TO JOIN
+ SOCIAL MEDIAS
+
+
+
+
+   Whatsapp
+   (For notes updates get instantly
+         and for discussion)
+
+
+
+    Telegram
+   (For notes updates and discussions
+            internship offers)
+
+
+
+    Instagram
+    (For notification updates)
+
+
+
+
+      Website
+     (enter and get more resources
+          from our website )
+
+
+
+    Search bot
+    (to search notes very fastly)
+MODULE 03
+SYLLABUS: Data-Link Layer: Data link control (DLC), Multiple access protocols (MAC), Link-layer
+addressing, Ethernet protocol, Connecting devices. Wireless LANs, Mobile IP.
+
+
+
+
+DATA-LINK LAYER
+Introduction to the Data-Link Layer
+At the network layer, a datagram goes from one host to another host anywhere in the world. On the way, it
+passes through many networks joined by routers. The data-link layer moves the datagram across one
+network (link) at a time.
+Nodes and Links
+    • The two end hosts and the routers are called nodes.
+    • The networks between the nodes are called links.
+    • Application, transport and network layers work end to end. The data-link layer works node to
+      node.
+    • Only one data-link layer is used at the source or destination. A router uses two, one for each
+      network it connects.
+
+
+
+
+About Figure: A small part of the Internet with six nodes (two hosts and four routers) and five links (three
+LANs and two point-to-point networks).
+Two Types of Links
+The data-link layer controls how the medium is used.
+
+          Type                            Meaning                                  Example
+Point-to-point link        The link is dedicated to two devices     Two friends talking on home phones
+Broadcast link             The link is shared by many devices       Cell phones (the air is shared)
+
+
+
+
+                                  Downloaded from KTUNOTES.LIVE
+Two Sublayers
+The data-link layer is divided into two sublayers.
+
+             Sublayer                                              Work
+                                   Handles issues common to both point-to-point and broadcast links
+Data Link Control (DLC)
+                                   (framing, flow control, error control)
+                                   Handles issues of broadcast links only (who may use the shared
+Media Access Control (MAC)
+                                   medium)
+
+
+
+
+About Figure: (a) A broadcast link has both the DLC and MAC sublayers. (b) A point-to-point link needs
+only the DLC sublayer.
+
+Data Link Control (DLC)
+DLC deals with communication between two adjacent nodes, whether the link is dedicated or shared. Its
+functions are framing, flow control, error control, and error detection and correction.
+Framing
+The physical layer sends bits as signals. The data-link layer packs the bits into frames so that one frame
+can be told apart from the next.
+    • Framing adds a sender address and a destination address. The destination address says where the
+      frame goes. The sender address helps the receiver send an acknowledgment.
+    • The whole message is not sent in one big frame. Reason: a big frame makes flow and error control
+      inefficient, because even a single-bit error would force the whole frame to be sent again. With
+      small frames, only the damaged small frame is resent.
+Frame size
+    • Fixed-size framing: the size itself marks the boundary, so no delimiter is needed. Example: ATM,
+      which uses fixed-size frames called cells.
+    • Variable-size framing: used in LANs. We need a way to mark where one frame ends and the next
+      begins. Two methods were used: character-oriented and bit-oriented.
+Character-oriented (byte-oriented) framing
+    • The data is made of 8-bit characters (for example ASCII). The header and trailer are also multiples
+      of 8 bits.
+    • A 1-byte flag is added at the beginning and at the end of the frame.
+
+
+
+
+About Figure: A frame has a flag, a header, a variable number of characters of data from the upper layer, a
+trailer and a flag.
+
+                                  Downloaded from KTUNOTES.LIVE
+Problem: the data (pictures, audio, video) may contain a byte with the same pattern as the flag. The
+receiver would think the frame has ended.
+Solution: byte stuffing (character stuffing)
+    1. The sender adds a special byte called the escape character (ESC) before every flag-like byte in the
+       data.
+    2. The receiver removes the ESC and treats the next byte as data, not as a flag.
+    3. If the data itself contains an ESC byte, the sender adds another ESC before it. The receiver
+       removes the first ESC and keeps the second as data.
+Byte stuffing is adding one extra byte whenever there is a flag or escape character in the data.
+
+
+
+
+About Figure: The data contains a Flag and an ESC. The sender stuffs two extra ESC bytes. The receiver
+removes them (unstuffing) and delivers the original data to the upper layer.
+Drawback: modern codes such as Unicode use 16-bit and 32-bit characters, which do not fit 8-bit
+characters well. So the trend is towards bit-oriented protocols.
+Bit-oriented framing
+    • The data is just a sequence of bits. The upper layer decides whether it is text, graphics, audio or
+      video.
+    • The flag is the 8-bit pattern 01111110, placed at the start and the end of the frame.
+
+
+
+
+About Figure: A frame has the flag 01111110, a header, a variable number of data bits, a trailer and the
+flag 01111110.
+
+Problem: the flag pattern may appear inside the data.
+Solution: bit stuffing
+    1. The sender watches the data. Whenever it sees a 0 followed by five consecutive 1s, it adds an
+       extra 0 after them. This is done even if the next bit is already 0.
+    2. The receiver removes the extra 0 after every 0 followed by five 1s.
+    3. So the pattern 01111110 can never appear inside the data. The real flag is not stuffed.
+
+Example: the data pattern 01111110 becomes 011111010 after stuffing.
+Bit stuffing is adding one extra 0 whenever five consecutive 1s follow a 0 in the data, so that the receiver
+does not mistake the data for a flag.
+
+
+
+                                  Downloaded from KTUNOTES.LIVE
+About Figure: The sender stuffs two extra 0 bits into the data. The receiver removes them and gets the
+original data back.
+
+ Parameter                         Byte stuffing                                  Bit stuffing
+                                                                   Bit-oriented protocols (for example
+Used in         Character-oriented protocols (for example PPP)
+                                                                   HDLC)
+Flag            1 byte (protocol dependent)                        01111110
+What is         An extra byte (ESC) before a flag or ESC in the An extra 0 bit after a 0 followed by five
+added           data                                            1s
+Unit of data    8-bit characters                                   Any bits
+
+MODEL QUESTION (3 Marks): Define framing. Explain the use of byte stuffing and bit stuffing in
+making a frame’s boundaries clear if the data itself contains the flag pattern.
+
+Flow Control and Error Control
+Flow control controls how much data a sender may send before it gets an acknowledgment. The idea is the
+same as at the transport layer. But at the data-link layer it works node to node (across one link), not end to
+end.
+Error control means error detection and correction. It lets the receiver tell the sender about lost or
+damaged frames and makes the sender resend them. At this layer, error control is mostly error detection
+and retransmission. It is also node to node: every time a frame crosses a link, we must be sure it is not
+corrupted.
+If a frame is corrupted, most link-layer protocols simply discard it and let the upper layers ask for a
+resend. Some wireless protocols try to correct the frame.
+Error Detection and Correction
+Types of errors
+    • Single-bit error: only 1 bit in a data unit changes (1 to 0 or 0 to 1).
+    • Burst error: 2 or more bits change.
+    • Burst errors are more likely, because noise usually lasts longer than one bit time. At 1 kbps, a noise
+      of 1/100 s damages 10 bits. At 1 Mbps, the same noise damages 10,000 bits.
+
+
+
+
+                                   Downloaded from KTUNOTES.LIVE
+About Figure: (a) One bit of the received data differs from the sent data. (b) Several bits in a row differ.
+The length of the burst is counted from the first to the last damaged bit.
+
+Redundancy: To detect or correct errors, the sender adds extra (redundant) bits to the data. The receiver
+removes them after checking.
+
+Detection versus correction:
+    • Detection: we only ask “Is there an error? yes or no”. It is easy.
+    • Correction: we must know how many bits are wrong and where. It is much harder. This book
+      concentrates on detection.
+
+Coding
+Redundancy is added by coding schemes. There are two kinds: block coding and convolution coding. We
+study block coding.
+
+Block coding:
+    • The message is divided into blocks of k bits, called datawords.
+    • r redundant bits are added to make an n-bit codeword.
+    • There are 2 k datawords and 2 n codewords. Since n > k, some codewords are never used. They are
+      invalid (illegal) codewords.
+
+                                      Length of a codeword, n = k + r
+                                                                        n     k
+                               Number of invalid codewords, N invalid =2 −2
+
+Where k = dataword bits, r = redundant bits, n = codeword bits.
+
+Error detection with block coding: The receiver can detect an error if (1) it has a list of valid codewords
+and (2) the codeword has changed into an invalid one.
+    • If the received word is valid, it is accepted and the dataword is taken out.
+    • If it is invalid, it is discarded.
+    • If a codeword is damaged but becomes another valid codeword, the error is not detected.
+
+
+
+
+About Figure: The sender’s generator makes an n-bit codeword from a k-bit dataword. The receiver’s
+checker tests the codeword. A valid codeword is accepted and the dataword is extracted. An invalid one is
+discarded.
+
+Example: (k = 2, n = 3), Datawords 00, 01, 10, 11 give codewords 000, 011, 101, 110. The sender sends
+011.
+     • Receives 011: valid, dataword 01 is taken.
+     • Receives 111 (one bit changed): invalid, discarded.
+     • Receives 000 (two bits changed): valid, so the receiver wrongly takes dataword 00. The error is not
+       detected.
+An error-detecting code can detect only the types of errors it was designed for.
+                                  Downloaded from KTUNOTES.LIVE
+Hamming distance:
+    • The Hamming distance between two words of the same size is the number of positions where
+      the bits differ. It is written d(x, y).
+    • It equals the number of 1s in x XOR y.
+    • The distance between the sent and received codeword is the number of bits that are in error.
+
+                            Hamming distance, d (x , y)=number of 1s in (x⊕y)
+
+Example: d(000, 011) = 2, since 000 ⊕ 011 = 011 (two 1s). d(10101, 11110) = 3, since 10101 ⊕ 11110 =
+01011 (three 1s).
+Minimum Hamming distance ( d min ): is the smallest distance between any two valid codewords. To
+guarantee detection of up to s errors, the minimum distance must be:
+
+                             Minimum distance for detecting s errors, d min =s+1
+
+Reason: s errors move the codeword at most s steps away. If valid codewords are at least s + 1 apart, the
+damaged word cannot become another valid word.
+Examples: If the code has d min = 2, so it detects only 1 error. A code with d min = 4 detects up to 3 errors (s
+= d min − 1).
+Linear block codes:
+    • Almost all block codes in use are linear.
+    • In a linear block code, the XOR of any two valid codewords is another valid codeword.
+    • For such a code, d_min equals the number of 1s in the non-zero codeword that has the fewest
+      1s. (In Table 5.1 the non-zero codewords have 2, 2 and 2 ones, so d_min = 2.)
+Parity-check code:
+    •   A simple, popular linear code. A k-bit dataword becomes an n = k + 1 bit codeword.
+    •   The extra parity bit makes the total number of 1s in the codeword even (even parity).
+    •   d_min = 2, so it detects single-bit errors.
+    •   It can detect any odd number of errors, but not an even number.
+
+                         Parity bit (even parity, 4-bit dataword), r 0 =a 3⊕a 2 ⊕a 1⊕a 0
+(Addition modulo 2. The result is 0 if the number of 1s is even, 1 if odd.)
+
+At the receiver, the checker adds all 5 bits (modulo 2). The result is the syndrome: 0 means no detectable
+error, 1 means an error (the dataword is discarded).
+
+
+
+
+                                   Downloaded from KTUNOTES.LIVE
+About Figure: The sender’s generator adds a parity bit r0 to the dataword a3 a2 a1 a0. The receiver’s
+checker computes a 1-bit syndrome s0. The decision logic accepts the data if s0 = 0 and discards it if s0 =
+1.
+
+Example: Dataword 1011 gives codeword 10111.
+
+           Case            Received Syndrome                               Result
+No error                    10111          0       Dataword 1011 accepted
+One data bit wrong          10011          1       Discarded
+Parity bit wrong            10110          1       Discarded (the code cannot tell which bit is wrong)
+Two errors (r0 and a3)      00110          0       Wrongly accepted (even number of errors cancel)
+Three errors                01011          1       Discarded (odd number detected)
+Cyclic codes
+    • A cyclic code is a linear block code with one more property: if a codeword is rotated (cyclically
+      shifted), the result is another codeword.
+    • Example: if 1011000 is a codeword, then 0110001 is also a codeword.
+Cyclic Redundancy Check (CRC)
+    • CRC is a cyclic code used in LANs and WANs. Example: C(7, 4), where dataword k = 4 and
+      codeword n = 7.
+Encoder (sender):
+    1. Take the k-bit dataword.
+    2. Add (n − k) zeros to its right. This is the augmented dataword.
+    3. Divide it by a divisor of size (n − k + 1) bits, using modulo-2 division. Both sides agree on the
+       divisor.
+    4. Throw away the quotient. The remainder (n − k bits) is the CRC.
+    5. Add the remainder to the dataword. This is the codeword.
+Modulo-2 division rules:
+    • Addition and subtraction are the same: XOR. Multiplication is AND.
+    • At each step, XOR a copy of the divisor with the leading bits. Bring down one more bit.
+    • If the leftmost bit of the part being used is 0, use an all-zero divisor for that step.
+
+
+
+
+                                 Downloaded from KTUNOTES.LIVE
+About Figure: The dataword 1100 plus three zeros (1100000) is divided by the divisor 1101. The
+remainder 001 is added to the dataword to give the codeword 1100001. Steps with a leading 0 use the
+divisor 0000.
+Decoder (receiver):
+    1. Divide the whole received codeword by the same divisor.
+    2. The remainder is the syndrome (n − k bits).
+    3. If the syndrome is all zeros, there is no error (with high probability). The dataword is accepted.
+    4. Otherwise the codeword is discarded.
+
+
+
+
+About Figure: The encoder adds zeros to the dataword and divides by the shared divisor to get the
+remainder r2 r1 r0. The decoder divides the received codeword by the same divisor, forms a 3-bit
+syndrome and accepts or discards the data.
+
+
+
+
+About Figure: Left: an uncorrupted codeword gives syndrome 000 and the dataword is accepted. Right: a
+corrupted codeword gives a non-zero syndrome (011) and the dataword is discarded.
+
+Divisor (generator): Standard divisors are named by the degree of the polynomial. The number of bits is
+one more than the degree.
+
+
+                                  Downloaded from KTUNOTES.LIVE
+      Name                                Binary                                            Used in
+CRC-8             100000111                                                ATM header
+CRC-10            11000110101                                              ATM AAL
+CRC-16            10001000000100001                                        HDLC
+CRC-32            100000100110000010001110110110111                        LANs
+
+A good generator must (1) have at least two bits and (2) have 1 as both the leftmost and rightmost bit.
+Polynomial form: A divisor can be written as a polynomial. For example, the bits 1101 are written x³ + x²
++ 1 (the bit positions with 1 give the powers of x).
+
+Performance of CRC:
+      • Single-bit errors: all are detected by every good generator.
+      • Odd number of errors: all are detected if the generator can be divided evenly by (11)₂, that is (x +
+        1). Otherwise only some are detected.
+      • Burst errors (L = length of the burst, r = number of check bits = generator length − 1):
+             • L ≤ r: all are detected.
+             • L = r + 1: detected with probability 1 − (0.5)(r − 1)
+             • L > r + 1: detected with probability 1 − (0.5)r
+
+                        Detection probability of burst errors (L = r + 1), P=1−(0.5)r−1
+                                                                                        r
+                         Detection probability of burst errors (L > r + 1), P=1−(0.5)
+
+Advantage: CRC is easy and very fast to implement in hardware (with shift registers).
+
+MODEL QUESTION (6 Marks): A data unit 100100 is to be sent using CRC with the generator
+polynomial g(x) = x³ + x² + 1. i) Find the CRC bits and the codeword to be transmitted. ii) The codeword is
+received without any change during transmission. Show, by performing the check at the receiver, that the
+data is not corrupted.
+Solution
+      1. Given: dataword = 100100 (k = 6). Generator g(x) = x³ + x² + 1.
+      2. Divisor from the polynomial: the coefficients of x³, x², x¹, x⁰ are 1, 1, 0, 1. So the divisor is 1101.
+         It has 4 bits, so the degree is 3, and the number of CRC bits is 3.
+      3. Augment the dataword: add 3 zeros. The dividend is 100100000 (9 bits).
+      4. Modulo-2 division of 100100000 by 1101:
+
+           Bits
+Step                     Divisor used          XOR result     Remainder carried (next bit brought down)
+           used
+  1       1001               1101                  0100                 100, bring down 0 → 1000
+  2       1000               1101                  0101                 101, bring down 0 → 1010
+  3       1010               1101                  0111                  111, bring down 0 → 1110
+  4        1110              1101                  0011                 011, bring down 0 → 0110
+  5        0110     0000 (leftmost bit is 0)       0110                 110, bring down 0 → 1100
+  6        1100              1101                  0001                       001 (no bits left)
+
+
+
+
+                                    Downloaded from KTUNOTES.LIVE
+    5. (i) Result: the remainder is 001. So the CRC bits are 001.
+       The codeword = dataword + CRC = 100100 001 = 100100001.
+    6. (ii) Check at the receiver. The received codeword is 100100001 (unchanged). Divide it by 1101:
+
+ Step    Bits used    Divisor used      XOR result        Remainder carried (next bit brought down)
+   1       1001           1101             0100                    100, bring down 0 → 1000
+   2       1000           1101             0101                    101, bring down 0 → 1010
+   3       1010           1101             0111                    111, bring down 0 → 1110
+   4       1110           1101             0011                    011, bring down 0 → 0110
+   5       0110           0000             0110                    110, bring down 1 → 1101
+   6       1101           1101             0000                                000
+
+    7. Final answer: the syndrome is 000 (all zeros). So the codeword is accepted and the data 100100 is
+       not corrupted.
+
+
+Checksum
+    • A checksum can be used on a message of any length. In the Internet it is used mostly at the
+      network and transport layers.
+    • At the source, the message is divided into m-bit units. The generator makes one extra m-bit unit,
+      the checksum, and sends it with the message.
+    • At the destination, the checker makes a new checksum from the message and the received
+      checksum. If the result is all 0s, the message is accepted. Otherwise it is discarded.
+
+
+
+
+About Figure: The sender’s generator adds an m-bit checksum to the message. The receiver’s checker
+recalculates the checksum from all units. All 0s means accept, otherwise discard.
+
+Idea: Send the numbers and also their sum. Example 5.8: numbers (7, 11, 12, 0, 6) are sent as (7, 11, 12, 0,
+6, 36). The receiver adds the first five and compares with 36.
+
+One’s complement addition: The sum 36 needs more than 4 bits. In one’s complement arithmetic, a
+number of m bits is kept in m bits by adding the extra left bits to the right m bits (wrapping).
+   • 36 = 100100. Add the extra left bits (10) to the right 4 bits (0100): 10 + 0100 = 0110 = 6.
+
+Checksum: The sender sends the complement of the sum. The complement means changing all 1s to 0s
+and all 0s to 1s (the same as subtracting from 2 m − 1).
+
+
+                                  Downloaded from KTUNOTES.LIVE
+                                        Checksum=(2 m −1)−Sum
+
+Example: Sum = 6, so the checksum = 15 − 6 = 9 (0110 and 1001 are complements). The sender sends (7,
+11, 12, 0, 6, 9). The receiver adds all six in one’s complement and gets 15 (all 1s). The complement of 15 is
+0, so there is no error.
+
+
+
+
+About Figure: The sender adds 7, 11, 12, 0 and the initial checksum 0 to get the sum 6 and sends the
+checksum 9. The receiver adds all six numbers and gets 15, whose complement is 0.
+
+Internet checksum: It uses 16-bit words:
+
+                      Sender                                                Receiver
+1. Divide the message into 16-bit words               1. Receive the message and checksum
+2. Set the checksum word to 0                         2. Divide the message into 16-bit words
+3. Add all words (including the checksum word) in
+                                                  3. Add all words in one’s complement
+one’s complement
+4. Complement the sum. This is the checksum           4. Complement the sum. This is the new checksum
+5. Send the checksum with the data                    5. If the new checksum is 0, accept, otherwise reject
+
+Performance: It uses only 16 bits for any message size, but it is weaker than CRC. For example, if one
+word is increased and another is decreased by the same amount, the sum does not change, so the error is
+not detected. Also, swapping two 16-bit words is not detected, because the checksum treats all words
+equally (no weight for position).
+
+Other checksums:
+    • Fletcher checksum: gives each data item a weight by position. The 8-bit version works on bytes
+      (modulo 256) and gives a 16-bit checksum. The 16-bit version works on 16-bit items (modulo
+      65,536) and gives a 32-bit checksum.
+    • Adler checksum: a 32-bit checksum like the 16-bit Fletcher, but it works on single bytes, uses a
+      prime modulus (65,521) and starts with L = 1. A prime modulus detects some patterns better.
+    • The trend for new Internet protocols is to use CRC instead of the checksum.
+
+
+
+
+                                  Downloaded from KTUNOTES.LIVE
+High-Level Data Link Control (HDLC)
+HDLC is a bit-oriented protocol for communication over point-to-point and multipoint links. It
+implements the Stop-and-Wait protocol.
+Transfer modes
+         Mode                       Configuration                              Description
+                                                                The primary sends commands. A
+Normal Response        Unbalanced: one primary station and
+                                                                secondary can only respond. Used for
+Mode (NRM)             many secondary stations
+                                                                point-to-point and multipoint links
+Asynchronous           Balanced: point-to-point link, each
+Balanced Mode          station is both primary and secondary    The common mode today
+(ABM)                  (peers)
+
+
+
+
+About Figure: (a) Point-to-point NRM: one primary sends commands to one secondary, which responds.
+(b) Multipoint NRM: one primary and several secondaries.
+
+
+
+
+About Figure: Two combined stations on a point-to-point link, each able to send commands and
+responses.
+Frames
+HDLC has three types of frames:
+
+             Frame                                                  Use
+                                  Carries user data and also flow and error control information
+Information frame (I-frame)
+                                  (piggybacking)
+                                  Carries only control information (flow and error control) when
+Supervisory frame (S-frame)
+                                  piggybacking is not possible
+Unnumbered frame (U-frame) System management of the link itself
+
+Each frame can have up to six fields: flag, address, control, information, FCS, flag:
+
+
+
+
+                                  Downloaded from KTUNOTES.LIVE
+About Figure: An I-frame carries user information, an S-frame has no information field, and a U-frame
+carries management information. All have flag, address, control, FCS and flag fields.
+
+    Field                                                  Meaning
+                01111110. Marks the start and end of a frame. The ending flag of one frame can be the
+Flag
+                starting flag of the next
+                Address of the secondary station. A frame from the primary has a to address. A frame from
+Address
+                a secondary has a from address. One or more bytes
+Control         1 or 2 bytes for flow and error control. It tells the frame type
+Information User data from the network layer or management information. Length varies
+FCS             Frame check sequence: 2-byte or 4-byte CRC
+Control field
+    • I-frame: first bit 0. Then N(S) (3 bits, sequence number of this frame, 0 to 7), a P/F bit, and N(R)
+      (3 bits, acknowledgment number, used for piggybacking).
+    • S-frame: first two bits 10. Then a 2-bit code, the P/F bit and N(R) (3 bits, ACK or NAK number).
+      It has no information field.
+    • U-frame: first two bits 11. A 2-bit prefix, the P/F bit and a 3-bit suffix give up to 32 types of U-
+      frames.
+    • P/F bit has meaning only when it is 1. It means poll when sent by a primary to a secondary, and
+      final when sent by a secondary to a primary.
+
+
+
+
+About Figure: The control field of an I-frame (0, N(S), P/F, N(R)), an S-frame (1 0, code, P/F, N(R)) and a
+U-frame (1 1, code, P/F, code).
+Types of S-frames (by the 2-bit code)
+ Code              Name                                               Meaning
+  00    Receive ready (RR)           Acknowledges safe frames. N(R) is the acknowledgment number
+        Receive not ready            Acknowledges, and says the receiver is busy. It asks the sender to slow
+  10
+        (RNR)                        down (a kind of congestion control)
+                                     A NAK used in Go-Back-N. It tells the sender early that a frame is lost
+  01    Reject (REJ)
+                                     or damaged. N(R) is the negative acknowledgment number
+  11    Selective reject (SREJ)      A NAK used in Selective Repeat
+
+Point-to-Point Protocol (PPP)
+PPP is the most common protocol for point-to-point access. Millions of home users use it to connect to an
+ISP (for example over a modem and a telephone line).
+Services provided
+    •   Defines the frame format.
+    •   Defines how two devices negotiate the link setup and data exchange.
+    •   Accepts payloads from several network-layer protocols (not only IP).
+    •   Optional authentication.
+    •   Multilink PPP (connections over several links).
+    •   Network address configuration (a home user can get a temporary address).
+
+                                   Downloaded from KTUNOTES.LIVE
+Services not provided
+    • No flow control.
+    • Very simple error control. A CRC detects errors, and a damaged frame is silently discarded. The
+      upper layer must handle recovery.
+    • No sequence numbers, so frames may arrive out of order.
+    • No advanced addressing for multipoint links.
+
+Framing
+PPP is byte-oriented.
+
+
+
+
+About Figure: A PPP frame has Flag (1 byte), Address (1 byte, 11111111), Control (1 byte, 00000011),
+Protocol (1 or 2 bytes), Payload (variable), FCS (2 or 4 bytes) and Flag (1 byte).
+
+   Field                                                Meaning
+Flag        1 byte, 01111110
+Address     Constant 11111111 (broadcast address)
+Control     Constant 00000011 (like an unnumbered frame in HDLC, as there is no flow control)
+            Says what is in the payload (user data or other information). 2 bytes by default, 1 byte by
+Protocol
+            agreement
+            User data or other information. Maximum 1500 bytes by default. It is padded if smaller (there
+Payload
+            is no length field)
+FCS         2-byte or 4-byte standard CRC
+
+Byte stuffing in PPP.: The flag byte 01111110 inside the data is preceded by the escape byte 01111101.
+An escape byte in the data is also preceded by another escape byte.
+
+Transition phases of a PPP connection
+    Phase                                              What happens
+Dead           No carrier (no physical-layer signal); the line is quiet
+Establish      One node starts. The two sides negotiate options using LCP packets
+               If both agree, the user’s identity is checked (PAP or CHAP). Otherwise this phase is
+Authenticate
+               skipped
+Network        Network-layer configuration is done using NCP
+Open           Data transfer takes place
+               One side wants to end. The connection stays here until the carrier drops, then goes back to
+Terminate
+               Dead
+
+
+
+
+                                  Downloaded from KTUNOTES.LIVE
+About Figure: The states Dead, Establish, Authenticate, Network, Open and Terminate, with arrows for
+carrier detected, options agreed, authentication successful or failed, network configuration done, and
+carrier dropped.
+
+Multiplexing in PPP
+PPP uses three sets of protocols inside the payload:
+       Protocol                                             Function
+LCP (Link Control
+                         Establishes, maintains, configures and terminates the link. Negotiates options
+Protocol)
+Authentication
+                         Check the user’s identity: PAP and CHAP
+protocols (AP)
+                         One NCP for each network protocol. It configures the link for that protocol.
+NCP (Network
+                         NCP packets do not carry network data. Example: IPCP (Internet Protocol
+Control Protocol)
+                         Control Protocol) for IP
+
+Protocol field values: LCP = 0xC021, AP = 0xC023 and 0xC223, NCP = 0x8021, user data from IP =
+0x0021.
+
+
+
+
+About Figure: The PPP payload can carry LCP, authentication (PAP, CHAP), NCP (IPCP and others) or
+user data from different network protocols, identified by the protocol field.
+
+
+
+
+                                  Downloaded from KTUNOTES.LIVE
+PAP and CHAP
+                 PAP (Password                   CHAP (Challenge Handshake Authentication
+Parameter
+                 Authentication Protocol)        Protocol)
+                                                 Three-way handshake: (1) system sends a challenge
+                 Two-step: (1) user sends user
+                                                 value, (2) user applies a function to the challenge and its
+Steps            name and password, (2)
+                                                 password and sends the result, (3) system does the
+                 system accepts or denies
+                                                 same and compares
+Password sent
+              Yes                                No (kept secret)
+over the line
+                                                 Stronger, especially if the challenge value keeps
+Security         Weak
+                                                 changing
+
+Data from the network layer: After NCP configuration, the network packets are carried. The protocol
+field shows the type (for example 0x0021 for IP).
+
+Multilink PPP
+For a point-to-point link with several channels. A logical PPP frame is divided into several actual PPP
+frames, one segment on each channel. The protocol field is set to 0x003D to show a fragment. A sequence
+number is added to each fragment to show its position.
+
+
+
+
+About Figure: A logical PPP payload is split into pieces carried in the payload of PPP frames over channel
+1 and channel 2, with protocol field 0x003D.
+
+
+Multiple Access Protocols (MAC)
+    • On a dedicated link (for example a dial-up line), only a DLC protocol such as PPP is needed.
+    • On a shared (broadcast) link, many nodes use the same medium. We need a multiple-access
+      protocol to share it.
+    • It is like rules in a meeting: do not speak together, do not interrupt, do not take all the time.
+    • Two goals: (1) prevent collisions, (2) handle a collision if it happens.
+Multiple-access protocols are in three groups:
+             Group                                                  Protocols
+Random access                     ALOHA, CSMA, CSMA/CD, CSMA/CA
+Controlled access                 Reservation, polling, token passing
+Channelization                    FDMA, TDMA, CDMA
+
+
+
+
+                                 Downloaded from KTUNOTES.LIVE
+1. Random Access
+In random access (contention) methods:
+     • No station is superior to another, and none controls another.
+     • A station sends when it has data. Its decision depends on whether the medium is idle or busy.
+     • There is no scheduled time for a station to send. Stations compete (contend) for the medium.
+     • If two or more stations send together, there is a collision and the frames are destroyed or changed.
+Each station follows a procedure that answers four questions:
+    1. When can the station access the medium?
+    2. What can it do if the medium is busy?
+    3. How does it know if the transmission succeeded or failed?
+    4. What can it do if there is a collision?
+Evolution: ALOHA (multiple access) → CSMA (sense the medium before sending) → CSMA/CD
+(detect the collision and act) and CSMA/CA (try to avoid the collision).
+A. Pure ALOHA
+    • Developed at the University of Hawaii in the early 1970s for a radio LAN. It works on any shared
+      medium.
+    • Idea: every station sends a frame whenever it has one. Collisions are possible. Even one bit of
+      overlap destroys both frames.
+    • The receiver sends an acknowledgment (ACK). If the ACK does not arrive within the time-out,
+      the sender assumes the frame was lost and resends it.
+    • If all stations resend at once, they collide again. So each station waits a random back-off time (T B)
+      before resending.
+    • After K max attempts (normally 15), the station gives up and tries later.
+
+
+
+
+About Figure: Four stations send two frames each. Many frames overlap in time (collision duration). Only
+one frame from station 1 and one from station 3 survive.
+Procedure:
+    1. Set K = 0 and send the frame.
+    2. Wait for the ACK for a time-out of 2 × T p (twice the maximum propagation time).
+    3. If the ACK arrives, success.
+    4. If not, K = K + 1. If K > K max , abort.
+    5. Otherwise choose a random number R and wait T_B. Then send again.
+
+                               Time-out in pure ALOHA, Time-out=2×T p
+
+                   Back-off time (binary exponential back-off), T B=R×T p (or R×T fr )
+
+Where R is a random integer from 0 to 2 K − 1, K = number of failed attempts, T p = maximum propagation
+time and T fr = average frame transmission time. The range of R doubles after each collision.
+
+
+                                  Downloaded from KTUNOTES.LIVE
+About Figure: A flow chart: send the frame, wait 2 × T p for the ACK, on failure increase K, abort if K >
+K max , otherwise wait T B and send again.
+
+Example: Stations are at most 600 km apart. Signal speed is 3 × 108 m/s.
+                       3         8
+   • T_p = (600 × 10 ) / (3 × 10 ) = 2 ms.
+   • For K = 2, R can be 0, 1, 2 or 3, so T B is 0, 2, 4 or 6 ms.
+
+Vulnerable time: is the time during which a collision can occur. A frame takes T fr to send. A station B
+starts at time t.
+    • A frame from another station that started after (t − T fr ) collides with the start of B’s frame.
+    • A frame that starts before (t + T fr ) collides with the end of B’s frame.
+    • So the vulnerable time is 2 × T fr .
+                             Vulnerable time of pure ALOHA, T vulnerable =2×T fr
+
+
+
+
+About Figure: Station B starts at time t. Station A starting at t − T_fr, or station C starting before t + T_fr,
+collides with B. The vulnerable time is 2 × T_fr.
+
+Example: Frames are 200 bits on a 200 kbps channel.
+   • T fr = 200 / 200,000 = 1 ms.
+   • Vulnerable time = 2 × 1 ms = 2 ms.
+   • So no other station should send in the 1 ms before this station starts, or during the 1 ms it is
+     sending.
+
+
+
+
+                                   Downloaded from KTUNOTES.LIVE
+Throughput: Let G be the average number of frames generated by all stations in one frame time.
+
+                                 Throughput of pure ALOHA, S = G×e−2 G
+
+                      Maximum throughput Smax = 1/(2e) = 0.184 (18.4 %) at G = 1/2.
+
+Example: (200-bit frames, 200 kbps, so T fr = 1 ms):
+ Frames generated per second             G             S = G e(− 2 G)                 Successful frames
+1000                               1           0.135                       1000 × 0.135 = 135
+500                                1/2         0.184                       500 × 0.184 = 92
+250                                1/4         0.152                       250 × 0.152 = 38
+
+
+B. Slotted ALOHA
+      • Pure ALOHA has a large vulnerable time because a station can send at any time.
+      • In slotted ALOHA, time is divided into slots of T_fr. A station can send only at the beginning of
+        a slot. If it misses the start, it waits for the next slot.
+      • A collision still happens if two stations start in the same slot, but the vulnerable time is halved.
+
+                              Vulnerable time of slotted ALOHA, T vulnerable =T fr
+
+                                 Throughput of slotted ALOHA, S = G×e−G
+
+                          Maximum throughput S_max = 0.368 (36.8 %) at G = 1.
+
+
+
+
+About Figure: Frames start only at slot boundaries (slots 1 to 6). Collisions happen only when two
+stations start in the same slot.
+
+Example: (same network, slotted ALOHA):
+                                                             (− G)
+ Frames generated per second             G          S=Ge                         Successful frames
+               1000                      1              0.368                    1000 × 0.368 = 368
+                500                    1/2              0.303                    500 × 0.303 = 151
+                250                    1/4              0.195                        250 × 0.195 = 49
+
+
+
+
+                                   Downloaded from KTUNOTES.LIVE
+           Parameter                            Pure ALOHA                             Slotted ALOHA
+When a station can send            Any time                          Only at the start of a slot
+Vulnerable time                     2 × T fr                         T fr
+                                               (− 2 G)                         (− G)
+Throughput                         S = Ge                            S = Ge
+Maximum throughput                 0.184 at G = 1/2                  0.368 at G = 1
+Synchronisation needed             No                                Yes (slots)
+
+
+C. Carrier Sense Multiple Access (CSMA)
+    • To reduce collisions, a station first listens to the medium before sending (“sense before transmit”
+      or “listen before talk”).
+    • CSMA reduces collisions but cannot remove them. Reason: propagation delay. A station may find
+      the medium idle because the first bit of another station’s frame has not reached it yet.
+
+
+
+
+About Figure: B starts sending at time t1. C senses the medium at t2 and finds it idle, because B’s first bit
+has not reached C yet. C sends, and the two signals collide.
+
+Vulnerable time in CSMA is the propagation time T p, the time a signal needs to travel from one end of
+the medium to the other. After the first bit reaches the far end, every station has heard it and waits.
+
+                                  Vulnerable time of CSMA, T vulnerable =T p
+
+
+
+
+About Figure: Station A sends at time t1. Its frame reaches the far station D after T_p. Any station that
+sends during this time may collide with A’s frame.
+
+
+
+
+                                  Downloaded from KTUNOTES.LIVE
+Persistence methods: They answer: what should a station do when the channel is busy or idle?
+
+   Method                       Working                         Good                      Bad
+                                                                            Highest chance of collision,
+                The station keeps sensing the busy                          since several waiting stations
+                                                            Simple. Channel
+1-persistent    channel. As soon as it is idle, it sends at                 all send together when the
+                                                            is not wasted
+                once (probability 1)                                        channel becomes idle.
+                                                                            Ethernet uses it
+                                                          Fewer
+                                                                              Lower efficiency: the
+              If the channel is busy, the station waits a collisions, since
+                                                                              channel may stay idle
+Nonpersistent random time and then senses again. If stations are
+                                                                              although stations have
+              idle, it sends                              unlikely to wait
+                                                                              frames to send
+                                                          the same time
+                Used when time is divided into slots
+                (slot length ≥ maximum propagation        Combines the
+                time). When the channel is idle: (1) send good points of
+                with probability p; (2) with probability both: fewer
+p-persistent                                                                  More complex
+                q = 1 − p, wait for the next slot and     collisions and
+                sense again. If the channel is then idle, better
+                repeat step 1; if busy, use the back-off  efficiency
+                procedure as if a collision occurred
+
+
+
+
+About Figure (ABOVE): For a station that finds the channel busy: (a) 1-persistent keeps sensing and
+sends immediately when idle, (b) nonpersistent waits a back-off time and senses again, (c) p-persistent
+sends with probability p at each slot.
+
+
+
+
+                                 Downloaded from KTUNOTES.LIVE
+About Figure: Flow charts for the three methods: sense the channel; (a) 1-persistent transmits when idle;
+(b) nonpersistent waits randomly if busy; (c) p-persistent generates a random number R and transmits if R
+≤ p, otherwise waits a slot.
+Comparison used for ranking:
+   Parameter              1-persistent             p-persistent                   Nonpersistent
+Collision                                     Medium (lower as p is
+                     Highest                                        Lowest
+probability                                   made smaller)
+                     Lowest   (sends   the
+Channel       idle                                                     Highest (stations wait random
+                     moment the channel is Medium
+time                                                                   times while the channel is idle)
+                     idle)
+                     Lower because of many
+Efficiency                                 Good                        Lower because of idle channel
+                     collisions
+Ranking and reasons:
+    • (a) Collision probability (high to low): 1-persistent > p-persistent > nonpersistent. In 1-
+      persistent, all waiting stations send together as soon as the channel is idle. In p-persistent, each
+      sends only with probability p, so fewer start together. In nonpersistent, stations wait random times,
+      so it is unlikely that two retry together.
+    • (b) Channel idle time (high to low): nonpersistent > p-persistent > 1-persistent. In
+      nonpersistent, a station that found the channel busy waits randomly, so the channel may stay idle
+      with stations ready. In p-persistent, a station may also defer to the next slot with probability 1 − p,
+      so some idle time arises. In 1-persistent, the channel is used again immediately.
+
+MODEL QUESTION (3 Marks): Rank 1-persistent, non-persistent and p-persistent CSMA in terms of
+(a) collision probability and (b) channel idle time, and justify the ranking.
+
+
+
+
+                                  Downloaded from KTUNOTES.LIVE
+D. CSMA/CD (Collision Detection)
+CSMA does not say what to do after a collision. CSMA/CD adds this. The station monitors the medium
+after sending to see if the transmission was successful. If there is a collision, the frame is sent again.
+
+
+
+
+About Figure: A starts at t1 and C starts at t2, before A’s first bit reaches C. The collision occurs. C detects
+it at t3 and A detects it at t4. Each then stops sending.
+Minimum frame size:
+    • A station must detect a collision before it finishes sending the last bit, because after that it keeps
+      no copy and no longer monitors the line.
+    • In the worst case, the two stations are the maximum distance apart. The signal needs T p to reach the
+      other station, and the collision effect needs another T p to come back.
+    • So the frame transmission time must be at least 2 × T p.
+
+                        Minimum frame transmission time in CSMA/CD, T fr ≥2×T p
+
+                                 Minimum frame size=Bandwidth×2×T p
+
+Example: Bandwidth = 10 Mbps. Maximum propagation time T p = 25.6 µs.
+   • Minimum frame time = 2 × 25.6 µs = 51.2 µs.
+   • Minimum frame size = 10 × 106 × 51.2 × 10−6 = 512 bits = 64 bytes.
+   • This is the minimum frame size of Standard Ethernet.
+Procedure:
+    1. Set K = 0. Apply a persistence method to sense the channel.
+    2. Transmit and receive continuously. Watch for two events: the frame is finished, or a collision is
+       detected.
+    3. If there is no collision, the transmission is successful.
+    4. If a collision is detected, send a short jamming signal so that all stations know about the collision.
+    5. K = K + 1. If K reaches 15, abort.
+    6. Otherwise choose a random R from 0 to 2 K − 1 and wait T B=R × T fr . Then go back to step 2.
+
+
+
+
+                                   Downloaded from KTUNOTES.LIVE
+About Figure (ABOVE): A flow chart: apply a persistence method, transmit and receive, send a jamming
+signal if a collision is detected, increase K, abort if K is 15 or more, otherwise wait T_B and try again.
+
+Differences from ALOHA:
+    1. A persistence process is added (sense before sending).
+    2. Transmission and collision detection are continuous, not “send the whole frame, then wait for an
+       ACK”.
+    3. A jamming signal is sent when a collision is detected.
+
+Energy level:
+A station watches the energy on the channel:
+    • Zero: channel idle.
+    • Normal: one station is sending successfully.
+    • Abnormal (twice the normal level): a collision.
+
+
+
+
+About Figure: Energy is zero when idle, normal during a frame transmission, and about twice normal
+during a collision.
+Throughput: It is better than pure or slotted ALOHA. For the 1-persistent method the maximum is about
+50 % (at G = 1). For the nonpersistent method it can reach about 90 % (G between 3 and 8). Traditional
+Ethernet (10 Mbps) used CSMA/CD with the 1-persistent method.
+
+E. CSMA/CA (Collision Avoidance)
+A variation of CSMA used in wireless LANs, where collisions cannot be detected. It is explained with
+wireless LANs in Part 4.
+
+
+Controlled Access
+In controlled access, the stations consult one another to find who may send. A station sends only when it
+is authorised.
+Reservation
+    • Time is divided into intervals. A reservation frame comes before the data frames of each interval.
+    • With N stations, the reservation frame has N minislots, one for each station. A station that wants to
+      send makes a reservation in its own minislot.
+    • After the reservation frame, the stations that reserved send their data frames in order.
+    • Example: with 5 stations, in the first interval only stations 1, 3 and 4 reserved. In the second
+      interval, only station 1 reserved.
+
+
+
+
+                                 Downloaded from KTUNOTES.LIVE
+About Figure: A five-minislot reservation frame with 1s for stations that reserved, followed by their data
+frames.
+Polling
+    • One device is the primary and the others are secondary. All exchanges go through the primary.
+      The primary controls the link and starts every session.
+    • It uses two functions, select and poll, to avoid collisions.
+    • Drawback: if the primary fails, the whole system fails.
+
+  Function               Use                                            Working
+                                          The primary sends a SEL frame with the secondary’s address
+Select        The primary has data to
+                                          and waits for an acknowledgment that the secondary is ready.
+(SEL)         send
+                                          Then it sends the data
+                                          The primary asks each secondary in turn if it has data. A
+              The primary wants data
+Poll                                      secondary with nothing replies with a NAK. A secondary with
+              from the secondaries
+                                          data sends a data frame, and the primary returns an ACK
+
+
+
+
+About Figure: Select: the primary sends SEL, gets an ACK, sends data and gets an ACK. Poll: the
+primary polls a secondary, which replies with data (or NAK), and the primary sends an ACK.
+
+Token passing
+    • The stations are organised in a logical ring. Each station has a predecessor and a successor.
+    • A special packet called the token goes round the ring. Holding the token gives the right to send.
+    • A station with data waits for the token, sends its data, and then passes the token to its successor. A
+      station with no data just passes the token on.
+    • Token management is needed: limit the holding time, detect a lost token (for example if the
+      holding station fails), and give priorities to stations and data types.
+
+Logical ring and physical topology: The ring can be logical (not a physical ring):
+
+   Topology                                              Description
+                The token goes to the next station in line, so no address is needed. If one link fails, the
+Physical ring
+                whole system fails
+                A second ring in the reverse direction is used in emergencies. If a link fails, the two
+Dual ring       rings combine into a temporary ring. Each station needs two transmitters and two
+                receivers. Used in FDDI and CDDI
+Bus ring        Stations are on a single bus cable but form a logical ring. Each station knows the address
+(token bus)     of its successor and puts it in the token. Used in the IEEE Token Bus LAN
+                The physical shape is a star with a hub. The wiring inside the hub makes the ring. A
+Star ring       failed link is bypassed by the hub, and stations are easy to add or remove. Used in IBM
+                Token Ring
+                                  Downloaded from KTUNOTES.LIVE
+About Figure: Four stations arranged as (a) a physical ring, (b) a dual ring, (c) a bus ring and (d) a star
+ring.
+
+
+Channelization
+In channelization (channel partition), the available bandwidth of a link is shared among stations in
+frequency, time or code. Three methods are used: FDMA, TDMA and CDMA.
+1. Frequency-Division Multiple Access (FDMA)
+    • The bandwidth is divided into frequency bands. Each station gets one band all the time.
+    • Each station uses a band-pass filter to stay in its band. Small guard bands separate the bands to
+      stop interference.
+    • Suited to stream data (a continuous flow).
+    • FDMA is a link-layer access method. FDM (frequency-division multiplexing) is its physical-layer
+      implementation.
+
+
+
+
+About Figure: Four stations each use their own frequency band of the common channel for the whole
+time.
+
+
+
+
+                                 Downloaded from KTUNOTES.LIVE
+2. Time-Division Multiple Access (TDMA)
+    • The stations share the channel in time. Each station gets a time slot to send data.
+    • Main problem: synchronisation. Each station must know where its slot starts. Propagation delays
+      make this hard.
+    • Solutions: guard times between slots, and preamble (synchronisation) bits at the start of each
+      slot.
+    • TDMA is a data-link layer access method. TDM is a physical-layer technique that uses a
+      multiplexer to combine data from slow channels onto a fast channel. In TDMA there is no physical
+      multiplexer.
+
+
+
+
+About Figure: Four stations send in different time slots on the common channel, each using the full
+bandwidth during its slot.
+
+3. Code-Division Multiple Access (CDMA)
+    • One channel uses the whole bandwidth (unlike FDMA). All stations send at the same time
+      (unlike TDMA). Stations are separated by codes.
+    • Analogy: in a room, one pair can talk in English and another pair in Chinese at the same time. The
+      room (channel) is shared, but each pair uses a different “language” (code).
+
+Idea:
+Station i has data d i and code c i. The codes have two properties:
+     1. Multiplying a code by another code gives 0.
+     2. Multiplying a code by itself gives N (the number of stations).
+Station i sends d i × c i. The channel carries the sum of all.
+
+                         Data on the channel (4 stations), D=d 1 c1 +d 2 c 2 +d 3 c 3 +d 4 c 4
+
+To receive from station 1, a receiver multiplies the channel data by c_1 and divides by 4:
+
+                                                                 D×c1 4 d 1 +0+0+0
+                             Decoding station 1’s data, d 1=         =
+                                                                  4          4
+
+
+
+
+                                    Downloaded from KTUNOTES.LIVE
+About Figure: Four stations multiply their data (d1 to d4) by their codes (c1 to c4). The products are
+added on the common channel.
+
+Chips:
+The code is a sequence of numbers called chips. The codes are orthogonal sequences with these
+properties:
+    1. Each sequence has N elements, where N is the number of stations and a power of 2.
+    2. Multiplying a sequence by a number multiplies every element (scalar multiplication). Example: 2 ·
+       [+1 +1 −1 −1] = [+2 +2 −2 −2].
+    3. Inner product of two equal sequences = N.
+       Example: [+1 +1 −1 −1] · [+1 +1 −1 −1] = 1 + 1 + 1 + 1 = 4.
+    4. Inner product of two different sequences = 0.
+       Example: [+1 +1 −1 −1] · [+1 +1 +1 +1] = 1 + 1 − 1 − 1 = 0.
+    5. Adding sequences means adding the matching elements.
+
+
+
+
+About Figure: The four chip sequences: C1 = [+1 +1 +1 +1], C2 = [+1 −1 +1 −1], C3 = [+1 +1 −1 −1], C4
+= [+1 −1 −1 +1].
+
+Data representation: bit 0 is sent as −1, bit 1 as +1, and an idle station sends 0 (nothing).
+
+Encoding and decoding example: Station 1 sends bit 0, station 2 sends bit 0, station 3 is silent, station 4
+sends bit 1.
+    • d1 = −1, d2 = −1, d3 = 0, d4 = +1.
+    • d1·c1 = [−1 −1 −1 −1]
+    • d2·c2 = [−1 +1 −1 +1]
+    • d3·c3 = [0 0 0 0]
+    • d4·c4 = [+1 −1 −1 +1]
+    • Sum on the channel = [−1 −1 −3 +1].
+    • Station 3 wants station 2’s data. It takes the inner product with c2 = [+1 −1 +1 −1]:
+      (−1)(1) + (−1)(−1) + (−3)(1) + (1)(−1) = −1 + 1 − 3 − 1 = −4.
+    • −4 / 4 = −1, which is bit 0. This is correct.
+
+
+
+
+                                  Downloaded from KTUNOTES.LIVE
+About Figure: Each of the four stations multiplies its data by its chip sequence and the four results add up
+to [−1 −1 −3 +1] on the common channel.
+
+Sequence generation: Walsh table
+A Walsh table is a square table where each row is a chip sequence. W1 = [+1]. If WN is known, W2N is
+built from four copies of WN, with the last one complemented (every +1 changed to −1 and the reverse).
+
+Walsh table rule,
+                                            WN WN
+                                             W 2 N=
+                                            WN WN  [          ]
+       W 2=[[+1+1],[+1 − 1]]. W 4=[[+1+1+1+1],[+1 − 1+1 − 1],[+1+1 − 1 − 1],[+1 − 1 − 1+1]].
+
+
+
+
+About Figure: The two rules for building W2N from WN, and the tables W1, W2 and W4.
+
+Example 1: chips for 2 stations are [+1 +1] and [+1 −1]. For 4 stations they are the rows of W4 above.
+Example 2: for 90 stations, the number of sequences must be a power of 2, so use N = 27 = 128 and take
+90 of the rows.
+
+ Method Sharing is in                      Stations send                              Main need
+FDMA       Frequency      All the time, in their own band                    Guard bands, filters
+TDMA       Time           In their own slot, using the whole bandwidth       Synchronisation, guard times
+CDMA       Code           All at the same time, using the whole bandwidth Orthogonal codes
+
+
+
+
+                                  Downloaded from KTUNOTES.LIVE
+Link-Layer Addressing
+Why link-layer addresses?
+IP addresses only define the two ends of the journey. In the Internet, datagrams of the same source and
+destination can take different paths, so IP addresses cannot tell which links to use. Also, the IP addresses in
+a datagram must not change: if the destination address changed, the packet would not arrive, and if the
+source address changed, replies and errors could not come back.
+So we also need link-layer addresses of the two nodes on each link. They are also called link address,
+physical address or MAC address.
+    • When a datagram goes to the data-link layer, it is put in a frame. The frame header holds two link-
+      layer addresses (source and destination).
+    • These two addresses change at every link. The IP addresses stay the same.
+    • The order is different: IP addresses are source then destination. Link-layer addresses are
+      destination then source.
+
+
+
+
+About Figure: Alice (N1, L1) sends to Bob (N8, L8) through routers R1 and R2. The datagram carries N1
+and N8 on all three links. The frame carries L2 and L1 on link 1, L5 and L4 on link 2 and L8 and L7 on
+link 3.
+Common questions
+    • Why does a router have an IP address if it is not in the datagram? Because in some protocols
+      (for example routing protocols) a router sends or receives messages.
+    • Why does a router have more than one IP address? An IP address defines a point of connection
+      to the Internet. A router with n interfaces is connected at n points, so it has n addresses (like a
+      corner house with two gates on two streets).
+    • How are the source and destination IP addresses decided? The host knows its own IP address.
+      The application layer finds the destination address using DNS.
+    • How are link-layer addresses decided? Each node knows its own. The destination (next node)
+      address is found with ARP.
+    • What is the size of a link-layer address? It depends on the link protocol. In Ethernet it is 48 bits
+      (6 bytes), written as 12 hex digits with colons, for example A2:34:45:11:92:F1.
+
+
+
+
+                                  Downloaded from KTUNOTES.LIVE
+Address Resolution Protocol (ARP)
+Why ARP?
+A node knows the IP address of the next node (from the forwarding table or the destination). But to send a
+frame across the link, it needs the link-layer address. ARP maps an IP address to a link-layer address.
+It is an auxiliary protocol of the network layer.
+
+
+
+
+About Figure: ARP sits in the network layer beside IP, ICMP and IGMP. It takes an IP address from IP
+and gives a link-layer address to the data-link layer.
+Working:
+    1. A node that needs the link-layer address sends an ARP request packet. It contains the sender’s link-
+       layer and IP addresses and the IP address of the receiver.
+    2. The sender does not know the receiver’s link-layer address, so the request is broadcast on the link
+       (using the link-layer broadcast address).
+    3. Every node on the network receives and reads the request, but only the node with that IP address
+       replies.
+    4. The reply (ARP reply) contains the receiver’s IP and link-layer addresses. It is unicast directly to
+       the sender.
+    5. The sender now uses this link-layer address to send its frames.
+
+
+
+
+About Figure: (a) System A broadcasts a request asking for the link-layer address of the node with IP
+address N2. (b) System B unicasts a reply that says “I am that node and my link-layer address is L2”.
+
+
+
+                                 Downloaded from KTUNOTES.LIVE
+ARP packet format
+                   Field                                             Meaning
+Hardware type                               Type of link-layer protocol (Ethernet = 1)
+Protocol type                               Network-layer protocol (IPv4 = 0x0800)
+Hardware length / protocol length           Length of the addresses in bytes
+Operation                                   Request = 1, Reply = 2
+Source hardware address                     Sender’s link-layer address
+Source protocol address                     Sender’s IP address
+Destination hardware address                Receiver’s link-layer address (empty in a request)
+Destination protocol address                Receiver’s IP address
+
+An ARP packet is put directly inside a data-link frame. The frame has a field (for example the Ethernet
+type field, 0x0806) to show that the payload is ARP and not an IP datagram.
+
+
+
+
+Example: Host A (IP 130.23.43.20, MAC B2:34:55:10:22:10) wants to send to host B (IP 130.23.43.25,
+MAC A4:6E:F4:59:83:AB, unknown to A).
+    • Request (A to all): Ethernet destination is the broadcast address FF:FF:FF:FF:FF:FF. Operation =
+      1. The destination hardware address field is all 0s.
+    • Reply (B to A): Ethernet destination is A’s MAC. Operation = 2. It carries B’s MAC address.
+    • The ARP data field is 28 bytes.
+
+
+
+
+                                Downloaded from KTUNOTES.LIVE
+About Figure: The ARP request frame (broadcast) from A to B and the ARP reply frame (unicast) from B
+to A, with all fields shown in hexadecimal.
+
+All addresses in one transaction (Alice and bob.biz):
+Alice types http://bob.biz/products. She knows only the URL. The system creates all other addresses.
+At Alice’s computer:
+    1. Application layer: the HTTP client needs Bob’s IP address, so the DNS client asks a DNS server
+       and gets N B.
+    2. Transport layer: makes a segment with the destination port P B = 80 and a temporary source port
+       PA.
+    3. Network layer: makes a datagram with source N A and destination N B. It checks the forwarding
+       table, which says the next hop is router R1 (address N1). It then asks ARP for the link-layer
+       address of R1 (L1).
+    4. Data-link layer: makes a frame with destination L1 and source L A .
+    5. Physical layer: sends the bits as signals.
+
+
+
+
+                                 Downloaded from KTUNOTES.LIVE
+About Figure: The message, segment (ports), datagram (IP addresses) and frame (link addresses) built at
+each layer of Alice’s computer, with the DNS and ARP clients helping.
+
+At router R1 (only three layers):
+    • The frame comes up: the data-link layer removes the frame, the network layer reads the destination
+      N B and looks in the forwarding table (next hop R2, address N3).
+    • ARP finds the link-layer address of R2 (L3).
+    • A new frame is made with destination L3 and source L2 (R1’s own address).
+    • The IP addresses stay N A and N B. Only the link-layer addresses change.
+
+
+
+
+About Figure: At R1 the frame from Alice is decapsulated to a datagram, the forwarding table and ARP
+give the next hop and its link address, and a new frame is built for the next link.
+
+At Bob’s computer
+    • The signal becomes a frame, then a datagram, then a segment. The port P_B = 80 delivers the
+      message to the HTTP server. No more address mapping is needed.
+    • Bob’s server sends the reply back in the reverse order, probably through the same routers.
+
+
+About Figure (NEXT PAGE): The frame arrives at Bob’s computer. Each layer removes its header, and
+the HTTP server receives the request.
+
+
+
+
+                                    Downloaded from KTUNOTES.LIVE
+Wired LANs: Ethernet
+Many LAN types existed in the 1980s and 1990s: Ethernet (CSMA/CD), Token Ring, Token Bus and
+FDDI (token passing), and ATM LAN. Ethernet survived because it could grow to higher speeds. An
+organisation can upgrade to the next Ethernet instead of switching to a new technology. Ethernet was
+developed in the 1970s by Robert Metcalfe and David Boggs and has four generations:
+
+                Generation                                      Data rate
+Standard Ethernet                     10 Mbps
+Fast Ethernet                         100 Mbps
+Gigabit Ethernet                      1 Gbps
+10-Gigabit Ethernet                   10 Gbps
+
+
+
+                               Downloaded from KTUNOTES.LIVE
+IEEE Project 802
+    • Started in 1985 by the IEEE Computer Society. Goal: let equipment from different makers work
+      together.
+    • It does not replace OSI or TCP/IP. It defines the physical and data-link layers of the major LAN
+      protocols.
+    • IEEE divides the data-link layer into two sublayers:
+
+     Sublayer                                             Work
+Logical Link         Flow control, error control and part of framing. One LLC protocol serves all
+Control (LLC)        IEEE LANs, so it hides the MAC sublayer and allows different LANs to connect
+Media Access         Defines the access method for each LAN (CSMA/CD for Ethernet, token passing
+Control (MAC)        for Token Ring and Token Bus) and part of framing
+
+
+
+
+About Figure: The data-link layer is split into LLC (common) and a separate MAC for Ethernet, Token
+Ring and Token Bus. Each has its own physical layer below.
+
+1. Standard Ethernet (10 Mbps)
+Frame Format
+
+
+
+
+About Figure: The frame has Preamble (7 bytes), SFD (1 byte), Destination address (6), Source address
+(6), Type (2), Data and padding (46 to 1500) and CRC (4).
+
+
+
+
+                               Downloaded from KTUNOTES.LIVE
+       Field              Size                                       Function
+                                    Alternating 0s and 1s (56 bits). Alerts the receiver and lets it
+Preamble           7 bytes
+                                    synchronise its clock. Added by the physical layer
+Start Frame     1 byte              Marks the start of the frame. The last two bits (11) say the next field is
+Delimiter (SFD) (10101011)          the destination address. Added by the physical layer
+                                    Link-layer address of the receiver. A station keeps the frame if the DA is
+Destination
+                   6 bytes          its own address, a multicast group it belongs to, or the broadcast
+address (DA)
+                                    address
+Source address
+                   6 bytes          Link-layer address of the sender
+(SA)
+                                    Upper-layer protocol in the data (IP, ARP, OSPF...). Used for
+Type               2 bytes
+                                    multiplexing and demultiplexing
+                                    Data from the upper layer. If more than 1500 bytes, it is fragmented into
+                   46 to 1500
+Data                                several frames. If less than 46 bytes, padding (0s) is added. The upper
+                   bytes
+                                    layer must remove the padding (it knows its own data length)
+                                    CRC-32 over the addresses, type and data. If the receiver finds a non-
+CRC                4 bytes
+                                    zero result, the frame is discarded
+Connectionless and unreliable service
+    • Connectionless: each frame is independent. There is no connection setup or termination.
+    • Unreliable: a frame damaged in transit is silently dropped by the receiver. The sender is not told.
+      Recovery is the job of higher layers (TCP resends if the segment is not acknowledged; UDP does
+      not).
+Frame length
+    • Minimum frame length 512 bits (64 bytes). It is needed for CSMA/CD to work.
+    • Header and trailer take 18 bytes (6 + 6 + 2 + 4). So the minimum data is 64 − 18 = 46 bytes.
+    • Maximum frame length 1518 bytes (without preamble and SFD), so the maximum data is 1518 −
+      18 = 1500 bytes.
+    • Two historical reasons for the maximum: (1) memory was costly, so a limit reduced buffer size; (2)
+      it stops one station from monopolising the shared medium.
+
+                                 Minimum data length, D min =64−18=46 bytes
+
+                             Maximum data length, D max =1518−18=1500 bytes
+
+                   Item                                                     Value
+Minimum frame length                          64 bytes (512 bits)
+Maximum frame length                          1518 bytes (12,144 bits)
+Minimum data length                           46 bytes
+Maximum data length                           1500 bytes
+Addressing
+    • Each station has a network interface card (NIC) that gives it a 6-byte (48-bit) address, written in
+      hexadecimal with colons, for example 4A:30:10:21:10:1A.
+Transmission of address bits: Bytes are sent left to right, but inside each byte the least significant bit is
+sent first. So the unicast/multicast bit (least significant bit of the first byte) arrives first.
+
+
+                                    Downloaded from KTUNOTES.LIVE
+Example: Address 47:20:1B:2E:08:EE.
+
+            Hex                    47              20             1B             2E              08            EE
+Binary                        01000111       00100000       00011011        00101110       00001000         11101110
+Sent (bits reversed)          11100010       00000100       11011000        01110100       00010000         01110111
+
+
+Unicast, multicast and broadcast addresses:
+    •    A source address is always unicast.
+    •    A destination address can be unicast, multicast or broadcast.
+    •    If the least significant bit of the first byte is 0, it is unicast. If it is 1, it is multicast.
+    •    Broadcast is a special multicast: all forty-eight 1s (FF:FF:FF:FF:FF:FF).
+
+
+
+
+About Figure: The first bit transmitted of byte 1 is 0 for unicast and 1 for multicast.
+
+Example: A quick test: look at the second hex digit from the left. If it is even the address is unicast, if
+odd multicast, and all Fs mean broadcast.
+    • 4A:30:10:21:10:1A is unicast (A = 1010, even).
+    • 47:20:1B:2E:08:EE is multicast (7 = 0111, odd).
+    • FF:FF:FF:FF:FF:FF is broadcast.
+
+Transmission is always broadcast in standard Ethernet: In a bus, every station receives every frame. In
+a star with a hub, the hub is passive and sends the frame to all stations except the sender. The kinds of
+transmission differ in who keeps the frame:
+
+        Kind                                             Who keeps the frame
+Unicast             Only the intended station. Others discard it
+Multicast           Only stations in the group. Others discard it
+Broadcast           All stations except the sender
+
+
+
+
+About Figure: (a) A bus LAN using coaxial cable with cable taps. (b) A star LAN using twisted-pair
+cables and a hub.
+
+                                      Downloaded from KTUNOTES.LIVE
+Access Method
+Standard Ethernet uses CSMA/CD with the 1-persistent method.
+
+Steps (station A has a frame to send to D):
+    1. Carrier sense: A measures the energy on the medium (for less than 100 µs). No energy means idle.
+       If busy, it keeps sensing until the medium is idle for 100 µs, and then sends.
+    2. A keeps a copy of the frame. It sends and receives at the same time.
+    3. Case (a): no collision in the first 512 bits. Then A is sure the frame will go through and can stop
+       sensing and discard the copy.
+            • Why 512 bits? At 10 Mbps, 512 bits take 512 / 10 Mbps = 51.2 µs. In a cable (2 × 10^8
+               m/s), the first bit goes 10,240 m one way or 5120 m round trip in this time. So any
+               collision from the farthest station would be heard within this time.
+            • The standard limits the cable to 2500 m to allow for other delays (a safe worst case).
+    4. Case (b): collision before 512 bits. Both stations stop and keep the frames to resend. A sends a 48-
+       bit jam signal to tell all stations about the collision.
+    5. A increases K (number of attempts). If K = 15, the network is too busy, so A aborts. If K < 15, A
+       waits a back-off time T_B and tries again.
+    6. T_B = R × T_fr, where R is random from 0 to 2^K − 1. After the 1st collision R is in (0, 1). After
+       the 2nd it is in (0, 1, 2, 3). After the 3rd it is in (0 to 7). The range grows, so the waiting time is
+       likely to be longer when the network is busy.
+
+Efficiency of Standard Ethernet:
+
+       Efficiency = (time a station uses to send data) / (time the medium is occupied by that station).
+
+                                                                            1
+                           Efficiency of Standard Ethernet, Efficiency=
+                                                                          1+6.4 a
+
+                                                        propagation delay
+                                  The parameter a, a=
+                                                        transmission delay
+
+Where a = number of frames that can fit on the medium. When the cable is shorter or the frame is longer,
+a decreases and efficiency increases. For a = 0, efficiency is 1.
+
+Example: Transmission rate 10 Mbps, medium length 2500 m, frame 512 bits, signal speed 2 ×108 m/s.
+                                                 8                             7
+   • Given: distance = 2500 m, speed = 2 × 10 m/s, frame = 512 bits, rate = 10 bps.
+                                         8
+   • Propagation delay = 2500 / (2 × 10 ) = 12.5 µs.
+                                    7
+   • Transmission delay = 512 / 10 = 51.2 µs.
+   • a = 12.5 / 51.2 = 0.24.
+   • Efficiency = 1 / (1 + 6.4 × 0.24) = 1 / 2.54 ≈ 0.39 = 39 %.
+   • So the medium is busy but unused (collisions and waiting) about 61 % of the time.
+Implementation
+The names are written 10BaseX: 10 = data rate (10 Mbps), Base = baseband (digital) signal sent directly on
+the line, X = approximate maximum cable length in units of 100 m (5 means 500 m, 2 means about 200 m,
+actually 185 m), or the cable type (T = twisted pair, F = fibre). All use Manchester encoding.
+
+                                                  Medium
+Implementation              Medium                                        Topology               Encoding
+                                                  length
+10Base5           Thick coaxial cable          500 m           Bus                              Manchester
+10Base2           Thin coaxial cable           185 m           Bus                              Manchester
+10Base-T          2 UTP (unshielded            100 m           Star (with a hub)                Manchester
+
+                                   Downloaded from KTUNOTES.LIVE
+                                                 Medium
+Implementation               Medium                                      Topology               Encoding
+                                                 length
+                   twisted pair)
+10Base-F           2 fibre                     2000 m         Star (hub), as in 10Base-T        Manchester
+
+MODEL QUESTION (6 Marks): Compare the four implementations of Standard Ethernet: 10Base5,
+10Base2, 10Base-T and 10Base-F. Give the medium, the topology and the maximum segment length of
+each.
+
+
+2. Fast Ethernet (100 Mbps)
+Made in the 1990s to compete with FDDI and Fibre Channel. It must be compatible with Standard
+Ethernet. The MAC sublayer is unchanged, so the frame format and the minimum and maximum
+frame sizes are the same.
+
+Access method:
+CSMA/CD needs the rate, minimum frame size and maximum network length to fit together. If the
+minimum frame is still 512 bits but sent 10 times faster, the collision must be detected 10 times sooner. So
+the maximum network length must be 10 times shorter. Two solutions:
+
+       Solution                                            Description
+1. Passive hub and       Drop the bus. Use a hub in a star with a maximum network size of 250 m (not
+star topology            2500 m). Kept for compatibility
+2. Link-layer switch, The switch has buffers and a full-duplex connection to each host, so the medium
+full duplex           is private for each host. There is no contention, so no CSMA/CD is needed
+
+Autonegotiation
+A new feature. It lets two devices negotiate the mode or data rate, so incompatible devices can connect.
+Example: a 10 Mbps device can talk to a 100 Mbps device that can also work at the lower rate.
+
+Implementation
+Two-wire or four-wire.
+
+Implementation               Medium                  Length            Wires               Encoding
+100Base-TX         STP (shielded twisted pair) 100 m             2                  4B5B + MLT-3
+100Base-FX         Fibre                         185 m           2                  4B5B + NRZ-I
+100Base-T4         UTP                           100 m           4                  Two 8B/6T
+
+
+
+3. Gigabit Ethernet (1000 Mbps)
+    • IEEE 802.3z. Goals: 1 Gbps, with the same address length, frame format and minimum and
+      maximum frame sizes.
+    • MAC sublayer: two modes, half-duplex and full-duplex. Almost all use full duplex with a central
+      switch. Each switch port has buffers, so there is no collision and no CSMA/CD. The maximum
+      cable length is set by signal attenuation, not by collision detection.
+
+
+
+
+                                   Downloaded from KTUNOTES.LIVE
+ Implementation              Medium                 Length               Wires            Encoding
+1000Base-SX         Fibre short wave (S-W)       550 m             2                 8B/10B + NRZ
+1000Base-LX         Fibre long wave (L-W)        5000 m            2                 8B/10B + NRZ
+1000Base-CX         STP                          25 m              2                 8B/10B + NRZ
+1000Base-T4         UTP                          100 m             4                 4D-PAM5
+
+
+4. 10-Gigabit Ethernet
+    • IEEE 802.3ae. Goals: 10 Gbps, the same frame size and format, and allow LAN, MAN and
+      WAN to connect. It works only with fibre.
+    • Only full duplex, so no CSMA/CD.
+    • Two physical layers: LAN PHY (existing LANs) and WAN PHY (links over SONET OC-192).
+
+ Implementation            Medium             Length             Wires                 Encoding
+10GBase-SR          Fibre 850 nm            300 m            2              64B66B
+10GBase-LR          Fibre 1310 nm           10 km            2              64B66B
+10GBase-EW          Fibre 1350 nm           40 km            2              SONET
+                                            300 m to 10
+10GBase-X4          Fibre 1310 nm                       2                   8B10B
+                                            km
+
+
+     Parameter          Standard                 Fast                      Gigabit             10-Gigabit
+Data rate            10 Mbps          100 Mbps                     1 Gbps                 10 Gbps
+Frame format and
+                     Original         Same                         Same                   Same
+size
+                                      Optional (hub) / not         Not used (full
+CSMA/CD              Yes                                                                  Not used
+                                      needed with switch           duplex)
+                     Coax, UTP,
+Typical medium                        STP, UTP, fibre              Fibre, STP, UTP        Fibre only
+                     fibre
+
+
+
+5. Virtual LANs (VLANs)
+In a normal LAN, a station belongs to a LAN because of where it is (geography). If people change groups,
+the network must be rewired.
+
+A Virtual LAN (VLAN) is a LAN configured by software, not by physical wiring. A LAN is divided
+into logical segments. Each VLAN is a work group. A person who moves to another group needs only a
+software change.
+    • Stations in a VLAN receive broadcast messages sent to that VLAN only. A station that moves
+      from VLAN 1 to VLAN 2 gets the broadcasts of VLAN 2 and stops getting those of VLAN 1.
+    • VLANs can include stations connected to different switches, for example for a company with two
+      buildings.
+    • A VLAN defines a broadcast domain.
+
+
+
+
+                                Downloaded from KTUNOTES.LIVE
+About Figure: A switch connects three physical LANs for three groups of engineers. A group change
+needs rewiring.
+
+
+
+
+About Figure: The same switch with VLAN software divides the stations into VLAN 1, VLAN 2 and
+VLAN 3 logically.
+
+
+
+
+About Figure: Switches A and B, joined by a backbone switch, have stations that belong to the same three
+VLANs across both switches.
+
+Membership
+What decides the VLAN of a station:
+    •   Interface (port) numbers (for example ports 1, 2, 3 and 7 in VLAN 1).
+    •   MAC addresses.
+    •   IP addresses.
+    •   Multicast IP addresses.
+    •   A combination of these.
+
+
+
+
+                                 Downloaded from KTUNOTES.LIVE
+Configuration
+     Type                                               Description
+                  The administrator types the port numbers, IP addresses and so on into the VLAN
+Manual
+                  software. Moves are also manual. (It is logical, not physical, configuration)
+                  Stations join or leave VLANs by a rule set by the administrator (for example the project
+Automatic
+                  number). When the user changes project, the VLAN changes by itself
+Semiautomatic Start manually, then moves are automatic
+
+
+Communication between switches
+Each switch must know the VLAN membership of stations on other switches. Three methods:
+
+         Method                                               Working
+                          When a station sends a broadcast to its group, the switch records its
+Table maintenance
+                          membership in a table. Switches send their tables to one another periodically
+                          An extra header (tag) is added to the MAC frame between switches to show
+Frame tagging
+                          the destination VLAN. The receiving switch uses the tag
+                          The trunk between switches is divided into time-shared channels, one per
+Time-division
+                          VLAN. The receiving switch finds the VLAN from the channel the frame
+multiplexing (TDM)
+                          arrives on
+
+
+IEEE 802.1Q (1996)
+It is the standard that defines the frame tagging format. It allows equipment from different vendors to
+work in VLANs.
+Advantages of VLANs:
+    1. Cost and time reduction: moving stations by software is quick and cheap.
+    2. Virtual work groups: for example professors of one project in different departments can send
+       broadcasts to each other. This can reduce traffic when IP multicast was used before.
+    3. Security: broadcasts reach only members of the same VLAN.
+
+
+
+
+Connecting Devices
+Connecting devices join hosts to make a network, or join networks to make an internet. They work at
+different layers:
+
+         Device                        Layers                                  Also called
+Repeater or hub         Physical (1)
+Link-layer switch       Physical and data link (2)             Two-layer switch
+Router                  Physical, data link and network (3)    Three-layer switch
+
+
+1. Repeaters or Hubs
+    • A repeater works only in the physical layer. A signal weakens with distance (attenuation). A
+      repeater regenerates and retimes the original bit pattern before it gets too weak, and sends the
+      fresh signal. It was used to join two segments of a bus LAN and so extend the cable length.
+
+
+                                 Downloaded from KTUNOTES.LIVE
+    • Today LANs use a star. A multiport repeater is called a hub. It is the connecting point and also
+      regenerates the signal.
+    • A hub sends a frame out of all ports except the one it arrived on (broadcast). All stations get the
+      frame, and only the intended station keeps it.
+    • A hub has no filtering capability and no intelligence. It has no link-layer address and does not
+      check the addresses in the frame.
+
+
+
+
+About Figure: A frame from station A arrives at the hub, which regenerates it and sends it to all other
+ports. Only station B keeps it, and C and D discard it.
+
+2. Link-Layer Switches
+A link-layer switch works in the physical and data-link layers. As a physical-layer device it regenerates
+the signal. As a link-layer device it reads the MAC addresses (source and destination) in the frame.
+
+Filtering
+Unlike a hub, a switch has a table and can decide the outgoing port. A frame for 71:2B:13:45:61:42 is
+sent only through port 2 (as the table says), not through the other ports. A link-layer switch does not
+change the MAC addresses in a frame.
+
+
+
+
+About Figure: Four stations connect to ports 1 to 4. The switching table maps each MAC address to its
+port, so a frame for station 71:2B:13:45:61:42 leaves only through port 2.
+
+Transparent switches
+The stations do not know the switch exists. Adding or removing a switch needs no reconfiguration of
+stations. IEEE 802.1d says a transparent switch must:
+     1. Forward frames from one station to another.
+     2. Build its forwarding table automatically by learning.
+     3. Prevent loops in the system.
+
+Forwarding: The switch checks the destination address and sends the frame out of the right port.
+
+Learning
+Early switches had static tables entered by hand, which was not practical. A better switch has a dynamic
+table that it learns by watching frames:
+    • The destination address is used for the forwarding decision (table lookup).
+    • The source address is used to add or update entries.
+
+                                 Downloaded from KTUNOTES.LIVE
+    • If the destination is not in the table, the switch floods the frame (sends it out of all ports except the
+      arrival port).
+
+
+
+
+About Figure: Stations A, B, C and D on ports 1, 2, 3 and 4. The table is built step by step: empty at first,
+then after A sends a frame to D, D sends to B, B sends to A, and C sends to D.
+
+Learning example:
+         Event                            What the switch does                      Table after the event
+Start                    Table is empty                                           (empty)
+A sends a frame to D     No entry for D, so it floods. It learns A is on port 1   A→1
+D sends a frame to B     No entry for B, so it floods. It learns D is on port 4   A → 1, D → 4
+                         A is known, so it sends only out of port 1. It learns B
+B sends a frame to A                                                             A → 1, D → 4, B → 2
+                         is on port 2
+                         D is known, so it sends only out of port 4. It learns    A → 1, D → 4, B → 2, C
+C sends a frame to D
+                         C is on port 3                                           →3
+
+Note: learning may take long. A station that never sends a frame never gets an entry.
+
+
+3. Routers
+A router works in the physical, data-link and network layers. As a physical-layer device it regenerates
+the signal. As a link-layer device it checks the physical (MAC) addresses. As a network-layer device it
+checks the network (IP) addresses.
+A router is an internetworking device: it joins independent networks to make an internet.
+Differences between a router and a repeater or switch
+    1. A router has a physical (link-layer) and a logical (IP) address for each interface.
+    2. A router acts only on frames whose link-layer destination address matches the address of the
+       interface they arrive on.
+
+
+                                  Downloaded from KTUNOTES.LIVE
+    3. A router changes the link-layer addresses (both source and destination) when it forwards the
+       packet. MAC addresses have only local meaning.
+
+
+
+
+About Figure: Two buildings each have a Gigabit LAN with a switch. The switches are joined by a 10-
+Gigabit LAN, and a router connects the whole system to the rest of the Internet.
+
+    Parameter           Hub (repeater)            Link-layer switch                  Router
+                                                                         Physical, data-link and
+Layers of          Physical layer (layer     Physical and data-link
+                                                                         network layers (layers 1, 2 and
+operation          1)                        layers (layers 1 and 2)
+                                                                         3)
+Addresses used     None                      MAC addresses               MAC and IP addresses
+                   No. Sends to all ports    Yes. Uses a table to send
+Filtering                                                                Yes, using the forwarding table
+                   except the arrival port   only to the right port
+Own link-layer
+                   No                        No (transparent)            Yes, one per interface
+address
+Changes MAC
+                   No                        No                          Yes, at every forwarding
+addresses
+                                                                         Different networks (builds an
+Joins              Stations of one LAN       Stations of one LAN
+                                                                         internet)
+Collision/                                   Sends only to the
+broadcast          Broadcast to all          destination (reduces        Stops broadcasts, forwards by IP
+behaviour                                    traffic)
+
+MODEL QUESTION (3 Marks): Differentiate between a hub, a switch and a router with respect to the
+layer of operation of each.
+
+
+
+
+                                Downloaded from KTUNOTES.LIVE
+Wireless LANs
+Comparison of wired and wireless LANs
+   Parameter               Wired LAN                                  Wireless LAN
+                   Wires. A switched LAN has
+                                                 Air. The signal is broadcast, so the medium is shared
+Medium             point-to-point, full-duplex
+                                                 (multiple access) and MAC protocols are needed
+                   links
+                   Connected at a fixed point
+                                                 Not physically connected. The host can move freely
+Hosts              with a fixed link-layer
+                                                 and still use the network
+                   address (its NIC)
+                   Hosts connected through a     Ad hoc network: hosts talk to each other freely. There
+Isolated LAN
+                   link-layer switch             is no link-layer switch
+                                                 An access point (AP) joins the wireless LAN to a
+Connection to                                    wired infrastructure network. An AP glues two
+                   By a router
+other networks                                   environments (wired and wireless). It is not like a
+                                                 switch
+
+    • A wired or wireless LAN works only in the lower two layers. To move from wired to wireless,
+      change the NICs and replace the switch by an access point. The link-layer addresses change, but
+      the IP addresses stay the same.
+
+
+
+
+About Figure: A wired LAN uses a switch to reach the wired Internet. A wireless LAN (an infrastructure
+network) uses an access point to reach the wired infrastructure.
+Characteristics of wireless LANs
+    • Attenuation: the signal spreads in all directions, so only a small part reaches the receiver. Mobile
+      senders on batteries have little power.
+    • Interference: a receiver may get signals from other senders using the same frequency band.
+    • Multipath propagation: the receiver may get several copies of a signal that were reflected by
+      walls or objects. They arrive with different phases, so the signal becomes hard to recognise.
+    • Errors: errors are more serious. They depend on the signal-to-noise ratio (SNR). If SNR is high,
+      the signal is stronger than the noise and data can be recovered. If SNR is low, the data is lost. So
+      error detection, correction and resending matter more.
+Access control
+The main problem is how a wireless host gets the shared medium (air). CSMA/CD does not work in a
+wireless LAN for three reasons:
+    1. To detect a collision, a host must send and receive at the same time (duplex). Wireless hosts have
+       little battery power and can send or receive only one at a time.
+    2. Hidden station problem: a station may not know about another station’s transmission because of
+       an obstacle or range. A collision may happen and not be detected.
+    3. The distance between stations may be large. Signal fading may stop a station at one end from
+       hearing a collision at the other end.
+
+
+                                 Downloaded from KTUNOTES.LIVE
+Hidden station example:
+B and C are both in the range of A, but B and C are outside each other’s range. B is sending to A. C
+cannot hear B, thinks the medium is free, and sends to A. A receives both, so there is a collision at A. B
+and C are hidden from each other with respect to A.
+
+
+
+
+About Figure: (a) Stations B and C are not in each other’s range, but both are in A’s range. (b) The same
+problem happens when an obstacle hides B and C from each other.
+To solve these problems, CSMA/CA (collision avoidance) is used in wireless LANs.
+
+
+IEEE 802.11 (Wi-Fi)
+IEEE 802.11 defines a wireless LAN for the physical and data-link layers. Wi-Fi (wireless fidelity) is a
+wireless LAN certified by the Wi-Fi Alliance.
+Architecture
+IEEE 802.11 defines two kinds of service sets: BSS and ESS.
+Basic Service Set (BSS):
+    • The building block of a wireless LAN. It has stationary or mobile wireless stations and an optional
+      central base station called the access point (AP).
+    • A BSS without an AP is ad hoc. It is stand-alone and cannot send data to other BSSs. Stations find
+      each other and agree to form a BSS.
+    • A BSS with an AP is an infrastructure BSS.
+
+
+
+
+About Figure: An infrastructure BSS with an AP and an ad hoc BSS without an AP.
+
+Extended Service Set (ESS):
+    • Two or more BSSs with APs, joined by a distribution system. The distribution system can be a
+      wired or wireless network (for example an Ethernet).
+    • It uses two types of stations: mobile (normal stations in a BSS) and stationary (AP stations that are
+      part of the wired LAN).
+    • Stations in the same BSS can talk without the AP. Communication with a station in another BSS
+      goes through the AP. A mobile station can belong to more than one BSS at the same time.
+
+
+
+
+                                 Downloaded from KTUNOTES.LIVE
+About Figure: Several BSSs, each with an AP, are joined by a distribution system that also connects to a
+server or gateway.
+
+Station types (by mobility):
+       Type                                               Meaning
+No-transition        Stationary, or moves only inside a BSS
+BSS-transition       Moves from one BSS to another, but inside one ESS
+ESS-transition       Moves from one ESS to another. Continuous communication is not guaranteed
+
+
+MAC Sublayer
+IEEE 802.11 defines two MAC methods: the Distributed Coordination Function (DCF) and the Point
+Coordination Function (PCF).
+
+
+
+
+About Figure: The data-link layer has the LLC sublayer and the MAC sublayer. The MAC has the DCF
+(contention service) and the PCF (contention-free service) above the physical layer options (FHSS, DSSS,
+infrared, OFDM).
+
+Distributed Coordination Function (DCF):
+It uses CSMA/CA. Collisions are avoided by three strategies:
+1. Interframe space (IFS):
+    • Even if the channel looks idle, the station waits for a time called IFS before sending. A distant
+      station may have started already, and its signal needs time to arrive.
+    • After the IFS, if the channel is still idle, the station still waits for the contention window time.
+    • A shorter IFS gives higher priority (used to prioritise stations or frame types).
+2. Contention window:
+    • Time is divided into slots. A station that is ready chooses a random number of slots as its wait.
+
+                                 Downloaded from KTUNOTES.LIVE
+    • The window size follows binary exponential back-off: it is one slot the first time and doubles
+      each time the station cannot find an idle channel after the IFS.
+    • The station senses the channel after each slot. If the channel is busy, it pauses its timer (it does
+      not restart) and continues when the channel is idle again. This gives priority to the station that has
+      waited longest.
+
+
+
+
+About Figure: After the IFS, a contention window of slots (size set by binary exponential back-off)
+follows. The station senses continuously and pauses when the channel is busy.
+3. Acknowledgment:
+    • A collision or noise may still destroy the data. The receiver sends a positive ACK. If no ACK
+      arrives before the time-out, the sender resends the frame.
+
+
+
+
+About Figure: A flow chart: sense the carrier, wait IFS, run the contention window (choose a random
+slot), send RTS, wait for CTS, wait IFS, send the frame, wait for the ACK, and increase K and back off if
+CTS or ACK does not arrive in time.
+
+
+
+
+                                 Downloaded from KTUNOTES.LIVE
+Frame exchange (with RTS and CTS):
+    1. The source senses the medium. When the medium is idle, it waits a DIFS (DCF interframe space)
+       and sends a control frame called RTS (request to send).
+    2. The destination waits a SIFS (short interframe space) and replies with CTS (clear to send). This
+       shows it is ready to receive.
+    3. After a SIFS, the source sends the data frame.
+    4. After a SIFS, the destination sends an ACK. The ACK is needed because the sender has no other
+       way (like the absence of collision in CSMA/CD) to know the data arrived.
+
+
+
+
+About Figure: A time line: DIFS, RTS from the source, SIFS, CTS from the destination, SIFS, data, SIFS,
+ACK. Other stations set their NAV during the exchange.
+
+Network Allocation Vector (NAV):
+    • The RTS frame carries the time the sender needs the channel.
+    • Stations that hear it start a timer called the NAV for that time. Before sensing the medium, a station
+      first checks its NAV. It does not even sense until the NAV has expired. This is how collision
+      avoidance is done.
+
+Collision during handshaking:
+Two stations may send RTS together and collide. There is no collision detection, so the sender assumes a
+collision if it does not get a CTS, then uses back-off and tries again.
+
+Solving the hidden station problem:
+The RTS from B reaches A but not C. A’s CTS contains the duration, and it reaches C (C is in A’s range).
+So C knows that a hidden station is using the channel and waits until the NAV ends.
+
+Exposed station problem:
+The opposite of the hidden problem: a station refrains from sending when the channel is actually free.
+Example: A is sending to B. C wants to send to D, which would not disturb A to B. But C hears A’s RTS
+and wrongly stays silent. C is too careful and wastes channel capacity. RTS and CTS cannot solve this
+problem.
+
+
+
+
+                                 Downloaded from KTUNOTES.LIVE
+About Figure: A sends RTS to B and B replies CTS. C hears A’s RTS and refrains, although C could send
+to D without causing a collision.
+
+Point Coordination Function (PCF):
+    • An optional method, only in infrastructure networks (not ad hoc). It is built on top of DCF and
+      used mostly for time-sensitive data.
+    • It is centralised and contention-free. The AP polls stations one by one, and they send their data to
+      the AP.
+    • PIFS (PCF IFS) is shorter than DIFS, so the AP has priority over DCF stations.
+    • To stop DCF stations from being starved, a repetition interval is repeated continuously. It starts
+      with a beacon frame. Stations that hear the beacon start their NAV for the contention-free period.
+      In this period the point controller can send a poll, receive data, send an ACK and so on (802.11 uses
+      piggybacking). At the end, a CF end frame lets the contention-based stations use the medium.
+
+
+
+
+About Figure: A repetition interval begins with a beacon frame. The contention-free part has the AP
+polling stations and exchanging data and ACKs, ends with a CF end frame, and is followed by the
+contention part.
+
+Fragmentation
+The wireless medium is noisy and frames are often damaged. It is more efficient to resend a small frame
+than a big one. So a large frame is divided into smaller fragments.
+
+Frame Format
+The MAC frame has nine fields.
+
+
+
+
+About Figure: FC (2 bytes), D (2), Address 1 (6), Address 2 (6), Address 3 (6), SC (2), Address 4 (6),
+Frame body (0 to 2312) and FCS (4). The FC field is broken into protocol version, type, subtype, To DS,
+From DS, more frag, retry, power management, more data, WEP and reserved.
+
+
+
+                                 Downloaded from KTUNOTES.LIVE
+          Field                 Size                                  Meaning
+Frame control (FC)       2 bytes            Frame type and control information (subfields below)
+                                            Duration of the transmission. It is used to set the NAV. In
+D                        2 bytes
+                                            one control frame it gives the frame ID
+Addresses 1 to 4         6 bytes each       Meaning depends on To DS and From DS
+                                            First 4 bits = fragment number. Last 12 bits = sequence
+Sequence control (SC) 2 bytes
+                                            number (same in all fragments)
+Frame body               0 to 2312 bytes    Information, based on type and subtype
+FCS                      4 bytes            CRC-32
+
+
+          FC subfield                                         Meaning
+Version                       Current version is 0
+Type                          Management (00), control (01) or data (10)
+Subtype                       Subtype of each type
+To DS, From DS                Used for addressing (below)
+More flag                     1 means more fragments follow
+Retry                         1 means a retransmitted frame
+Pwr mgt                       1 means the station is in power management mode
+More data                     1 means the station has more data to send
+WEP                           Wired equivalent privacy (encryption used)
+Rsvd                          Reserved
+
+Frame types:
+        Type                                                Use
+Management
+                    Initial communication between stations and access points
+frames
+                    Accessing the channel and acknowledging frames. RTS (subtype 1011), CTS
+Control frames
+                    (1100), ACK (1101). The type field is 01
+Data frames         Carry data and control information
+
+
+
+
+About Figure: An RTS frame has FC, D, Address 1, Address 2 and FCS. A CTS or ACK frame has FC, D,
+Address 1 and FCS.
+
+Addressing Mechanism:
+The meaning of the four addresses depends on the two flags To DS and From DS:
+
+
+
+
+                                   Downloaded from KTUNOTES.LIVE
+To DS From DS           Address 1          Address 2              Address 3            Address 4
+   0         0         Destination           Source                BSS ID                 N/A
+   0         1         Destination         Sending AP               Source                N/A
+   1         0         Receiving AP          Source               Destination             N/A
+   1         1         Receiving AP        Sending AP             Destination            Source
+
+    • Address 1 is always the next device the frame visits. Address 2 is always the previous device.
+      Address 3 is the final destination (if not in address 1) or the original source (if not in address 2).
+      Address 4 is the original source when the distribution system is wireless.
+    • Case 00: the frame goes from one station to another inside a BSS, not through the distribution
+      system.
+    • Case 01: the frame comes from the distribution system (from an AP to a station). Address 3 is the
+      original sender in another BSS.
+    • Case 10: the frame goes to the distribution system (from a station to an AP). Address 3 is the final
+      destination.
+    • Case 11: the distribution system is wireless. The frame goes from one AP to another AP. Four
+      addresses are needed: original sender, final destination and the two APs.
+
+
+
+
+About Figure: Four panels (case 1 to case 4) showing, for each combination of To DS and From DS, the
+path of the frame and which address (1, 2, 3, 4) belongs to which device.
+
+Physical Layer
+Six specifications are defined. All except infrared work in the ISM (industrial, scientific, medical) band,
+which has three unlicensed bands.
+   IEEE         Technique             Band           Modulation                   Rate (Mbps)
+802.11      FHSS                2.4 GHz               FSK                 1 and 2
+802.11      DSSS                2.4 GHz               PSK                 1 and 2
+802.11      Infrared            Infrared              PPM                 1 and 2
+802.11a     OFDM                5 GHz                 PSK or QAM          6 to 54
+            DSSS         (HR-
+802.11b                         2.4 GHz               PSK                 5.5 and 11
+            DSSS)
+802.11g     OFDM                2.4 GHz               Different           22 and 54
+802.11n     OFDM                5 GHz                 Different           600
+
+
+                                  Downloaded from KTUNOTES.LIVE
+   Standard                                           Description
+                Frequency-hopping spread spectrum. The band is divided into 79 subbands of 1
+802.11 FHSS     MHz. A pseudorandom generator selects the hopping sequence. Modulation is two-level
+                or four-level FSK (1 or 2 bits/baud), giving 1 or 2 Mbps
+                Direct-sequence spread spectrum. PSK at 1 Mbaud/s with 1 or 2 bits per baud (BPSK
+802.11 DSSS
+                or QPSK), giving 1 or 2 Mbps
+                Infrared light of 800 to 950 nm. Pulse position modulation (PPM): a 4-bit sequence is
+802.11
+                mapped to a 16-bit sequence with one 1 (for 1 Mbps), or 2 bits to 4 bits (for 2 Mbps).
+infrared
+                Light means 1, no light means 0
+                Orthogonal frequency-division multiplexing. The band is divided into 52 subbands:
+802.11a
+                48 carry data and 4 carry control. All subbands are used by one source at a time. It uses
+OFDM
+                PSK and QAM. Common rates are 18 Mbps (PSK) and 54 Mbps (QAM)
+                High-rate DSSS with complementary code keying (CCK), which encodes 4 or 8 bits
+802.11b DSSS
+                into one CCK symbol. Rates: 1, 2, 5.5 and 11 Mbps. It is backward compatible with
+(HR-DSSS)
+                DSSS
+                OFDM in the 2.4 GHz band, with forward error correction. Rates 22 or 54 Mbps.
+802.11g
+                Backward compatible with 802.11b
+                The next generation, to increase throughput and remove overhead. It uses MIMO
+802.11n         (multiple-input multiple-output) antennas to fight noise. Some implementations reach
+                600 Mbps
+
+
+
+
+About Figure: Digital data goes to a modulator (two-level or four-level FSK) driven by a frequency
+synthesiser with a pseudorandom sequence, producing a 1 MHz analog signal at 1 or 2 Mbps.
+
+
+
+
+About Figure: Digital data is spread with an 11-chip Barker sequence and modulated with BPSK or
+QPSK, giving an 11 MHz analog signal at 1 or 2 Mbps.
+
+
+
+
+                               Downloaded from KTUNOTES.LIVE
+Bluetooth
+Bluetooth is a wireless LAN technology that connects devices (gadgets) of different functions (phones,
+notebooks, cameras, printers, keyboards) when they are close to each other.
+    • It is an ad hoc network formed spontaneously. Gadgets find each other and form a piconet. It can
+      connect to the Internet through one gadget that has the capability.
+    • It cannot be large, because too many gadgets cause chaos.
+    • Uses: wireless mouse or keyboard, health monitoring sensors, home security sensors, and
+      synchronising laptops at a conference.
+    • Started by Ericsson. Named after Harald Blaatand, a king of Denmark. It follows the IEEE
+      802.15 standard (a wireless personal area network, PAN) for an area the size of a room or hall.
+
+Architecture
+Piconet:
+
+
+
+
+    • A small net of up to eight stations: one primary and the rest secondaries (at most seven active
+      secondaries).
+    • All secondaries synchronise their clocks and hopping sequence with the primary.
+    • Communication between the primary and a secondary can be one-to-one or one-to-many.
+      Secondaries cannot talk to each other directly.
+    • Extra secondaries can be in the parked state. A parked station is synchronised but cannot take part
+      until it becomes active. Only eight stations can be active, so activating a parked station means an
+      active one must be parked.
+
+Scatternet:
+
+
+
+
+    • Piconets can be combined into a scatternet. A station can be a secondary in one piconet and the
+      primary in another. It receives messages as a secondary and delivers them as a primary. A station
+      can belong to two piconets.
+
+Bluetooth devices: A device has a short-range radio transmitter. The data rate is 1 Mbps in the 2.4 GHz
+band. So there may be interference with IEEE 802.11b LANs.
+
+
+
+                                Downloaded from KTUNOTES.LIVE
+Bluetooth Layers
+Bluetooth layers do not match the Internet model exactly: radio, baseband, L2CAP, and then the
+applications and profiles above.
+
+
+
+
+About Figure: From bottom to top: radio layer, baseband layer, L2CAP layer (carrying data, audio and
+control), then applications and profiles.
+
+L2CAP (Logical Link Control and Adaptation Protocol)
+    • Like the LLC sublayer. It is used for data exchange on an ACL link (SCO channels do not use
+      L2CAP).
+    • Its packet has a length (2 bytes), a channel ID (CID) (2 bytes) and data and control (0 to 65,535
+      bytes).
+
+
+
+
+About Figure: The packet has a 2-byte length, a 2-byte channel ID and 0 to 65,535 bytes of data and
+control.
+
+L2CAP does four jobs:
+    1. Multiplexing: it takes data from different upper-layer protocols, frames it and gives it to the
+       baseband layer. At the receiver it delivers to the right protocol (virtual channels).
+    2. Segmentation and reassembly: the baseband payload is at most 343 bytes (339 bytes of upper-
+       layer data). Upper layers may send up to 65,535 bytes. L2CAP divides large packets and
+       reassembles them at the destination.
+    3. Quality of service (QoS): stations can ask for a QoS level. The default is best effort.
+    4. Group management: lets devices form logical groups, like multicast.
+
+Baseband layer
+    • Like the MAC sublayer. The access method is TDMA, specifically TDD-TDMA (time-division
+      duplex TDMA), a half-duplex method where sending and receiving use different hops.
+    • A time slot is 625 µs, the same as the dwell time (the time one frequency is used). Communication
+      is only between the primary and a secondary.
+
+Single secondary:
+The primary uses even-numbered slots (0, 2, 4, ...). The secondary uses odd-numbered slots (1, 3, 5, ...).
+The primary sends in slot 0 and the secondary replies in slot 1.
+
+
+
+
+                                 Downloaded from KTUNOTES.LIVE
+Multiple secondaries:
+The primary uses even slots. All secondaries listen in even slots. Only the secondary that was addressed
+sends in the next odd slot. This is like poll/select with reservation: when the primary selects a secondary,
+it also polls it. If the secondary has nothing to send, the channel is silent.
+
+
+
+
+About Figure: Time slots of 625 µs on frequencies f0 to f3. The primary sends in even slots and the
+secondary in odd slots, with a hop in each slot.
+
+
+
+
+About Figure: The primary sends to secondary 1 in slot 0, secondary 1 replies in slot 1, the primary sends
+to secondary 2 in slot 2, and secondary 2 replies in slot 3.
+
+Two types of links
+           Link                        Use                                  Properties
+                            When avoiding delay         Reserved slots at regular intervals (two slots, one
+SCO (synchronous            (latency) matters more each way). A damaged packet is never
+connection-oriented)        than error-free data (real- retransmitted. A secondary can have up to three
+                            time audio)                 SCO links, each carrying 64 kbps PCM audio
+ACL (asynchronous           When data integrity        A damaged payload is retransmitted. Can use one,
+connectionless)             matters more than delay    three or more slots. Maximum rate 721 kbps
+
+Frame format
+A frame can be one-slot, three-slot or five-slot. 259 µs of each frame is used for hopping and control.
+
+                     Frame length in bits (1 MHz bandwidth, 1 bit/Hz), L = n×625−259
+
+Where n = number of slots and L is in µs (equal to bits).
+
+                                  Downloaded from KTUNOTES.LIVE
+              Frame                                         Calculation                                 Length
+One-slot                               625 − 259                                                   366 bits
+Three-slot                             3 × 625 − 259                                               1616 bits
+Five-slot                              5 × 625 − 259                                               2866 bits
+
+A multi-slot frame stays at one hop (frequency) for all its slots.
+
+
+
+
+About Figure: The frame has a 72-bit access code, a 54-bit header and a payload of 0 to N bits (N = 240,
+1490 or 2740 for one, three or five slots). The header has address, type, F, A, S and HEC fields repeated
+three times.
+
+    Field        Size                                              Meaning
+Access                       Synchronisation bits and the primary’s identifier (separates one piconet from
+              72 bits
+code                         another)
+Header        54 bits        An 18-bit pattern repeated 3 times (a form of forward error correction)
+Address       3 bits         Up to 7 secondaries. 0 means broadcast from the primary
+Type          4 bits         Type of data from the upper layer
+F             1 bit          Flow control. 1 means the device cannot receive more frames (buffer full)
+A             1 bit          Acknowledgment (Stop-and-Wait ARQ)
+S             1 bit          Sequence number (Stop-and-Wait ARQ)
+                             Header error correction checksum. The receiver compares the three copies bit
+HEC           8 bits
+                             by bit and takes the majority
+              0 to 2740
+Payload                      Data or control from the upper layers
+              bits
+
+There is no retransmission at this sublayer for the header. The double error control is needed because the
+air is noisy.
+
+Radio layer
+    • Like the physical layer. Devices are low power with a range of about 10 m.
+    • Band: 2.4 GHz ISM band, divided into 79 channels of 1 MHz.
+    • FHSS is used to avoid interference. Bluetooth hops 1600 times per second, so each frequency is
+      used for 625 µs (the dwell time).
+    • Modulation: GFSK (FSK with Gaussian filtering). Bit 1 is a frequency above the carrier and bit 0
+      is below it.
+
+                       Carrier frequency of channel n, f c =2402+ n MHz , n=0 , 1 , 2 , ... , 78
+Example: the first channel is 2402 MHz and the second is 2403 MHz.
+
+                                      Downloaded from KTUNOTES.LIVE
+WiMAX
+WiMAX (Worldwide Interoperability for Microwave Access) is IEEE 802.16 (fixed wireless) and
+802.16e (mobile wireless). It gives “last mile” broadband wireless access as an alternative to cable modem
+and DSL.
+    • It works well for line-of-sight (LOS) users and acceptably for non-line-of-sight (NLOS) users.
+    • WiMAX vs Wi-Fi: both use base stations, but WiMAX covers about 6 miles (Wi-Fi about 100
+      yards) and offers much better security, reliability, QoS and throughput.
+Architecture
+     Part                                             Description
+             Radio and antenna. The radio transmits between 2 and 11 GHz and uses a Software
+             Defined Radio (SDR). Antennas: omni-directional, sector and panel. An adaptive
+Base station
+             antenna system (AAS) with beam steering focuses the signal towards the receiver.
+             OFDMA and MIMO reduce interference and improve throughput and range
+               Customer premises equipment (CPE). The indoor type is the size of a modem and self-
+Subscriber
+               installed (the user must be nearer the base station). The outdoor type is the size of a
+stations
+               satellite dish and professionally installed
+Portable       Handsets, PC peripherals and devices in laptops and consumer electronics (for mobile
+units          WiMAX)
+
+Data-link layer
+WiFi’s MAC uses contention, so distant stations may be interrupted again and again by closer ones.
+WiMAX uses a scheduling algorithm: a station competes only once to enter the network, and then it is
+allocated an access slot.
+Physical layer
+802.16e-2005 uses 2 to 11 GHz, scalable OFDMA (SOFDMA), MIMO antennas and full mobility
+support.
+Application
+A cost-effective alternative to the telephone company’s copper wire, cellular networks and cable TV’s
+coaxial network.
+
+
+
+
+Mobile IP
+Mobile IP is an extension of IP that lets mobile computers connect to the Internet at any location.
+Addressing
+Stationary hosts
+IP addresses assume that a host stays on one network. An IP address has a prefix (the network) and a
+suffix. Routers use the prefix to send the packet to the network where the host is attached. For example,
+10.3.4.24/8 means a host on network 10.0.0.0/8. The address is valid only while the host is attached to
+that network. This works well for stationary hosts.
+
+
+
+                                 Downloaded from KTUNOTES.LIVE
+Mobile hosts: possible solutions
+           Solution                                             Problems
+Change the address (get a      (1) Configuration files must be changed. (2) The computer must be
+new one, for example by        rebooted each time. (3) DNS tables must be updated for everyone. (4) A
+DHCP, in each new              transmission in progress is interrupted, because the IP addresses and ports
+network)                       must stay the same during a connection
+Use two addresses (the
+                               See below
+practical solution)
+
+Two addresses
+   Address                                               Meaning
+Home
+                 Permanent address. It ties the host to its home network (its permanent home)
+address
+Care-of          Temporary address. It changes as the host moves. It is tied to the foreign network
+address          (where the host has moved)
+
+The mobile host gets its care-of address during agent discovery and registration.
+
+
+
+
+About Figure: A mobile host with home address 131.5.24.8/16 on its home network (131.5.0.0/16) moves
+to a foreign network (14.0.0.0/8) and gets the care-of address 14.13.16.9/8.
+
+Agents
+To hide the change of address from the rest of the Internet, two agents are needed. They work in the
+application layer (so they are both routers and hosts).
+
+   Agent                                              Description
+Home         Usually a router on the home network. It acts for the mobile host: when a remote host
+agent        sends a packet to the mobile host, the home agent receives it and sends it to the foreign agent
+Foreign      Usually a router on the foreign network. It receives the packets from the home agent and
+agent        delivers them to the mobile host
+
+The mobile host can also act as its own foreign agent. Then the care-of address is a collocated care-of
+address. The advantage: the host can move to any network without needing a foreign agent there. The
+disadvantage: the host needs extra software and must be able to get a care-of address itself (for example
+with DHCP).
+
+
+
+
+                                   Downloaded from KTUNOTES.LIVE
+About Figure: The home agent is on the home network and the foreign agent on the foreign network, both
+attached to the Internet. The mobile host is shown at home and at its new location.
+
+
+Three Phases
+A mobile host goes through three phases to communicate with a remote host: agent discovery,
+registration and data transfer.
+
+
+
+
+About Figure: A time line with the three phases: agent advertisement and solicitation (phase 1),
+registration request and reply (phase 2) and data transfer (phase 3).
+
+Phase 1: Agent discovery
+    • The host must learn a home agent before it leaves home, and a foreign agent after it reaches a
+      foreign network (it also learns the care-of address).
+    • Two kinds of messages:
+         • Agent advertisement: a router that acts as an agent adds an agent advertisement to its
+            ICMP router advertisement. Mobile IP does not use a new packet type.
+         • Agent solicitation: if the host has moved and gets no advertisement, it sends an ICMP
+            router solicitation to ask for an agent.
+
+
+
+
+                                Downloaded from KTUNOTES.LIVE
+Agent advertisement fields:
+Type (16), Length, Sequence number (to detect lost messages), Lifetime (seconds the agent accepts
+requests; all 1s means infinite), Code (8 flag bits, for example registration required, agent is busy, acts as
+home agent, acts as foreign agent) and Care-of addresses (list, only from a foreign agent).
+
+
+
+
+About Figure: An ICMP advertisement message is followed by the agent advertisement extension: type,
+length, sequence number, lifetime, code, reserved and care-of addresses.
+Phase 2: Registration. Four things must be done:
+    1. The mobile host registers with the foreign agent.
+    2. It registers with the home agent. This is normally done by the foreign agent for the mobile host.
+    3. It renews the registration if it expires.
+    4. It cancels (deregisters) when it returns home.
+    • Registration request: sent from the mobile host to the foreign agent. It gives the care-of address,
+      the home address and the home agent address. The foreign agent registers it and relays it to the
+      home agent. The home agent learns the foreign agent’s address from the source address of the
+      relayed packet.
+
+
+
+
+About Figure: The request has type, flag, lifetime, home address, home agent address, care-of address,
+identification and extensions.
+
+       Field                                                Meaning
+Type                 1 for a request, 3 for a reply
+Flag                 Forwarding information (for example the host is using a collocated care-of address)
+                     Seconds the registration is valid. All 0s means a request for deregistration. All 1s
+Lifetime
+                     means infinite
+Home address         Permanent address
+Home agent
+                     Address of the home agent
+address
+Care-of address      Temporary address
+Identification       64-bit number that matches a request with its reply
+Extensions           Used for authentication of the mobile host by the home agent
+
+
+
+
+                                  Downloaded from KTUNOTES.LIVE
+    • Registration reply: sent from the home agent to the foreign agent, and relayed to the mobile
+      host. It accepts or denies the request. The fields are similar, but the code field replaces the flag
+      field (shows acceptance or denial) and no care-of address is needed.
+    • Encapsulation: registration messages are sent in UDP, using well-known port 434 (an agent uses
+      434, a mobile host uses an ephemeral port).
+
+
+
+
+About Figure: The reply has type, code, lifetime, home address, home agent address, identification and
+extensions.
+Phase 3: Data transfer
+    1. Remote host to home agent (path 1). The remote host sends a packet with the mobile host’s home
+       address as the destination, as if the host were at home. The home agent intercepts the packet and
+       pretends to be the mobile host (using proxy ARP).
+    2. Home agent to foreign agent (path 2). The home agent encapsulates the whole IP packet in
+       another IP packet (tunnelling), with its own address as source and the foreign agent’s address as
+       destination.
+    3. Foreign agent to mobile host (path 3). The foreign agent removes the outer packet. The
+       destination is the home address, so it looks in its registry table for the care-of address and delivers
+       the packet there.
+    4. Mobile host to remote host (path 4). The mobile host sends normally, with its home address as
+       the source and the remote host’s address as the destination.
+
+Transparency: The remote host never knows that the mobile host moved. It always uses the home address.
+The movement is hidden from the rest of the Internet.
+
+
+
+
+About Figure: The four paths: (1) remote host to home agent, (2) home agent to foreign agent by
+tunnelling, (3) foreign agent to mobile host, (4) mobile host to remote host.
+
+
+
+                                  Downloaded from KTUNOTES.LIVE
+MODEL QUESTION (3 Marks): Justify the need for Mobile IP. Explain the roles of the home agent, the
+foreign agent, the home address and the care-of address.
+
+Inefficiency in Mobile IP
+   Problem           When it occurs                                    Effect
+                                         When the remote host sends to the mobile host, the packet
+                 The remote host is on
+Double                                   goes across the Internet twice (to the home agent and back).
+                 the same network (site)
+crossing (2X)                            The mobile host’s packets to the remote host are fine (local).
+                 as the mobile host’s
+(severe)                                 Since computers mostly talk to local computers, this is a big
+                 new location
+                                         loss
+Triangle        The remote host is not     Packets from the remote host go to the home agent and then
+routing (dog- on the mobile host’s         to the mobile host, along two sides of a triangle instead of
+leg) (moderate) foreign network            one. Packets from the mobile host go directly
+
+
+
+
+About Figure: The remote host and the mobile host are on the same foreign network. The packet from the
+remote host travels to the home agent across the Internet and back to the foreign agent (two crossings),
+when a local path was possible.
+
+
+
+
+About Figure: A packet from the remote host goes to the home agent and then to the foreign agent and
+mobile host (two sides of a triangle). The direct path is shown as a “could-be path”.
+
+Solution: The remote host can bind the care-of address to the home address of the mobile host. For
+example, when the home agent gets the first packet, it forwards it and also sends an update binding packet
+to the remote host. The remote host keeps this in a cache and sends later packets directly to the care-of
+address. Problem: the cache entry becomes outdated when the host moves again. Then the home agent
+must send a warning packet to the remote host.
+
+
+
+
+                                 Downloaded from KTUNOTES.LIVE
+MODEL QUESTIONS
+  1. Define framing. Explain the use of byte stuffing and bit stuffing in making a frame's boundaries
+     clear if the data itself contains the flag pattern. (3 Marks)
+  2. Rank 1-persistent, non-persistent and p-persistent CSMA in terms of (a) collision probability and
+     (b) channel idle time, and justify the ranking.    (3 Marks)
+  3. A data unit 100100 is to be sent using CRC with the generator polynomial g(x) = x³ + x² + 1. i)
+     Find the CRC bits and the codeword to be transmitted. ii) The codeword is received without any
+     change during transmission. Show, by performing the check at the receiver, that the data is not
+     corrupted.    (6 Marks)
+  4. Justify the need for Mobile IP. Explain the roles of the home agent, the foreign agent, the home
+     address and the care-of address.    (3 Marks)
+  5. Compare the four implementations of Standard Ethernet: 10Base5, 10Base2, 10Base-T and
+     10Base-F. Give the medium, the topology and the maximum segment length of each. (6 Marks)
+  6. Differentiate between a hub, a switch and a router with respect to the layer of operation of each.
+     (3 Marks)
+
+_____________________________________________________________________________________
+                                © NOTES BY CLEARITT LEARNING
+                                SUBSCRIBE ON YOUTUBE | DONATE TO US
+
+
+
+
+                                Downloaded from KTUNOTES.LIVE
+                 CLICK HERE TO VISIT OUR WEBSITE
+
+
+
+KTUNOTES.LIVE
+  CLICK THE LOGO TO JOIN IN OUR SOCIAL MEDIAS FOR UPDATES
+
+
+
+
+                                               CLICK HERE TO CHECK
+PYQ   CLICK HERE TO GET ALL THE
+             PYQ OF KTU
+                                              IMPORTANT TOPICS FOR
+                                                      EXAM
+
+
+
+         CLICK HERE TO GET
+                                                   CLICK HERE TO GET THE
+      SYLLABUS OF 2024 SCHEME
+                                                   MODEL PAPPERS OF KTU
+          KTU SUBJECT WISE
+
+
+
+      CLICK HERE TO CHECK                       CLICK HERE TO JOIN OUR
+          THE LATEST                             WHATSAPP CHANNEL
+      ANNOUCEMENT OF KTU                      (FOR LATEST UPDATES FAST )
+
+
+
+
+      CLICK HERE TO CHECK
+                                                 CLICK HERE TO USE
+      ACTIVITY POINTS 2024
+                                              CGPA/SGPA CALCULATORS
+        SCHEME DETAILS
+

@@ -1,0 +1,915 @@
+KTUNOTES.LIVE                           2024 SCHEME NOTES
+
+
+
+
+CLICK TO JOIN
+ SOCIAL MEDIAS
+
+
+
+
+   Whatsapp
+   (For notes updates get instantly
+         and for discussion)
+
+
+
+    Telegram
+   (For notes updates and discussions
+            internship offers)
+
+
+
+    Instagram
+    (For notification updates)
+
+
+
+
+      Website
+     (enter and get more resources
+          from our website )
+
+
+
+    Search bot
+    (to search notes very fastly)
+                                  PCCST502 | Design and Analysis of Algorithms | Module 4 Notes
+
+
+
+
+                                                                PCCST502
+
+                                  Design and Analysis of Algorithms
+                                                              Module 4 Notes
+                    Branch and Bound · Complexity Classes · NP-Completeness · Approximation · Randomized Algorithms
+                                                    KTU 2024 Scheme · Semester S5
+
+
+
+
+1. Module 4 at a glance
+Module 4 carries 11 contact hours and feeds 2 Part A questions (3 marks each) and 1 Part B question (9 marks, one of two) in the
+end-semester paper.
+
+ Topic                                           Typical question                                                        Marks
+
+ Branch and Bound, control abstraction           Explain LC, FIFO, LIFO branch and bound                                    3
+
+ Travelling Salesman Problem by B&B              Solve a cost matrix using the reduction                                    9
+                                                 method
+
+ Tractable vs intractable problems               Differentiate with examples                                                3
+
+ P, NP, NP-Hard, NP-Complete                     Define and relate the classes; Cook’s theorem                            3 or 9
+
+ Clique and Vertex Cover proofs                  Prove the problem is NP-Complete                                           9
+
+ Bin Packing approximation                       Explain First Fit, First Fit Decreasing, ratio                           3 or 9
+
+ Monte Carlo and Las Vegas                       Differentiate the two                                                      3
+
+ Randomized Quick Sort                           Write the algorithm and analyse expected                                   9
+                                                 time
+
+
+
+2. Branch and Bound
+Branch and Bound (B&B) is a state-space search technique for optimisation problems. It generates the children of a node
+(branching) and discards any node whose bound shows it cannot lead to a better solution than the best one already found
+(bounding).
+
+2.1 Basic terms
+
+ Term                                                                      Meaning
+
+ State space tree                                                          Tree of all partial solutions; the root is the empty solution, each level
+                                                                           fixes one more decision
+
+ Live node                                                                 A generated node whose children have not all been generated yet
+
+ E-node (expanding node)                                                   The live node currently being expanded
+
+ Dead node                                                                 A node that is either pruned or fully expanded; it is never expanded
+                                                                           again
+
+ Answer node                                                               A node that represents a complete feasible solution
+
+ Bounding function                                                         Gives a lower bound (minimisation) or upper bound (maximisation) on
+                                                                           the best solution in a subtree
+
+ Upper bound U                                                             Cost of the best complete solution found so far (for minimisation)
+
+
+Pruning rule (minimisation): kill a node x if its lower bound ĉ(x) ≥ U. Only nodes with ĉ(x) < U are kept alive.
+
+2.2 Three search strategies
+
+In B&B all children of an E-node are generated at once, and the E-node then dies. The strategies differ only in how the next E-
+node is chosen from the list of live nodes.
+
+ Strategy                            Live-node list                        Order of expansion                    Equivalent to
+
+ FIFO branch and bound               Queue                                 Oldest live node first                Breadth-first search
+
+ LIFO branch and bound               Stack                                 Newest live node first                Depth-first (D-search)
+
+ Least Cost (LC) branch and bound    Priority queue (min-heap) on ĉ(x)     Live node with the smallest cost      Best-first search
+                                                                           estimate first
+
+
+
+
+                                                                  Page 1 of 11
+                                             Downloaded from KTUNOTES.LIVE
+                                  PCCST502 | Design and Analysis of Algorithms | Module 4 Notes
+
+
+      FIFO and LIFO ignore cost, so they may expand many useless nodes.
+      LC search is guided by the cost estimate and usually reaches the optimum with the fewest expansions.
+      The cost estimate is ĉ(x) = f(h(x)) + ĝ(x), where h(x) is the cost of reaching x from the root and ĝ(x) is the estimated additional
+      cost from x to an answer node.
+
+2.3 Control abstraction (LC search)
+
+ Algorithm LCSearch(t)
+ // t is the root of the state space tree.
+ {
+     if t is an answer node then { output t; return; }
+     E := t;                          // E-node
+     Initialise the list of live nodes to empty;
+     repeat
+     {
+         for each child x of E do
+         {
+             if x is an answer node then
+                 { output the path from x to t; return; }
+             Add(x);                  // x becomes a live node
+             (x -> parent) := E;      // pointer to trace the path back
+         }
+         if there are no more live nodes then
+             { write("No answer node"); return; }
+         E := Least();                // choose and delete next E-node
+     } until (false);
+ }
+
+
+      Add(x) inserts x into the list of live nodes.
+      Least() removes and returns the next E-node: a queue delete for FIFO, a stack pop for LIFO, the node with minimum ĉ for LC.
+      The same skeleton gives all three strategies; only the data structure behind Add and Least changes.
+
+2.4 Backtracking versus Branch and Bound
+
+ Basis                                           Backtracking                               Branch and Bound
+
+ Used for                                        Decision problems and enumeration of all   Optimisation problems (TSP, knapsack)
+                                                 solutions (N-Queens)
+
+ Traversal                                       Depth-first only                           BFS, DFS or best-first
+
+ Node generation                                 One child at a time                        All children of the E-node at once
+
+ Pruning by                                      Feasibility (partial solution cannot be    Cost bound compared with the best solution
+                                                 completed)                                 so far
+
+ Extra memory                                    Small (recursion stack)                    Larger (list of live nodes)
+
+
+2.5 Short points to remember
+      B&B gives the exact optimal answer; worst-case time is still exponential.
+      A tight bounding function prunes more of the tree and is the key to speed.
+      LC search with a good ĉ(x) is the usual choice for TSP and 0/1 knapsack.
+
+
+3. Travelling Salesman Problem by Branch and Bound
+Problem: given n cities and a cost matrix C, find a minimum-cost tour that visits every city exactly once and returns to the start. TSP
+is NP-Hard, so B&B (exact, exponential in the worst case) is used for small and medium instances.
+
+3.1 Lower bound by matrix reduction
+
+A matrix is reduced when every row and every column contains at least one 0 and all other entries are non-negative.
+
+  1. Row reduction: subtract the minimum of each row from that row.
+  2. Column reduction: subtract the minimum of each column from that column.
+  3. Reduction cost = sum of all subtracted values. Every tour uses one entry from each row and column, so this sum is a lower
+     bound on any tour cost.
+
+The root node gets ĉ(root) = reduction cost.
+
+3.2 Rule for a child node (edge i → j)
+
+  1. Set every entry of row i and column j to ∞ (city i is left once and city j is entered once).
+  2. Set A(j, 1) = ∞ so that the tour cannot return to the start before all cities are visited.
+  3. Reduce the resulting matrix; let r be its reduction cost.
+  4. ĉ(child) = ĉ(parent) + A(i, j) + r, where A(i, j) is the entry in the parent’s reduced matrix.
+
+3.3 Worked example (5 cities)
+
+                                                                    Page 2 of 11
+                                             Downloaded from KTUNOTES.LIVE
+                                   PCCST502 | Design and Analysis of Algorithms | Module 4 Notes
+
+
+Initial cost matrix:
+
+                       From \ To                          1                   2             3                  4               5
+
+                          1                               ∞                   20           30                  10              11
+
+                          2                               15                  ∞            16                  4               2
+
+                          3                               3                   5             ∞                  2               4
+
+                          4                               19                  6            18                  ∞               3
+
+                          5                               16                  4             7                  16              ∞
+
+
+Row reduction. Row minimums are 10, 2, 2, 3, 4, which sum to 21.
+
+                       From \ To                              1                    2            3                   4              5
+
+                           1                                  ∞                   10            20                  0              1
+
+                           2                               13                     ∞             14                  2              0
+
+                           3                                  1                    3            ∞                   0              2
+
+                           4                               16                      3            15                  ∞              0
+
+                           5                               12                      0            3                   12             ∞
+
+Column reduction. Column minimums are 1, 0, 3, 0, 0, which sum to 4. Root cost ĉ = 21 + 4 = 25.
+
+                       From \ To                              1                    2            3                   4              5
+
+                           1                                  ∞                   10            17                  0              1
+
+                           2                               12                     ∞             11                  2              0
+
+                           3                                  0                    3            ∞                   0              2
+
+                           4                               15                      3            12                  ∞              0
+
+                           5                               11                      0            0                   12             ∞
+
+Expanding the root (edges from city 1):
+
+            Child (path)                  A(i, j)                   Reduction r                          Cost = 25 + A + r
+
+                1→2                         10                           0                                         35
+
+                1→3                         17                           11                                        53
+
+                1→4                         0                            0                                         25
+
+                1→5                         1                            5                                         31
+
+LC search picks the smallest live cost, node 1 → 4 (cost 25), and expands it:
+
+            Child (path)                        Parent cost                   A(i, j)                Reduction r              Cost
+
+             1→4→2                                  25                             3                     0                     28
+
+             1→4→3                                  25                             12                    13                    50
+
+             1→4→5                                  25                             0                     11                    36
+
+The next smallest live node is 1 → 4 → 2 (cost 28). Its children:
+
+            Child (path)                         Parent cost                   A(i, j)               Reduction r              Cost
+
+            1→4→2→3                                  28                            11                    13                     52
+
+            1→4→2→5                                  28                                0                  0                     28
+
+Node 1 → 4 → 2 → 5 (cost 28) is expanded next; the only city left is 3, so the tour closes as 5 → 3 → 1 with no extra cost. Every other
+live node costs at least 31, which is more than 28, so all of them are pruned.
+
+Optimal tour: 1 → 4 → 2 → 5 → 3 → 1 with cost 28 (check on the original matrix: 10 + 6 + 2 + 7 + 3 = 28).
+
+
+
+
+                                                                  Page 3 of 11
+                                           Downloaded from KTUNOTES.LIVE
+                              PCCST502 | Design and Analysis of Algorithms | Module 4 Notes
+
+
+
+
+                                                State space tree for the 5-city example
+
+
+3.4 Algorithm
+
+Algorithm TSP_BB(C, n)
+{
+    Reduce(C); root.cost := total reduction; root.matrix := C;
+    U := infinity;                       // best tour cost so far
+    Insert root into min-heap H keyed on cost;
+    while H is not empty do
+    {
+        E := DeleteMin(H);               // least-cost live node
+        if E.cost >= U then continue;    // bound: prune
+        if E is at level n-1 then        // complete tour
+            { U := E.cost; best := E.path; continue; }
+        i := last city of E.path;
+        for each city j not in E.path do
+        {
+            M := copy of E.matrix;
+            set row i and column j of M to infinity;
+            M[j][1] := infinity;
+            r := Reduce(M);
+            child.cost := E.cost + E.matrix[i][j] + r;
+            if child.cost < U then Insert(child, H);
+        }
+    }
+    return U, best;
+}
+
+
+3.5 Complexity and short points
+
+    Each node needs O(n²) work for reduction; the tree can have up to O(n!) nodes, so the worst case is exponential.
+    Dynamic programming (Held–Karp) solves TSP in O(n² · 2ⁿ), better than brute force O(n!), but B&B often wins in practice
+    because of pruning.
+    A tighter lower bound means fewer nodes expanded; the reduced-matrix bound is cheap but not the tightest possible.
+    LC search stops with the optimal tour as soon as the cheapest live node is a complete tour, because every other live node
+    already costs at least as much.
+
+
+4. Tractable and Intractable Problems
+    Tractable problem: can be solved by an algorithm whose worst-case running time is polynomial, O(n^k) for some constant k.
+
+
+
+                                                           Page 4 of 11
+                                        Downloaded from KTUNOTES.LIVE
+                                      PCCST502 | Design and Analysis of Algorithms | Module 4 Notes
+
+
+        These are regarded as efficiently solvable.
+        Intractable problem: no polynomial-time algorithm is known; every known algorithm needs super-polynomial (usually
+        exponential) time, so even moderate inputs become impossible to solve.
+
+4.1 Why growth rate matters
+
+    n               n²                     n³                                  2ⁿ                                              n!
+
+    10              100                   1,000                              1,024                                          3,628,800
+
+    20              400                   8,000                             1,048,576                                    about 2.4 × 10¹⁸
+
+    50            2,500                  125,000                       about 1.1 × 10¹⁵                                  about 3.0 × 10⁶⁴
+
+At 10⁹ steps per second, 2⁵⁰ steps take about 13 days, while n³ with n = 50 takes a fraction of a millisecond.
+
+4.2 Comparison
+
+ Basis                                             Tractable                                         Intractable
+
+ Running time                                      Polynomial: O(n), O(n log n), O(n²), O(n³)        Exponential or factorial: O(2ⁿ), O(n!)
+
+ Practical use                                     Works for large inputs                            Works only for small inputs
+
+ Complexity class                                  Class P                                           NP-Complete / NP-Hard problems (no
+                                                                                                     polynomial algorithm known)
+
+ Examples                                          Sorting, binary search, shortest path             Travelling Salesman, 0/1 Knapsack,
+                                                   (Dijkstra), minimum spanning tree, matrix         Hamiltonian cycle, graph colouring, Clique,
+                                                   multiplication                                    Vertex Cover, SAT
+
+
+4.3 Points to note
+        Polynomial time is a rough measure: n¹⁰⁰ is polynomial yet useless, and some exponential algorithms run well on typical inputs.
+        The polynomial / exponential split is still the standard dividing line.
+        For NP-Complete problems nobody has proved that no polynomial algorithm exists; they are believed intractable because the
+        question P = NP is open.
+        Some problems are unsolvable by any algorithm (the Halting Problem); these are different from intractable problems, which
+        are solvable but too slow.
+        Complexity theory works with decision problems (answer yes or no), because every optimisation problem has a decision
+        version of the same difficulty.
+
+ Optimisation version                                                       Decision version
+
+ Find the shortest tour in a weighted graph                                 Is there a tour of length at most k?
+
+ Find the largest clique in a graph                                         Does the graph have a clique of size at least k?
+
+ Find the smallest vertex cover                                             Is there a vertex cover of size at most k?
+
+
+4.4 Strategies to handle intractability (CO6)
+
+   1. Approximation algorithms: polynomial time, answer guaranteed within a ratio of the optimum (Bin Packing, Vertex Cover).
+   2. Randomized algorithms: use random choices to get good expected time or high-probability correctness.
+   3. Branch and Bound / Backtracking: exact search with pruning, practical for small and medium inputs.
+   4. Heuristics: fast methods with no guarantee (greedy rules, local search).
+   5. Special cases: restrict the input (planar graphs, small parameters) where a polynomial algorithm exists.
+
+
+5. Complexity Classes: P, NP, NP-Hard, NP-Complete
+
+5.1 Nondeterministic algorithms
+A nondeterministic algorithm can make a guess at each choice point and always guesses correctly if a correct guess exists. It uses
+three operations:
+
+ Operation                    Action
+
+ Choice(S)                    Returns one element of set S arbitrarily (the guess)
+
+ Failure()                    Signals unsuccessful completion
+
+ Success()                    Signals successful completion
+
+
+
+
+                                                                   Page 5 of 11
+                                                Downloaded from KTUNOTES.LIVE
+                                PCCST502 | Design and Analysis of Algorithms | Module 4 Notes
+
+
+ Algorithm NSearch(A, n, x)
+ // Find j such that A[j] = x; O(1) time on a nondeterministic machine.
+ {
+     j := Choice(1, n);
+     if A[j] = x then { write(j); Success(); }
+     write(0); Failure();
+ }
+
+
+A nondeterministic algorithm takes polynomial time if the shortest successful computation is polynomial in the input size. Such an
+algorithm can be simulated by a deterministic one that checks all guesses, usually in exponential time.
+
+5.2 Definitions
+
+      Class P: decision problems solvable by a deterministic algorithm in polynomial time. Example: shortest path, minimum
+      spanning tree, sorting, 2-SAT.
+      Class NP (Nondeterministic Polynomial): decision problems solvable by a nondeterministic algorithm in polynomial time.
+      Equivalently, problems whose “yes” answer can be verified in polynomial time given a certificate (a proposed solution). NP
+      does not mean “not polynomial”.
+      Reduction: problem L₁ is polynomial-time reducible to L₂, written L₁ ≤ₚ L₂, if a polynomial-time computable function f maps
+      every instance x of L₁ to an instance f(x) of L₂ such that x is a yes-instance of L₁ if and only if f(x) is a yes-instance of L₂.
+      Reduction is transitive.
+      NP-Hard: a problem L is NP-Hard if every problem in NP reduces to it in polynomial time. L itself need not be in NP, and need
+      not be a decision problem (optimisation TSP is NP-Hard; the Halting Problem is NP-Hard).
+      NP-Complete: a decision problem L is NP-Complete if (1) L ∈ NP and (2) L is NP-Hard. These are the hardest problems in NP.
+
+5.3 Relationship between the classes
+
+P ⊆ NP is certain, since a polynomial-time solver can also verify in polynomial time. Whether P = NP is the major open problem. The
+picture below assumes P ≠ NP, the generally believed case.
+
+
+
+
+                                             Relationship between P, NP, NP-Hard and NP-Complete
+
+P lies inside NP; NP-Complete problems are the part of NP that is also NP-Hard.
+
+5.4 Comparison table
+
+ Basis                      P                           NP                            NP-Hard                     NP-Complete
+
+ Meaning                    Solvable in polynomial      Verifiable in polynomial      At least as hard as every   In NP and NP-Hard
+                            time                        time                          NP problem
+
+ Problem type               Decision                    Decision                      Decision or optimisation    Decision
+
+ Must be in NP?             Yes (P ⊆ NP)                Yes (by definition)           Not necessarily             Yes
+
+ Examples                   Sorting, shortest path,     All problems of P and NPC     Optimisation TSP, Halting   SAT, 3-SAT, Clique, Vertex
+                            MST                                                       Problem                     Cover, Hamiltonian Cycle
+
+
+5.5 Satisfiability and Cook’s theorem
+
+      SAT (satisfiability): given a boolean formula, is there an assignment of true / false to its variables that makes it true?
+      CNF-SAT: the formula is a conjunction (AND) of clauses, each clause a disjunction (OR) of literals.
+
+
+                                                               Page 6 of 11
+                                           Downloaded from KTUNOTES.LIVE
+                                  PCCST502 | Design and Analysis of Algorithms | Module 4 Notes
+
+
+      3-SAT: CNF formula in which every clause has exactly 3 literals. Example: (x₁ ∨ ¬x₂ ∨ x₃) ∧ (¬x₁ ∨ x₂ ∨ x₄).
+
+Cook’s theorem (Cook–Levin, 1971): SAT is NP-Complete.
+
+      SAT ∈ NP: guess an assignment and evaluate the formula in polynomial time.
+      SAT is NP-Hard (idea of the proof): for any problem in NP there is a nondeterministic machine that runs in polynomial time. Its
+      whole computation (tape contents, head position, state at each step) can be written as a boolean formula of polynomial size,
+      and the formula is satisfiable exactly when the machine accepts.
+      Consequence: SAT ∈ P if and only if P = NP. Once one problem is known to be NP-Complete, others are proved by reduction
+      from it.
+
+5.6 Standard procedure to prove a problem L is NP-Complete
+   1. Show L ∈ NP: describe a certificate and a polynomial-time verifier.
+   2. Choose a known NP-Complete problem L′ (SAT, 3-SAT, Clique, Vertex Cover, and so on).
+   3. Give a polynomial-time reduction f from L′ to L, that is L′ ≤ₚ L.
+   4. Prove correctness both ways: L′ has a yes-answer if and only if f(instance) has a yes-answer.
+   5. Conclude that L is NP-Hard, and hence NP-Complete since L ∈ NP.
+
+5.7 Short points to remember
+      If any NP-Complete problem has a polynomial algorithm, then P = NP.
+      If P ≠ NP, no NP-Complete problem has a polynomial algorithm.
+      Common NP-Complete problems: SAT, 3-SAT, Clique, Vertex Cover, Independent Set, Hamiltonian Cycle, decision TSP, Subset
+      Sum, Partition, graph 3-colouring.
+      Problems in P are easy to solve; problems in NP are easy to check.
+
+
+6. NP-Completeness Proofs: Clique and Vertex Cover
+
+Both proofs follow the five-step procedure of section 5.6. The chain of reductions used is drawn below.
+
+
+
+
+                                                               Chain of reductions
+
+Read left to right: each problem is proved NP-Complete by reducing the one before it to it.
+
+6.1 Clique problem is NP-Complete
+
+Definitions. A clique in an undirected graph G = (V, E) is a subset V′ ⊆ V in which every two vertices are joined by an edge. CLIQUE
+decision problem: given G and an integer k, does G contain a clique of size k?
+
+Step 1: CLIQUE ∈ NP.
+
+      Certificate: a set V′ of k vertices.
+      Verifier: check that each of the k(k − 1)/2 pairs in V′ is an edge of G. This takes O(k²), which is polynomial.
+
+Step 2: 3-SAT ≤ₚ CLIQUE. Let φ = C₁ ∧ C₂ ∧ … ∧ C_k be a 3-CNF formula with k clauses, where Cᵢ = (lᵢ₁ ∨ lᵢ₂ ∨ lᵢ₃).
+
+Construction of graph G:
+
+   1. For each literal lᵢᵣ in each clause Cᵢ, create a vertex vᵢᵣ. G has 3k vertices.
+   2. Join vᵢᵣ and vⱼₛ by an edge if and only if (a) they belong to different clauses (i ≠ j), and (b) the two literals are consistent, that is
+      lᵢᵣ is not the negation of lⱼₛ.
+   3. Ask whether G has a clique of size k.
+
+The graph is built in O(k²) time, so the reduction is polynomial.
+
+Step 3: Correctness (φ is satisfiable ⇔ G has a clique of size k).
+
+      (⇒) Take a satisfying assignment. Every clause has at least one true literal; pick one per clause. These k vertices lie in different
+      clauses, and two true literals can never be complements, so all pairs are adjacent. They form a clique of size k.
+      (⇐) Let V′ be a clique of size k. No edges exist inside a clause, so V′ has exactly one vertex from each clause. No two chosen
+
+
+                                                                Page 7 of 11
+                                            Downloaded from KTUNOTES.LIVE
+                                   PCCST502 | Design and Analysis of Algorithms | Module 4 Notes
+
+
+        literals are complements, so setting all chosen literals true is consistent; give the remaining variables any value. Every clause
+        now has a true literal, so φ is satisfied.
+
+Conclusion: 3-SAT ≤ₚ CLIQUE and 3-SAT is NP-Complete, so CLIQUE is NP-Hard. With CLIQUE ∈ NP, CLIQUE is NP-Complete.
+
+6.2 Vertex Cover problem is NP-Complete
+
+Definitions. A vertex cover of G = (V, E) is a subset V′ ⊆ V such that every edge (u, v) ∈ E has u ∈ V′ or v ∈ V′ (or both). VERTEX-
+COVER decision problem: given G and an integer k, does G have a vertex cover of size at most k?
+
+Step 1: VERTEX-COVER ∈ NP.
+
+        Certificate: a set V′ of at most k vertices.
+        Verifier: check |V′| ≤ k and that every edge has an endpoint in V′. This takes O(|V| + |E|) with a marked-vertex array.
+
+Step 2: CLIQUE ≤ₚ VERTEX-COVER. Given an instance (G, k) of CLIQUE:
+
+   1. Build the complement graph Gᶜ = (V, Eᶜ), where (u, v) ∈ Eᶜ exactly when u ≠ v and (u, v) ∉ E.
+   2. Ask whether Gᶜ has a vertex cover of size |V| − k.
+
+Gᶜ is built in O(|V|²) time, so the reduction is polynomial.
+
+Step 3: Correctness (G has a clique of size k ⇔ Gᶜ has a vertex cover of size |V| − k).
+
+        (⇒) Let V′ be a clique of G with |V′| = k. Take V − V′, of size |V| − k. For any edge (u, v) ∈ Eᶜ, the pair is not an edge of G. Since
+        all pairs inside V′ are edges of G, u and v cannot both be in V′. So at least one lies in V − V′, and every edge of Gᶜ is covered.
+        (⇐) Let V″ be a vertex cover of Gᶜ with |V″| = |V| − k. Take two vertices u, v ∈ V − V″. If (u, v) were an edge of Gᶜ, it would be
+        uncovered, which is impossible. So (u, v) ∈ E. Hence V − V″ is a clique of G of size k.
+
+Conclusion: CLIQUE ≤ₚ VERTEX-COVER, so VERTEX-COVER is NP-Hard. With VERTEX-COVER ∈ NP, VERTEX-COVER is NP-
+Complete.
+
+6.3 Short points to remember
+
+ Item                                             Clique                                              Vertex Cover
+
+ Asks for                                         k mutually adjacent vertices                        At most k vertices touching every edge
+
+ Certificate                                      The k vertices                                      The set of at most k vertices
+
+ Reduced from                                     3-SAT                                               Clique
+
+ Reduction builds                                 One vertex per literal occurrence; edges            The complement graph with target |V| − k
+                                                  between consistent literals of different
+                                                  clauses
+
+ Target in new instance                           Clique of size k (number of clauses)                Cover of size |V| − k
+
+        A set V′ is an independent set if and only if V − V′ is a vertex cover, which links all three problems.
+        Write the proof in the fixed order: in NP, known NP-Complete problem, reduction, two-way correctness, conclusion.
+
+
+7. Approximation Algorithms: Bin Packing
+An approximation algorithm runs in polynomial time and returns a solution that is provably close to optimal. For a minimisation
+problem, an algorithm has approximation ratio ρ if cost(A) ≤ ρ · cost(OPT) on every input.
+
+Bin Packing problem: pack n items of sizes s₁, s₂, …, sₙ (each 0 < sᵢ ≤ 1) into the minimum number of unit-capacity bins. The
+decision version is NP-Complete, so heuristics with guaranteed ratios are used.
+
+Lower bound: OPT ≥ ⌈Σ sᵢ⌉, because the total size must fit into bins of capacity 1.
+
+7.1 Heuristics
+
+ Algorithm                            Rule                                                 Time                   Ratio (bins used vs OPT)
+
+ Next Fit (NF)                        Keep one open bin; if the item                       O(n)                   ≤ 2 · OPT
+                                      does not fit, close it and open a
+                                      new bin
+
+ First Fit (FF)                       Place the item in the first (lowest-               O(n log n)               ≤ ⌈1.7 · OPT⌉
+                                      numbered) bin that has room,
+                                      else open a new bin
+
+ Best Fit (BF)                        Place the item in the fullest bin                  O(n log n)               ≤ ⌈1.7 · OPT⌉
+                                      that still has room
+
+ First Fit Decreasing (FFD)           Sort items in decreasing order,                    O(n log n)               ≤ (11/9) · OPT + 6/9
+                                      then apply First Fit
+
+
+
+                                                                    Page 8 of 11
+                                              Downloaded from KTUNOTES.LIVE
+                                  PCCST502 | Design and Analysis of Algorithms | Module 4 Notes
+
+
+ Algorithm FirstFit(s[1..n])
+ {
+     m := 0;                              // bins in use
+     for i := 1 to n do
+     {
+         j := 1;
+         while j <= m and free[j] < s[i] do j := j + 1;
+         if j > m then { m := m + 1; free[m] := 1; }   // open a new bin
+         free[j] := free[j] - s[i];
+         bin[i] := j;
+     }
+     return m;
+ }
+
+
+FFD is the same loop run after sorting s in non-increasing order.
+
+7.2 Why Next Fit is within ratio 2
+
+Let S = Σ sᵢ, so OPT ≥ S. For any two consecutive bins used by Next Fit, the contents add up to more than 1, otherwise the second
+bin’s first item would have fitted into the first bin. Pairing the bins gives NF < 2S + 1 bins, hence NF ≤ 2 · OPT. First Fit never leaves
+two bins both at most half full, which gives FF < 2 · OPT by the same idea (a sharper analysis gives 1.7).
+
+7.3 Worked example
+Items (in this order): 0.5, 0.7, 0.5, 0.2, 0.4, 0.2, 0.5, 0.1, 0.6. Total size = 3.7, so OPT ≥ 4.
+
+ Algorithm                                       Bins formed (contents)                                              Bins used
+
+ Next Fit                                        {0.5}, {0.7}, {0.5, 0.2}, {0.4, 0.2}, {0.5,                             6
+                                                 0.1}, {0.6}
+
+ First Fit                                       {0.5, 0.5}, {0.7, 0.2, 0.1}, {0.4, 0.2}, {0.5},                         5
+                                                 {0.6}
+
+ First Fit Decreasing                            {0.7, 0.2, 0.1}, {0.6, 0.4}, {0.5, 0.5}, {0.5,                      4 (optimal)
+                                                 0.2}
+
+FFD sorts the items as 0.7, 0.6, 0.5, 0.5, 0.5, 0.4, 0.2, 0.2, 0.1 before packing.
+
+7.4 Short points to remember
+       Approximation trades exactness for polynomial running time with a proven guarantee.
+       Online algorithms (NF, FF, BF) pack items as they arrive; offline FFD sees all items first and is the best of the four.
+       No polynomial algorithm can guarantee a ratio below 3/2 for Bin Packing unless P = NP, since the problem contains the NP-
+       Complete Partition problem.
+
+
+8. Randomized Algorithms
+A randomized algorithm makes random choices (coin flips or random numbers) during execution, so its behaviour depends on both
+the input and the random bits. Randomness removes the dependence on a bad input: no fixed input is always the worst case.
+
+8.1 Monte Carlo and Las Vegas algorithms
+
+ Basis                                           Monte Carlo                                        Las Vegas
+
+ Correctness                                     May give a wrong answer with small                 Always gives the correct answer
+                                                 probability
+
+ Running time                                    Fixed or bounded (polynomial)                      Random; analysed as expected time
+
+ Failure                                         Returns an incorrect result                        May run long, but never returns a wrong
+                                                                                                    result
+
+ Reducing error                                  Repeat the algorithm; error falls exponentially    Not needed
+
+ Examples                                        Miller–Rabin primality test, Karger’s min-cut      Randomized Quick Sort, randomized selection
+
+       One-sided error: a Monte Carlo algorithm that is always right when it answers “no” and wrong with probability at most 1/2
+       when it answers “yes” (or the reverse). After k independent runs the error probability is at most 2⁻ᵏ.
+       A Las Vegas algorithm can be converted to Monte Carlo by stopping after a time limit and answering arbitrarily.
+
+8.2 Randomized Quick Sort
+Ordinary Quick Sort takes O(n²) on an already sorted array when the last element is the pivot. Randomized Quick Sort picks the pivot
+uniformly at random, so every element is equally likely to be the pivot. It is a Las Vegas algorithm: the output is always sorted;
+only the running time varies.
+
+
+
+
+                                                                 Page 9 of 11
+                                             Downloaded from KTUNOTES.LIVE
+                                  PCCST502 | Design and Analysis of Algorithms | Module 4 Notes
+
+
+ Algorithm RQuickSort(A, p, r)
+ {
+     if p < r then
+     {
+         q := RPartition(A, p, r);
+         RQuickSort(A, p, q - 1);
+         RQuickSort(A, q + 1, r);
+     }
+ }
+
+ Algorithm RPartition(A, p, r)
+ {
+     i := Random(p, r);                // random index in p..r
+     swap A[r] and A[i];               // random element becomes pivot
+     return Partition(A, p, r);
+ }
+
+ Algorithm Partition(A, p, r)
+ {
+     x := A[r]; i := p - 1;
+     for j := p to r - 1 do
+         if A[j] <= x then { i := i + 1; swap A[i] and A[j]; }
+     swap A[i + 1] and A[r];
+     return i + 1;
+ }
+
+
+8.3 Analysis
+Worst case: O(n²), when every random pivot is the smallest or largest element. This has probability about 2ⁿ⁻¹/n!, which is
+negligible, and it is not tied to any particular input.
+
+Expected time, method 1 (recurrence). The pivot rank is equally likely to be any of 1 … n, so the split sizes (q, n − 1 − q) each
+occur with probability 1/n. Partition costs Θ(n).
+
+ E[T(n)] = (1/n) · Σ_{q=0}^{n-1} ( E[T(q)] + E[T(n-1-q)] ) + Θ(n)
+         = (2/n) · Σ_{q=0}^{n-1} E[T(q)] + Θ(n)
+
+
+Substitution: assume E[T(q)] ≤ a·q·ln q for q < n. Using Σ q ln q ≤ (n²/2) ln n − n²/8, we get E[T(n)] ≤ a·n·ln n − a·n/4 + Θ(n), which is
+at most a·n·ln n when a is large enough. Hence E[T(n)] = O(n log n).
+
+Expected time, method 2 (counting comparisons). Let z₁ < z₂ < … < zₙ be the sorted elements. Two elements zᵢ and zⱼ are
+compared at most once, and only if one of them is the first pivot chosen from {zᵢ, …, zⱼ}. That set has j − i + 1 elements, so
+
+ P[ zᵢ is compared with zⱼ ] = 2 / (j − i + 1)
+
+ E[comparisons] = Σ_{i=1}^{n-1} Σ_{j=i+1}^{n} 2/(j − i + 1)    <   2n · Σ_{k=1}^{n} 1/k   =   O(n log n)
+
+
+ Case                                                              Time                       Remark
+
+ Best case                                                      O(n log n)                    Pivot always splits the array in half
+
+ Expected case                                                  O(n log n)                    About 1.39 n log₂ n comparisons on average
+
+ Worst case                                                        O(n²)                      Extremely unlikely with random pivots
+
+ Extra space                                                O(log n) expected                 Recursion stack
+
+
+8.4 Short points to remember
+        Random pivot choice makes the expected time O(n log n) for every input; the average is over the algorithm’s coin flips, not
+        over inputs.
+        Randomized Quick Sort is Las Vegas; Miller–Rabin is Monte Carlo.
+        The algorithm is not stable and sorts in place.
+
+
+9. Quick Revision Sheet and Likely Questions
+
+9.1 One-line revision
+
+
+
+
+                                                              Page 10 of 11
+                                           Downloaded from KTUNOTES.LIVE
+                              PCCST502 | Design and Analysis of Algorithms | Module 4 Notes
+
+
+Topic                                                              Key fact
+
+Branch and Bound                                                   Exact search for optimisation; prune a node when its bound is not
+                                                                   better than the best solution found
+
+FIFO / LIFO / LC                                                   Queue (BFS) / stack (DFS) / min-heap on cost estimate ĉ(x)
+
+TSP bound                                                          Row reduction + column reduction; ĉ(child) = ĉ(parent) + A(i, j) + r
+
+Tractable                                                          Polynomial time, class P
+
+NP                                                                 Verifiable in polynomial time; P ⊆ NP
+
+NP-Hard                                                            Every NP problem reduces to it; need not be in NP
+
+NP-Complete                                                        In NP and NP-Hard
+
+Cook’s theorem                                                     SAT is NP-Complete
+
+Clique                                                             3-SAT ≤ₚ Clique (literal vertices, consistent edges across clauses, size
+                                                                   k)
+
+Vertex Cover                                                       Clique ≤ₚ Vertex Cover (complement graph, size |V| − k)
+
+Bin Packing                                                        NF ratio 2; FF and BF ratio 1.7; FFD ratio 11/9
+
+Monte Carlo                                                        Fast, may be wrong
+
+Las Vegas                                                          Always right, running time random
+
+Randomized Quick Sort                                              Expected O(n log n), worst case O(n²)
+
+
+9.2 Likely questions
+Part A (3 marks)
+
+  1. Differentiate between FIFO, LIFO and LC branch and bound.
+  2. What are live node, E-node and dead node?
+  3. Differentiate tractable and intractable problems with examples.
+  4. Define P, NP, NP-Hard and NP-Complete.
+  5. What is a polynomial-time reduction? Why is it transitive?
+  6. State Cook’s theorem and its consequence.
+  7. Differentiate Monte Carlo and Las Vegas algorithms.
+  8. Explain the approximation ratio. What is the ratio of Next Fit?
+
+Part B (9 marks)
+
+  1. Explain the control abstraction of LC branch and bound and apply it to TSP with a given 5 × 5 cost matrix.
+  2. Explain P, NP, NP-Hard and NP-Complete with a diagram, and state the steps to prove NP-Completeness.
+  3. Prove that CLIQUE is NP-Complete.
+  4. Prove that VERTEX-COVER is NP-Complete.
+  5. Explain First Fit, Best Fit and First Fit Decreasing for Bin Packing with an example.
+  6. Write randomized Quick Sort and derive its expected running time.
+
+
+
+
+                                                          Page 11 of 11
+                                        Downloaded from KTUNOTES.LIVE
+                 CLICK HERE TO VISIT OUR WEBSITE
+
+
+
+KTUNOTES.LIVE
+  CLICK THE LOGO TO JOIN IN OUR SOCIAL MEDIAS FOR UPDATES
+
+
+
+
+                                               CLICK HERE TO CHECK
+PYQ   CLICK HERE TO GET ALL THE
+             PYQ OF KTU
+                                              IMPORTANT TOPICS FOR
+                                                      EXAM
+
+
+
+         CLICK HERE TO GET
+                                                   CLICK HERE TO GET THE
+      SYLLABUS OF 2024 SCHEME
+                                                   MODEL PAPPERS OF KTU
+          KTU SUBJECT WISE
+
+
+
+      CLICK HERE TO CHECK                       CLICK HERE TO JOIN OUR
+          THE LATEST                             WHATSAPP CHANNEL
+      ANNOUCEMENT OF KTU                      (FOR LATEST UPDATES FAST )
+
+
+
+
+      CLICK HERE TO CHECK
+                                                 CLICK HERE TO USE
+      ACTIVITY POINTS 2024
+                                              CGPA/SGPA CALCULATORS
+        SCHEME DETAILS
+

@@ -1,0 +1,3129 @@
+KTUNOTES.LIVE                           2024 SCHEME NOTES
+
+
+
+
+CLICK TO JOIN
+ SOCIAL MEDIAS
+
+
+
+
+   Whatsapp
+   (For notes updates get instantly
+         and for discussion)
+
+
+
+    Telegram
+   (For notes updates and discussions
+            internship offers)
+
+
+
+    Instagram
+    (For notification updates)
+
+
+
+
+      Website
+     (enter and get more resources
+          from our website )
+
+
+
+    Search bot
+    (to search notes very fastly)
+PCCST502 DESIGN AND ANALYSIS OF ALGORITHMS             Dept. of Computing and Artificial Intelligence
+
+
+
+INTRODUCTION TO ALGORITHMS
+Algorithms form the foundation of Computer Science and software engineering. Every
+computational task—from searching the internet and processing transactions to artificial
+intelligence and scientific simulations—relies on algorithms. In the study of Algorithm
+Analysis and Design, understanding algorithms and their properties is essential before moving
+to advanced design techniques and complexity analysis.
+
+WHAT IS AN ALGORITHM?
+An algorithm is a finite sequence of well-defined computational steps that transforms input
+into output to solve a particular problem.
+
+In simpler terms:
+
+ An algorithm is a step-by-step procedure for solving a problem in a finite amount of time.
+
+An algorithm accepts some input, processes it through a sequence of instructions, and produces
+the required output.
+
+FORMAL DEFINITION
+An algorithm can be viewed as:
+
+                        Algorithm = Input + Processing Steps + Output
+
+The algorithm must specify:
+
+   •     What inputs are expected
+
+   •     How those inputs are processed
+
+   •     What outputs are generated
+
+   •     The exact order of execution
+
+
+
+EXAMPLE OF AN ALGORITHM
+ Problem: Find the Largest of Two Numbers          This example demonstrates the essential
+ Algorithm                                         structure of an algorithm:
+
+       1. Start                                    •        Input
+
+       2. Read two numbers 𝑎 and 𝑏                 •        Processing
+
+       3. If 𝑎 > 𝑏, print 𝑎                        •        Decision making
+
+       4. Otherwise print 𝑏                        •        Output
+
+       5. Stop
+
+
+                                                                                                   1
+Module 1
+                              Downloaded from KTUNOTES.LIVE
+PCCST502 DESIGN AND ANALYSIS OF ALGORITHMS              Dept. of Computing and Artificial Intelligence
+
+
+
+IMPORTANCE OF ALGORITHMS
+Algorithms are central to computing because they determine:
+
+   •   Efficiency of programs
+
+   •   Optimal use of resources
+
+   •   Execution speed
+
+   •   Memory utilization
+   •   Scalability of applications
+
+Efficient algorithms are critical in areas such as:
+
+   •   Database systems
+
+   •   Operating systems
+
+   •   Compiler design
+
+   •   Computer networks
+
+   •   Machine learning
+   •   Cryptography
+
+   •   Artificial intelligence
+
+   •   Scientific computing
+
+RELATIONSHIP BETWEEN ALGORITHM AND PROGRAM
+An algorithm is different from a computer program.
+
+ Algorithm                     Program
+ Logical solution to a problem     Implementation of the algorithm
+ Language independent              Written in a programming language
+ Focuses on steps and logic        Focuses on syntax and execution
+ Abstract concept                  Executable entity
+Thus:
+
+ An algorithm is the blueprint, while a program is the actual construction.
+
+CHARACTERISTICS OF AN ALGORITHM
+A valid algorithm possesses several important characteristics. According to standard algorithm
+textbooks, the following properties are fundamental.
+
+1. INPUT
+
+An algorithm should accept zero or more inputs.
+
+Inputs are externally supplied values that are processed by the algorithm.
+
+                                                                                                    2
+Module 1
+                            Downloaded from KTUNOTES.LIVE
+PCCST502 DESIGN AND ANALYSIS OF ALGORITHMS               Dept. of Computing and Artificial Intelligence
+
+
+
+ Examples               Illustration
+
+     •   Numbers        For a sorting algorithm:
+
+     •   Strings        •       Input: List of numbers
+
+     •   Arrays         •       Output: Sorted list
+
+     •   Graphs
+
+
+2. OUTPUT
+
+An algorithm must produce at least one output.
+
+The output is the result obtained after processing the input.
+
+ Examples                      Without output, the computational process has no meaningful
+                               purpose.
+     •   Sorted array
+
+     •   Search result
+     •   Maximum value
+
+     •   Path in a graph
+
+
+3. DEFINITENESS (UNAMBIGUITY)
+
+Every step in an algorithm must be precisely and clearly defined.
+
+There should be no ambiguity or confusion in interpretation.
+
+ Ambiguous Statement                                        A computer cannot interpret vague
+                                                            instructions;   therefore,   each
+ “Process the data efficiently.”                            operation must be exact.
+ Definite Statement
+
+ “Compare adjacent elements and swap if necessary.”
+
+
+
+4. FINITENESS
+
+An algorithm must terminate after a finite number of steps. It should not run indefinitely.
+Example
+
+A loop such as: 𝑤ℎ𝑖𝑙𝑒(𝑥 > 0)
+
+must eventually make 𝑥 = 0 or the algorithm becomes non-terminating.
+
+Termination is essential for practical computation.
+
+                                                                                                     3
+Module 1
+                             Downloaded from KTUNOTES.LIVE
+PCCST502 DESIGN AND ANALYSIS OF ALGORITHMS               Dept. of Computing and Artificial Intelligence
+
+
+5. EFFECTIVENESS
+
+Each operation in the algorithm must be basic and feasible.
+
+The instructions should be executable in finite time using available computational resources.
+
+Effective Operation
+   •           Addition
+
+   •           Comparison
+
+   •           Assignment
+
+Ineffective Operation
+
+   •           “Guess the correct answer magically”
+
+Every step should be realistic and computable.
+
+6. CORRECTNESS
+An algorithm must produce the correct output for every valid input.
+Correctness is usually verified using:
+
+   •           Mathematical proofs
+
+   •           Testing
+
+   •           Formal verification
+
+ Example
+
+ A sorting algorithm is correct only if:
+       •        All elements are present
+
+       •        Elements are arranged in proper order
+
+
+7. GENERALITY
+
+A good algorithm should solve a general class of problems, not just a single instance.
+
+  Example
+
+  A sorting algorithm should sort:
+
+           •     10 numbers
+
+           •     100 numbers
+
+           •     Any valid list size
+  rather than working only for a fixed dataset.
+
+                                                                                                     4
+Module 1
+                                     Downloaded from KTUNOTES.LIVE
+PCCST502 DESIGN AND ANALYSIS OF ALGORITHMS            Dept. of Computing and Artificial Intelligence
+
+
+8. EFFICIENCY
+
+An algorithm should use:
+
+   •    Minimum execution time
+
+   •    Minimum memory
+Efficiency is measured using:
+
+   •    Time Complexity
+
+   •    Space Complexity
+
+This becomes extremely important for large-scale applications.
+
+9. DETERMINISM
+
+In a deterministic algorithm:
+
+   •    The same input always produces the same output
+   •    Execution steps remain predictable
+
+       Example
+
+       Binary Search is deterministic.
+
+
+10. LANGUAGE INDEPENDENCE
+
+Algorithms are independent of programming languages.
+
+The same algorithm can be implemented in:
+
+   •    C
+   •    C++
+
+   •    Java
+
+   •    Python
+
+Thus, algorithms focus on logic rather than syntax.
+
+FUNDAMENTAL STRUCTURE OF AN ALGORITHM
+Most algorithms follow this general structure:
+
+ Algorithm Problem_Name
+
+   Input
+   Processing
+   Output
+
+
+                                                                                                  5
+Module 1
+                           Downloaded from KTUNOTES.LIVE
+PCCST502 DESIGN AND ANALYSIS OF ALGORITHMS              Dept. of Computing and Artificial Intelligence
+
+
+
+REPRESENTATION OF ALGORITHMS
+Algorithms can be represented in several forms.
+
+1. NATURAL LANGUAGE
+
+Uses ordinary English statements.
+
+Advantages
+
+   •   Easy to understand
+Disadvantages
+
+   •   Can become ambiguous
+
+
+
+2. PSEUDOCODE
+
+A structured, programming-like notation without strict syntax rules.
+
+ Example                                          Advantages
+
+ Algorithm LinearSearch(A, n, key)                •   Easy to read
+                                                  •   Language independent
+ for i = 1 to n
+    if A[i] = key                                 •   Widely used in textbooks
+       return i
+
+ return -1
+
+
+3. FLOWCHARTS
+
+Graphical representation of algorithms using symbols.
+Common symbols include:
+
+ Symbol             Meaning
+ Oval                Start/Stop
+ Parallelogram       Input/Output
+ Rectangle           Process
+ Diamond             Decision
+
+
+QUALITIES OF A GOOD ALGORITHM
+A good algorithm should be:
+
+   •   Correct
+
+   •   Simple
+
+                                                                                                    6
+Module 1
+                            Downloaded from KTUNOTES.LIVE
+PCCST502 DESIGN AND ANALYSIS OF ALGORITHMS            Dept. of Computing and Artificial Intelligence
+
+
+   •   Readable
+
+   •   Efficient
+
+   •   Modular
+
+   •   Scalable
+   •   Robust
+
+
+
+ALGORITHM DESIGN GOALS
+The primary goals in algorithm design are:
+
+   1. Correctness
+
+   2. Efficiency
+
+   3. Simplicity
+
+   4. Scalability
+
+   5. Maintainability
+
+
+
+TYPES OF ALGORITHMS
+Algorithms can be classified based on design methodology.
+
+Common Categories
+
+ Type                  Example
+ Brute Force              Linear Search
+ Divide and Conquer       Merge Sort
+ Greedy Method            Dijkstra’s Algorithm
+ Dynamic Programming      Floyd-Warshall
+ Backtracking             N-Queens Problem
+ Branch and Bound         Traveling Salesman
+ Randomized Algorithms    Randomized Quick Sort
+
+
+ALGORITHM ANALYSIS
+Algorithm analysis evaluates resource requirements.
+
+Two major measures are:
+
+Time Complexity
+
+Measures execution time as input size increases.
+
+Common notations:
+
+                                                                                                  7
+Module 1
+                          Downloaded from KTUNOTES.LIVE
+PCCST502 DESIGN AND ANALYSIS OF ALGORITHMS               Dept. of Computing and Artificial Intelligence
+
+
+   •   𝑂(𝑛)
+
+   •   𝑂(𝑛2 )
+
+   •   𝑂(log⁡ 𝑛)
+
+Space Complexity
+
+Measures memory usage during execution.
+
+Includes:
+
+   •   Fixed space
+
+   •   Variable space
+
+   •   Auxiliary space
+
+
+
+CRITERIA FOR ANALYZING ALGORITHMS
+Algorithm analysis is the process of evaluating an algorithm with respect to the resources it
+requires and its performance characteristics. The primary goal is to determine how efficiently
+an algorithm solves a problem as the size of the input increases.
+
+Different algorithms can solve the same problem, but their efficiencies may vary greatly.
+
+For example:
+
+   •   One sorting algorithm may take seconds.
+   •   Another may take hours for large datasets.
+
+Algorithm analysis helps us:
+
+   •   Compare alternative algorithms
+
+   •   Predict performance
+
+   •   Select optimal solutions
+
+   •   Understand scalability
+
+   •   Estimate resource consumption
+
+
+MAJOR CRITERIA FOR ANALYZING ALGORITHMS
+The important criteria used in algorithm analysis are:
+
+   1. Time Complexity
+   2. Space Complexity
+
+
+
+                                                                                                     8
+Module 1
+                           Downloaded from KTUNOTES.LIVE
+PCCST502 DESIGN AND ANALYSIS OF ALGORITHMS                 Dept. of Computing and Artificial Intelligence
+
+
+1. TIME COMPLEXITY
+
+Definition
+
+Time complexity measures the amount of computational time required by an algorithm as a
+function of input size.
+
+If input size is denoted by 𝑛, then time complexity expresses how running time grows
+as 𝑛 increases.
+
+Importance
+
+Time is usually the most critical resource in computation.
+
+Efficient algorithms:
+
+   •   Execute faster
+
+   •   Handle large datasets
+   •   Improve system responsiveness
+
+Measuring Time Complexity
+
+Instead of actual clock time, algorithm analysis counts:
+
+   •   Number of comparisons
+
+   •   Number of assignments
+
+   •   Number of arithmetic operations
+
+   •   Number of loop iterations
+This machine-independent approach gives theoretical efficiency.
+
+ Example: Linear Search
+
+ for i = 1 to n
+    if A[i] = key
+       return i
+
+ If the element is not found, the loop executes 𝑛 times.
+
+ Therefore:⁡𝑇(𝑛) = 𝑛
+
+ Time complexity:⁡𝑂(𝑛)
+
+
+
+Cases in Time Complexity
+Best Case
+Minimum execution time.
+
+                                                                                                       9
+Module 1
+                           Downloaded from KTUNOTES.LIVE
+PCCST502 DESIGN AND ANALYSIS OF ALGORITHMS              Dept. of Computing and Artificial Intelligence
+
+ Example
+
+ In linear search:
+     •   Key found at first position
+
+                        𝑇(𝑛) = 1
+
+
+Worst Case
+
+Maximum execution time.
+
+ Example                                  Worst-case analysis is most commonly used.
+
+ Key found at last position or absent.
+
+               𝑇(𝑛) = 𝑛
+
+
+Average Case
+Expected execution time over all possible inputs.
+Usually more realistic but mathematically harder.
+
+Asymptotic Notations
+Algorithm efficiency is represented using asymptotic notations. (will study in detail later)
+
+ Big-O Notation
+
+ Upper bound of growth rate.
+
+                                         𝑇(𝑛) = 𝑂(𝑓(𝑛))
+
+ Represents worst-case complexity.
+
+
+
+ Omega Notation
+
+ Lower bound.
+
+                                         𝑇(𝑛) = Ω(𝑓(𝑛))
+
+ Represents best-case complexity.
+
+ Theta Notation
+
+ Tight bound.
+
+                                         𝑇(𝑛) = Θ(𝑓(𝑛))
+
+ Represents exact asymptotic growth.
+
+
+
+                                                                                                  10
+Module 1
+                           Downloaded from KTUNOTES.LIVE
+PCCST502 DESIGN AND ANALYSIS OF ALGORITHMS              Dept. of Computing and Artificial Intelligence
+
+
+Common Time Complexities
+
+ Complexity           Meaning      Example
+    𝑶(𝟏)              Constant            Array access
+  𝑶(𝐥𝐨𝐠⁡ 𝒏)           Logarithmic         Binary Search
+   𝑶(𝒏)               Linear              Linear Search
+ 𝑶(𝒏𝐥𝐨𝐠⁡ 𝒏)           Linearithmic        Merge Sort
+   𝑶(𝒏𝟐 )             Quadratic           Bubble Sort
+   𝑶(𝟐𝒏 )             Exponential         Recursive Fibonacci
+   𝑶(𝒏!)              Factorial             Traveling Salesman (Brute
+                                   Force)
+
+
+2. SPACE COMPLEXITY
+Definition
+
+Space complexity measures the total memory required by an algorithm during execution.
+
+It includes:
+
+    •   Input space
+
+    •   Auxiliary space
+
+    •   Recursion stack space
+
+    •   Dynamic memory allocation
+
+   Components of Space Complexity                Example
+   Fixed Part                                    int sum = 0;
+   Independent of input size.                    for i = 1 to n
+                                                    sum = sum + A[i];
+   Includes:
+                                                 Extra memory used:
+        •    Program instructions
+                                                    •    sum
+        •    Constants
+                                                    •    i
+        •    Simple variables
+                                                 Only constant extra space is used.
+
+                                                 Therefore:
+   Variable Part
+                                                                    𝑆(𝑛) = 𝑂(1)
+   Depends on input size.
+
+   Includes:
+
+        •    Arrays
+        •    Dynamic structures
+
+        •    Recursive stack frames
+                                                                                                  11
+Module 1
+                             Downloaded from KTUNOTES.LIVE
+PCCST502 DESIGN AND ANALYSIS OF ALGORITHMS              Dept. of Computing and Artificial Intelligence
+
+
+Importance of Space Complexity
+
+Efficient memory usage is essential in:
+
+   •       Embedded systems
+
+   •       Mobile devices
+   •       Real-time systems
+
+   •       Large-scale computations
+
+Sometimes a trade-off exists between time and space.
+
+
+
+MACHINE-INDEPENDENT ANALYSIS
+One important principle in algorithm analysis is that efficiency should be independent of:
+
+   •       Programming language
+
+   •       Computer hardware
+
+   •       Operating system
+Thus, asymptotic analysis is preferred over actual timing measurements.
+
+Empirical vs Theoretical Analysis
+
+ Theoretical Analysis                 Empirical Analysis
+ Mathematical                         Experimental
+ Machine independent                  Machine dependent
+ Uses asymptotic notation             Uses actual execution time
+ Predicts scalability                 Measures real performance
+Both approaches are important.
+
+
+
+ TIME-SPACE TRADE-OFF
+ Sometimes algorithms reduce time by using more memory.
+
+ Example
+
+ Hash tables:
+
+       •    Faster searching
+
+       •    Additional memory required
+
+ This is called a time-space trade-off.
+
+
+
+
+                                                                                                  12
+Module 1
+                               Downloaded from KTUNOTES.LIVE
+PCCST502 DESIGN AND ANALYSIS OF ALGORITHMS                    Dept. of Computing and Artificial Intelligence
+
+
+
+CRITERIA FOR A GOOD ALGORITHM
+A good algorithm should ideally satisfy:
+
+ Criterion                         Requirement
+ Correctness                     Produces accurate output
+ Efficiency                      Uses minimal resources
+ Finiteness                      Terminates properly
+ Simplicity                      Easy to understand
+ Scalability                     Handles large inputs
+ Robustness                      Handles edge cases
+ Optimality                      Best possible performance
+
+
+PERFORMANCE ANALYSIS
+Performance analysis means studying how efficient an algorithm or data structure is.
+
+Mainly, we check two things:
+     •   Time Complexity — How much time (number of operations) the algorithm takes.
+
+     •   Space Complexity — How much memory (space) the algorithm uses.
+
+  Goal:
+
+ To predict how the algorithm will behave as the input size grows without running the
+ code.
+
+
+
+1. TIME COMPLEXITY
+
+     •   Measures the amount of time an algorithm takes to complete.
+
+     •   It is expressed as a function of the input size n.
+
+     •   We usually use Big-O notation (e.g., O(n), O(log n), O(n²)) to express it.
+     Why it matters?
+
+Because we want algorithms that are fast even for large inputs.
+
+ Example for Time Complexity:            •      The loop runs n times.
+
+ Suppose we have a simple loop:          •      Each printf is a constant-time operation.
+
+ for (int i = 0; i < n; i++) {           •      So, Time Complexity = O(n) (linear time).
+
+     printf("%d ", i);
+
+ }
+
+
+
+                                                                                                        13
+Module 1
+                             Downloaded from KTUNOTES.LIVE
+PCCST502 DESIGN AND ANALYSIS OF ALGORITHMS              Dept. of Computing and Artificial Intelligence
+
+
+Types of Common Time Complexities:
+
+Complexity          Name                    Example
+O(1)              Constant time           Accessing array element
+O(log n)          Logarithmic time        Binary search
+O(n)              Linear time             Traversing an array
+O(n log n)        Linearithmic time       Merge sort, Heap sort
+O(n²)             Quadratic time          Bubble sort, Selection sort
+O(2ⁿ)             Exponential time        Solving Tower of Hanoi
+
+
+
+
+2. SPACE COMPLEXITY
+
+   •   Measures the amount of memory an algorithm needs to complete its execution.
+
+   •   Memory includes:
+           o   Variables
+
+           o   Data structures (arrays, linked lists)
+           o   Recursion stack space
+
+
+
+                                                                                                  14
+Module 1
+                           Downloaded from KTUNOTES.LIVE
+PCCST502 DESIGN AND ANALYSIS OF ALGORITHMS                     Dept. of Computing and Artificial Intelligence
+
+
+Why it matters?
+
+Because limited memory can slow down or crash a program.
+
+ Example for Space Complexity:
+
+ Suppose:
+ int a, b, c; // 3 integers
+
+         •     These use constant memory → Space Complexity = O(1).
+
+ Now:
+
+ int arr[n]; // array of n elements
+
+         •     Memory used grows with n → Space Complexity = O(n).
+
+
+
+ Example Combining Both:                                                   • Time Complexity:
+
+ Suppose we want to find the sum of all elements in an array:              The      loop             runs n
+                                                                           times → O(n).
+ int sum(int arr[], int n) {
+                                                                           • Space Complexity:
+     int total = 0;
+                                                                           Only total variable        used
+     for (int i = 0; i < n; i++) {                                         (ignoring    input        array)
+             total += arr[i];                                              → O(1).
+
+     }
+
+     return total;
+ }
+
+
+Summary Table
+
+ Aspect                            Description                               Example
+ Time Complexity                 How long an algorithm runs                O(n), O(log n), O(n²)
+ Space Complexity                How much memory is needed                 O(1), O(n)
+ Performance Analysis            Study of time and space needs             Done before execution
+
+
+Why Performance Analysis is Important?
+     •        Helps to choose the best algorithm.
+
+     •        Helps to predict performance for large inputs.
+
+     •        Avoids wasting time, memory, and power.
+
+
+                                                                                                         15
+Module 1
+                                Downloaded from KTUNOTES.LIVE
+PCCST502 DESIGN AND ANALYSIS OF ALGORITHMS              Dept. of Computing and Artificial Intelligence
+
+ Simple C Program To Demonstrate Time Complexity
+
+ We'll create a program to traverse an array — this has O(n) time complexity.We'll also measure
+ the execution time using <time.h> functions.
+
+ #include <stdio.h>
+ #include <time.h>
+ int main() {
+     int n;
+     printf("Enter the number of elements: ");
+     scanf("%d", &n);
+     int arr[n];
+     // Filling the array
+     for (int i = 0; i < n; i++) {
+         arr[i] = i;
+     }
+     clock_t start, end;
+     double cpu_time_used;
+     // Start the clock
+     start = clock();
+     // Traversing the array (O(n) operation) and finding the sum of elements
+     int sum = 0;
+     for (int i = 0; i < n; i++) {
+         sum += arr[i];
+     }
+     // End the clock
+     end = clock();
+     // Calculate time taken
+     cpu_time_used = ((double) (end - start)) / CLOCKS_PER_SEC;
+     printf("Sum of elements = %d\n", sum);
+     printf("Time taken = %f seconds\n", cpu_time_used);
+
+
+     return 0;
+ }
+
+
+                                                                                                  16
+Module 1
+                               Downloaded from KTUNOTES.LIVE
+PCCST502 DESIGN AND ANALYSIS OF ALGORITHMS                     Dept. of Computing and Artificial Intelligence
+
+
+Explanation
+
+   •   clock_t start, end; — to record start and end time.
+
+   •   clock() — function returns processor time consumed so far.
+
+   •   The for loop is O(n) — it depends linearly on the size n.
+   •   We find the difference between start and end to measure how long it took.
+
+You can enter a large value of n (like 1000000) and see how time increases!
+
+
+   C Program for Bubble Sort with Time Measurement
+   #include <stdio.h>
+   #include <time.h>
+   void bubbleSort(int arr[], int n) {
+       int temp;
+       for (int i = 0; i < n - 1; i++) {           // n-1 passes
+           for (int j = 0; j < n - i - 1; j++) {     // comparisons in each pass
+               if (arr[j] > arr[j + 1]) {          // swap if elements are out of order
+                   temp = arr[j];
+                   arr[j] = arr[j + 1];
+                   arr[j + 1] = temp;
+               }
+           }
+       }
+   }
+   int main() {
+       int n;
+       printf("Enter number of elements: ");
+       scanf("%d", &n);
+       int arr[n];
+       // Filling array in reverse order to make it worst case
+       for (int i = 0; i < n; i++) {
+           arr[i] = n - i;
+       }
+
+
+                                                                                                         17
+Module 1
+                                 Downloaded from KTUNOTES.LIVE
+PCCST502 DESIGN AND ANALYSIS OF ALGORITHMS                Dept. of Computing and Artificial Intelligence
+
+
+
+     clock_t start, end;
+      double cpu_time_used;
+      start = clock();
+      bubbleSort(arr, n);
+      end = clock();
+      cpu_time_used = ((double) (end - start)) / CLOCKS_PER_SEC;
+      printf("Array sorted using Bubble Sort.\n");
+      printf("Time taken = %f seconds\n", cpu_time_used);
+      return 0;
+ }
+
+
+ Output
+ Enter number of elements: 100
+ Array sorted using Bubble Sort.
+ Time taken = 0.000029 seconds
+
+
+
+Explanation
+
+      •   Outer loop: Runs n-1 times.
+
+      •   Inner loop: On average n/2 times for each pass.
+
+      •   Thus, total comparisons ≈ n²/2 ⇒ O(n²) time complexity.
+
+      •   If n = 10000, it will take a longer time compared to simple array traversal (O(n))!
+
+
+
+Key Observations
+
+Complexity               Program                                 Time taken
+
+O(n)                     Array Traversal                         Very fast (even for large n)
+
+ (Sum)       O(n²)       Bubble Sort                             Very slow for large n (say n >
+                                                                 5000)
+      •   Bubble Sort is inefficient when n is large because of its quadratic nature.
+
+      •   That’s why better sorting algorithms like Merge Sort (O(n log n)) are preferred.
+
+
+
+
+                                                                                                    18
+Module 1
+                              Downloaded from KTUNOTES.LIVE
+PCCST502 DESIGN AND ANALYSIS OF ALGORITHMS                  Dept. of Computing and Artificial Intelligence
+
+
+
+  Summary
+
+       •    O(n) — grows linearly, fast for large inputs.
+
+       •    O(n²) — grows quadratically, very slow when n increases.
+
+       •    Measuring time helps in understanding real performance, not just theoretical Big
+            O
+
+
+
+ASYMPTOTIC ANALYSIS AND ASYMPTOTIC NOTATIONS
+Asymptotic analysis is one of the most important concepts in Algorithm Analysis and
+algorithm design. It provides a mathematical framework for evaluating the efficiency of
+algorithms as the input size becomes very large.
+
+1. INTRODUCTION TO ASYMPTOTIC ANALYSIS
+What is Asymptotic Analysis?
+
+Asymptotic analysis studies the behavior of algorithms as the input size 𝑛 approaches infinity.
+
+Instead of measuring:
+
+   •       Actual execution time
+
+   •       CPU speed
+
+   •       Hardware performance
+
+asymptotic analysis focuses on:
+   •       Growth rate of running time
+   •       Growth rate of memory usage
+
+Actual running time depends on:
+
+   •       Processor speed
+
+   •       Compiler optimization
+
+   •       Programming language
+
+   •       System architecture
+Therefore, direct timing comparisons are unreliable.
+
+Asymptotic analysis provides:
+
+   •       Machine-independent evaluation
+
+   •       Mathematical comparison of algorithms
+
+
+                                                                                                      19
+Module 1
+                              Downloaded from KTUNOTES.LIVE
+PCCST502 DESIGN AND ANALYSIS OF ALGORITHMS                 Dept. of Computing and Artificial Intelligence
+
+
+   •       Scalability prediction
+
+
+
+Fundamental Idea
+
+Suppose two algorithms solve the same problem.
+
+ Input Size           Algorithm A       Algorithm B
+ 10                   Fast                Fast
+ 1,000                Moderate            Slow
+ 1,000,000            Efficient           Extremely Slow
+As input size increases, growth rate becomes more important than constant execution time.
+
+Asymptotic analysis focuses on this growth behavior.
+
+                                                      Objectives of Asymptotic Analysis
+
+ Example                                              Asymptotic analysis helps to:
+
+ Consider:                                            1.        Compare algorithms
+
+                 𝑇(𝑛) = 3𝑛2 + 5𝑛 + 10                 2.        Predict scalability
+
+ For large 𝑛:                                         3.    Ignore machine-dependent
+                                                      constants
+       •    𝑛2 dominates
+                                                      4.        Study worst-case behavior
+       •    Lower-order terms become insignificant
+                                                      5.        Simplify complexity expressions
+ Therefore:
+
+                     𝑇(𝑛) = Θ(𝑛2 )
+
+2. GROWTH OF FUNCTIONS
+
+In algorithm analysis, running time is expressed as a function of input size 𝑛.
+
+Common Growth Rates
+
+ Function          Growth Rate
+     𝟏             Constant
+   𝐥𝐨𝐠 𝒏           Logarithmic
+     𝒏             Linear
+  𝒏𝐥𝐨𝐠⁡ 𝒏          Linearithmic
+    𝒏𝟐             Quadratic
+    𝒏𝟑             Cubic
+    𝟐𝒏             Exponential
+     𝒏!            Factorial
+
+
+
+
+                                                                                                     20
+Module 1
+                               Downloaded from KTUNOTES.LIVE
+PCCST502 DESIGN AND ANALYSIS OF ALGORITHMS               Dept. of Computing and Artificial Intelligence
+
+
+Order of Growth
+
+The efficiency ranking from best to worst is:
+
+                        1 < log⁡ 𝑛 < 𝑛 < 𝑛log⁡ 𝑛 < 𝑛2 < 𝑛3 < 2𝑛 < 𝑛!
+Algorithms with smaller growth rates are more efficient for large inputs.
+
+3. ASYMPTOTIC NOTATIONS
+
+Asymptotic notations mathematically describe the limiting behavior of functions.
+
+The three major notations are:
+
+   1. Big-O Notation ( O ≈ <=)
+
+   2. Omega Notation ( Ω ≈ >=)
+
+   3. Theta Notation ( Θ ≈ ==)
+
+Additional notations:
+
+   •   Little-o (o ≈ < )
+
+   •   Little-omega (ω ≈ > )
+
+
+1. Big-O Notation
+
+Definition
+
+Big-O notation gives an upper bound on the growth rate of a function.
+
+It represents the worst-case complexity.
+
+Formal Definition
+
+A function 𝑓(𝑛) is 𝑂(𝑔(𝑛)) if there exist positive constants 𝑐 and 𝑛0 such that:
+
+                                 0 ≤ 𝑓(𝑛) ≤ 𝑐 ⋅ 𝑔(𝑛), ∀𝑛 ≥ 𝑛0
+
+Interpretation
+Big-O means:
+
+ Beyond some point, 𝑓(𝑛) does not grow faster than 𝑔(𝑛) multiplied by a constant.
+
+
+
+ Example 1                              Thus:
+
+ Consider: 𝑓(𝑛) = 3𝑛 + 2                •       𝑐=4
+
+ We show: 𝑓(𝑛) = 𝑂(𝑛)                   •       𝑛0 = 2
+
+ Because: 3𝑛 + 2 ≤ 4𝑛
+
+ for 𝑛 ≥ 2.                                                                                        21
+Module 1
+                           Downloaded from KTUNOTES.LIVE
+PCCST502 DESIGN AND ANALYSIS OF ALGORITHMS         Dept. of Computing and Artificial Intelligence
+
+
+
+ Example 2
+
+ Consider: 𝑓(𝑛) = 5𝑛2 + 3𝑛 + 8
+
+ Dominant term is 𝑛2
+
+ Therefore: 𝑓(𝑛) = 𝑂(𝑛2 )
+ Example 3
+
+       2𝑛2 = 𝑂(𝑛3 ),with 𝑐 = 1 and 𝑛0 = 2
+
+
+Graphical Interpretation
+
+
+
+
+Big-O gives an asymptotic upper boundary.
+
+The function eventually stays below:
+
+                                        𝑐 ⋅ 𝑔(𝑛)
+
+Characteristics of Big-O
+   •   Represents worst-case behavior
+
+   •   Ignores constants
+
+   •   Ignores lower-order terms
+
+   •   Widely used in practice
+
+
+
+                                                                                             22
+Module 1
+                           Downloaded from KTUNOTES.LIVE
+PCCST502 DESIGN AND ANALYSIS OF ALGORITHMS            Dept. of Computing and Artificial Intelligence
+
+
+Common Big-O Complexities
+
+ Complexity Example
+    𝑶(𝟏)       Array indexing
+  𝑶(𝐥𝐨𝐠⁡ 𝒏)    Binary Search
+   𝑶(𝒏)        Linear Search
+ 𝑶(𝒏𝐥𝐨𝐠⁡ 𝒏)    Merge Sort
+       𝟐
+   𝑶(𝒏 )       Bubble Sort
+   𝑶(𝟐𝒏 )      Recursive Fibonacci
+
+
+2. Omega Notation
+
+Definition
+
+Omega notation gives a lower bound on the growth rate.
+
+It represents best-case or minimum growth behavior.
+
+
+Formal Definition
+
+A function 𝑓(𝑛) is Ω(𝑔(𝑛))⁡𝑖𝑓⁡𝑡ℎ𝑒𝑟𝑒⁡𝑒𝑥𝑖𝑠𝑡⁡𝑝𝑜𝑠𝑖𝑡𝑖𝑣𝑒⁡𝑐𝑜𝑛𝑠𝑡𝑎𝑛𝑡𝑠 𝑐 and 𝑛0 such that:
+
+                              0 ≤ 𝑐 ⋅ 𝑔(𝑛) ≤ 𝑓(𝑛), ∀𝑛 ≥ 𝑛0
+
+Interpretation
+
+Omega means:
+
+ Beyond some point, 𝑓(𝑛) grows at least as fast as 𝑔(𝑛).
+
+
+ Example 1
+
+                                  𝑓(𝑛) = 3𝑛2 + 5𝑛 + 2
+
+ Since: 3𝑛2 + 5𝑛 + 2 ≥ 3𝑛2
+
+ Therefore: 𝑓(𝑛) = Ω(𝑛2 )
+
+ Example 2
+
+ Since there exist constants: 𝑐 = 1⁡and 𝑛0 = 16
+
+ such that: log⁡ 𝑛 ≤ √𝑛
+
+ for all: 𝑛 ≥ 16 therefore: √𝑛 = Ω(log⁡ 𝑛)
+ ie;
+
+                          √𝑛 = Ω(log⁡ 𝑛),with 𝑐 = 1 and 𝑛0 = 16
+
+
+
+                                                                                                23
+Module 1
+                          Downloaded from KTUNOTES.LIVE
+PCCST502 DESIGN AND ANALYSIS OF ALGORITHMS              Dept. of Computing and Artificial Intelligence
+
+
+Graphical Interpretation
+
+
+
+
+3. Theta Notation
+
+Definition
+
+Theta notation gives a tight bound.
+
+It represents both:
+
+   •   Upper bound
+   •   Lower bound
+
+simultaneously.
+
+
+
+Formal Definition
+
+A function 𝑓(𝑛) is Θ(𝑔(𝑛)) if there exist positive constants 𝑐1, 𝑛0 such that:
+
+                           0 ≤ 𝑐1 𝑔(𝑛) ≤ 𝑓(𝑛) ≤ 𝑐2 𝑔(𝑛), ∀𝑛 ≥ 𝑛0
+
+Interpretation
+
+Theta means:
+
+ 𝑓(𝑛) grows exactly at the same rate as 𝑔(𝑛)
+
+
+
+
+                                                                                                  24
+Module 1
+                           Downloaded from KTUNOTES.LIVE
+PCCST502 DESIGN AND ANALYSIS OF ALGORITHMS               Dept. of Computing and Artificial Intelligence
+
+
+
+ Example
+
+                                   𝑓(𝑛) = 4𝑛2 + 3𝑛 + 7
+ Dominant term: 𝑛2
+ Hence:
+
+                                         𝑓(𝑛) = Θ(𝑛2 )
+
+
+
+Graphical Interpretation
+
+
+
+
+Relationship Between O, Ω, and Θ
+
+ Notation Meaning
+ 𝑶(𝒈(𝒏))   Upper bound
+ 𝛀(𝒈(𝒏))   Lower bound
+ 𝚯(𝒈(𝒏))   Tight bound
+
+
+4. Little-o Notation
+
+Definition
+ Little-o gives a strict upper bound.
+
+                                        𝑓(𝑛) = 𝑜(𝑔(𝑛))
+                                                𝑓(𝑛)
+ if:                                    lim⁡𝑛→∞ 𝑔(𝑛) = 0
+
+                                                                                                   25
+Module 1
+                           Downloaded from KTUNOTES.LIVE
+PCCST502 DESIGN AND ANALYSIS OF ALGORITHMS            Dept. of Computing and Artificial Intelligence
+
+
+
+ Example 𝑛 = 𝑜(𝑛2 )
+
+ because:
+                       𝑛
+                   lim⁡   =0
+                   𝑛→∞ 𝑛2
+
+
+
+
+5. Little-Omega Notation
+
+Definition
+
+
+   Little-omega gives a strict lower bound.
+
+                                         𝑓(𝑛) = 𝜔(𝑔(𝑛))
+
+   if:
+                                                  𝑓(𝑛)
+                                        lim⁡𝑛→∞        =∞
+                                                  𝑔(𝑛)
+
+
+   Example
+
+                𝑛2 = 𝜔(𝑛)
+
+
+4. PROPERTIES OF ASYMPTOTIC NOTATIONS
+
+ Property 1: Reflexive Property
+
+ Every function is asymptotically equal to itself.
+
+                                     𝑓(𝑛) = 𝑂(𝑓(𝑛))
+
+                                     𝑓(𝑛) = Ω(𝑓(𝑛))
+
+                                     𝑓(𝑛) = Θ(𝑓(𝑛))
+
+
+
+ Property 2: Symmetry Property
+
+ If:
+
+                                     𝑓(𝑛) = Θ(𝑔(𝑛))
+
+ then:
+
+                                     𝑔(𝑛) = Θ(𝑓(𝑛))
+
+
+                                                                                                26
+Module 1
+                           Downloaded from KTUNOTES.LIVE
+PCCST502 DESIGN AND ANALYSIS OF ALGORITHMS           Dept. of Computing and Artificial Intelligence
+
+
+
+ Property 3: Transitive Property
+
+ If:
+
+ 𝑓(𝑛) = 𝑂(𝑔(𝑛))⁡and 𝑔(𝑛) = 𝑂(ℎ(𝑛))
+
+ then:
+
+                                     𝑓(𝑛) = 𝑂(ℎ(𝑛))
+
+ Similarly valid for:
+
+       •   Ω
+
+       •   Θ
+
+
+
+ Property 4: Transpose Symmetry
+
+ If:
+
+                                     𝑓(𝑛) = 𝑂(𝑔(𝑛))
+
+ then:
+
+                                     𝑔(𝑛) = Ω(𝑓(𝑛))
+
+
+
+ Property 5: Constant Multiplication
+
+ If:
+
+                                     𝑓(𝑛) = 𝑂(𝑔(𝑛))
+
+ then:
+
+                                    𝑐𝑓(𝑛) = 𝑂(𝑔(𝑛))
+
+
+
+ for constant 𝑐 > 0
+
+ Constants do not affect asymptotic growth.
+
+ Property 6: Addition Rule
+
+ If:
+
+ 𝑓1 (𝑛) = 𝑂(𝑔1 (𝑛))⁡and 𝑓2 (𝑛) = 𝑂(𝑔2 (𝑛))
+
+ then:
+
+                         𝑓1 (𝑛) + 𝑓2 (𝑛) = 𝑂(max⁡(𝑔1 (𝑛), 𝑔2 (𝑛)))
+
+
+                                                                                               27
+Module 1
+                         Downloaded from KTUNOTES.LIVE
+PCCST502 DESIGN AND ANALYSIS OF ALGORITHMS             Dept. of Computing and Artificial Intelligence
+
+
+
+ Example
+
+          𝑛2 + 𝑛 = 𝑂(𝑛2 )
+
+ because 𝑛2 dominates.
+
+
+ Property 7: Multiplication Rule
+
+ If:
+
+ 𝑓(𝑛) = 𝑂(𝑔(𝑛))⁡and 𝑝(𝑛) = 𝑂(𝑞(𝑛))
+
+
+ then:
+
+                                  𝑓(𝑛)𝑝(𝑛) = 𝑂(𝑔(𝑛)𝑞(𝑛))
+
+
+
+5. BEST, AVERAGE, AND WORST CASE ANALYSIS
+
+
+
+Best Case
+Minimum running time.
+
+Example:
+
+   •     Linear search finds item immediately.
+
+                                         𝑇(𝑛) = 𝑂(1)
+
+Worst Case
+
+Maximum running time.
+
+Example:
+
+   •     Item at last position.
+
+                                         𝑇(𝑛) = 𝑂(𝑛)
+
+
+
+Average Case
+
+Expected running time over all inputs.
+
+Usually more complex mathematically.
+
+
+
+
+                                                                                                 28
+Module 1
+                              Downloaded from KTUNOTES.LIVE
+PCCST502 DESIGN AND ANALYSIS OF ALGORITHMS                Dept. of Computing and Artificial Intelligence
+
+
+6. IMPORTANCE OF ASYMPTOTIC ANALYSIS
+
+Asymptotic analysis helps in:
+
+   •   Selecting efficient algorithms
+
+   •   Predicting scalability
+   •   Designing optimized software
+
+   •   Comparing alternatives
+
+   •   Understanding computational limits
+
+It is fundamental in:
+
+   •   Data structures
+
+   •   Operating systems
+
+   •   Database systems
+   •   Compiler design
+
+
+7. ADVANTAGES OF ASYMPTOTIC ANALYSIS
+
+ Advantage              Description
+ Machine Independent           Works across systems
+ Simplifies Analysis           Ignores constants
+ Predicts Scalability          Useful for large inputs
+ Mathematical Precision        Formal comparison possible
+
+
+8. LIMITATIONS OF ASYMPTOTIC ANALYSIS
+
+ Limitation               Description
+ Ignores constants            Small inputs may behave differently
+ Ignores hardware effects     Cache and memory not considered
+ Worst-case emphasis          Practical behavior may vary
+
+
+COMPARING GROWTH RATES USING LIMITS
+One standard method to compare function sizes is to evaluate:
+                                                   𝑓(𝑛)
+                                         lim⁡𝑛→∞
+                                                   𝑔(𝑛)
+
+The value of this limit determines the relative growth of the functions.
+
+
+
+
+                                                                                                    29
+Module 1
+                           Downloaded from KTUNOTES.LIVE
+  PCCST502 DESIGN AND ANALYSIS OF ALGORITHMS                 Dept. of Computing and Artificial Intelligence
+
+
+
+ Case 1: Limit Equals Zero                             Example
+
+ If:                                                   Compare:
+                              𝑓(𝑛)                     𝑓(𝑛) = 𝑛⁡and 𝑔(𝑛) = 𝑛2
+                    lim⁡𝑛→∞        =0
+                              𝑔(𝑛)                                           𝑛               1
+                                                       Compute: lim⁡𝑛→∞ 𝑛2 = lim⁡𝑛→∞ 𝑛 = 0
+ then:
+                                                       Hence: 𝑛 = 𝑜(𝑛2 )
+           •   𝑓(𝑛) grows slower than 𝑔(𝑛)
+                                                       So 𝑛2 is asymptotically larger.
+           •   𝑓(𝑛) = 𝑜(𝑔(𝑛))
+
+
+Case 2: Limit Equals a Positive Constant               Example
+
+If:                                                    Compare:
+
+                         𝑓(𝑛)                          𝑓(𝑛) = 3𝑛2 + 2𝑛⁡and 𝑔(𝑛) = 𝑛2
+               lim⁡𝑛→∞        = 𝑐, 0 < 𝑐 < ∞
+                         𝑔(𝑛)
+                                                       Compute:
+then:
+                                                                 3𝑛2 + 2𝑛               2
+                                                       lim⁡𝑛→∞            = lim⁡𝑛→∞ (3+ 𝑛) = 3
+       •       Both functions grow at the same rate                 𝑛2
+
+       •       𝑓(𝑛) = Θ(𝑔(𝑛))                          Since the limit is a positive constant:
+
+                                                                      𝑓(𝑛) = Θ(𝑛2 )
+
+
+Case 3: Limit Equals Infinity                          Example
+If:                                                    Compare:
+                             𝑓(𝑛)
+                   lim⁡𝑛→∞        =∞                   𝑓(𝑛) = 𝑛3 and 𝑔(𝑛) = 𝑛2
+                             𝑔(𝑛)
+                                                       Compute:
+then:
+                                                                                 𝑛3
+       •       𝑓(𝑛)grows faster than 𝑔(𝑛)                            lim⁡𝑛→∞        =∞
+                                                                                 𝑛2
+       •       𝑓(𝑛) = 𝜔(𝑔(𝑛))                          Therefore:       𝑛3 = 𝜔(𝑛2 )
+
+
+  Common Growth Rates
+
+  The following ordering is fundamental in algorithm analysis:
+
+                                1 < log⁡ 𝑛 < 𝑛 < 𝑛log⁡ 𝑛 < 𝑛2 < 𝑛3 < 2𝑛 < 𝑛!
+
+
+
+
+                                                                                                       30
+  Module 1
+                                    Downloaded from KTUNOTES.LIVE
+PCCST502 DESIGN AND ANALYSIS OF ALGORITHMS              Dept. of Computing and Artificial Intelligence
+
+
+Interpretation of Growth Rates
+
+ Function      Growth Type        Efficiency
+     𝟏         Constant             Excellent
+   𝐥𝐨𝐠 𝒏       Logarithmic          Very Efficient
+     𝒏         Linear               Efficient
+  𝒏𝐥𝐨𝐠⁡ 𝒏      Linearithmic         Good
+     𝒏𝟐        Quadratic            Moderate
+ 𝒏 𝟑           Cubic                Slow
+     𝟐𝒏        Exponential          Very Slow
+     𝒏!        Factorial            Impractical
+
+
+DOMINANT TERM PRINCIPLE
+In asymptotic analysis, the highest-order term dominates.
+
+ Example 1
+
+                                  𝑓(𝑛) = 5𝑛3 + 4𝑛2 + 7𝑛 + 2
+
+ Dominant term: 𝑛3
+
+ Thus: 𝑓(𝑛) = Θ(𝑛3 )
+
+
+ Example 2
+
+                                     𝑓(𝑛) = 1000𝑛 + 50
+
+ Dominant term: 𝑛
+
+ Thus: 𝑓(𝑛) = Θ(𝑛)
+
+
+
+
+Ignoring Constants
+
+Constant multipliers do not affect asymptotic growth.
+
+
+
+ Example
+
+ 100𝑛⁡and 𝑛
+ have the same asymptotic size:
+
+                                        100𝑛 = Θ(𝑛)
+
+ because constants are ignored.
+
+
+
+                                                                                                  31
+Module 1
+                          Downloaded from KTUNOTES.LIVE
+PCCST502 DESIGN AND ANALYSIS OF ALGORITHMS            Dept. of Computing and Artificial Intelligence
+
+
+Comparing Polynomial Functions
+
+For polynomials:
+
+   •   Highest degree term determines growth.
+
+ Example
+
+ Compare: 𝑛2 ⁡and 𝑛5
+
+ Since degree 5 is larger: 𝑛2 = 𝑜(𝑛5 )
+
+
+
+Comparing Logarithmic and Polynomial Functions
+
+Any polynomial grows faster than logarithmic functions.
+
+ Example
+
+              log⁡ 𝑛 = 𝑜(𝑛)
+
+ because:
+                      log 𝑛
+            lim⁡𝑛→∞         =0
+                        𝑛
+
+
+
+Comparing Polynomial and Exponential Functions
+
+Exponential functions grow faster than polynomial functions.
+
+ Example
+
+            𝑛5 = 𝑜(2𝑛 )
+
+ because:
+
+                   𝑛5
+        lim⁡𝑛→∞       =0
+                   2𝑛
+
+
+Comparing Exponential and Factorial Functions
+
+Factorial functions grow faster than exponentials.
+
+
+
+ Example
+
+    2𝑛 = 𝑜(𝑛!)
+
+
+                                                                                                32
+Module 1
+                           Downloaded from KTUNOTES.LIVE
+PCCST502 DESIGN AND ANALYSIS OF ALGORITHMS              Dept. of Computing and Artificial Intelligence
+
+
+Summary Table for Comparing Function Sizes
+
+ Limit Result           Relationship
+           𝟎            𝑓(𝑛) = 𝑜(𝑔(𝑛))
+ Positive constant      𝑓(𝑛) = Θ(𝑔(𝑛))
+           ∞            𝑓(𝑛) = 𝜔(𝑔(𝑛))
+
+
+Practical Importance in Algorithms
+
+Comparing function sizes helps in:
+
+   •   Choosing efficient algorithms
+
+   •   Predicting scalability
+
+   •   Understanding performance limits
+
+   •   Designing optimized systems
+
+ Example in Sorting
+
+  Algorithm           Complexity
+  Bubble Sort           𝑂(𝑛2 )
+  Merge Sort          𝑂(𝑛log⁡ 𝑛)
+
+ Since: 𝑛log⁡ 𝑛 = 𝑜(𝑛2 )
+ Merge Sort is asymptotically better.
+
+
+
+ANALYZING ALGORITHMS -INSERTION SORT
+The analysis of algorithms is one of the central topics in Algorithm Analysis. The objective is
+to predict the computational resources required by an algorithm, primarily:
+
+   •   Running time
+
+   •   Memory usage
+
+Among these, running time analysis is the most fundamental.
+
+
+
+1. WHY ANALYZE ALGORITHMS?
+Different algorithms solving the same problem may require vastly different amounts of
+resources.
+
+For example:
+   •   One sorting algorithm may complete in milliseconds.
+
+
+                                                                                                  33
+Module 1
+                           Downloaded from KTUNOTES.LIVE
+PCCST502 DESIGN AND ANALYSIS OF ALGORITHMS              Dept. of Computing and Artificial Intelligence
+
+
+   •   Another may require minutes for the same input size.
+
+Algorithm analysis helps us:
+
+   •   Compare algorithms objectively
+
+   •   Predict scalability
+   •   Estimate performance for large inputs
+
+   •   Select efficient solutions
+
+
+
+2. COMPUTATIONAL MODEL: RAM MODEL
+
+To analyze algorithms, we need a mathematical model of computation.
+
+The standard model used in algorithm analysis is the:
+
+Random Access Machine (RAM) Model
+Characteristics of RAM Model
+1. Sequential Execution
+
+Instructions execute one after another.
+
+There is:
+
+   •   No parallel execution
+
+   •   No concurrency
+
+2. Constant-Time Primitive Operations
+
+Each primitive operation takes constant time.
+Examples include:
+
+Arithmetic Operations
+
+   •   Addition
+
+   •   Subtraction
+
+   •   Multiplication
+
+   •   Division
+
+   •   Modulus
+Data Movement
+
+   •   Load
+
+   •   Store
+
+                                                                                                  34
+Module 1
+                             Downloaded from KTUNOTES.LIVE
+PCCST502 DESIGN AND ANALYSIS OF ALGORITHMS              Dept. of Computing and Artificial Intelligence
+
+
+   •   Copy
+
+Control Operations
+
+   •   Branching
+
+   •   Function call
+   •   Return
+
+3. Word Size Assumption
+
+When input size is 𝑛, integers are assumed to fit within: 𝑐log⁡ 𝑛
+
+bits for some constant 𝑐 ≥ 1.
+
+This assumption ensures:
+
+   •   We can index array elements
+
+   •   Word size does not grow arbitrarily
+
+
+
+3. WHAT IS RUNNING TIME?
+  The running time of an algorithm is:
+  The number of primitive operations executed.
+
+Instead of measuring:
+
+   •   Seconds
+
+   •   CPU cycles
+we count:
+
+   •   Comparisons
+   •   Assignments
+
+   •   Arithmetic operations
+
+   •   Loop iterations
+
+This makes the analysis:
+
+   •   Machine independent
+
+   •   Language independent
+
+
+
+4. INPUT SIZE
+Running time depends on the size of the input.
+
+                                                                                                  35
+Module 1
+                           Downloaded from KTUNOTES.LIVE
+PCCST502 DESIGN AND ANALYSIS OF ALGORITHMS              Dept. of Computing and Artificial Intelligence
+
+
+
+ Examples
+
+  Problem                Input Size
+  Sorting                  Number of elements 𝑛
+  Integer multiplication   Number of bits
+  Graph algorithms         Number of vertices and edges
+
+
+
+5. INSERTION SORT ALGORITHM
+
+Insertion sort works similarly to sorting playing cards in hand.
+
+At each step:
+
+   •    One element is selected
+
+   •    Inserted into its correct position among previously sorted elements
+
+ Pseudocode of Insertion Sort
+
+ INSERTION-SORT(A)
+
+ for j = 2 to length(A)
+    key = A[j]
+    i=j-1
+    while i > 0 and A[i] > key
+       A[i + 1] = A[i]
+       i=i-1
+
+    A[i + 1] = key
+
+
+
+   6. BASIC IDEA OF ANALYSIS
+In algorithm analysis:
+
+   •    Each statement takes constant time
+
+   •    Different statements may have different constants
+
+Suppose:
+
+   •    Line 𝑖 takes time 𝑐𝑖
+
+Then:
+
+                Running Time = ∑(Cost of Statement) × (Number of Executions)
+
+
+
+
+                                                                                                  36
+Module 1
+                               Downloaded from KTUNOTES.LIVE
+PCCST502 DESIGN AND ANALYSIS OF ALGORITHMS              Dept. of Computing and Artificial Intelligence
+
+
+    7. STEP-BY-STEP ANALYSIS OF INSERTION SORT
+
+         Assigning Costs and Total Running Time
+
+
+
+
+        Important Observation
+
+        The value of: 𝑡𝑗
+
+        depends on the input.
+        Thus:
+
+             •   Running time varies with input arrangement.
+
+
+8. BEST-CASE ANALYSIS
+
+Best Case Condition
+
+The array is already sorted.
+
+Example: [1, 2, 3, 4, 5]
+
+For every iteration:
+
+    •    The while condition fails immediately.
+
+Therefore: 𝑡𝑗 = 1
+
+for all 𝑗.
+
+Running Time in Best Case
+
+Substituting: 𝑡𝑗 = 1
+
+into the running-time formula:
+                                                                                                  37
+Module 1
+                            Downloaded from KTUNOTES.LIVE
+PCCST502 DESIGN AND ANALYSIS OF ALGORITHMS               Dept. of Computing and Artificial Intelligence
+
+
+               𝑇(𝑛) = 𝑐1 𝑛 + 𝑐2 (𝑛 − 1) + 𝑐4 (𝑛 − 1) + 𝑐5 (𝑛 − 1) + 𝑐8 (𝑛 − 1)
+
+
+Simplifying:
+
+                                         𝑇(𝑛) = 𝑎𝑛 + 𝑏
+
+for constants 𝑎 and 𝑏.
+
+Best-Case Complexity
+
+Therefore:
+
+                                          𝑇(𝑛) = Θ(𝑛)
+
+
+Insertion sort runs in linear time in the best case.
+
+Interpretation
+
+When data is already sorted:
+   •   Very few comparisons occur
+
+   •   No shifting is needed
+
+Thus insertion sort becomes highly efficient.
+
+
+
+9. WORST-CASE ANALYSIS
+
+Worst Case Condition
+
+The array is reverse sorted.
+
+Example: [5, 4, 3, 2, 1]
+
+Each new element must move all the way to the beginning.
+
+Value of 𝒕𝒋
+
+For each iteration: 𝑡𝑗 = 𝑗
+
+because:
+
+   •   The while loop compares with all previous elements
+
+   •   One extra comparison occurs when the loop exits
+
+Summations Required
+
+We use the arithmetic series: ∑𝑛𝑗=1 𝑗
+                             𝑛(𝑛+1)
+whose value is: ∑𝑛𝑗=1 𝑗 =      2
+
+
+                                                                                                   38
+Module 1
+                             Downloaded from KTUNOTES.LIVE
+PCCST502 DESIGN AND ANALYSIS OF ALGORITHMS                 Dept. of Computing and Artificial Intelligence
+
+
+           𝑛            𝑛(𝑛−1)
+Also: ∑𝑗=2(𝑗 − 1) =        2
+
+Substituting into Running-Time Formula
+
+After substitution and simplification:
+
+                                     𝑇(𝑛) = 𝑎𝑛2 + 𝑏𝑛 + 𝑐
+where 𝑎, 𝑏, 𝑐 are constants.
+
+Worst-Case Complexity
+
+Thus: 𝑇(𝑛) = Θ(𝑛2 )
+Insertion sort has quadratic worst-case running time.
+
+Interpretation
+
+In reverse order:
+
+   •     Every element shifts repeatedly
+
+   •     Large number of comparisons occur
+Hence execution time grows quadratically.
+
+
+
+10. AVERAGE-CASE ANALYSIS
+
+Average Input
+
+Assume:
+
+   •     Input elements are randomly ordered.
+
+On average:
+   •     Each element compares with half of the sorted portion.
+
+Thus:
+                                                     𝑗
+                                              𝑡𝑗 ≈
+                                                     2
+
+
+Result
+
+The average-case running time still becomes quadratic:
+
+                                           𝑇(𝑛) = Θ(𝑛2 )
+
+although with a smaller constant factor than the worst case.
+
+
+
+
+                                                                                                     39
+Module 1
+                               Downloaded from KTUNOTES.LIVE
+PCCST502 DESIGN AND ANALYSIS OF ALGORITHMS           Dept. of Computing and Artificial Intelligence
+
+
+11. BEST VS AVERAGE VS WORST CASE
+
+ Case    Condition                   Complexity
+ Best      Already sorted              Θ(𝑛)
+ Average   Random order                Θ(𝑛2 )
+ Worst     Reverse sorted              Θ(𝑛2 )
+
+
+12. WHY WORST-CASE ANALYSIS?
+
+Algorithm analysis usually emphasizes worst-case running time.
+
+Reasons
+
+1. Provides Guaranteed Upper Bound
+
+Worst case guarantees:
+
+   •   Algorithm never exceeds this time.
+
+2. Worst Case Often Occurs
+Example:
+
+   •   Searching for absent elements
+
+   •   Reverse-ordered inputs
+
+3. Average Case Often Similar
+
+Even average-case insertion sort remains: Θ(𝑛2 )
+
+
+13. ORDER OF GROWTH
+To simplify analysis:
+
+   •   Ignore constants
+
+   •   Ignore lower-order terms
+
+Focus only on dominant growth.
+
+          Example
+
+          Suppose:
+
+                 𝑇(𝑛) = 3𝑛2 + 5𝑛 + 10
+
+          For large 𝑛:
+
+             •    𝑛2 dominates
+          Thus:
+
+                     𝑇(𝑛) = Θ(𝑛2 )
+
+                                                                                               40
+Module 1
+                           Downloaded from KTUNOTES.LIVE
+PCCST502 DESIGN AND ANALYSIS OF ALGORITHMS            Dept. of Computing and Artificial Intelligence
+
+
+WHY IGNORE CONSTANTS?
+
+As 𝑛 becomes very large:
+
+   •     Constants become insignificant.
+
+Example:
+
+100𝑛2 ⁡and 𝑛2
+
+have the same asymptotic growth.
+
+
+
+1. ANALYSIS OF RECURSIVE ALGORITHMS
+1. INTRODUCTION
+
+Many algorithms solve a problem by dividing it into smaller subproblems and solving them
+recursively. The running time of such algorithms is expressed using recurrence equations.
+
+Examples
+
+   •     Merge Sort
+
+   •     Quick Sort
+
+   •     Binary Search
+
+   •     Tower of Hanoi
+
+
+2. RECURRENCE EQUATIONS
+
+A recurrence relation expresses the running time of an algorithm in terms of the running
+time of smaller instances.
+General Form
+                                              𝑛
+                                   𝑇(𝑛) = 𝑎𝑇 ( ) + 𝑓(𝑛)
+                                              𝑏
+Where:
+
+   •     𝑎= Number of subproblems
+
+   •     𝑛/𝑏= Size of each subproblem
+
+   •     𝑓(𝑛)= Cost of dividing and combining
+
+
+
+Example 1: Binary Search
+
+Binary Search reduces the problem size by half.
+
+                                                                                                41
+Module 1
+                           Downloaded from KTUNOTES.LIVE
+PCCST502 DESIGN AND ANALYSIS OF ALGORITHMS             Dept. of Computing and Artificial Intelligence
+
+
+                                    𝑇(𝑛) = 𝑇(𝑛/2) + 1
+
+
+Example 2: Merge Sort
+
+Merge Sort divides into two equal parts and merges them.
+
+                                   𝑇(𝑛) = 2𝑇(𝑛/2) + 𝑛
+
+
+
+3. METHODS FOR SOLVING RECURRENCE RELATIONS
+
+3.1 Iteration Method
+The recurrence is repeatedly expanded until a recognizable pattern appears.
+
+ Example
+ Solve
+
+                                   𝑇(𝑛) = 𝑇(𝑛 − 1) + 1
+
+ Expansion                         𝑇(𝑛) = 𝑇(𝑛 − 1) + 1
+                                  = 𝑇(𝑛 − 2) + 1 + 1
+                                  = 𝑇(𝑛 − 3) + 1 + 1 + 1
+
+ Continuing,                       = 𝑇(1) + (𝑛 − 1)
+
+ If      𝑇(1) = 1
+
+ Then 𝑇(𝑛) = 𝑛
+
+ Complexity 𝑇(𝑛) = 𝑂(𝑛)
+
+
+
+ Example: Binary Search
+
+                                    𝑇(𝑛) = 𝑇(𝑛/2) + 1
+
+ Expanding:                               = 𝑇(𝑛/4) + 2
+                                         = 𝑇(𝑛/8) + 3
+
+ After 𝑘expansions:                 𝑇(𝑛) = 𝑇(𝑛/2𝑘 ) + 𝑘
+
+ Stopping when                             𝑛/2𝑘 = 1
+                                          2𝑘 = 𝑛
+                                          𝑘 = log⁡ 𝑛
+
+
+ Therefore,           𝑇(𝑛) = 𝑂(log⁡ 𝑛)
+
+
+
+                                                                                                 42
+Module 1
+                           Downloaded from KTUNOTES.LIVE
+PCCST502 DESIGN AND ANALYSIS OF ALGORITHMS                  Dept. of Computing and Artificial Intelligence
+
+
+3.2 Recursion Tree Method
+
+A recurrence is represented as a tree.
+
+Each node shows the work done at that recursive call.
+
+Total cost = Sum of costs at all levels.
+
+
+  Example: Merge Sort
+
+                                      𝑇(𝑛) = 2𝑇(𝑛/2) + 𝑛
+
+  Level 0
+
+  Cost = n
+
+  Level 1
+
+  Two subproblems:
+                                                  𝑛
+                                             2×     =𝑛
+                                                  2
+  Cost = n
+
+  Level 2
+                                                  𝑛
+                                             4×     =𝑛
+                                                  4
+  Cost = n
+  Each level contributes n.
+
+  Number of levels: log 𝑛
+
+  Total cost: 𝑛 + 𝑛 + 𝑛 + ⋯ + 𝑛
+
+  (log 𝑛 times)
+
+                                           𝑇(𝑛) = 𝑛log⁡ 𝑛
+
+  Complexity 𝑂(𝑛log⁡ 𝑛)
+
+Recursion Tree of Merge Sort
+
+                   n
+
+            n/2         n/2
+
+        n/4       n/4   n/4 n/4
+
+
+
+
+                                                                                                      43
+Module 1
+                              Downloaded from KTUNOTES.LIVE
+PCCST502 DESIGN AND ANALYSIS OF ALGORITHMS             Dept. of Computing and Artificial Intelligence
+
+
+Cost per level = n
+
+Depth = log n
+
+Total = n log n
+
+
+3.3 Substitution Method
+
+The solution is guessed first and then proved using induction.
+
+ Example
+
+ Given
+
+                                    𝑇(𝑛) = 2𝑇(𝑛/2) + 𝑛
+
+ Guess:
+
+                                     𝑇(𝑛) = 𝑂(𝑛log⁡ 𝑛)
+
+
+ Assume:
+
+                                 𝑇(𝑛/2) ≤ 𝑐(𝑛/2)log⁡(𝑛/2)
+
+
+ Substitute:
+
+                               𝑇(𝑛) ≤ 2[𝑐(𝑛/2)log⁡(𝑛/2)] + 𝑛
+                               = 𝑐𝑛log⁡(𝑛/2) + 𝑛
+                               = 𝑐𝑛(log⁡ 𝑛 − 1) + 𝑛
+                               = 𝑐𝑛log⁡ 𝑛 − 𝑐𝑛 + 𝑛
+
+ Choose suitable constant 𝑐.
+
+ Hence,
+
+                                     𝑇(𝑛) = 𝑂(𝑛log⁡ 𝑛)
+
+3.4 Master's Theorem
+
+Master's Theorem provides a direct method for solving recurrences of the form:
+
+                                  𝑇(𝑛) = 𝑎𝑇(𝑛/𝑏) + 𝑓(𝑛)
+
+where
+
+   •    𝑎≥1
+
+   •    𝑏>1
+
+
+
+
+                                                                                                 44
+Module 1
+                           Downloaded from KTUNOTES.LIVE
+PCCST502 DESIGN AND ANALYSIS OF ALGORITHMS           Dept. of Computing and Artificial Intelligence
+
+
+
+ Case 1                                             Example
+
+ If                                                              𝑇(𝑛) = 4𝑇(𝑛/2) + 𝑛
+                                                                 𝑎 = 4, 𝑏 = 2
+              𝑓(𝑛) = 𝑂(𝑛log⁡𝑏 𝑎−𝜖 )
+                                                                 𝑛log⁡2 4 = 𝑛2
+ for some 𝜖 > 0
+                                                    Since
+ Then
+                                                                      𝑛 = 𝑂(𝑛2−𝜖 )
+               𝑇(𝑛) = Θ(𝑛log⁡𝑏 𝑎 )
+                                                    Case 1 applies.
+
+                                                                      𝑇(𝑛) = Θ(𝑛2 )
+
+
+ Case 2                                             Example
+
+ If                                                               𝑇(𝑛) = 2𝑇(𝑛/2) + 𝑛
+                                                                  𝑎 = 2, 𝑏 = 2
+            𝑓(𝑛) = Θ(𝑛log⁡𝑏 𝑎 log⁡𝑘 𝑛)
+                                                                  𝑛log⁡2 2 = 𝑛
+ Then                                                             𝑓(𝑛) = 𝑛
+
+           𝑇(𝑛) = Θ(𝑛log⁡𝑏 𝑎 log⁡𝑘+1 𝑛)             Case 2 applies.
+
+                                                                   𝑇(𝑛) = Θ(𝑛 log 𝑛)
+
+
+ Case 3                                              Example
+ If                                                              𝑇(𝑛) = 2𝑇(𝑛/2) + 𝑛2
+                                                                 𝑛log⁡2 2 = 𝑛
+ 𝑓(𝑛) = Ω(𝑛log⁡𝑏 𝑎+𝜖 ) and regularity
+                                                                 𝑓(𝑛) = 𝑛2
+ condition holds,
+
+ Then
+                                                     Case 3 applies.
+                𝑇(𝑛) = Θ(𝑓(𝑛))
+                                                                      𝑇(𝑛) = Θ(𝑛2 )
+
+
+1. ANALYSIS OF RECURSIVE ALGORITHMS
+
+1 INTRODUCTION
+
+Many algorithms solve a problem by dividing it into smaller subproblems, solving each
+recursively, and combining the results.
+
+Examples:
+
+      •   Merge Sort
+
+      •   Quick Sort
+
+      •   Binary Search
+
+                                                                                               45
+Module 1
+                            Downloaded from KTUNOTES.LIVE
+PCCST502 DESIGN AND ANALYSIS OF ALGORITHMS              Dept. of Computing and Artificial Intelligence
+
+
+   •     Strassen Matrix Multiplication
+
+   •     Tower of Hanoi
+
+The running time of such algorithms is represented using Recurrence Relations.
+
+Why Analyze Recursive Algorithms?
+To determine:
+
+   •     Running time
+
+   •     Efficiency
+
+   •     Scalability
+
+   •     Best, Average and Worst Case Complexity
+
+ Example: Binary Search
+
+ Algorithm:
+
+       1. Compare target with middle element.
+       2. If equal → return.
+
+       3. If smaller → search left half.
+
+       4. If larger → search right half.
+
+ Since each step halves the input:
+
+                                       𝑇(𝑛) = 𝑇(𝑛/2) + 1
+
+
+
+
+2. RECURRENCE EQUATIONS
+
+Definition
+
+A recurrence equation defines a function in terms of its values on smaller inputs.
+
+General Form
+
+                                     𝑇(𝑛) = 𝑎𝑇(𝑛/𝑏) + 𝑓(𝑛)
+
+Where:
+
+ Symbol      Meaning
+ a           Number of recursive calls
+ n/b         Size of each subproblem
+ f(n)        Cost of division and combination
+
+
+
+
+                                                                                                  46
+Module 1
+                               Downloaded from KTUNOTES.LIVE
+PCCST502 DESIGN AND ANALYSIS OF ALGORITHMS            Dept. of Computing and Artificial Intelligence
+
+   Example 1: Factorial
+
+                                     𝑇(𝑛) = 𝑇(𝑛 − 1) + 1
+
+
+   Example 2: Binary Search
+
+                                      𝑇(𝑛) = 𝑇(𝑛/2) + 1
+
+
+   Example 3: Merge Sort
+
+                                     𝑇(𝑛) = 2𝑇(𝑛/2) + 𝑛
+
+
+   Example 4: Tower of Hanoi
+
+                                    𝑇(𝑛) = 2𝑇(𝑛 − 1) + 1
+
+3. SOLUTION OF RECURRENCE EQUATIONS
+Methods:
+   1. Iteration Method
+
+   2. Recursion Tree Method
+
+   3. Substitution Method
+
+   4. Master's Theorem
+
+
+4. ITERATION METHOD
+
+Definition
+
+Repeatedly expand the recurrence until a pattern emerges.
+
+  Example 1
+
+  Solve: 𝑇(𝑛) = 𝑇(𝑛 − 1) + 1
+
+  Step 1 : 𝑇(𝑛) = 𝑇(𝑛 − 1) + 1
+
+  Step 2: = 𝑇(𝑛 − 2) + 1 + 1
+
+  Step 3:= 𝑇(𝑛 − 3) + 1 + 1 + 1
+
+  Continuing: = 𝑇(𝑛 − 𝑘) + 𝑘
+
+  When       𝑛−𝑘 =1
+
+                                     𝑘 =𝑛−1
+
+
+
+                                                                                                47
+Module 1
+                          Downloaded from KTUNOTES.LIVE
+PCCST502 DESIGN AND ANALYSIS OF ALGORITHMS                  Dept. of Computing and Artificial Intelligence
+
+
+
+ Therefore       𝑇(𝑛) = 𝑇(1) + (𝑛 − 1)
+
+
+ Assume: 𝑇(1) = 1
+
+
+ Hence: 𝑇(𝑛) = 𝑛
+
+
+ Complexity : 𝑂(𝑛)
+
+
+ Example 2: Binary Search
+
+                                         𝑇(𝑛) = 𝑇(𝑛/2) + 1
+
+
+ Expand:
+
+                                           = 𝑇(𝑛/4) + 2
+                                           = 𝑇(𝑛/8) + 3
+                                           = 𝑇(𝑛/2𝑘 ) + 𝑘
+
+ Stop when:
+
+                                              𝑛/2𝑘 = 1
+                                              2𝑘 = 𝑛
+                                              𝑘 = log⁡ 𝑛
+
+ Thus:
+
+                                           𝑇(𝑛) = 𝑂(log⁡ 𝑛)
+
+
+
+5. RECURSION TREE METHOD
+
+Definition
+A recurrence is represented as a tree.
+
+Each node shows work performed at that recursive call.
+
+Total cost = Sum of costs at all levels.
+
+Example: Merge Sort
+
+                                      𝑇(𝑛) = 2𝑇(𝑛/2) + 𝑛
+
+Level 0
+
+          n
+
+
+                                                                                                      48
+Module 1
+                            Downloaded from KTUNOTES.LIVE
+PCCST502 DESIGN AND ANALYSIS OF ALGORITHMS             Dept. of Computing and Artificial Intelligence
+
+
+Cost = n
+
+Level 1
+
+        n
+
+   n/2       n/2
+
+Cost: 𝑛/2 + 𝑛/2 = 𝑛
+
+Level 2
+
+             n
+
+       n/2           n/2
+
+ n/4 n/4             n/4   n/4
+
+Cost: 4 × 𝑛/4 = 𝑛
+Level 3
+
+                 n
+
+         n/2               n/2
+
+ n/4                 n/4   n/4   n/4
+
+
+Cost = n
+
+Number of Levels
+
+                                              log 𝑛
+
+Total Cost
+
+                                         𝑛 + 𝑛 + 𝑛 + ⋯+ 𝑛
+
+(log 𝑛 times) 𝑇(𝑛) = 𝑛log⁡ 𝑛
+
+
+Complexity 𝑂(𝑛log⁡ 𝑛)
+
+
+6. SUBSTITUTION METHOD
+
+Definition
+
+   1. Guess the solution.
+
+   2. Use induction to prove correctness.
+
+
+
+                                                                                                 49
+Module 1
+                                  Downloaded from KTUNOTES.LIVE
+PCCST502 DESIGN AND ANALYSIS OF ALGORITHMS                  Dept. of Computing and Artificial Intelligence
+
+
+
+ Example
+
+                                        𝑇(𝑛) = 2𝑇(𝑛/2) + 𝑛
+
+
+ Guess: 𝑇(𝑛) ≤ 𝑐𝑛log⁡ 𝑛
+
+ Assume: 𝑇(𝑛/2) ≤ 𝑐(𝑛/2)log⁡(𝑛/2)
+
+ Substitute:
+
+                                𝑇(𝑛) = 2[𝑐(𝑛/2)log⁡(𝑛/2)] + 𝑛
+                                = 𝑐𝑛(log⁡ 𝑛 − 1) + 𝑛
+                                = 𝑐𝑛log⁡ 𝑛 − 𝑐𝑛 + 𝑛
+
+
+ For sufficiently large c,
+
+                                          𝑇(𝑛) ≤ 𝑐𝑛log⁡ 𝑛
+
+ Therefore             𝑇(𝑛) = 𝑂(𝑛log⁡ 𝑛)
+
+
+
+
+7. MASTER'S THEOREM
+
+Applicable for:
+
+                                       𝑇(𝑛) = 𝑎𝑇(𝑛/𝑏) + 𝑓(𝑛)
+
+ Case 1                                                     Example
+
+ If                                                                     𝑇(𝑛) = 4𝑇(𝑛/2) + 𝑛
+                                                                        𝑎=4
+               𝑓(𝑛) = 𝑂(𝑛log⁡𝑏 𝑎−𝜖 )                                    𝑏=2
+ Then                                                                   𝑛log⁡2 4 = 𝑛2
+
+                𝑇(𝑛) = Θ(𝑛log⁡𝑏 𝑎 )                         Since 𝑛 < 𝑂(𝑛2 )
+
+                                                            Case 1 applies. (𝑛) = Θ(𝑛2 )
+
+
+
+ Case 2                                                 Example           𝑇(𝑛) = 2𝑇(𝑛/2) + 𝑛
+                                                                             𝑎=2
+ If     𝑓(𝑛) = Θ(𝑛log⁡𝑏 𝑎 log⁡𝑘 𝑛)                                           𝑏=2
+ Then ⁡𝑇(𝑛) = Θ(𝑛log⁡𝑏 𝑎 log⁡𝑘+1 𝑛)                                          𝑛log⁡2 2 = 𝑛
+
+                                                        Case 2 applies.         𝑇(𝑛) = Θ(𝑛log⁡ 𝑛)
+
+
+                                                                                                      50
+Module 1
+                             Downloaded from KTUNOTES.LIVE
+PCCST502 DESIGN AND ANALYSIS OF ALGORITHMS          Dept. of Computing and Artificial Intelligence
+
+
+
+       Case 3
+                                                   Example
+       If
+                                                              𝑇(𝑛) = 2𝑇(𝑛/2) + 𝑛2
+                           log⁡𝑏 𝑎+𝜖
+              𝑓(𝑛) = Ω(𝑛               )                      𝑛2 > 𝑛
+                                                   Case 3 applies.
+       Then
+                                                                   𝑇(𝑛) = Θ(𝑛2 )
+                𝑇(𝑛) = Θ(𝑓(𝑛))
+
+
+
+MASTER THEOREM SUMMARY TABLE
+
+ Recurrence          Complexity
+ T(n)=T(n/2)+1       O(log n)
+ T(n)=2T(n/2)+n      O(n log n)
+ T(n)=4T(n/2)+n      O(n²)
+ T(n)=2T(n/2)+n²     O(n²)
+
+
+8. AVL TREES
+
+Introduction
+AVL Tree is a self-balancing Binary Search Tree.
+
+Introduced by:
+
+   •    Adelson-Velsky
+
+   •    Landis
+
+Need for AVL Trees
+
+Normal BST may become:
+
+10
+  \
+   20
+    \
+     30
+      \
+       40
+
+Height = n
+
+Search Complexity: 𝑂(𝑛)
+
+AVL maintains balance.
+
+
+
+                                                                                              51
+Module 1
+                              Downloaded from KTUNOTES.LIVE
+PCCST502 DESIGN AND ANALYSIS OF ALGORITHMS           Dept. of Computing and Artificial Intelligence
+
+
+AVL Property
+
+For every node:
+
+                             ∣ 𝐻𝑒𝑖𝑔ℎ𝑡(𝐿𝑒𝑓𝑡) − 𝐻𝑒𝑖𝑔ℎ𝑡(𝑅𝑖𝑔ℎ𝑡) ∣≤ 1
+
+
+
+BALANCE FACTOR
+
+                             𝐵𝐹 = 𝐻𝑒𝑖𝑔ℎ𝑡(𝐿𝑒𝑓𝑡) − 𝐻𝑒𝑖𝑔ℎ𝑡(𝑅𝑖𝑔ℎ𝑡)
+
+Possible values:
+
+    •    -1
+
+    •    0
+
+    •    +1
+
+Balanced AVL Tree:
+
+        20
+
+   10        30
+
+BF = 0
+
+9. AVL ROTATIONS
+
+Four rotations:
+
+    1. LL Rotation
+    2. RR Rotation
+
+    3. LR Rotation
+
+    4. RL Rotation
+
+10. LL ROTATION (RIGHT ROTATION)
+
+Cause
+
+Insertion in left subtree of left child.
+
+
+
+
+                                                                                               52
+Module 1
+                             Downloaded from KTUNOTES.LIVE
+PCCST502 DESIGN AND ANALYSIS OF ALGORITHMS       Dept. of Computing and Artificial Intelligence
+
+
+
+
+11. RR ROTATION (LEFT ROTATION)
+
+Cause
+
+Insertion in right subtree of right child.
+
+
+
+
+12. LR ROTATION
+Cause
+
+Insertion in right subtree of left child.
+
+
+
+
+                                                                                           53
+Module 1
+                             Downloaded from KTUNOTES.LIVE
+PCCST502 DESIGN AND ANALYSIS OF ALGORITHMS       Dept. of Computing and Artificial Intelligence
+
+
+
+
+13. RL ROTATION
+
+Cause
+
+Insertion in left subtree of right child.
+
+
+
+
+14. AVL INSERTION
+
+Step 1
+
+Insert node as BST.
+Step 2
+
+Update heights.
+
+Step 3
+
+                                                                                           54
+Module 1
+                             Downloaded from KTUNOTES.LIVE
+PCCST502 DESIGN AND ANALYSIS OF ALGORITHMS    Dept. of Computing and Artificial Intelligence
+
+
+Compute Balance Factor.
+
+Step 4
+
+Apply appropriate rotation.
+
+Example
+
+
+
+
+15. AVL DELETION
+Deletion follows BST deletion.
+
+Cases:
+
+   1. Leaf Node
+
+                                                                                        55
+Module 1
+                          Downloaded from KTUNOTES.LIVE
+PCCST502 DESIGN AND ANALYSIS OF ALGORITHMS       Dept. of Computing and Artificial Intelligence
+
+
+   2. One Child
+
+   3. Two Children
+
+After deletion:
+
+   •   Update heights
+   •   Calculate BF
+
+   •   Rebalance if necessary
+
+Example
+
+
+
+
+AVL COMPLEXITIES
+
+ Operation        Time
+ Search           O(log n)
+ Insert           O(log n)
+ Delete           O(log n)
+ Rotation         O(1)
+
+
+
+
+                                                                                           56
+Module 1
+                             Downloaded from KTUNOTES.LIVE
+                 CLICK HERE TO VISIT OUR WEBSITE
+
+
+
+KTUNOTES.LIVE
+  CLICK THE LOGO TO JOIN IN OUR SOCIAL MEDIAS FOR UPDATES
+
+
+
+
+                                               CLICK HERE TO CHECK
+PYQ   CLICK HERE TO GET ALL THE
+             PYQ OF KTU
+                                              IMPORTANT TOPICS FOR
+                                                      EXAM
+
+
+
+         CLICK HERE TO GET
+                                                   CLICK HERE TO GET THE
+      SYLLABUS OF 2024 SCHEME
+                                                   MODEL PAPPERS OF KTU
+          KTU SUBJECT WISE
+
+
+
+      CLICK HERE TO CHECK                       CLICK HERE TO JOIN OUR
+          THE LATEST                             WHATSAPP CHANNEL
+      ANNOUCEMENT OF KTU                      (FOR LATEST UPDATES FAST )
+
+
+
+
+      CLICK HERE TO CHECK
+                                                 CLICK HERE TO USE
+      ACTIVITY POINTS 2024
+                                              CGPA/SGPA CALCULATORS
+        SCHEME DETAILS
+

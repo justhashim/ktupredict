@@ -1,0 +1,87 @@
+===== GAMAT301 module1-KTUNOTES.LIVE.pdf
+  1 2024 SCHEME | join our WhatsApp group get into our website | For WhatsApp group website for more materials
+  2 1 Random variable | The sample space of a random experiment need not always be a set of numbers. To get over |
+  3 In example 1 of the previous section, the possible values that 𝑋 can take are 0, 1, and 2. The | value 𝑋 = 0 c
+  4 Cumulative distribution function (CDF) | Given a random variable 𝑋 , define a function 𝐹 by | 𝐹 (𝑥) = 𝑃 (𝑋 ≤ 𝑥
+  5 Expectation | Let 𝑋 be a discrete random variable with the set of possible values 𝑆𝑋 = {𝑥 1, 𝑥 2, 𝑥 3, . . .}.
+  6 Variance of a random variable | The variance of a random variable 𝑋 is the expectation of the squared deviatio
+  7 Let 𝑍 = sin(𝑋 ). Now, 𝑍 is not a linear transformation of 𝑋 , so we use basic formula to find the | mean and v
+  8 𝑋 =𝑥 1 2 3 4 | 1 2 3 4 | 𝑓 (𝑥) = 𝑃 (𝑋 = 𝑥) 10 10 10 10
+  9 𝑎 | 𝑃 (𝑋 = 2) = 𝑎 = 0.4 𝑃 (𝑋 = 3) = = 0.1 | 4
+ 10 Hence the expected winnings is | 4 3 10 | 𝐸 (𝑌 ) = (−10) × + 10 × = −
+ 11 Solution. We assume that the tosses are independent. This means that the outcome of | any toss does not affect
+ 12 The probability that the number of tosses is odd is | 1 2 | 𝑃 (𝑋 = 1, 3, 5, . . .) = 1 − 𝑃 (𝑋 = 2, 4, 6, . . .
+ 13 6. A communication system sends data in the form of packets of fixed length. Noise in the | communication chan
+ 14 3 Binomial distribution | A Bernoulli experiment is a random experiment with just two outcomes designated as |
+ 15 𝑛 | ∑ | = 𝑥 (𝑥 − 1) 𝑃 (𝑋 = 𝑥) + 𝑛𝑝
+ 16 correctly. What is the probability that the system will work ? What is the expected | number of correclty work
+ 17 10 | (ii) 1 or 2 girls =P(𝑋 = 2 or 3) × 1000 = × 1000 ≈ 625. | 16
+ 18 5. An urn contains 10 black and 8 white balls. Four balls are drawn from it and let 𝑋 denote | the number of b
+ 19 Required probability = P(𝑌 ≥ 3) | = 1 − [P(𝑌 = 0) + P(𝑌 = 1) + P(𝑌 = 2) + P(𝑌 = 3)] | = 1 − [0.0954 + 0.2861 +
+ 20 4 Poisson distribution | A discrete random variable 𝑋 is said to be a Poisson random variable with parameter |
+ 21 Poisson approximation to binomial | The probability distribution of a binomial random variable 𝑋 = 𝐵(𝑛, 𝑝) app
+ 22 But since 𝑛 is large (> 50) and 𝑝 is small we may use the Poisson approximation with | 𝜆 = 𝑛𝑝 = 100 × 0.03 = 3
+ 23 The probability of having at least 3 days without accidents is | 𝑃 (𝑌 ≥ 3) = 1 − [𝑃 (𝑌 = 0) + 𝑃 (𝑌 = 1) + 𝑃 (𝑌
+ 24 2024 SCHEME | join our WhatsApp group get into our website | For WhatsApp group website for more materials
+ 25 
+===== GAMAT301 module2-KTUNOTES.LIVE.pdf
+  1 2024 SCHEME | join our WhatsApp group get into our website | For WhatsApp group website for more materials
+  2 1 Continuous Random Variables | A random variable 𝑋 is said to be a continuous random variable if | (i) the se
+  3 Let 𝑋 be a continuous random variable. A function 𝐹 : R → [0, 1] defined by | 𝐹 (𝑥) = 𝑃 (𝑋 ≤ 𝑥) | is called th
+  4 1. If 𝑋 is a random variable and 𝑎 and 𝑏 are constants, | 𝐸 (𝑎𝑋 + 𝑏) = 𝑎𝐸 (𝑋 ) + 𝑏 | More generally , if 𝑔𝑘 (𝑋
+  5 2. The CDF of the random variable 𝑋 is defined by |  | 
+  6 (i) What is the minimum life time of such a bulb ? | (ii) If 3 such tubes are installed in a device, what is t
+  7 (a) What is the probability that the system will fail in two weeks ? | (b) Given that the system has not faile
+  8 2 𝑎 2 + 𝑎𝑏 + 𝑏 2  𝑎 + 𝑏  2 | 2 | var(𝑋 ) = 𝐸 (𝑋 ) − [𝐸 (𝑋 )] = −
+  9 Solution. Let 𝑋 denote the length of time (in minutes) between 7:00 a.m and the passenger’s | time of arrival.
+ 10 2.2 Exercises | 1. If 𝑋 has a uniform distribution in (−3, 3), find 𝑃 (|𝑋 − 2| < 2) | 2. A passenger arrives a
+ 11 ∫ ∞ | 𝑥 − 𝜇  2 1 − 1 ( 𝑥 −𝜇 ) 2 | =𝜎 √ 𝑒 2 𝜎 d𝑥
+ 12 3.1 Sample problems | 1. 𝑋 is a normal random variable with mean -3 and variance 4. Find | a) P(1 ≤ 𝑋 ≤ 2) b) 
+ 13 f (z) | area=0.3413 area=0.3413 | P(|𝑋 + 3| < 2)
+ 14 f (z) | area = 0.10 area = 0.05 | 0.40 0.45
+ 15 is the standard normal variable. | (i) We first find the probability that the wage of a worker is between Rs. 
+ 16 However, the given function is the exponential of a quadratic polynomial and if it is a | density function, it
+ 17 4 Exponential distribution | A continuous random variable 𝑋 with probability density function | (
+ 18 4.1 Sample problems | 1. Suppose a new machine is put into operation at time zero. Its lifetime is an exponent
+ 19 (ii) With a battery that has already covered 2000 miles, he will complete the trip if | 𝑋 > 7000. Thus we requ
+ 20 2024 SCHEME | join our WhatsApp group get into our website | For WhatsApp group website for more materials
+ 21 
+===== GAMAT301 module3-KTUNOTES.LIVE.pdf
+  1 2024 SCHEME | join our WhatsApp group get into our website | For WhatsApp group website for more materials
+  2 1 Limit theorems | Theorem 1.1. Suppose 𝑋 is a non-negative random variable. Then, for any 𝑎 > 0, | 𝐸 (𝑋 )
+  3 Here, 𝑋¯𝑛 represents the relative frequency of event 𝐸 over 𝑛 trials. Thus, as the number of trials | grows, t
+  4 2. A random variable 𝑋 following an unknown probability distribution has mean 𝜇 = 12 | and variance 𝜎 2 = 9. E
+  5 Hence, using 𝜇 = 0 and 𝜎 = 1, we have | 𝑃 |𝑋 − 𝜇| ≥ 3𝜎2 = 𝑃 (|𝑋 | ≥ 32 ) = 1 − 𝑃 (|𝑋 | < 32 ) | 
+  6 𝑥: 3 −3 | 2 1 | 𝑝 (𝑋𝑖 = 𝑥): 3 3
+  7 5. A factory produces light bulbs, each of which is defective with probability 0.02 indepen- | dently of the o
+  8 1. 𝑋𝑛 is the outcome of the 𝑛-th toss of a fair die. | State space 𝑆 = {1, 2, 3, 4, 5, 6}. | 2. 𝑋𝑛 is the numb
+  9 3 Poisson Process | A counting process 𝑁 (𝑡), 𝑡 ≥ 0 counts the number of times an event occurs from time | zer
+ 10 𝑓 (𝑡) = 𝐹 ′ (𝑡) = 𝜆𝑒 −𝜆𝑡 , 𝑡 > 0. | Thus 𝑇 ∼ exp(𝜆). Further, since 𝑇 is the time between any two consecutive 
+ 11 𝑒 −𝜆𝑡 (𝜆𝑝𝑡)𝑛 𝜆𝑞𝑡 | = ·𝑒 | 𝑛!
+ 12 3.1 Sample Problems | 1. Customers show up at a fast-food counter following a Poisson process with an average 
+ 13 2. A radioactive source emits particles at a rate of 5 per minute in accordance with a Poisson | process. Each
+ 14 (b )The expected waiting time of the first arrival will be | 1 1 | 𝐸 [𝑇1 ] = = hours = 20 minutes
+ 15 5. Messages arrive at a computer from two telephone lines according to independent Poisson | processes with ra
+ 16 Answer key: | Answer Key | 1. Poisson Processes
+ 17 2024 SCHEME | join our WhatsApp group get into our website | For WhatsApp group website for more materials
+ 18 
+===== GAMAT301 module4-KTUNOTES.LIVE.pdf
+  1 2024 SCHEME | join our WhatsApp group get into our website | For WhatsApp group website for more materials
+  2 1 Markov chain | A discrete time discrete state random process 𝑋𝑛 , 𝑛 ≥ 0 with state space 𝑆 = {0, 1, 2, . . .
+  3 3. Two persons A and B play a game in each round of which either A loses Rs. 1 to B or | gains Rs. 1 from B wi
+  4 • In a transition diagram each state is represented by a node. | • If 𝑝𝑖,𝑗 > 0 a directed arc is drawn from no
+  5 In matrix notation, | 𝜋 (𝑛) = 𝜋 (0)𝑃 (𝑛) = 𝜋 (0)𝑃 𝑛 | Thus, the unconditional ( transient ) probability distri
+  6 on state space 𝑆 = {0, 1, 2, 3, 4}. | (3) | (b) We require the probability P(𝑋 3 = 3|𝑋 0 = 2) = 𝑝 2,3 . This i
+  7 = [0.36 0.12 0.52] =⇒ P(𝑋 3 = 2) = 0.12 | (ii) P(𝑋 5 = 3, 𝑋 4 = 2, 𝑋 3 = 1) | = P(𝑋 5 = 3|𝑋 4 = 2, 𝑋 3 = 1) × 
+  8 = 0.3672 0.1156 0.5172 |   | Hence P(𝑋 3 = 3) = 0.5172.
+  9 0.3 0.7 |   | (6) The transition probability matrix of a Markov chain is 𝑃 = . Find lim𝑛→∞ 𝑃 𝑛 .
+ 10 2 Classification of states | Irreducible chains: Let {𝑋𝑛 } be DTMC on a finite state space {𝑆 = 1, 2, . . . 𝑁 
+ 11 In particular, if a chain is irreducible and has at least one state 𝑖 with 𝑝𝑖,𝑖 > 0, then all states | are ape
+ 12 (iv) | 1 0 0 | 2
+ 13 2024 SCHEME | join our WhatsApp group get into our website | For WhatsApp group website for more materials
+ 14 
+===== GAMAT301 normal_table-KTUNOTES.LIVE.pdf
+  1 2024 SCHEME | join our WhatsApp group get into our website | For WhatsApp group website for more materials
+  2 Standard Normal Distribution Table | 0 z | z .00 .01 .02 .03 .04 .05 .06 .07 .08 .09
+  3 2024 SCHEME | join our WhatsApp group get into our website | For WhatsApp group website for more materials
+  4 

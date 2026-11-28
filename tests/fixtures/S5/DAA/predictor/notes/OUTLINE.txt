@@ -1,0 +1,241 @@
+===== M1 DAA PCCST502 KTUNOTES.LIVE .pdf
+  1 CLICK TO JOIN | SOCIAL MEDIAS | Whatsapp
+  2 INTRODUCTION TO ALGORITHMS | Algorithms form the foundation of Computer Science and software engineering. Ever
+  3 IMPORTANCE OF ALGORITHMS | Algorithms are central to computing because they determine: | • Efficiency of progr
+  4 Examples Illustration | • Numbers For a sorting algorithm: | • Strings • Input: List of numbers
+  5 5. EFFECTIVENESS | Each operation in the algorithm must be basic and feasible. | The instructions should be ex
+  6 8. EFFICIENCY | An algorithm should use: | • Minimum execution time
+  7 REPRESENTATION OF ALGORITHMS | Algorithms can be represented in several forms. | 1. NATURAL LANGUAGE
+  8 • Readable | • Efficient | • Modular
+  9 • O(n) | • O(n2 ) | • O(log n)
+ 10 1. TIME COMPLEXITY | Definition | Time complexity measures the amount of computational time required by an alg
+ 11 Example | In linear search: | • Key found at first position
+ 12 Common Time Complexities | Complexity Meaning Example | O(1) Constant Array access
+ 13 Importance of Space Complexity | Efficient memory usage is essential in: | • Embedded systems
+ 14 CRITERIA FOR A GOOD ALGORITHM | A good algorithm should ideally satisfy: | Criterion Requirement
+ 15 Types of Common Time Complexities: | Complexity Name Example | O(1) Constant time Accessing array element
+ 16 Why it matters? | Because limited memory can slow down or crash a program. | Example for Space Complexity:
+ 17 Simple C Program To Demonstrate Time Complexity | We'll create a program to traverse an array — this has O(n) 
+ 18 Explanation | • clock_t start, end; — to record start and end time. | • clock() — function returns processor t
+ 19 clock_t start, end; | double cpu_time_used; | start = clock();
+ 20 Summary | • O(n) — grows linearly, fast for large inputs. | • O(n²) — grows quadratically, very slow when n in
+ 21 • Scalability prediction | Fundamental Idea | Suppose two algorithms solve the same problem.
+ 22 Order of Growth | The efficiency ranking from best to worst is: | 1 < log n < n < nlog n < n2 < n3 < 2n < n!
+ 23 Example 2 | Consider: f(n) = 5n2 + 3n + 8 | Dominant term is n2
+ 24 Common Big-O Complexities | Complexity Example | O(1) Array indexing
+ 25 Graphical Interpretation | 3. Theta Notation | Definition
+ 26 Example | f(n) = 4n2 + 3n + 7 | Dominant term: n2
+ 27 Example n = o(n2 ) | because: | n
+ 28 Property 3: Transitive Property | If: | f(n) = O(g(n))and g(n) = O(ℎ(n))
+ 29 Example | n2 + n = O(n2 ) | because n2 dominates.
+ 30 6. IMPORTANCE OF ASYMPTOTIC ANALYSIS | Asymptotic analysis helps in: | • Selecting efficient algorithms
+ 31 Case 1: Limit Equals Zero Example | If: Compare: | f(n) f(n) = nand g(n) = n2
+ 32 Interpretation of Growth Rates | Function Growth Type Efficiency | 1 Constant Excellent
+ 33 Comparing Polynomial Functions | For polynomials: | • Highest degree term determines growth.
+ 34 Summary Table for Comparing Function Sizes | Limit Result Relationship | 0 f(n) = o(g(n))
+ 35 • Another may require minutes for the same input size. | Algorithm analysis helps us: | • Compare algorithms o
+ 36 • Copy | Control Operations | • Branching
+ 37 Examples | Problem Input Size | Sorting Number of elements n
+ 38 7. STEP-BY-STEP ANALYSIS OF INSERTION SORT | Assigning Costs and Total Running Time | Important Observation
+ 39 T(n) = c1 n + c2 (n − 1) + c4 (n − 1) + c5 (n − 1) + c8 (n − 1) | Simplifying: | T(n) = an + b
+ 40 n n(n−1) | Also: ∑j=2(j − 1) = 2 | Substituting into Running-Time Formula
+ 41 11. BEST VS AVERAGE VS WORST CASE | Case Condition Complexity | Best Already sorted Θ(n)
+ 42 WHY IGNORE CONSTANTS? | As n becomes very large: | • Constants become insignificant.
+ 43 T(n) = T(n/2) + 1 | Example 2: Merge Sort | Merge Sort divides into two equal parts and merges them.
+ 44 3.2 Recursion Tree Method | A recurrence is represented as a tree. | Each node shows the work done at that rec
+ 45 Cost per level = n | Depth = log n | Total = n log n
+ 46 Case 1 Example | If T(n) = 4T(n/2) + n | a = 4, b = 2
+ 47 • Strassen Matrix Multiplication | • Tower of Hanoi | The running time of such algorithms is represented using
+ 48 Example 1: Factorial | T(n) = T(n − 1) + 1 | Example 2: Binary Search
+ 49 Therefore T(n) = T(1) + (n − 1) | Assume: T(1) = 1 | Hence: T(n) = n
+ 50 Cost = n | Level 1 | n
+ 51 Example | T(n) = 2T(n/2) + n | Guess: T(n) ≤ cnlog n
+ 52 Case 3 | Example | If
+ 53 AVL Property | For every node: | ∣ Heigℎt(Left) − Heigℎt(Rigℎt) ∣≤ 1
+ 54 11. RR ROTATION (LEFT ROTATION) | Cause | Insertion in right subtree of right child.
+ 55 13. RL ROTATION | Cause | Insertion in left subtree of right child.
+ 56 Compute Balance Factor. | Step 4 | Apply appropriate rotation.
+ 57 2. One Child | 3. Two Children | After deletion:
+ 58 CLICK HERE TO VISIT OUR WEBSITE | CLICK THE LOGO TO JOIN IN OUR SOCIAL MEDIAS FOR UPDATES | CLICK HERE TO CHEC
+ 59 
+===== DAA M1-M4 FULL SHORT-KTUNOTES.LIVE.pdf
+  1 CLICK TO JOIN | SOCIAL MEDIAS | Whatsapp
+  2 Module 1 | 1. Algorithm: Basics | Algorithm: a finite set of instructions (steps) that accomplishes a particul
+  3 Example 2: Matrix addition mAdd(a, b, c, m, n) (c[i,j] = a[i,j] + b[i,j] for all i, j) | a, b, c each hold m·n
+  4 Statement Best case Worst case Average case | if a[i] == x 1 n n/2 | return i 1 0 1
+  5 4. Asymptotic Notations | Counting every step exactly (like 3n + 2) is unnecessary. What matters is how the ti
+  6 22n = 2n·2n ≤ c·2n would need 2n ≤ c, which is false for large n whatever c we pick. So 22n ≠ O(2n), but 2n+1 
+  7 n log2 n n n log2 n n2 2n n! | 10 3.3 10 33 100 1024 3.6 × 106 | 100 6.6 100 664 104 1.3 × 1030 9.3 × 10157
+  8 Model Paper Q2 (3 marks) | Find the time complexity of the following code: int fun(int n){ int i, j; for(i=0; 
+  9 Algorithm Recurrence Why | Recursive Fibonacci T(n) = T(n−1) + T(n−2) + 1 two calls | To solve a recurrence me
+ 10 Steps: (1) draw the root with cost f(n); (2) draw its children with their smaller sizes and costs; repeat for 
+ 11 Model Paper Q10(a) (4 marks) | Solve the following recurrence using the recursion tree method (i, ii). | The t
+ 12 Recurrence a, b f(n) = nklogpn bk Case Answer | n n n | 2 T(n/2) + n 2 ,2 — — a is not a constant Master's the
+ 13 • Maximum height for n nodes: the largest h with N(h) ≤ n. Minimum height = ceil(log (n + 1)) − 1 (a full tree
+ 14 Fig 6: Double rotations: LR case and RL case | 7.3 Insertion and deletion | Insertion:
+ 15 LR: left rotation at 17 (42 rises), then right | rotation at 45. 42 is the root, 17 and 45 its | children.
+ 16 92: path 55, 89, 93, then left of 93. No | 84: path 55, 89, 79, then right of 79. No | imbalance.
+ 17 LL: right rotation at 55. 42 rises; 55 becomes Delete 17 (a leaf). Node 42 has only a right RL: right rotation
+ 18 Module 2 | 1. Disjoint Sets | Disjoint sets: two or more sets with nothing in common. S1 and S2 are disjoint i
+ 19 Algorithm Union(i, j) | X = Find(i) | Y = Find(j)
+ 20 Fig 3: Union by rank: equal ranks (top) and unequal ranks (bottom) | Algorithm Union(i, j) // union by rank | 
+ 21 Analysis | Method Cost of Find / Union Cost of m operations on n elements | Plain union (no heuristic) O(n) in
+ 22 Fig 6: Final trees: a, with children b, c, d, represents one component; e, with children f, g, the other | Res
+ 23 Fig 8: Complete graph on 5 vertices with the weights of W | 2.2 Breadth First Search (BFS) | BFS visits the st
+ 24 binary tree. | 2.3 Depth First Search (DFS) | DFS goes as deep as possible along one path, and when stuck it b
+ 25 Pass 1 (on G): | 1. Mark all vertices unvisited and create an empty stack S. | 2. Do DFS from every unvisited 
+ 26 Answer: three SCCs, {2, 5, 8}, {6, 3, 9} and {1, 4, 7}. | Time complexity: pass 1 is a DFS, O(V + E); reversin
+ 27 Step Remove In-degrees that change Ordering so far | 4 C D: 1 → 0 B, E, A, C | 5 D — B, E, A, C, D
+ 28 Algorithm MergeSort(low, high) | if (low < high) then // more than one element | mid = (low + high) / 2
+ 29 5.3 Matrix multiplication and Strassen's algorithm | Conventional method: C = A × B for n × n matrices uses th
+ 30 6. Expected Questions | How Module 2 is asked (from the model paper): Part A has 2 questions of 3 marks: Q4 (d
+ 31 Module 3 | 1. Greedy Strategy | A greedy algorithm builds the answer step by step. At every step it picks the 
+ 32 • Why the greedy answer is optimal (justification): suppose an optimal solution leaves part of an object i (la
+ 33 Algorithm Prims(E, cost, n, t) // cost[1:n,1:n] cost matrix, t[1:n-1,1:2] result | let (k, l) be an edge of mi
+ 34 Algorithm Kruskals(E, cost, n, t) | construct a min-heap of the edge costs using Heapify() | for i = 1 to n do
+ 35 2.3 Prim versus Kruskal, and short results | Prim Kruskal | Growth one tree grows from a start edge a forest o
+ 36 Fig 3: Graph of Q3: edges 2→1 (3), 1→3 (6), 1→4 (3), 4→2 (1), 4→3 (1), 3→4 (2), 5→2 (4), 5→4 (2) | Vertex made
+ 37 4. Dynamic Programming | Dynamic programming (DP) is an optimisation over plain recursion. When a recursive so
+ 38 Algorithm MatrixChainOrder(p, n) | for i = 1 to n do m[i,i] = 0 | for L = 2 to n do // L = length of the chain
+ 39 m 1 2 3 4 5 s 2 3 4 5 | 1 0 120 264 1080 1344 1 1 2 2 2 | 2 0 360 1320 1350 2 2 2 2
+ 40 D3 1 2 3 4 D4 1 2 3 4 | 1 0 1 −4 3 1 0 1 −4 3 | 2 6 0 2 2 2 6 0 2 2
+ 41 Shortest path distances (D5): rows are the source vertex, columns the destination. | D5 1 2 3 4 5 | 1 0 3 5 3 
+ 42 • Diagonal test: queens at (i, j) and (k, l) are on the same diagonal if i − j = k − l (positive diagonal) or 
+ 43 Fig 7: State space tree of 4-queens with the bounding function: only safe placements are generated; × = dead e
+ 44 8. How is the 4-queens problem solved by backtracking? Draw the state space tree. (6.2) | Part B (4 + 5, 3 + 6
+ 45 Module 4 | 1. Branch and Bound | Branch and bound (B&B) is a method for optimisation problems (find the minimu
+ 46 The method: reduced cost matrix as the bound | 1. Reduce the matrix: row reduction (subtract the smallest entr
+ 47 M1 a b c d M2 a b c d M3 a b c d | a ∞ 0 3 5 a ∞ ∞ ∞ ∞ a ∞ ∞ ∞ ∞ | b 0 ∞ 6 1 b ∞ ∞ 5 0 b 0 ∞ ∞ 1
+ 48 Other NP problems: CIRCUIT-SAT, 3-CNF-SAT, vertex cover, independent set, travelling salesman (decision | vers
+ 49 Fig 3: Chain of reductions used in the proofs (arrow A → B means A ≤p B) | 3. NP-Completeness Proofs | 3.1 CLI
+ 50 Fig 4: Graph built from φ: one triple per clause, an edge joins consistent literals of different clauses (only
+ 51 • TSP is NP-hard: reduce HAM-CYCLE. For G = (V, E) build the complete graph G′ on V with cost c(i, j) = 0 if (
+ 52 Fig 6: Bins used by four of the algorithms (each box is a bin of capacity 10) | • Next Fit never goes back to 
+ 53 i | • Las Vegas: succeeds with probability 1; the expected number of picks is Σ i/2 = 2, so the expected time 
+ 54 2. Differentiate Las Vegas and Monte Carlo algorithms with an example. (Section 5) | 3. What is a polynomial-t
+ 55 CLICK HERE TO VISIT OUR WEBSITE | CLICK THE LOGO TO JOIN IN OUR SOCIAL MEDIAS FOR UPDATES | CLICK HERE TO CHEC
+ 56 
+===== M2 DAA PCCST502 KTUNOTES.LIVE .pdf
+  1 CLICK TO JOIN | SOCIAL MEDIAS | Whatsapp
+  2 MODULE 2 |  Graphs | o Graph is a data structure that consists of following two components:
+  3 o Graph Traversal Algorithms: |  Graph traversal algorithms visit the vertices of a graph, according to some 
+  4  Depth First Search(DFS) | Algorithm DFS(G, u) | 1. Mark vertex u as visited
+  5  Applications of DFS |  Finding connected components in a graph |  Topological sorting in a DAG
+  6 Module II CST 306 - Algorithm Analysis and Design(S6 CSE) | 9. Perform DFS traversal on the bellow graph start
+  7  Connected Components: | o Connected component of a graph G is a connected subgraph of G of maximum size | o 
+  8 o Applications |  In social networks, a group of people are generally strongly connected (For example, | stud
+  9  Topological Sorting | o Topological sorting for Directed Acyclic Graph (DAG) is a linear ordering of vertice
+ 10 o University Questions | 1. What is meant by topological sorting? Write the algorithm to do topological sortin
+ 11  Disjoint Sets | o Two or more sets with nothing in common are called disjoint sets. | o Example: S1 = {1, 2,
+ 12 Find(3) will return 1, which is the root of the tree that 3 belongs | Find(6) will return 6, which is the root
+ 13  Since each element visited on the way to a root is part of the same set, all of these visited | elements can
+ 14 We can Union these two sets in the above two ways. |  Example: | o Applications of disjoint sets
+ 15  Divide & Conquer and Greedy Strategy | o The Control Abstraction of Divide and Conquer | o 2-way Merge sort
+ 16  Otherwise, divide the problem into smaller instances P1, P2, . . . . Pk |  Apply DAndC() to each of these s
+ 17 for k=x to mid do | { | b[i] = a[k];
+ 18 = 22T(n/22) + 2 c n | = 23T(n/23) + 3 c n | . . . . . . . . . . . . . . = 2kT(n/2k) + k c n [Assume that 2k =n
+ 19 a, b, c and d are sub-matrices of A, of size n/2 x n/2 | e, f, g and h are sub-matrices of B, of size n/2 x n/
+ 20 CLICK HERE TO VISIT OUR WEBSITE | CLICK THE LOGO TO JOIN IN OUR SOCIAL MEDIAS FOR UPDATES | CLICK HERE TO CHEC
+ 21 
+===== M3 DAA PCCST502 KTUNOTES.LIVE.pdf
+  1 CLICK TO JOIN | SOCIAL MEDIAS | Whatsapp
+  2 
+  3 
+  4 
+  5 
+  6 
+  7 
+  8 
+  9 
+ 10 
+ 11 
+ 12 
+ 13 
+ 14 
+ 15 
+ 16 
+ 17 
+ 18 
+ 19 
+ 20 
+ 21 
+ 22 
+ 23 
+ 24 
+ 25 
+ 26 
+ 27 
+ 28 
+ 29 
+ 30 
+ 31 
+ 32 
+ 33 
+ 34 
+ 35 
+ 36 
+ 37 
+ 38 
+ 39 
+ 40 
+ 41 
+ 42 
+ 43 
+ 44 
+ 45 
+ 46 
+ 47 
+ 48 
+ 49 
+ 50 
+ 51 
+ 52 
+ 53 
+ 54 
+ 55 
+ 56 
+ 57 
+ 58 
+ 59 
+ 60 CLICK HERE TO VISIT OUR WEBSITE | CLICK THE LOGO TO JOIN IN OUR SOCIAL MEDIAS FOR UPDATES | CLICK HERE TO CHEC
+ 61 
+===== PCCST502 DAA M4-KTUNOTES.LIVE.pdf
+  1 CLICK TO JOIN | SOCIAL MEDIAS | Whatsapp
+  2 PCCST502 | Design and Analysis of Algorithms | Module 4 Notes
+  3 FIFO and LIFO ignore cost, so they may expand many useless nodes. | LC search is guided by the cost estimate a
+  4 Initial cost matrix: | From \ To 1 2 3 4 5 | 1 ∞ 20 30 10 11
+  5 State space tree for the 5-city example | 3.4 Algorithm | Algorithm TSP_BB(C, n)
+  6 These are regarded as efficiently solvable. | Intractable problem: no polynomial-time algorithm is known; ever
+  7 Algorithm NSearch(A, n, x) | // Find j such that A[j] = x; O(1) time on a nondeterministic machine. | j := Cho
+  8 3-SAT: CNF formula in which every clause has exactly 3 literals. Example: (x₁ ∨ ¬x₂ ∨ x₃) ∧ (¬x₁ ∨ x₂ ∨ x₄). |
+  9 literals are complements, so setting all chosen literals true is consistent; give the remaining variables any 
+ 10 Algorithm FirstFit(s[1..n]) | m := 0; // bins in use | for i := 1 to n do
+ 11 Algorithm RQuickSort(A, p, r) | if p < r then | q := RPartition(A, p, r);
+ 12 Topic Key fact | Branch and Bound Exact search for optimisation; prune a node when its bound is not | better t
+ 13 CLICK HERE TO VISIT OUR WEBSITE | CLICK THE LOGO TO JOIN IN OUR SOCIAL MEDIAS FOR UPDATES | CLICK HERE TO CHEC
+ 14 
+===== M4 DAA PCCST502 KTUNOTES.LIVE.pdf
+  1 CLICK TO JOIN | SOCIAL MEDIAS | Whatsapp
+  2 
+  3 
+  4 
+  5 
+  6 
+  7 
+  8 
+  9 
+ 10 
+ 11 
+ 12 
+ 13 
+ 14 
+ 15 
+ 16 
+ 17 
+ 18 
+ 19 
+ 20 
+ 21 
+ 22 
+ 23 CLICK HERE TO VISIT OUR WEBSITE | CLICK THE LOGO TO JOIN IN OUR SOCIAL MEDIAS FOR UPDATES | CLICK HERE TO CHEC
+ 24 

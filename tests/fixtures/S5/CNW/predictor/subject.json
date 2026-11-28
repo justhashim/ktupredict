@@ -1,0 +1,41 @@
+{
+ "code": "PCCST501",
+ "name": "Computer Networks",
+ "short": "CNW",
+ "old_codes": [
+  "CST303"
+ ],
+ "modules": 4,
+ "pattern": {
+  "part_a": 8,
+  "part_a_marks": 3,
+  "part_b_marks": 9,
+  "subq": 26
+ },
+ "alpha_history": 0.25,
+ "course_boost": 3.0,
+ "_alpha_note": "0.25 chosen on the Nov 2026 holdout (notes-heavy blends scored best); one paper only, so treat as a rough setting",
+ "new_topic_questions": {
+  "P2P": "Differentiate client-server and peer-to-peer paradigms. Explain the BitTorrent case study.",
+  "SOCKETS": "Explain the socket interface and how a client finds the socket address of a server.",
+  "LINUX_ROUTE": "Explain the Linux kernel routing table. How is a new route added with the ip command?",
+  "PF_PACKET": "Explain datalink access in Linux using SOCK_PACKET and PF_PACKET sockets (and DLPI).",
+  "ASN1": "Correct the given ASN.1 declarations; define an ENUMERATED type, a subtype and a variable.",
+  "MODULATION": "Draw ASK, FSK and PSK waveforms for a bit stream and write the bandwidth of each.",
+  "MUX_SPREAD": "Explain FHSS and DSSS (or an FDM/TDM numerical with guard bands or slots).",
+  "NAT": "Explain how NAT translates private addresses, with its translation table.",
+  "FORWARDING": "Explain forwarding with longest-prefix match and address aggregation.",
+  "CONTROLLED_ACCESS": "Explain reservation, polling and token passing.",
+  "CHANNELIZATION": "Explain FDMA, TDMA and CDMA; show CDMA encoding with chip sequences.",
+  "VLAN": "What is a VLAN? Explain membership and configuration, with its advantages.",
+  "BLUETOOTH": "Explain the Bluetooth architecture (piconet, scatternet) and its layers.",
+  "WIMAX": "Explain the WiMAX (IEEE 802.16) architecture and services.",
+  "DATA_SIGNALS": "Explain the Nyquist and Shannon limits with an example; explain transmission impairments.",
+  "ANALOG_MOD": "Explain AM, FM and PM with their bandwidths.",
+  "PPP": "Explain PPP: frame format, transition phases and the PAP/CHAP authentication protocols.",
+  "BLOCK_CODING": "Differentiate 4B/5B and 8B/10B block coding with figures.",
+  "SCRAMBLING": "What is scrambling? Explain B8ZS and HDB3 with examples.",
+  "PCM": "Explain the steps of PCM encoding (sampling, quantisation, encoding)."
+ },
+ "semester": "S5"
+}
