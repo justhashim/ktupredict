@@ -52,6 +52,8 @@ test('predicted paper layout', () => {
 
 test('backup paper present with set 2 and absent without', () => {
   assert.ok(html.includes('id="backup"'));
+  assert.match(text, /other often-asked questions/);
+  assert.doesNotMatch(text, /most likely one of these/);
   const p = readPage('PCEOT501');
   assert.ok(!p.includes('id="backup"'));
   assert.ok(!p.includes('/pdf/PCEOT501-set2.pdf'));
