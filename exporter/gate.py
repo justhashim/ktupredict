@@ -47,6 +47,10 @@ def blocking_warnings(ci: CourseInput) -> list[str]:
     return seen
 
 
+def _num(x) -> bool:
+    return isinstance(x, (int, float)) and not isinstance(x, bool) and x == x
+
+
 def gate(ci: CourseInput, h: Headline | None) -> GateResult:
     reasons: list[str] = []
     n = usable_papers(ci)
@@ -57,11 +61,14 @@ def gate(ci: CourseInput, h: Headline | None) -> GateResult:
     elif h.gain_pp < MIN_GAIN_PP:
         reasons.append(f"ranking beats random by {round(h.gain_pp)} points (needs 10)")
     at40 = (ci.results.get("backtest") or {}).get("40%")
-    if isinstance(at40, dict) and isinstance(at40.get("worst"), (int, float)) and isinstance(at40.get("random"), (int, float)):
-        if at40["worst"] < at40["random"]:
-            reasons.append("backtest worst case below random at 40%")
+    if not (isinstance(at40, dict) and _num(at40.get("worst")) and _num(at40.get("random"))):
+        reasons.append("backtest at 40% missing")
+    elif at40["worst"] < at40["random"]:
+        reasons.append("backtest worst case below random at 40%")
     fs = flagged_share(ci)
-    if fs > MAX_FLAGGED:
+    if not ci.results.get("questions"):
+        reasons.append("no questions to check for garbling")
+    elif fs > MAX_FLAGGED:
         reasons.append(f"{round(fs * 100)}% of questions flagged as garbled (max 20%)")
     for w in blocking_warnings(ci):
         reasons.append(f"blocking warning: {w}")

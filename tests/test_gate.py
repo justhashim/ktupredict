@@ -48,6 +48,27 @@ class GateTests(unittest.TestCase):
         r = gate(dataclasses.replace(ci, results=res), headline(ci))
         self.assertIn("backtest worst case below random at 40%", r.reasons)
 
+    def test_missing_backtest_fails_closed(self):
+        ci = load_course(FIX / "S5/DAA/predictor")
+        h = headline(ci)
+        for mutate in (lambda r: r["backtest"].pop("40%"),
+                       lambda r: r["backtest"]["40%"].pop("worst"),
+                       lambda r: r["backtest"]["40%"].pop("random"),
+                       lambda r: r["backtest"]["40%"].update(worst="n/a"),
+                       lambda r: r.pop("backtest")):
+            res = copy.deepcopy(ci.results)
+            mutate(res)
+            r = gate(dataclasses.replace(ci, results=res), h)
+            self.assertIn("backtest at 40% missing", r.reasons)
+            self.assertFalse(r.passed)
+
+    def test_no_questions_fails_closed(self):
+        ci = load_course(FIX / "S5/DAA/predictor")
+        res = copy.deepcopy(ci.results)
+        res["questions"] = []
+        r = gate(dataclasses.replace(ci, results=res), headline(ci))
+        self.assertIn("no questions to check for garbling", r.reasons)
+
     def test_blocking_warning_from_forecast_md(self):
         ci = load_course(FIX / "S5/DAA/predictor")
         md = ci.forecast_md + "\n> PCCST999 looks like a different course from PCCST502: skipped.\n"
