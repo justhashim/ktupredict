@@ -1,0 +1,38 @@
+[
+ {
+  "code": "PCCST501",
+  "name": "Computer Networks",
+  "branches": [
+   "Computer Science and Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2024"
+ },
+ {
+  "code": "PCCST502",
+  "name": "Design and Analysis of Algorithms",
+  "branches": [
+   "Computer Science and Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2024"
+ },
+ {
+  "code": "PECST522",
+  "name": "Artificial Intelligence",
+  "branches": [
+   "Computer Science and Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2024"
+ },
+ {
+  "code": "GAMAT301",
+  "name": "Mathematics for Computer and Information Science - 3",
+  "branches": [
+   "Computer Science and Engineering"
+  ],
+  "semester": "S3",
+  "scheme": "2024"
+ }
+]

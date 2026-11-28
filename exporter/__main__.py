@@ -1,0 +1,33 @@
+"""CLI: python3 -m exporter export|catalogue"""
+from __future__ import annotations
+
+import argparse
+import sys
+from pathlib import Path
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(prog="exporter")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    ex = sub.add_parser("export", help="gate every predictor folder and write courses/*.json")
+    ex.add_argument("--study", required=True, type=Path)
+    ex.add_argument("--out", type=Path, default=Path("courses"))
+    ex.add_argument("--catalogue", type=Path, default=Path("data/catalogue.json"))
+    ex.add_argument("--preview", action="store_true", help="also write failing courses, to courses-preview/")
+    cat = sub.add_parser("catalogue", help="snapshot the ktunotes course list for the core branches")
+    cat.add_argument("--skill", type=Path, default=Path.home() / ".claude/skills/ktu-exam-predictor")
+    cat.add_argument("--out", type=Path, default=Path("data/catalogue.json"))
+    args = ap.parse_args(argv)
+    if args.cmd == "export":
+        from .export import report, run_export
+
+        results = run_export(args.study, args.out, args.catalogue, args.preview)
+        print("\n".join(report(results)))
+        return 0
+    from .catalogue import run_catalogue
+
+    return run_catalogue(args.skill, args.out)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

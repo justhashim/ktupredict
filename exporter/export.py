@@ -1,0 +1,57 @@
+"""Walk the study folder, write courses/<CODE>.json for passing courses, print a report."""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+from .course import build_course
+from .gate import GateResult
+from .load import LoadError, load_course
+
+
+def _catalogue(path: Path) -> dict[str, dict]:
+    if not Path(path).is_file():
+        return {}
+    return {e["code"]: e for e in json.loads(Path(path).read_text(encoding="utf-8"))}
+
+
+def find_folders(study: Path) -> list[Path]:
+    return sorted(p for p in Path(study).glob("*/*/predictor") if p.is_dir())
+
+
+def run_export(study: Path, out: Path, catalogue: Path, preview: bool) -> list[tuple[str, GateResult]]:
+    out = Path(out)
+    cat = _catalogue(catalogue)
+    dest = out.parent / "courses-preview" if preview else out
+    dest.mkdir(parents=True, exist_ok=True)
+    for old in dest.glob("*.json"):
+        old.unlink()
+    built: dict[str, tuple[dict, GateResult, Path]] = {}
+    results: list[tuple[str, GateResult]] = []
+    for folder in find_folders(study):
+        try:
+            ci = load_course(folder)
+            course, result = build_course(ci, cat.get(ci.code))
+        except LoadError as e:
+            results.append((folder.parent.name, GateResult(False, [f"missing files: {', '.join(e.missing)}"])))
+            continue
+        except (KeyError, ValueError, TypeError) as e:
+            results.append((folder.parent.name, GateResult(False, [f"unreadable predictor output: {type(e).__name__}: {e}"])))
+            continue
+        code = ci.code
+        if code in built:
+            prior = built[code][1]
+            if prior.passed or not result.passed:
+                results.append((code, GateResult(False, [f"duplicate code (also in {built[code][2]})"])))
+                continue
+            results.remove(next(r for r in results if r[0] == code))
+        built[code] = (course, result, folder)
+        results.append((code, result))
+    for code, (course, result, _) in built.items():
+        if preview or result.passed:
+            (dest / f"{code}.json").write_text(json.dumps(course, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    return sorted(results, key=lambda r: r[0])
+
+
+def report(results: list[tuple[str, GateResult]]) -> list[str]:
+    return [f"LIVE {c}" if r.passed else f"SKIP {c}: {'; '.join(r.reasons)}" for c, r in results]
