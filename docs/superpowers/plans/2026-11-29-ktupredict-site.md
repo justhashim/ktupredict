@@ -624,3 +624,20 @@ test('footer on every page', () => { /* pdftotext per page (-f N -l N) contains 
 - [ ] **Step 3: Verify the deployment**: `curl -sI https://ktupredict.vercel.app/PCCST501/` returns 200; `/pdf/PCCST501-set1.pdf` returns 200 with `content-type: application/pdf`; `/sitemap-index.xml` lists course pages; a not-ready code page returns 200 and its request link opens the form with fields prefilled.
 
 - [ ] **Step 4: Commit** `git commit -am "docs: owner workflow"` and push.
+
+---
+
+## Amendments for ktu-exam-predictor v1.4.0 (added 2026-11-29, before execution)
+
+The skill changed after this plan was written. These amendments override the tasks above where they conflict.
+
+1. **Headline curve (Task 3).** `results.json` now has `rank_method` (e.g. `"marks"`), and each `holdout` entry's curves are named `<rank_method>`, `"history only"`, `"notes only"`, `"random"`. Use the curve named `results["rank_method"]`; fall back to the curve whose name starts with `"blend"` only when `rank_method` is absent (pre-1.4 output). `backtest` now scores the configured method, so the backtest fallback is unchanged.
+2. **Fixtures were regenerated with v1.4.0** (`ktu.py predict` re-run on the five study folders on 2026-11-29; v1.3 outputs kept as `results.json.bak-v13`). Run `scripts/copy_fixtures.sh` after this date. Expected gate outcomes with these fixtures (replace the numbers pinned in Tasks 3, 4 and 6; recompute exact values from the fixtures and pin them):
+   - `S5/DAA/predictor` (PCCST502): **passes**. Holdout "Model paper", headline share 50%, gain about +14.1, 8 usable papers, 0 flagged.
+   - `S5/PCEOT501/predictor` (PCEOT501): **passes**. Holdout "Nov 2026", share 60%, gain about +13.1, worst 0.58 ≥ random 0.54 at 40%.
+   - `S5/CNW/predictor` (PCCST501): **fails**: gain about +6.2 at its headline share (60%), below 10.
+   - `S5/AI/predictor` (PECST522): **fails**: 89% of question families flagged.
+   - `S3/GAMAT301/predictor` (GAMAT301): **fails**: 1 usable paper, no headline (backtest shares missing), blocking warning "Only 2 past papers with questions".
+   So Task 6's real export writes `courses/PCCST502.json` and `courses/PCEOT501.json`, and `test_export_writes_only_passing` expects exactly those two files. Task 8's `site-fixtures/courses/` uses a copy of `PCCST502.json` (not PCCST501), and Task 9/10/12 tests that name `PCCST501` use `PCCST502` instead.
+3. **Branch-less live courses.** PCEOT501 (Electrical and Computer Engineering) is not in the core-branch catalogue. A live course with no catalogue entry still gets its page and appears in search, with `branches: []`; it is simply absent from branch browsing. Test this in Task 10.
+4. **`p` is not a probability under `marks`.** The site never shows `p`. Nothing else changes.
