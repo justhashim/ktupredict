@@ -3,16 +3,17 @@
 .board { list-style: none; margin: 0; padding: 0; display: grid; border-top: 1px solid var(--line); }
 .topic { display: grid; grid-template-columns: 48px minmax(0, 1fr); align-items: start; padding: 16px 0; border-bottom: 1px solid var(--line); scroll-margin-top: 16px; }
 .topic[hidden] { display: none; }
-.topic .rank { font: 700 1.25rem/1.25 var(--font); font-variation-settings: "wdth" 82; color: var(--blue); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.topic .rank { font: 650 1.25rem/1.25 var(--font); font-variation-settings: "wdth" 82; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .topic .body { display: grid; gap: 6px; min-width: 0; align-content: start; }
 .topic .tname { margin: 0; font: 650 1.0625rem/1.35 var(--font); color: var(--fg); }
 .topic .tn { text-wrap: balance; }
 .topic .meta { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; font-size: var(--fs-xs); line-height: 1.4; color: var(--muted); max-width: none; }
 .topic .meta a { color: var(--blue); text-decoration: none; }
 .topic .meta a:hover { text-decoration: underline; }
-.topic .meta .mod { font-weight: 700; color: var(--cat); background: var(--cat-bg); padding: 2px 8px; border-radius: var(--r-pill); }
+.topic .meta .mod { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; color: var(--fg); }
+.topic .meta .mod::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--cat); }
 .topic .meta .tier { font-weight: 600; color: var(--fg); }
-.topic .meta .tier.must { color: var(--accent-fg); background: var(--blue); border-radius: var(--r-pill); padding: 2px 8px; font-weight: 700; }
+.topic .meta .tier.must { color: var(--fg); border: 1px solid var(--line); background: var(--surface); border-radius: var(--r-pill); padding: 1px 8px; font-weight: 650; }
 .topic .meta .tier.quick { font-weight: 500; color: var(--muted); }
 .js .topic .meta .tier.must { opacity: 0; }
 .js .topic .meta .tier.must.in { animation: land var(--t-slow) var(--ease) forwards; animation-delay: calc(var(--i, 0) * 60ms); }
@@ -27,7 +28,7 @@
 .topic.after .tname { font-weight: 550; }
 
 /* the cut line: where the headline's topics end */
-.cut { list-style: none; margin: 0; padding: 12px 0 12px 48px; border-bottom: 2px solid var(--blue); font-size: var(--fs-xs); font-weight: 700; color: var(--blue); background: var(--blue-50); }
+.cut { list-style: none; margin: 0; padding: 12px 0 12px 48px; border-bottom: 1px solid var(--fg); font-size: var(--fs-xs); font-weight: 650; color: var(--fg); letter-spacing: 0.01em; }
 .cut[hidden] { display: none; }
 
 /* expand a row to see every past question on the topic */
