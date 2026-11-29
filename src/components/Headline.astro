@@ -23,18 +23,18 @@ const isModel = !!ho && /model/i.test(ho.paper ?? '');
   )}
 </div>
 <style>
-  .headline { display: grid; gap: var(--s4); }
+  .headline { display: grid; gap: var(--s3); }
   .headline p { margin: 0; }
   .main { display: grid; gap: var(--s1); max-width: none; }
   .main span { display: block; }
-  .l1 { font: 500 var(--fs-md)/1.3 var(--body); color: var(--muted); }
-  .l2 { font: 700 var(--fs-3xl)/1.02 var(--display); letter-spacing: -0.02em; }
+  .l1 { font: 500 var(--fs-base)/1.3 var(--body); color: var(--muted); }
+  .l2 { font: 700 var(--fs-2xl)/1.05 var(--display); letter-spacing: -0.02em; }
   .l2 .key { font-weight: 700; white-space: nowrap; color: var(--fg); text-decoration: underline 3px var(--blue); text-underline-offset: 0.12em; padding-bottom: 0.04em; }
-  .l2 .on { display: inline-block; margin-left: 0.3em; white-space: nowrap; font: 600 var(--fs-lg)/1.2 var(--display); letter-spacing: -0.015em; color: var(--muted); }
-  @media (min-width: 1024px) { .l2 { font-size: var(--fs-4xl); } }
+  .l2 .on { display: inline-block; margin-left: 0.3em; white-space: nowrap; font: 600 var(--fs-md)/1.2 var(--display); letter-spacing: -0.015em; color: var(--muted); }
+  @media (min-width: 1024px) { .l2 { font-size: var(--fs-3xl); } }
   .l3 { font: 500 var(--fs-base)/1.4 var(--body); color: var(--muted); }
   .holdout, .bar, .caveat { max-width: 68ch; }
-  .holdout { font-size: var(--fs-base); color: var(--muted); }
+  .holdout { font-size: var(--fs-xs); color: var(--muted); }
   /* the two warnings: loud, never collapsed */
   .bar, .caveat { padding: var(--s4) var(--s5); border: 1px solid var(--warn-line); background: var(--warn-bg); color: var(--fg); font-size: var(--fs-base); border-radius: var(--r-sheet); position: relative; padding-left: calc(var(--s5) + 14px); }
   .bar::before, .caveat::before { content: ""; position: absolute; left: var(--s4); top: var(--s4); bottom: var(--s4); width: 4px; border-radius: 4px; background: var(--warn); }

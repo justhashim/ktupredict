@@ -5,12 +5,16 @@ export interface NotesRef { module: number; pages: string; url: string | null; f
 export interface Topic {
   rank: number; name: string; module: number; tier: 'must' | 'high' | 'quick';
   asked: number; papers: number; notes: NotesRef[];
-  /** archive courses only: did this topic come in the real paper, and for how many marks */
-  came?: boolean; marks?: number;
+  /** marks the topic carried in past papers (first-exam courses: the model paper); on archive courses, marks in the real paper */
+  marks?: number;
+  /** archive courses only: did this topic come in the real paper */
+  came?: boolean;
   /** every past question tagged to this topic, newest first */
   past?: { session: string; marks: number; text: string }[];
   /** tagged past questions, readable or not; present only when more than `past` shows */
   past_total?: number;
+  /** untrusted short-note points, shown as escaped text (1 to 8 strings) */
+  short?: string[];
 }
 export interface PaperQuestion {
   n: string; text: string; marks: number; topic_rank: number | null; seen: string[];
@@ -39,6 +43,8 @@ export interface HoldoutLine {
  * outcomes at Apply or higher; covered of `of` topics have a question in Set 1 or Set 2. */
 export interface FirstExam {
   reason: string; old_code: string; overlap: number; old_apply: number; new_apply: number; covered: number; of: number;
+  /** covered/of count topic groups (families), not single topics */
+  groups?: boolean;
   /** model-paper questions Set 1 does not use */
   model_left_out: number;
 }

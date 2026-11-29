@@ -42,7 +42,8 @@
       "tier": "must",
       "asked": 6,
       "papers": 8,
-      "notes": []
+      "notes": [],
+      "marks": 20
     },
     {
       "rank": 2,
@@ -51,7 +52,8 @@
       "tier": "must",
       "asked": 4,
       "papers": 8,
-      "notes": []
+      "notes": [],
+      "marks": 16
     },
     {
       "rank": 3,
@@ -60,7 +62,8 @@
       "tier": "must",
       "asked": 5,
       "papers": 8,
-      "notes": []
+      "notes": [],
+      "marks": 21
     },
     {
       "rank": 4,
@@ -69,7 +72,8 @@
       "tier": "must",
       "asked": 1,
       "papers": 8,
-      "notes": []
+      "notes": [],
+      "marks": 3
     },
     {
       "rank": 5,
@@ -78,7 +82,8 @@
       "tier": "must",
       "asked": 5,
       "papers": 8,
-      "notes": []
+      "notes": [],
+      "marks": 17
     },
     {
       "rank": 6,
@@ -87,7 +92,8 @@
       "tier": "must",
       "asked": 7,
       "papers": 8,
-      "notes": []
+      "notes": [],
+      "marks": 25
     },
     {
       "rank": 7,
@@ -96,7 +102,8 @@
       "tier": "must",
       "asked": 3,
       "papers": 8,
-      "notes": []
+      "notes": [],
+      "marks": 15
     },
     {
       "rank": 8,
@@ -105,7 +112,8 @@
       "tier": "must",
       "asked": 1,
       "papers": 8,
-      "notes": []
+      "notes": [],
+      "marks": 3
     },
     {
       "rank": 9,
@@ -114,7 +122,8 @@
       "tier": "must",
       "asked": 6,
       "papers": 8,
-      "notes": []
+      "notes": [],
+      "marks": 20
     },
     {
       "rank": 10,
@@ -123,7 +132,8 @@
       "tier": "must",
       "asked": 4,
       "papers": 8,
-      "notes": []
+      "notes": [],
+      "marks": 16
     },
     {
       "rank": 11,
@@ -132,7 +142,8 @@
       "tier": "must",
       "asked": 4,
       "papers": 8,
-      "notes": []
+      "notes": [],
+      "marks": 18
     },
     {
       "rank": 12,
@@ -141,7 +152,8 @@
       "tier": "must",
       "asked": 1,
       "papers": 8,
-      "notes": []
+      "notes": [],
+      "marks": 3
     },
     {
       "rank": 13,
@@ -150,7 +162,8 @@
       "tier": "must",
       "asked": 5,
       "papers": 8,
-      "notes": []
+      "notes": [],
+      "marks": 17
     },
     {
       "rank": 14,
@@ -159,7 +172,8 @@
       "tier": "must",
       "asked": 5,
       "papers": 8,
-      "notes": []
+      "notes": [],
+      "marks": 19
     },
     {
       "rank": 15,
@@ -168,7 +182,8 @@
       "tier": "must",
       "asked": 2,
       "papers": 8,
-      "notes": []
+      "notes": [],
+      "marks": 12
     },
     {
       "rank": 16,
@@ -177,7 +192,8 @@
       "tier": "must",
       "asked": 1,
       "papers": 8,
-      "notes": []
+      "notes": [],
+      "marks": 3
     },
     {
       "rank": 17,
@@ -186,7 +202,8 @@
       "tier": "must",
       "asked": 4,
       "papers": 8,
-      "notes": []
+      "notes": [],
+      "marks": 14
     },
     {
       "rank": 18,
@@ -195,7 +212,8 @@
       "tier": "must",
       "asked": 4,
       "papers": 8,
-      "notes": []
+      "notes": [],
+      "marks": 16
     },
     {
       "rank": 19,
@@ -204,7 +222,8 @@
       "tier": "must",
       "asked": 2,
       "papers": 8,
-      "notes": []
+      "notes": [],
+      "marks": 12
     },
     {
       "rank": 20,
@@ -213,7 +232,8 @@
       "tier": "must",
       "asked": 1,
       "papers": 8,
-      "notes": []
+      "notes": [],
+      "marks": 3
     },
     {
       "rank": 21,
@@ -222,7 +242,8 @@
       "tier": "must",
       "asked": 5,
       "papers": 8,
-      "notes": []
+      "notes": [],
+      "marks": 17
     },
     {
       "rank": 22,
@@ -231,7 +252,8 @@
       "tier": "must",
       "asked": 3,
       "papers": 8,
-      "notes": []
+      "notes": [],
+      "marks": 13
     },
     {
       "rank": 23,
@@ -240,7 +262,8 @@
       "tier": "must",
       "asked": 1,
       "papers": 8,
-      "notes": []
+      "notes": [],
+      "marks": 9
     },
     {
       "rank": 24,
@@ -249,7 +272,8 @@
       "tier": "must",
       "asked": 4,
       "papers": 8,
-      "notes": []
+      "notes": [],
+      "marks": 12
     },
     {
       "rank": 25,
@@ -258,7 +282,8 @@
       "tier": "must",
       "asked": 4,
       "papers": 8,
-      "notes": []
+      "notes": [],
+      "marks": 14
     },
     {
       "rank": 26,
@@ -267,7 +292,8 @@
       "tier": "must",
       "asked": 1,
       "papers": 8,
-      "notes": []
+      "notes": [],
+      "marks": 7
     },
     {
       "rank": 27,
@@ -276,7 +302,8 @@
       "tier": "must",
       "asked": 4,
       "papers": 8,
-      "notes": []
+      "notes": [],
+      "marks": 18
     },
     {
       "rank": 28,
@@ -285,7 +312,8 @@
       "tier": "must",
       "asked": 3,
       "papers": 8,
-      "notes": []
+      "notes": [],
+      "marks": 9
     },
     {
       "rank": 29,
@@ -294,7 +322,8 @@
       "tier": "must",
       "asked": 2,
       "papers": 8,
-      "notes": []
+      "notes": [],
+      "marks": 8
     },
     {
       "rank": 30,
@@ -303,7 +332,8 @@
       "tier": "must",
       "asked": 5,
       "papers": 8,
-      "notes": []
+      "notes": [],
+      "marks": 19
     },
     {
       "rank": 31,
@@ -312,7 +342,8 @@
       "tier": "must",
       "asked": 3,
       "papers": 8,
-      "notes": []
+      "notes": [],
+      "marks": 15
     },
     {
       "rank": 32,
@@ -321,7 +352,8 @@
       "tier": "high",
       "asked": 1,
       "papers": 8,
-      "notes": []
+      "notes": [],
+      "marks": 3
     },
     {
       "rank": 33,
@@ -330,7 +362,8 @@
       "tier": "high",
       "asked": 3,
       "papers": 8,
-      "notes": []
+      "notes": [],
+      "marks": 11
     },
     {
       "rank": 34,
@@ -339,7 +372,8 @@
       "tier": "high",
       "asked": 3,
       "papers": 8,
-      "notes": []
+      "notes": [],
+      "marks": 13
     },
     {
       "rank": 35,
@@ -348,7 +382,8 @@
       "tier": "high",
       "asked": 1,
       "papers": 8,
-      "notes": []
+      "notes": [],
+      "marks": 9
     },
     {
       "rank": 36,
@@ -357,7 +392,8 @@
       "tier": "high",
       "asked": 3,
       "papers": 8,
-      "notes": []
+      "notes": [],
+      "marks": 9
     },
     {
       "rank": 37,
@@ -366,7 +402,8 @@
       "tier": "high",
       "asked": 2,
       "papers": 8,
-      "notes": []
+      "notes": [],
+      "marks": 8
     },
     {
       "rank": 38,
@@ -375,7 +412,8 @@
       "tier": "high",
       "asked": 1,
       "papers": 8,
-      "notes": []
+      "notes": [],
+      "marks": 7
     },
     {
       "rank": 39,
@@ -384,7 +422,8 @@
       "tier": "high",
       "asked": 4,
       "papers": 8,
-      "notes": []
+      "notes": [],
+      "marks": 18
     },
     {
       "rank": 40,
@@ -393,7 +432,8 @@
       "tier": "high",
       "asked": 1,
       "papers": 8,
-      "notes": []
+      "notes": [],
+      "marks": 3
     },
     {
       "rank": 41,
@@ -402,7 +442,8 @@
       "tier": "high",
       "asked": 1,
       "papers": 8,
-      "notes": []
+      "notes": [],
+      "marks": 5
     },
     {
       "rank": 42,
@@ -411,7 +452,8 @@
       "tier": "high",
       "asked": 4,
       "papers": 8,
-      "notes": []
+      "notes": [],
+      "marks": 16
     },
     {
       "rank": 43,
@@ -420,7 +462,8 @@
       "tier": "high",
       "asked": 1,
       "papers": 8,
-      "notes": []
+      "notes": [],
+      "marks": 9
     },
     {
       "rank": 44,
@@ -429,7 +472,8 @@
       "tier": "high",
       "asked": 1,
       "papers": 8,
-      "notes": []
+      "notes": [],
+      "marks": 3
     },
     {
       "rank": 45,
@@ -438,7 +482,8 @@
       "tier": "high",
       "asked": 2,
       "papers": 8,
-      "notes": []
+      "notes": [],
+      "marks": 8
     },
     {
       "rank": 46,
@@ -447,7 +492,8 @@
       "tier": "high",
       "asked": 1,
       "papers": 8,
-      "notes": []
+      "notes": [],
+      "marks": 7
     },
     {
       "rank": 47,
@@ -456,7 +502,8 @@
       "tier": "high",
       "asked": 1,
       "papers": 8,
-      "notes": []
+      "notes": [],
+      "marks": 9
     },
     {
       "rank": 48,
@@ -465,7 +512,8 @@
       "tier": "high",
       "asked": 3,
       "papers": 8,
-      "notes": []
+      "notes": [],
+      "marks": 9
     },
     {
       "rank": 49,
@@ -474,7 +522,8 @@
       "tier": "high",
       "asked": 2,
       "papers": 8,
-      "notes": []
+      "notes": [],
+      "marks": 8
     },
     {
       "rank": 50,
@@ -483,7 +532,8 @@
       "tier": "high",
       "asked": 1,
       "papers": 8,
-      "notes": []
+      "notes": [],
+      "marks": 7
     },
     {
       "rank": 51,
@@ -492,7 +542,8 @@
       "tier": "high",
       "asked": 3,
       "papers": 8,
-      "notes": []
+      "notes": [],
+      "marks": 15
     },
     {
       "rank": 52,
@@ -501,7 +552,8 @@
       "tier": "high",
       "asked": 1,
       "papers": 8,
-      "notes": []
+      "notes": [],
+      "marks": 3
     },
     {
       "rank": 53,
@@ -510,7 +562,8 @@
       "tier": "high",
       "asked": 1,
       "papers": 8,
-      "notes": []
+      "notes": [],
+      "marks": 5
     },
     {
       "rank": 54,
@@ -519,7 +572,8 @@
       "tier": "high",
       "asked": 3,
       "papers": 8,
-      "notes": []
+      "notes": [],
+      "marks": 13
     },
     {
       "rank": 55,
@@ -528,7 +582,8 @@
       "tier": "high",
       "asked": 1,
       "papers": 8,
-      "notes": []
+      "notes": [],
+      "marks": 9
     },
     {
       "rank": 56,
@@ -537,7 +592,8 @@
       "tier": "high",
       "asked": 1,
       "papers": 8,
-      "notes": []
+      "notes": [],
+      "marks": 3
     },
     {
       "rank": 57,
@@ -546,7 +602,8 @@
       "tier": "high",
       "asked": 3,
       "papers": 8,
-      "notes": []
+      "notes": [],
+      "marks": 11
     },
     {
       "rank": 58,
@@ -555,7 +612,8 @@
       "tier": "high",
       "asked": 1,
       "papers": 8,
-      "notes": []
+      "notes": [],
+      "marks": 7
     },
     {
       "rank": 59,
@@ -564,7 +622,8 @@
       "tier": "high",
       "asked": 3,
       "papers": 8,
-      "notes": []
+      "notes": [],
+      "marks": 15
     },
     {
       "rank": 60,
@@ -573,7 +632,8 @@
       "tier": "high",
       "asked": 1,
       "papers": 8,
-      "notes": []
+      "notes": [],
+      "marks": 3
     },
     {
       "rank": 61,
@@ -582,7 +642,8 @@
       "tier": "high",
       "asked": 4,
       "papers": 8,
-      "notes": []
+      "notes": [],
+      "marks": 14
     },
     {
       "rank": 62,
@@ -591,7 +652,8 @@
       "tier": "high",
       "asked": 1,
       "papers": 8,
-      "notes": []
+      "notes": [],
+      "marks": 7
     },
     {
       "rank": 63,
@@ -600,7 +662,8 @@
       "tier": "quick",
       "asked": 3,
       "papers": 8,
-      "notes": []
+      "notes": [],
+      "marks": 15
     },
     {
       "rank": 64,
@@ -609,7 +672,8 @@
       "tier": "quick",
       "asked": 1,
       "papers": 8,
-      "notes": []
+      "notes": [],
+      "marks": 3
     },
     {
       "rank": 65,
@@ -618,7 +682,8 @@
       "tier": "quick",
       "asked": 2,
       "papers": 8,
-      "notes": []
+      "notes": [],
+      "marks": 8
     },
     {
       "rank": 66,
@@ -627,7 +692,8 @@
       "tier": "quick",
       "asked": 2,
       "papers": 8,
-      "notes": []
+      "notes": [],
+      "marks": 10
     },
     {
       "rank": 67,
@@ -636,7 +702,8 @@
       "tier": "quick",
       "asked": 2,
       "papers": 8,
-      "notes": []
+      "notes": [],
+      "marks": 12
     },
     {
       "rank": 68,
@@ -645,7 +712,8 @@
       "tier": "quick",
       "asked": 2,
       "papers": 8,
-      "notes": []
+      "notes": [],
+      "marks": 6
     },
     {
       "rank": 69,
@@ -654,7 +722,8 @@
       "tier": "quick",
       "asked": 1,
       "papers": 8,
-      "notes": []
+      "notes": [],
+      "marks": 5
     },
     {
       "rank": 70,
@@ -663,7 +732,8 @@
       "tier": "quick",
       "asked": 1,
       "papers": 8,
-      "notes": []
+      "notes": [],
+      "marks": 7
     },
     {
       "rank": 71,
@@ -672,7 +742,8 @@
       "tier": "quick",
       "asked": 2,
       "papers": 8,
-      "notes": []
+      "notes": [],
+      "marks": 12
     },
     {
       "rank": 72,
@@ -681,7 +752,8 @@
       "tier": "quick",
       "asked": 1,
       "papers": 8,
-      "notes": []
+      "notes": [],
+      "marks": 3
     },
     {
       "rank": 73,
@@ -690,7 +762,8 @@
       "tier": "quick",
       "asked": 1,
       "papers": 8,
-      "notes": []
+      "notes": [],
+      "marks": 5
     },
     {
       "rank": 74,
@@ -699,7 +772,8 @@
       "tier": "quick",
       "asked": 2,
       "papers": 8,
-      "notes": []
+      "notes": [],
+      "marks": 10
     },
     {
       "rank": 75,
@@ -708,7 +782,8 @@
       "tier": "quick",
       "asked": 2,
       "papers": 8,
-      "notes": []
+      "notes": [],
+      "marks": 12
     },
     {
       "rank": 76,
@@ -717,7 +792,8 @@
       "tier": "quick",
       "asked": 2,
       "papers": 8,
-      "notes": []
+      "notes": [],
+      "marks": 6
     },
     {
       "rank": 77,
@@ -726,7 +802,8 @@
       "tier": "quick",
       "asked": 1,
       "papers": 8,
-      "notes": []
+      "notes": [],
+      "marks": 5
     },
     {
       "rank": 78,
@@ -735,7 +812,8 @@
       "tier": "quick",
       "asked": 1,
       "papers": 8,
-      "notes": []
+      "notes": [],
+      "marks": 7
     },
     {
       "rank": 79,
@@ -744,7 +822,8 @@
       "tier": "quick",
       "asked": 1,
       "papers": 8,
-      "notes": []
+      "notes": [],
+      "marks": 9
     },
     {
       "rank": 80,
@@ -753,7 +832,8 @@
       "tier": "quick",
       "asked": 1,
       "papers": 8,
-      "notes": []
+      "notes": [],
+      "marks": 3
     },
     {
       "rank": 81,
@@ -762,7 +842,8 @@
       "tier": "quick",
       "asked": 1,
       "papers": 8,
-      "notes": []
+      "notes": [],
+      "marks": 5
     },
     {
       "rank": 82,
@@ -771,7 +852,8 @@
       "tier": "quick",
       "asked": 1,
       "papers": 8,
-      "notes": []
+      "notes": [],
+      "marks": 7
     },
     {
       "rank": 83,
@@ -780,7 +862,8 @@
       "tier": "quick",
       "asked": 1,
       "papers": 8,
-      "notes": []
+      "notes": [],
+      "marks": 9
     },
     {
       "rank": 84,
@@ -789,7 +872,8 @@
       "tier": "quick",
       "asked": 1,
       "papers": 8,
-      "notes": []
+      "notes": [],
+      "marks": 3
     },
     {
       "rank": 85,
@@ -798,7 +882,8 @@
       "tier": "quick",
       "asked": 1,
       "papers": 8,
-      "notes": []
+      "notes": [],
+      "marks": 5
     },
     {
       "rank": 86,
@@ -807,7 +892,8 @@
       "tier": "quick",
       "asked": 1,
       "papers": 8,
-      "notes": []
+      "notes": [],
+      "marks": 7
     },
     {
       "rank": 87,
@@ -816,7 +902,8 @@
       "tier": "quick",
       "asked": 1,
       "papers": 8,
-      "notes": []
+      "notes": [],
+      "marks": 9
     },
     {
       "rank": 88,
@@ -825,7 +912,8 @@
       "tier": "quick",
       "asked": 1,
       "papers": 8,
-      "notes": []
+      "notes": [],
+      "marks": 3
     },
     {
       "rank": 89,
@@ -834,7 +922,8 @@
       "tier": "quick",
       "asked": 1,
       "papers": 8,
-      "notes": []
+      "notes": [],
+      "marks": 5
     },
     {
       "rank": 90,
@@ -843,7 +932,8 @@
       "tier": "quick",
       "asked": 1,
       "papers": 8,
-      "notes": []
+      "notes": [],
+      "marks": 7
     },
     {
       "rank": 91,
@@ -852,7 +942,8 @@
       "tier": "quick",
       "asked": 1,
       "papers": 8,
-      "notes": []
+      "notes": [],
+      "marks": 9
     },
     {
       "rank": 92,
@@ -861,7 +952,8 @@
       "tier": "quick",
       "asked": 1,
       "papers": 8,
-      "notes": []
+      "notes": [],
+      "marks": 3
     }
   ],
   "predicted": {
