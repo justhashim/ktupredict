@@ -16,7 +16,7 @@ test('not-ready page', () => {
   assert.ok(textOf(main(html)).includes("We're not confident enough in this one yet"));
   const href = [...html.matchAll(/<a [^>]*href="([^"]+)"/g)].map((m) => unescape(m[1])).find((h) => h.startsWith('https://docs.google.com/forms'));
   assert.equal(href, requestUrl(entry));
-  assert.ok(!/noindex/.test(html));
+  assert.match(html, /<meta name="robots" content="noindex"/);
   assert.match(html, /<title>PCCST501 Computer Networks: important topics and predicted paper \| KTUPredict<\/title>/);
 });
 
@@ -141,8 +141,10 @@ test('about page', () => {
   assert.doesNotMatch(t, /worst test result|worst case/i);
 });
 
-test('404 has search and a way home', () => {
+test('404 has search and a way home, and is noindex; live and archive pages are not', () => {
   const html = fs.readFileSync(path.join(DIST, '404.html'), 'utf8');
+  assert.match(html, /<meta name="robots" content="noindex"/);
+  for (const code of ['PCCST502', 'ARC502']) assert.doesNotMatch(readPage(code), /noindex/);
   assert.ok(html.includes('id="search"'));
   assert.ok(html.includes('href="/"'));
 });
