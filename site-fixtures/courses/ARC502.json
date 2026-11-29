@@ -1558,7 +1558,7 @@
   },
   "would_fail": [
    "30% of questions flagged as garbled (max 20%)",
-   "Set 1 cannot be filled with clean text: Module 2: no clean past wording"
+   "its practice paper could not be filled with clean question wordings"
   ],
   "latest_paper": "Apr 2026",
   "exam_date": "2026-12-05"

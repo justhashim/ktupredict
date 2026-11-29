@@ -137,8 +137,7 @@ def build_course(ci: CourseInput, catalogue_entry: dict | None,
     set1, why = build_set1(ci, vocab)
     if set1 is None and archive is not None:
         # a past forecast whose old wordings are garbled keeps its topics and score; no paper is shown
-        extra = f" ({len(why) - 1} more)" if len(why) > 1 else ""
-        result.would_fail.append(f"Set 1 cannot be filled with clean text: {why[0]}{extra}")
+        result.would_fail.append("its practice paper could not be filled with clean question wordings")
     elif set1 is None:
         extra = f" ({len(why) - 1} more)" if len(why) > 1 else ""
         result.reasons.append(f"Set 1 cannot be filled with clean text: {why[0]}{extra}")

@@ -116,7 +116,7 @@ class ArchiveTests(unittest.TestCase):
         # rules 1, 4, 5 are run on the snapshot; blind_auto has no clean Set 1 (rule 5): recorded, still archive
         w = self.c["archive"]["would_fail"]
         self.assertEqual(self.c["status"], "archive")
-        self.assertTrue(any(x.startswith("Set 1 cannot be filled with clean text") for x in w), w)
+        self.assertTrue("its practice paper could not be filled with clean question wordings" in w, w)
         self.assertFalse(any("beats random" in x or "newest paper" in x for x in w), w)  # rules 2 and 3 do not apply
 
     def test_archive_that_passes_the_rules_records_nothing(self):
