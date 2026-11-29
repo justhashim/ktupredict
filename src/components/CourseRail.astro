@@ -79,8 +79,9 @@ const sheets = [
     .rail { display: contents; }
     .r-progress { order: 1; }
     .r-sheets { order: 1; grid-template-columns: 1fr 1fr; gap: var(--s2); }
-    .sheet { padding: var(--s3); gap: var(--s2); }
-    .sheet .s-desc { display: none; }
+    .sheet { padding: var(--s2); gap: 0; border-top-width: 3px; }
+    .sheet .s-title, .sheet .s-desc { display: none; }
+    .sheet .s-get { font-size: 0.85rem; }
     .sheet .s-get { margin-top: 0; padding: 0 var(--s2); }
     .r-support { display: none; }
     .r-links { order: 5; }
