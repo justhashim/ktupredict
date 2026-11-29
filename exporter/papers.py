@@ -96,24 +96,47 @@ def _seen_in(ci: CourseInput, text: str) -> list[str]:
 
 
 def _substitute(ci: CourseInput, vocab, module: int, skipped: str, part: str, reserved: set[str],
-                texts: set[str], parts: dict[str, set[str]]) -> dict | None:
+                texts: set[str], parts: dict[str, set[str]], reuse: bool = False) -> dict | None:
     """Next-ranked topic of the module with a real, clean past wording (the skipped topic stays in the study list)."""
     ranked = sorted((t for t in ci.results["topics"] if t.get("module") == module), key=lambda t: t["rank"])
     skipped_rank = next((t["rank"] for t in ranked if t["key"] == skipped), 0)
     ranked = [t for t in ranked if t["rank"] > skipped_rank] + [t for t in ranked if t["rank"] < skipped_rank]
-    for t in ranked:
-        if t["key"] in reserved:
-            continue
-        found = [w for w in _fallback_wordings(ci, t["key"])
-                 if not MADE_UP.match(w) and _clean_text(w, vocab) and _norm(w) not in texts]
-        if not found:
-            continue
-        text = strip_notes(next((w for w in found if part in parts.get(_norm(w), set())), found[0]))
-        return {"topic": t["key"], "text": text, "sessions": _seen_in(ci, text)}
+    # Pass 1: unreserved topics. Pass 2 (reuse only, if pass 1 finds nothing): reserved topics, with an
+    # official model-paper wording not yet used in this paper, so a new course whose only in-syllabus
+    # questions are the model paper's can still fill every slot. Past-paper wordings never take part in pass 2.
+    model = {_norm(q.get("text") or "") for p in ci.papers if p.get("model") for q in p.get("questions", [])}
+    for want_reserved in ((False, True) if reuse else (False,)):
+        for t in ranked:
+            if (t["key"] in reserved) != want_reserved:
+                continue
+            found = [w for w in _fallback_wordings(ci, t["key"])
+                     if not MADE_UP.match(w) and _clean_text(w, vocab) and _norm(w) not in texts
+                     and (not want_reserved or _norm(w) in model)]
+            if not found:
+                continue
+            text = strip_notes(next((w for w in found if part in parts.get(_norm(w), set())), found[0]))
+            return {"topic": t["key"], "text": text, "sessions": _seen_in(ci, text)}
     return None
 
 
+def _all_texts(s: PaperSet) -> list[str]:
+    return [_norm(q["text"]) for q in s["A"]] + [_norm(q["text"]) for m in s["B"] for o in m["options"] for q in o]
+
+
 def build_set1(ci: CourseInput, vocab) -> tuple[PaperSet | None, list[str]]:
+    """Set 1 as before; when that fails or repeats a question, a second build may reuse a topic's other
+    model-paper wording and swap repeats. The second build is taken only when it fills every slot with no
+    question printed twice, so it can never turn a passing course into a failing one."""
+    first, why = _build_set1(ci, vocab, reuse=False)
+    if first is not None and len(set(_all_texts(first))) == len(_all_texts(first)):
+        return first, why
+    second, _ = _build_set1(ci, vocab, reuse=True)
+    if second is not None and len(set(_all_texts(second))) == len(_all_texts(second)):
+        return second, []
+    return first, why
+
+
+def _build_set1(ci: CourseInput, vocab, reuse: bool) -> tuple[PaperSet | None, list[str]]:
     pat = ci.subject["pattern"]
     index = _part_b_marks_index(ci)
     parts = _parts_index(ci)
@@ -131,11 +154,11 @@ def build_set1(ci: CourseInput, vocab) -> tuple[PaperSet | None, list[str]]:
         def pick(item: dict, part: str):
             """(topic, text, seen) for a slot, or None: skip a topic with no real wording, take the module's next."""
             text = _clean_wording(ci, vocab, item)
-            if text is not None:
+            if text is not None and (not reuse or _norm(text) not in texts):
                 reserved.add(item["topic"])
                 texts.add(_norm(text))
                 return item["topic"], text, list(item.get("sessions", []))
-            sub = _substitute(ci, vocab, m, item["topic"], part, reserved, texts, parts)
+            sub = _substitute(ci, vocab, m, item["topic"], part, reserved, texts, parts, reuse)
             if sub is None:
                 return None
             reserved.add(sub["topic"])
@@ -151,6 +174,8 @@ def build_set1(ci: CourseInput, vocab) -> tuple[PaperSet | None, list[str]]:
             a.append({"n": str(n), "text": got[1], "marks": pat["part_a_marks"], "topic": got[0], "seen": got[2]})
         options = []
         for option in mod.get("B", []):
+            if not option:
+                continue
             picks = []
             for item in option:
                 got = pick(item, "B")

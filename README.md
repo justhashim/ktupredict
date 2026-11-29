@@ -24,7 +24,7 @@ A course goes live only if all of these hold (`exporter/gate.py`, `exporter/cour
 2. The ranking beats random picks by at least 10 percentage points at the headline share (on the same basis as the headline), and the backtest's worst case is not below random at 40% of the syllabus.
 3. At most 20% of questions are flagged as garbled by the predictor.
 4. None of these predictor warnings: an older course looks like a different course; no question repeated between past papers; too few past papers.
-5. Set 1 can be filled entirely with clean question text (`exporter/garble.py`: no "text withheld" marker, not flagged, and the words look like English or the course's own vocabulary).
+5. Set 1 can be filled entirely with clean question text (`exporter/garble.py`: no "text withheld" marker, not flagged, and the words look like English or the course's own vocabulary). A slot with no clean wording takes the next-ranked unused topic of its module; if the module has none, the slot fails. When Set 1 fails that way or prints a question twice, a second build may reuse an already-used topic with a different wording from the official model paper (never a past-paper wording); it is kept only if it fills every slot with no question printed twice.
 
 Module-level warnings do not block; they become "study this whole module" notes. Set 2 is offered only when every module can be filled with clean questions; otherwise the course goes live with Set 1 alone.
 
