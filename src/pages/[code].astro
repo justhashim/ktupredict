@@ -55,7 +55,7 @@ const description = archive
         </div>
         <div class="c-rail"><CourseRail c={course} archive={!!archive} /></div>
         <div class="c-rest">
-        <TopicList topics={course.topics} code={course.code} archive={!!archive} cut={archive?.archive ? { n: archive.archive.n, score: archive.archive.score, total: archive.archive.total } : course.headline ? { n: course.headline.n, score: course.headline.score, total: course.headline.total } : null} />
+        <TopicList topics={course.topics} code={course.code} archive={!!archive} exam={archive?.archive?.exam} cut={archive?.archive ? { n: archive.archive.n, score: archive.archive.score, total: archive.archive.total } : course.headline ? { n: course.headline.n, score: course.headline.score, total: course.headline.total } : null} />
         {!archive && <section id="plan" aria-labelledby="plan-h">
           <h2 id="plan-h">What to do tonight</h2>
           <p>Pick one Part B question in each module and get solid on it: that covers {course.pattern.modules * course.pattern.part_b_marks} marks. Then learn the Part A definitions and comparisons, which are short and worth {course.pattern.part_a_marks} marks each. Use the notes pages next to each question.</p>

@@ -22,6 +22,11 @@ test('archive page leads with the score in the big headline', () => {
   assert.match(html, /<p class="badge"[^>]*>Exam over<\/p>/);
 });
 
+test('cut line on an archive page speaks of the real paper, not past papers', () => {
+  assert.ok(text.includes(`Your ${a.n} topics end here: ${a.score}/60 of the real Nov 2026 paper`), text.slice(0, 200));
+  assert.ok(!/end here: [^]*?on past papers/.test(textOf(html.slice(html.indexOf('id="topics"'), html.indexOf('id="predicted"')))));
+});
+
 test('score curve table lists forecast and random at each share', () => {
   const t = html.slice(html.indexOf('id="how-we-did"'), html.indexOf('id="topics"'));
   for (const r of a.curve) assert.ok(t.includes(r.share), r.share);
