@@ -113,6 +113,14 @@ const excerpt = sample ? sample.topics.slice(0, 5) : [];
 <script>
   import '../scripts/scheme.ts';
   import '../scripts/spotlight.ts';
+  // Land on #request with the strip open
+  const openRequest = (): void => {
+    if (location.hash !== '#request') return;
+    const d = document.querySelector<HTMLDetailsElement>('#request details');
+    if (d) d.open = true;
+  };
+  openRequest();
+  window.addEventListener('hashchange', openRequest);
 </script>
 <style>
   section { display: grid; gap: var(--s4); align-content: start; }

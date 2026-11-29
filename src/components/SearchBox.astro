@@ -28,7 +28,7 @@ const picks = request ? [] : getCourses().map((c) => ({ code: c.code, name: c.na
       {picks.map((p) => <a class="pick" href={`/${p.code}/`} title={p.name}>{p.code}</a>)}
     </div>
   )}
-  <noscript><p class="sub">Search needs JavaScript. Use the ready courses above or browse by branch below.</p></noscript>
+  {!request && <noscript><p class="sub">Search needs JavaScript. Use the ready courses above or browse by branch below.</p></noscript>}
 </div>
 <script>
   import '../scripts/search-ui.ts';
@@ -70,9 +70,7 @@ const picks = request ? [] : getCourses().map((c) => ({ code: c.code, name: c.na
   .results :global(.opt mark) { background: none; color: inherit; text-decoration: underline 2px; text-underline-offset: 2px; }
   .results :global(.empty) { padding: 14px; color: var(--muted); display: grid; gap: var(--s3); justify-items: start; }
   .results :global(.empty p) { margin: 0; }
-  /* "Request" beside a not-ready course: a quiet outline button, 44px tall */
-  .results :global(.has-req) { display: flex; align-items: center; gap: 4px; }
-  .results :global(.has-req .opt) { flex: 1; min-width: 0; }
+  /* the Request button in the no-match state: a quiet outline button, 44px tall */
   .results :global(.req) { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 var(--s4); border: 1px solid var(--line); border-radius: 10px; color: var(--fg); font: 650 var(--fs-sm, 0.875rem) var(--font); text-decoration: none; flex: none; background: var(--surface); }
   .results :global(.req:hover), .results :global(.req[aria-selected="true"]) { border-color: var(--fg); }
   .results :global(.req-chip) { color: var(--fg); font-weight: 650; }

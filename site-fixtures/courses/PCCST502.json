@@ -43,7 +43,7 @@
       "name": "Analysis of Recursive Algorithms and Recurrences: Master Theorem, Recursion Tree, Substitution",
       "module": 1,
       "tier": "must",
-      "asked": 9,
+      "asked": 8,
       "papers": 8,
       "notes": [
         {
@@ -59,7 +59,7 @@
       "name": "Greedy Strategy: Control Abstraction and Fractional Knapsack",
       "module": 3,
       "tier": "must",
-      "asked": 9,
+      "asked": 8,
       "papers": 8,
       "notes": [
         {
@@ -75,7 +75,7 @@
       "name": "NP-Completeness Proofs: Clique Problem and Vertex Cover Problem",
       "module": 4,
       "tier": "must",
-      "asked": 9,
+      "asked": 8,
       "papers": 8,
       "notes": [
         {
@@ -91,7 +91,7 @@
       "name": "Divide and Conquer: Control Abstraction, Merge Sort and Analysis",
       "module": 2,
       "tier": "must",
-      "asked": 9,
+      "asked": 8,
       "papers": 8,
       "notes": [
         {
@@ -141,7 +141,7 @@
       "name": "Minimum Cost Spanning Tree: Kruskal's and Prim's Algorithms, Analysis",
       "module": 3,
       "tier": "must",
-      "asked": 9,
+      "asked": 8,
       "papers": 8,
       "notes": [
         {
@@ -188,7 +188,7 @@
       "name": "Balanced Search Trees: AVL Trees (Insertion, Deletion, Rotations)",
       "module": 1,
       "tier": "must",
-      "asked": 9,
+      "asked": 8,
       "papers": 8,
       "notes": [
         {
@@ -204,7 +204,7 @@
       "name": "All Pairs Shortest Path: Floyd-Warshall Algorithm, Analysis",
       "module": 3,
       "tier": "must",
-      "asked": 9,
+      "asked": 8,
       "papers": 8,
       "notes": [
         {
@@ -268,7 +268,7 @@
       "name": "Randomized Algorithms: Definitions of Monte Carlo and Las Vegas Algorithms",
       "module": 4,
       "tier": "high",
-      "asked": 9,
+      "asked": 8,
       "papers": 8,
       "notes": [
         {
