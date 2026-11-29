@@ -15,8 +15,12 @@ return 1`;
 export default async function measure(req, res) {
   res.setHeader('Cache-Control', 'no-store');
   if (req.method !== 'POST') return res.status(405).end();
-  const { AUDIENCE_ORIGIN, UPSTASH_REDIS_REST_URL, UPSTASH_REDIS_REST_TOKEN } = process.env;
-  if (!AUDIENCE_ORIGIN || !UPSTASH_REDIS_REST_URL || !UPSTASH_REDIS_REST_TOKEN) return res.status(503).end();
+  const { AUDIENCE_ORIGIN, UPSTASH_REDIS_REST_URL, UPSTASH_REDIS_REST_TOKEN,
+    KV_REST_API_URL, KV_REST_API_TOKEN } = process.env;
+  const [redisUrl, redisToken] = UPSTASH_REDIS_REST_URL && UPSTASH_REDIS_REST_TOKEN
+    ? [UPSTASH_REDIS_REST_URL, UPSTASH_REDIS_REST_TOKEN]
+    : [KV_REST_API_URL, KV_REST_API_TOKEN];
+  if (!AUDIENCE_ORIGIN || !redisUrl || !redisToken) return res.status(503).end();
   if (req.headers.origin !== AUDIENCE_ORIGIN) return res.status(403).end();
   if (!req.headers['content-type']?.startsWith('application/json')) return res.status(415).end();
   const { page, device, event, value } = req.body ?? {};
@@ -28,8 +32,8 @@ export default async function measure(req, res) {
         value <= (event === 'focus_seconds' ? 86400 : 86400000))) return res.status(400).end();
   const date = new Date().toISOString().slice(0, 10);
   try {
-    const result = await fetch(UPSTASH_REDIS_REST_URL, {
-      method: 'POST', headers: { Authorization: `Bearer ${UPSTASH_REDIS_REST_TOKEN}`, 'Content-Type': 'application/json' },
+    const result = await fetch(redisUrl, {
+      method: 'POST', headers: { Authorization: `Bearer ${redisToken}`, 'Content-Type': 'application/json' },
       signal: AbortSignal.timeout(3000),
       body: JSON.stringify(['EVAL', increment, 1, `ktu:audience:${date}`, `${page}:${device}:${event}`, value,
         event.endsWith('_ms') ? 'sample' : 'count']),

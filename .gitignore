@@ -7,4 +7,5 @@ __pycache__/
 .vercel/
 .env.analytics
 .env.development.local
+.env.local
 .superpowers/
