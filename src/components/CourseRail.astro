@@ -57,7 +57,7 @@ const sheets = [
 </script>
 <style>
   .rail { display: grid; gap: var(--s4); align-content: start; }
-  .progress { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: var(--s1) var(--s3); align-items: center; padding: var(--s4); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-sheet);; }
+  .progress { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: var(--s1) var(--s3); align-items: center; padding: var(--s4); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-sheet); }
   .ptext { margin: 0; font-size: var(--fs-xs); color: var(--muted); }
   .ptext strong { color: var(--fg); font: 700 var(--fs-md)/1.1 var(--display); display: block; }
   .ring .track { fill: none; stroke: var(--surface-2); stroke-width: 6; }
@@ -74,20 +74,17 @@ const sheets = [
   .sheets { display: grid; gap: var(--s3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
   .sheet {
     position: relative; overflow: hidden; display: grid; gap: var(--s2); align-content: start; padding: var(--s5) var(--s4) var(--s4);
-    background: var(--surface); color: var(--fg); border: 1px solid var(--line); border-radius: var(--r-sheet); text-decoration: none;;
+    background: var(--surface); color: var(--fg); border: 1px solid var(--line); border-top: 2px solid var(--sh); border-radius: var(--r-sheet); text-decoration: none;
     transition: transform var(--t-mid) var(--ease), box-shadow var(--t-mid) var(--ease), border-color var(--t-mid) var(--ease);
   }
 
-  .sheet .s-title { font: 700 var(--fs-lg)/1 var(--display); letter-spacing: -0.02em; }
+  .sheet .s-title { font: 700 var(--fs-lg)/1 var(--display); letter-spacing: -0.02em; color: var(--fg); }
   .sheet .s-desc { font-size: var(--fs-xs); color: var(--muted); line-height: 1.45; }
-  .sheet .s-get { margin-top: var(--s2); justify-self: stretch; justify-content: center; background: var(--accent); color: var(--accent-fg); font-weight: 600; font-size: 0.9rem; padding: 0 var(--s4); border-radius: var(--r-ctl); min-height: 44px; display: inline-flex; align-items: center; transition: filter var(--t-fast); }
+  .sheet .s-get { margin-top: var(--s2); justify-self: stretch; justify-content: center; background: var(--fg); color: var(--bg); font-weight: 600; font-size: 0.9rem; padding: 0 var(--s4); border-radius: var(--r-ctl); min-height: 44px; display: inline-flex; align-items: center; transition: filter var(--t-fast); }
   .sheet:hover .s-get { filter: brightness(1.08); }
   .sheet:active { transform: scale(0.99); }
   .sheet[data-set="1"] { --sh: var(--c-blue); --sh-bg: var(--c-blue-bg); }
   .sheet[data-set="2"] { --sh: var(--c-teal); --sh-bg: var(--c-teal-bg); }
-  .sheet { background: var(--surface); border-color: var(--line); border-top: 2px solid var(--sh); }
-  .sheet .s-title { color: var(--fg); }
-  .sheet .s-get { background: var(--fg); color: var(--bg); }
   .sheet:hover { border-color: var(--fg); border-top-color: var(--sh); }
   .links { display: grid; gap: 0; padding: var(--s2) var(--s4); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-sheet); }
   .links a { color: var(--fg); min-height: 44px; display: flex; align-items: center; justify-content: space-between; text-decoration: none; font-weight: 500; }

@@ -10,21 +10,15 @@
   --n-0: #ffffff; --n-50: #f7f9fc; --n-100: #eff3f9; --n-200: #dfe5ef; --n-500: #5a6781; --n-900: #111a2e;
 
   --bg: var(--n-50); --surface: var(--n-0); --surface-2: var(--n-100);
-  --fg: var(--n-900); --toner: var(--n-900); --ink: var(--n-900); --muted: var(--n-500); --line: var(--n-200); --rule: var(--n-200); --rule-soft: var(--n-100);
-  --blue: var(--blue-600); --blue-deep: var(--blue-700); --blue-soft: var(--blue-100);
-  --accent: var(--blue); --accent-fg: #ffffff; --accent-soft: var(--blue-100); --link: var(--blue);
+  --fg: var(--n-900); --toner: var(--n-900); --ink: var(--n-900); --muted: var(--n-500); --line: var(--n-200); --rule: var(--n-200); --blue: var(--blue-600); --accent: var(--blue); --accent-fg: #ffffff; --accent-soft: var(--blue-100); --link: var(--blue);
   --red: #c2362f; --red-soft: #fdf2f1;
   --focus: var(--blue);
 
   /* names the components use */
-  --paper: var(--bg); --sheet-bg: var(--surface); --pen: var(--blue); --pen-soft: var(--blue-100); --stamp: var(--blue);
-  --hl: var(--blue); --on-hl: #ffffff;
+  --on-hl: #ffffff;
   --warn: var(--red); --warn-bg: var(--red-soft); --warn-text: var(--red); --warn-line: rgb(194 54 47 / 0.35);
-  --margin: var(--red); --margin-text: var(--red); --margin-bg: var(--red-soft);
-  --sheet: var(--surface); --sheet-fg: var(--fg); --sheet-muted: var(--muted); --sheet-line: var(--line);
-  --field: var(--surface); --track: var(--surface-2); --bar: var(--blue); --highlighter: var(--blue-100);
-  --amber: var(--blue); --amber-2: var(--blue); --amber-text: var(--blue); --amber-soft: var(--blue-100);
-
+  --sheet-fg: var(--fg); --sheet-muted: var(--muted); --sheet-line: var(--line);
+  --track: var(--surface-2); --bar: var(--blue);
   --font: "Archivo Variable", "Archivo Fallback", system-ui, sans-serif;
   --display: var(--font); --body: var(--font);
   --gutter: clamp(16px, 4vw, 32px);
@@ -33,7 +27,7 @@
   --r-ctl: 8px; --r-sheet: 12px; --r-pill: 6px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --t-fast: 120ms; --t-mid: 180ms; --t-slow: 320ms;
-  --fs-s: var(--fs-base); --fs-m: var(--fs-base); --fs-l: var(--fs-md);
+  --fs-m: var(--fs-base); --fs-l: var(--fs-md);
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
@@ -57,13 +51,13 @@
    Category: each module and each branch keeps one hue everywhere, so a colour means the same thing on every page.
    Neutrals stay the 60%; colour is spent on meaning, never decoration. */
 :root {
-  --c-blue: #1f4fc9;   --c-blue-bg: #e8f0ff;
-  --c-teal: #0b7268;   --c-teal-bg: #e3f5f2;
+  --c-blue: #1f4fc9; --c-blue-bg: #e8f0ff;
+  --c-teal: #0b7268; --c-teal-bg: #e3f5f2;
   --c-violet: #5a37c8; --c-violet-bg: #f0ebff;
-  --c-amber: #9a5a00;  --c-amber-bg: #fff3dc;
-  --c-rose: #b02a55;   --c-rose-bg: #fdebf0;
-  --c-green: #17783c;  --c-green-bg: #e6f5ea;
-  --c-red: #b8302a;    --c-red-bg: #fdf0ef;
+  --c-amber: #9a5a00; --c-amber-bg: #fff3dc;
+  --c-rose: #b02a55; --c-rose-bg: #fdebf0;
+  --c-green: #17783c; --c-green-bg: #e6f5ea;
+  --c-red: #b8302a; --c-red-bg: #fdf0ef;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
@@ -78,10 +72,8 @@
 :root {
   /* semantic */
   --success: var(--c-green); --success-bg: var(--c-green-bg);
-  --caution: var(--c-amber); --caution-bg: var(--c-amber-bg);
-  --danger: var(--c-red); --danger-bg: var(--c-red-bg);
-  --past: var(--c-violet); --past-bg: var(--c-violet-bg);
-  --warn: var(--danger); --warn-bg: var(--danger-bg); --warn-text: var(--danger); --red: var(--danger); --red-soft: var(--danger-bg);
+  --caution: var(--c-amber); --danger: var(--c-red); --danger-bg: var(--c-red-bg);
+  --past: var(--c-violet); --warn: var(--danger); --warn-bg: var(--danger-bg); --warn-text: var(--danger); --red: var(--danger); --red-soft: var(--danger-bg);
 }
 /* category: modules */
 [data-module="1"] { --cat: var(--c-blue); --cat-bg: var(--c-blue-bg); }
@@ -115,7 +107,7 @@ body::before {
 }
 body { isolation: isolate; }
 /* the hero band carries its own brighter grid */
-.hero.band::before { border-bottom: 1px solid var(--line);
+.hero.band::before {
   background-image: linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px), radial-gradient(70% 90% at 75% 40%, var(--blue-50), transparent 70%), linear-gradient(var(--hero-bg), var(--hero-bg));
   border-bottom: 1px solid var(--line);
   background-size: 32px 32px, 32px 32px, auto, auto; background-position: -1px -1px, -1px -1px, 0 0, 0 0;
@@ -124,9 +116,9 @@ body { isolation: isolate; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --hero-bg: #111a2c; } }
 :root[data-theme="dark"] { --hero-bg: #111a2c; }
 /* chai: the only warm, saturated colour on a cool blue page, so the eye finds it without being pushed (isolation effect) */
-:root { --chai: #c2410c; --chai-fg: #ffffff; --chai-bg: #fff4ea; --chai-text: #9a3412; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --chai: #fb8a4c; --chai-fg: #1a0d05; --chai-bg: #2e1a10; --chai-text: #ffb38a; } }
-:root[data-theme="dark"] { --chai: #fb8a4c; --chai-fg: #1a0d05; --chai-bg: #2e1a10; --chai-text: #ffb38a; }
+:root { --chai: #c2410c; --chai-fg: #ffffff; --chai-text: #9a3412; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --chai: #fb8a4c; --chai-fg: #1a0d05; --chai-text: #ffb38a; } }
+:root[data-theme="dark"] { --chai: #fb8a4c; --chai-fg: #1a0d05; --chai-text: #ffb38a; }
 /* status chips */
 .chip-s { display: inline-flex; align-items: center; gap: 7px; font: 600 var(--fs-xs)/1.5 var(--font); color: var(--muted); white-space: nowrap; }
 .chip-s::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--dot, var(--muted)); }
@@ -151,8 +143,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 .wrap { position: relative; max-width: calc(1160px + 2 * var(--gutter)); margin: 0 auto; padding: var(--s7) var(--gutter) var(--s8); display: grid; gap: var(--s7); }
 .sub { font-size: var(--fs-base); color: var(--muted); margin: 0; }
 .lede { color: var(--muted); margin: var(--s3) 0 0; font-size: var(--fs-md); line-height: 1.5; max-width: 44ch; }
-.pill { display: inline-block; font: 600 var(--fs-xs)/1.5 var(--font); padding: 0 8px; border-radius: var(--r-pill); }
-.pill.ready { background: var(--blue-100); color: var(--blue); }
 
 .btn { display: inline-flex; align-items: center; justify-content: center; font: 650 1rem var(--font); text-decoration: none; min-height: 48px; background: var(--fg); color: var(--bg); padding: 0 var(--s5); border-radius: var(--r-ctl); border: 0; transition: background-color var(--t-fast); }
 .btn:hover { opacity: 0.9; }
@@ -161,8 +151,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 /* the key number on a page */
 .hl { color: var(--blue); }
 
-/* a soft blue tag */
-.stamp { display: inline-block; font: 700 0.75rem/1 var(--font); color: var(--blue); background: var(--blue-100); border-radius: var(--r-pill); padding: 5px 8px; }
 /* the one motion: top-topic tags settle in when their row first scrolls into view */
 @keyframes land { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
 
@@ -175,7 +163,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 .site-header nav .support-link { color: var(--chai-text); }
 .search-trigger { display: inline-flex; align-items: center; gap: var(--s3); min-height: 44px; padding: 0 var(--s2) 0 var(--s3); border: 1px solid var(--line); border-radius: var(--r-ctl); background: var(--bg); color: var(--muted); font: 500 0.95rem var(--font); text-decoration: none; cursor: pointer; transition: border-color var(--t-fast), color var(--t-fast); }
 .search-trigger:hover { text-decoration: none; border-color: var(--blue); color: var(--fg); }
-.search-trigger kbd, .kbd { font: 600 var(--fs-xs)/1 var(--font); padding: 4px 6px; border: 1px solid var(--line); border-radius: 4px; color: var(--muted); background: var(--surface); }
+.search-trigger kbd { font: 600 var(--fs-xs)/1 var(--font); padding: 4px 6px; border: 1px solid var(--line); border-radius: 4px; color: var(--muted); background: var(--surface); }
 @media (max-width: 599px) { .search-trigger kbd { display: none; } .search-trigger { padding-right: var(--s3); } }
 .search-trigger .short { display: none; }
 @media (max-width: 479px) { .search-trigger .long { display: none; } .search-trigger .short { display: inline; } }
