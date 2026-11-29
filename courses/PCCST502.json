@@ -30,13 +30,7 @@
    "asked": 5,
    "papers": 5,
    "notes": [],
-   "past": [
-    {
-     "session": "May 2023",
-     "marks": 7,
-     "text": "Perform the following operations in the given AVL trees. I ) Insert 54 in Tree I 2) Delete 15 from Tree2."
-    }
-   ],
+   "past_total": 2,
    "came": true,
    "marks": 14
   },
@@ -48,6 +42,7 @@
    "asked": 5,
    "papers": 5,
    "notes": [],
+   "past_total": 1,
    "came": true,
    "marks": 9
   },
@@ -116,11 +111,6 @@
      "session": "May 2023",
      "marks": 7,
      "text": "write a divide and conquer algorithm for 2-way merge sort and perform its complexity analysis."
-    },
-    {
-     "session": "May 2023",
-     "marks": 7,
-     "text": "Give a randomized version of quicksort algorithm and perform its expected running time analysis."
     }
    ],
    "came": true,
@@ -234,13 +224,7 @@
    "asked": 4,
    "papers": 5,
    "notes": [],
-   "past": [
-    {
-     "session": "May 2023",
-     "marks": 3,
-     "text": "Let f (n) = 7n * 4.Prove that this is of the order of O(n)."
-    }
-   ],
+   "past_total": 1,
    "came": true,
    "marks": 3
   },
@@ -264,6 +248,7 @@
      "text": "Give a randomized version of quicksort algorithm and perform its expected running time analysis."
     }
    ],
+   "past_total": 3,
    "came": false,
    "marks": 0
   },
@@ -298,6 +283,7 @@
    "asked": 3,
    "papers": 5,
    "notes": [],
+   "past_total": 1,
    "came": true,
    "marks": 9
   },
@@ -349,6 +335,7 @@
    "asked": 5,
    "papers": 5,
    "notes": [],
+   "past_total": 1,
    "came": true,
    "marks": 4
   },
@@ -561,6 +548,7 @@
    "asked": 2,
    "papers": 5,
    "notes": [],
+   "past_total": 1,
    "came": false,
    "marks": 0
   },
@@ -719,12 +707,17 @@
  },
  "archive": {
   "exam": "Nov 2026",
-  "n": 14,
+  "n": 20,
   "of": 41,
-  "share": "40%",
+  "share": "50%",
   "total": 60,
-  "score": 47,
-  "random": 30,
+  "score": 51,
+  "random": 36,
+  "said": {
+   "n": 20,
+   "score": 45
+  },
+  "latest_paper": "Jan 2024",
   "curve": [
    {
     "share": "20%",
@@ -926,6 +919,10 @@
     "topic": "Complexity Theory: P, NP, NP-Complete, Reductions & Cook's Theorem",
     "topic_rank": 2
    }
+  ],
+  "would_fail": [
+   "71% of questions flagged as garbled (max 20%)",
+   "its practice paper could not be filled with clean question wordings"
   ],
   "came": 18
  }
