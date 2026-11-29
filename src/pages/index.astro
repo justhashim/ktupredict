@@ -1,10 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
 import SearchBox from '../components/SearchBox.astro';
-import { getCatalogue, getCourses } from '../lib/courses.ts';
+import { getArchiveCourses, getCatalogue, getLiveCourses } from '../lib/courses.ts';
 import { CORE_BRANCHES } from '../site.config.ts';
 
-const live = new Map(getCourses().map((c) => [c.code, c]));
+const live = new Map(getLiveCourses().map((c) => [c.code, c]));
+const archived = getArchiveCourses();
 const catalogue = getCatalogue();
 const semOrder = ['S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7', 'S8'];
 const byBranch = CORE_BRANCHES.map((branch) => {
@@ -48,6 +49,16 @@ const excerpt = sample ? sample.topics.slice(0, 5) : [];
         <ul class="ready">
           {ready.map((c) => (
             <li><a href={`/${c.code}/`}><span class="code">{c.code}</span> <span class="cname">{c.name}</span></a></li>
+          ))}
+        </ul>
+      </section>
+    )}
+    {archived.length > 0 && (
+      <section id="how-we-did" aria-labelledby="how-h">
+        <h2 id="how-h">How we did</h2>
+        <ul class="ready">
+          {archived.map((c) => (
+            <li><a href={`/${c.code}/`}><span class="code">{c.code}</span> <span class="cname">{c.name}: the top {c.archive!.n} topics covered {c.archive!.score}/{c.archive!.total} of the {c.archive!.exam} paper (random picks: {c.archive!.random}/{c.archive!.total})</span></a></li>
           ))}
         </ul>
       </section>

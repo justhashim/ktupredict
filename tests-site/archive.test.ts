@@ -1,0 +1,115 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { DIST, loadFixture, main, pageExists, readPage, textOf } from './helpers.ts';
+import { getCourses } from '../src/lib/courses.ts';
+
+const arc = loadFixture('ARC502');
+const html = readPage('ARC502');
+const text = textOf(main(html));
+const a = arc.archive;
+
+test('archive page leads with the score in the big headline', () => {
+  assert.equal(arc.status, 'archive');
+  assert.match(html, /<h2[^>]*>Exam over: how the forecast did \(Nov 2026\)<\/h2>/);
+  assert.ok(text.includes(`The top ${a.n} topics covered ${a.score}/60 of the real paper (random picks: ${a.random}/60)`), text.slice(0, 600));
+  assert.match(html, /<strong class="key"[^>]*>\d+\/60<\/strong>/);
+  assert.ok(text.includes('This forecast was rebuilt without the real paper by the automatic pipeline, then scored against it. It is a past result, not a promise.'));
+  assert.ok(!text.includes('Passed quality check'));
+  assert.ok(!/Study these \d+ topics/.test(text));
+});
+
+test('score curve table lists forecast and random at each share', () => {
+  const t = html.slice(html.indexOf('id="how-we-did"'), html.indexOf('id="topics"'));
+  for (const r of a.curve) assert.ok(t.includes(r.share), r.share);
+  assert.match(textOf(t), /Forecast.*Random picks/);
+});
+
+test('topic rows say came with marks, or did not come; came gets the highlighter', () => {
+  const rows = html.match(/<li class="topic"[\s\S]*?<\/li>/g) ?? [];
+  assert.equal(rows.length, arc.topics.length);
+  arc.topics.forEach((tp: any, i: number) => {
+    const r = textOf(rows[i]);
+    if (tp.came) {
+      assert.ok(r.includes(`came, ${tp.marks} marks`), r);
+      assert.match(rows[i], /class="[^"]*\bcame\b/);
+    } else {
+      assert.ok(r.includes("didn't come"), r);
+      assert.ok(!/class="[^"]*\bcame\b/.test(rows[i]));
+    }
+  });
+  assert.ok(arc.topics.some((x: any) => x.came) && arc.topics.some((x: any) => !x.came));
+});
+
+test('no studied ticks, no request button, no filter bar', () => {
+  const topics = textOf(html.slice(html.indexOf('id="topics"'), html.indexOf('id="predicted"')));
+  assert.ok(!/studied|Tick a topic|done/.test(topics), topics.slice(0, 300));
+  assert.ok(!/done-box/.test(html));
+  assert.ok(!html.includes('docs.google.com/forms'));
+  assert.ok(!/Request this course/.test(text));
+  assert.ok(!/Tick a topic/.test(text));
+});
+
+test('every predicted-paper question shows whether its topic came', () => {
+  const sec = html.slice(html.indexOf('id="predicted"'), html.indexOf('id="backup"'));
+  const qs = sec.match(/<li class="q"[\s\S]*?<\/li>/g) ?? [];
+  assert.ok(qs.length > 0);
+  for (const q of qs) assert.match(textOf(q), /topic came|topic did not come/);
+  assert.ok(/topic came/.test(sec) && /topic did not come/.test(sec));
+});
+
+test('PDF downloads are labelled as predicted', () => {
+  assert.ok(text.includes('Download Set 1 (PDF), as predicted'));
+  assert.ok(text.includes('Download Set 2 (PDF), as predicted'));
+});
+
+test('the real paper is listed with the forecast topic and its rank', () => {
+  const sec = textOf(html.slice(html.indexOf('id="real-paper"')));
+  const q = a.real_paper[0];
+  assert.ok(sec.includes(q.text));
+  assert.match(sec, /B9a/);
+  assert.match(sec, /forecast topic \d+/);
+});
+
+test('home has a How we did line linking to the archive page', () => {
+  const h = readPage('');
+  const t = textOf(main(h));
+  assert.ok(t.includes('How we did'));
+  const sec = h.slice(h.indexOf('id="how-we-did"'), h.indexOf('id="browse"'));
+  assert.ok(sec.includes('href="/ARC502/"'));
+  assert.ok(textOf(sec).includes(`top ${a.n} topics covered ${a.score}/60 of the ${a.exam} paper (random picks: ${a.random}/60)`), textOf(sec));
+  // an archive is not "ready now"
+  const ready = h.slice(h.indexOf('id="ready"'), h.indexOf('id="how-we-did"'));
+  assert.ok(!ready.includes('/ARC502/'));
+});
+
+test('archive pages are in the sitemap, not-ready pages are not', () => {
+  const xml = fs.readFileSync(path.join(DIST, 'sitemap-0.xml'), 'utf8');
+  assert.ok(xml.includes('https://ktupredict.vercel.app/ARC502/'));
+  assert.ok(!xml.includes('/PCCST501/'));
+});
+
+test('archive course is not a live search result, and has print routes', () => {
+  const idx = JSON.parse(fs.readFileSync(path.join(DIST, 'search-index.json'), 'utf8'));
+  const e = idx.find((x: any) => x.code === 'ARC502');
+  assert.equal(e.live, false);
+  assert.ok(pageExists('print/ARC502/set1'));
+  assert.ok(textOf(readPage('print/ARC502/set1')).includes('As predicted before the Nov 2026 exam'));
+});
+
+test('getCourses allows live and archive, never preview', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'courses-'));
+  for (const [code, status] of [['L1', 'live'], ['A1', 'archive'], ['P1', 'preview']]) {
+    fs.writeFileSync(path.join(dir, `${code}.json`), JSON.stringify({ code, status }));
+  }
+  const before = process.env.COURSES_DIR;
+  process.env.COURSES_DIR = dir;
+  try {
+    assert.deepEqual(getCourses().map((c) => c.code), ['A1', 'L1']);
+  } finally {
+    if (before === undefined) delete process.env.COURSES_DIR; else process.env.COURSES_DIR = before;
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});

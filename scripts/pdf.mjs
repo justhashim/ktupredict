@@ -11,7 +11,7 @@ const outDir = 'public/pdf';
 
 const live = fs.readdirSync(coursesDir).filter((f) => f.endsWith('.json'))
   .map((f) => JSON.parse(fs.readFileSync(path.join(coursesDir, f), 'utf8')))
-  .filter((c) => c.status === 'live');
+  .filter((c) => c.status === 'live' || c.status === 'archive');
 
 const wanted = new Map();
 const NOT_AFFILIATED = 'Not affiliated with APJ Abdul Kalam Technological University';

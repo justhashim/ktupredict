@@ -3,13 +3,13 @@ import sitemap from '@astrojs/sitemap';
 import fs from 'node:fs';
 import path from 'node:path';
 
-// The sitemap lists the main pages and live courses only: not print routes, not not-ready course pages.
+// The sitemap lists the main pages and live and archive courses: not print routes, not not-ready course pages.
 const coursesDir = path.resolve(process.env.COURSES_DIR ?? 'courses');
 const liveCodes = new Set(
   fs.existsSync(coursesDir)
     ? fs.readdirSync(coursesDir).filter((f) => f.endsWith('.json'))
       .map((f) => JSON.parse(fs.readFileSync(path.join(coursesDir, f), 'utf8')))
-      .filter((c) => c.status === 'live').map((c) => c.code)
+      .filter((c) => c.status === 'live' || c.status === 'archive').map((c) => c.code)
     : [],
 );
 const MAIN = new Set(['/', '/about/']);

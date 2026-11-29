@@ -15,6 +15,9 @@ const paper = (set === 'set1' ? course.predicted : course.backup)!;
 const label = set === 'set1'
   ? 'KTUPredict practice paper, Set 1: built from the most repeated past questions. Not an official KTU paper.'
   : 'KTUPredict practice paper, Set 2: built from the next most repeated past questions. Not an official KTU paper.';
+const asPredicted = course.status === 'archive'
+  ? ` As predicted before the ${course.archive?.exam ?? ''} exam; that exam is over.`
+  : '';
 const aTotal = course.pattern.part_a * course.pattern.part_a_marks;
 ---
 <!doctype html>
@@ -26,7 +29,7 @@ const aTotal = course.pattern.part_a * course.pattern.part_a_marks;
     <title>{course.code} practice paper, {set === 'set1' ? 'Set 1' : 'Set 2'}</title>
   </head>
   <body>
-    <p class="label">{label}</p>
+    <p class="label">{label}{asPredicted}</p>
     <h1>{course.code} {course.name}</h1>
     <p class="max">Practice paper · maximum marks {course.pattern.total}</p>
     <h2>PART A <span class="rule">Answer all questions. Each carries {course.pattern.part_a_marks} marks. ({aTotal} marks)</span></h2>
