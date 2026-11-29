@@ -39,6 +39,13 @@ const excerpt = sample ? sample.topics.slice(0, 5) : [];
         <h1 id="hero-h">Which exam is <span class="hl">next?</span></h1>
         <p class="lede">Study the topics that actually come. Exam forecasts for KTU courses, with the notes pages to read.</p>
         <SearchBox />
+        {archived.length > 0 && (
+          <div id="how-we-did" class="proofs">
+            {archived.map((c) => (
+              <p class="proof">Proof: {short(c)}, {c.archive!.exam}, the top {c.archive!.n} topics covered <span class="hl">{c.archive!.score}/{c.archive!.total}</span> of the real paper (random picks: {c.archive!.random}/{c.archive!.total}). <a href={`/${c.code}/`}>See how</a></p>
+            ))}
+          </div>
+        )}
       </div>
       {sample && excerpt.length > 0 && (
         <aside class="excerpt" aria-labelledby="ex-h">
@@ -50,26 +57,16 @@ const excerpt = sample ? sample.topics.slice(0, 5) : [];
         </aside>
       )}
     </section>
-    <div class="pair">
-      {archived.length > 0 && (
-        <section id="how-we-did" class="how" aria-labelledby="how-h">
-          <h2 id="how-h">How we did</h2>
-          {archived.map((c) => (
-            <p class="howline"><strong>{short(c)}, {c.archive!.exam}:</strong> the top {c.archive!.n} topics covered <span class="hl">{c.archive!.score}/{c.archive!.total}</span> of the real paper (random picks: {c.archive!.random}/{c.archive!.total}). <a href={`/${c.code}/`}>See how</a></p>
+    {readyList.length > 0 && (
+      <section id="ready" class="readysec" aria-labelledby="ready-h">
+        <h2 id="ready-h">Ready now</h2>
+        <ul class="ready">
+          {readyList.map((c) => (
+            <li><a href={`/${c.code}/`}><span class="code">{c.code}</span><span class="cname">{c.name}</span><span class="st">{statusOf(c)}</span></a></li>
           ))}
-        </section>
-      )}
-      {readyList.length > 0 && (
-        <section id="ready" class="readysec" aria-labelledby="ready-h">
-          <h2 id="ready-h">Ready now</h2>
-          <ul class="ready">
-            {readyList.map((c) => (
-              <li><a href={`/${c.code}/`}><span class="code">{c.code}</span><span class="cname">{c.name}</span><span class="st">{statusOf(c)}</span></a></li>
-            ))}
-          </ul>
-        </section>
-      )}
-    </div>
+        </ul>
+      </section>
+    )}
     <section id="browse" aria-labelledby="browse-h">
       <h2 id="browse-h">Browse by branch</h2>
       <div class="branches">
@@ -108,13 +105,12 @@ const excerpt = sample ? sample.topics.slice(0, 5) : [];
   .excerpt a { color: var(--sheet-fg); }
   .excerpt .board .topic:last-child { border-bottom: 0; }
   /* the load swipe: each bar grows from nothing to its weight, once */
-  .excerpt :global(.tn[data-swipe]) { animation: swipe 600ms cubic-bezier(.3,.7,.3,1) calc(var(--i) * 80ms) both; }
-  @keyframes swipe { from { background-size: 0% 45%; } to { background-size: calc(var(--weight) * 100%) 45%; } }
-  .pair { display: grid; gap: var(--s7); align-items: start; }
-  @media (min-width: 1024px) { .pair { grid-template-columns: 1fr 1fr; gap: var(--s7); } .pair .readysec { grid-column: 1; grid-row: 1; } .pair .how { grid-column: 2; grid-row: 1; } }
-  .howline { margin: 0; font: 600 var(--fs-md)/1.35 var(--display); max-width: 40ch; }
-  .howline .hl { font-weight: 700; }
-  .howline a { font: 700 var(--fs-base) var(--body); white-space: nowrap; }
+  .excerpt { --track: var(--sheet-line); --bar: var(--hl); }
+  .excerpt :global(.wbar[data-swipe]::after) { animation: grow 600ms cubic-bezier(.3,.7,.3,1) calc(var(--i) * 80ms) both; }
+  @keyframes grow { from { width: 0; } to { width: calc(var(--weight) * 100%); } }
+  .proofs { display: grid; gap: var(--s2); }
+  .proof { margin: 0; font-size: var(--fs-base); max-width: 52ch; }
+  .proof a { font-weight: 700; white-space: nowrap; }
   .ready { list-style: none; margin: 0; padding: 0; display: grid; border-radius: 0; }
   .ready li { border-bottom: 1px solid var(--line); }
   .ready li:first-child { border-top: 1px solid var(--line); }

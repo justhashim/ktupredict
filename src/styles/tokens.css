@@ -11,7 +11,7 @@
   --field: #ffffff;
   --display: "Familjen Grotesk", "Familjen Grotesk Fallback", system-ui, sans-serif;
   --body: "Instrument Sans Variable", "Instrument Sans Fallback", system-ui, sans-serif;
-  --highlighter: var(--hl);
+  --highlighter: var(--hl); --bar: var(--highlighter); --track: var(--rule);
   --gutter: clamp(16px, 4vw, 32px);
   /* type scale: 16px base, ratio 1.25 */
   --fs-xs: 0.8rem; --fs-base: 1rem; --fs-md: 1.25rem; --fs-lg: 1.5625rem; --fs-xl: 1.953rem; --fs-2xl: 2.441rem; --fs-3xl: 3.052rem;
@@ -26,13 +26,13 @@
   :root:not([data-theme="light"]) {
     --bg: #0e1538; --fg: #f8faff; --muted: #aab3d1; --line: #2b3668;
     --link: #c3d1ff; --margin: #ff6b80; --margin-text: #ff9aa8; --margin-bg: #2e1530;
-    --sheet: #f8faff; --field: #151e4d; --highlighter: rgb(255 225 77 / 0.3); color-scheme: dark;
+    --sheet: #f8faff; --field: #151e4d; --highlighter: rgb(255 225 77 / 0.3); --bar: var(--hl); --track: rgb(248 250 255 / 0.12); color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --bg: #0e1538; --fg: #f8faff; --muted: #aab3d1; --line: #2b3668;
   --link: #c3d1ff; --margin: #ff6b80; --margin-text: #ff9aa8; --margin-bg: #2e1530;
-  --sheet: #f8faff; --field: #151e4d; --highlighter: rgb(255 225 77 / 0.3); color-scheme: dark;
+  --sheet: #f8faff; --field: #151e4d; --highlighter: rgb(255 225 77 / 0.3); --bar: var(--hl); --track: rgb(248 250 255 / 0.12); color-scheme: dark;
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: 12px; }

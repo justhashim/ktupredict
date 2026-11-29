@@ -29,7 +29,7 @@ const pct = (x: number) => `${Math.round(x)}%`;
   .l1 { font: 400 var(--fs-md)/1.2 var(--body); color: var(--muted); }
   .l2 { font: 700 var(--fs-2xl)/1.1 var(--display); letter-spacing: -0.01em; }
   .l2 .key { font-size: var(--fs-2xl); font-weight: 700; background: var(--hl); color: var(--on-hl); border-radius: 3px; padding: 0 0.1em; white-space: nowrap; }
-  .l2 .on { display: inline-block; white-space: nowrap; font: 600 var(--fs-lg)/1.2 var(--display); }
+  .l2 .on { display: inline-block; vertical-align: baseline; margin-left: 0.3em; white-space: nowrap; font: 600 var(--fs-lg)/1.2 var(--display); }
   @media (min-width: 1024px) { .l2, .l2 .key { font-size: var(--fs-3xl); } }
   .l3 { font: 400 var(--fs-base)/1.4 var(--body); color: var(--muted); }
   .holdout, .bar, .caveat { max-width: 68ch; }

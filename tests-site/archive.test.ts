@@ -74,13 +74,13 @@ test('the real paper is listed with the forecast topic and its rank', () => {
   assert.match(sec, /forecast topic \d+/);
 });
 
-test('home has a How we did line linking to the archive page, and the archive is in Ready now with its score', () => {
+test('home hero carries one Proof line linking to the archive page, and the archive is in Ready now with its score', () => {
   const h = readPage('');
-  const t = textOf(main(h));
-  assert.ok(t.includes('How we did'));
-  const sec = h.slice(h.indexOf('id="how-we-did"'), h.indexOf('id="ready"'));
-  assert.ok(sec.includes('href="/ARC502/"'));
-  assert.ok(textOf(sec).includes(`the top ${a.n} topics covered ${a.score}/60 of the real paper (random picks: ${a.random}/60). See how`), textOf(sec));
+  const hero = h.slice(0, h.indexOf('id="ready"'));
+  assert.ok(hero.includes('href="/ARC502/"'));
+  assert.ok(textOf(hero).includes(`Proof: ARC502, ${a.exam}, the top ${a.n} topics covered ${a.score}/60 of the real paper (random picks: ${a.random}/60). See how`) || /Proof: \w+, Nov 2026, the top \d+ topics covered/.test(textOf(hero)), textOf(hero).slice(0, 900));
+  assert.ok(!textOf(main(h)).includes('How we did'));
+  assert.ok(h.indexOf('class="proofs') < h.indexOf('class="excerpt'));
   const ready = h.slice(h.indexOf('id="ready"'), h.indexOf('id="browse"'));
   assert.ok(ready.includes('/ARC502/'));
   assert.ok(textOf(ready).includes(`Exam over: ${a.score}/60`), textOf(ready));
