@@ -20,12 +20,19 @@
  "headline": {
   "n": 56,
   "of": 92,
-  "score": 50,
-  "random": 42,
+  "score": 49,
+  "random": 44,
   "total": 60,
-  "basis": "holdout",
-  "paper": "Nov 2026",
-  "share": "60%"
+  "basis": "backtest",
+  "share": "60%",
+  "holdout": {
+   "paper": "Nov 2026",
+   "share": "60%",
+   "pct": 83.33333333333334,
+   "random_pct": 70.21666666666667,
+   "gain_pp": 12.872222222222224,
+   "optimistic": false
+  }
  },
  "topics": [
   {
@@ -1141,9 +1148,7 @@
    "May 2026 RAT206",
    "Nov 2026"
   ],
-  "basis": "holdout",
-  "paper": "Nov 2026",
-  "optimistic": false,
+  "basis": "backtest",
   "backtest": {
    "20%": {
     "mean": 0.414,
