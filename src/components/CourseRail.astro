@@ -1,0 +1,85 @@
+---
+import type { Course } from '../lib/courses.ts';
+import { FORM } from '../site.config.ts';
+interface Props { c: Course; archive?: boolean }
+const { c, archive = false } = Astro.props;
+const total = c.topics.length;
+const R = 24;
+const CIRC = Math.round(2 * Math.PI * R * 100) / 100;
+const came = archive ? c.topics.filter((t) => t.came).length : 0;
+const pageUrl = new URL(`/${c.code}/`, Astro.site).href;
+// Course text is untrusted: keep angle brackets out of attribute values.
+const shareName = `${c.name} exam forecast`.replace(/[<>]/g, '');
+const shareText = `${shareName}: ${pageUrl}`;
+const waHref = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
+const sheets = [
+  c.pdf.set1 && { href: c.pdf.set1, n: 1, desc: 'The most repeated past questions, laid out like the exam.' },
+  c.pdf.set2 && { href: c.pdf.set2, n: 2, desc: 'The next most repeated questions, in case Set 1 misses.' },
+].filter(Boolean) as { href: string; n: number; desc: string }[];
+---
+<aside class="rail" aria-label="Study tools" data-share-title={shareName} data-share-url={pageUrl} data-share-text={shareName}>
+  <noscript><style>[data-js] {display: none !important;}</style></noscript>
+  {archive && (
+    <div class="progress">
+      <svg class="ring" width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r={R} class="track" /><circle cx="28" cy="28" r={R} class="fill" stroke-dasharray={CIRC} stroke-dashoffset={CIRC * (1 - came / Math.max(total, 1))} transform="rotate(-90 28 28)" /></svg>
+      <p class="ptext"><strong>{came} of {total}</strong> forecast topics came</p>
+    </div>
+  )}
+  {!archive && (
+    <div class="filter" data-js data-filters>
+      <p class="flabel" id="filter-h">Show module</p>
+      <div class="seg" role="group" aria-labelledby="filter-h">
+        <button type="button" data-filter="all" aria-pressed="true">All</button>
+        {Array.from({ length: c.pattern.modules }, (_, i) => i + 1).map((m) => <button type="button" data-filter={String(m)} aria-pressed="false">M{m}</button>)}
+      </div>
+    </div>
+  )}
+  {sheets.length > 0 && (
+    <div class="sheets">
+      {sheets.map((s) => (
+        <a class="sheet" href={s.href} download>
+          <span class="s-title">Set {s.n}</span>
+          <span class="s-desc">{s.desc}</span>
+          <span class="s-get">Download Set {s.n} (PDF){archive && ', as predicted'}</span>
+        </a>
+      ))}
+    </div>
+  )}
+  <div class="links">
+    <a class="share" href={waHref} rel="noopener noreferrer" target="_blank" data-share>Share with your class</a>
+    {!archive && <a href={FORM.url} rel="noopener noreferrer" target="_blank">Request another course</a>}
+  </div>
+</aside>
+<script>
+  import '../scripts/share.ts';
+</script>
+<style>
+  .rail { display: grid; gap: var(--s5); align-content: start; }
+  .progress { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: var(--s1) var(--s3); align-items: center; }
+  .ptext { margin: 0; font-size: var(--fs-base); color: var(--muted); }
+  .ptext strong { color: var(--fg); font: 700 var(--fs-md)/1.1 var(--display); display: block; }
+  .ring .track { fill: none; stroke: var(--line); stroke-width: 6; }
+  .ring .fill { fill: none; stroke: var(--fg); stroke-width: 6; stroke-linecap: butt; }
+  [data-js] { visibility: hidden; }
+  :global([data-js][data-ready]) { visibility: visible; }
+  .filter { display: grid; gap: var(--s2); }
+  .flabel { margin: 0; font: 700 var(--fs-xs)/1.4 var(--body); text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+  .seg { display: flex; overflow-x: auto; scrollbar-width: thin; border: 1px solid var(--fg); border-radius: var(--r-ctl); width: max-content; max-width: 100%; }
+  .seg button { flex: none; font: 600 var(--fs-base) var(--body); border: 0; border-right: 1px solid var(--fg); background: transparent; color: var(--fg); padding: 0 var(--s4); min-height: 44px; min-width: 48px; cursor: pointer; text-align: left; }
+  .seg button:last-child { border-right: 0; }
+  .seg button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
+  .sheets { display: grid; gap: var(--s3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
+  .sheet { display: grid; gap: var(--s2); align-content: start; padding: var(--s4); background: var(--sheet); color: var(--sheet-fg); border: 1px solid var(--sheet-line); border-top: 3px solid var(--hl); border-radius: var(--r-sheet); text-decoration: none; }
+  .sheet .s-title { font: 700 var(--fs-md)/1.1 var(--display); }
+  .sheet .s-desc { font-size: var(--fs-xs); color: var(--sheet-muted); line-height: 1.4; }
+  .sheet .s-get { margin-top: var(--s1); justify-self: start; background: var(--sheet-fg); color: var(--sheet); font-weight: 700; font-size: var(--fs-xs); padding: var(--s3) var(--s4); border-radius: var(--r-ctl); min-height: 44px; display: inline-flex; align-items: center; }
+  .sheet:hover .s-get { text-decoration: underline; }
+  .links { display: grid; gap: var(--s1); }
+  .links a { color: var(--fg); min-height: 44px; display: inline-flex; align-items: center; }
+  @media (min-width: 1024px) {
+    .seg { flex-direction: column; overflow: visible; width: 100%; }
+    .seg button { border-right: 0; border-bottom: 1px solid var(--fg); min-height: 44px; }
+    .seg button:last-child { border-bottom: 0; }
+    .sheets { grid-template-columns: 1fr; }
+  }
+</style>

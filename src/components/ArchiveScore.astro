@@ -16,16 +16,14 @@ const pct = (x: number) => `${Math.round(x * 100)}%`;
   <p class="sub">{a.came} of the {a.of} forecast topics came in the real paper. Part B counts the better question of each pair.</p>
 </section>
 <style>
-  .how { display: grid; gap: 14px; max-width: 52rem; }
-  .how h2 { font-size: var(--fs-l); }
+  .how { display: grid; gap: var(--s3); }
+  .how h2 { font-size: var(--fs-md); }
   .how p { margin: 0; }
-  .main { font: 600 var(--fs-xl)/1.2 var(--display); letter-spacing: -0.01em; max-width: 22ch; }
-  @media (min-width: 40rem) { .main { max-width: 30ch; } }
-  .main strong { font-weight: 700; }
-  .main .key { font-size: 1.35em; background: var(--hl); color: var(--on-hl); border-radius: 3px; padding: 0 0.08em; white-space: nowrap; }
-  .rnd { display: inline-block; font: 400 var(--fs-m)/1.4 var(--body); color: var(--muted); letter-spacing: 0; }
-  .plain { padding: 14px 16px 14px 18px; border-left: 6px solid var(--margin); background: var(--margin-bg); font-weight: 700; font-size: var(--fs-m); border-radius: 0 4px 4px 0; }
-  table { border-collapse: collapse; width: 100%; max-width: 40rem; font-size: var(--fs-s); }
+  .main { font: 600 var(--fs-md)/1.3 var(--display); max-width: 60ch; }
+  .main .key { font: 700 var(--fs-2xl)/1.1 var(--display); background: var(--hl); color: var(--on-hl); border-radius: 3px; padding: 0 0.1em; white-space: nowrap; }
+  .rnd { display: inline-block; font: 400 var(--fs-base)/1.4 var(--body); color: var(--muted); }
+  .plain { padding: var(--s3) var(--s4); border-left: 6px solid var(--margin); background: var(--margin-bg); font-weight: 700; border-radius: 0 var(--r-ctl) var(--r-ctl) 0; max-width: 68ch; }
+  table { border-collapse: collapse; width: 100%; max-width: 40rem; font-size: var(--fs-xs); }
   caption { text-align: left; color: var(--muted); padding-bottom: 6px; }
-  th, td { white-space: nowrap; text-align: left; padding: 6px 8px 6px 0; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; vertical-align: top; }
+  th, td { white-space: nowrap; text-align: left; padding: 6px 8px 6px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
 </style>

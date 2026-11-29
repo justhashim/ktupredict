@@ -6,7 +6,11 @@ const ho = h.holdout;
 const pct = (x: number) => `${Math.round(x)}%`;
 ---
 <div class="headline">
-  <p class="main">Study these <strong class="n">{h.n}</strong> topics → about <strong class="key">{h.score}/{h.total}</strong> on past papers <span class="rnd">(random picks: {h.random}/{h.total})</span></p>
+  <p class="main">
+    <span class="l1">Study the top {h.n} topics</span>
+    <span class="l2">about <strong class="key">{h.score}/{h.total}</strong><span class="on"> on past papers</span></span>
+    <span class="l3">Random picks: {h.random}/{h.total}</span>
+  </p>
   {bar && (
     <p class="bar" role="note"><strong>Below our usual bar:</strong> on past papers this ranking beat random picks by about {Math.round(bar.gain)} points; we normally require {Math.round(bar.needed)}. It was released early for the 1 Dec exam. Use it as a rough priority and cover every module.</p>
   )}
@@ -18,16 +22,20 @@ const pct = (x: number) => `${Math.round(x)}%`;
   )}
 </div>
 <style>
-  .headline { display: grid; gap: 14px; max-width: 52rem; }
+  .headline { display: grid; gap: var(--s3); }
   .headline p { margin: 0; }
-  .main { font: 600 var(--fs-xl)/1.2 var(--display); letter-spacing: -0.01em; max-width: 22ch; }
-  @media (min-width: 40rem) { .main { max-width: 30ch; } }
-  .main strong { font-weight: 700; }
-  .main .key { font-size: 1.35em; background: var(--hl); color: var(--on-hl); border-radius: 3px; padding: 0 0.08em; white-space: nowrap; }
-  .rnd { display: inline-block; font: 400 var(--fs-m)/1.4 var(--body); color: var(--muted); letter-spacing: 0; }
-  .holdout { font-size: var(--fs-m); color: var(--fg); }
+  .main { display: grid; gap: var(--s2); max-width: none; }
+  .main span { display: block; }
+  .l1 { font: 400 var(--fs-md)/1.2 var(--body); color: var(--muted); }
+  .l2 { font: 700 var(--fs-2xl)/1.1 var(--display); letter-spacing: -0.01em; }
+  .l2 .key { font-size: var(--fs-2xl); font-weight: 700; background: var(--hl); color: var(--on-hl); border-radius: 3px; padding: 0 0.1em; white-space: nowrap; }
+  .l2 .on { display: inline-block; white-space: nowrap; font: 600 var(--fs-lg)/1.2 var(--display); }
+  @media (min-width: 1024px) { .l2, .l2 .key { font-size: var(--fs-3xl); } }
+  .l3 { font: 400 var(--fs-base)/1.4 var(--body); color: var(--muted); }
+  .holdout, .bar, .caveat { max-width: 68ch; }
+  .holdout { font-size: var(--fs-base); color: var(--fg); }
   /* the two warnings: margin red, loud, never collapsed */
-  .bar, .caveat { padding: 14px 16px 14px 18px; border-left: 6px solid var(--margin); background: var(--margin-bg); color: var(--fg); font-size: var(--fs-m); border-radius: 0 4px 4px 0; }
+  .bar, .caveat { padding: var(--s3) var(--s4) var(--s3) var(--s4); border-left: 6px solid var(--margin); background: var(--margin-bg); color: var(--fg); font-size: var(--fs-base); border-radius: 0 var(--r-ctl) var(--r-ctl) 0; }
   .bar strong { color: var(--margin-text); font-weight: 700; }
   .caveat { font-weight: 700; }
 </style>
