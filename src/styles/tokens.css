@@ -1,13 +1,14 @@
-/* metric-matched stand-in while Archivo loads, so the swap does not move the page */
-@font-face { font-family: "Archivo Fallback"; src: local("Arial"), local("Liberation Sans"), local("Helvetica"); size-adjust: 100%; }
+/* metric-matched stand-in while Geist loads, so the swap does not move the page */
+@font-face { font-family: "Geist Fallback"; src: local("Arial"), local("Liberation Sans"), local("Helvetica"); size-adjust: 104%; }
 
 /* Minimal, one blue.
    60% neutral (page and surfaces), 30% blue-tinted ink (text, rules), 10% blue (actions, key numbers, top-topic tags).
    Neutrals carry a little of the blue hue so the page reads as one family. Red is reserved for warnings.
    Every text pair below is WCAG AA (4.5:1) or better in both themes. */
 :root {
-  --blue-50: #f2f6ff; --blue-100: #eaf1ff; --blue-200: #c9daff; --blue-600: #2456d6; --blue-700: #1c45b0;
-  --n-0: #ffffff; --n-50: #f7f9fc; --n-100: #eff3f9; --n-200: #dfe5ef; --n-500: #5a6781; --n-900: #111a2e;
+  /* black and white, Vercel-style: pure white or pure black pages, true greys, no tint. The 'blue' names now hold the ink. */
+  --blue-50: #fafafa; --blue-100: #f2f2f2; --blue-200: #e5e5e5; --blue-600: #000000; --blue-700: #000000;
+  --n-0: #ffffff; --n-50: #ffffff; --n-100: #f5f5f5; --n-200: #eaeaea; --n-500: #666666; --n-900: #0a0a0a;
 
   --bg: var(--n-50); --surface: var(--n-0); --surface-2: var(--n-100);
   --fg: var(--n-900); --toner: var(--n-900); --ink: var(--n-900); --muted: var(--n-500); --line: var(--n-200); --rule: var(--n-200); --blue: var(--blue-600); --accent: var(--blue); --accent-fg: #ffffff; --accent-soft: var(--blue-100); --link: var(--blue);
@@ -19,7 +20,7 @@
   --warn: var(--red); --warn-bg: var(--red-soft); --warn-text: var(--red); --warn-line: rgb(194 54 47 / 0.35);
   --sheet-fg: var(--fg); --sheet-muted: var(--muted); --sheet-line: var(--line);
   --track: var(--surface-2); --bar: var(--blue);
-  --font: "Archivo Variable", "Archivo Fallback", system-ui, sans-serif;
+  --font: "Geist Variable", "Geist Fallback", system-ui, sans-serif;
   --display: var(--font); --body: var(--font);
   --gutter: clamp(16px, 4vw, 32px);
   /* fluid type: scales smoothly from a 360px phone to a 1280px desktop (ratio about 1.2 on phones, 1.25 on desktop) */
@@ -34,8 +35,8 @@
   --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px;
   --s7: clamp(36px, 28px + 2vw, 48px); --s8: clamp(44px, 32px + 3vw, 64px);
   /* depth: two quiet elevations, used only on hover and on floating layers */
-  --elev-1: 0 1px 2px rgb(17 26 46 / 0.05), 0 4px 12px -6px rgb(17 26 46 / 0.12);
-  --elev-2: 0 2px 4px rgb(17 26 46 / 0.06), 0 16px 32px -16px rgb(17 26 46 / 0.22);
+  --elev-1: 0 1px 2px rgb(0 0 0 / 0.04), 0 4px 12px -6px rgb(0 0 0 / 0.08);
+  --elev-2: 0 2px 4px rgb(0 0 0 / 0.04), 0 12px 28px -14px rgb(0 0 0 / 0.16);
   --r-ctl: 8px; --r-sheet: 12px; --r-pill: 6px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --t-fast: 120ms; --t-mid: 180ms; --t-slow: 320ms;
@@ -44,17 +45,17 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --n-0: #141d31; --n-50: #0d1424; --n-100: #1a2440; --n-200: #26314a; --n-500: #9aa8c2; --n-900: #e6ecf7;
-    --blue-50: #111c33; --blue-600: #7aa5ff; --blue-700: #a9c4ff; --blue-100: #1a2a4d; --blue-200: #2a4275;
-    --accent-fg: #0d1424; --on-hl: #0d1424; --red: #ff8a80; --red-soft: #2a1a22; --warn-line: rgb(255 138 128 / 0.35);
+    --n-0: #0a0a0a; --n-50: #000000; --n-100: #111111; --n-200: #242424; --n-500: #a1a1a1; --n-900: #ededed;
+    --blue-50: #0a0a0a; --blue-600: #ffffff; --blue-700: #ffffff; --blue-100: #1a1a1a; --blue-200: #333333;
+    --accent-fg: #000000; --on-hl: #000000; --red: #ff8a80; --red-soft: #2a1a22; --warn-line: rgb(255 138 128 / 0.35);
     --elev-1: 0 1px 2px rgb(0 0 0 / 0.3), 0 4px 12px -6px rgb(0 0 0 / 0.5); --elev-2: 0 2px 4px rgb(0 0 0 / 0.35), 0 16px 32px -16px rgb(0 0 0 / 0.7);
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --n-0: #141d31; --n-50: #0d1424; --n-100: #1a2440; --n-200: #26314a; --n-500: #9aa8c2; --n-900: #e6ecf7;
-  --blue-50: #111c33; --blue-600: #7aa5ff; --blue-700: #a9c4ff; --blue-100: #1a2a4d; --blue-200: #2a4275;
-  --accent-fg: #0d1424; --on-hl: #0d1424; --red: #ff8a80; --red-soft: #2a1a22; --warn-line: rgb(255 138 128 / 0.35);
+  --n-0: #0a0a0a; --n-50: #000000; --n-100: #111111; --n-200: #242424; --n-500: #a1a1a1; --n-900: #ededed;
+  --blue-50: #0a0a0a; --blue-600: #ffffff; --blue-700: #ffffff; --blue-100: #1a1a1a; --blue-200: #333333;
+  --accent-fg: #000000; --on-hl: #000000; --red: #ff8a80; --red-soft: #2a1a22; --warn-line: rgb(255 138 128 / 0.35);
   color-scheme: dark;
 }
 
@@ -108,9 +109,9 @@
 .band::before { content: ""; position: absolute; z-index: -1; top: calc(-1 * var(--band-pad, 48px)); bottom: calc(-1 * var(--band-pad, 48px)); left: 50%; width: 100vw; transform: translateX(-50%); background: var(--band-bg); }
 html, body { overflow-x: clip; }
 /* a faint graph-paper grid behind every page, fading out toward the bottom of the screen */
-:root { --grid-line: rgb(36 86 214 / 0.07); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --grid-line: rgb(143 179 255 / 0.06); } }
-:root[data-theme="dark"] { --grid-line: rgb(143 179 255 / 0.06); }
+:root { --grid-line: rgb(0 0 0 / 0.045); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --grid-line: rgb(255 255 255 / 0.06); } }
+:root[data-theme="dark"] { --grid-line: rgb(255 255 255 / 0.06); }
 body::before {
   content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
   background-image: linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
@@ -126,8 +127,8 @@ body { isolation: isolate; }
   background-size: 32px 32px, 32px 32px, auto, auto; background-position: -1px -1px, -1px -1px, 0 0, 0 0;
 }
 :root { --hero-bg: #ffffff; --hero-fg: var(--fg); --hero-muted: var(--muted); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --hero-bg: #111a2c; } }
-:root[data-theme="dark"] { --hero-bg: #111a2c; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --hero-bg: #000000; } }
+:root[data-theme="dark"] { --hero-bg: #000000; }
 /* chai: the only warm, saturated colour on a cool blue page, so the eye finds it without being pushed (isolation effect) */
 :root { --chai: #c2410c; --chai-fg: #ffffff; --chai-text: #9a3412; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --chai: #fb8a4c; --chai-fg: #1a0d05; --chai-text: #ffb38a; } }
@@ -139,15 +140,15 @@ body { isolation: isolate; }
 
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: 16px; }
-body { margin: 0; background: var(--bg); color: var(--fg); overflow-wrap: anywhere; font: 400 var(--fs-base)/1.6 var(--font); font-variation-settings: "wdth" 100; font-variant-numeric: tabular-nums; min-height: 100vh; }
-h1, h2, h3 { font-family: var(--font); font-variation-settings: "wdth" 82; font-weight: 750; color: var(--fg); text-wrap: balance; margin: 0; line-height: 1.08; letter-spacing: -0.01em; }
+body { margin: 0; background: var(--bg); color: var(--fg); overflow-wrap: anywhere; font: 400 var(--fs-base)/1.6 var(--font); font-variant-numeric: tabular-nums; min-height: 100vh; }
+h1, h2, h3 { font-family: var(--font); font-weight: 650; color: var(--fg); text-wrap: balance; margin: 0; line-height: 1.08; letter-spacing: -0.035em; }
 h2 { font-size: var(--fs-xl); }
 h3 { font-size: var(--fs-md); font-weight: 700; }
 h1 { font-size: var(--fs-3xl); }
 p { max-width: 68ch; }
 a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
 a:hover { text-decoration-thickness: 2px; }
-::selection { background: var(--blue-200); }
+::selection { background: var(--blue-200); color: var(--fg); }
 a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible, .sheet:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
 .skip { position: absolute; left: 8px; top: -60px; background: var(--blue); color: var(--accent-fg); padding: 8px 14px; z-index: 60; font-weight: 700; border-radius: var(--r-ctl); }
 .skip:focus { top: 8px; }

@@ -50,7 +50,7 @@ const options = SCHEMES.map((s) => ({ ...s, count: cat.filter((e) => e.scheme ==
   .scheme:hover { border-color: var(--blue); }
   .scheme::after { content: ""; position: absolute; right: var(--s5); top: var(--s5); width: 9px; height: 9px; border-top: 2px solid var(--muted); border-right: 2px solid var(--muted); transform: rotate(45deg); transition: transform var(--t-mid), border-color var(--t-mid); }
   .scheme:hover::after { transform: translateX(3px) rotate(45deg); border-color: var(--blue); }
-  .yr { font: 750 var(--fs-3xl)/1 var(--font); font-variation-settings: "wdth" 82; color: var(--blue); margin-bottom: var(--s2); }
+  .yr { font: 750 var(--fs-3xl)/1 var(--font); color: var(--blue); margin-bottom: var(--s2); }
   .lbl { font-weight: 700; }
   .cnt { margin-top: var(--s3); font-size: var(--fs-xs); font-weight: 700; color: var(--blue); }
   :global(.scheme[data-last]) { border-color: var(--blue); }
