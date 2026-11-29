@@ -111,6 +111,17 @@ test('archive pages are in the sitemap, not-ready pages are not', () => {
   assert.ok(!xml.includes('/PCCST501/'));
 });
 
+test('branch pages that exist are in the sitemap, and nothing else under /branch/ is', () => {
+  const xml = fs.readFileSync(path.join(DIST, 'sitemap-0.xml'), 'utf8');
+  const listed = [...xml.matchAll(/<loc>https:\/\/ktupredict\.vercel\.app(\/branch\/[^<]*)<\/loc>/g)].map((m) => m[1]).sort();
+  const walk = (d: string): string[] => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(path.join(d, e.name)) : e.name === 'index.html' ? [path.join(d, e.name)] : []);
+  const built = walk(path.join(DIST, 'branch')).map((f) => '/' + path.relative(DIST, path.dirname(f)) + '/').sort();
+  assert.ok(built.length > 5);
+  assert.deepEqual(listed, built);
+  assert.ok(listed.includes('/branch/cse/2024/s5/'));
+  assert.ok(!listed.includes('/branch/ce/2024/'));
+});
+
 test('archive course is not a live search result, and has print routes', () => {
   const idx = JSON.parse(fs.readFileSync(path.join(DIST, 'search-index.json'), 'utf8'));
   const e = idx.find((x: any) => x.code === 'ARC502');
