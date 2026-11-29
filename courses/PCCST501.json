@@ -1,0 +1,1612 @@
+{
+ "code": "PCCST501",
+ "name": "Computer Networks",
+ "old_codes": [
+  "CST303"
+ ],
+ "branches": [
+  "Computer Science and Engineering"
+ ],
+ "semester": "S5",
+ "scheme": "2024",
+ "status": "live",
+ "generated": "2026-11-29",
+ "skill_version": null,
+ "pattern": {
+  "part_a": 8,
+  "part_a_marks": 3,
+  "part_b_marks": 9,
+  "modules": 4,
+  "total": 60
+ },
+ "headline": {
+  "n": 25,
+  "of": 64,
+  "score": 45,
+  "random": 37,
+  "total": 60,
+  "basis": "backtest",
+  "share": "50%",
+  "holdout": {
+   "paper": "Nov 2026",
+   "share": "50%",
+   "pct": 66.66666666666666,
+   "random_pct": 62.133333333333326,
+   "gain_pp": 9.404166666666667,
+   "optimistic": false
+  }
+ },
+ "topics": [
+  {
+   "rank": 1,
+   "name": "OSI vs TCP/IP, layering, encapsulation",
+   "module": 1,
+   "tier": "must",
+   "asked": 9,
+   "papers": 9,
+   "notes": [
+    {
+     "module": 1,
+     "pages": "5-13",
+     "url": null,
+     "file": null
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "name": "TCP: services, header, connection, windows, congestion, timers",
+   "module": 2,
+   "tier": "must",
+   "asked": 9,
+   "papers": 9,
+   "notes": [
+    {
+     "module": 2,
+     "pages": "24-47",
+     "url": null,
+     "file": null
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "name": "Ethernet frame, MAC addresses, standards",
+   "module": 3,
+   "tier": "must",
+   "asked": 6,
+   "papers": 9,
+   "notes": [
+    {
+     "module": 3,
+     "pages": "36-42",
+     "url": null,
+     "file": null
+    }
+   ]
+  },
+  {
+   "rank": 4,
+   "name": "Guided and unguided media, optical fibre",
+   "module": 4,
+   "tier": "must",
+   "asked": 7,
+   "papers": 9,
+   "notes": [
+    {
+     "module": 4,
+     "pages": "50-55",
+     "url": null,
+     "file": null
+    }
+   ]
+  },
+  {
+   "rank": 5,
+   "name": "Link-state routing, Dijkstra",
+   "module": 2,
+   "tier": "must",
+   "asked": 7,
+   "papers": 9,
+   "notes": [
+    {
+     "module": 2,
+     "pages": "79-82",
+     "url": null,
+     "file": null
+    }
+   ]
+  },
+  {
+   "rank": 6,
+   "name": "Random access: ALOHA, CSMA persistence, CSMA/CD, CSMA/CA",
+   "module": 3,
+   "tier": "must",
+   "asked": 8,
+   "papers": 9,
+   "notes": [
+    {
+     "module": 3,
+     "pages": "18-25",
+     "url": null,
+     "file": null
+    }
+   ]
+  },
+  {
+   "rank": 7,
+   "name": "DNS",
+   "module": 1,
+   "tier": "must",
+   "asked": 8,
+   "papers": 9,
+   "notes": [
+    {
+     "module": 1,
+     "pages": "37-43",
+     "url": null,
+     "file": null
+    }
+   ]
+  },
+  {
+   "rank": 8,
+   "name": "SNMP, SMI, MIB, BER",
+   "module": 4,
+   "tier": "must",
+   "asked": 6,
+   "papers": 9,
+   "notes": [
+    {
+     "module": 4,
+     "pages": "3-13",
+     "url": null,
+     "file": null
+    }
+   ]
+  },
+  {
+   "rank": 9,
+   "name": "Addressing: classful, CIDR, subnetting, special addresses",
+   "module": 2,
+   "tier": "must",
+   "asked": 9,
+   "papers": 9,
+   "notes": [
+    {
+     "module": 2,
+     "pages": "63-67",
+     "url": null,
+     "file": null
+    }
+   ]
+  },
+  {
+   "rank": 10,
+   "name": "WWW, HTTP (persistent, cookies, proxy)",
+   "module": 1,
+   "tier": "must",
+   "asked": 5,
+   "papers": 9,
+   "notes": [
+    {
+     "module": 1,
+     "pages": "18-24",
+     "url": null,
+     "file": null
+    }
+   ]
+  },
+  {
+   "rank": 11,
+   "name": "Link-layer addressing, ARP",
+   "module": 3,
+   "tier": "must",
+   "asked": 6,
+   "papers": 9,
+   "notes": [
+    {
+     "module": 3,
+     "pages": "31-35",
+     "url": null,
+     "file": null
+    }
+   ]
+  },
+  {
+   "rank": 12,
+   "name": "Line coding: NRZ, RZ, Manchester, AMI, 2B1Q",
+   "module": 4,
+   "tier": "must",
+   "asked": 6,
+   "papers": 9,
+   "notes": [
+    {
+     "module": 4,
+     "pages": "27-30",
+     "url": null,
+     "file": null
+    }
+   ]
+  },
+  {
+   "rank": 13,
+   "name": "Distance vector, count to infinity, RIP",
+   "module": 2,
+   "tier": "must",
+   "asked": 7,
+   "papers": 9,
+   "notes": [
+    {
+     "module": 2,
+     "pages": "76-78",
+     "url": null,
+     "file": null
+    },
+    {
+     "module": 2,
+     "pages": "86-87",
+     "url": null,
+     "file": null
+    }
+   ]
+  },
+  {
+   "rank": 14,
+   "name": "FTP",
+   "module": 1,
+   "tier": "must",
+   "asked": 6,
+   "papers": 9,
+   "notes": [
+    {
+     "module": 1,
+     "pages": "25-27",
+     "url": null,
+     "file": null
+    }
+   ]
+  },
+  {
+   "rank": 15,
+   "name": "CRC",
+   "module": 3,
+   "tier": "must",
+   "asked": 5,
+   "papers": 9,
+   "notes": [
+    {
+     "module": 3,
+     "pages": "9-11",
+     "url": null,
+     "file": null
+    }
+   ]
+  },
+  {
+   "rank": 16,
+   "name": "Delay, BDP, throughput numericals",
+   "module": 4,
+   "tier": "must",
+   "asked": 7,
+   "papers": 9,
+   "notes": [
+    {
+     "module": 4,
+     "pages": "25-26",
+     "url": null,
+     "file": null
+    },
+    {
+     "module": 2,
+     "pages": "53-54",
+     "url": null,
+     "file": null
+    }
+   ]
+  },
+  {
+   "rank": 17,
+   "name": "Stop-and-Wait, GBN, SR, utilisation",
+   "module": 2,
+   "tier": "must",
+   "asked": 7,
+   "papers": 9,
+   "notes": [
+    {
+     "module": 2,
+     "pages": "9-19",
+     "url": null,
+     "file": null
+    }
+   ]
+  },
+  {
+   "rank": 18,
+   "name": "Physical topologies",
+   "module": 1,
+   "tier": "must",
+   "asked": 4,
+   "papers": 9,
+   "notes": []
+  },
+  {
+   "rank": 19,
+   "name": "HDLC",
+   "module": 3,
+   "tier": "must",
+   "asked": 5,
+   "papers": 9,
+   "notes": [
+    {
+     "module": 3,
+     "pages": "13-14",
+     "url": null,
+     "file": null
+    }
+   ]
+  },
+  {
+   "rank": 20,
+   "name": "Transmission modes (simplex/duplex, cast)",
+   "module": 4,
+   "tier": "must",
+   "asked": 4,
+   "papers": 9,
+   "notes": []
+  },
+  {
+   "rank": 21,
+   "name": "QoS: scheduling, leaky/token bucket, IntServ, DiffServ",
+   "module": 2,
+   "tier": "must",
+   "asked": 7,
+   "papers": 9,
+   "notes": [
+    {
+     "module": 2,
+     "pages": "112-119",
+     "url": null,
+     "file": null
+    }
+   ]
+  },
+  {
+   "rank": 22,
+   "name": "Network types, switching, Internet structure",
+   "module": 1,
+   "tier": "must",
+   "asked": 6,
+   "papers": 9,
+   "notes": [
+    {
+     "module": 1,
+     "pages": "2-5",
+     "url": null,
+     "file": null
+    }
+   ]
+  },
+  {
+   "rank": 23,
+   "name": "IEEE 802.11, hidden/exposed station",
+   "module": 3,
+   "tier": "high",
+   "asked": 5,
+   "papers": 9,
+   "notes": [
+    {
+     "module": 3,
+     "pages": "48-56",
+     "url": null,
+     "file": null
+    }
+   ]
+  },
+  {
+   "rank": 24,
+   "name": "FDM, WDM, TDM, FHSS, DSSS",
+   "module": 4,
+   "tier": "high",
+   "asked": 1,
+   "papers": 9,
+   "notes": [
+    {
+     "module": 4,
+     "pages": "43-50",
+     "url": null,
+     "file": null
+    }
+   ]
+  },
+  {
+   "rank": 25,
+   "name": "Network-layer performance and congestion control",
+   "module": 2,
+   "tier": "high",
+   "asked": 6,
+   "papers": 9,
+   "notes": [
+    {
+     "module": 2,
+     "pages": "53-55",
+     "url": null,
+     "file": null
+    }
+   ]
+  },
+  {
+   "rank": 26,
+   "name": "Email: SMTP, POP3, IMAP, architecture",
+   "module": 1,
+   "tier": "high",
+   "asked": 5,
+   "papers": 9,
+   "notes": [
+    {
+     "module": 1,
+     "pages": "28-32",
+     "url": null,
+     "file": null
+    },
+    {
+     "module": 1,
+     "pages": "36",
+     "url": null,
+     "file": null
+    }
+   ]
+  },
+  {
+   "rank": 27,
+   "name": "Framing, byte/bit stuffing",
+   "module": 3,
+   "tier": "high",
+   "asked": 4,
+   "papers": 9,
+   "notes": [
+    {
+     "module": 3,
+     "pages": "3-5",
+     "url": null,
+     "file": null
+    }
+   ]
+  },
+  {
+   "rank": 28,
+   "name": "PCM, sampling, quantisation, delta modulation",
+   "module": 4,
+   "tier": "high",
+   "asked": 1,
+   "papers": 9,
+   "notes": [
+    {
+     "module": 4,
+     "pages": "33-36",
+     "url": null,
+     "file": null
+    }
+   ]
+  },
+  {
+   "rank": 29,
+   "name": "OSPF, autonomous systems",
+   "module": 2,
+   "tier": "high",
+   "asked": 6,
+   "papers": 9,
+   "notes": [
+    {
+     "module": 2,
+     "pages": "85",
+     "url": null,
+     "file": null
+    },
+    {
+     "module": 2,
+     "pages": "88-91",
+     "url": null,
+     "file": null
+    }
+   ]
+  },
+  {
+   "rank": 30,
+   "name": "Error types, Hamming distance, parity, checksum",
+   "module": 3,
+   "tier": "high",
+   "asked": 5,
+   "papers": 9,
+   "notes": [
+    {
+     "module": 3,
+     "pages": "6-8",
+     "url": null,
+     "file": null
+    },
+    {
+     "module": 3,
+     "pages": "12",
+     "url": null,
+     "file": null
+    }
+   ]
+  },
+  {
+   "rank": 31,
+   "name": "MIME",
+   "module": 1,
+   "tier": "high",
+   "asked": 2,
+   "papers": 9,
+   "notes": [
+    {
+     "module": 1,
+     "pages": "33-35",
+     "url": null,
+     "file": null
+    }
+   ]
+  },
+  {
+   "rank": 32,
+   "name": "Scrambling: B8ZS, HDB3",
+   "module": 4,
+   "tier": "high",
+   "asked": 1,
+   "papers": 9,
+   "notes": [
+    {
+     "module": 4,
+     "pages": "32-33",
+     "url": null,
+     "file": null
+    }
+   ]
+  },
+  {
+   "rank": 33,
+   "name": "DHCP",
+   "module": 2,
+   "tier": "high",
+   "asked": 5,
+   "papers": 9,
+   "notes": [
+    {
+     "module": 2,
+     "pages": "67-69",
+     "url": null,
+     "file": null
+    }
+   ]
+  },
+  {
+   "rank": 34,
+   "name": "Hub, switch, router",
+   "module": 3,
+   "tier": "high",
+   "asked": 2,
+   "papers": 9,
+   "notes": [
+    {
+     "module": 3,
+     "pages": "45-47",
+     "url": null,
+     "file": null
+    }
+   ]
+  },
+  {
+   "rank": 35,
+   "name": "Client-server vs P2P, Chord, BitTorrent",
+   "module": 1,
+   "tier": "high",
+   "asked": 1,
+   "papers": 9,
+   "notes": [
+    {
+     "module": 1,
+     "pages": "14-15",
+     "url": null,
+     "file": null
+    },
+    {
+     "module": 1,
+     "pages": "44-49",
+     "url": null,
+     "file": null
+    }
+   ]
+  },
+  {
+   "rank": 36,
+   "name": "Block coding 4B/5B, 8B/10B",
+   "module": 4,
+   "tier": "high",
+   "asked": 1,
+   "papers": 9,
+   "notes": [
+    {
+     "module": 4,
+     "pages": "31",
+     "url": null,
+     "file": null
+    }
+   ]
+  },
+  {
+   "rank": 37,
+   "name": "IPv6, transition",
+   "module": 2,
+   "tier": "high",
+   "asked": 5,
+   "papers": 9,
+   "notes": [
+    {
+     "module": 2,
+     "pages": "104-111",
+     "url": null,
+     "file": null
+    }
+   ]
+  },
+  {
+   "rank": 38,
+   "name": "Mobile IP: agents, three phases, inefficiency",
+   "module": 3,
+   "tier": "high",
+   "asked": 2,
+   "papers": 9,
+   "notes": [
+    {
+     "module": 3,
+     "pages": "62-66",
+     "url": null,
+     "file": null
+    }
+   ]
+  },
+  {
+   "rank": 39,
+   "name": "Signals, bandwidth, impairments, Nyquist, Shannon",
+   "module": 4,
+   "tier": "high",
+   "asked": 0,
+   "papers": 9,
+   "notes": [
+    {
+     "module": 4,
+     "pages": "17-25",
+     "url": null,
+     "file": null
+    }
+   ]
+  },
+  {
+   "rank": 40,
+   "name": "Socket interface, socket addresses",
+   "module": 1,
+   "tier": "high",
+   "asked": 0,
+   "papers": 9,
+   "notes": [
+    {
+     "module": 1,
+     "pages": "16-17",
+     "url": null,
+     "file": null
+    }
+   ]
+  },
+  {
+   "rank": 41,
+   "name": "Multicast routing, IGMP",
+   "module": 2,
+   "tier": "high",
+   "asked": 5,
+   "papers": 9,
+   "notes": [
+    {
+     "module": 2,
+     "pages": "96-103",
+     "url": null,
+     "file": null
+    }
+   ]
+  },
+  {
+   "rank": 42,
+   "name": "PPP: services, frame, phases, PAP/CHAP",
+   "module": 3,
+   "tier": "high",
+   "asked": 1,
+   "papers": 9,
+   "notes": [
+    {
+     "module": 3,
+     "pages": "14-17",
+     "url": null,
+     "file": null
+    }
+   ]
+  },
+  {
+   "rank": 43,
+   "name": "ASN.1",
+   "module": 4,
+   "tier": "high",
+   "asked": 0,
+   "papers": 9,
+   "notes": [
+    {
+     "module": 4,
+     "pages": "13-17",
+     "url": null,
+     "file": null
+    }
+   ]
+  },
+  {
+   "rank": 44,
+   "name": "IPv4 header, fragmentation",
+   "module": 2,
+   "tier": "quick",
+   "asked": 4,
+   "papers": 9,
+   "notes": [
+    {
+     "module": 2,
+     "pages": "57-62",
+     "url": null,
+     "file": null
+    }
+   ]
+  },
+  {
+   "rank": 45,
+   "name": "ASK, FSK, PSK, QAM",
+   "module": 4,
+   "tier": "quick",
+   "asked": 0,
+   "papers": 9,
+   "notes": [
+    {
+     "module": 4,
+     "pages": "37-41",
+     "url": null,
+     "file": null
+    }
+   ]
+  },
+  {
+   "rank": 46,
+   "name": "Bluetooth",
+   "module": 3,
+   "tier": "quick",
+   "asked": 0,
+   "papers": 9,
+   "notes": [
+    {
+     "module": 3,
+     "pages": "57-60",
+     "url": null,
+     "file": null
+    }
+   ]
+  },
+  {
+   "rank": 47,
+   "name": "UDP, TCP vs UDP",
+   "module": 2,
+   "tier": "quick",
+   "asked": 6,
+   "papers": 9,
+   "notes": [
+    {
+     "module": 2,
+     "pages": "20-23",
+     "url": null,
+     "file": null
+    },
+    {
+     "module": 2,
+     "pages": "47",
+     "url": null,
+     "file": null
+    }
+   ]
+  },
+  {
+   "rank": 48,
+   "name": "FDMA, TDMA, CDMA",
+   "module": 3,
+   "tier": "quick",
+   "asked": 0,
+   "papers": 9,
+   "notes": [
+    {
+     "module": 3,
+     "pages": "28-30",
+     "url": null,
+     "file": null
+    }
+   ]
+  },
+  {
+   "rank": 49,
+   "name": "AM, FM, PM",
+   "module": 4,
+   "tier": "quick",
+   "asked": 0,
+   "papers": 9,
+   "notes": [
+    {
+     "module": 4,
+     "pages": "41-43",
+     "url": null,
+     "file": null
+    }
+   ]
+  },
+  {
+   "rank": 50,
+   "name": "BGP, path vector",
+   "module": 2,
+   "tier": "quick",
+   "asked": 5,
+   "papers": 9,
+   "notes": [
+    {
+     "module": 2,
+     "pages": "82-83",
+     "url": null,
+     "file": null
+    },
+    {
+     "module": 2,
+     "pages": "92-96",
+     "url": null,
+     "file": null
+    }
+   ]
+  },
+  {
+   "rank": 51,
+   "name": "Reservation, polling, token passing",
+   "module": 3,
+   "tier": "quick",
+   "asked": 0,
+   "papers": 9,
+   "notes": [
+    {
+     "module": 3,
+     "pages": "26-27",
+     "url": null,
+     "file": null
+    }
+   ]
+  },
+  {
+   "rank": 52,
+   "name": "ICMP",
+   "module": 2,
+   "tier": "quick",
+   "asked": 3,
+   "papers": 9,
+   "notes": [
+    {
+     "module": 2,
+     "pages": "75",
+     "url": null,
+     "file": null
+    }
+   ]
+  },
+  {
+   "rank": 53,
+   "name": "Virtual LANs",
+   "module": 3,
+   "tier": "quick",
+   "asked": 0,
+   "papers": 9,
+   "notes": [
+    {
+     "module": 3,
+     "pages": "43-44",
+     "url": null,
+     "file": null
+    }
+   ]
+  },
+  {
+   "rank": 54,
+   "name": "Network services, datagram vs virtual circuit",
+   "module": 2,
+   "tier": "quick",
+   "asked": 3,
+   "papers": 9,
+   "notes": [
+    {
+     "module": 2,
+     "pages": "48-52",
+     "url": null,
+     "file": null
+    }
+   ]
+  },
+  {
+   "rank": 55,
+   "name": "WiMAX",
+   "module": 3,
+   "tier": "quick",
+   "asked": 0,
+   "papers": 9,
+   "notes": [
+    {
+     "module": 3,
+     "pages": "61",
+     "url": null,
+     "file": null
+    }
+   ]
+  },
+  {
+   "rank": 56,
+   "name": "Transport service primitives",
+   "module": 2,
+   "tier": "quick",
+   "asked": 4,
+   "papers": 9,
+   "notes": []
+  },
+  {
+   "rank": 57,
+   "name": "PF_PACKET, SOCK_PACKET, DLPI (hands-on)",
+   "module": 3,
+   "tier": "quick",
+   "asked": 0,
+   "papers": 9,
+   "notes": []
+  },
+  {
+   "rank": 58,
+   "name": "Flooding",
+   "module": 2,
+   "tier": "quick",
+   "asked": 2,
+   "papers": 9,
+   "notes": []
+  },
+  {
+   "rank": 59,
+   "name": "Routing algorithm types, DV vs LS vs PV",
+   "module": 2,
+   "tier": "quick",
+   "asked": 3,
+   "papers": 9,
+   "notes": [
+    {
+     "module": 2,
+     "pages": "84",
+     "url": null,
+     "file": null
+    }
+   ]
+  },
+  {
+   "rank": 60,
+   "name": "Optimality principle, sink tree",
+   "module": 2,
+   "tier": "quick",
+   "asked": 3,
+   "papers": 9,
+   "notes": []
+  },
+  {
+   "rank": 61,
+   "name": "Transport services: ports, flow/error control, conn-oriented",
+   "module": 2,
+   "tier": "quick",
+   "asked": 2,
+   "papers": 9,
+   "notes": [
+    {
+     "module": 2,
+     "pages": "2-8",
+     "url": null,
+     "file": null
+    }
+   ]
+  },
+  {
+   "rank": 62,
+   "name": "Forwarding, longest prefix, aggregation, MPLS",
+   "module": 2,
+   "tier": "quick",
+   "asked": 0,
+   "papers": 9,
+   "notes": [
+    {
+     "module": 2,
+     "pages": "71-74",
+     "url": null,
+     "file": null
+    }
+   ]
+  },
+  {
+   "rank": 63,
+   "name": "NAT",
+   "module": 2,
+   "tier": "quick",
+   "asked": 0,
+   "papers": 9,
+   "notes": [
+    {
+     "module": 2,
+     "pages": "70",
+     "url": null,
+     "file": null
+    }
+   ]
+  },
+  {
+   "rank": 64,
+   "name": "Linux routing table, ip route (hands-on)",
+   "module": 2,
+   "tier": "quick",
+   "asked": 0,
+   "papers": 9,
+   "notes": []
+  }
+ ],
+ "predicted": {
+  "A": [
+   {
+    "n": "1",
+    "text": "List any six uses of computer networks.",
+    "marks": 3,
+    "seen": [
+     "May 2025",
+     "Jun 2026"
+    ],
+    "topic_rank": 22
+   },
+   {
+    "n": "2",
+    "text": "Explain the persistence and non-persistence connection in HTTP. Consider a webpage has 1 HTML file and 11 images in it. How many TCP connections are required if it uses persistence and non-persistence connection.",
+    "marks": 3,
+    "seen": [
+     "Nov 2026"
+    ],
+    "topic_rank": 10
+   },
+   {
+    "n": "3",
+    "text": "An organization is granted the block 130.56.0.0/16. The administrator wants to create 1024 subnets. a) Find the number of addresses in each subnet. b) Find the subnet prefix.",
+    "marks": 3,
+    "seen": [
+     "Nov 2026"
+    ],
+    "topic_rank": 9
+   },
+   {
+    "n": "4",
+    "text": "Identify and describe the scheduling techniques to improve the quality of service (QoS).",
+    "marks": 3,
+    "seen": [
+     "Dec 2022",
+     "Nov 2025"
+    ],
+    "topic_rank": 21
+   },
+   {
+    "n": "5",
+    "text": "Explain the working of the address resolution protocol (ARP). Describe the ARP request-response cycle, ARP cache, and proxy ARP.",
+    "marks": 3,
+    "seen": [
+     "Dec 2021",
+     "Jun 2024",
+     "Jun 2026"
+    ],
+    "topic_rank": 11
+   },
+   {
+    "n": "6",
+    "text": "Explain and compare different persistence methods used in CSMA with suitable diagrams.",
+    "marks": 3,
+    "seen": [
+     "Nov 2026"
+    ],
+    "topic_rank": 6
+   },
+   {
+    "n": "7",
+    "text": "What is the transmission time of a packet sent by a station if the length of the packet is 1 million bytes and the bandwidth of the channel is 200 Kbps?",
+    "marks": 3,
+    "seen": [
+     "Dec 2021"
+    ],
+    "topic_rank": 16
+   },
+   {
+    "n": "8",
+    "text": "Define simplex, half-duplex, full-duplex transmission modes. Give one example for each.",
+    "marks": 3,
+    "seen": [
+     "Dec 2021",
+     "Jun 2024"
+    ],
+    "topic_rank": 20
+   }
+  ],
+  "B": [
+   {
+    "module": 1,
+    "options": [
+     [
+      {
+       "n": "9a",
+       "text": "Compare the layers in OSI and TCP/IP reference model with necessary diagrams. Write five differences between OSI and TCP/IP reference model.",
+       "marks": 5,
+       "seen": [
+        "Dec 2022",
+        "Jun 2024",
+        "Nov 2024",
+        "Nov 2025",
+        "Jun 2026"
+       ],
+       "topic_rank": 1
+      },
+      {
+       "n": "9b",
+       "text": "Distinguish between iterative and recursive query resolution with suitable diagrams.",
+       "marks": 4,
+       "seen": [
+        "Dec 2023",
+        "Jun 2024",
+        "Jun 2026"
+       ],
+       "topic_rank": 7
+      }
+     ],
+     [
+      {
+       "n": "10a",
+       "text": "How does FTP work? Explain the FTP commands and replies.",
+       "marks": 5,
+       "seen": [
+        "Dec 2021",
+        "Nov 2024"
+       ],
+       "topic_rank": 14
+      },
+      {
+       "n": "10b",
+       "text": "Compare the types of networks formed based on topology. Discuss the advantages and disadvantages of each type.",
+       "marks": 4,
+       "seen": [
+        "Dec 2022"
+       ],
+       "topic_rank": 18
+      }
+     ]
+    ]
+   },
+   {
+    "module": 2,
+    "options": [
+     [
+      {
+       "n": "11a",
+       "text": "Explain the three-way handshake in TCP connection establishment with a suitable diagram.",
+       "marks": 5,
+       "seen": [
+        "Dec 2023",
+        "Jun 2026",
+        "Nov 2026"
+       ],
+       "topic_rank": 2
+      },
+      {
+       "n": "11b",
+       "text": "Illustrate link state routing with a proper example.",
+       "marks": 4,
+       "seen": [
+        "Dec 2023",
+        "Jun 2024",
+        "Nov 2024",
+        "May 2025"
+       ],
+       "topic_rank": 5
+      }
+     ],
+     [
+      {
+       "n": "12a",
+       "text": "Explain the count-to-infinity problem in the distance-vector routing protocol and provide its solutions.",
+       "marks": 5,
+       "seen": [
+        "Dec 2021",
+        "Dec 2022",
+        "Nov 2025",
+        "Nov 2026"
+       ],
+       "topic_rank": 13
+      },
+      {
+       "n": "12b",
+       "text": "In a Stop-and-Wait protocol, a communication link has a bandwidth of 1 Mbps, and the round-trip propagation delay is 20 milliseconds. Calculate the bandwidth-delay product. If each data packet is 1,000 bits long, calculate the link utilization percentage using the Stop-and-Wait protocol. Calculate the link utilization percentage if a sliding-window protocol allows the sender to transmit up to 15 packets before waiting for acknowledgements.",
+       "marks": 4,
+       "seen": [
+        "Nov 2026"
+       ],
+       "topic_rank": 17
+      }
+     ]
+    ]
+   },
+   {
+    "module": 3,
+    "options": [
+     [
+      {
+       "n": "13a",
+       "text": "Draw and explain Ethernet frame format.",
+       "marks": 5,
+       "seen": [
+        "Dec 2022",
+        "Jun 2024",
+        "May 2025"
+       ],
+       "topic_rank": 3
+      },
+      {
+       "n": "13b",
+       "text": "A bit stream 1101011011 is to be transmitted using CRC with generator polynomial x4+x+1. Show the transmitted bit string.",
+       "marks": 4,
+       "seen": [
+        "Dec 2021",
+        "Dec 2023",
+        "Nov 2025",
+        "Jun 2026"
+       ],
+       "topic_rank": 15
+      }
+     ],
+     [
+      {
+       "n": "14a",
+       "text": "Explain the working of HDLC protocol. Draw HDLC frame format and the different types of HDLC control frames.",
+       "marks": 5,
+       "seen": [
+        "Dec 2022",
+        "Nov 2024",
+        "Nov 2025"
+       ],
+       "topic_rank": 19
+      },
+      {
+       "n": "14b",
+       "text": "Draw and explain the frame format of IEEE 802.11.",
+       "marks": 4,
+       "seen": [
+        "Dec 2021",
+        "Dec 2023"
+       ],
+       "topic_rank": 23
+      }
+     ]
+    ]
+   },
+   {
+    "module": 4,
+    "options": [
+     [
+      {
+       "n": "15a",
+       "text": "Explain the different unguided transmission media.",
+       "marks": 5,
+       "seen": [
+        "Nov 2025",
+        "Nov 2026"
+       ],
+       "topic_rank": 4
+      },
+      {
+       "n": "15b",
+       "text": "Explain SNMP basic components and their functions.",
+       "marks": 4,
+       "seen": [
+        "Dec 2021",
+        "Jun 2024",
+        "Nov 2025"
+       ],
+       "topic_rank": 8
+      }
+     ],
+     [
+      {
+       "n": "16a",
+       "text": "Discuss the different signal encoding schemes used in the physical layer. Sketch waveforms for the binary sequence 10100111001 using Manchester and differential Manchester encoding schemes.",
+       "marks": 5,
+       "seen": [
+        "Dec 2023",
+        "Nov 2024",
+        "Nov 2025"
+       ],
+       "topic_rank": 12
+      },
+      {
+       "n": "16b",
+       "text": "A communication channel with a frequency range from 800 MHz to 810 MHz is used to multiplex five input signals using Frequency Division Multiplexing (FDM). A guard band of 100 kHz is required between adjacent signals. Assume that the remaining bandwidth is divided equally among the five signals. Find the total bandwidth, the bandwidth occupied by the guard bands, the usable bandwidth, the bandwidth allocated to each input signal and the frequency range allocated to each input signal.",
+       "marks": 4,
+       "seen": [
+        "Nov 2026"
+       ],
+       "topic_rank": 24
+      }
+     ]
+    ]
+   }
+  ]
+ },
+ "backup": {
+  "A": [
+   {
+    "n": "1",
+    "text": "List out any three features of World Wide Web.",
+    "marks": 3,
+    "seen": [
+     "Nov 2024",
+     "May 2025"
+    ],
+    "topic_rank": 10
+   },
+   {
+    "n": "2",
+    "text": "Illustrate layering principle with necessary diagrams.",
+    "marks": 3,
+    "seen": [
+     "Dec 2022"
+    ],
+    "topic_rank": 1
+   },
+   {
+    "n": "3",
+    "text": "Differentiate between open loop and closed loop approaches for congestion control. Give one example for each.",
+    "marks": 3,
+    "seen": [
+     "Dec 2022",
+     "Dec 2023",
+     "May 2025"
+    ],
+    "topic_rank": 25
+   },
+   {
+    "n": "4",
+    "text": "What are the primitives used for a simple transport service (connection oriented)?",
+    "marks": 3,
+    "seen": [
+     "Dec 2021",
+     "Dec 2023",
+     "May 2025",
+     "Jun 2026"
+    ],
+    "topic_rank": 56
+   },
+   {
+    "n": "5",
+    "text": "A bit string 0111101111101111110 needs to be transmitted at the data link layer. If the flag used is 01111110, what is the string actually transmitted after bit stuffing?",
+    "marks": 3,
+    "seen": [
+     "Dec 2021"
+    ],
+    "topic_rank": 27
+   },
+   {
+    "n": "6",
+    "text": "Differentiate between bridges and switches.",
+    "marks": 3,
+    "seen": [
+     "Dec 2022"
+    ],
+    "topic_rank": 34
+   },
+   {
+    "n": "7",
+    "text": "Differentiate between the working principles of 4B/5B coding and 8B/10B coding with figures.",
+    "marks": 3,
+    "seen": [
+     "Nov 2026"
+    ],
+    "topic_rank": 36
+   },
+   {
+    "n": "8",
+    "text": "Explain the working principle of a fiber-optic cable with a suitable diagram.",
+    "marks": 3,
+    "seen": [
+     "Nov 2026"
+    ],
+    "topic_rank": 4
+   }
+  ],
+  "B": [
+   {
+    "module": 1,
+    "options": [
+     [
+      {
+       "n": "9",
+       "text": "Summarize the architecture of electronic mail system with neat diagram.",
+       "marks": 9,
+       "seen": [
+        "Dec 2022",
+        "Dec 2023",
+        "Nov 2025"
+       ],
+       "topic_rank": 26
+      }
+     ],
+     [
+      {
+       "n": "10",
+       "text": "What is the purpose of MIME? Explain its header fields.",
+       "marks": 9,
+       "seen": [
+        "Nov 2024"
+       ],
+       "topic_rank": 31
+      }
+     ]
+    ]
+   },
+   {
+    "module": 2,
+    "options": [
+     [
+      {
+       "n": "11",
+       "text": "Draw the header of IPv4 and explain any three fields.",
+       "marks": 9,
+       "seen": [
+        "Dec 2021",
+        "Nov 2025",
+        "Nov 2026"
+       ],
+       "topic_rank": 44
+      }
+     ],
+     [
+      {
+       "n": "12",
+       "text": "Draw and explain BOOTP message format.",
+       "marks": 9,
+       "seen": [
+        "Dec 2023",
+        "Jun 2024"
+       ],
+       "topic_rank": 33
+      }
+     ]
+    ]
+   },
+   {
+    "module": 3,
+    "options": [
+     [
+      {
+       "n": "13",
+       "text": "Consider a binary code that consists of only four valid codewords: 00000, 01011, 10101, 11110. Let the minimum Hamming distance of the code be p, and the maximum number of erroneous bits that can be corrected by the code be q. Calculate the values of p and q.",
+       "marks": 9,
+       "seen": [
+        "Nov 2026"
+       ],
+       "topic_rank": 30
+      }
+     ],
+     [
+      {
+       "n": "14",
+       "text": "Explain, with a proper diagram, the three phases of Mobile IP.",
+       "marks": 9,
+       "seen": [
+        "Nov 2026"
+       ],
+       "topic_rank": 38
+      }
+     ]
+    ]
+   },
+   {
+    "module": 4,
+    "options": [
+     [
+      {
+       "n": "15",
+       "text": "Explain the different steps involved in Pulse Code Modulation (PCM) encoding.",
+       "marks": 9,
+       "seen": [
+        "Nov 2026"
+       ],
+       "topic_rank": 28
+      }
+     ],
+     [
+      {
+       "n": "16",
+       "text": "Explain what is meant by scrambling and its different techniques.",
+       "marks": 9,
+       "seen": [
+        "Nov 2026"
+       ],
+       "topic_rank": 32
+      }
+     ]
+    ]
+   }
+  ]
+ },
+ "module_notes": [],
+ "confidence": {
+  "papers_used": [
+   "Dec 2021",
+   "Dec 2022",
+   "Dec 2023",
+   "Jun 2024",
+   "Nov 2024",
+   "May 2025",
+   "Nov 2025",
+   "Jun 2026",
+   "Nov 2026"
+  ],
+  "basis": "backtest",
+  "backtest": {
+   "20%": {
+    "mean": 0.4311111111111111,
+    "worst": 0.37,
+    "random": 0.286925
+   },
+   "30%": {
+    "mean": 0.5516666666666666,
+    "worst": 0.5,
+    "random": 0.40678055555555553
+   },
+   "40%": {
+    "mean": 0.6966666666666667,
+    "worst": 0.62,
+    "random": 0.516325
+   },
+   "50%": {
+    "mean": 0.7577777777777778,
+    "worst": 0.6666666666666666,
+    "random": 0.624175
+   },
+   "60%": {
+    "mean": 0.8505555555555555,
+    "worst": 0.7833333333333333,
+    "random": 0.717125
+   },
+   "70%": {
+    "mean": 0.9038888888888889,
+    "worst": 0.7833333333333333,
+    "random": 0.8071833333333334
+   },
+   "80%": {
+    "mean": 0.9283333333333333,
+    "worst": 0.9,
+    "random": 0.8864777777777778
+   }
+  },
+  "counts": {
+   "papers": 9,
+   "questions": 266
+  }
+ },
+ "pdf": {
+  "set1": "/pdf/PCCST501-set1.pdf",
+  "set2": "/pdf/PCCST501-set2.pdf"
+ }
+}
