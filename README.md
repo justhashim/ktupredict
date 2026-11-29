@@ -1,84 +1,91 @@
-# KTUPredict
+# <img src="public/apple-touch-icon.png" alt="" width="36" height="36"> KTUPredict
 
-Static site (`https://ktupredict.vercel.app`) that publishes exam forecasts made by the `ktu-exam-predictor` skill: one page per KTU course with ranked topics, the notes pages to read, a predicted paper, a backup paper, and Set 1 / Set 2 practice PDFs. Not affiliated with APJ Abdul Kalam Technological University.
+I built [KTUPredict](https://ktupredict.vercel.app) to answer a question before a KTU exam: what should I study first?
 
-A Python export (`exporter/`, standard library only) turns a predictor folder into gated course JSON in `courses/`. Astro builds those files into static pages. Optional analytics uses a Vercel Function to accept events.
+Search for a course code or browse by branch and semester. If a forecast is ready, you'll see the topics I'd start with, the notes pages to read, and practice papers when available. If the course isn't ready yet, you can request it from its page.
 
-## Owner workflow
+The papers are for practice. They aren't official or leaked KTU papers, and the forecast can't tell you what will come. KTUPredict isn't affiliated with APJ Abdul Kalam Technological University. The notes and past papers come from [ktunotes](https://ktunotes.in).
 
-1. Run the predictor for a course (`ktu.py prepare ...`, then any fixes).
-2. Export: `python3 -m exporter export --study "$HOME/Documents/Study Materials"`
-   It prints `LIVE <code>` or `SKIP <code>: <reasons>` for every course. To look at failing courses too, add `--preview` (writes `courses-preview/`, never committed), then `COURSES_DIR=courses-preview pnpm run dev`. Preview pages show a "PREVIEW: failed gate because ..." banner.
-3. PDFs: `pnpm run pdf` (first time only: `pnpm exec playwright install chromium`). It rebuilds the site, prints Set 1 and Set 2 for every live course into `public/pdf/`, and deletes PDFs of courses that are no longer live.
-4. Tests: `python3 -m unittest discover -s tests && pnpm run test:site`
-5. Commit course updates on a branch and open a pull request. Vercel builds from Git.
-6. Refresh the course list now and then: `python3 -m exporter catalogue` (reads the ktunotes catalogue, keeps CSE, ECE, EEE, Mechanical and Civil, writes `data/catalogue.json`).
+[Run locally](#run-locally) · [Publish a course](#publish-a-course) · [How forecasts work](#how-forecasts-work)
 
-Requests come in through the Google Form (see `src/site.config.ts` for the URL and field ids); the owner sorts the response sheet by count to choose what to run next.
+## Run locally
 
-## Private audience analytics
+Use Node.js 22.22 or later and the pnpm version pinned in [`package.json`](package.json). The site already has [course JSON](courses/) checked in, so you can start it without the predictor or a Vercel project.
 
-The Astro report is a separate local build. `pnpm run analytics` prints a `file://` URL to a report in a directory accessible to your OS account. There is no hosted dashboard, sign-in page, or public data-read API. Keep the generated report off shared drives and hosting.
+```sh
+pnpm install --frozen-lockfile
+pnpm run dev
+```
 
-1. Connect a dedicated [Upstash Redis database](https://upstash.com/docs/redis/features/restapi) to the Vercel **Production** environment. The collector accepts the Marketplace variables `KV_REST_API_URL` and `KV_REST_API_TOKEN`, or a manually configured pair of `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` (the standard token). Set `AUDIENCE_ORIGIN=https://ktupredict.vercel.app` (use the exact production origin, with no trailing slash).
-2. Set `PUBLIC_AUDIENCE_METRICS=1` in Production and redeploy. The tracker is disabled by default. The collector is write-only and its origin check filters normal cross-site browser requests; it does not authenticate analytics events. Rate-limit `/api/measure` in the [Vercel Firewall](https://vercel.com/docs/vercel-firewall/vercel-waf/rate-limiting) if available, and monitor usage.
-3. Locally, set `UPSTASH_REDIS_REST_URL` and `AUDIENCE_READ_TOKEN` (the read-only token) in the gitignored `.env.analytics`; restrict the file to your OS account. The Marketplace names for these credentials are `KV_REST_API_URL` and `KV_REST_API_READ_ONLY_TOKEN`. Run `pnpm run analytics` when you want a fresh 30-day snapshot.
+Astro prints the local URL. Run `pnpm run build` to build the static site into `dist/`.
 
-Use **course traffic and request-form opens** to decide which forecasts to prioritize (check actual submissions in Google Forms). Compare **scroll depth, notes and PDF clicks** to decide what should sit higher on course pages. Compare **first content, focused time to first action, and focused time per view** by viewport size to separate rendering delays from possible navigation friction. Long focused time can mean reading or idling; check it against actions. Timing and rates reflect received events only. The report stores daily aggregates for about 31 days and does not show identities, individual journeys, raw searches, or recordings.
+For tests, use Python 3.12 or newer, Chromium from Playwright, and Poppler's PDF tools (`poppler-utils` on Ubuntu).
 
-For deeper performance diagnosis, add [Core Web Vitals](https://web.dev/articles/vitals) at the 75th percentile by viewport: LCP for main content, INP for interaction responsiveness, and CLS for layout shifts. The current first-content metric is FCP.
+```sh
+pnpm exec playwright install chromium
+python3 -m unittest discover -s tests
+pnpm run test:site
+```
 
-## What the quality gate checks
+The site tests build [fixture pages](site-fixtures/) before running. The exporter tests use committed fixtures, so they don't need your study folder.
 
-A course goes live only if all of these hold (`exporter/gate.py`, `exporter/course.py`):
+## Publish a course
 
-1. At least 4 usable past papers (the model paper does not count).
-2. The ranking beats random picks by at least 10 percentage points at the headline share (on the same basis as the headline), and the backtest's worst case is not below random at 40% of the syllabus.
-3. At most 20% of questions are flagged as garbled by the predictor.
-4. None of these predictor warnings: an older course looks like a different course; no question repeated between past papers; too few past papers.
-5. Set 1 can be filled entirely with clean question text (`exporter/garble.py`: no "text withheld" marker, not flagged, and the words look like English or the course's own vocabulary). A slot with no clean wording takes the next-ranked unused topic of its module; if the module has none, the slot fails. When Set 1 fails that way or prints a question twice, a second build may reuse an already-used topic with a different wording from the official model paper (never a past-paper wording); it is kept only if it fills every slot with no question printed twice.
+1. Run `ktu.py prepare` from the `ktu-exam-predictor` skill for the course. Check the results and fix any problems it reports.
+2. Export the forecasts:
 
-Module-level warnings do not block; they become "study this whole module" notes. Set 2 is offered only when every module can be filled with clean questions; otherwise the course goes live with Set 1 alone.
+   ```sh
+   python3 -m exporter export --study "$HOME/Documents/Study Materials"
+   ```
 
-The headline ("study N topics, about X/60") is read from the curves the predictor stored in `results.json`, not recomputed: the last `holdout` entry's curve named by `rank_method` when present, otherwise the backtest mean. The page says "on the model paper" when that holdout paper is the official model paper.
+   Look for `LIVE`, `LIVE*` (released below the usual bar), or `SKIP` with a reason. To see why a skipped course didn't pass, add `--preview` to the export command and start Astro with `COURSES_DIR=courses-preview pnpm run dev`.
+3. Run `pnpm run pdf` to regenerate the practice papers in `public/pdf/`. Install Playwright's Chromium first if you haven't already. The script removes PDFs no longer listed in the course data.
+4. Run both test suites, then open a pull request with the course JSON, PDFs, and any catalogue changes. Vercel builds previews from Git and deploys `main` after the PR is merged.
 
-### First-exam tier
+Check the Google Form responses to see which courses people are asking for. The form is configured in [`src/site.config.ts`](src/site.config.ts).
 
-A course whose first exam has not happened has no past paper, so the normal gate always removes it (rule 1 cannot be waived). The owner may opt it in with `{"first_exam": true, "reason": "..."}` in `exporter/data/overrides.json` (`waive` is then optional). The tier is meant only for a course whose predecessor has a completely different syllabus and which is more application-level. Every check is required (`exporter/first_exam.py`), otherwise the course is skipped with the reasons and never goes live:
+Run `python3 -m exporter catalogue` to refresh [`data/catalogue.json`](data/catalogue.json) from ktunotes. It keeps CSE, ECE, EEE, Mechanical, and Civil. If the predictor skill lives somewhere else, pass its directory with `--skill`.
 
-- the predictor folder's `subject.json` has a `syllabus_change` object (`old_code`, 2 to 12 capitals or digits, `overlap`, `old_co_levels`, `new_co_levels`);
-- `syllabus_change.overlap` is between 0 and 0.10 (the share of the old course's past questions that fit the new syllabus);
-- the new course outcomes' share at Apply or higher (Bloom level names: Remember, Understand, Apply, Analyse/Analyze, Evaluate, Create) is strictly greater than the old course's;
-- the course has no usable past papers of its own, in `papers.json` or in `results.json` (the model paper is the entry with `model: true`); if one appears, the tier no longer applies and the override must be removed;
-- at least one official model paper with questions;
-- Set 1 fills with clean text (rule 5, built from the model paper as usual);
-- at most 20% of questions flagged as garbled, and no "looks like a different course" warning;
-- Set 1 and Set 2 together have a question for every topic group. A topic's group is its `family` (from topics.json, else from `results.json` `topics[].family`, topics.json winning), else the topic's own key; a group is covered when any topic in it has a question in Set 1 or Set 2. A course whose topics have no families is counted topic by topic, as before.
+## How forecasts work
 
-Rules 1 and 2, the holdout check, the headline and the warnings "Only N past papers", "No past papers with questions" and "No question repeated" do not apply. Set 2 comes from `practice.json` in the predictor folder: `{"questions": [{"module", "part": "A"|"B", "marks", "topic", "text", "source"}]}`. Per module the first Part A questions fill the A slots and the first two Part B questions become the two options (marks come from the paper pattern); a question whose topic belongs to another module is dropped; a text already in Set 1 or Set 2 is never repeated; each question keeps its `source`. If any module cannot be filled there is no Set 2, and the topic-coverage check then normally fails. The file is untrusted text and is type-checked on load.
+The predictor gathers past papers and module notes, maps questions to syllabus topics, and ranks the topics. The Python exporter checks those results and writes [course JSON](courses/). Astro turns the JSON into the course pages. The [About page](https://ktupredict.vercel.app/about/) explains the numbers students see.
 
-The course JSON gets `status: "live"`, `headline: null` and a `first_exam` block (`reason`, `old_code`, `overlap`, `old_apply`, `new_apply` as 0 to 1 fractions, `covered`, `of` (topic groups when `groups: true`, else topics), `model_left_out`). The page keeps to study content: a one-line badge, "First exam: no past papers yet", which opens a short explanation when clicked (built from the syllabus, model paper and notes; why the old course was not used, with its overlap; "Set 1 and Set 2 cover N of N topics", or "topic groups" when families exist). There is no headline, notice block or backtest table. Set 1 is headed "Practice paper (Set 1)" and captioned "Model paper questions, regrouped" (plus "; N left out") with "Not an official KTU paper", and Set 2 "More practice questions, not past papers"; question sources stay in `practice.json`, not on the page. Home and semester lists show a "First exam" chip.
+The headline estimates how many marks the top topics covered in rolling tests on past papers. It uses the smallest tested study share that reached 75% of marks, up to 60% of the syllabus. If no share reached 75%, it uses the 60% result. When we have a newer paper that was kept out of the ranking, the page shows that result separately.
 
-## Topic fields the page uses
+### What has to pass
 
-- `marks` (every topic, from `results.json` topics): the marks the topic carried in past papers (summed over papers, the model paper counted double; for a first-exam course, the model paper). It is only a sort key for the page's "By marks" order and is never shown; the Order control is hidden when every topic has 0. On archive courses `marks` keeps its older meaning, the marks that came in the real paper.
-- `short_notes.json` (optional, in the predictor folder): `{"notes": {"<TOPIC_KEY>": {"points": ["...", "..."]}}}`. It is untrusted text. `points` must be a list of 1 to 8 strings, each 1 to 300 characters after whitespace is collapsed; an entry that breaks this is dropped, and so is a key that is not one of the course's topics. The export prints a `WARN <code>: short_notes.json: ...` line for each dropped entry and each unknown key. Valid entries become `short: [...]` on the topic, and the page shows them in a collapsed "Short note" disclosure with a "For detail: Notes pages X–Y" link. Print pages are unaffected.
+- At least four usable past papers, excluding model papers.
+- In the rolling tests, the ranking must beat random picks by at least 10 percentage points on average across the 30%, 40%, 50%, and 60% study shares.
+- If a newer paper was kept out of the ranking, its curves must be complete and the ranking must at least match random picks on average across those shares.
+- At most 20% of questions can be flagged as garbled. Warnings about a mismatched older course, no repeated questions, or too few papers block publication.
+- Set 1 must fill every slot with readable questions and no duplicates. The exporter can retry using different wording from the official model paper for a topic already picked. Set 2 is only offered if it can fill every module with readable questions.
 
-## Skill changes the site depends on
+[`exporter/gate.py`](exporter/gate.py) contains the score checks. A course-specific [override](exporter/data/overrides.json) can waive the 10-point margin, and the course page says when it does. Module-level warnings show up as study notes. Courses listed in [`exporter/data/archive.json`](exporter/data/archive.json) show what actually came in the exam and label when the forecast was made or rebuilt.
 
-- Done (skill v1.5.0): each notes record in `materials.json` has a `url` (the Drive `/file/d/<id>/view` link). Notes links now resolve offline from `materials.json` (`exporter/links.py`), in this order: the exact file named in the topic's `notes_src` (stems compared without `.pdf` and surrounding spaces, case-sensitive first, then case-insensitive), the same file through the `--drive` resolver, the module's notes url from `materials.json` (study notes before problem/question/PYQ/model-paper sheets, then names starting with the module token, then records order), then the `--drive` module fallback. A notes file name is matched to a module by an `M`, `MOD`/`MODULE` token (1 to 6, or Roman I to VI after MOD/MODULE, such as "CN Module 1" or "PBCST504 MC M4"); a name that names several modules or a range or list ("M1-M4 FULL", "M1-4", "Module 1 and 2") or only a course code gets none. Every url still goes through `is_allowed_url`. Old predictor folders without a `url` still show "Module 3 notes · pages 55-79" and the file name without a link; re-run `ktu.py prepare` to refresh them.
-- Store the "looks like a different course" warning in `results.json` `warnings`, so the gate can see it (today it is only in console output and `FORECAST.md` when present).
+<details>
+<summary>Courses with no past papers</summary>
 
-## Safety rules
+To opt in a course, add `"first_exam": true` and a `"reason"` to its override. In `subject.json`, `syllabus_change` must list `old_code`, `overlap`, `old_co_levels`, and `new_co_levels`. The overlap must be 10% or less, and the new course must have a greater share of outcomes at Apply level or higher.
 
-- The export reads only `*.json`, `FORECAST.md` and `notes/*.txt` from study folders and never imports or runs code from them or from the skill. Only `exporter catalogue` and one opt-in parity test import the skill's scripts.
-- Course text is untrusted. Pages render it through Astro's default escaping only (no `set:html`, no `innerHTML`, no markdown rendering), and links are shown only for the allowed hosts: `drive.google.com` (`/file/d/<id>/view` only), `ktunotes.in`, `ktunotes.live` and its subdomains.
-- No worked answers anywhere.
+[`exporter/first_exam.py`](exporter/first_exam.py) checks that neither `papers.json` nor `results.json` lists usable past papers for the course, that at least one official model paper has questions, and that the garbling and mismatched-course checks pass. Remove the override once the course has a usable past paper.
 
-## Development
+Set 1 regroups questions from the model paper. Set 2 comes from `practice.json`, with enough clean questions to fill each module and no repeats from Set 1. Together, both sets must cover every topic group. The exporter uses the `family` in `topics.json` first, then `results.json`, then the topic key. The page labels this as a first exam and leaves out the forecast score.
 
-- Install [pnpm](https://pnpm.io/installation) using the version in `package.json`, then run `pnpm install --frozen-lockfile`, `pnpm run dev`, or `pnpm run build`.
-- `pnpm run test:site` builds the fixture site (`site-fixtures/`) once, then runs the Node and Playwright tests in `tests-site/`.
-- Fixtures for the exporter tests are copies of real predictor folders (`scripts/copy_fixtures.sh`); the repo is private.
-- `scripts/build_wordlist.py` rebuilds `exporter/data/common_words.txt` from local text only.
-- Astro is pinned to 7.4.1 because later 7.4.x releases need Node 22.23.4 or newer.
+</details>
+
+### Notes and topic data
+
+- `short_notes.json` is optional. Use `{"notes":{"TOPIC_KEY":{"points":["One short point."]}}}`. Each topic can have 1 to 8 plain-text points, each at most 300 characters after whitespace is collapsed. Unknown topic keys and invalid entries get a warning. Notes appear in a collapsed section on the course page and stay out of the print pages.
+- Notes links come from [`exporter/links.py`](exporter/links.py). It tries the named file before falling back to the topic's module. Older exports may show the filename and page numbers without a clickable link. Rerun `ktu.py prepare` to get the newer `materials.json` URLs. Use `--no-drive` on export to skip Drive lookups.
+- `marks` lets students sort topics by marks. On live courses the value comes from the predictor. Archived courses show the marks that came in the exam.
+- The exporter treats the study files as data. The site escapes course text and only links to approved Google Drive and ktunotes URLs.
+
+## Project layout
+
+| Path | What lives there |
+| --- | --- |
+| [`src/`](src/) | Astro pages, layouts, and course search. |
+| [`exporter/`](exporter/) | Python checks and export from predictor files to course JSON. |
+| [`courses/`](courses/) and [`data/`](data/) | Published course data and the course catalogue. |
+| [`scripts/pdf.mjs`](scripts/pdf.mjs) | Practice PDF generation. |
+| [`tests/`](tests/) and [`tests-site/`](tests-site/) | Exporter and site tests. |
