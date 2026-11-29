@@ -96,6 +96,29 @@ class PassCaseTests(unittest.TestCase):
         for t in course["topics"]:
             self.assertNotIn("past", t)
 
+    def test_no_study_the_whole_module_notes(self):
+        ci = base()
+        self.assertTrue(any("study the whole module" in w for w in ci.results["warnings"]))
+        course, result = run(ci)
+        self.assertTrue(result.passed, result.reasons)
+        self.assertEqual(course["module_notes"], [])
+
+    def test_file_urls_reach_topic_notes_links(self):
+        ci = base()
+        key = next(iter(ci.topics))
+        topics = copy.deepcopy(ci.topics)
+        topics[key]["notes"] = ["M1:8-9"]
+        topics[key]["notes_src"] = [["M1 Problems", 8, 9]]
+        url = "https://drive.google.com/file/d/ZZZZZZZZZZ/view"
+        other = "https://drive.google.com/file/d/YYYYYYYYYY/view"
+        materials = copy.deepcopy(ci.materials)
+        materials["records"] = list(materials["records"]) + [
+            {"kind": "notes", "name": "M1 notes.pdf", "url": other},
+            {"kind": "notes", "name": "M1 Problems.pdf", "url": url}]
+        course, _ = run(with_(ci, topics=topics, materials=materials))
+        links = next(t for t in course["topics"] if t["name"] == topics[key]["name"])["notes"]
+        self.assertEqual(links, [{"module": 1, "pages": "8-9", "url": url, "file": None}])
+
     def test_skipped_rules_do_not_apply(self):
         ci = base()
         warnings = " ".join(ci.results["warnings"])

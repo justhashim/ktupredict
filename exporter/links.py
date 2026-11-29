@@ -6,9 +6,16 @@ from dataclasses import dataclass
 from urllib.parse import urlsplit
 
 DRIVE_PATH = re.compile(r"^/file/d/[A-Za-z0-9_-]{10,}/view$")
-# An M / MOD / MODULE token for modules 1-6: not preceded by a letter (so course codes like PCCST503 or GAMAT301 and
-# words like "ML" never match), not followed by a digit.
-MODULE_IN_NAME = re.compile(r"(?i)(?:^|[^A-Za-z])(?:MODULE|MOD|M)[\s_-]*0?([1-6])(?!\d)")
+# A module token for modules 1-6, not preceded by a letter (so course codes like PCCST503 and words like "ML", "Mid",
+# "Model", "Modulo" never match): MODULE/MODULES/MOD take a digit or a Roman numeral I-VI, a bare M only a digit.
+_SEP = r"[\s_.-]*"
+MODULE_IN_NAME = re.compile(
+    r"(?i)(?<![A-Za-z])(?:(?:MODULES?|MOD)" + _SEP + r"(?:0?([1-6])(?!\d)|(I{1,3}|IV|VI?)(?![A-Za-z0-9]))"
+    r"|M" + _SEP + r"0?([1-6])(?!\d))")
+# What follows the first token when it starts a range or list: "-4", "-M4", ",2", "& M2", "/M2", "and 2", "to 3", " 2".
+RANGE_AFTER = re.compile(r"(?i)^\s*(?:[-\u2013\u2014]\s*(?:MODULES?|MOD|M)?\s*[\d]|[,&/+]|(?:and|to)\b|0?[1-6](?!\d))")
+ROMAN = {"I": 1, "II": 2, "III": 3, "IV": 4, "V": 5, "VI": 6}
+SHEET_NAME = re.compile(r"(?i)problem|question|qp|pyq|solution|answer|model paper")
 PAGE_REF = re.compile(r"^M(\d+):(\d+)(?:-(\d+))?$")
 
 
@@ -29,19 +36,34 @@ def is_allowed_url(url: str) -> bool:
     return host in ("ktunotes.in", "ktunotes.live") or host.endswith(".ktunotes.live")
 
 
+def _token_module(m: re.Match) -> int:
+    return int(m.group(1) or m.group(3)) if (m.group(1) or m.group(3)) else ROMAN[m.group(2).upper()]
+
+
 def module_in_name(name: str) -> int | None:
-    """The one module (1-6) a notes file name names; None when it names none or several ("M1-M4 FULL")."""
-    found = {int(m.group(1)) for m in MODULE_IN_NAME.finditer(str(name))}
+    """The one module (1-6) a notes file name names; None when it names none or several ("M1-M4 FULL", "M1-4")."""
+    name = str(name)
+    hits = list(MODULE_IN_NAME.finditer(name))
+    if not hits or RANGE_AFTER.match(name[hits[0].end():]):
+        return None
+    found = {_token_module(m) for m in hits}
     return found.pop() if len(found) == 1 else None
 
 
 def _notes_records(materials: dict):
-    for r in materials.get("records") or []:
+    """(module, record) in the order a module's fallback should pick: study notes before problem/question/PYQ/
+    model-paper sheets, then names that start with the module token ("M1 MC ..."), then records order."""
+    found = []
+    for i, r in enumerate(materials.get("records") or []):
         if not isinstance(r, dict) or r.get("kind") != "notes":
             continue
         module = module_in_name(r.get("name", ""))
         if module is not None:
-            yield module, r
+            name = str(r.get("name", ""))
+            starts = re.match(rf"(?i)\s*(?:modules?|mod|m){_SEP}0?{module}(?!\d)", name)
+            found.append(((bool(SHEET_NAME.search(name)), not starts, i), module, r))
+    for _, module, r in sorted(found, key=lambda x: x[0]):
+        yield module, r
 
 
 def _stem(name: str) -> str:

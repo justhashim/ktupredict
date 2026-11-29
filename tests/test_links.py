@@ -62,6 +62,51 @@ class LinkTests(unittest.TestCase):
                      "M10 x.pdf", "M11.pdf", "AM1 x.pdf", "M0 x.pdf", "M1 module 2.pdf"]:
             self.assertIsNone(module_in_name(name), name)
 
+    def test_module_in_name_ranges_and_lists_name_no_module(self):
+        for name in ["M1-4 notes.pdf", "M1\u20134 notes.pdf", "Module 1-5.pdf", "Module 1 and 2.pdf", "Module 1,2.pdf",
+                     "MODULE 3 & 4.pdf", "M 1 2.pdf", "Module 1 to 3.pdf", "M1/M2.pdf", "M1-M4.pdf", "M1 - M4.pdf"]:
+            self.assertIsNone(module_in_name(name), name)
+
+    def test_module_in_name_roman_and_punctuation(self):
+        cases = {"Module-I notes.pdf": 1, "MODULE II.pdf": 2, "Mod IV.pdf": 4, "X Module VI.pdf": 6, "Module V.pdf": 5,
+                 "Module.1.pdf": 1, "M.1 notes.pdf": 1, "Modules 3.pdf": 3, "Module 1 2020 scheme.pdf": 1}
+        for name, want in cases.items():
+            self.assertEqual(module_in_name(name), want, name)
+
+    def test_module_in_name_roman_not_after_bare_m_and_no_word_matches(self):
+        for name in ["M II.pdf", "MIII notes.pdf", "Mid sem.pdf", "Model notes.pdf", "Mode 1.pdf", "MODEL QUESTION.pdf",
+                     "MODEL QUESTION 1.pdf", "Modulo 2.pdf", "Module VII.pdf", "Module Intro.pdf", "Mod in C.pdf"]:
+            self.assertIsNone(module_in_name(name), name)
+
+    def _recs(self, *names):
+        return {"records": [{"kind": "notes", "name": n, "url": f"https://drive.google.com/file/d/{i:010d}/view"}
+                            for i, n in enumerate(names)]}
+
+    def test_module_fallback_prefers_notes_over_problem_sheets(self):
+        m = self._recs("M1 Problems.pdf", "M1 Question bank.pdf", "M1 PYQ.pdf", "M1 Solutions.pdf", "M1 model paper.pdf",
+                       "M1 notes.pdf")
+        self.assertEqual(notes_files(m), {1: "M1 notes.pdf"})
+        self.assertEqual(notes_urls(m), {1: "https://drive.google.com/file/d/0000000005/view"})
+
+    def test_module_fallback_prefers_names_starting_with_the_token(self):
+        m = self._recs("PBCST504 MC M1-KTUNOTES.LIVE.pdf", "M1 MC -KTUNOTES.LIVE.pdf")
+        self.assertEqual(notes_files(m), {1: "M1 MC -KTUNOTES.LIVE.pdf"})
+        self.assertEqual(notes_urls(m), {1: "https://drive.google.com/file/d/0000000001/view"})
+
+    def test_module_fallback_uses_records_order_last(self):
+        m = self._recs("B M2 notes.pdf", "A M2 notes.pdf")
+        self.assertEqual(notes_files(m), {2: "B M2 notes.pdf"})
+        m = self._recs("M2 Problems.pdf", "X M2 notes.pdf")
+        self.assertEqual(notes_files(m), {2: "X M2 notes.pdf"})
+        m = self._recs("M2 Problems.pdf", "M2 Solutions.pdf")
+        self.assertEqual(notes_files(m), {2: "M2 Problems.pdf"})
+
+    def test_exact_notes_src_file_still_beats_fallback_order(self):
+        m = self._recs("M1 Problems.pdf", "M1 notes.pdf")
+        meta = {"notes": ["M1:3"], "notes_src": [["M1 Problems", 3, 3]]}
+        got = notes_links(meta, notes_urls(m), notes_files(m), None, None, notes_file_urls(m))
+        self.assertEqual(got[0].url, "https://drive.google.com/file/d/0000000000/view")
+
     def test_files_map_new_names(self):
         recs = [{"kind": "notes", "name": "CN Module 1-KTUNOTES.LIVE.pdf"}, {"kind": "notes", "name": "DAA M1-M4 FULL.pdf"}]
         self.assertEqual(notes_files({"records": recs}), {1: "CN Module 1-KTUNOTES.LIVE.pdf"})
