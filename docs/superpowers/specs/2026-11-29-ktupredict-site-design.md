@@ -221,3 +221,15 @@ The site can be built and tested on the owner's existing forecasts (S5 AI, CN, D
 - Garble-check method and thresholds, with tests.
 - URL format for courses with the same code in different schemes, if that occurs.
 - Whether to add Vercel Web Analytics (free tier) to see which course pages get traffic.
+
+## Amendment: gate rule 2 (owner decision, 29 Nov)
+
+This replaces the earlier gate rules on the ranking's accuracy (the backtest worst case at 40% must not be below random, and the headline-share gain over random). All other gate rules are unchanged: at least 4 usable papers, at most 20% of questions flagged as garbled, no blocking warnings, and Set 1 fillable with clean text.
+
+**The rule.** Using the predictor's rolling backtest, for each share in 30%, 40%, 50% and 60%, take the forecast mean minus random picks. The course needs an average gain of at least +10 points over those four shares. If the predictor kept the newest paper apart (the holdout), the same average on that paper's curve for the ranking method must be at least 0, meaning not worse than random picks on the newest paper. If the backtest data is missing, the course fails closed. If there is no holdout, the floor is skipped.
+
+**On the page.** The headline score comes from the backtest ("on past papers"). When a holdout exists, a second line shows the newest paper's result at the headline share. If the holdout's average gain is below +5 points, the page also says the ranking is about even with random picks there and to cover every module.
+
+**Why.** A single 16-question model paper is too noisy to be the sole basis for deciding whether a course goes live. The rolling backtest uses every past paper; the newest paper stays as a floor and as a disclosed second line.
+
+**Disclosure.** This rule was adopted after ML failed the old rule. That is stated here on purpose: the gate was changed by the owner after a course failed it, not before. Under the new rule the courses that pass can differ from the old rule's, and the headline and about pages describe the rule as it now is.
