@@ -1,4 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="KTUPredict">
-  <rect width="64" height="64" rx="12" fill="#2456D6"/>
-  <path fill="#FFFFFF" d="M10.37 45V19H15.83V29H17.83L25.3 19H31.5V19.2L22.5 30.93L32.97 44.8V45H26.3L17.83 33.4H15.83V45ZM34.7 45V19H45.57Q50.57 19 52.87 21.12Q55.17 23.23 55.17 26.8Q55.17 30.37 52.88 32.5Q50.6 34.63 45.57 34.63H40.23V45ZM40.23 30.43H44.73Q47 30.43 48.28 29.65Q49.57 28.87 49.57 26.83Q49.57 24.83 48.28 24.02Q47 23.2 44.73 23.2H40.23Z"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#111a2e"/><rect x="7.5" y="8.5" width="17" height="3.6" rx="1.8" fill="#5b8cff"/><rect x="7.5" y="14.2" width="12.5" height="3.6" rx="1.8" fill="#ffffff"/><rect x="7.5" y="19.9" width="8" height="3.6" rx="1.8" fill="#ffffff" opacity="0.6"/></svg>
