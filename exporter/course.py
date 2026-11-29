@@ -5,7 +5,7 @@ import math
 import re
 
 from .archive import archive_block, real_paper, real_text_problems
-from .garble import build_vocab
+from .garble import build_vocab, question_clean, strip_notes
 from .gate import GateResult, gate
 from .headline import Headline, headline, modules_of
 from .links import notes_files, notes_links, notes_urls
@@ -51,6 +51,24 @@ def _with_ranks(ps: PaperSet | None, ranks: dict[str, int]) -> dict | None:
         "A": [conv(q) for q in ps["A"]],
         "B": [{"module": b["module"], "options": [[conv(q) for q in opt] for opt in b["options"]]} for b in ps["B"]],
     }
+
+
+SESSION_CODE = re.compile(r"\s+[A-Z]{2,}\d{2,}[A-Z]*$")
+
+
+def _past_questions(ci: CourseInput, vocab, key: str) -> list[dict]:
+    """Every clean past question tagged to this topic, newest paper first, with its marks and session."""
+    out = []
+    for p in reversed(ci.papers):
+        if p.get("auto") and not str(p.get("extract_status", "")).startswith("ok"):
+            continue
+        for q in p.get("questions", []):
+            text = q.get("text") or ""
+            if key in (q.get("topics") or []) and isinstance(q.get("marks"), int) and text \
+                    and question_clean({"text": text, "checked": True}, vocab):
+                out.append({"session": SESSION_CODE.sub("", str(p.get("label", ""))).strip(),
+                            "marks": q["marks"], "text": strip_notes(text)})
+    return out
 
 
 def _headline_dict(h: Headline | None) -> dict | None:
@@ -110,6 +128,7 @@ def build_course(ci: CourseInput, catalogue_entry: dict | None,
             "tier": tier_for(t["rank"], n_topics), "asked": t["asked"], "papers": n_papers,
             "notes": [{"module": l.module, "pages": l.pages, "url": l.url, "file": l.file}
                       for l in notes_links(meta, urls, files)],
+            **({"past": past} if (past := _past_questions(ci, vocab, t["key"])) else {}),
             **({"came": marks.get(t["key"], 0) > 0, "marks": marks.get(t["key"], 0)} if arch else {}),
         })
 

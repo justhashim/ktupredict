@@ -14,7 +14,22 @@ export function isAllowedUrl(url: unknown): url is string {
 
 export function pagesText(pages: string): string {
   const [a, b] = pages.split('-');
-  return b && b !== a ? `pages ${a}–${b}` : `page ${a}`;
+  return b && b !== a ? `p. ${a}–${b}` : `p. ${a}`;
 }
 
 export const TIER_LABEL = { must: 'Must do', high: 'High', quick: 'Quick revise' } as const;
+
+/** Share of past papers a topic appeared in, 0.08 to 1: the width of its highlighter swatch. */
+export function weightOf(asked: number, papers: number): number {
+  const w = papers > 0 ? asked / papers : 0;
+  return Math.min(1, Math.max(0.08, Math.round(w * 1000) / 1000));
+}
+
+/** "Dec 2022 AMT305" -> "Dec 2022": the paper's course code is noise on a page about one course. */
+export function sessionLabel(seen: string): string {
+  return seen.replace(/\s+[A-Z]{2,}\d{2,}[A-Z]*$/, '').trim();
+}
+
+export function sessionLabels(seen: string[]): string[] {
+  return [...new Set(seen.map(sessionLabel))];
+}

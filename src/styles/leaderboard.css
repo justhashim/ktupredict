@@ -1,0 +1,46 @@
+/* The ranked list: rank and topic with its highlighter weight. Shared by course pages and the home excerpt. */
+.board { list-style: none; margin: 0; padding: 0; border-radius: 0; display: grid; }
+.topic { display: grid; grid-template-columns: 56px minmax(0, 1fr); align-items: start; column-gap: 0; padding: 12px 0; border-bottom: 1px solid var(--line); scroll-margin-top: 16px; }
+.topic[hidden] { display: none; }
+.topic .rank { font: 700 var(--fs-lg)/1.1 var(--display); color: var(--fg); text-align: right; padding-right: 12px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.topic .body { display: grid; gap: 4px; min-width: 0; align-content: start; }
+.topic .tname { margin: 0; font: 600 var(--fs-base)/1.3 var(--body); }
+/* the signature: a highlighter swatch behind the name, as wide as the topic's weight */
+.topic .tn { --weight: 1; background: linear-gradient(var(--highlighter), var(--highlighter)) no-repeat 0 60% / calc(var(--weight) * 100%) 45%; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.topic:target .tn { --weight: 1; }
+.topic .meta { margin: 0; display: flex; flex-wrap: wrap; gap: 0 12px; font-size: var(--fs-xs); line-height: 1.4; color: var(--muted); max-width: none; }
+.topic .meta .tier { font-weight: 700; color: var(--fg); }
+.topic .meta .tier.quick { font-weight: 400; color: var(--muted); }
+.topic .meta a { color: var(--fg); }
+.topic .chip { font: 700 var(--fs-xs)/1.4 var(--body); padding: 0 8px; border-radius: 4px; white-space: nowrap; }
+.topic .chip.came { background: var(--hl); color: var(--on-hl); }
+.topic .chip.no { color: var(--muted); font-weight: 400; padding: 0; }
+.topic.after { opacity: 0.75; transition: opacity 120ms; }
+.topic.after:hover, .topic.after:focus-within { opacity: 1; }
+/* the cut line: where the headline's topics end */
+.cut { list-style: none; margin: 12px 0; padding: 12px 0 0; border-top: 2px dashed var(--fg); font-size: var(--fs-xs); color: var(--fg); }
+.cut[hidden] { display: none; }
+/* expand a row to see every past question on the topic */
+.topic .past { margin-top: 4px; }
+.topic .past summary { cursor: pointer; list-style: none; font-size: var(--fs-xs); font-weight: 600; color: var(--fg); position: relative; display: inline-flex; gap: 6px; align-items: center; padding: 2px 0; }
+.topic .past summary::-webkit-details-marker { display: none; }
+.topic .past summary::before { content: ""; width: 6px; height: 6px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg); transition: transform 180ms; }
+.topic .past[open] summary::before { transform: rotate(45deg); }
+.topic .past summary::after { content: ""; position: absolute; inset: -10px -8px; }
+.topic .past ol { list-style: none; margin: 8px 0 4px; padding: 0 0 0 12px; border-left: 1px solid var(--line); display: grid; gap: 12px; }
+.topic .past ol li { display: grid; gap: 2px; }
+.topic .past .ph { font-size: var(--fs-xs); color: var(--muted); font-weight: 600; }
+.topic .past .pt { font-size: var(--fs-base); line-height: 1.45; font-weight: 400; }
+@supports (interpolate-size: allow-keywords) {
+  .topic .past { interpolate-size: allow-keywords; }
+  .topic .past::details-content { height: 0; overflow: clip; transition: height 180ms ease, content-visibility 180ms allow-discrete; }
+  .topic .past[open]::details-content { height: auto; }
+}
+@media (min-width: 640px) {
+  .topic .body { position: relative; }
+  .topic:has(.past) .tname { padding-right: 9rem; }
+  .topic .past summary { position: absolute; top: 0; right: 0; }
+  .topic .past[open] ol { margin-top: 4px; }
+}
+/* at 75% opacity slate drops under AA on paper, so rows past the cut set their small text in ink (still reads as secondary by size and weight) */
+.topic.after .meta, .topic.after .meta .tier.quick, .topic.after .chip.no, .topic.after .past .ph { color: var(--fg); }

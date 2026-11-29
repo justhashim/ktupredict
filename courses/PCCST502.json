@@ -30,6 +30,13 @@
    "asked": 5,
    "papers": 5,
    "notes": [],
+   "past": [
+    {
+     "session": "May 2023",
+     "marks": 7,
+     "text": "Perform the following operations in the given AVL trees. I ) Insert 54 in Tree I 2) Delete 15 from Tree2."
+    }
+   ],
    "came": true,
    "marks": 14
   },
@@ -52,6 +59,18 @@
    "asked": 5,
    "papers": 5,
    "notes": [],
+   "past": [
+    {
+     "session": "May 2023",
+     "marks": 7,
+     "text": "6a) Write Dijkstra's algorithm for single sounce shortest path. Perform its complexity analysis."
+    },
+    {
+     "session": "May 2023",
+     "marks": 5,
+     "text": "Write Floyd Warshall algorithm for all pair shortest path problem and perform its complexity analysis."
+    }
+   ],
    "came": true,
    "marks": 4
   },
@@ -74,6 +93,13 @@
    "asked": 5,
    "papers": 5,
    "notes": [],
+   "past": [
+    {
+     "session": "May 2023",
+     "marks": 3,
+     "text": "Apply greedy algorithm for fractional knapsack to find the optimal ordering for loading the items in the knapsack. Let the knapsack capacity, M:I5 Items Weight Profit I 8 24 2 9 t8 3 5 20"
+    }
+   ],
    "came": true,
    "marks": 4
   },
@@ -85,6 +111,18 @@
    "asked": 5,
    "papers": 5,
    "notes": [],
+   "past": [
+    {
+     "session": "May 2023",
+     "marks": 7,
+     "text": "write a divide and conquer algorithm for 2-way merge sort and perform its complexity analysis."
+    },
+    {
+     "session": "May 2023",
+     "marks": 7,
+     "text": "Give a randomized version of quicksort algorithm and perform its expected running time analysis."
+    }
+   ],
    "came": true,
    "marks": 9
   },
@@ -96,6 +134,13 @@
    "asked": 5,
    "papers": 5,
    "notes": [],
+   "past": [
+    {
+     "session": "May 2023",
+     "marks": 9,
+     "text": "Define Travelling Salesman Problem. Solve the following instance ofTSP using branch and bound technique. The cost matrix is given below: A l0 8 9 7 B l0 l0 5 6 C 8 l0 8 9"
+    }
+   ],
    "came": true,
    "marks": 3
   },
@@ -107,6 +152,18 @@
    "asked": 5,
    "papers": 5,
    "notes": [],
+   "past": [
+    {
+     "session": "May 2023",
+     "marks": 3,
+     "text": "Give the control abstraction of Divide and Conquer algorithm design strategy."
+    },
+    {
+     "session": "May 2023",
+     "marks": 7,
+     "text": "Write the control abstraction for Gieedf design technique. Give a greedy algorithm for fractional knapsack problem."
+    }
+   ],
    "came": true,
    "marks": 5
   },
@@ -118,6 +175,13 @@
    "asked": 5,
    "papers": 5,
    "notes": [],
+   "past": [
+    {
+     "session": "May 2023",
+     "marks": 6,
+     "text": "Define the asymptotic notations: Big Oh, Big Omega, Theta, little oh and little omega."
+    }
+   ],
    "came": true,
    "marks": 3
   },
@@ -129,6 +193,13 @@
    "asked": 5,
    "papers": 5,
    "notes": [],
+   "past": [
+    {
+     "session": "May 2023",
+     "marks": 7,
+     "text": "Give Kruskal's algorithm for minimum cost spanning tree computation. Apply the algorithm to find the minimum cost spanning tree for the following graph"
+    }
+   ],
    "came": true,
    "marks": 3
   },
@@ -140,6 +211,18 @@
    "asked": 3,
    "papers": 5,
    "notes": [],
+   "past": [
+    {
+     "session": "May 2023",
+     "marks": 3,
+     "text": "Distinguish the branch-and-bound technique from the backtracking technique."
+    },
+    {
+     "session": "May 2023",
+     "marks": 6,
+     "text": "Define nqueens problem. Draw the state space tree for 4-queens problem using backtracking method."
+    }
+   ],
    "came": true,
    "marks": 3
   },
@@ -151,6 +234,13 @@
    "asked": 4,
    "papers": 5,
    "notes": [],
+   "past": [
+    {
+     "session": "May 2023",
+     "marks": 3,
+     "text": "Let f (n) = 7n * 4.Prove that this is of the order of O(n)."
+    }
+   ],
    "came": true,
    "marks": 3
   },
@@ -162,6 +252,18 @@
    "asked": 4,
    "papers": 5,
    "notes": [],
+   "past": [
+    {
+     "session": "May 2023",
+     "marks": 8,
+     "text": "Discuss the concept of best case, worst case and average case complexity of an algorithm with linear search algorithm."
+    },
+    {
+     "session": "May 2023",
+     "marks": 7,
+     "text": "Give a randomized version of quicksort algorithm and perform its expected running time analysis."
+    }
+   ],
    "came": false,
    "marks": 0
   },
@@ -173,6 +275,18 @@
    "asked": 3,
    "papers": 5,
    "notes": [],
+   "past": [
+    {
+     "session": "May 2023",
+     "marks": 3,
+     "text": "algorithm. Discuss the need for approximation"
+    },
+    {
+     "session": "May 2023",
+     "marks": 7,
+     "text": "Define bin packing problem. Discuss the first fit strategy for solving it. State the approximation ratio of the algorithm."
+    }
+   ],
    "came": false,
    "marks": 0
   },
@@ -206,6 +320,13 @@
    "asked": 3,
    "papers": 5,
    "notes": [],
+   "past": [
+    {
+     "session": "May 2023",
+     "marks": 3,
+     "text": "Define graph colouring problem."
+    }
+   ],
    "came": false,
    "marks": 0
   },
@@ -239,6 +360,13 @@
    "asked": 3,
    "papers": 5,
    "notes": [],
+   "past": [
+    {
+     "session": "May 2023",
+     "marks": 7,
+     "text": "Explain the benefits of randomized algorithm over deterministic algorithm. Discuss briefly the major categories ofrandomized algorithms. Give example for each category."
+    }
+   ],
    "came": false,
    "marks": 0
   },
@@ -261,6 +389,18 @@
    "asked": 2,
    "papers": 5,
    "notes": [],
+   "past": [
+    {
+     "session": "May 2023",
+     "marks": 3,
+     "text": "Explain about the structure of an optimal paranthesization of matrix-chain multiplication problem."
+    },
+    {
+     "session": "May 2023",
+     "marks": 8,
+     "text": "Consider the following four matrices and perform chain matrix multiplication using the dynamic programming approach. Finally give the optimal cost of multiplication and optimal parenthesization. ABCD 4x5 5x3 3x2 2x7"
+    }
+   ],
    "came": false,
    "marks": 0
   },
@@ -272,6 +412,13 @@
    "asked": 4,
    "papers": 5,
    "notes": [],
+   "past": [
+    {
+     "session": "May 2023",
+     "marks": 7,
+     "text": "Illustrate the advantage of AVL trees with a suitable example. Discuss the various rotations required to balance the height of AVL tree during insertion and deletion."
+    }
+   ],
    "came": true,
    "marks": 3
   },
@@ -283,6 +430,13 @@
    "asked": 2,
    "papers": 5,
    "notes": [],
+   "past": [
+    {
+     "session": "May 2023",
+     "marks": 7,
+     "text": "Define bin packing problem. Discuss the first fit strategy for solving it. State the approximation ratio of the algorithm."
+    }
+   ],
    "came": true,
    "marks": 9
   },
@@ -305,6 +459,13 @@
    "asked": 4,
    "papers": 5,
    "notes": [],
+   "past": [
+    {
+     "session": "May 2023",
+     "marks": 7,
+     "text": "Illustrate the advantage of AVL trees with a suitable example. Discuss the various rotations required to balance the height of AVL tree during insertion and deletion."
+    }
+   ],
    "came": false,
    "marks": 0
   },
@@ -360,6 +521,13 @@
    "asked": 2,
    "papers": 5,
    "notes": [],
+   "past": [
+    {
+     "session": "May 2023",
+     "marks": 6,
+     "text": "Define nqueens problem. Draw the state space tree for 4-queens problem using backtracking method."
+    }
+   ],
    "came": false,
    "marks": 0
   },
@@ -415,6 +583,23 @@
    "asked": 2,
    "papers": 5,
    "notes": [],
+   "past": [
+    {
+     "session": "May 2023",
+     "marks": 3,
+     "text": "Define MAKE-SET(x), UNIoN(x,y) and FIND_sET(x) operations of disjoint set data structure with a suitable example."
+    },
+    {
+     "session": "May 2023",
+     "marks": 7,
+     "text": "What are the operations supported by Disjoint Data Structure? Explain the working of Disjoint Set Data Structure for computing Connected Components of an undirected graph given in the following Figure. r"
+    },
+    {
+     "session": "May 2023",
+     "marks": 7,
+     "text": "Perform the following operations in the given AVL trees. I ) Insert 54 in Tree I 2) Delete 15 from Tree2."
+    }
+   ],
    "came": true,
    "marks": 3
   },

@@ -53,6 +53,113 @@
      "url": null,
      "file": null
     }
+   ],
+   "past": [
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "For a hyperplane wᵀx + b = 0 with w = (3, 4), find the width of the margin and the distance of the point (2, 2) from the hyperplane when b = −5."
+    },
+    {
+     "session": "Model paper",
+     "marks": 4,
+     "text": "b) A credit data set has positive points (3, 1), (3, −1), (6, 1), (6, −1) and negative points (1, 0), (0, 1), (0, −1), (−1, 0). Find the maximum-margin hyperplane, the support vectors and the margin, and verify with the dual. (4)"
+    },
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "c) A soft-margin SVM has w = (1, 1) and b = −3. For the points A (3, 2) y = +1, B (1, 1) y = −1, C (2, 1.5) y = +1, D (2, 2) y = −1 and E (4, 3) y = +1, find the slack of each point, classify each as outside the margin, inside the margin, or misclassified, and compute the objective for C = 1 and C = 10. (3)"
+    },
+    {
+     "session": "Jun 2026",
+     "marks": 3,
+     "text": "Differentiate between Hard margin and soft margin SVM."
+    },
+    {
+     "session": "Jun 2026",
+     "marks": 14,
+     "text": "a) Describe the process of finding the maximum margin hyperplane in SVM classification. (7)\nb) Explain how the kernel trick allows SVMs to handle non-linearly separable data. List any four types of Kernels used in SVM. (7)"
+    },
+    {
+     "session": "May 2025",
+     "marks": 3,
+     "text": "Give the equation for soft margin classification and the constraints on it."
+    },
+    {
+     "session": "May 2025",
+     "marks": 14,
+     "text": "a) State the mathematical formulation of the SVM problem. (8)\nb) How do you find a hyperplane for non-linear data in SVM? (6)"
+    },
+    {
+     "session": "2025",
+     "marks": 3,
+     "text": "Define support vectors and list any two properties of the support vector"
+    },
+    {
+     "session": "2025",
+     "marks": 3,
+     "text": "Suppose that you have a linear support vector machine (SVM) binary classifier. Consider a point that is currently classified correctly, and is far away from the decision boundary. If you remove the point from the training set, and re-train the classifier, will the decision boundary change or stay the same? Justify your answer."
+    },
+    {
+     "session": "2025",
+     "marks": 8,
+     "text": "State the mathematical formulation of the SVM problem. Give an outline of the method for solving the problem"
+    },
+    {
+     "session": "2025",
+     "marks": 8,
+     "text": "Describe soft-margin SVM with neat diagram. Differentiate between hard-margin SVM and soft-margin SVM."
+    },
+    {
+     "session": "2025",
+     "marks": 6,
+     "text": "Derive the equation for margin between support vectors in SVM?"
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 14,
+     "text": "Describe the significance of soft margin hyper plane and optimal separating hyper plane and explain how they are computed."
+    },
+    {
+     "session": "Jun 2024",
+     "marks": 8,
+     "text": "Explain the Optimal Separating Hyperplane, SVM Classifier and soft Margin Hyperplane, in detail."
+    },
+    {
+     "session": "Jun 2024",
+     "marks": 10,
+     "text": "Using the SVM algorithm, find the SVM classifier for the following data. (Figure: Table Example no, x1, x2, Class: 1, 2, 1, +1; 2, 4, 3, -1)"
+    },
+    {
+     "session": "Dec 2023",
+     "marks": 3,
+     "text": "Derive the equation for margin between support vectors in SVM?"
+    },
+    {
+     "session": "Dec 2023",
+     "marks": 8,
+     "text": "Describe soft-margin SVM with neat diagram."
+    },
+    {
+     "session": "Dec 2022",
+     "marks": 3,
+     "text": "What is a meant by maximum margin hyperplane?"
+    },
+    {
+     "session": "Dec 2022",
+     "marks": 3,
+     "text": "What are the disadvantages of using SVM."
+    },
+    {
+     "session": "Dec 2022",
+     "marks": 8,
+     "text": "Given a set of positively labelled data points { (6,2), (6,-2), (12,2), (12,-2) } and negatively labelled data points { (2,0), (0,2), (0,-2), (-2,0) }. Identify the maximum margin hyperplane. Also, sketch the maximum margin hyper plane using a graph."
+    },
+    {
+     "session": "Dec 2022",
+     "marks": 8,
+     "text": "State the mathematical formulation to express Soft Margin as a constraint optimization problem."
+    }
    ]
   },
   {
@@ -75,6 +182,93 @@
      "url": null,
      "file": null
     }
+   ],
+   "past": [
+    {
+     "session": "Model paper",
+     "marks": 4,
+     "text": "c) A fraud-detection logistic regression is tested on 10,000 transactions, of which 100 are fraud. (a) A trivial model predicts \"not fraud\" always. (b) The trained model catches 70 frauds but also flags 140 genuine transactions. Compare the two using accuracy, precision, recall and F1, and explain what happens when the threshold is lowered. (4)"
+    },
+    {
+     "session": "Model paper",
+     "marks": 4,
+     "text": "c) A screening model on 10,100 samples has TPR = 0.8 and FPR = 0.05. Compare the precision when the data set has (a) 100 positives and 10,000 negatives, and (b) 5,050 of each class. Explain why ROC curves can look good while precision is poor. (4)"
+    },
+    {
+     "session": "Jun 2026",
+     "marks": 14,
+     "text": "a) Given the following multi-class confusion matrix for a fruit classification system: (Figure: rows Actual, columns Predicted (Apple, Orange, Banana): Apple 120, 15, 5; Orange 10, 95, 5; Banana 5, 10, 85) Calculate Sensitivity, Specificity, Accuracy and F-measure. (8)\nb) Define the following performance metrics: i) Precision ii) Recall iii) F1-score iv) Accuracy. (6)"
+    },
+    {
+     "session": "May 2025",
+     "marks": 3,
+     "text": "Express the meaning of corner points in an ROC curve."
+    },
+    {
+     "session": "May 2025",
+     "marks": 14,
+     "text": "a) Define various performance metrics of a machine learning model. (6)\nb) Calculate accuracy, recall and precision from the following data. (3) (Figure: Confusion matrix, rows Predict, columns Actual: Predict Yes: Actual Yes 50, Actual No 30; Predict No: Actual Yes 20, Actual No 180)\nc) What is cross validation and mention the benefits of using cross validation in a machine learning model? (5)"
+    },
+    {
+     "session": "2025",
+     "marks": 3,
+     "text": "Suppose there are three classifiers A, B and C. The (FPR, TPR) measures of the three classifiers are as follows - A (0, 1), B (1, 1), C (1, 0.5). Identify a perfect classifier for this problem and Justify your answer."
+    },
+    {
+     "session": "2025",
+     "marks": 8,
+     "text": "State ROC space and ROC curve in machine learning? In ROC space, which points correspond to perfect prediction, always positive prediction and always negative prediction? Why?"
+    },
+    {
+     "session": "2025",
+     "marks": 6,
+     "text": "Suppose the dataset had 9700 cancer-free images from 10000 images from cancer patients. Find precision, recall and accuracy? Is it a good classifier? Justify. (Figure: Confusion table, rows actual class, columns predicted: cancer=yes row: 90, 210, total 300; cancer=no row: 140, 9560, total 9700; column totals: 230, 9770, 10000)"
+    },
+    {
+     "session": "2025",
+     "marks": 8,
+     "text": "Suppose 10000 patients get tested for flu; out of them, 9000 are actually healthy and 1000 are actually sick. For the sick people, a test was positive for 620 and negative for 380. For the healthy people, the same test was positive for 180 and negative for 8820. Construct a confusion matrix for the data and compute the accuracy, precision and recall for the data. Also construct the ROC curve."
+    },
+    {
+     "session": "2025",
+     "marks": 6,
+     "text": "Suppose there are three classifiers X, Y, and Z. The (FPR, TPR) measures of the three classifiers are as follows: Classifier X: (0, 0.9), Classifier Y: (0.5, 0.75), Classifier Z: (0, 1). Which of these classifiers can be considered the best, and why?"
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 3,
+     "text": "What are the different methods for measuring classifier performance."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 10,
+     "text": "What are ROC space and ROC curve in machine learning? In ROC space which point corresponds to perfect prediction, always positive prediction and always negative prediction? Why?"
+    },
+    {
+     "session": "Jun 2024",
+     "marks": 3,
+     "text": "Let there be 10 balls (6 white & red balls) in a box and let it be required to pick up the red balls from them suppose we picked 7 balls as the red balls. What are the values of precision, recall, accuracy and f-measure?"
+    },
+    {
+     "session": "Dec 2023",
+     "marks": 3,
+     "text": "Calculate F measure from the following table. Consider Healthy as positive class. (Figure: Table, rows = Prediction, columns = Actual (Deceased leaf, Healthy leaf): Prediction Healthy leaf: 45, 18; Prediction Deceased leaf: 12, 25)"
+    },
+    {
+     "session": "Dec 2023",
+     "marks": 4,
+     "text": "What is the significance of ROC curve in machine learning?"
+    },
+    {
+     "session": "Dec 2022",
+     "marks": 8,
+     "text": "Consider a two-class classification problem of predicting whether a photograph contains a man or a woman. Suppose we have a test dataset of 10 records with expected outcomes and set of predictions from our classification algorithm. (Figure: Table Expected -> Predicted: 1 Man->Woman; 2 Man->Man; 3 Woman->Woman; 4 Man->Man; 5 Woman->Man; 6 Woman->Woman; 7 Woman->Woman; 8 Man->Man; 9 Man->Woman; 10 Woman->Woman) Compute the confusion matrix for the data. Also, compute the accuracy, precision, recall, specificity and f-score."
+    },
+    {
+     "session": "Dec 2022",
+     "marks": 8,
+     "text": "Given the following data, construct the ROC curve of the data. Compute the AUC. (Figure: Table Threshold, TP, TN, FP, FN: 1: 0,25,0,29; 2: 7,25,0,22; 3: 18,24,1,11; 4: 26,20,5,3; 5: 29,11,14,0; 6: 29,0,25,0; 7: 29,0,25,0)"
+    }
    ]
   },
   {
@@ -90,6 +284,108 @@
      "pages": "36-42",
      "url": null,
      "file": "M1 ML-KTUNOTES.LIVE.pdf"
+    }
+   ],
+   "past": [
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "A coin gives 7 heads in 10 tosses, and the prior is Beta(2, 2). Find the MAP estimate."
+    },
+    {
+     "session": "Model paper",
+     "marks": 2,
+     "text": "a) Observations x1, …, xn come from Uniform(0, θ), and the largest value is 7. Find the MLE of θ, and say whether it is biased. (2) (Figure: subscripts/θ not legible in print, inferred)"
+    },
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "b) Derive the MLE of the mean and variance of a Gaussian sample. Apply it to the response times 2, 4, 4, 4, 5, 5, 7, 9 ms. (3)"
+    },
+    {
+     "session": "Model paper",
+     "marks": 4,
+     "text": "c) Show that MAP estimation with a Gaussian prior on regression weights is ridge regression. Then, for the model y = wx + ε with ε ~ N(0, 1), prior w ~ N(0, 1) and data (x, y) = (1, 2), (2, 3), compare the MLE and MAP. (4)"
+    },
+    {
+     "session": "Jun 2026",
+     "marks": 3,
+     "text": "Why MAP estimation might be preferred over MLE."
+    },
+    {
+     "session": "Jun 2026",
+     "marks": 14,
+     "text": "a) Explain Special cases of MLE. (5)\nb) Estimate the parameter 'λ' of Poisson density function using MLE method. (9)"
+    },
+    {
+     "session": "May 2025",
+     "marks": 14,
+     "text": "a) Assume that the data follows univariate normal distribution with unknown mean and known variance. Find the Maximum likelihood for the parameter mean, given the data are independent and identically distributed. (6)\nb) Find the maximum a posterior estimate for the parameter mean in the above problem. (Prior probability of the mean itself is normal distribution with mean γ and variance β²) (8)"
+    },
+    {
+     "session": "2025",
+     "marks": 3,
+     "text": "A coin is tossed 100 times and lands heads 62 times. What is the maximum likelihood estimate for theta, the probability of heads."
+    },
+    {
+     "session": "2025",
+     "marks": 3,
+     "text": "Compute the ML estimate for the parameter lambda in the Poisson distribution whose probability function is: f(x) = e^(-lambda) lambda^x / x!, x=0,1,2,..."
+    },
+    {
+     "session": "2025",
+     "marks": 10,
+     "text": "Suppose that X is a discrete random variable with the following probability mass function: where 0<=theta<=1 is a parameter. The following 10 independent observations were taken from such a distribution: (3, 0, 2, 1, 3, 2, 1, 0, 2, 1). What is the MLE of theta? (Figure: Table: X = 0, 1, 2, 3; P(x) = 2theta/3, theta/3, 2(1-theta)/3, (1-theta)/3)"
+    },
+    {
+     "session": "2025",
+     "marks": 7,
+     "text": "Consider the geometric distribution, which has p.m.f P(X=k) = (1-theta)^(k-1) theta. Assume that an i.i.d data are drawn from that distribution. i. Write an expression for the log-likelihood of the data as a function of the parameter theta. ii. Find the MLE of theta. iii. Let theta has a beta prior distribution. What is posterior distribution of theta."
+    },
+    {
+     "session": "2025",
+     "marks": 3,
+     "text": "Differentiate between Maximum Likelihood Estimation (MLE) and Maximum A Posteriori (MAP)."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 3,
+     "text": "Explain the general MLE method for estimating the parameters of a probability distribution."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 8,
+     "text": "Compute the maximum likelihood estimate for the parameter lambda in the Poisson distribution whose probability function is f(x) = e^(-lambda) lambda^x / x!"
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 6,
+     "text": "Explain the general MLE method for estimating the parameters of a probability distribution."
+    },
+    {
+     "session": "Jun 2024",
+     "marks": 3,
+     "text": "Difference between MLE & MAP."
+    },
+    {
+     "session": "Jun 2024",
+     "marks": 6,
+     "text": "Explain Special cases of MLE."
+    },
+    {
+     "session": "Dec 2023",
+     "marks": 3,
+     "text": "Conceptualise Maximum A-priori Estimation."
+    },
+    {
+     "session": "Dec 2023",
+     "marks": 9,
+     "text": "Suppose the dataset (x1,x2,...xn) are independent and identically distributed drawn from exponential distribution exp(λ). Find the maximum likelihood of λ"
+    },
+    {
+     "session": "Dec 2022",
+     "marks": 6,
+     "text": "How to estimating the parameters of a probability distribution using the general MLE method for"
     }
    ]
   },
@@ -107,6 +403,68 @@
      "url": null,
      "file": null
     }
+   ],
+   "past": [
+    {
+     "session": "Jun 2026",
+     "marks": 3,
+     "text": "Write down the major differences between K-means clustering and hierarchical clustering."
+    },
+    {
+     "session": "Jun 2026",
+     "marks": 8,
+     "text": "b) Apply K-means algorithm to partition the below dataset into two clusters. A(1,1), B(2,3), C(4,6), D(2,4), E(5,3). Take the initial centroid of two clusters as (1, 1) and (2, 4). Use Euclidian distance metric. Perform up to a maximum of one relocation. Show your step by step work. (8)"
+    },
+    {
+     "session": "May 2025",
+     "marks": 14,
+     "text": "a) Write the algorithm for K-means clustering. (6)\nb) Consider 10 points A1(2,5), A2(2,3), A3(4,5), A4(4,2), A5(6,5), A6(8,9), A7(2,1), A8(4,3), A9(1,6) and A10(3,7). Find 3 clusters after 2 epochs considering A1, A4 and A6 as the initial cluster centres. Use Euclidean distance as the distance function. (8)"
+    },
+    {
+     "session": "2025",
+     "marks": 3,
+     "text": "Illustrate the strength and weakness of k-means algorithm."
+    },
+    {
+     "session": "2025",
+     "marks": 10,
+     "text": "For the given data, compute two clusters using K-means algorithm for clustering where initial cluster centers are (1, 1) and (5, 7). Execute for two iterations. (Figure: Table: x = 1, 1.5, 3, 5, 3.5, 4.5, 3.5; y = 1, 2, 4, 7, 5, 5, 4.5)"
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 6,
+     "text": "Illustrate the strength and weakness of the K-means algorithm."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 10,
+     "text": "Use K-means clustering to cluster the following data into two groups. Assume cluster centroid are m1=2 and m2=4. The distance function used is Euclidian distance {2, 4, 10, 12, 3, 20, 30, 11, 25}."
+    },
+    {
+     "session": "Jun 2024",
+     "marks": 3,
+     "text": "What is clustering? What are the different types of clustering methods?"
+    },
+    {
+     "session": "Jun 2024",
+     "marks": 8,
+     "text": "Use the k-means algorithm to find 2 clusters in the following data: (Figure: Table No 1-7, x1: 1.0, 1.5, 3.0, 5.0, 3.5, 4.5, 3.5; x2: 1.0, 2.0, 4.0, 7.0, 5.0, 5.0, 4.5)"
+    },
+    {
+     "session": "Dec 2023",
+     "marks": 8,
+     "text": "Use K-means clustering algorithm for the following data of heights and weights. Choose the first two data points as initial cluster centres. Use Euclidean distance measure and identify the cluster centre in the second iteration. (Figure: Table Height: 185, 170, 168, 179, 182, 188, 180, 180, 183, 180, 180, 177; Weight: 72, 56, 60, 68, 72, 77, 71, 70, 84, 88, 67, 76)"
+    },
+    {
+     "session": "Dec 2022",
+     "marks": 3,
+     "text": "Compare partitioning clustering and hierarchical clustering."
+    },
+    {
+     "session": "Dec 2022",
+     "marks": 8,
+     "text": "By using k-means clustering algorithm divide the below data points into three groups by using the Euclidean distance. Assume the initial centroids are (1,2), (8,9) and (18,18). (Figure: Table X: 16, 2, 1, 17, 18, 9, 3, 8, 2, 19, 3, 7; Y: 17, 2, 2, 19, 18, 10, 3, 9, 3, 17, 2, 9 (last column partly covered by a library stamp, read as (7,9)))"
+    }
    ]
   },
   {
@@ -122,6 +480,53 @@
      "pages": "17-21",
      "url": null,
      "file": null
+    }
+   ],
+   "past": [
+    {
+     "session": "Model paper",
+     "marks": 2,
+     "text": "a) A node has 4 positive and 4 negative examples. A split gives children (3+, 1−) and (1+, 3−). Find the information gain. (2)"
+    },
+    {
+     "session": "Jun 2026",
+     "marks": 14,
+     "text": "a) Explain the concept of Information Gain in ID3 decision trees. (6)\nb) Identify the first splitting attribute for decision tree by using ID3 algorithm with the following dataset. (8) (Figure: Table Age, Income, Gender -> Risk: <25, >50, M, High; <25, >50, F, High; >=25, <50, F, High; >=25, >50, F, Low; >=25, >50, M, Low; <25, <50, M, High; <25, <50, M, High; <25, <50, F, High)"
+    },
+    {
+     "session": "May 2025",
+     "marks": 14,
+     "text": "a) Explain the ID3 algorithm. Also discuss about entropy and information gain. (6)\nb) Calculate the information gain of attributes humidity and wind in the 'Play tennis' dataset given below. (8) (Figure: Table day/outlook/temperature/humidity/wind/playtennis: D1 sunny hot high weak no; D2 sunny hot high strong no; D3 overcast hot high weak yes; D4 rain mild high weak yes; D5 rain cool normal weak yes; D6 rain cool normal strong no; D7 overcast cool normal strong yes; D8 sunny mild high weak no; D9 sunny cool normal weak yes; D10 rain mild normal weak yes; D11 sunny mild normal strong yes; D12 overcast mild high strong yes; D13 overcast hot normal weak yes; D14 rain mild high strong no)"
+    },
+    {
+     "session": "2025",
+     "marks": 6,
+     "text": "Assume we have a classification problem involving 3 classes: professors, students, and staff members. There are 750 students, 150 staff members and 100 professors. All professors have blond hair, 50 staff members have blond hair, and 250 students have blond hair. Compute the information gain of the test \"hair color = blond\" that returns true or false."
+    },
+    {
+     "session": "2025",
+     "marks": 8,
+     "text": "Identify the first splitting attribute for decision tree by using ID3 algorithm with the following dataset. (Figure: Table, columns A1, A2, A3, Class; rows: (True,Hot,High,No); (True,Hot,High,No); (False,Hot,High,Yes); (False,Cool,Normal,Yes); (False,Cool,Normal,Yes); (True,Cool,High,No); (True,Hot,High,No); (True,Hot,Normal,Yes); (False,Cool,Normal,Yes); (False,Cool,High,Yes))"
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 3,
+     "text": "Discuss the issues involved in decision tree learning."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 6,
+     "text": "State ID3 algorithm, used for decision tree classification."
+    },
+    {
+     "session": "Dec 2023",
+     "marks": 3,
+     "text": "Formulate Information gain and entropy used in decision tree classifiers."
+    },
+    {
+     "session": "Dec 2023",
+     "marks": 5,
+     "text": "State ID3 algorithm, used for decision tree classification."
     }
    ]
   },
@@ -139,6 +544,73 @@
      "url": null,
      "file": null
     }
+   ],
+   "past": [
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "b) Four points A, B, C, D have the distances AB = 2, AC = 6, AD = 10, BC = 5, BD = 9, CD = 4. Build the dendrograms by single linkage and by average linkage, giving every merge height. Compare the results. (3)"
+    },
+    {
+     "session": "Jun 2026",
+     "marks": 3,
+     "text": "Write down the major differences between K-means clustering and hierarchical clustering."
+    },
+    {
+     "session": "Jun 2026",
+     "marks": 14,
+     "text": "a) Describe the random forest algorithm to improve classifier accuracy. (6)\nb) For the given data points, construct the dendrogram using Complete Linkage method. (8) (Figure: Distance matrix over items A,B,C,D: AB=2, AC=6, AD=8, BC=5, BD=7, CD=3 (symmetric, diagonal 0); table printed on page 4)"
+    },
+    {
+     "session": "2025",
+     "marks": 3,
+     "text": "Explain the different types of linkages in clustering."
+    },
+    {
+     "session": "2025",
+     "marks": 10,
+     "text": "Show the final result of hierarchical clustering with complete linkage by drawing a dendrogram. (Figure: Lower-triangular distance matrix over A-F: d(B,A)=0.12; d(C,A)=0.51, d(C,B)=0.25; d(D,A)=0.84, d(D,B)=0.16, d(D,C)=0.14; d(E,A)=0.28, d(E,B)=0.77, d(E,C)=0.70, d(E,D)=0.45; d(F,A)=0.34, d(F,B)=0.61, d(F,C)=0.93, d(F,D)=0.20, d(F,E)=0.67)"
+    },
+    {
+     "session": "2025",
+     "marks": 8,
+     "text": "Suppose that we have the following data (one variable). Use single linkage Agglomerative clustering to identify the clusters. Data: (2, 5, 9, 15, 16, 18, 25, 33, 33, 45)."
+    },
+    {
+     "session": "2025",
+     "marks": 4,
+     "text": "Illustrate Single linkage and Complete linkage in hierarchical clustering."
+    },
+    {
+     "session": "2025",
+     "marks": 10,
+     "text": "Given the dataset {a, b, c, d, e} and the following distance matrix, construct a dendrogram by complete-linkage hierarchical clustering using the agglomerative method. (Figure: Symmetric distance matrix: d(a,b)=9, d(a,c)=3, d(a,d)=6, d(a,e)=11, d(b,c)=7, d(b,d)=5, d(b,e)=10, d(c,d)=9, d(c,e)=2, d(d,e)=8)"
+    },
+    {
+     "session": "Jun 2024",
+     "marks": 3,
+     "text": "What is clustering? What are the different types of clustering methods?"
+    },
+    {
+     "session": "Jun 2024",
+     "marks": 8,
+     "text": "Given the following distance matrix, construct the dendrogram using agglomerative clustering with complete linkage. (Figure: Distance matrix A-E: A: 0,1,2,2,3; B: 1,0,2,4,3; C: 2,2,0,1,5; D: 2,4,1,0,3; E: 3,3,5,3,0)"
+    },
+    {
+     "session": "Dec 2023",
+     "marks": 6,
+     "text": "Illustrate the terms a) Single linkage b) Complete linkage c) Centroid linkage"
+    },
+    {
+     "session": "Dec 2022",
+     "marks": 3,
+     "text": "Compare partitioning clustering and hierarchical clustering."
+    },
+    {
+     "session": "Dec 2022",
+     "marks": 8,
+     "text": "Given the dataset {A, B, C, D, E} and the below distance matrix, construct a dendrogram by single-linkage hierarchical clustering using the agglomerative method. (Figure: Distance matrix, rows/cols A-E: A: 0,9,3,6,11; B: 9,0,7,5,10; C: 3,7,0,9,2; D: 6,5,9,0,8; E: 11,10,2,8,0)"
+    }
    ]
   },
   {
@@ -148,7 +620,54 @@
    "tier": "must",
    "asked": 7,
    "papers": 9,
-   "notes": []
+   "notes": [],
+   "past": [
+    {
+     "session": "Jun 2026",
+     "marks": 14,
+     "text": "a) Describe the architecture of a multilayer feedforward neural network. (7)\nb) Explain the backpropagation algorithm and how it is used to train the network. (7)"
+    },
+    {
+     "session": "May 2025",
+     "marks": 14,
+     "text": "a) Explain the principle behind neural networks. Illustrate the weight optimization procedure in a backpropagation network with an example. (14)"
+    },
+    {
+     "session": "2025",
+     "marks": 6,
+     "text": "What is the basic idea of back propagation algorithm"
+    },
+    {
+     "session": "2025",
+     "marks": 10,
+     "text": "Illustrate the various steps in the back propagation algorithm, for a small network with two inputs, two outputs and one hidden layer. (Figure: Table, columns Sample, Input1, Input2, Output1, Output2; rows: (1, 0.05, 0.10, 0.01, 0.99); (2, 0.25, 0.18, 0.23, 0.79))"
+    },
+    {
+     "session": "2025",
+     "marks": 8,
+     "text": "Describe the basic outline of the backpropagation algorithm."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 14,
+     "text": "Assume that the neurons have the sigmoid activation function to perform forward and backward pass on the network. And also assume that the actual output of y is 0.5 and the learning rate is 1. Now perform the back propagation using back propagation algorithm. (Figure: Figure: network with inputs x1=0.35, x2=0.7; hidden neurons h1, h2; output o3; weights w1,1=0.2, w2,1=0.2, w1,2=0.3, w2,2=0.3 (inputs to h1/h2), w1,3=0.3 (h1 to o3), w2,3=0.9 (h2 to o3))"
+    },
+    {
+     "session": "Jun 2024",
+     "marks": 4,
+     "text": "What is the gradient descent method? How is it used in the backpropagation algorithm?"
+    },
+    {
+     "session": "Jun 2024",
+     "marks": 10,
+     "text": "Given the following data, use ANN with one hidden layer, appropriate initial weights and biases to compute the optimal values of the weights. Perform one iteration of the forward and phases of the backpropagation algorithm for the samples. (Figure: Table Sample, Input 1, Input 2, Output target 1, Output target 2: 1, 1.20, 2.30, 0.53, 0.76)"
+    },
+    {
+     "session": "Dec 2022",
+     "marks": 6,
+     "text": "Draw a multilayer feed forward network. Explain how learning happens in the training phase of a neural network."
+    }
+   ]
   },
   {
    "rank": 8,
@@ -170,6 +689,58 @@
      "url": null,
      "file": "M1 ML-KTUNOTES.LIVE.pdf"
     }
+   ],
+   "past": [
+    {
+     "session": "Jun 2026",
+     "marks": 3,
+     "text": "How does semi-supervised learning bridge the gap between supervised and unsupervised learning?"
+    },
+    {
+     "session": "May 2025",
+     "marks": 14,
+     "text": "a) Express the concept of machine learning. Differentiate between various machine learning paradigm? (14)"
+    },
+    {
+     "session": "2025",
+     "marks": 3,
+     "text": "Define machine learning with suitable examples. What makes machine learning different from traditional programming."
+    },
+    {
+     "session": "2025",
+     "marks": 6,
+     "text": "Consider the following scenarios and determine which machine learning paradigm (Supervised, Unsupervised, or Reinforcement learning) would be most appropriate. Justify your answer for each case. Scenario 1: An e-commerce platform wants to group its products into categories based on customer browsing and purchase patterns. Scenario 2: A self-driving car needs to learn how to navigate through city traffic while obeying traffic rules. Scenario 3: A healthcare company wants to predict the likelihood of a patient developing a specific disease based on their medical history and genetic information."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 3,
+     "text": "Discuss any 4 examples of Machine learning Applications."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 7,
+     "text": "Differentiate between supervised and unsupervised learning. Explain with suitable example."
+    },
+    {
+     "session": "Jun 2024",
+     "marks": 9,
+     "text": "Explain the paradigm of machine learning."
+    },
+    {
+     "session": "Dec 2023",
+     "marks": 14,
+     "text": "Define machine learning. With suitable example, describe the various machine learning paradigms."
+    },
+    {
+     "session": "Dec 2022",
+     "marks": 8,
+     "text": "Classify the different types of machine learning."
+    },
+    {
+     "session": "Dec 2022",
+     "marks": 6,
+     "text": "Summarize the various applications of machine learning."
+    }
    ]
   },
   {
@@ -185,6 +756,58 @@
      "pages": "9-12",
      "url": null,
      "file": null
+    }
+   ],
+   "past": [
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "Consider a spam classification ML model. P(spam) = 0.3. For two words, P(w1 | spam) = 0.5, P(w2 | spam) = 0.4, P(w1 | ham) = 0.1, P(w2 | ham) = 0.2. Find P(spam | w1, w2)."
+    },
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "b) A spam filter uses MAP classification with Laplace (add-one) smoothing. The spam class has 100 words in total and the word \"free\" appears 9 times. The legitimate class has 200 words in total and \"free\" appears 2 times. The vocabulary has 50 words. Priors are P(spam) = 0.4 and P(ham) = 0.6. Classify a message containing the word \"free\" once. Explain why smoothing is needed. (3)"
+    },
+    {
+     "session": "2025",
+     "marks": 7,
+     "text": "Suppose you have a three class problem where class label y in {0, 1, 2} and each training example X has 3 binary attributes X1, X2, X3 in {0, 1}. How many parameters (probability distribution) do you need to know to classify an example using the Naive Bayes classifier?"
+    },
+    {
+     "session": "2025",
+     "marks": 7,
+     "text": "Consider the training data in the following table where Play is a class attribute. In the table, the Humidity attribute has values \"L\" (for low) or \"H\" (for high), Sunny has values \"Y\" (for yes) or \"N\" (for no), Wind has values \"S\" (for strong) or \"W\" (for weak), and Play has values \"Yes\" or \"No\". (Figure: Table, columns Humidity, Sunny, Wind, Play; rows: (L,N,S,No); (H,N,W,Yes); (H,Y,S,Yes); (H,N,W,Yes); (L,Y,S,No)) What is class label for the following day (Humidity=L, Sunny=N, Wind=W), according to naive Bayesian classification?"
+    },
+    {
+     "session": "2025",
+     "marks": 3,
+     "text": "How can Naive Bayes classifier using Bayes' Theorem can be derived and proved using the concepts of conditional probability and the law of total probability?"
+    },
+    {
+     "session": "Jun 2024",
+     "marks": 3,
+     "text": "State Bayes theorem and illustrate it with an example."
+    },
+    {
+     "session": "Jun 2024",
+     "marks": 10,
+     "text": "Based on the following data determine the gender of a person having height 6 ft., weight 130 lbs. and foot size 8 in. (use naive Bayes algorithm). (Figure: Table Person, Height (feet), Weight (lbs), Foot size (inches): Male,6.00,180,10; Male,6.00,180,10; Male,5.50,170,8; Male,6.00,170,10; Female,5.00,130,8; Female,5.50,150,6; Female,5.00,130,6; Female,6.00,150,8)"
+    },
+    {
+     "session": "Dec 2023",
+     "marks": 8,
+     "text": "Consider the below frequency table which shows the frequency of each of the attributes. Apply Naive Bayes algorithm to predict the fruit type of {Yellow, Sweet, Long}. (Figure: Table Fruit: Yellow, Sweet, Long, Total: Mango 350, 450, 0, 650; Banana 400, 300, 350, 400; Other fruits 50, 100, 50, 150; Total 800, 850, 400, 1200)"
+    },
+    {
+     "session": "Dec 2022",
+     "marks": 7,
+     "text": "The below dataset contains features such as Colour, Type and Origin of cars and the class whether it is stolen, not stolen. (Figure: Table: Example No, Colour, Type, Origin, Whether Stolen: 1 Red Sports Domestic Yes; 2 Red Sports Domestic No; 3 Red Sports Domestic Yes; 4 Yellow Sports Domestic No; 5 Yellow Sports Imported Yes; 6 Yellow SUV Imported No; 7 Yellow SUV Imported Yes; 8 Yellow SUV Domestic No; 9 Red SUV Imported No; 10 Red Sports Imported Yes) Use Naive Bayes algorithm to determine whether a red domestic SUV car is stolen or not."
+    },
+    {
+     "session": "Dec 2022",
+     "marks": 8,
+     "text": "Given the following data on a certain set of patients seen by a doctor, can the doctor conclude that the person having chills, fever, mild headache and without running nose has a flu? (Figure: Table: Chills, Running Nose, Headache, Fever, Has Flu: (Y,N,Mild,Y,N); (Y,Y,No,N,Y); (Y,N,Strong,Y,Y); (N,Y,Mild,Y,Y); (N,N,No,N,N); (N,Y,Strong,Y,Y); (N,Y,Strong,N,N); (Y,Y,Mild,Y,Y)) Construct a decision tree using ID3 algorithm and predict the class for the above case."
     }
    ]
   },
@@ -202,6 +825,63 @@
      "url": null,
      "file": null
     }
+   ],
+   "past": [
+    {
+     "session": "Model paper",
+     "marks": 2,
+     "text": "a) The 1-D data have class +1 at x = −3 and x = 3, and class −1 at x = −1, 0 and 1. Can a single threshold separate them? Give a feature map that can. (2)"
+    },
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "c) Show that the XOR data (1, 1) and (−1, −1) with y = +1, and (1, −1) and (−1, 1) with y = −1, are not linearly separable, and solve them with a degree-2 polynomial kernel. (3)"
+    },
+    {
+     "session": "Jun 2026",
+     "marks": 14,
+     "text": "a) Describe the process of finding the maximum margin hyperplane in SVM classification. (7)\nb) Explain how the kernel trick allows SVMs to handle non-linearly separable data. List any four types of Kernels used in SVM. (7)"
+    },
+    {
+     "session": "May 2025",
+     "marks": 14,
+     "text": "a) State the mathematical formulation of the SVM problem. (8)\nb) How do you find a hyperplane for non-linear data in SVM? (6)"
+    },
+    {
+     "session": "2025",
+     "marks": 3,
+     "text": "Show that the function K(x, y) = (x . y)^2 is a kernel function."
+    },
+    {
+     "session": "2025",
+     "marks": 8,
+     "text": "What is a kernel in SVM? Why do we use kernels in SVM?"
+    },
+    {
+     "session": "2025",
+     "marks": 6,
+     "text": "What is \"Kernel trick\"? Explain different types of kernel functions."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 3,
+     "text": "Describe the significance of kernel function in SVM. List any two kernel functions."
+    },
+    {
+     "session": "Jun 2024",
+     "marks": 3,
+     "text": "Mention the primary motivation for using the kernel trick in machine learning algorithms."
+    },
+    {
+     "session": "Dec 2023",
+     "marks": 6,
+     "text": "Define any 3 kernal functions used for non-linear SVM"
+    },
+    {
+     "session": "Dec 2022",
+     "marks": 6,
+     "text": "Explain kernel trick in the context of support vector machine. List any two Kernel function used in SVM."
+    }
    ]
   },
   {
@@ -217,6 +897,53 @@
      "pages": "12",
      "url": null,
      "file": null
+    }
+   ],
+   "past": [
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "The covariance eigenvalues are 4 and 1. Find the share of variance explained by the first principal component. Then, for eigenvalues 5, 3, 1, 0.5, 0.5, find how many components keep at least 95% of the variance."
+    },
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "c) Perform PCA on the data (4, 3), (2, 2), (3, 1). Find the covariance matrix, the eigenvalues and eigenvectors, the proportion of variance explained, the one-dimensional scores and the reconstruction error when only the first component is kept. (3)"
+    },
+    {
+     "session": "Jun 2026",
+     "marks": 14,
+     "text": "a) Calculate least square regression line using matrix method for the following data points: x: (Figure: 1, 2, 3, 4, 5); y: (Figure: 2.1, 4.0, 6.3, 8.1, 9.9). (8)\nb) Explain the procedure to reduce the dimensionality of a dataset using Principal Component Analysis. (6)"
+    },
+    {
+     "session": "2025",
+     "marks": 6,
+     "text": "Illustrate the idea of PCA for a two dimensional data using suitable diagrams"
+    },
+    {
+     "session": "2025",
+     "marks": 3,
+     "text": "Is principal component analysis a supervised learning problem? Justify your answer."
+    },
+    {
+     "session": "2025",
+     "marks": 6,
+     "text": "Explain various dimensionality reduction techniques. Why dimensionality reduction technique is important?"
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 14,
+     "text": "Illustrate the idea of PCA for a two-dimensional data using suitable diagram."
+    },
+    {
+     "session": "Jun 2024",
+     "marks": 3,
+     "text": "What is Principal Component Analysis (PCA)? Which eigenvalue indicates the direction of the largest variance?"
+    },
+    {
+     "session": "Dec 2022",
+     "marks": 6,
+     "text": "Explain the procedure to reduce the dimensionality of a dataset using principal component analysis."
     }
    ]
   },
@@ -234,6 +961,58 @@
      "url": null,
      "file": "M1 ML-KTUNOTES.LIVE.pdf"
     }
+   ],
+   "past": [
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "To fit a quadratic curve to one input x, give the feature vector at x = 3. Is the model still linear regression?"
+    },
+    {
+     "session": "Model paper",
+     "marks": 4,
+     "text": "b) Derive the normal equation for linear regression. Then solve it for the data (1, 1), (2, 3), (3, 2), and compare with one vectorised gradient descent step from θ = 0 with α = 0.1 (step size). (4)"
+    },
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "c) A company has m = 10? examples. Compare gradient descent and the normal equation for (a) n = 100 features and (b) n = 10? features, using 1000 gradient descent iterations. Recommend a method for each case. (3) (Figure: exponents lost in print: m = 10^? and n = 10^? illegible; likely powers of ten such as 10^6 and 10^5)"
+    },
+    {
+     "session": "May 2025",
+     "marks": 6,
+     "text": "a) Explain the concept behind gradient descent method of optimization. (6)"
+    },
+    {
+     "session": "2025",
+     "marks": 3,
+     "text": "Obtain a linear regression for the data in table, assuming that y is the dependent variable. (Figure: Table: x = 1.0, 2.0, 3.0, 4.0, 5.0; y = 1.00, 2.00, 1.30, 3.75, 2.25)"
+    },
+    {
+     "session": "2025",
+     "marks": 7,
+     "text": "Consider the hypothesis for the linear regression h_theta(x) = theta0 + theta1 x, and the cost function J(theta0, theta1) = 1/(2m) sum_{i=1 to m} (h_theta(x^(i)) - y^(i))^2 where m is the number of training examples. Given the following set of training examples. (Figure: Table: (x,y) = (3,2), (1,2), (0,1), (4,3)) Answer the following questions: 1) Find the value of h_theta(2) if theta0 = 0 and theta1 = 1.5 2) Find the value of J(0,1) 3) Suppose the value of J(theta0, theta1) = 0. What can be inferred from this?"
+    },
+    {
+     "session": "Jun 2024",
+     "marks": 6,
+     "text": "Specify the basic principle of the gradient descent algorithm."
+    },
+    {
+     "session": "Jun 2024",
+     "marks": 4,
+     "text": "What is the gradient descent method? How is it used in the backpropagation algorithm?"
+    },
+    {
+     "session": "Dec 2023",
+     "marks": 9,
+     "text": "Describe the different regression models and formulate any one error measurements used in regression analysis."
+    },
+    {
+     "session": "Dec 2022",
+     "marks": 7,
+     "text": "Use the following data to construct a linear regression model for an auto insurance premium as a function of driving experience. (Figure: Table: Driving experience (in years) -> Monthly auto insurance premium ($): 5->64, 2->87, 12->50, 9->71, 15->44, 6->56, 25->42, 16->60)"
+    }
    ]
   },
   {
@@ -249,6 +1028,73 @@
      "pages": "38-53",
      "url": null,
      "file": null
+    }
+   ],
+   "past": [
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "a) Show that XOR cannot be computed by one perceptron, then build a two-layer network of threshold neurons that computes it. (3)"
+    },
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "b) A digit-recognition network takes 28 × 28 = 784 pixel inputs, has hidden layers of 128 and 64 ReLU neurons, and has 10 softmax outputs. Count the parameters, estimate memory and computation, and compare with a single-layer softmax model. State the loss and the output rule. (3)"
+    },
+    {
+     "session": "Jun 2026",
+     "marks": 3,
+     "text": "Explain the different types of layers in ANN."
+    },
+    {
+     "session": "Jun 2026",
+     "marks": 3,
+     "text": "Explain the purpose of the activation function in a neural network."
+    },
+    {
+     "session": "Jun 2026",
+     "marks": 14,
+     "text": "a) Describe the architecture of a multilayer feedforward neural network. (7)\nb) Explain the backpropagation algorithm and how it is used to train the network. (7)"
+    },
+    {
+     "session": "2025",
+     "marks": 6,
+     "text": "Describe the working of a multilayer feed forward network"
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 3,
+     "text": "With suitable equations explain any two types of activation functions used in neural networks."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 4,
+     "text": "Briefly explain one way in which using TanH instead of sigmoid activations makes optimization easier?"
+    },
+    {
+     "session": "Dec 2023",
+     "marks": 8,
+     "text": "Describe the working of multilayer perceptron."
+    },
+    {
+     "session": "Dec 2023",
+     "marks": 6,
+     "text": "Draw the perceptron for the following data and calculate the output of the perceptron if the following activations are used? (Figure: X1=1, W1=0.7; X2=0, W2=-0.3; X3=1, W3=0.4; X4=1, W4=-0.8; X5=0, W5=0.5) a) Sigmoid activation function b) TanH activation function"
+    },
+    {
+     "session": "Dec 2022",
+     "marks": 3,
+     "text": "Draw the activation function ReLu. What are the advantages of using ReLu over a sigmoid function."
+    },
+    {
+     "session": "Dec 2022",
+     "marks": 6,
+     "text": "Compute the output of the following neuron if the activation function is, i) ReLu ii) Sigmoid iii) Tanh. (Figure: Figure: neuron Y with bias input 1 (weight 0.1) and inputs x1 = 0.6 (weight 0.3), x2 = 0.5 (weight 0.7), x3 = 0.8 (weight 0.5); output y)"
+    },
+    {
+     "session": "Dec 2022",
+     "marks": 6,
+     "text": "Draw a multilayer feed forward network. Explain how learning happens in the training phase of a neural network."
     }
    ]
   },
@@ -266,6 +1112,68 @@
      "url": null,
      "file": null
     }
+   ],
+   "past": [
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "Five independent classifiers are each 60% accurate. Find the majority-vote accuracy, and say what changes if all five make identical predictions."
+    },
+    {
+     "session": "Model paper",
+     "marks": 2,
+     "text": "a) Three AdaBoost learners have α = 0.9, 0.4 and 0.3, and they vote +1, −1 and −1. Find the ensemble prediction. (2)"
+    },
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "c) Run three rounds of AdaBoost with decision stumps on the 1-D data x = 0, 1, …, 9 with labels +, +, +, −, −, −, +, +, +, −. Use the stumps h1: + if x ≤ 2 else −; h2: + if x ≤ 8 else −; h3: − if x ≤ 5 else +. Find α, the weight updates and the final ensemble predictions. (3) (Figure: h subscripts inferred)"
+    },
+    {
+     "session": "Jun 2026",
+     "marks": 14,
+     "text": "a) Describe the random forest algorithm to improve classifier accuracy. (6)\nb) For the given data points, construct the dendrogram using Complete Linkage method. (8) (Figure: Distance matrix over items A,B,C,D: AB=2, AC=6, AD=8, BC=5, BD=7, CD=3 (symmetric, diagonal 0); table printed on page 4)"
+    },
+    {
+     "session": "May 2025",
+     "marks": 3,
+     "text": "Explain the concept of bagging."
+    },
+    {
+     "session": "2025",
+     "marks": 3,
+     "text": "Explain voting and the advantages of voting in ensemble method."
+    },
+    {
+     "session": "2025",
+     "marks": 4,
+     "text": "Explain any two ensemble methods used for learning."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 3,
+     "text": "Describe boosting. What is the relation between Boosting and Ensemble learning?"
+    },
+    {
+     "session": "Jun 2024",
+     "marks": 3,
+     "text": "What is a base learner? How do we select base learners?"
+    },
+    {
+     "session": "Jun 2024",
+     "marks": 6,
+     "text": "Explain Bagging and Boosting in detail."
+    },
+    {
+     "session": "Dec 2023",
+     "marks": 3,
+     "text": "Point out the difference between voting and bagging"
+    },
+    {
+     "session": "Dec 2022",
+     "marks": 6,
+     "text": "Explain any two ensemble methods used for learning."
+    }
    ]
   },
   {
@@ -281,6 +1189,63 @@
      "pages": "43-57",
      "url": null,
      "file": "M1 ML-KTUNOTES.LIVE.pdf"
+    }
+   ],
+   "past": [
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "To fit a quadratic curve to one input x, give the feature vector at x = 3. Is the model still linear regression?"
+    },
+    {
+     "session": "Model paper",
+     "marks": 2,
+     "text": "a) A single prediction is off by 10 units. Compare its contribution to the squared loss and to the absolute loss. (2)"
+    },
+    {
+     "session": "Jun 2026",
+     "marks": 3,
+     "text": "Define supervised learning. Name special cases of supervised learning depending on whether the inputs/outputs are categorical, or continuous."
+    },
+    {
+     "session": "May 2025",
+     "marks": 3,
+     "text": "Mention the methodology for implementing a K-class problem."
+    },
+    {
+     "session": "May 2025",
+     "marks": 3,
+     "text": "Differentiate between regression and classification."
+    },
+    {
+     "session": "2025",
+     "marks": 4,
+     "text": "Distinguish between classification and regression with an example"
+    },
+    {
+     "session": "2025",
+     "marks": 3,
+     "text": "Write short notes on classification and regression with example."
+    },
+    {
+     "session": "2025",
+     "marks": 6,
+     "text": "Explain the methods used to learn multiple classes for a K class Classification Problem."
+    },
+    {
+     "session": "Jun 2024",
+     "marks": 3,
+     "text": "Define supervised learning. Name special cases of supervised learning depending on whether the inputs/outputs are categorical, or continuous."
+    },
+    {
+     "session": "Jun 2024",
+     "marks": 6,
+     "text": "What is the classification problem in machine learning? Describe three real-life situations in different domains where such problems arise."
+    },
+    {
+     "session": "Dec 2022",
+     "marks": 3,
+     "text": "Distinguish between classification and regression."
     }
    ]
   },
@@ -304,6 +1269,48 @@
      "url": null,
      "file": "M1 ML-KTUNOTES.LIVE.pdf"
     }
+   ],
+   "past": [
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "A model has 2% training error and 25% validation error. Diagnose the problem and give two remedies."
+    },
+    {
+     "session": "Model paper",
+     "marks": 4,
+     "text": "c) Show that MAP estimation with a Gaussian prior on regression weights is ridge regression. Then, for the model y = wx + ε with ε ~ N(0, 1), prior w ~ N(0, 1) and data (x, y) = (1, 2), (2, 3), compare the MLE and MAP. (4)"
+    },
+    {
+     "session": "May 2025",
+     "marks": 6,
+     "text": "b) Write in detail about model selection and generalization. (6)"
+    },
+    {
+     "session": "May 2025",
+     "marks": 4,
+     "text": "c) Write a note on the impact of noise in dataset on model creation. (4)"
+    },
+    {
+     "session": "2025",
+     "marks": 3,
+     "text": "Describe the over fitting problem in machine learning and Identify some reason for this problem?"
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 3,
+     "text": "Briefly describe the concept on Model selection and Generalization."
+    },
+    {
+     "session": "Jun 2024",
+     "marks": 3,
+     "text": "Differentiate between underfitting and overfitting in detail."
+    },
+    {
+     "session": "Dec 2023",
+     "marks": 8,
+     "text": "Define the terms model selection and generalisation"
+    }
    ]
   },
   {
@@ -319,6 +1326,48 @@
      "pages": "20-21",
      "url": null,
      "file": null
+    }
+   ],
+   "past": [
+    {
+     "session": "Model paper",
+     "marks": 2,
+     "text": "a) In 5-fold cross-validation on 100 examples, how many models are trained, and how large is each training set? (2)"
+    },
+    {
+     "session": "Model paper",
+     "marks": 4,
+     "text": "b) A data set has 10 examples numbered 1 to 10. One bootstrap sample draws the indices 2, 5, 5, 7, 1, 9, 2, 2, 10, 4. (a) Find the in-bag and out-of-bag examples. (b) The tree trained on this sample is tested on the OOB examples, whose true labels are 3: +, 6: −, 8: + and whose predictions are +, +, +. Find the OOB error. (c) Derive the expected fraction of distinct examples in a bootstrap sample. (4)"
+    },
+    {
+     "session": "May 2025",
+     "marks": 3,
+     "text": "Explain the concept of bootstrapping."
+    },
+    {
+     "session": "May 2025",
+     "marks": 14,
+     "text": "a) Define various performance metrics of a machine learning model. (6)\nb) Calculate accuracy, recall and precision from the following data. (3) (Figure: Confusion matrix, rows Predict, columns Actual: Predict Yes: Actual Yes 50, Actual No 30; Predict No: Actual Yes 20, Actual No 180)\nc) What is cross validation and mention the benefits of using cross validation in a machine learning model? (5)"
+    },
+    {
+     "session": "2025",
+     "marks": 8,
+     "text": "Explain cross-validation in machine learning. Explain the different types of cross-validations."
+    },
+    {
+     "session": "Jun 2024",
+     "marks": 4,
+     "text": "What is meant by leave-one-out cross-validation?"
+    },
+    {
+     "session": "Dec 2022",
+     "marks": 3,
+     "text": "What is meant by k-fold cross validation. Given a dataset with 1600 instances, how the k-fold validation is done with k = 10."
+    },
+    {
+     "session": "Dec 2022",
+     "marks": 3,
+     "text": "Distinguish between bootstrapping and cross validation."
     }
    ]
   },
@@ -336,6 +1385,33 @@
      "url": null,
      "file": null
     }
+   ],
+   "past": [
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "b) A bank labels loan applicants as default (1) or not (0). Four applicants have debt-ratio x and label: (1, 1), (2, 0), (3, 1), (4, 1). Starting from θ0 = θ1 = 0 with α = 1, do one batch gradient descent step for logistic regression and compare the costs. (3) (Figure: θ subscripts inferred)"
+    },
+    {
+     "session": "Jun 2026",
+     "marks": 3,
+     "text": "List the key assumptions of logistic regression."
+    },
+    {
+     "session": "2025",
+     "marks": 6,
+     "text": "Discuss logistic Regression. Write the pros and cons of logistic regression"
+    },
+    {
+     "session": "Dec 2023",
+     "marks": 3,
+     "text": "Is Logistic regression a classification model? Justify your answer."
+    },
+    {
+     "session": "Dec 2022",
+     "marks": 3,
+     "text": "Write a short note on logistic regression."
+    }
    ]
   },
   {
@@ -351,6 +1427,33 @@
      "pages": "54-59",
      "url": null,
      "file": null
+    }
+   ],
+   "past": [
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "Choose weights and a bias for a perceptron that implements the AND gate, and verify one case that gives 1 and one that gives 0."
+    },
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "a) Show that XOR cannot be computed by one perceptron, then build a two-layer network of threshold neurons that computes it. (3)"
+    },
+    {
+     "session": "2025",
+     "marks": 4,
+     "text": "Consider a neuron with four inputs, and weight of edge connecting the inputs are 1, 2, 3 and 4. Let the bias of the node is zero and inputs are 2, 3, 1, and 4. If the activation function is linear f(x) = 2x, compute the output of the neuron."
+    },
+    {
+     "session": "2025",
+     "marks": 3,
+     "text": "A neuron with 4 inputs has the weights 0.3, 0.8, 0.2, 0.5 and bias 1. The activation function is linear, f(x) = 2x. If the inputs are 4, 3, 5, 2, compute the output. Draw a diagram representing the neuron."
+    },
+    {
+     "session": "Dec 2023",
+     "marks": 6,
+     "text": "Draw the perceptron for the following data and calculate the output of the perceptron if the following activations are used? (Figure: X1=1, W1=0.7; X2=0, W2=-0.3; X3=1, W3=0.4; X4=1, W4=-0.8; X5=0, W5=0.5) a) Sigmoid activation function b) TanH activation function"
     }
    ]
   },
@@ -368,6 +1471,23 @@
      "url": null,
      "file": "M1 ML-KTUNOTES.LIVE.pdf"
     }
+   ],
+   "past": [
+    {
+     "session": "Model paper",
+     "marks": 4,
+     "text": "b) Derive the normal equation for linear regression. Then solve it for the data (1, 1), (2, 3), (3, 2), and compare with one vectorised gradient descent step from θ = 0 with α = 0.1 (step size). (4)"
+    },
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "c) A company has m = 10? examples. Compare gradient descent and the normal equation for (a) n = 100 features and (b) n = 10? features, using 1000 gradient descent iterations. Recommend a method for each case. (3) (Figure: exponents lost in print: m = 10^? and n = 10^? illegible; likely powers of ten such as 10^6 and 10^5)"
+    },
+    {
+     "session": "Jun 2026",
+     "marks": 14,
+     "text": "a) Calculate least square regression line using matrix method for the following data points: x: (Figure: 1, 2, 3, 4, 5); y: (Figure: 2.1, 4.0, 6.3, 8.1, 9.9). (8)\nb) Explain the procedure to reduce the dimensionality of a dataset using Principal Component Analysis. (6)"
+    }
    ]
   },
   {
@@ -383,6 +1503,48 @@
      "pages": "3-5",
      "url": null,
      "file": null
+    }
+   ],
+   "past": [
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "a) Three users rate four movies: u1 = (5, 3, 0, 1), u2 = (4, 0, 0, 1) and u3 = (1, 1, 5, 4), where 0 means \"not rated\". (a) Compute the Euclidean, Manhattan and cosine measures between u1 and each of u2 and u3. (b) Compute the Jaccard similarity of the sets of rated movies. (c) Show what happens to each measure when u1 is doubled. (3) (Figure: subscripts inferred)"
+    },
+    {
+     "session": "Jun 2026",
+     "marks": 3,
+     "text": "Calculate the dissimilarity between two data points x1(3,2,4) and x2(5,3,5) using (a) Euclidean distance (b) Manhattan distance."
+    },
+    {
+     "session": "May 2025",
+     "marks": 3,
+     "text": "Write any 3 distance measures between data points."
+    },
+    {
+     "session": "2025",
+     "marks": 4,
+     "text": "Given two objects represented by the tuples (22, 1, 42, 10) and (20, 0, 36, 8): (i) Compute the Euclidean distance between the two objects. (ii) Compute the Manhattan distance between the two objects."
+    },
+    {
+     "session": "2025",
+     "marks": 3,
+     "text": "Explain any three different ways to measure the similarity while using k-means clustering algorithm."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 4,
+     "text": "Write a note on similarity measures used in unsupervised learning."
+    },
+    {
+     "session": "Dec 2023",
+     "marks": 6,
+     "text": "State any 3 similarity measures used in clustering algorithms"
+    },
+    {
+     "session": "Dec 2022",
+     "marks": 3,
+     "text": "Explain any three different ways to measure the distance similarity while using k-means clustering algorithm."
     }
    ]
   },
@@ -400,6 +1562,18 @@
      "url": null,
      "file": "M1 ML-KTUNOTES.LIVE.pdf"
     }
+   ],
+   "past": [
+    {
+     "session": "Dec 2023",
+     "marks": 9,
+     "text": "Describe the different regression models and formulate any one error measurements used in regression analysis."
+    },
+    {
+     "session": "Dec 2022",
+     "marks": 3,
+     "text": "(Figure: Table of Actual vs Predicted: (4,5), (3,4), (15,19), (7,10), (9,12), (20,21)) Use the above dataset to calculate, mean square error, mean absolute error and root mean square error."
+    }
    ]
   },
   {
@@ -409,7 +1583,34 @@
    "tier": "quick",
    "asked": 4,
    "papers": 9,
-   "notes": []
+   "notes": [],
+   "past": [
+    {
+     "session": "May 2025",
+     "marks": 3,
+     "text": "What is bias variance trade off?"
+    },
+    {
+     "session": "2025",
+     "marks": 3,
+     "text": "Justify how bias and variance trade-off affect the machine learning algorithms?"
+    },
+    {
+     "session": "2025",
+     "marks": 6,
+     "text": "Assume you have a model with a high bias and a low variance. Interpret the characteristics of such a model?"
+    },
+    {
+     "session": "Jun 2024",
+     "marks": 4,
+     "text": "Define Bias-Variance decomposition."
+    },
+    {
+     "session": "Dec 2023",
+     "marks": 5,
+     "text": "Describe the Bias-variance decomposition."
+    }
+   ]
   },
   {
    "rank": 24,
@@ -424,6 +1625,18 @@
      "pages": "29-31",
      "url": null,
      "file": null
+    }
+   ],
+   "past": [
+    {
+     "session": "2025",
+     "marks": 3,
+     "text": "Discuss the significance of validation data during training phase."
+    },
+    {
+     "session": "Dec 2023",
+     "marks": 3,
+     "text": "What is the need of validation data while training a model?"
     }
    ]
   },
