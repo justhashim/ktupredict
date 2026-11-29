@@ -183,7 +183,7 @@ function readCss(): string {
 test('below-the-bar notice shows for an overridden course only, under the headline', () => {
   const h = main(readPage('PCCST503'));
   const t = textOf(h);
-  const notice = 'Below our usual bar: on past papers this ranking beat random picks by about 8 points; we normally require 10. Released early by the site owner ahead of the Dec 2026 exam. Use it as a rough priority and cover every module.';
+  const notice = 'Below our usual bar: on past papers this ranking beat random picks by about 8 points; we normally require it to beat them by 10 points. Released early by the site owner ahead of the Dec 2026 exam. Use it as a rough priority and cover every module.';
   assert.ok(t.includes(notice), t.slice(0, 900));
   assert.ok(t.indexOf(notice) > t.indexOf('Random picks:'));
   assert.ok(t.indexOf(notice) < t.indexOf('newest paper, not used to rank'));
