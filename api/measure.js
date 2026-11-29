@@ -1,5 +1,6 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
+import { Redis } from '@upstash/redis';
 import catalogue from '../data/catalogue.json' with { type: 'json' };
 
 const catalogued = new Set(catalogue.map(course => course.code));
@@ -32,13 +33,14 @@ export default async function measure(req, res) {
         value <= (event === 'focus_seconds' ? 86400 : 86400000))) return res.status(400).end();
   const date = new Date().toISOString().slice(0, 10);
   try {
-    const result = await fetch(redisUrl, {
-      method: 'POST', headers: { Authorization: `Bearer ${redisToken}`, 'Content-Type': 'application/json' },
-      signal: AbortSignal.timeout(3000),
-      body: JSON.stringify(['EVAL', increment, 1, `ktu:audience:${date}`, `${page}:${device}:${event}`, value,
-        event.endsWith('_ms') ? 'sample' : 'count']),
+    const redis = new Redis({
+      url: redisUrl, token: redisToken, signal: AbortSignal.timeout(3000),
+      retry: false, enableAutoPipelining: false,
     });
-    if (!result.ok || (await result.json()).result !== 1) return res.status(503).end();
+    const result = await redis.eval(increment, [`ktu:audience:${date}`], [
+      `${page}:${device}:${event}`, value, event.endsWith('_ms') ? 'sample' : 'count',
+    ]);
+    if (result !== 1) return res.status(503).end();
     return res.status(204).end();
   } catch { return res.status(503).end(); }
 }
