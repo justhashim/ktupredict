@@ -60,6 +60,20 @@ def take_share(order: list[str], effort: dict[str, float], share: float) -> list
     return out
 
 
+GAIN_SHARES = ("30%", "40%", "50%", "60%")
+
+
+@dataclass(frozen=True)
+class HoldoutLine:
+    """The newest paper, which the ranking was not tuned on, at the headline share."""
+    paper: str | None
+    share: str
+    pct: float
+    random_pct: float
+    gain_pp: float  # average over GAIN_SHARES
+    optimistic: bool
+
+
 @dataclass(frozen=True)
 class Headline:
     n: int
@@ -68,9 +82,9 @@ class Headline:
     random: int
     total: int
     basis: str
-    paper: str | None
     share: str
-    gain_pp: float
+    gain_pp: float  # backtest average gain over GAIN_SHARES
+    holdout: HoldoutLine | None
 
 
 def _complete(curve: dict | None, rnd: dict | None) -> bool:
@@ -92,7 +106,7 @@ def _holdout_curves(res: dict):
         curve = next((v for k, v in curves.items() if k.startswith("blend")), None)
     rnd = curves.get("random")
     if _complete(curve, rnd):
-        return curve, rnd, last.get("paper")
+        return curve, rnd, last
     return None
 
 
@@ -102,31 +116,55 @@ def _backtest_curves(res: dict):
         return None
     curve = {s: bt[s].get("mean") for s in SHARES}
     rnd = {s: bt[s].get("random") for s in SHARES}
-    return (curve, rnd, None) if _complete(curve, rnd) else None
+    return (curve, rnd) if _complete(curve, rnd) else None
+
+
+def _avg_gain(curve: dict, rnd: dict) -> float:
+    return sum(curve[s] - rnd[s] for s in GAIN_SHARES) / len(GAIN_SHARES) * 100
+
+
+def backtest_gain_pp(res: dict) -> float | None:
+    """Average of (backtest mean - random) over 30-60%, in points; None if any of those is missing."""
+    bt = res.get("backtest") or {}
+    try:
+        vals = [(bt[s]["mean"], bt[s]["random"]) for s in GAIN_SHARES]
+    except (KeyError, TypeError):
+        return None
+    if not all(isinstance(x, (int, float)) and not isinstance(x, bool) and x == x for v in vals for x in v):
+        return None
+    return sum(m - r for m, r in vals) / len(vals) * 100
+
+
+def holdout_gain_pp(res: dict) -> float | None:
+    """Same average on the newest paper's curve; None if there is no usable holdout."""
+    got = _holdout_curves(res)
+    return _avg_gain(got[0], got[1]) if got else None
 
 
 def headline(ci: CourseInput) -> Headline | None:
     res = ci.results
-    got = _holdout_curves(res)
-    basis = "holdout"
-    if got is None:
-        got = _backtest_curves(res)
-        basis = "backtest"
+    got = _backtest_curves(res)
     if got is None:
         return None
-    curve, rnd, paper = got
+    curve, rnd = got
     share = next((s for s in SHARES if curve[s] >= TARGET), SHARES[-1])
     order = [t["key"] for t in res["topics"] if t["key"] in ci.topics]
     n = len(take_share(order, effort_map(ci.topics), float(share[:-1]) / 100))
     total = exam_total(ci.subject["pattern"], modules_of(ci))
+    ho = _holdout_curves(res)
+    line = None
+    if ho is not None:
+        hc, hr, last = ho
+        line = HoldoutLine(paper=last.get("paper"), share=share, pct=hc[share] * 100, random_pct=hr[share] * 100,
+                           gain_pp=_avg_gain(hc, hr), optimistic=bool(last.get("optimistic")))
     return Headline(
         n=n,
         of=len(res["topics"]),
         score=round(curve[share] * total),
         random=round(rnd[share] * total),
         total=total,
-        basis=basis,
-        paper=paper,
+        basis="backtest",
         share=share,
-        gain_pp=(curve[share] - rnd[share]) * 100,
+        gain_pp=_avg_gain(curve, rnd),
+        holdout=line,
     )

@@ -55,8 +55,12 @@ def _with_ranks(ps: PaperSet | None, ranks: dict[str, int]) -> dict | None:
 def _headline_dict(h: Headline | None) -> dict | None:
     if h is None:
         return None
+    ho = h.holdout
     return {"n": h.n, "of": h.of, "score": h.score, "random": h.random, "total": h.total, "basis": h.basis,
-            "paper": h.paper, "share": h.share}
+            "share": h.share,
+            "holdout": None if ho is None else {
+                "paper": ho.paper, "share": ho.share, "pct": ho.pct, "random_pct": ho.random_pct,
+                "gain_pp": ho.gain_pp, "optimistic": ho.optimistic}}
 
 
 def build_course(ci: CourseInput, catalogue_entry: dict | None) -> tuple[dict, GateResult]:
@@ -88,7 +92,6 @@ def build_course(ci: CourseInput, catalogue_entry: dict | None) -> tuple[dict, G
     pat = ci.subject["pattern"]
     modules = modules_of(ci)
     code = ci.code
-    holdout = (res.get("holdout") or [])
     entry = catalogue_entry or {}
     course = {
         "code": code,
@@ -111,8 +114,6 @@ def build_course(ci: CourseInput, catalogue_entry: dict | None) -> tuple[dict, G
         "confidence": {
             "papers_used": [p.get("label") for p in res.get("papers", [])],
             "basis": h.basis if h else None,
-            "paper": h.paper if h else None,
-            "optimistic": bool(holdout and holdout[-1].get("optimistic")),
             "backtest": res.get("backtest", {}),
             "counts": {"papers": len(res.get("papers", [])), "questions": int(res.get("n_questions") or 0)},
         },
