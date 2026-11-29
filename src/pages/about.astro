@@ -11,11 +11,12 @@ import { NOT_AFFILIATED } from '../site.config.ts';
     </section>
     <section>
       <h2>What the headline score means</h2>
-      <p>"Study these N topics → about X/60" comes from a test we run on past papers: predict a paper we already have from the papers before it, study the top topics up to a share of the syllabus, and count how many marks those topics carried. The "random picks" figure is what the same amount of studying scores on average if the topics were chosen by chance. If the score came from the official model paper, the page says so. It is a track record, not a promise.</p>
+      <p>"Study these N topics → about X/60 on past papers" comes from a rolling test on past papers: for each past paper in turn, predict it from the papers before it, study the top-ranked topics up to a share of the syllabus, and count how many marks those topics carried. X is the average of those tests, at the smallest share of the syllabus (up to 60%) where the average reaches 75% of the marks. The "random picks" figure is what the same amount of studying scores on average if topics were chosen by chance.</p>
+      <p>When a course has a newest paper that was kept apart and not used to rank topics, the page shows how the ranking did on that one paper too. One paper is a small sample, so it is shown as a second line, never as the headline. If the ranking is about even with random picks there, the page says so and tells you to cover every module. Either way it is a forecast, not a promise.</p>
     </section>
     <section>
       <h2>The quality check</h2>
-      <p>A course goes live only if it passes automatic checks: at least four usable past papers; the ranking beats random picks by at least ten percentage points; its worst test result is not below random; at most a fifth of its questions look garbled; none of the predictor's serious warnings; and every question we show reads cleanly. Courses that fail stay as "not ready" pages, and you can request them with one tap.</p>
+      <p>A course goes live only if it passes automatic checks. First, at least four usable past papers. Second, in the rolling test the ranking beats random picks by an average of at least 10 points across studying 30%, 40%, 50% and 60% of the syllabus. Third, where a newest paper was kept apart, the ranking on it is not worse than random picks, averaged over the same four shares. Fourth, at most a fifth of the questions look garbled. Fifth, none of the predictor's serious warnings. Last, Set 1 can be filled with questions that read cleanly. Courses that fail stay as "not ready" pages, and you can request them with one tap.</p>
     </section>
     <section>
       <h2>What this site does not do</h2>

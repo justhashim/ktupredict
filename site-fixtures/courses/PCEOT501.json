@@ -1,1193 +1,1198 @@
 {
- "code": "PCEOT501",
- "name": "Microcontrollers and Embedded Systems",
- "old_codes": [
-  "RAT206"
- ],
- "branches": [],
- "semester": "S5",
- "scheme": "2024",
- "status": "live",
- "generated": "2026-11-29",
- "skill_version": null,
- "pattern": {
-  "part_a": 8,
-  "part_a_marks": 3,
-  "part_b_marks": 9,
-  "modules": 4,
-  "total": 60
- },
- "headline": {
-  "n": 56,
-  "of": 92,
-  "score": 50,
-  "random": 42,
-  "total": 60,
-  "basis": "holdout",
-  "paper": "Nov 2026",
-  "share": "60%"
- },
- "topics": [
-  {
-   "rank": 1,
-   "name": "Module 4: board, arduino, uno",
-   "module": 1,
-   "tier": "must",
-   "asked": 6,
-   "papers": 8,
-   "notes": []
-  },
-  {
-   "rank": 2,
-   "name": "Module 4: program, lm35, temperature",
-   "module": 3,
-   "tier": "must",
-   "asked": 4,
-   "papers": 8,
-   "notes": []
-  },
-  {
-   "rank": 3,
-   "name": "Module 1: location, numbers, add",
-   "module": 2,
-   "tier": "must",
-   "asked": 5,
-   "papers": 8,
-   "notes": []
-  },
-  {
-   "rank": 4,
-   "name": "ARM assembly programs: GCD, counting 1s, loops on registers",
-   "module": 4,
-   "tier": "must",
-   "asked": 1,
-   "papers": 8,
-   "notes": []
-  },
-  {
-   "rank": 5,
-   "name": "Module 3: process, design, steps",
-   "module": 1,
-   "tier": "must",
-   "asked": 5,
-   "papers": 8,
-   "notes": []
-  },
-  {
-   "rank": 6,
-   "name": "Module 2: interrupt, microcontroller, priority",
-   "module": 3,
-   "tier": "must",
-   "asked": 7,
-   "papers": 8,
-   "notes": []
-  },
-  {
-   "rank": 7,
-   "name": "Module 2: led, off, microcontroller",
-   "module": 2,
-   "tier": "must",
-   "asked": 3,
-   "papers": 8,
-   "notes": []
-  },
-  {
-   "rank": 8,
-   "name": "ARM architecture: RISC vs CISC, why ARM is RISC, features",
-   "module": 4,
-   "tier": "must",
-   "asked": 1,
-   "papers": 8,
-   "notes": []
-  },
-  {
-   "rank": 9,
-   "name": "Module 4: protocol, spi, communication",
-   "module": 3,
-   "tier": "must",
-   "asked": 6,
-   "papers": 8,
-   "notes": []
-  },
-  {
-   "rank": 10,
-   "name": "Module 4: operating, system, time",
-   "module": 1,
-   "tier": "must",
-   "asked": 4,
-   "papers": 8,
-   "notes": []
-  },
-  {
-   "rank": 11,
-   "name": "Module 1: modes, addressing",
-   "module": 2,
-   "tier": "must",
-   "asked": 4,
-   "papers": 8,
-   "notes": []
-  },
-  {
-   "rank": 12,
-   "name": "ARM operating modes: privileged and unprivileged, exceptions",
-   "module": 4,
-   "tier": "must",
-   "asked": 1,
-   "papers": 8,
-   "notes": []
-  },
-  {
-   "rank": 13,
-   "name": "Module 2: display, lcd, message",
-   "module": 3,
-   "tier": "must",
-   "asked": 5,
-   "papers": 8,
-   "notes": []
-  },
-  {
-   "rank": 14,
-   "name": "Module 1: organization, memory, microcontroller",
-   "module": 1,
-   "tier": "must",
-   "asked": 5,
-   "papers": 8,
-   "notes": []
-  },
-  {
-   "rank": 15,
-   "name": "Module 1: mov, dptr, instruction",
-   "module": 2,
-   "tier": "must",
-   "asked": 2,
-   "papers": 8,
-   "notes": []
-  },
-  {
-   "rank": 16,
-   "name": "ARM programmer's model: registers R0-R15, SP/LR/PC, CPSR",
-   "module": 4,
-   "tier": "must",
-   "asked": 1,
-   "papers": 8,
-   "notes": []
-  },
-  {
-   "rank": 17,
-   "name": "Module 3: product, model, development",
-   "module": 1,
-   "tier": "must",
-   "asked": 4,
-   "papers": 8,
-   "notes": []
-  },
-  {
-   "rank": 18,
-   "name": "Module 4: motor, stepper, direction",
-   "module": 3,
-   "tier": "must",
-   "asked": 4,
-   "papers": 8,
-   "notes": []
-  },
-  {
-   "rank": 19,
-   "name": "Module 2: connected, p2",
-   "module": 2,
-   "tier": "must",
-   "asked": 2,
-   "papers": 8,
-   "notes": []
-  },
-  {
-   "rank": 20,
-   "name": "ARM conditional execution and condition flags (N, Z, C, V)",
-   "module": 4,
-   "tier": "must",
-   "asked": 1,
-   "papers": 8,
-   "notes": []
-  },
-  {
-   "rank": 21,
-   "name": "Module 1: architecture, microcontroller",
-   "module": 1,
-   "tier": "must",
-   "asked": 5,
-   "papers": 8,
-   "notes": []
-  },
-  {
-   "rank": 22,
-   "name": "Module 2: help, microcontroller, lcd",
-   "module": 3,
-   "tier": "must",
-   "asked": 3,
-   "papers": 8,
-   "notes": []
-  },
-  {
-   "rank": 23,
-   "name": "Module 1: addition, operations, arithmetic",
-   "module": 2,
-   "tier": "must",
-   "asked": 1,
-   "papers": 8,
-   "notes": []
-  },
-  {
-   "rank": 24,
-   "name": "Module 3: tools, chain, software",
-   "module": 1,
-   "tier": "must",
-   "asked": 4,
-   "papers": 8,
-   "notes": []
-  },
-  {
-   "rank": 25,
-   "name": "Module 2: timer, operation, counter",
-   "module": 3,
-   "tier": "must",
-   "asked": 4,
-   "papers": 8,
-   "notes": []
-  },
-  {
-   "rank": 26,
-   "name": "Module 1: process, writing, down",
-   "module": 2,
-   "tier": "must",
-   "asked": 1,
-   "papers": 8,
-   "notes": []
-  },
-  {
-   "rank": 27,
-   "name": "Module 4: task",
-   "module": 1,
-   "tier": "must",
-   "asked": 4,
-   "papers": 8,
-   "notes": []
-  },
-  {
-   "rank": 28,
-   "name": "Module 2: communication, serial, registers",
-   "module": 3,
-   "tier": "must",
-   "asked": 3,
-   "papers": 8,
-   "notes": []
-  },
-  {
-   "rank": 29,
-   "name": "Module 2: programming, embedded",
-   "module": 2,
-   "tier": "must",
-   "asked": 2,
-   "papers": 8,
-   "notes": []
-  },
-  {
-   "rank": 30,
-   "name": "Module 3: electronics, components, applications",
-   "module": 1,
-   "tier": "must",
-   "asked": 5,
-   "papers": 8,
-   "notes": []
-  },
-  {
-   "rank": 31,
-   "name": "Module 4: blink, led, program",
-   "module": 3,
-   "tier": "must",
-   "asked": 3,
-   "papers": 8,
-   "notes": []
-  },
-  {
-   "rank": 32,
-   "name": "Module 1: above, mul, accumulator",
-   "module": 2,
-   "tier": "high",
-   "asked": 1,
-   "papers": 8,
-   "notes": []
-  },
-  {
-   "rank": 33,
-   "name": "Module 4: rtos",
-   "module": 1,
-   "tier": "high",
-   "asked": 3,
-   "papers": 8,
-   "notes": []
-  },
-  {
-   "rank": 34,
-   "name": "Module 2: function, register, special",
-   "module": 3,
-   "tier": "high",
-   "asked": 3,
-   "papers": 8,
-   "notes": []
-  },
-  {
-   "rank": 35,
-   "name": "Module 2: means, high, goes",
-   "module": 2,
-   "tier": "high",
-   "asked": 1,
-   "papers": 8,
-   "notes": []
-  },
-  {
-   "rank": 36,
-   "name": "Module 4: os, process",
-   "module": 1,
-   "tier": "high",
-   "asked": 3,
-   "papers": 8,
-   "notes": []
-  },
-  {
-   "rank": 37,
-   "name": "Module 2: tmod, structure, register",
-   "module": 3,
-   "tier": "high",
-   "asked": 2,
-   "papers": 8,
-   "notes": []
-  },
-  {
-   "rank": 38,
-   "name": "8051 programs with software delays: toggling ports, delay loops",
-   "module": 2,
-   "tier": "high",
-   "asked": 1,
-   "papers": 8,
-   "notes": []
-  },
-  {
-   "rank": 39,
-   "name": "Module 4: kernel, monolithic, function",
-   "module": 1,
-   "tier": "high",
-   "asked": 4,
-   "papers": 8,
-   "notes": []
-  },
-  {
-   "rank": 40,
-   "name": "Module 2: addresses, vector, indicate",
-   "module": 3,
-   "tier": "high",
-   "asked": 1,
-   "papers": 8,
-   "notes": []
-  },
-  {
-   "rank": 41,
-   "name": "Module 1: out, type, instructions",
-   "module": 2,
-   "tier": "high",
-   "asked": 1,
-   "papers": 8,
-   "notes": []
-  },
-  {
-   "rank": 42,
-   "name": "Module 4: we, arduino, ide",
-   "module": 1,
-   "tier": "high",
-   "asked": 4,
-   "papers": 8,
-   "notes": []
-  },
-  {
-   "rank": 43,
-   "name": "Module 4: sound, buzzer, play",
-   "module": 3,
-   "tier": "high",
-   "asked": 1,
-   "papers": 8,
-   "notes": []
-  },
-  {
-   "rank": 44,
-   "name": "8051 assembler directives (ORG, EQU, DB, END) vs instructions",
-   "module": 2,
-   "tier": "high",
-   "asked": 1,
-   "papers": 8,
-   "notes": []
-  },
-  {
-   "rank": 45,
-   "name": "Module 3: device, drivers, systems",
-   "module": 1,
-   "tier": "high",
-   "asked": 2,
-   "papers": 8,
-   "notes": []
-  },
-  {
-   "rank": 46,
-   "name": "8051 serial programs and baud-rate calculation (TH1, SMOD)",
-   "module": 3,
-   "tier": "high",
-   "asked": 1,
-   "papers": 8,
-   "notes": []
-  },
-  {
-   "rank": 47,
-   "name": "Module 1: stack, r6, where",
-   "module": 2,
-   "tier": "high",
-   "asked": 1,
-   "papers": 8,
-   "notes": []
-  },
-  {
-   "rank": 48,
-   "name": "Module 4: functional, layers, computer",
-   "module": 1,
-   "tier": "high",
-   "asked": 3,
-   "papers": 8,
-   "notes": []
-  },
-  {
-   "rank": 49,
-   "name": "Module 2: mhz, loaded, hexadecimal",
-   "module": 3,
-   "tier": "high",
-   "asked": 2,
-   "papers": 8,
-   "notes": []
-  },
-  {
-   "rank": 50,
-   "name": "8051 flags after arithmetic: CY, AC, OV, P worked examples",
-   "module": 2,
-   "tier": "high",
-   "asked": 1,
-   "papers": 8,
-   "notes": []
-  },
-  {
-   "rank": 51,
-   "name": "Module 3: hardware, systems, embedded",
-   "module": 1,
-   "tier": "high",
-   "asked": 3,
-   "papers": 8,
-   "notes": []
-  },
-  {
-   "rank": 52,
-   "name": "Module 4: rs232, helps, communication",
-   "module": 3,
-   "tier": "high",
-   "asked": 1,
-   "papers": 8,
-   "notes": []
-  },
-  {
-   "rank": 53,
-   "name": "Module 2: there, many, microprocessors",
-   "module": 2,
-   "tier": "high",
-   "asked": 1,
-   "papers": 8,
-   "notes": []
-  },
-  {
-   "rank": 54,
-   "name": "Module 1: features, microcontroller",
-   "module": 1,
-   "tier": "high",
-   "asked": 3,
-   "papers": 8,
-   "notes": []
-  },
-  {
-   "rank": 55,
-   "name": "8051 timer programs: delay / square wave with Timer modes 1 and 2",
-   "module": 3,
-   "tier": "high",
-   "asked": 1,
-   "papers": 8,
-   "notes": []
-  },
-  {
-   "rank": 56,
-   "name": "Module 2: mul, div, ab",
-   "module": 2,
-   "tier": "high",
-   "asked": 1,
-   "papers": 8,
-   "notes": []
-  },
-  {
-   "rank": 57,
-   "name": "Module 3: general, purpose, system",
-   "module": 1,
-   "tier": "high",
-   "asked": 3,
-   "papers": 8,
-   "notes": []
-  },
-  {
-   "rank": 58,
-   "name": "8051 interrupt programs: Timer ISR square wave, IE bit setting",
-   "module": 3,
-   "tier": "high",
-   "asked": 1,
-   "papers": 8,
-   "notes": []
-  },
-  {
-   "rank": 59,
-   "name": "Module 1: used, microcontroller",
-   "module": 1,
-   "tier": "high",
-   "asked": 3,
-   "papers": 8,
-   "notes": []
-  },
-  {
-   "rank": 60,
-   "name": "Module 2: pins, rs-232, connector",
-   "module": 3,
-   "tier": "high",
-   "asked": 1,
-   "papers": 8,
-   "notes": []
-  },
-  {
-   "rank": 61,
-   "name": "Module 1: between, microprocessor, microcontroller",
-   "module": 1,
-   "tier": "high",
-   "asked": 4,
-   "papers": 8,
-   "notes": []
-  },
-  {
-   "rank": 62,
-   "name": "Module 1: rate, baud",
-   "module": 3,
-   "tier": "high",
-   "asked": 1,
-   "papers": 8,
-   "notes": []
-  },
-  {
-   "rank": 63,
-   "name": "Module 3: characteristics, system, embedded",
-   "module": 1,
-   "tier": "quick",
-   "asked": 3,
-   "papers": 8,
-   "notes": []
-  },
-  {
-   "rank": 64,
-   "name": "Module 2: data, programmed, transfer",
-   "module": 3,
-   "tier": "quick",
-   "asked": 1,
-   "papers": 8,
-   "notes": []
-  },
-  {
-   "rank": 65,
-   "name": "Module 4: memory",
-   "module": 1,
-   "tier": "quick",
-   "asked": 2,
-   "papers": 8,
-   "notes": []
-  },
-  {
-   "rank": 66,
-   "name": "Module 4: gpio, functions",
-   "module": 1,
-   "tier": "quick",
-   "asked": 2,
-   "papers": 8,
-   "notes": []
-  },
-  {
-   "rank": 67,
-   "name": "Module 4: basic",
-   "module": 1,
-   "tier": "quick",
-   "asked": 2,
-   "papers": 8,
-   "notes": []
-  },
-  {
-   "rank": 68,
-   "name": "Module 4: specifications, technical, uno",
-   "module": 1,
-   "tier": "quick",
-   "asked": 2,
-   "papers": 8,
-   "notes": []
-  },
-  {
-   "rank": 69,
-   "name": "Module 1: p3, p0, alternate",
-   "module": 1,
-   "tier": "quick",
-   "asked": 1,
-   "papers": 8,
-   "notes": []
-  },
-  {
-   "rank": 70,
-   "name": "Module 1: pins, your, answer",
-   "module": 1,
-   "tier": "quick",
-   "asked": 1,
-   "papers": 8,
-   "notes": []
-  },
-  {
-   "rank": 71,
-   "name": "Module 1: psw, format, bit",
-   "module": 1,
-   "tier": "quick",
-   "asked": 2,
-   "papers": 8,
-   "notes": []
-  },
-  {
-   "rank": 72,
-   "name": "Module 3: address, techniques, translation",
-   "module": 1,
-   "tier": "quick",
-   "asked": 1,
-   "papers": 8,
-   "notes": []
-  },
-  {
-   "rank": 73,
-   "name": "Module 3: assumptions, resources, required",
-   "module": 1,
-   "tier": "quick",
-   "asked": 1,
-   "papers": 8,
-   "notes": []
-  },
-  {
-   "rank": 74,
-   "name": "Module 3: soc",
-   "module": 1,
-   "tier": "quick",
-   "asked": 2,
-   "papers": 8,
-   "notes": []
-  },
-  {
-   "rank": 75,
-   "name": "Module 4: features",
-   "module": 1,
-   "tier": "quick",
-   "asked": 2,
-   "papers": 8,
-   "notes": []
-  },
-  {
-   "rank": 76,
-   "name": "Module 4: posix",
-   "module": 1,
-   "tier": "quick",
-   "asked": 2,
-   "papers": 8,
-   "notes": []
-  },
-  {
-   "rank": 77,
-   "name": "Module 1: pin, microcontroller",
-   "module": 1,
-   "tier": "quick",
-   "asked": 1,
-   "papers": 8,
-   "notes": []
-  },
-  {
-   "rank": 78,
-   "name": "Module 4: they, world, physical",
-   "module": 1,
-   "tier": "quick",
-   "asked": 1,
-   "papers": 8,
-   "notes": []
-  },
-  {
-   "rank": 79,
-   "name": "Module 1: after, contains, sketch",
-   "module": 1,
-   "tier": "quick",
-   "asked": 1,
-   "papers": 8,
-   "notes": []
-  },
-  {
-   "rank": 80,
-   "name": "Module 3: operating, system",
-   "module": 1,
-   "tier": "quick",
-   "asked": 1,
-   "papers": 8,
-   "notes": []
-  },
-  {
-   "rank": 81,
-   "name": "Module 1: components, microcontroller",
-   "module": 1,
-   "tier": "quick",
-   "asked": 1,
-   "papers": 8,
-   "notes": []
-  },
-  {
-   "rank": 82,
-   "name": "Module 1: pointer, about, data",
-   "module": 1,
-   "tier": "quick",
-   "asked": 1,
-   "papers": 8,
-   "notes": []
-  },
-  {
-   "rank": 83,
-   "name": "Module 1: clock, system, buses",
-   "module": 1,
-   "tier": "quick",
-   "asked": 1,
-   "papers": 8,
-   "notes": []
-  },
-  {
-   "rank": 84,
-   "name": "Module 1: port1, structure, microcontrollers",
-   "module": 1,
-   "tier": "quick",
-   "asked": 1,
-   "papers": 8,
-   "notes": []
-  },
-  {
-   "rank": 85,
-   "name": "Module 1: basic, computer, block",
-   "module": 1,
-   "tier": "quick",
-   "asked": 1,
-   "papers": 8,
-   "notes": []
-  },
-  {
-   "rank": 86,
-   "name": "Module 3: dog, watch, timer",
-   "module": 1,
-   "tier": "quick",
-   "asked": 1,
-   "papers": 8,
-   "notes": []
-  },
-  {
-   "rank": 87,
-   "name": "Module 3: assembler, between, interpreter",
-   "module": 1,
-   "tier": "quick",
-   "asked": 1,
-   "papers": 8,
-   "notes": []
-  },
-  {
-   "rank": 88,
-   "name": "Module 3: types, identify, systems",
-   "module": 1,
-   "tier": "quick",
-   "asked": 1,
-   "papers": 8,
-   "notes": []
-  },
-  {
-   "rank": 89,
-   "name": "Module 4: not, when, necessary",
-   "module": 1,
-   "tier": "quick",
-   "asked": 1,
-   "papers": 8,
-   "notes": []
-  },
-  {
-   "rank": 90,
-   "name": "Module 4: abstraction",
-   "module": 1,
-   "tier": "quick",
-   "asked": 1,
-   "papers": 8,
-   "notes": []
-  },
-  {
-   "rank": 91,
-   "name": "Module 4: no, pin, mode",
-   "module": 1,
-   "tier": "quick",
-   "asked": 1,
-   "papers": 8,
-   "notes": []
-  },
-  {
-   "rank": 92,
-   "name": "Module 4: digital, pwm, feature",
-   "module": 1,
-   "tier": "quick",
-   "asked": 1,
-   "papers": 8,
-   "notes": []
-  }
- ],
- "predicted": {
-  "A": [
-   {
-    "n": "1",
-    "text": "What is an Embedded operating system? Briefly explain the types of embedded operating system.",
-    "marks": 3,
-    "seen": [
-     "Jun 2022 RAT206"
-    ],
-    "topic_rank": 10
-   },
-   {
-    "n": "2",
-    "text": "Discuss the waterfall model of embedded product development lifecycle.",
-    "marks": 3,
-    "seen": [
-     "Jun 2023 RAT206",
-     "Apr 2025 RAT206"
-    ],
-    "topic_rank": 17
-   },
-   {
-    "n": "3",
-    "text": "LEDs are connected to ports P1 and P2. Write an 8051 C programming code that shows the count from 0 to FFH (0000 0000 to 1111 1111 in binary) on the LEDs.",
-    "marks": 3,
-    "seen": [
-     "Jun 2023 RAT206"
-    ],
-    "topic_rank": 19
-   },
-   {
-    "n": "4",
-    "text": "Describe the different types of addressing modes in 8051.",
-    "marks": 3,
-    "seen": [
-     "Jun 2022 RAT206",
-     "Jun 2023 RAT206",
-     "Jan 2024 RAT206"
-    ],
-    "topic_rank": 11
-   },
-   {
-    "n": "5",
-    "text": "Explain the Interrupt Priority (IP) register of the 8051 and how the 8051 responds when two or more interrupts are requested at the same time, including the default priority order.",
-    "marks": 3,
-    "seen": [
-     "Nov 2026"
-    ],
-    "topic_rank": 6
-   },
-   {
-    "n": "6",
-    "text": "Explain the term SPI protocol.",
-    "marks": 3,
-    "seen": [
-     "Jun 2022 RAT206",
-     "May 2024 RAT206",
-     "Apr 2025 RAT206"
-    ],
-    "topic_rank": 9
-   },
-   {
-    "n": "7",
-    "text": "List any four registers in the ARM programmer's model and explain the role of each.",
-    "marks": 3,
-    "seen": [
-     "Nov 2026"
-    ],
-    "topic_rank": 16
-   },
-   {
-    "n": "8",
-    "text": "What is meant by conditional execution in ARM? Explain the significance of condition flags with one suitable example.",
-    "marks": 3,
-    "seen": [
-     "Nov 2026"
-    ],
-    "topic_rank": 20
-   }
+  "code": "PCEOT501",
+  "name": "Microcontrollers and Embedded Systems",
+  "old_codes": [
+    "RAT206"
   ],
-  "B": [
-   {
-    "module": 1,
-    "options": [
-     [
-      {
-       "n": "9a",
-       "text": "With the help of a board level schematic explain the different elements of Arduino UNO board.",
-       "marks": 5,
-       "seen": [
-        "Jan 2024 RAT206",
-        "Apr 2025 RAT206",
-        "May 2026 RAT206"
-       ],
-       "topic_rank": 1
-      },
-      {
-       "n": "9b",
-       "text": "Describe the hardware-software co-design steps in the Embedded System development process.",
-       "marks": 4,
-       "seen": [
-        "Jun 2022 RAT206",
-        "May 2024 RAT206",
-        "Apr 2025 RAT206",
-        "Jan 2026 RAT206",
-        "May 2026 RAT206"
-       ],
-       "topic_rank": 5
-      }
-     ],
-     [
-      {
-       "n": "10a",
-       "text": "Explain the memory organization in 8051 microcontroller.",
-       "marks": 5,
-       "seen": [
-        "Jan 2024 RAT206",
-        "May 2024 RAT206",
-        "Apr 2025 RAT206",
-        "Nov 2026"
-       ],
-       "topic_rank": 14
-      },
-      {
-       "n": "10b",
-       "text": "Explain the on-chip peripherals of the 8051 microcontroller other than memory, stating one typical use of each.",
-       "marks": 4,
-       "seen": [
-        "Nov 2026"
-       ],
-       "topic_rank": 21
-      }
-     ]
-    ]
-   },
-   {
-    "module": 2,
-    "options": [
-     [
-      {
-       "n": "11a",
-       "text": "Write an 8051 ALP/Embedded C program to copy a block of 12 bytes of data from internal RAM locations starting at 30H to locations starting at 50H.",
-       "marks": 4,
-       "seen": [
-        "Nov 2026"
-       ],
-       "topic_rank": 3
-      },
-      {
-       "n": "11b",
-       "text": "Write an ALP to turn on and turn off an LED by interfacing with 8051 microcontroller",
-       "marks": 5,
-       "seen": [
-        "Apr 2025 RAT206",
-        "May 2026 RAT206"
-       ],
-       "topic_rank": 7
-      }
-     ],
-     [
-      {
-       "n": "12a",
-       "text": "Consider the instruction MOV DPTR, A. Is this a valid one? Comment with reason.",
-       "marks": 5,
-       "seen": [
-        "Apr 2025 RAT206"
-       ],
-       "topic_rank": 15
-      },
-      {
-       "n": "12b",
-       "text": "Write an assembly language program to perform the following arithmetic operations a) addition b) subtraction",
-       "marks": 4,
-       "seen": [
-        "May 2026 RAT206"
-       ],
-       "topic_rank": 23
-      }
-     ]
-    ]
-   },
-   {
-    "module": 3,
-    "options": [
-     [
-      {
-       "n": "13a",
-       "text": "Write an embedded C program to monitor the temperature of a system using LM35 and seven segment display with the aid of Arduino Uno board.",
-       "marks": 5,
-       "seen": [
-        "May 2024 RAT206",
-        "Apr 2025 RAT206"
-       ],
-       "topic_rank": 2
-      },
-      {
-       "n": "13b",
-       "text": "Explain about the interfacing of LCD peripheral with 8051 Microcontroller. Write an ALP to display the message 'HELLO' in LCD Display.",
-       "marks": 4,
-       "seen": [
-        "Jun 2022 RAT206",
-        "May 2024 RAT206"
-       ],
-       "topic_rank": 13
-      }
-     ],
-     [
-      {
-       "n": "14a",
-       "text": "Explain the interfacing of a stepper motor with the 8051 microcontroller.",
-       "marks": 5,
-       "seen": [
-        "Nov 2026"
-       ],
-       "topic_rank": 18
-      },
-      {
-       "n": "14b",
-       "text": "With the help of a suitable example explain how LCD interfacing is done in 8051 microcontroller.",
-       "marks": 4,
-       "seen": [
-        "Jun 2023 RAT206"
-       ],
-       "topic_rank": 22
-      }
-     ]
-    ]
-   },
-   {
-    "module": 4,
-    "options": [
-     [
-      {
-       "n": "15a",
-       "text": "Write an ARM assembly language program to find the greatest common divisor (GCD) of two non-zero unsigned 32-bit numbers in R1 and R2 by repeated subtraction, and place the result in R0.",
-       "marks": 5,
-       "seen": [
-        "Nov 2026"
-       ],
-       "topic_rank": 4
-      },
-      {
-       "n": "15b",
-       "text": "Explain any four differences between RISC and CISC architectures, and state why the ARM processor is classified as a RISC processor.",
-       "marks": 4,
-       "seen": [
-        "Nov 2026"
-       ],
-       "topic_rank": 8
-      }
-     ],
-     [
-      {
-       "n": "16",
-       "text": "Explain the operating modes of the ARM processor, classifying them as privileged and unprivileged modes.",
-       "marks": 9,
-       "seen": [
-        "Nov 2026"
-       ],
-       "topic_rank": 12
-      }
-     ]
-    ]
-   }
-  ]
- },
- "backup": null,
- "module_notes": [
-  {
-   "module": 4,
-   "text": "Ranking adds little in this module: study the whole module."
-  }
- ],
- "confidence": {
-  "papers_used": [
-   "Jun 2022 RAT206",
-   "Jun 2023 RAT206",
-   "Jan 2024 RAT206",
-   "May 2024 RAT206",
-   "Apr 2025 RAT206",
-   "Jan 2026 RAT206",
-   "May 2026 RAT206",
-   "Nov 2026"
-  ],
-  "basis": "holdout",
-  "paper": "Nov 2026",
-  "optimistic": false,
-  "backtest": {
-   "20%": {
-    "mean": 0.414,
-    "worst": 0.37,
-    "random": 0.28968666666666665
-   },
-   "30%": {
-    "mean": 0.548,
-    "worst": 0.48,
-    "random": 0.4155566666666667
-   },
-   "40%": {
-    "mean": 0.646,
-    "worst": 0.58,
-    "random": 0.5406033333333333
-   },
-   "50%": {
-    "mean": 0.716,
-    "worst": 0.65,
-    "random": 0.6338
-   },
-   "60%": {
-    "mean": 0.8166666666666667,
-    "worst": 0.78,
-    "random": 0.7296933333333333
-   },
-   "70%": {
-    "mean": 0.874,
-    "worst": 0.81,
-    "random": 0.83027
-   },
-   "80%": {
-    "mean": 0.9339999999999999,
-    "worst": 0.85,
-    "random": 0.89746
-   }
+  "branches": [],
+  "semester": "S5",
+  "scheme": "2024",
+  "status": "live",
+  "generated": "2026-11-29",
+  "skill_version": null,
+  "pattern": {
+    "part_a": 8,
+    "part_a_marks": 3,
+    "part_b_marks": 9,
+    "modules": 4,
+    "total": 60
   },
-  "counts": {
-   "papers": 8,
-   "questions": 240
+  "headline": {
+    "n": 56,
+    "of": 92,
+    "score": 49,
+    "random": 44,
+    "total": 60,
+    "basis": "backtest",
+    "share": "60%",
+    "holdout": {
+      "paper": "Nov 2026",
+      "share": "60%",
+      "pct": 83.3,
+      "random_pct": 70.2,
+      "gain_pp": 12.9,
+      "optimistic": false
+    }
+  },
+  "topics": [
+    {
+      "rank": 1,
+      "name": "Module 4: board, arduino, uno",
+      "module": 1,
+      "tier": "must",
+      "asked": 6,
+      "papers": 8,
+      "notes": []
+    },
+    {
+      "rank": 2,
+      "name": "Module 4: program, lm35, temperature",
+      "module": 3,
+      "tier": "must",
+      "asked": 4,
+      "papers": 8,
+      "notes": []
+    },
+    {
+      "rank": 3,
+      "name": "Module 1: location, numbers, add",
+      "module": 2,
+      "tier": "must",
+      "asked": 5,
+      "papers": 8,
+      "notes": []
+    },
+    {
+      "rank": 4,
+      "name": "ARM assembly programs: GCD, counting 1s, loops on registers",
+      "module": 4,
+      "tier": "must",
+      "asked": 1,
+      "papers": 8,
+      "notes": []
+    },
+    {
+      "rank": 5,
+      "name": "Module 3: process, design, steps",
+      "module": 1,
+      "tier": "must",
+      "asked": 5,
+      "papers": 8,
+      "notes": []
+    },
+    {
+      "rank": 6,
+      "name": "Module 2: interrupt, microcontroller, priority",
+      "module": 3,
+      "tier": "must",
+      "asked": 7,
+      "papers": 8,
+      "notes": []
+    },
+    {
+      "rank": 7,
+      "name": "Module 2: led, off, microcontroller",
+      "module": 2,
+      "tier": "must",
+      "asked": 3,
+      "papers": 8,
+      "notes": []
+    },
+    {
+      "rank": 8,
+      "name": "ARM architecture: RISC vs CISC, why ARM is RISC, features",
+      "module": 4,
+      "tier": "must",
+      "asked": 1,
+      "papers": 8,
+      "notes": []
+    },
+    {
+      "rank": 9,
+      "name": "Module 4: protocol, spi, communication",
+      "module": 3,
+      "tier": "must",
+      "asked": 6,
+      "papers": 8,
+      "notes": []
+    },
+    {
+      "rank": 10,
+      "name": "Module 4: operating, system, time",
+      "module": 1,
+      "tier": "must",
+      "asked": 4,
+      "papers": 8,
+      "notes": []
+    },
+    {
+      "rank": 11,
+      "name": "Module 1: modes, addressing",
+      "module": 2,
+      "tier": "must",
+      "asked": 4,
+      "papers": 8,
+      "notes": []
+    },
+    {
+      "rank": 12,
+      "name": "ARM operating modes: privileged and unprivileged, exceptions",
+      "module": 4,
+      "tier": "must",
+      "asked": 1,
+      "papers": 8,
+      "notes": []
+    },
+    {
+      "rank": 13,
+      "name": "Module 2: display, lcd, message",
+      "module": 3,
+      "tier": "must",
+      "asked": 5,
+      "papers": 8,
+      "notes": []
+    },
+    {
+      "rank": 14,
+      "name": "Module 1: organization, memory, microcontroller",
+      "module": 1,
+      "tier": "must",
+      "asked": 5,
+      "papers": 8,
+      "notes": []
+    },
+    {
+      "rank": 15,
+      "name": "Module 1: mov, dptr, instruction",
+      "module": 2,
+      "tier": "must",
+      "asked": 2,
+      "papers": 8,
+      "notes": []
+    },
+    {
+      "rank": 16,
+      "name": "ARM programmer's model: registers R0-R15, SP/LR/PC, CPSR",
+      "module": 4,
+      "tier": "must",
+      "asked": 1,
+      "papers": 8,
+      "notes": []
+    },
+    {
+      "rank": 17,
+      "name": "Module 3: product, model, development",
+      "module": 1,
+      "tier": "must",
+      "asked": 4,
+      "papers": 8,
+      "notes": []
+    },
+    {
+      "rank": 18,
+      "name": "Module 4: motor, stepper, direction",
+      "module": 3,
+      "tier": "must",
+      "asked": 4,
+      "papers": 8,
+      "notes": []
+    },
+    {
+      "rank": 19,
+      "name": "Module 2: connected, p2",
+      "module": 2,
+      "tier": "must",
+      "asked": 2,
+      "papers": 8,
+      "notes": []
+    },
+    {
+      "rank": 20,
+      "name": "ARM conditional execution and condition flags (N, Z, C, V)",
+      "module": 4,
+      "tier": "must",
+      "asked": 1,
+      "papers": 8,
+      "notes": []
+    },
+    {
+      "rank": 21,
+      "name": "Module 1: architecture, microcontroller",
+      "module": 1,
+      "tier": "must",
+      "asked": 5,
+      "papers": 8,
+      "notes": []
+    },
+    {
+      "rank": 22,
+      "name": "Module 2: help, microcontroller, lcd",
+      "module": 3,
+      "tier": "must",
+      "asked": 3,
+      "papers": 8,
+      "notes": []
+    },
+    {
+      "rank": 23,
+      "name": "Module 1: addition, operations, arithmetic",
+      "module": 2,
+      "tier": "must",
+      "asked": 1,
+      "papers": 8,
+      "notes": []
+    },
+    {
+      "rank": 24,
+      "name": "Module 3: tools, chain, software",
+      "module": 1,
+      "tier": "must",
+      "asked": 4,
+      "papers": 8,
+      "notes": []
+    },
+    {
+      "rank": 25,
+      "name": "Module 2: timer, operation, counter",
+      "module": 3,
+      "tier": "must",
+      "asked": 4,
+      "papers": 8,
+      "notes": []
+    },
+    {
+      "rank": 26,
+      "name": "Module 1: process, writing, down",
+      "module": 2,
+      "tier": "must",
+      "asked": 1,
+      "papers": 8,
+      "notes": []
+    },
+    {
+      "rank": 27,
+      "name": "Module 4: task",
+      "module": 1,
+      "tier": "must",
+      "asked": 4,
+      "papers": 8,
+      "notes": []
+    },
+    {
+      "rank": 28,
+      "name": "Module 2: communication, serial, registers",
+      "module": 3,
+      "tier": "must",
+      "asked": 3,
+      "papers": 8,
+      "notes": []
+    },
+    {
+      "rank": 29,
+      "name": "Module 2: programming, embedded",
+      "module": 2,
+      "tier": "must",
+      "asked": 2,
+      "papers": 8,
+      "notes": []
+    },
+    {
+      "rank": 30,
+      "name": "Module 3: electronics, components, applications",
+      "module": 1,
+      "tier": "must",
+      "asked": 5,
+      "papers": 8,
+      "notes": []
+    },
+    {
+      "rank": 31,
+      "name": "Module 4: blink, led, program",
+      "module": 3,
+      "tier": "must",
+      "asked": 3,
+      "papers": 8,
+      "notes": []
+    },
+    {
+      "rank": 32,
+      "name": "Module 1: above, mul, accumulator",
+      "module": 2,
+      "tier": "high",
+      "asked": 1,
+      "papers": 8,
+      "notes": []
+    },
+    {
+      "rank": 33,
+      "name": "Module 4: rtos",
+      "module": 1,
+      "tier": "high",
+      "asked": 3,
+      "papers": 8,
+      "notes": []
+    },
+    {
+      "rank": 34,
+      "name": "Module 2: function, register, special",
+      "module": 3,
+      "tier": "high",
+      "asked": 3,
+      "papers": 8,
+      "notes": []
+    },
+    {
+      "rank": 35,
+      "name": "Module 2: means, high, goes",
+      "module": 2,
+      "tier": "high",
+      "asked": 1,
+      "papers": 8,
+      "notes": []
+    },
+    {
+      "rank": 36,
+      "name": "Module 4: os, process",
+      "module": 1,
+      "tier": "high",
+      "asked": 3,
+      "papers": 8,
+      "notes": []
+    },
+    {
+      "rank": 37,
+      "name": "Module 2: tmod, structure, register",
+      "module": 3,
+      "tier": "high",
+      "asked": 2,
+      "papers": 8,
+      "notes": []
+    },
+    {
+      "rank": 38,
+      "name": "8051 programs with software delays: toggling ports, delay loops",
+      "module": 2,
+      "tier": "high",
+      "asked": 1,
+      "papers": 8,
+      "notes": []
+    },
+    {
+      "rank": 39,
+      "name": "Module 4: kernel, monolithic, function",
+      "module": 1,
+      "tier": "high",
+      "asked": 4,
+      "papers": 8,
+      "notes": []
+    },
+    {
+      "rank": 40,
+      "name": "Module 2: addresses, vector, indicate",
+      "module": 3,
+      "tier": "high",
+      "asked": 1,
+      "papers": 8,
+      "notes": []
+    },
+    {
+      "rank": 41,
+      "name": "Module 1: out, type, instructions",
+      "module": 2,
+      "tier": "high",
+      "asked": 1,
+      "papers": 8,
+      "notes": []
+    },
+    {
+      "rank": 42,
+      "name": "Module 4: we, arduino, ide",
+      "module": 1,
+      "tier": "high",
+      "asked": 4,
+      "papers": 8,
+      "notes": []
+    },
+    {
+      "rank": 43,
+      "name": "Module 4: sound, buzzer, play",
+      "module": 3,
+      "tier": "high",
+      "asked": 1,
+      "papers": 8,
+      "notes": []
+    },
+    {
+      "rank": 44,
+      "name": "8051 assembler directives (ORG, EQU, DB, END) vs instructions",
+      "module": 2,
+      "tier": "high",
+      "asked": 1,
+      "papers": 8,
+      "notes": []
+    },
+    {
+      "rank": 45,
+      "name": "Module 3: device, drivers, systems",
+      "module": 1,
+      "tier": "high",
+      "asked": 2,
+      "papers": 8,
+      "notes": []
+    },
+    {
+      "rank": 46,
+      "name": "8051 serial programs and baud-rate calculation (TH1, SMOD)",
+      "module": 3,
+      "tier": "high",
+      "asked": 1,
+      "papers": 8,
+      "notes": []
+    },
+    {
+      "rank": 47,
+      "name": "Module 1: stack, r6, where",
+      "module": 2,
+      "tier": "high",
+      "asked": 1,
+      "papers": 8,
+      "notes": []
+    },
+    {
+      "rank": 48,
+      "name": "Module 4: functional, layers, computer",
+      "module": 1,
+      "tier": "high",
+      "asked": 3,
+      "papers": 8,
+      "notes": []
+    },
+    {
+      "rank": 49,
+      "name": "Module 2: mhz, loaded, hexadecimal",
+      "module": 3,
+      "tier": "high",
+      "asked": 2,
+      "papers": 8,
+      "notes": []
+    },
+    {
+      "rank": 50,
+      "name": "8051 flags after arithmetic: CY, AC, OV, P worked examples",
+      "module": 2,
+      "tier": "high",
+      "asked": 1,
+      "papers": 8,
+      "notes": []
+    },
+    {
+      "rank": 51,
+      "name": "Module 3: hardware, systems, embedded",
+      "module": 1,
+      "tier": "high",
+      "asked": 3,
+      "papers": 8,
+      "notes": []
+    },
+    {
+      "rank": 52,
+      "name": "Module 4: rs232, helps, communication",
+      "module": 3,
+      "tier": "high",
+      "asked": 1,
+      "papers": 8,
+      "notes": []
+    },
+    {
+      "rank": 53,
+      "name": "Module 2: there, many, microprocessors",
+      "module": 2,
+      "tier": "high",
+      "asked": 1,
+      "papers": 8,
+      "notes": []
+    },
+    {
+      "rank": 54,
+      "name": "Module 1: features, microcontroller",
+      "module": 1,
+      "tier": "high",
+      "asked": 3,
+      "papers": 8,
+      "notes": []
+    },
+    {
+      "rank": 55,
+      "name": "8051 timer programs: delay / square wave with Timer modes 1 and 2",
+      "module": 3,
+      "tier": "high",
+      "asked": 1,
+      "papers": 8,
+      "notes": []
+    },
+    {
+      "rank": 56,
+      "name": "Module 2: mul, div, ab",
+      "module": 2,
+      "tier": "high",
+      "asked": 1,
+      "papers": 8,
+      "notes": []
+    },
+    {
+      "rank": 57,
+      "name": "Module 3: general, purpose, system",
+      "module": 1,
+      "tier": "high",
+      "asked": 3,
+      "papers": 8,
+      "notes": []
+    },
+    {
+      "rank": 58,
+      "name": "8051 interrupt programs: Timer ISR square wave, IE bit setting",
+      "module": 3,
+      "tier": "high",
+      "asked": 1,
+      "papers": 8,
+      "notes": []
+    },
+    {
+      "rank": 59,
+      "name": "Module 1: used, microcontroller",
+      "module": 1,
+      "tier": "high",
+      "asked": 3,
+      "papers": 8,
+      "notes": []
+    },
+    {
+      "rank": 60,
+      "name": "Module 2: pins, rs-232, connector",
+      "module": 3,
+      "tier": "high",
+      "asked": 1,
+      "papers": 8,
+      "notes": []
+    },
+    {
+      "rank": 61,
+      "name": "Module 1: between, microprocessor, microcontroller",
+      "module": 1,
+      "tier": "high",
+      "asked": 4,
+      "papers": 8,
+      "notes": []
+    },
+    {
+      "rank": 62,
+      "name": "Module 1: rate, baud",
+      "module": 3,
+      "tier": "high",
+      "asked": 1,
+      "papers": 8,
+      "notes": []
+    },
+    {
+      "rank": 63,
+      "name": "Module 3: characteristics, system, embedded",
+      "module": 1,
+      "tier": "quick",
+      "asked": 3,
+      "papers": 8,
+      "notes": []
+    },
+    {
+      "rank": 64,
+      "name": "Module 2: data, programmed, transfer",
+      "module": 3,
+      "tier": "quick",
+      "asked": 1,
+      "papers": 8,
+      "notes": []
+    },
+    {
+      "rank": 65,
+      "name": "Module 4: memory",
+      "module": 1,
+      "tier": "quick",
+      "asked": 2,
+      "papers": 8,
+      "notes": []
+    },
+    {
+      "rank": 66,
+      "name": "Module 4: gpio, functions",
+      "module": 1,
+      "tier": "quick",
+      "asked": 2,
+      "papers": 8,
+      "notes": []
+    },
+    {
+      "rank": 67,
+      "name": "Module 4: basic",
+      "module": 1,
+      "tier": "quick",
+      "asked": 2,
+      "papers": 8,
+      "notes": []
+    },
+    {
+      "rank": 68,
+      "name": "Module 4: specifications, technical, uno",
+      "module": 1,
+      "tier": "quick",
+      "asked": 2,
+      "papers": 8,
+      "notes": []
+    },
+    {
+      "rank": 69,
+      "name": "Module 1: p3, p0, alternate",
+      "module": 1,
+      "tier": "quick",
+      "asked": 1,
+      "papers": 8,
+      "notes": []
+    },
+    {
+      "rank": 70,
+      "name": "Module 1: pins, your, answer",
+      "module": 1,
+      "tier": "quick",
+      "asked": 1,
+      "papers": 8,
+      "notes": []
+    },
+    {
+      "rank": 71,
+      "name": "Module 1: psw, format, bit",
+      "module": 1,
+      "tier": "quick",
+      "asked": 2,
+      "papers": 8,
+      "notes": []
+    },
+    {
+      "rank": 72,
+      "name": "Module 3: address, techniques, translation",
+      "module": 1,
+      "tier": "quick",
+      "asked": 1,
+      "papers": 8,
+      "notes": []
+    },
+    {
+      "rank": 73,
+      "name": "Module 3: assumptions, resources, required",
+      "module": 1,
+      "tier": "quick",
+      "asked": 1,
+      "papers": 8,
+      "notes": []
+    },
+    {
+      "rank": 74,
+      "name": "Module 3: soc",
+      "module": 1,
+      "tier": "quick",
+      "asked": 2,
+      "papers": 8,
+      "notes": []
+    },
+    {
+      "rank": 75,
+      "name": "Module 4: features",
+      "module": 1,
+      "tier": "quick",
+      "asked": 2,
+      "papers": 8,
+      "notes": []
+    },
+    {
+      "rank": 76,
+      "name": "Module 4: posix",
+      "module": 1,
+      "tier": "quick",
+      "asked": 2,
+      "papers": 8,
+      "notes": []
+    },
+    {
+      "rank": 77,
+      "name": "Module 1: pin, microcontroller",
+      "module": 1,
+      "tier": "quick",
+      "asked": 1,
+      "papers": 8,
+      "notes": []
+    },
+    {
+      "rank": 78,
+      "name": "Module 4: they, world, physical",
+      "module": 1,
+      "tier": "quick",
+      "asked": 1,
+      "papers": 8,
+      "notes": []
+    },
+    {
+      "rank": 79,
+      "name": "Module 1: after, contains, sketch",
+      "module": 1,
+      "tier": "quick",
+      "asked": 1,
+      "papers": 8,
+      "notes": []
+    },
+    {
+      "rank": 80,
+      "name": "Module 3: operating, system",
+      "module": 1,
+      "tier": "quick",
+      "asked": 1,
+      "papers": 8,
+      "notes": []
+    },
+    {
+      "rank": 81,
+      "name": "Module 1: components, microcontroller",
+      "module": 1,
+      "tier": "quick",
+      "asked": 1,
+      "papers": 8,
+      "notes": []
+    },
+    {
+      "rank": 82,
+      "name": "Module 1: pointer, about, data",
+      "module": 1,
+      "tier": "quick",
+      "asked": 1,
+      "papers": 8,
+      "notes": []
+    },
+    {
+      "rank": 83,
+      "name": "Module 1: clock, system, buses",
+      "module": 1,
+      "tier": "quick",
+      "asked": 1,
+      "papers": 8,
+      "notes": []
+    },
+    {
+      "rank": 84,
+      "name": "Module 1: port1, structure, microcontrollers",
+      "module": 1,
+      "tier": "quick",
+      "asked": 1,
+      "papers": 8,
+      "notes": []
+    },
+    {
+      "rank": 85,
+      "name": "Module 1: basic, computer, block",
+      "module": 1,
+      "tier": "quick",
+      "asked": 1,
+      "papers": 8,
+      "notes": []
+    },
+    {
+      "rank": 86,
+      "name": "Module 3: dog, watch, timer",
+      "module": 1,
+      "tier": "quick",
+      "asked": 1,
+      "papers": 8,
+      "notes": []
+    },
+    {
+      "rank": 87,
+      "name": "Module 3: assembler, between, interpreter",
+      "module": 1,
+      "tier": "quick",
+      "asked": 1,
+      "papers": 8,
+      "notes": []
+    },
+    {
+      "rank": 88,
+      "name": "Module 3: types, identify, systems",
+      "module": 1,
+      "tier": "quick",
+      "asked": 1,
+      "papers": 8,
+      "notes": []
+    },
+    {
+      "rank": 89,
+      "name": "Module 4: not, when, necessary",
+      "module": 1,
+      "tier": "quick",
+      "asked": 1,
+      "papers": 8,
+      "notes": []
+    },
+    {
+      "rank": 90,
+      "name": "Module 4: abstraction",
+      "module": 1,
+      "tier": "quick",
+      "asked": 1,
+      "papers": 8,
+      "notes": []
+    },
+    {
+      "rank": 91,
+      "name": "Module 4: no, pin, mode",
+      "module": 1,
+      "tier": "quick",
+      "asked": 1,
+      "papers": 8,
+      "notes": []
+    },
+    {
+      "rank": 92,
+      "name": "Module 4: digital, pwm, feature",
+      "module": 1,
+      "tier": "quick",
+      "asked": 1,
+      "papers": 8,
+      "notes": []
+    }
+  ],
+  "predicted": {
+    "A": [
+      {
+        "n": "1",
+        "text": "What is an Embedded operating system? Briefly explain the types of embedded operating system.",
+        "marks": 3,
+        "seen": [
+          "Jun 2022 RAT206"
+        ],
+        "topic_rank": 10
+      },
+      {
+        "n": "2",
+        "text": "Discuss the waterfall model of embedded product development lifecycle.",
+        "marks": 3,
+        "seen": [
+          "Jun 2023 RAT206",
+          "Apr 2025 RAT206"
+        ],
+        "topic_rank": 17
+      },
+      {
+        "n": "3",
+        "text": "LEDs are connected to ports P1 and P2. Write an 8051 C programming code that shows the count from 0 to FFH (0000 0000 to 1111 1111 in binary) on the LEDs.",
+        "marks": 3,
+        "seen": [
+          "Jun 2023 RAT206"
+        ],
+        "topic_rank": 19
+      },
+      {
+        "n": "4",
+        "text": "Describe the different types of addressing modes in 8051.",
+        "marks": 3,
+        "seen": [
+          "Jun 2022 RAT206",
+          "Jun 2023 RAT206",
+          "Jan 2024 RAT206"
+        ],
+        "topic_rank": 11
+      },
+      {
+        "n": "5",
+        "text": "Explain the Interrupt Priority (IP) register of the 8051 and how the 8051 responds when two or more interrupts are requested at the same time, including the default priority order.",
+        "marks": 3,
+        "seen": [
+          "Nov 2026"
+        ],
+        "topic_rank": 6
+      },
+      {
+        "n": "6",
+        "text": "Explain the term SPI protocol.",
+        "marks": 3,
+        "seen": [
+          "Jun 2022 RAT206",
+          "May 2024 RAT206",
+          "Apr 2025 RAT206"
+        ],
+        "topic_rank": 9
+      },
+      {
+        "n": "7",
+        "text": "List any four registers in the ARM programmer's model and explain the role of each.",
+        "marks": 3,
+        "seen": [
+          "Nov 2026"
+        ],
+        "topic_rank": 16
+      },
+      {
+        "n": "8",
+        "text": "What is meant by conditional execution in ARM? Explain the significance of condition flags with one suitable example.",
+        "marks": 3,
+        "seen": [
+          "Nov 2026"
+        ],
+        "topic_rank": 20
+      }
+    ],
+    "B": [
+      {
+        "module": 1,
+        "options": [
+          [
+            {
+              "n": "9a",
+              "text": "With the help of a board level schematic explain the different elements of Arduino UNO board.",
+              "marks": 5,
+              "seen": [
+                "Jan 2024 RAT206",
+                "Apr 2025 RAT206",
+                "May 2026 RAT206"
+              ],
+              "topic_rank": 1
+            },
+            {
+              "n": "9b",
+              "text": "Describe the hardware-software co-design steps in the Embedded System development process.",
+              "marks": 4,
+              "seen": [
+                "Jun 2022 RAT206",
+                "May 2024 RAT206",
+                "Apr 2025 RAT206",
+                "Jan 2026 RAT206",
+                "May 2026 RAT206"
+              ],
+              "topic_rank": 5
+            }
+          ],
+          [
+            {
+              "n": "10a",
+              "text": "Explain the memory organization in 8051 microcontroller.",
+              "marks": 5,
+              "seen": [
+                "Jan 2024 RAT206",
+                "May 2024 RAT206",
+                "Apr 2025 RAT206",
+                "Nov 2026"
+              ],
+              "topic_rank": 14
+            },
+            {
+              "n": "10b",
+              "text": "Explain the on-chip peripherals of the 8051 microcontroller other than memory, stating one typical use of each.",
+              "marks": 4,
+              "seen": [
+                "Nov 2026"
+              ],
+              "topic_rank": 21
+            }
+          ]
+        ]
+      },
+      {
+        "module": 2,
+        "options": [
+          [
+            {
+              "n": "11a",
+              "text": "Write an 8051 ALP/Embedded C program to copy a block of 12 bytes of data from internal RAM locations starting at 30H to locations starting at 50H.",
+              "marks": 4,
+              "seen": [
+                "Nov 2026"
+              ],
+              "topic_rank": 3
+            },
+            {
+              "n": "11b",
+              "text": "Write an ALP to turn on and turn off an LED by interfacing with 8051 microcontroller",
+              "marks": 5,
+              "seen": [
+                "Apr 2025 RAT206",
+                "May 2026 RAT206"
+              ],
+              "topic_rank": 7
+            }
+          ],
+          [
+            {
+              "n": "12a",
+              "text": "Consider the instruction MOV DPTR, A. Is this a valid one? Comment with reason.",
+              "marks": 5,
+              "seen": [
+                "Apr 2025 RAT206"
+              ],
+              "topic_rank": 15
+            },
+            {
+              "n": "12b",
+              "text": "Write an assembly language program to perform the following arithmetic operations a) addition b) subtraction",
+              "marks": 4,
+              "seen": [
+                "May 2026 RAT206"
+              ],
+              "topic_rank": 23
+            }
+          ]
+        ]
+      },
+      {
+        "module": 3,
+        "options": [
+          [
+            {
+              "n": "13a",
+              "text": "Write an embedded C program to monitor the temperature of a system using LM35 and seven segment display with the aid of Arduino Uno board.",
+              "marks": 5,
+              "seen": [
+                "May 2024 RAT206",
+                "Apr 2025 RAT206"
+              ],
+              "topic_rank": 2
+            },
+            {
+              "n": "13b",
+              "text": "Explain about the interfacing of LCD peripheral with 8051 Microcontroller. Write an ALP to display the message 'HELLO' in LCD Display.",
+              "marks": 4,
+              "seen": [
+                "Jun 2022 RAT206",
+                "May 2024 RAT206"
+              ],
+              "topic_rank": 13
+            }
+          ],
+          [
+            {
+              "n": "14a",
+              "text": "Explain the interfacing of a stepper motor with the 8051 microcontroller.",
+              "marks": 5,
+              "seen": [
+                "Nov 2026"
+              ],
+              "topic_rank": 18
+            },
+            {
+              "n": "14b",
+              "text": "With the help of a suitable example explain how LCD interfacing is done in 8051 microcontroller.",
+              "marks": 4,
+              "seen": [
+                "Jun 2023 RAT206"
+              ],
+              "topic_rank": 22
+            }
+          ]
+        ]
+      },
+      {
+        "module": 4,
+        "options": [
+          [
+            {
+              "n": "15a",
+              "text": "Write an ARM assembly language program to find the greatest common divisor (GCD) of two non-zero unsigned 32-bit numbers in R1 and R2 by repeated subtraction, and place the result in R0.",
+              "marks": 5,
+              "seen": [
+                "Nov 2026"
+              ],
+              "topic_rank": 4
+            },
+            {
+              "n": "15b",
+              "text": "Explain any four differences between RISC and CISC architectures, and state why the ARM processor is classified as a RISC processor.",
+              "marks": 4,
+              "seen": [
+                "Nov 2026"
+              ],
+              "topic_rank": 8
+            }
+          ],
+          [
+            {
+              "n": "16",
+              "text": "Explain the operating modes of the ARM processor, classifying them as privileged and unprivileged modes.",
+              "marks": 9,
+              "seen": [
+                "Nov 2026"
+              ],
+              "topic_rank": 12
+            }
+          ]
+        ]
+      }
+    ]
+  },
+  "backup": null,
+  "module_notes": [
+    {
+      "module": 4,
+      "text": "Ranking adds little in this module: study the whole module."
+    }
+  ],
+  "confidence": {
+    "papers_used": [
+      "Jun 2022 RAT206",
+      "Jun 2023 RAT206",
+      "Jan 2024 RAT206",
+      "May 2024 RAT206",
+      "Apr 2025 RAT206",
+      "Jan 2026 RAT206",
+      "May 2026 RAT206",
+      "Nov 2026"
+    ],
+    "basis": "backtest",
+    "backtest": {
+      "20%": {
+        "mean": 0.414,
+        "worst": 0.37,
+        "random": 0.28968666666666665
+      },
+      "30%": {
+        "mean": 0.548,
+        "worst": 0.48,
+        "random": 0.4155566666666667
+      },
+      "40%": {
+        "mean": 0.646,
+        "worst": 0.58,
+        "random": 0.5406033333333333
+      },
+      "50%": {
+        "mean": 0.716,
+        "worst": 0.65,
+        "random": 0.6338
+      },
+      "60%": {
+        "mean": 0.8166666666666667,
+        "worst": 0.78,
+        "random": 0.7296933333333333
+      },
+      "70%": {
+        "mean": 0.874,
+        "worst": 0.81,
+        "random": 0.83027
+      },
+      "80%": {
+        "mean": 0.9339999999999999,
+        "worst": 0.85,
+        "random": 0.89746
+      }
+    },
+    "counts": {
+      "papers": 8,
+      "questions": 240
+    }
+  },
+  "pdf": {
+    "set1": "/pdf/PCEOT501-set1.pdf",
+    "set2": null
   }
- },
- "pdf": {
-  "set1": "/pdf/PCEOT501-set1.pdf",
-  "set2": null
- }
 }

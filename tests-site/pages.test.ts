@@ -91,6 +91,13 @@ test('about page', () => {
   assert.match(t, /Not affiliated/i);
   assert.match(t, /ktunotes/i);
   assert.match(t, /headline/i);
+  assert.match(t, /rolling test on past papers/i);
+  assert.match(t, /average of at least 10 points .* 30%, 40%, 50% and 60%/i);
+  assert.match(t, /newest paper .* not worse than random/i);
+  assert.match(t, /at least four usable past papers/i);
+  assert.match(t, /at most a fifth/i);
+  assert.doesNotMatch(t, /track record/i);
+  assert.doesNotMatch(t, /worst test result|worst case/i);
 });
 
 test('404 has search and a way home', () => {

@@ -2,10 +2,22 @@
 import type { Headline } from '../lib/courses.ts';
 interface Props { h: Headline }
 const { h } = Astro.props;
-const model = /model/i.test(h.paper ?? '');
-const basis = h.basis === 'backtest' ? 'on past papers' : model ? 'on the model paper' : 'on the last paper';
+const ho = h.holdout;
+const pct = (x: number) => `${Math.round(x)}%`;
 ---
-<p class="headline">Study these <strong>{h.n}</strong> topics → about <strong>{h.score}/{h.total}</strong> {basis} (random picks: {h.random}/{h.total})</p>
+<div class="headline">
+  <p class="main">Study these <strong>{h.n}</strong> topics → about <strong>{h.score}/{h.total}</strong> on past papers (random picks: {h.random}/{h.total})</p>
+  {ho && (
+    <p class="holdout">On the {ho.paper ?? 'newest paper'} (newest paper, not used to rank): {pct(ho.pct)} of marks vs {pct(ho.random_pct)} for random picks, at {ho.share}.{ho.optimistic && ' This is probably a little optimistic, because topics were edited after that paper was seen.'}</p>
+  )}
+  {ho && ho.gain_pp < 5 && (
+    <p class="caveat">On the newest paper this ranking is about even with random picks. Cover every module.</p>
+  )}
+</div>
 <style>
-  .headline { margin: 0; padding: 14px 16px; background: var(--accent-soft); border-radius: 10px; font-size: 1.1rem; }
+  .headline { padding: 14px 16px; background: var(--accent-soft); border-radius: 10px; display: grid; gap: 6px; }
+  .headline p { margin: 0; }
+  .main { font-size: 1.1rem; }
+  .holdout { font-size: 0.95rem; }
+  .caveat { font-size: 0.95rem; font-weight: 600; }
 </style>
