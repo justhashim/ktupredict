@@ -30,6 +30,8 @@ class ArchiveError(Exception):
 def validate_spec(code: str, spec) -> None:
     if not isinstance(spec, dict) or not all(isinstance(spec.get(k), str) and spec[k] for k in ("snapshot", "actual", "exam")):
         raise ValueError(f"archive entry for {code}: needs string 'snapshot', 'actual' and 'exam'")
+    if "date" in spec and not (isinstance(spec["date"], str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", spec["date"])):
+        raise ValueError(f"archive entry for {code}: 'date' (the exam date) must look like 2026-12-05")
 
 
 def _read(path: Path):
@@ -123,6 +125,15 @@ def _shuffled(rng: random.Random, order: list[str]) -> list[str]:
     return out
 
 
+SESSION_CODE = re.compile(r"\s+[A-Z]{2,}\d{2,}[A-Z]*$")
+
+
+def latest_paper(ci: CourseInput) -> str | None:
+    """Label of the newest real paper the snapshot used (the model paper is not an exam), session code dropped."""
+    labels = [str(p.get("label", "")) for p in ci.results.get("papers", []) if "model" not in str(p.get("label", "")).lower()]
+    return SESSION_CODE.sub("", labels[-1]).strip() if labels else None
+
+
 def archive_block(ci: CourseInput, actual: dict, exam: str, total: int) -> tuple[dict, dict[str, int], dict[str, int]]:
     """The score block, plus {topic key: marks that came} and {topic key: rank}."""
     order = [t["key"] for t in ci.results["topics"] if t["key"] in ci.topics]
@@ -150,6 +161,7 @@ def archive_block(ci: CourseInput, actual: dict, exam: str, total: int) -> tuple
         "exam": exam, "n": pick["n"], "of": len(order), "share": pick["share"], "total": total,
         "score": round(pick["forecast"] * total), "random": round(pick["random"] * total),
         "said": {"n": h.n, "score": h.score},
+        "latest_paper": latest_paper(ci),
         "curve": curve,
     }
     return block, marks, ranks

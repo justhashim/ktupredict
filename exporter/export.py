@@ -87,7 +87,8 @@ def run_export(study: Path, out: Path, catalogue: Path, preview: bool,
             if ci.code in arc:
                 snap, actual = load_archive_inputs(ci, arc[ci.code])
                 course, result = build_course(snap, cat.get(ci.code), None,
-                                              {"exam": arc[ci.code]["exam"], "actual": actual})
+                                              {"exam": arc[ci.code]["exam"], "actual": actual,
+                                               "date": arc[ci.code].get("date")})
             else:
                 course, result = build_course(ci, cat.get(ci.code), ovr.get(ci.code))
         except LoadError as e:

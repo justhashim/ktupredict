@@ -1,75 +1,64 @@
-/* The ranked list. Shared by course pages and the home excerpt.
-   Each row: rank, topic, one meta line, and an amber bar as wide as the topic's share of past papers. */
-.board { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
-.topic {
-  display: grid; grid-template-columns: 52px minmax(0, 1fr); align-items: start;
-  padding: 14px 14px 14px 0; border-radius: 14px; scroll-margin-top: 96px;
-  transition: background-color var(--t-mid) var(--ease);
-}
-.topic:hover, .topic:focus-within { background: var(--surface-2); }
-.topic { position: relative; }
-.topic + .topic::before { content: ""; position: absolute; top: -1px; left: 52px; right: 14px; height: 1px; background: var(--line); transition: opacity var(--t-mid) var(--ease); }
-.topic:hover::before, .topic:focus-within::before, .topic:hover + .topic::before, .topic:focus-within + .topic::before { opacity: 0; }
+/* The ranked list, as a photocopied handout.
+   Rank circled in blue ballpoint; top topics stamped MUST DO in red; a row of toner squares,
+   one per ten percent of past papers that asked it. Shared by course pages and the home excerpt. */
+.board { list-style: none; margin: 0; padding: 0; display: grid; border-top: 1.5px solid var(--toner); }
+.topic { position: relative; display: grid; grid-template-columns: 56px minmax(0, 1fr); align-items: start; padding: 16px 0 14px; border-bottom: 1px solid var(--rule); scroll-margin-top: 16px; }
 .topic[hidden] { display: none; }
-.topic .rank { font: 700 var(--fs-lg)/1.1 var(--display); color: var(--fg); text-align: right; padding-right: 14px; white-space: nowrap; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
-.topic .body { display: grid; gap: 6px; min-width: 0; align-content: start; }
-.topic .tname { margin: 0; font: 600 1.0625rem/1.35 var(--body); letter-spacing: -0.005em; }
-.topic .tn { text-wrap: balance; }
-.topic .meta { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: var(--fs-xs); line-height: 1.4; color: var(--muted); max-width: none; }
-.topic .meta .tier { font-weight: 600; color: var(--amber-text); background: var(--amber-soft); padding: 1px 9px; border-radius: var(--r-pill); }
-.topic .meta .tier.high { color: var(--accent); background: var(--accent-soft); }
-.topic .meta .tier.quick { font-weight: 500; color: var(--muted); background: var(--surface-2); }
-.topic .meta a { color: var(--accent); font-weight: 500; text-decoration: none; }
-.topic .meta a:hover { text-decoration: underline; }
-.topic .chip { font: 600 var(--fs-xs)/1.5 var(--body); padding: 1px 10px; border-radius: var(--r-pill); white-space: nowrap; }
-.topic .chip.came { background: linear-gradient(90deg, var(--amber), var(--amber-2)); color: var(--on-hl); }
-.topic .chip.no { color: var(--muted); background: var(--surface-2); font-weight: 500; }
-
-/* the bar. Without JS it is drawn at full weight; with JS it grows when the row scrolls into view. */
-.topic .wbar { display: block; height: 8px; width: 100%; max-width: 260px; border-radius: var(--r-pill); background: var(--track); overflow: hidden; margin-top: 2px; }
-.topic .wbar::after { content: ""; display: block; height: 100%; width: calc(var(--weight) * 100%); background: var(--bar); border-radius: var(--r-pill); }
-.js .topic .wbar::after { width: 0; transition: width 1100ms var(--ease); transition-delay: calc(var(--i, 0) * 70ms); }
-.js .topic .wbar.in::after { width: calc(var(--weight) * 100%); }
-
-.topic.after .rank { color: var(--muted); }
-.topic.after .tname { font-weight: 500; }
-
-/* the cut line: where the headline's topics end */
-.cut {
-  list-style: none; margin: var(--s4) 0; padding: var(--s3) var(--s4);
-  display: flex; align-items: center; gap: var(--s3);
-  font-size: var(--fs-xs); font-weight: 600; color: var(--accent);
-  background: var(--accent-soft); border-radius: var(--r-pill);
+.topic .rank {
+  justify-self: center; display: grid; place-items: center; width: 38px; height: 38px; margin-top: -6px;
+  font: 800 1.125rem/1 var(--font); font-variation-settings: "wdth" 80; color: var(--toner); white-space: nowrap; font-variant-numeric: tabular-nums;
+  position: relative;
 }
-.cut::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); flex: none; }
+.topic .rank::before { content: ""; position: absolute; inset: 0; border: 1.8px solid var(--pen); border-radius: 52% 46% 55% 44% / 50% 58% 42% 52%; transform: rotate(-8deg); }
+.topic:nth-child(3n) .rank::before { border-radius: 46% 54% 44% 56% / 56% 44% 58% 42%; transform: rotate(12deg); }
+.topic:nth-child(3n+1) .rank::before { border-radius: 55% 45% 50% 50% / 45% 52% 48% 55%; transform: rotate(-20deg); }
+.topic .body { display: grid; gap: 6px; min-width: 0; align-content: start; }
+.topic .tname { margin: 0; font: 700 1.0625rem/1.3 var(--font); font-variation-settings: "wdth" 92; color: var(--toner); }
+.topic .tn { text-wrap: balance; }
+.topic .meta { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; font-size: var(--fs-xs); line-height: 1.4; color: var(--muted); max-width: none; }
+.topic .meta a { color: var(--pen); }
+/* tiers: Must do is a rubber stamp, High is underlined in pen, Quick revise is plain */
+.topic .meta .tier { font-weight: 700; color: var(--ink); }
+.topic .meta .tier.must {
+  color: var(--stamp); border: 2px solid var(--stamp); border-radius: 3px; padding: 3px 6px 2px; transform: rotate(-4deg);
+  font: 800 0.72rem/1 var(--font); font-variation-settings: "wdth" 75; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.92;
+}
+.topic .meta .tier.high { text-decoration: underline 2px var(--pen); text-underline-offset: 4px; }
+.topic .meta .tier.quick { font-weight: 500; color: var(--muted); }
+.js .topic .meta .tier.must { opacity: 0; transform: scale(1.7) rotate(-14deg); }
+.js .topic .meta .tier.must.in { animation: land var(--t-slow) var(--ease) forwards; animation-delay: calc(var(--i, 0) * 90ms); }
+.topic .chip { font: 800 0.72rem/1 var(--font); font-variation-settings: "wdth" 75; letter-spacing: 0.06em; text-transform: uppercase; padding: 3px 6px 2px; border-radius: 3px; white-space: nowrap; }
+.topic .chip.came { color: var(--stamp); border: 2px solid var(--stamp); transform: rotate(-4deg); display: inline-block; }
+.topic .chip.no { color: var(--muted); border: 1.5px dashed var(--rule); }
+
+/* the squares: one per 10% of past papers that asked this topic */
+.topic .wbar { display: block; height: 9px; width: 100px; margin-top: 2px; background: repeating-linear-gradient(90deg, var(--rule-soft) 0 7px, transparent 7px 10px); }
+.topic .wbar::after { content: ""; display: block; height: 100%; width: calc(var(--weight) * 100px); width: round(nearest, calc(var(--weight) * 100px), 10px); background: repeating-linear-gradient(90deg, var(--toner) 0 7px, transparent 7px 10px); }
+
+.topic.after .tname { font-weight: 600; color: var(--ink); }
+.topic.after .rank::before { border-color: var(--rule); }
+
+/* the cut line: cut here */
+.cut { list-style: none; position: relative; margin: 10px 0; padding: 10px 0 10px 30px; border-top: 2px dashed var(--toner); font-size: var(--fs-xs); font-weight: 700; color: var(--toner); }
+.cut::before { content: "\2702"; position: absolute; left: 0; top: -0.95em; font-size: 1.3rem; line-height: 1; background: var(--paper); padding-right: 4px; color: var(--toner); }
 .cut[hidden] { display: none; }
 
 /* expand a row to see every past question on the topic */
 .topic .past { margin-top: 2px; }
-.topic .past summary {
-  cursor: pointer; list-style: none; font-size: var(--fs-xs); font-weight: 600; color: var(--accent);
-  position: relative; display: inline-flex; gap: 8px; align-items: center; padding: 4px 10px 4px 8px;
-  border-radius: var(--r-pill); transition: background-color var(--t-fast) var(--ease);
-}
-.topic .past summary:hover { background: var(--accent-soft); }
+.topic .past summary { cursor: pointer; list-style: none; font-size: var(--fs-xs); font-weight: 700; color: var(--pen); position: relative; display: inline-flex; gap: 6px; align-items: center; padding: 2px 0; }
+.topic .past summary:hover { text-decoration: underline; }
 .topic .past summary::-webkit-details-marker { display: none; }
-.topic .past summary::before { content: ""; width: 6px; height: 6px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg); transition: transform var(--t-mid) var(--ease); }
-.topic .past[open] summary::before { transform: rotate(45deg); }
-.topic .past summary::after { content: ""; position: absolute; inset: -8px -4px; }
-.topic .past ol { list-style: none; margin: 10px 0 4px; padding: 4px 0 4px 16px; border-left: 2px solid var(--line); display: grid; gap: 14px; }
+.topic .past summary::before { content: "+"; font-weight: 800; width: 1ch; }
+.topic .past[open] summary::before { content: "\2212"; }
+.topic .past summary::after { content: ""; position: absolute; inset: -10px -8px; }
+.topic .past ol { list-style: none; margin: 10px 0 4px; padding: 12px 14px; background: var(--sheet-bg); border: 1px solid var(--rule); display: grid; gap: 14px; }
 .topic .past ol li { display: grid; gap: 3px; }
-.topic .past .ph { font-size: var(--fs-xs); color: var(--muted); font-weight: 600; }
-.topic .past .pt { font-size: var(--fs-base); line-height: 1.55; font-weight: 400; }
-.topic .past[open] ol li { animation: rise var(--t-mid) var(--ease) both; }
-@supports (interpolate-size: allow-keywords) {
-  .topic .past { interpolate-size: allow-keywords; }
-  .topic .past::details-content { height: 0; overflow: clip; transition: height 380ms var(--ease), content-visibility 380ms allow-discrete; }
-  .topic .past[open]::details-content { height: auto; }
-}
-@media (max-width: 1023px) { .topic { scroll-margin-top: 140px; } }
+.topic .past ol li + li { border-top: 1px dashed var(--rule); padding-top: 12px; }
+.topic .past .ph { font-size: var(--fs-xs); color: var(--muted); font-weight: 700; }
+.topic .past .pt { font-size: var(--fs-base); line-height: 1.55; font-weight: 400; color: var(--ink); }
 @media (min-width: 640px) {
   .topic .body { position: relative; }
   .topic:has(.past) .tname { padding-right: 10rem; }
-  .topic .past summary { position: absolute; top: -4px; right: 0; }
+  .topic .past summary { position: absolute; top: 0; right: 0; }
   .topic .past[open] ol { margin-top: 6px; }
 }

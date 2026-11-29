@@ -99,6 +99,19 @@ class ArchiveTests(unittest.TestCase):
         self.assertIsNone(self.c["backup"])
         self.assertEqual(self.c["pdf"], {"set1": None, "set2": None})
 
+    def test_snapshot_provenance_and_exam_date(self):
+        a = self.c["archive"]
+        self.assertEqual(a["latest_paper"], "Jan 2024")  # newest paper the snapshot used, session code dropped
+        self.assertNotIn("exam_date", a)  # none given for this archive
+        d = self.tmp / "dated"
+        spec = {"PCCST502": {**SPEC["PCCST502"], "date": "2026-12-05"}}
+        run_export(FIX, d, CAT, preview=False, archive=write_archive(self.tmp, spec))
+        self.assertEqual(json.loads((d / "PCCST502.json").read_text())["archive"]["exam_date"], "2026-12-05")
+        p = self.tmp / "baddate.json"
+        p.write_text(json.dumps({"X": {**SPEC["PCCST502"], "date": "5 Dec"}}))
+        with self.assertRaises(Exception):
+            load_archive(p)
+
     def test_archive_records_live_gate_failures_without_blocking(self):
         # rules 1, 4, 5 are run on the snapshot; blind_auto has no clean Set 1 (rule 5): recorded, still archive
         w = self.c["archive"]["would_fail"]

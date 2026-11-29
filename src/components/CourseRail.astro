@@ -1,8 +1,8 @@
 ---
 import type { Course } from '../lib/courses.ts';
 import { FORM } from '../site.config.ts';
-interface Props { c: Course; archive?: boolean }
-const { c, archive = false } = Astro.props;
+interface Props { c: Course; archive?: boolean; asOf?: string }
+const { c, archive = false, asOf = 'as predicted' } = Astro.props;
 const total = c.topics.length;
 const R = 24;
 const CIRC = Math.round(2 * Math.PI * R * 100) / 100;
@@ -40,7 +40,7 @@ const sheets = [
         <a class="sheet" href={s.href} download>
           <span class="s-title">Set {s.n}</span>
           <span class="s-desc">{s.desc}</span>
-          <span class="s-get">Download Set {s.n} (PDF){archive && ', as predicted'}</span>
+          <span class="s-get">Download Set {s.n} (PDF){archive && `, ${asOf}`}</span>
         </a>
       ))}
     </div>

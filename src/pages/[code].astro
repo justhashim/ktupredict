@@ -7,7 +7,7 @@ import TopicList from '../components/TopicList.astro';
 import Confidence from '../components/Confidence.astro';
 import CourseRail from '../components/CourseRail.astro';
 import RequestButton from '../components/RequestButton.astro';
-import { getCatalogue, getCourses } from '../lib/courses.ts';
+import { builtBeforeExam, getCatalogue, getCourses } from '../lib/courses.ts';
 import type { Course, CatalogueEntry } from '../lib/courses.ts';
 
 export function getStaticPaths() {
@@ -23,6 +23,7 @@ const { course, entry } = Astro.props;
 const code = (course ?? entry)!.code;
 const name = (course ?? entry)!.name;
 const archive = course?.status === 'archive' ? course : null;
+const asOf = archive && builtBeforeExam(archive) ? 'as predicted' : 'as rebuilt without the real paper';
 const title = archive
   ? `${code} ${name}: exam over, how the forecast did | KTUPredict`
   : `${code} ${name}: important topics and predicted paper | KTUPredict`;
@@ -50,10 +51,10 @@ const description = archive
             ? <p class="badge">Passed quality check</p>
             : <p class="preview">PREVIEW: failed gate because {(course.preview_reasons ?? []).join('; ')}</p>}
         </header>
-        {archive?.archive && <ArchiveScore a={archive.archive} />}
+        {archive?.archive && <ArchiveScore a={archive.archive} generated={archive.generated} />}
         {!archive && course.headline && <Headline h={course.headline} bar={course.released_under_bar} />}
         </div>
-        <div class="c-rail"><CourseRail c={course} archive={!!archive} /></div>
+        <div class="c-rail"><CourseRail c={course} archive={!!archive} asOf={asOf} /></div>
         <div class="c-rest">
         <TopicList topics={course.topics} code={course.code} archive={!!archive} exam={archive?.archive?.exam} cut={archive?.archive ? { n: archive.archive.n, score: archive.archive.score, total: archive.archive.total } : course.headline ? { n: course.headline.n, score: course.headline.score, total: course.headline.total } : null} />
         {!archive && <section id="plan" aria-labelledby="plan-h">
@@ -65,7 +66,7 @@ const description = archive
         </section>}
         {course.predicted && (
           <section id="predicted" aria-labelledby="pred-h">
-            <h2 id="pred-h">{archive ? 'Predicted paper (Set 1), as predicted' : 'Predicted paper (Set 1)'}</h2>
+            <h2 id="pred-h">{archive ? `Predicted paper (Set 1), ${asOf}` : 'Predicted paper (Set 1)'}</h2>
             <p class="sub">KTUPredict practice paper, Set 1: built from the most repeated past questions. Not an official KTU paper. Laid out like the real exam: Part A is {course.pattern.part_a} questions of {course.pattern.part_a_marks} marks (answer all); Part B has two {course.pattern.part_b_marks}-mark questions per module (answer one from each module).</p>
             <PaperView set={course.predicted} partAMarks={course.pattern.part_a_marks} partBMarks={course.pattern.part_b_marks} archive={!!archive} />
           </section>
