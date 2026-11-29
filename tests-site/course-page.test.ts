@@ -230,13 +230,13 @@ test('a course with no core branch gets no data-b (neutral), one with a core bra
   assert.match(header('PCCST502'), /data-b="cse"/);
 });
 
-test('module filter and order controls sit inside the topics section, before the list, and not in the rail', () => {
+test('module filter controls sit inside the topics section, before the list, and not in the rail', () => {
   const a = daaHtmlSection();
   const iTools = a.indexOf('data-tools'), iBoard = a.indexOf('class="board"');
   assert.ok(iTools > 0 && iBoard > iTools, 'controls before list');
   assert.ok(a.indexOf('id="topics-h"') < iTools);
   assert.match(a, /By module[\s\S]*data-filter="all"[\s\S]*data-filter="4"/);
-  assert.match(a, /data-sort="rank"[^>]*aria-pressed="true"[\s\S]*rank[\s\S]*data-sort="marks"[\s\S]*marks/);
+  assert.ok(!/data-sort|By rank|By marks/.test(a), 'no order control');
   const rail = html.slice(html.indexOf('<aside class="rail"'), html.indexOf('</aside>'));
   assert.ok(!/data-filter|data-sort|Show module/.test(rail));
 });
@@ -284,10 +284,8 @@ test('print pages are unchanged by short notes', () => {
   assert.ok(!/Short note/.test(h));
 });
 
-test('no order control when no topic has marks, and no marks number is ever shown', () => {
-  const h = readPage('BTK101');
-  assert.ok(!/<div class="seg" data-sorts/.test(h));
-  assert.ok(/<div class="seg" data-sorts/.test(html));
+test('no order control, and no marks number is ever shown', () => {
+  assert.ok(!/data-sorts/.test(html));
   const rows = daaHtmlSection().replace(/<details class="past"[\s\S]*?<\/details>/g, '');
   assert.ok(!/\d+ marks?\b/.test(textOf(rows)), 'marks number shown on a row');
 });
