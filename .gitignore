@@ -5,4 +5,5 @@ dist-test/
 courses-preview/
 __pycache__/
 .vercel/
+.env.analytics
 .superpowers/

@@ -99,7 +99,7 @@ if (dlg && input && list && typeof dlg.showModal === 'function') {
   input.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowDown') { e.preventDefault(); setActive(active + 1); }
     else if (e.key === 'ArrowUp') { e.preventDefault(); setActive(active - 1); }
-    else if (e.key === 'Enter') { const r = rows()[active]; if (r) { e.preventDefault(); window.location.href = r.href; } }
+    else if (e.key === 'Enter') { const r = rows()[active]; if (r) { e.preventDefault(); r.click(); } }
     else if (e.key === 'Tab') { e.preventDefault(); input.focus(); } // focus trap: the input is the only stop
   });
   list.addEventListener('mousemove', (e) => {

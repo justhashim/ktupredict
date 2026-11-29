@@ -7,6 +7,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
+    "analytics": "node --env-file-if-exists=.env.analytics scripts/audience-report.mjs",
     "astro": "astro",
     "test:site": "npm run build:test && node --test --test-concurrency=1 \"tests-site/*.test.ts\"",
     "build:test": "COURSES_DIR=site-fixtures/courses CATALOGUE=site-fixtures/catalogue.json astro build --outDir dist-test",
