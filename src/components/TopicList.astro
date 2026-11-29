@@ -16,13 +16,13 @@ const { topics, code, modules } = Astro.props;
   </div>
   <ol class="list">
     {topics.map((t) => (
-      <li class="topic" id={`t${t.rank}`} data-module={t.module} data-rank={t.rank}>
+      <li class="topic" id={`t${t.rank}`} data-module={t.module} data-rank={t.rank} value={t.rank}>
         <span class="rank">{t.rank}</span>
         <div class="main">
-          <p class="tname">{t.name}</p>
+          <p class="tname"><span class="tn">{t.name}</span></p>
           <p class="meta">
-            <span class={`mod m${t.module}`}>M{t.module}</span>
-            <span class={`pill ${t.tier}`}>{TIER_LABEL[t.tier]}</span>
+            <span class="mod">Module {t.module}</span>
+            <span class={`tier ${t.tier}`}>{TIER_LABEL[t.tier]}</span>
             <span class="asked">asked in {t.asked} of {t.papers} papers</span>
           </p>
           {t.notes.length === 0 ? (
@@ -41,7 +41,7 @@ const { topics, code, modules } = Astro.props;
             ))
           )}
         </div>
-        <label class="done"><input type="checkbox" class="done-box" data-rank={t.rank} /> done</label>
+        <label class="done"><input type="checkbox" class="done-box" data-rank={t.rank} /> <span>studied</span></label>
       </li>
     ))}
   </ol>
@@ -50,27 +50,30 @@ const { topics, code, modules } = Astro.props;
   import '../scripts/topics.ts';
 </script>
 <style>
-  .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; position: sticky; top: 0; background: var(--bg); padding: 10px 0; z-index: 5; border-bottom: 1px solid var(--line); }
+  .topics { display: grid; gap: 14px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; position: sticky; top: 0; background: var(--bg); padding: 10px 0; z-index: 5; border-bottom: 2px solid var(--fg); }
   .controls[hidden] { display: none; }
-  .seg { display: flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
-  .seg button { font: inherit; font-size: 0.9rem; border: 0; background: transparent; color: var(--fg); padding: 6px 12px; cursor: pointer; }
-  .seg button[aria-pressed="true"] { background: var(--accent); color: var(--bg); font-weight: 700; }
-  .progress { margin-left: auto; font: 500 0.85rem var(--mono); color: var(--muted); }
+  .seg { display: flex; flex-wrap: wrap; gap: 6px; }
+  .seg button { font: 700 var(--fs-s) var(--body); border: 2px solid var(--fg); border-radius: 4px; background: transparent; color: var(--fg); padding: 6px 14px; min-height: 40px; cursor: pointer; }
+  .seg button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
+  .progress { margin-left: auto; font-size: var(--fs-s); color: var(--muted); font-variant-numeric: tabular-nums; }
   .topic[hidden] { display: none; }
-  .topics { display: grid; gap: 10px; }
-  .list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-  .topic { display: grid; grid-template-columns: 2.2rem 1fr auto; gap: 8px 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; scroll-margin-top: 70px; }
-  .topic:target { border-color: var(--accent); }
-  .rank { font: 800 1.3rem var(--display); color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
-  .tname { margin: 0; font-weight: 700; line-height: 1.35; }
-  .meta { margin: 4px 0 0; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-  .asked { font-size: 0.85rem; color: var(--muted); }
-  .notes { margin: 4px 0 0; font-size: 0.92rem; }
-  .file { color: var(--muted); font-size: 0.8rem; }
-  .pill.must { color: var(--must); background: var(--must-bg); }
-  .pill.high { color: var(--high); background: var(--high-bg); }
-  .pill.quick { color: var(--quick); background: var(--quick-bg); }
-  .done { display: flex; gap: 6px; align-items: flex-start; font-size: 0.85rem; color: var(--muted); }
-  .done input { width: 20px; height: 20px; accent-color: var(--accent); }
-  .topic.is-done .tname { text-decoration: line-through; color: var(--muted); }
+  .list { list-style: none; margin: 0; padding: 0; display: grid; }
+  .topic { display: grid; grid-template-columns: 2.6rem 1fr; gap: 0 0; border-bottom: 1px solid var(--line); scroll-margin-top: 70px; }
+  .topic:target .tn { background-image: linear-gradient(var(--hl), var(--hl)); background-size: 100% 3px; background-repeat: no-repeat; background-position: 0 100%; }
+  .rank { font: 700 1.6rem/1.2 var(--display); color: var(--muted); text-align: right; padding: 14px 12px 0 0; font-variant-numeric: tabular-nums; }
+  .main { border-left: 2px solid var(--margin); padding: 12px 0 14px 14px; display: grid; gap: 4px; align-content: start; }
+  .tname { margin: 0; font: 700 var(--fs-m)/1.4 var(--body); }
+  .tn { padding: 0 0.2em; margin: 0 -0.2em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+  .meta { margin: 0; display: flex; gap: 4px 16px; flex-wrap: wrap; align-items: baseline; font-size: var(--fs-s); color: var(--muted); }
+  .tier { font-weight: 700; color: var(--fg); }
+  .tier.quick { font-weight: 400; color: var(--muted); }
+  .notes { margin: 0; font-size: var(--fs-s); }
+  .file { color: var(--muted); }
+  .done { grid-column: 2; display: inline-flex; gap: 10px; align-items: center; font-size: var(--fs-s); color: var(--muted); padding: 0 0 12px 14px; border-left: 2px solid var(--margin); min-height: 44px; cursor: pointer; }
+  .done input { appearance: none; -webkit-appearance: none; width: 26px; height: 26px; margin: 0; border: 2px solid var(--fg); border-radius: 4px; background: transparent; cursor: pointer; display: grid; place-content: center; flex: none; }
+  .done input:checked { background: var(--hl); border-color: var(--fg); }
+  .done input:checked::after { content: ""; width: 12px; height: 7px; border-left: 3px solid #1f2d6e; border-bottom: 3px solid #1f2d6e; transform: rotate(-45deg) translate(1px, -1px); }
+  .topic.is-done .tn { background-image: linear-gradient(var(--hl), var(--hl)); background-size: 100% 100%; color: var(--on-hl); }
+  .topic.is-done .done { color: var(--fg); }
 </style>

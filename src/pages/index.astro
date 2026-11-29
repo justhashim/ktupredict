@@ -15,30 +15,52 @@ const byBranch = CORE_BRANCHES.map((branch) => {
   return { branch, sems };
 });
 const ready = [...live.values()];
+// A real excerpt: the top of the live course with the most ranked topics.
+const sample = [...ready].sort((a, b) => b.topics.length - a.topics.length)[0] ?? null;
+const excerpt = sample ? sample.topics.slice(0, 5) : [];
 ---
 <Base title="KTUPredict: important topics and predicted papers for KTU exams" description="Study the topics that actually come. Exam forecasts for KTU courses, with the notes pages to read.">
   <div class="wrap">
-    <header>
-      <h1>Study the topics that actually come. Exam forecasts for KTU courses, with the notes pages to read.</h1>
-      <p class="lede">Fewer topics, the right ones, and exactly where to read them. Pick your course below.</p>
-    </header>
-    <SearchBox />
+    <section class="hero" aria-labelledby="hero-h">
+      <div class="hero-main">
+        <h1 id="hero-h">Which exam is <span class="hl">next?</span></h1>
+        <p class="lede">Study the topics that actually come. Exam forecasts for KTU courses, with the notes pages to read.</p>
+        <SearchBox />
+      </div>
+      {sample && excerpt.length > 0 && (
+        <aside class="excerpt" aria-labelledby="ex-h">
+          <h2 id="ex-h">What a forecast looks like</h2>
+          <p class="sub">The top of the ranked list for <a href={`/${sample.code}/`}>{sample.code} {sample.name}</a>.</p>
+          <ol class="ranked">
+            {excerpt.map((t, i) => (
+              <li value={t.rank}>
+                <span class="n">{t.rank}</span>
+                <span class="t"><span class:list={['topic', { swipe: i < 3 }]} style={`--d:${i * 0.45 + 0.3}s`}>{t.name}</span><span class="asked">asked in {t.asked} of {t.papers} papers</span></span>
+              </li>
+            ))}
+          </ol>
+        </aside>
+      )}
+    </section>
     {ready.length > 0 && (
       <section id="ready" aria-labelledby="ready-h">
         <h2 id="ready-h">Ready now</h2>
-        <ul class="courses">
-          {ready.map((c) => <li><a href={`/${c.code}/`}>{c.code} {c.name}</a></li>)}
+        <ul class="ready">
+          {ready.map((c) => (
+            <li><a href={`/${c.code}/`}><span class="code">{c.code}</span> <span class="cname">{c.name}</span></a></li>
+          ))}
         </ul>
       </section>
     )}
     <section id="browse" aria-labelledby="browse-h">
       <h2 id="browse-h">Browse by branch</h2>
+      <div class="branches">
       {byBranch.map(({ branch, sems }) => (
         <details class="branch" data-branch={branch}>
           <summary>{branch}</summary>
           {sems.map(({ sem, entries }) => (
             <details class="sem" data-semester={sem}>
-              <summary>{sem}</summary>
+              <summary>Semester {sem.replace('S', '')}</summary>
               <ul class="courses">
                 {entries.map((e) => (
                   <li>
@@ -51,17 +73,48 @@ const ready = [...live.values()];
           ))}
         </details>
       ))}
+      </div>
       <p class="sub">Don't see your branch or course? Open its page from search and use the request button.</p>
     </section>
   </div>
 </Base>
 <style>
-  section { display: grid; gap: 10px; }
-  .courses { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
-  .courses li { padding: 4px 0; }
-  .branch { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 0 14px; }
-  .branch > summary { cursor: pointer; padding: 12px 0; font: 600 1.05rem var(--display); }
-  .sem { padding-left: 8px; }
-  .sem > summary { cursor: pointer; padding: 6px 0; font: 700 0.9rem var(--mono); }
-  .pill.ready { color: var(--quick); background: var(--quick-bg); }
+  section { display: grid; gap: 16px; align-content: start; }
+  .hero { grid-template-columns: 1fr; gap: 40px; }
+  .hero-main { display: grid; gap: 24px; align-content: start; }
+  .hero-main .lede { margin: -6px 0 0; }
+  @media (min-width: 62rem) { .hero { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 56px; align-items: start; } }
+  /* the excerpt is a page of notes: ruled lines, a red margin, one highlighter swipe */
+  .excerpt { background: var(--sheet); color: var(--sheet-fg); border: 1px solid var(--sheet-line); border-radius: 4px; padding: 20px 20px 22px 22px; display: grid; gap: 8px; --on-sheet-link: var(--sheet-fg); }
+  .excerpt h2 { font-size: var(--fs-l); }
+  .excerpt .sub { color: var(--sheet-muted); }
+  .excerpt a { color: var(--sheet-fg); }
+  .ranked { list-style: none; margin: 8px 0 0; padding: 0; display: grid; }
+  .ranked li { display: grid; grid-template-columns: 2.4rem 1fr; padding: 10px 0; border-bottom: 1px solid var(--sheet-line); }
+  .ranked li:last-child { border-bottom: 0; }
+  .ranked .n { font: 700 1.5rem/1.2 var(--display); color: var(--sheet-muted); text-align: right; padding-right: 12px; font-variant-numeric: tabular-nums; }
+  .ranked .t { display: grid; gap: 2px; border-left: 2px solid var(--margin); padding-left: 14px; }
+  .ranked .topic { justify-self: start; font-weight: 700; line-height: 1.35; padding: 0 0.2em; margin: 0 -0.2em; }
+  .ranked .asked { font-size: var(--fs-s); color: var(--sheet-muted); }
+  .topic.swipe { background-image: linear-gradient(var(--hl), var(--hl)); background-repeat: no-repeat; background-position: 0 88%; background-size: 100% 62%; box-decoration-break: clone; -webkit-box-decoration-break: clone; animation: swipe 0.8s cubic-bezier(.3,.7,.3,1) var(--d) both; }
+  @keyframes swipe { from { background-size: 0% 62%; } to { background-size: 100% 62%; } }
+  .ready { list-style: none; margin: 0; padding: 0; display: grid; max-width: 48rem; }
+  .ready li { border-bottom: 1px solid var(--line); }
+  .ready li:first-child { border-top: 1px solid var(--line); }
+  .ready a { display: grid; grid-template-columns: 8.5rem 1fr; gap: 4px 16px; padding: 14px 2px; text-decoration: none; color: var(--fg); }
+  .ready a:hover .cname { text-decoration: underline; }
+  .ready .code { font: 700 var(--fs-l)/1.3 var(--display); }
+  @media (max-width: 30rem) { .ready a { grid-template-columns: 1fr; } }
+  .branches { display: grid; max-width: 48rem; }
+  .branch { border-bottom: 1px solid var(--line); }
+  .branch:first-child { border-top: 1px solid var(--line); }
+  summary { cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  .branch > summary { padding: 14px 2px; font: 600 var(--fs-l)/1.3 var(--display); display: flex; justify-content: space-between; gap: 12px; }
+  summary::after { content: "+"; font: 400 1.5rem/1 var(--body); color: var(--muted); }
+  details[open] > summary::after { content: "\2212"; }
+  .sem { padding: 0 0 6px 16px; border-left: 2px solid var(--margin); margin: 0 0 10px 4px; }
+  .sem > summary { padding: 8px 12px; font-weight: 700; display: flex; justify-content: space-between; }
+  .courses { list-style: none; margin: 0; padding: 0 12px 6px; display: grid; gap: 2px; }
+  .courses li { padding: 6px 0; display: flex; gap: 10px; flex-wrap: wrap; align-items: baseline; }
 </style>

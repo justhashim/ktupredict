@@ -6,7 +6,7 @@ const ho = h.holdout;
 const pct = (x: number) => `${Math.round(x)}%`;
 ---
 <div class="headline">
-  <p class="main">Study these <strong>{h.n}</strong> topics → about <strong>{h.score}/{h.total}</strong> on past papers (random picks: {h.random}/{h.total})</p>
+  <p class="main">Study these <strong class="n">{h.n}</strong> topics → about <strong class="key">{h.score}/{h.total}</strong> on past papers <span class="rnd">(random picks: {h.random}/{h.total})</span></p>
   {bar && (
     <p class="bar" role="note"><strong>Below our usual bar:</strong> on past papers this ranking beat random picks by about {Math.round(bar.gain)} points; we normally require {Math.round(bar.needed)}. It was released early for the 1 Dec exam. Use it as a rough priority and cover every module.</p>
   )}
@@ -14,14 +14,20 @@ const pct = (x: number) => `${Math.round(x)}%`;
     <p class="holdout">On the {ho.paper ?? 'newest paper'} (newest paper, not used to rank): {pct(ho.pct)} of marks vs {pct(ho.random_pct)} for random picks, at {ho.share}.{ho.optimistic && ' This is probably a little optimistic, because topics were edited after that paper was seen.'}</p>
   )}
   {ho && ho.gain_pp < 5 && (
-    <p class="caveat">On the newest paper this ranking is about even with random picks. Cover every module.</p>
+    <p class="caveat" role="note">On the newest paper this ranking is about even with random picks. Cover every module.</p>
   )}
 </div>
 <style>
-  .headline { padding: 14px 16px; background: var(--accent-soft); border-radius: 10px; display: grid; gap: 6px; }
+  .headline { display: grid; gap: 14px; max-width: 52rem; }
   .headline p { margin: 0; }
-  .main { font-size: 1.1rem; }
-  .holdout { font-size: 0.95rem; }
-  .bar { font-size: 1rem; padding: 10px 12px; border-left: 4px solid currentColor; background: var(--bg, #fff); border-radius: 6px; }
-  .caveat { font-size: 0.95rem; font-weight: 600; }
+  .main { font: 600 var(--fs-xl)/1.2 var(--display); letter-spacing: -0.01em; max-width: 22ch; }
+  @media (min-width: 40rem) { .main { max-width: 30ch; } }
+  .main strong { font-weight: 700; }
+  .main .key { font-size: 1.35em; background: linear-gradient(transparent 55%, var(--hl) 55% 94%, transparent 94%); color: var(--on-hl); padding: 0 0.08em; white-space: nowrap; }
+  .rnd { display: inline-block; font: 400 var(--fs-m)/1.4 var(--body); color: var(--muted); letter-spacing: 0; }
+  .holdout { font-size: var(--fs-m); color: var(--fg); }
+  /* the two warnings: margin red, loud, never collapsed */
+  .bar, .caveat { padding: 14px 16px 14px 18px; border-left: 6px solid var(--margin); background: var(--margin-bg); color: var(--fg); font-size: var(--fs-m); border-radius: 0 4px 4px 0; }
+  .bar strong { color: var(--margin-text); font-weight: 700; }
+  .caveat { font-weight: 700; }
 </style>

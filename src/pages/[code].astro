@@ -21,15 +21,18 @@ const { course, entry } = Astro.props;
 const code = (course ?? entry)!.code;
 const name = (course ?? entry)!.name;
 const title = `${code} ${name}: important topics and predicted paper | KTUPredict`;
-const description = `${code} ${name}: topics ranked by how often they come in KTU exams, a predicted paper, and the notes pages to read for each.`;
+const description = course
+  ? `${name} (${code}): ranked topics, notes pages and ${course.backup ? 'two predicted papers' : 'a predicted paper'} for the KTU exam.`
+  : `${name} (${code}): not ready yet. Request it and the most-requested KTU courses get forecast next.`;
 ---
 <Base title={title} description={description}>
   <div class="wrap">
     {course ? (
       <>
-        <header>
-          <p class="eyebrow">{course.code}{course.branches.length > 0 && <> · {course.branches.join(', ')}</>}{course.semester && <> · {course.semester}</>}</p>
+        <header class="top">
+          <p class="crumb"><span class="code">{course.code}</span>{course.semester && <span class="sem">Semester {course.semester.replace('S', '')}</span>}</p>
           <h1>{course.name}</h1>
+          {course.branches.length > 0 && <p class="sub">{course.branches.join(', ')}</p>}
           {course.old_codes.length > 0 && <p class="sub">Earlier codes: {course.old_codes.join(', ')}</p>}
           {course.status === 'live'
             ? <p class="badge">Passed quality check</p>
@@ -37,9 +40,25 @@ const description = `${code} ${name}: topics ranked by how often they come in KT
         </header>
         {course.headline && <Headline h={course.headline} bar={course.released_under_bar} />}
         {(course.pdf.set1 || course.pdf.set2) && (
-          <div class="downloads">
-            {course.pdf.set1 && <a class="btn" href={course.pdf.set1} download>Download Set 1 (PDF)</a>}
-            {course.pdf.set2 && <a class="btn ghost" href={course.pdf.set2} download>Download Set 2 (PDF)</a>}
+          <div class="sheets">
+            {course.pdf.set1 && (
+              <a class="sheet" href={course.pdf.set1} download>
+                <span class="s-head">{course.code} practice paper</span>
+                <span class="s-title"><span class="hl">Set 1</span></span>
+                <span class="s-desc">The most repeated past questions, laid out like the real exam.</span>
+                <span class="s-lines" aria-hidden="true"></span>
+                <span class="s-get">Download Set 1 (PDF)</span>
+              </a>
+            )}
+            {course.pdf.set2 && (
+              <a class="sheet" href={course.pdf.set2} download>
+                <span class="s-head">{course.code} practice paper</span>
+                <span class="s-title"><span class="hl">Set 2</span></span>
+                <span class="s-desc">The next most repeated questions, in case Set 1 misses.</span>
+                <span class="s-lines" aria-hidden="true"></span>
+                <span class="s-get">Download Set 2 (PDF)</span>
+              </a>
+            )}
           </div>
         )}
         {course.predicted && (
@@ -67,8 +86,9 @@ const description = `${code} ${name}: topics ranked by how often they come in KT
         <Confidence c={course} />
       </>
     ) : (
-      <header>
-        <p class="eyebrow">{code}{entry && entry.branches.length > 0 && <> · {entry.branches.join(', ')}</>}{entry && <> · {entry.semester}</>}</p>
+      <header class="top">
+        <p class="crumb"><span class="code">{code}</span>{entry && <span class="sem">Semester {entry.semester.replace('S', '')}</span>}</p>
+        {entry && entry.branches.length > 0 && <p class="sub">{entry.branches.join(', ')}</p>}
         <h1>{name}</h1>
         <p class="lede">We're not confident enough in this one yet.</p>
         <p class="sub">Forecasts only go live when they pass our automatic quality checks. Request it and the most-requested courses get run next.</p>
@@ -78,9 +98,21 @@ const description = `${code} ${name}: topics ranked by how often they come in KT
   </div>
 </Base>
 <style>
-  .badge { display: inline-block; margin: 8px 0 0; font: 700 0.78rem var(--mono); letter-spacing: 0.04em; text-transform: uppercase; color: var(--quick); background: var(--quick-bg); padding: 3px 10px; border-radius: 999px; }
-  .preview { margin: 8px 0 0; padding: 8px 12px; background: var(--must-bg); color: var(--must); border-radius: 8px; font-weight: 700; }
-  .downloads { display: flex; gap: 10px; flex-wrap: wrap; }
-  section { display: grid; gap: 10px; }
-  .mnotes { margin: 0; padding-left: 1.2rem; }
+  .top { display: grid; gap: 10px; justify-items: start; }
+  .crumb { margin: 0; display: flex; gap: 16px; align-items: baseline; font: 700 var(--fs-l)/1.2 var(--display); }
+  .crumb .sem { font: 400 var(--fs-m) var(--body); color: var(--muted); }
+  .top h1 { font-size: var(--fs-xl); max-width: 24ch; }
+  .badge { margin: 6px 0 0; font-weight: 700; padding: 0 6px; background: var(--hl); color: var(--on-hl); border-radius: 3px; font-size: var(--fs-s); }
+  .preview { margin: 8px 0 0; padding: 12px 16px; border-left: 6px solid var(--margin); background: var(--margin-bg); font-weight: 700; }
+  section { display: grid; gap: 14px; align-content: start; }
+  .mnotes { margin: 0; padding-left: 1.2rem; max-width: 66ch; }
+  .sheets { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 17rem)); gap: 20px; }
+  .sheet { display: grid; gap: 8px; align-content: start; padding: 18px 18px 18px 22px; background: var(--sheet); color: var(--sheet-fg); border: 1px solid var(--sheet-line); border-left: 2px solid var(--margin); border-radius: 3px; text-decoration: none; min-height: 15rem; }
+  .sheet .s-head { font-size: var(--fs-s); color: var(--sheet-muted); border-bottom: 1px solid var(--sheet-line); padding-bottom: 6px; }
+  .sheet .s-title { font: 700 2.25rem/1.1 var(--display); margin-top: 6px; }
+  .sheet .s-title .hl { color: var(--on-hl); }
+  .sheet .s-desc { font-size: var(--fs-s); color: var(--sheet-muted); }
+  .sheet .s-lines { height: 3.2rem; background: repeating-linear-gradient(to bottom, transparent 0 1.05rem, var(--sheet-line) 1.05rem calc(1.05rem + 1px)); }
+  .sheet .s-get { margin-top: auto; justify-self: start; background: var(--sheet-fg); color: var(--sheet); font-weight: 700; padding: 10px 14px; border-radius: 4px; }
+  .sheet:hover .s-get { text-decoration: underline; }
 </style>
