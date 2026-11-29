@@ -78,8 +78,8 @@ test('search finds a course by old code', async () => {
   const page = await browser.newPage();
   await page.goto(`${base}/`);
   await page.locator('#search').fill('cst306');
-  await page.locator('.search .results a').first().waitFor();
-  assert.match((await page.locator('.search .results a').first().getAttribute('href')) ?? '', /^\/PCCST502\/$/);
+  await page.locator('.search .results a.opt').first().waitFor();
+  assert.match((await page.locator('.search .results a.opt').first().getAttribute('href')) ?? '', /^\/PCCST502\/$/);
   await page.close();
 });
 
