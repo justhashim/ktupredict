@@ -16,8 +16,11 @@ const byBranch = CORE_BRANCHES.map((branch) => {
   return { branch, sems };
 });
 const ready = [...live.values()];
-// A real excerpt: the top of the live course with the most ranked topics.
-const sample = [...ready].sort((a, b) => b.topics.length - a.topics.length)[0] ?? null;
+// A real excerpt: the top of a live course whose top topics read as real topics, never keyword bags
+// ("Module 4: board, arduino, uno"). Prefer the course with the most ranked topics among those.
+const KEYWORD_BAG = /^Module \d+: \w+, \w+/;
+const readsWell = (c: (typeof ready)[number]) => c.topics.slice(0, 5).length === 5 && c.topics.slice(0, 5).every((t) => !KEYWORD_BAG.test(t.name));
+const sample = [...ready].filter(readsWell).sort((a, b) => b.topics.length - a.topics.length)[0] ?? null;
 const excerpt = sample ? sample.topics.slice(0, 5) : [];
 ---
 <Base title="KTUPredict: important topics and predicted papers for KTU exams" description="Study the topics that actually come. Exam forecasts for KTU courses, with the notes pages to read.">
