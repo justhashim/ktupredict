@@ -17,13 +17,15 @@ const rows = [
   ['4', 'Guided and unguided media', '#9a5a00', 0.78],
 ].map(([n, t, c, w]) => `<div class="r"><span class="n">${n}</span><div><div class="t">${t}</div><div class="b"><i style="width:${w * 100}%;background:${c}"></i></div></div></div>`).join('');
 
+const MARK = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#111a2e"/><rect x="7.5" y="8.5" width="17" height="3.6" rx="1.8" fill="#5b8cff"/><rect x="7.5" y="14.2" width="12.5" height="3.6" rx="1.8" fill="#ffffff"/><rect x="7.5" y="19.9" width="8" height="3.6" rx="1.8" fill="#ffffff" opacity="0.6"/></svg>`;
+
 const og = `<!doctype html><meta charset="utf-8"><style>${face}
 *{box-sizing:border-box}
 body{margin:0;width:1200px;height:630px;overflow:hidden;font-family:A;color:#111a2e;background:#f7f9fc;position:relative}
 body::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgb(36 86 214/.07) 1px,transparent 1px),linear-gradient(90deg,rgb(36 86 214/.07) 1px,transparent 1px);background-size:32px 32px}
 body::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 80% at 80% 45%,#eaf1ff,transparent 70%)}
 .in{position:relative;z-index:1;display:grid;grid-template-columns:1fr 430px;gap:56px;height:100%;padding:72px 80px;align-items:center}
-.logo{font-weight:800;font-stretch:85%;font-size:40px;letter-spacing:-.02em}.logo b{color:#2456d6;font-weight:800}
+.logo{display:flex;align-items:center;gap:16px;font-weight:800;font-stretch:88%;font-size:40px;letter-spacing:-.025em}.logo svg{width:52px;height:52px}.logo b{font-weight:500}
 h1{font-weight:750;font-stretch:82%;font-size:84px;line-height:1;letter-spacing:-.01em;margin:40px 0 0}
 p{font-size:28px;color:#5a6781;margin:26px 0 0}
 .card{background:#fff;border:1px solid #dfe5ef;border-radius:16px;padding:26px 28px;display:grid;gap:18px}
@@ -31,11 +33,9 @@ p{font-size:28px;color:#5a6781;margin:26px 0 0}
 .n{font-weight:650;font-size:24px;color:#5a6781}
 .t{font-weight:650;font-size:22px;line-height:1.25}
 .b{height:6px;width:200px;background:#eff3f9;border-radius:3px;margin-top:10px;overflow:hidden}.b i{display:block;height:100%;border-radius:3px}
-</style><div class="in"><div><div class="logo">KTU<b>Predict</b></div><h1>See what to study for your KTU exam</h1><p>Ranked topics, notes pages and predicted papers</p></div><div class="card">${rows}</div></div>`;
+</style><div class="in"><div><div class="logo">${MARK}<span>KTU<b>Predict</b></span></div><h1>See what to study for your KTU exam</h1><p>Ranked topics, notes pages and predicted papers</p></div><div class="card">${rows}</div></div>`;
 
-const icon = (px) => `<!doctype html><meta charset="utf-8"><style>${face}
-body{margin:0;width:${px}px;height:${px}px;display:grid;place-items:center;background:#2456d6;border-radius:${Math.round(px * 0.2)}px;color:#fff;font-family:A;font-weight:800;font-stretch:80%;font-size:${Math.round(px * 0.5)}px;letter-spacing:-.03em}
-</style>KP`;
+const icon = (px, square) => `<!doctype html><meta charset="utf-8"><style>body{margin:0;width:${px}px;height:${px}px;background:${square ? '#111a2e' : 'transparent'}}svg{display:block;width:100%;height:100%}</style>${square ? MARK.replace('rx="8"', 'rx="0"') : MARK}`;
 
 const b = await chromium.launch();
 try {
@@ -50,6 +50,7 @@ try {
     await p.close();
   };
   await render(og, 1200, 630, 'public/og.png');
-  await render(icon(32), 32, 32, 'public/favicon-32.png');
-  await render(icon(180), 180, 180, 'public/apple-touch-icon.png');
+  await render(icon(32, false), 32, 32, 'public/favicon-32.png');
+  await render(icon(180, true), 180, 180, 'public/apple-touch-icon.png');
+  fs.writeFileSync('public/favicon.svg', MARK);
 } finally { await b.close(); }

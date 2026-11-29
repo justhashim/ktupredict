@@ -1,9 +1,21 @@
 ---
-// The wordmark: "KTU" in ink, "Predict" in blue, set tight in Archivo.
+// The KTUPredict mark: a ranked list in three bars, longest first, the top one in blue (study this first).
+// The square takes the text colour, so it inverts cleanly in dark mode. The wordmark sits beside it in Archivo.
+interface Props { size?: number; wordmark?: boolean }
+const { size = 30, wordmark = true } = Astro.props;
 ---
-<span class="logo" aria-hidden="true"><span class="k">KTU</span><span class="p">Predict</span></span>
+<span class="logo" aria-hidden="true">
+  <svg class="mark" width={size} height={size} viewBox="0 0 32 32">
+    <rect width="32" height="32" rx="8" fill="currentColor" />
+    <rect x="7.5" y="8.5" width="17" height="3.6" rx="1.8" fill="var(--logo-accent)" />
+    <rect x="7.5" y="14.2" width="12.5" height="3.6" rx="1.8" fill="var(--logo-bars)" />
+    <rect x="7.5" y="19.9" width="8" height="3.6" rx="1.8" fill="var(--logo-bars)" opacity="0.6" />
+  </svg>
+  {wordmark && <span class="word">KTU<span class="p">Predict</span></span>}
+</span>
 <style>
-  .logo { display: inline-flex; align-items: baseline; line-height: 1; font: 800 1.45rem/1 var(--font); font-variation-settings: "wdth" 85; letter-spacing: -0.02em; }
-  .k { color: var(--fg); }
-  .p { color: var(--blue); }
+  .logo { display: inline-flex; align-items: center; gap: 10px; line-height: 1; color: var(--fg); --logo-accent: #5b8cff; --logo-bars: var(--bg); }
+  .mark { flex: none; display: block; }
+  .word { font: 800 1.35rem/1 var(--font); font-variation-settings: "wdth" 88; letter-spacing: -0.025em; color: var(--fg); }
+  .p { color: var(--fg); font-weight: 500; }
 </style>
