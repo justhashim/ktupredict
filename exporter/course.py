@@ -116,7 +116,8 @@ def _headline_dict(h: Headline | None) -> dict | None:
 
 
 def build_course(ci: CourseInput, catalogue_entry: dict | None,
-                 override: dict | None = None, archive: dict | None = None) -> tuple[dict, GateResult]:
+                 override: dict | None = None, archive: dict | None = None,
+                 notes_drive=None) -> tuple[dict, GateResult]:
     """`archive` ({"exam": ..., "actual": tagged real paper}) turns this into an archive course: `ci` is then the
     snapshot, the forecast gate does not apply, and the text checks still do (including on the real paper)."""
     res = ci.results
@@ -146,6 +147,7 @@ def build_course(ci: CourseInput, catalogue_entry: dict | None,
 
     ranks = {t["key"]: t["rank"] for t in res["topics"]}
     urls, files = notes_urls(ci.materials), notes_files(ci.materials)
+    no_pages = not any(ci.topics.get(t["key"], {}).get("notes") for t in res["topics"])  # no page data anywhere
     n_topics = len(res["topics"])
     n_papers = len(res.get("papers", []))  # same population as `asked`: the model paper counts
     arch = None
@@ -167,7 +169,8 @@ def build_course(ci: CourseInput, catalogue_entry: dict | None,
             "rank": t["rank"], "name": t["name"], "module": t["module"],
             "tier": tier_for(t["rank"], n_topics), "asked": t["asked"], "papers": n_papers,
             "notes": [{"module": l.module, "pages": l.pages, "url": l.url, "file": l.file}
-                      for l in notes_links(meta, urls, files)],
+                      for l in notes_links(meta, urls, files, notes_drive,
+                                   t["module"] if no_pages else None)],
             **({"past": past} if past else {}),
             **({"past_total": past_total} if past_total > len(past) else {}),
             **({"came": marks.get(t["key"], 0) > 0, "marks": marks.get(t["key"], 0)} if arch else {}),

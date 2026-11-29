@@ -59,14 +59,46 @@ class NotesLink:
     file: str | None
 
 
-def notes_links(topic_meta: dict, urls: dict[int, str], files: dict[int, str]) -> list[NotesLink]:
+def _src_for(ref_index: int, module: int, pages: str, notes_src: list, n_refs: int):
+    """The notes_src entry that goes with a ref: same position when the lists line up, else the same pages."""
+    srcs = [s for s in notes_src if isinstance(s, (list, tuple)) and len(s) == 3]
+    if len(srcs) == n_refs:
+        return srcs[ref_index]
+    first, _, last = pages.partition("-")
+    for s in srcs:
+        if str(s[1]) == first and str(s[2]) == (last or first):
+            return s
+    return None
+
+
+def notes_links(topic_meta: dict, urls: dict[int, str], files: dict[int, str], drive=None,
+                topic_module: int | None = None) -> list[NotesLink]:
+    """`drive` (notes_drive.DriveNotes) resolves file names to Drive URLs; the exact notes_src file wins, then the
+    module's first notes file. A topic with no page references still links its own module's notes file."""
+    refs = list(topic_meta.get("notes", []))
+    notes_src = topic_meta.get("notes_src") or []
     out = []
-    for ref in topic_meta.get("notes", []):
+    for i, ref in enumerate(refs):
         m = PAGE_REF.match(ref)
         if not m:
             continue
         module = int(m.group(1))
         pages = m.group(2) if m.group(3) is None else f"{m.group(2)}-{m.group(3)}"
-        url = urls.get(module)
-        out.append(NotesLink(module, pages, url, None if url else files.get(module)))
+        url = None
+        file = files.get(module)
+        if drive:
+            src = _src_for(i, module, pages, notes_src, len(refs))
+            if src is not None:
+                file = str(src[0])
+                url = drive.url_for_file(file)
+        if url is None:
+            url = urls.get(module)
+        if url is None and drive:
+            rec = files.get(module)
+            url = (drive.url_for_file(rec) if rec else None) or drive.url_for_module(module)
+        out.append(NotesLink(module, pages, url, None if url else file))
+    if not out and drive and topic_module is not None:
+        url = urls.get(topic_module) or drive.url_for_module(topic_module)
+        if url:
+            out.append(NotesLink(topic_module, "", url, None))
     return out
