@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { main, pageExists, readPage, textOf, DIST } from './helpers.ts';
 import { requestUrl } from '../src/lib/form.ts';
+import { SUPPORT } from '../src/site.config.ts';
 import { filterIndex } from '../src/scripts/search.ts';
 
 const catalogue = JSON.parse(fs.readFileSync('site-fixtures/catalogue.json', 'utf8'));
@@ -194,4 +195,23 @@ test('no built branch page shows "0 courses", and branch pages link only to sche
 
 test('breadcrumb separator is silent to screen readers', () => {
   assert.match(readPage('branch/cse/2024/s5'), /content:\s*"\/"\s*\/\s*""/);
+});
+
+test('every buymeachai.in link on every built page is the SUPPORT url, opens safely, and the header carries one', () => {
+  const walk = (d: string): string[] => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(path.join(d, e.name)) : e.name.endsWith('.html') ? [path.join(d, e.name)] : []);
+  let seen = 0;
+  for (const f of walk(DIST)) {
+    const h = fs.readFileSync(f, 'utf8');
+    for (const [tag] of h.matchAll(/<a\b[^>]*buymeachai\.in[^>]*>/g)) {
+      seen++;
+      assert.ok(tag.includes(`href="${SUPPORT.url}"`), `${f}: ${tag}`);
+      assert.ok(/rel="noopener noreferrer"/.test(tag), `${f}: rel`);
+      assert.ok(/target="_blank"/.test(tag), `${f}: target`);
+    }
+    assert.ok(!/buymeachai\.in/.test(h.replace(/<a\b[^>]*buymeachai\.in[^>]*>/g, '')), `${f}: buymeachai outside an anchor href`);
+  }
+  assert.ok(seen > 5);
+  const home = readPage('');
+  const header = home.slice(home.indexOf('<header'), home.indexOf('</header>'));
+  assert.ok(header.includes(SUPPORT.url));
 });
