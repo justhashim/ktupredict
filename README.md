@@ -1,16 +1,32 @@
-# <img src="public/apple-touch-icon.png" alt="" width="36" height="36"> KTUPredict
+<div align="center">
+
+<img src="public/apple-touch-icon.png" alt="" width="44">
+
+# KTUPredict
+
+[![tests](https://github.com/justhashim/ktupredict/actions/workflows/tests.yml/badge.svg)](https://github.com/justhashim/ktupredict/actions/workflows/tests.yml)
+[![Live site](https://img.shields.io/badge/live-ktupredict.vercel.app-111?style=flat-square)](https://ktupredict.vercel.app)
+![Node.js](https://img.shields.io/badge/Node.js-%3E%3D22.22-3c873a?style=flat-square)
+
+[Run locally](#run-locally) · [Publish a course](#publish-a-course) · [How forecasts work](#how-forecasts-work)
+
+<img src="public/og.png" alt="KTUPredict: see what to study for your KTU exam" width="720">
+
+</div>
 
 I built [KTUPredict](https://ktupredict.live) to answer a question before a KTU exam: what should I study first?
 
 Search for a course code or browse by branch and semester. If a forecast is ready, you'll see the topics I'd start with, the notes pages to read, and practice papers when available. If the course isn't ready yet, you can request it from its page.
 
-The papers are for practice. They aren't official or leaked KTU papers, and the forecast can't tell you what will come. KTUPredict isn't affiliated with APJ Abdul Kalam Technological University. The notes and past papers come from [ktunotes](https://ktunotes.in).
-
-[Run locally](#run-locally) · [Publish a course](#publish-a-course) · [How forecasts work](#how-forecasts-work)
+> [!NOTE]
+> The papers are for practice. They aren't official or leaked KTU papers, and the forecast can't tell you what will come. KTUPredict isn't affiliated with APJ Abdul Kalam Technological University. The notes and past papers come from [ktunotes](https://ktunotes.in).
 
 ## Run locally
 
-Use Node.js 22.22 or later and the pnpm version pinned in [`package.json`](package.json). The site already has [course JSON](courses/) checked in, so you can start it without the predictor or a Vercel project.
+The site already has [course JSON](courses/) checked in, so you can start it without the predictor or a Vercel project.
+
+> [!IMPORTANT]
+> Use Node.js 22.22 or later and the pnpm version pinned in [`package.json`](package.json).
 
 ```sh
 pnpm install --frozen-lockfile
@@ -38,9 +54,13 @@ The site tests build [fixture pages](site-fixtures/) before running. The exporte
    python3 -m exporter export --study "$HOME/Documents/Study Materials"
    ```
 
-   Look for `LIVE`, `LIVE*` (released below the usual bar), or `SKIP` with a reason. To see why a skipped course didn't pass, add `--preview` to the export command and start Astro with `COURSES_DIR=courses-preview pnpm run dev`.
+   Look for `LIVE`, `LIVE*` (released below the usual bar), or `SKIP` with a reason.
+
+   > [!TIP]
+   > To see why a skipped course didn't pass, add `--preview` to the export command and start Astro with `COURSES_DIR=courses-preview pnpm run dev`.
+
 3. Run `pnpm run pdf` to regenerate the practice papers in `public/pdf/`. Install Playwright's Chromium first if you haven't already. The script removes PDFs no longer listed in the course data.
-4. Run both test suites, then open a pull request with the course JSON, PDFs, and any catalogue changes. Vercel builds previews from Git and deploys `main` after the PR is merged.
+4. Run both test suites, then open a pull request with the course JSON, PDFs, and any catalogue changes. GitHub Actions runs the suites on the PR, Vercel builds a preview, and `main` deploys after the merge.
 
 Check the Google Form responses to see which courses people are asking for. The form is configured in [`src/site.config.ts`](src/site.config.ts).
 
@@ -88,4 +108,5 @@ Set 1 regroups questions from the model paper. Set 2 comes from `practice.json`,
 | [`exporter/`](exporter/) | Python checks and export from predictor files to course JSON. |
 | [`courses/`](courses/) and [`data/`](data/) | Published course data and the course catalogue. |
 | [`scripts/pdf.mjs`](scripts/pdf.mjs) | Practice PDF generation. |
+| [`api/measure.js`](api/measure.js) and [`private/`](private/) | Audience analytics: one counter function and a local-only report (`pnpm run analytics`). |
 | [`tests/`](tests/) and [`tests-site/`](tests-site/) | Exporter and site tests. |
