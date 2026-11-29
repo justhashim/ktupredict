@@ -23,7 +23,7 @@ const pct = (x: number) => `${Math.round(x)}%`;
   .main { font: 600 var(--fs-xl)/1.2 var(--display); letter-spacing: -0.01em; max-width: 22ch; }
   @media (min-width: 40rem) { .main { max-width: 30ch; } }
   .main strong { font-weight: 700; }
-  .main .key { font-size: 1.35em; background: linear-gradient(transparent 55%, var(--hl) 55% 94%, transparent 94%); color: var(--on-hl); padding: 0 0.08em; white-space: nowrap; }
+  .main .key { font-size: 1.35em; background: var(--hl); color: var(--on-hl); border-radius: 3px; padding: 0 0.08em; white-space: nowrap; }
   .rnd { display: inline-block; font: 400 var(--fs-m)/1.4 var(--body); color: var(--muted); letter-spacing: 0; }
   .holdout { font-size: var(--fs-m); color: var(--fg); }
   /* the two warnings: margin red, loud, never collapsed */

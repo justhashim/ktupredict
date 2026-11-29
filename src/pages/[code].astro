@@ -61,6 +61,14 @@ const description = course
             )}
           </div>
         )}
+        <section id="plan" aria-labelledby="plan-h">
+          <h2 id="plan-h">What to do tonight</h2>
+          <p>Pick one Part B question in each module and get solid on it: that covers {course.pattern.modules * course.pattern.part_b_marks} marks. Then learn the Part A definitions and comparisons, which are short and worth {course.pattern.part_a_marks} marks each. Use the notes pages next to each question.</p>
+          {course.module_notes.length > 0 && (
+            <ul class="mnotes">{course.module_notes.map((m) => <li><strong>Module {m.module}:</strong> {m.text}</li>)}</ul>
+          )}
+        </section>
+        <TopicList topics={course.topics} code={course.code} modules={course.pattern.modules} />
         {course.predicted && (
           <section id="predicted" aria-labelledby="pred-h">
             <h2 id="pred-h">Predicted paper (Set 1)</h2>
@@ -75,21 +83,13 @@ const description = course
             <PaperView set={course.backup} partAMarks={course.pattern.part_a_marks} partBMarks={course.pattern.part_b_marks} />
           </section>
         )}
-        <section id="plan" aria-labelledby="plan-h">
-          <h2 id="plan-h">What to do tonight</h2>
-          <p>Pick one Part B question in each module and get solid on it: that covers {course.pattern.modules * course.pattern.part_b_marks} marks. Then learn the Part A definitions and comparisons, which are short and worth {course.pattern.part_a_marks} marks each. Use the notes pages next to each question.</p>
-          {course.module_notes.length > 0 && (
-            <ul class="mnotes">{course.module_notes.map((m) => <li><strong>Module {m.module}:</strong> {m.text}</li>)}</ul>
-          )}
-        </section>
-        <TopicList topics={course.topics} code={course.code} modules={course.pattern.modules} />
         <Confidence c={course} />
       </>
     ) : (
       <header class="top">
         <p class="crumb"><span class="code">{code}</span>{entry && <span class="sem">Semester {entry.semester.replace('S', '')}</span>}</p>
-        {entry && entry.branches.length > 0 && <p class="sub">{entry.branches.join(', ')}</p>}
         <h1>{name}</h1>
+        {entry && entry.branches.length > 0 && <p class="sub">{entry.branches.join(', ')}</p>}
         <p class="lede">We're not confident enough in this one yet.</p>
         <p class="sub">Forecasts only go live when they pass our automatic quality checks. Request it and the most-requested courses get run next.</p>
         <p><RequestButton code={code} name={name} branches={entry?.branches ?? []} /></p>
@@ -107,6 +107,7 @@ const description = course
   section { display: grid; gap: 14px; align-content: start; }
   .mnotes { margin: 0; padding-left: 1.2rem; max-width: 66ch; }
   .sheets { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 17rem)); gap: 20px; }
+  @media (max-width: 30rem) { .sheets { grid-template-columns: 1fr; } }
   .sheet { display: grid; gap: 8px; align-content: start; padding: 18px 18px 18px 22px; background: var(--sheet); color: var(--sheet-fg); border: 1px solid var(--sheet-line); border-left: 2px solid var(--margin); border-radius: 3px; text-decoration: none; min-height: 15rem; }
   .sheet .s-head { font-size: var(--fs-s); color: var(--sheet-muted); border-bottom: 1px solid var(--sheet-line); padding-bottom: 6px; }
   .sheet .s-title { font: 700 2.25rem/1.1 var(--display); margin-top: 6px; }
