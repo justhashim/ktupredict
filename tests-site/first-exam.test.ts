@@ -36,10 +36,11 @@ test('the badge reads at a glance and opens a short explanation', () => {
 
 test('Set 1 and Set 2 captions are short and do not claim past questions', () => {
   const s1 = textOf(section('predicted', 'backup'));
-  assert.ok(s1.includes("The official model paper's questions, in exam layout."));
+  const left = c.first_exam.model_left_out;
+  assert.ok(s1.includes(`Model paper questions, regrouped${left > 0 ? `; ${left} left out` : ''}. Not an official KTU paper.`), s1.slice(0, 300));
   assert.doesNotMatch(s1, /most repeated|Asked /);
   const s2 = textOf(section('backup', 'confidence'));
-  assert.ok(s2.includes('More practice questions, not past papers.'));
+  assert.ok(s2.includes('More practice questions, not past papers. Not an official KTU paper.'));
   assert.doesNotMatch(s2, /most repeated|often-asked/);
 });
 
@@ -52,7 +53,7 @@ test('nothing on a first-exam page is called a prediction (title, meta, headings
   assert.ok(metas[1].includes('practice papers'));
   for (const m of metas) assert.doesNotMatch(m, /predicted/i, m);
   const heads = [...html.matchAll(/<h[1-3][^>]*>([\s\S]*?)<\/h[1-3]>/g)].map((m) => textOf(m[1]));
-  assert.ok(heads.includes('Practice paper (Set 1): official model paper'), heads.join('|'));
+  assert.ok(heads.includes('Practice paper (Set 1)'), heads.join('|'));
   assert.ok(heads.includes('Practice paper (Set 2)'));
   for (const h of heads) assert.doesNotMatch(h, /predicted/i, h);
   assert.doesNotMatch(t, /predicted/i);

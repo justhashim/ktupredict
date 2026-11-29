@@ -37,7 +37,6 @@ test('every live course has its PDFs on disk, labelled, with the footer', () => 
       const file = path.join('public', rel);
       assert.ok(fs.existsSync(file), `${file} missing: run npm run pdf`);
       const t = pdfText(file);
-      const sources = (set === 'set2' && c.backup ? [...new Set([...c.backup.A, ...c.backup.B.flatMap((b: any) => b.options.flat())].map((q: any) => q.source))] : []);
       const which = c.first_exam
         ? (set === 'set1' ? 'Set 1: official model paper questions' : 'Set 2')
         : set === 'set1' ? 'Set 1: built from the most repeated past questions' : 'Set 2: built from the next most repeated past questions';

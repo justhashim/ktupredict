@@ -90,18 +90,6 @@ export function getCatalogue(): CatalogueEntry[] {
   return fs.existsSync(file) ? (JSON.parse(fs.readFileSync(file, 'utf8')) as CatalogueEntry[]) : [];
 }
 
-/** Distinct `source` strings of a first-exam practice paper's questions, in order of first use. */
-export function practiceSources(set: PaperSet): string[] {
-  const qs = [...set.A, ...set.B.flatMap((b) => b.options.flat())];
-  return [...new Set(qs.map((q) => q.source).filter((s): s is string => typeof s === 'string' && s.length > 0))];
-}
-
-/** Label of a first-exam Set 2, built from the sources its questions actually carry. */
-export function practiceLabel(set: PaperSet): string {
-  const src = practiceSources(set);
-  return `practice questions, not past papers. Sources: ${src.length ? src.join('; ') : 'none recorded'}.`;
-}
-
 /** Whole-number percent of a 0 to 1 share. */
 export const pctOf = (x: number): string => `${Math.round(x * 100)}%`;
 
