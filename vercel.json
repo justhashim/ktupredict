@@ -1,9 +1,0 @@
-{
-  "functions": {
-    "api/measure.js": { "includeFiles": "courses/*.json" }
-  },
-  "headers": [
-    { "source": "/pdf/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] },
-    { "source": "/print/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] }
-  ]
-}

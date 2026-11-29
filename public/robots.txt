@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ktupredict.live/sitemap-index.xml
+Sitemap: https://www.ktupredict.live/sitemap-index.xml

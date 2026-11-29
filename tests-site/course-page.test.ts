@@ -16,7 +16,7 @@ const section = (h: string, id: string, next: string): string => {
 
 test('title and headline', () => {
   assert.match(html, /<title>PCCST502 Design and Analysis of Algorithms: important topics and predicted paper \| KTUPredict<\/title>/);
-  assert.match(html, /<link rel="canonical" href="https:\/\/ktupredict\.live\/PCCST502\/"/);
+  assert.match(html, /<link rel="canonical" href="https:\/\/www\.ktupredict\.live\/PCCST502\/"/);
   const h = daa.headline;
   assert.ok(text.includes(`Study the top ${h.n} topics about ${h.score}/60 on past papers Random picks: ${h.random}/60`), text.slice(0, 600));
   assert.ok(!/on the model paper|on the last paper/.test(text));
@@ -121,7 +121,7 @@ test('the only wa.me link is the rail share link: https, root path, one encoded 
     assert.equal(links.length, 1);
     const u = new URL(links[0]);
     assert.deepEqual([u.protocol, u.hostname, u.pathname, [...u.searchParams.keys()]], ['https:', 'wa.me', '/', ['text']]);
-    assert.ok(u.searchParams.get('text')!.endsWith(`exam forecast: https://ktupredict.live/${code}/`), u.search);
+    assert.ok(u.searchParams.get('text')!.endsWith(`exam forecast: https://www.ktupredict.live/${code}/`), u.search);
   }
   assert.match(textOf(main(html)), /Share with your class/);
 });

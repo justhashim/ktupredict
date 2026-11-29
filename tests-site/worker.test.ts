@@ -1,0 +1,67 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import worker from '../worker/index.js';
+
+const origin = 'https://www.ktupredict.live';
+const event = { page: 'PCCST503', device: 'narrow', event: 'paint_ms', value: 250 };
+const env = {
+  AUDIENCE_ORIGIN: origin,
+  ASSETS: {
+    fetch: async (request: Request) => {
+      assert.equal(request.method, 'HEAD');
+      return new Response(null, { status: new URL(request.url).pathname === '/PCCST503/' ? 200 : 404 });
+    },
+  },
+};
+
+function post(body = JSON.stringify(event), requestOrigin = origin, contentType = 'application/json') {
+  return {
+    method: 'POST',
+    headers: { Origin: requestOrigin, 'Content-Type': contentType },
+    body,
+  };
+}
+
+test('measurement rejects invalid requests and never allows indexing or caching', async () => {
+  const endpoint = `${origin}/api/measure`;
+  const get = await worker.fetch(new Request(endpoint), env);
+  assert.equal(get.status, 405);
+  assert.equal(get.headers.get('Allow'), 'POST');
+  assert.equal(get.headers.get('Cache-Control'), 'no-store');
+  assert.equal(get.headers.get('X-Robots-Tag'), 'noindex');
+
+  for (const [init, status] of [
+    [post(undefined, 'null'), 403],
+    [post(undefined, origin, 'text/plain'), 415],
+    [post('{'), 400],
+    [post(JSON.stringify({ ...event, page: 'NONEXISTENT' })), 400],
+    [post(JSON.stringify({ ...event, value: -1 })), 400],
+    [post(), 503],
+  ] as const) {
+    assert.equal((await worker.fetch(new Request(endpoint, init), env)).status, status);
+  }
+  const preview = new Request('https://preview.example.workers.dev/api/measure', post());
+  assert.equal((await worker.fetch(preview, env)).status, 403);
+});
+
+test('measurement preserves the Upstash daily hash, timing samples and expiration', async (t) => {
+  const fetch = t.mock.method(globalThis, 'fetch', async () => Response.json({ result: 1 }));
+  const result = await worker.fetch(new Request(`${origin}/api/measure/`, post()), {
+    ...env,
+    UPSTASH_REDIS_REST_URL: 'https://redis.example',
+    UPSTASH_REDIS_REST_TOKEN: 'test-token',
+  });
+  assert.equal(result.status, 204);
+  assert.equal(fetch.mock.callCount(), 1);
+  const [url, init] = fetch.mock.calls[0].arguments;
+  assert.equal(new URL(String(url)).origin, 'https://redis.example');
+  const [command, script, keyCount, key, field, value, marker] = JSON.parse(init?.body as string);
+  assert.equal(command.toLowerCase(), 'eval');
+  assert.match(script, /HINCRBY.*':samples'/);
+  assert.match(script, /EXPIRE.*2678400/);
+  assert.equal(keyCount, 1);
+  assert.match(key, /^ktu:audience:\d{4}-\d\d-\d\d$/);
+  assert.equal(field, 'PCCST503:narrow:paint_ms');
+  assert.equal(value, 250);
+  assert.equal(marker, 'sample');
+});

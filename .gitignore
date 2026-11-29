@@ -5,6 +5,8 @@ dist-test/
 courses-preview/
 __pycache__/
 .vercel/
+.wrangler/
+.dev.vars*
 .env.analytics
 .env.development.local
 .env.local

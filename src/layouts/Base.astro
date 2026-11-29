@@ -1,5 +1,4 @@
 ---
-import Analytics from '@vercel/analytics/astro';
 import '@fontsource-variable/geist/wght.css';
 import bodyFont from '@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url';
 import '../styles/tokens.css';
@@ -7,6 +6,7 @@ import '../styles/leaderboard.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import SearchPalette from '../components/SearchPalette.astro';
+import { SITE } from '../site.config.ts';
 
 interface Props { title: string; description: string; noindex?: boolean }
 const { title: rawTitle, description: rawDescription, noindex = false } = Astro.props;
@@ -15,6 +15,7 @@ const title = rawTitle.replace(/[<>]/g, '');
 const description = rawDescription.replace(/[<>]/g, '');
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL('/og.png', Astro.site).href;
+const analyticsToken = import.meta.env.PUBLIC_CLOUDFLARE_ANALYTICS_TOKEN;
 ---
 <!doctype html>
 <html lang="en">
@@ -46,18 +47,6 @@ const ogImage = new URL('/og.png', Astro.site).href;
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    {process.env.VERCEL === '1' && <>
-      <script is:inline>
-        function webAnalyticsBeforeSend(event) {
-          if (navigator.globalPrivacyControl || navigator.doNotTrack === '1') return null;
-          const url = new URL(event.url, location.origin);
-          url.search = '';
-          url.hash = '';
-          return { ...event, url: url.href };
-        }
-      </script>
-      <Analytics />
-    </>}
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -65,6 +54,15 @@ const ogImage = new URL('/og.png', Astro.site).href;
     <main id="main"><slot /></main>
     <Footer />
     <SearchPalette />
+    {analyticsToken && <script define:vars={{ analyticsToken, siteOrigin: SITE.url }}>
+      if (location.origin === siteOrigin && !navigator.globalPrivacyControl && navigator.doNotTrack !== '1') {
+        const beacon = document.createElement('script');
+        beacon.type = 'module';
+        beacon.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+        beacon.setAttribute('data-cf-beacon', JSON.stringify({ token: analyticsToken, spa: false }));
+        document.body.append(beacon);
+      }
+    </script>}
     <script>
       if (import.meta.env.PUBLIC_AUDIENCE_METRICS === '1') {
         import('../scripts/audience').then(({ measure }) => measure());
