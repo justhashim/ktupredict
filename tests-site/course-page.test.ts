@@ -223,3 +223,9 @@ test('confidence section on an overridden course says it missed the bar', () => 
   assert.ok(conf('PCCST503').includes(line));
   assert.ok(!conf('PCCST502').includes(line));
 });
+
+test('a course with no core branch gets no data-b (neutral), one with a core branch gets its own', () => {
+  const header = (route: string) => readPage(route).match(/<header class="top"[^>]*>/)![0];
+  assert.doesNotMatch(header('PCEOT501'), /data-b=/);
+  assert.match(header('PCCST502'), /data-b="cse"/);
+});
