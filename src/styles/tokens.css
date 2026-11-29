@@ -166,7 +166,12 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 .search-trigger kbd { font: 600 var(--fs-xs)/1 var(--font); padding: 4px 6px; border: 1px solid var(--line); border-radius: 4px; color: var(--muted); background: var(--surface); }
 @media (max-width: 599px) { .search-trigger kbd { display: none; } .search-trigger { padding-right: var(--s3); } }
 .search-trigger .short { display: none; }
-@media (max-width: 479px) { .search-trigger .long { display: none; } .search-trigger .short { display: inline; } }
+@media (max-width: 479px) {
+  .search-trigger .long, .search-trigger .short { display: none; }
+  .search-trigger { padding: 0 12px; }
+  .site-header .in { flex-wrap: nowrap; gap: var(--s3); }
+  .site-header nav { gap: var(--s3); }
+}
 
 .site-footer { border-top: 1px solid var(--line); color: var(--muted); font-size: var(--fs-xs); }
 .site-footer .in { max-width: calc(1160px + 2 * var(--gutter)); margin: 0 auto; padding: var(--s5) var(--gutter) var(--s7); display: grid; gap: var(--s2); }
