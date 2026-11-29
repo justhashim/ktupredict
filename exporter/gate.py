@@ -24,6 +24,7 @@ class GateResult:
     passed: bool
     reasons: list[str] = field(default_factory=list)
     released_under_bar: dict | None = None  # set when an owner override waived rule 2 and the course now passes
+    archive: bool = False  # an archive course: shown as a past result, the forecast gate does not apply
 
 
 WAIVABLE = ("rule2_backtest",)  # the only check an owner override may waive
