@@ -1,0 +1,1240 @@
+{
+ "generated": "2026-11-29",
+ "subject": {
+  "code": "PBCST504",
+  "name": "Microcontrollers"
+ },
+ "target": {
+  "label": "Dec 2026",
+  "type": "regular",
+  "course": "PBCST504"
+ },
+ "papers": [
+  {
+   "id": "MODEL_PBCST504",
+   "label": "Model paper",
+   "type": "regular",
+   "course": "PBCST504"
+  }
+ ],
+ "n_questions": 24,
+ "n_families": 24,
+ "rank_method": "marks",
+ "score_kind": "score",
+ "rank_k": null,
+ "history_weight": 0.0,
+ "alpha_history": 0.0,
+ "behaviour": {
+  "per_paper": []
+ },
+ "backtest": {},
+ "holdout": [],
+ "topics": [
+  {
+   "rank": 1,
+   "key": "ARM_CORTEX_M_ARCHITECTURE_OPERATING_MODE",
+   "name": "ARM Cortex-M Architecture: Operating Modes, Privilege Levels & Stack Pointers",
+   "module": 1,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 1,
+   "p": 1.0,
+   "p_history": 0.0,
+   "p_notes": 0.5017747503106733,
+   "marks": 16.0,
+   "covers": [
+    "RAM",
+    "Overview of the ARM Cortex-M Series",
+    "ARM processor Datapath Architecture",
+    "Register Bank",
+    "Processor Core (CPU)",
+    "TrustZone Security Extension",
+    "Nested Vector Interrupt Controller (NVIC)",
+    "Memory System",
+    "Memory Protection Unit (MPU)",
+    "AMBA Bus Architecture",
+    "SysTick Timer",
+    "Debug and Trace Unit"
+   ]
+  },
+  {
+   "rank": 2,
+   "key": "ARM_TRUSTZONE_TECHNOLOGY_FAULT_DEBUGGING",
+   "name": "ARM TrustZone Technology & Fault Debugging on STM32U575",
+   "module": 4,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 1,
+   "p": 0.7505533912595059,
+   "p_history": 0.0,
+   "p_notes": 0.93,
+   "marks": 12.0,
+   "covers": [
+    "Introduction to ARM TrustZone",
+    "Secure and Non-secure states",
+    "Secure boot and TrustZone"
+   ]
+  },
+  {
+   "rank": 3,
+   "key": "USART_PROTOCOL_ARCHITECTURE_FRAME_FORMAT",
+   "name": "USART Protocol Architecture, Frame Format & Serial Port Interfacing",
+   "module": 3,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 1,
+   "p": 0.6256160816468413,
+   "p_history": 0.0,
+   "p_notes": 0.93,
+   "marks": 10.0,
+   "covers": [
+    "Serial port terminal Application",
+    "USART frame format (start, data, parity, stop), 8N1",
+    "Baud rate and transmission time",
+    "HAL UART receive in interrupt mode, echo"
+   ]
+  },
+  {
+   "rank": 4,
+   "key": "GPIO_LED_SEVEN_SEGMENT_RELAY",
+   "name": "GPIO with HAL: LED Blinking, Seven-Segment Display & Relay Interfacing",
+   "module": 2,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 1,
+   "p": 0.6254922237882233,
+   "p_history": 0.0,
+   "p_notes": 0.8060799926358908,
+   "marks": 10.0,
+   "covers": [
+    "Writing and Debugging Your First Program (LED Interfacing)",
+    "Interfacing Seven-Segment Display (segment codes)",
+    "Relay Interfacing"
+   ]
+  },
+  {
+   "rank": 5,
+   "key": "IOT_ARCHITECTURE_PROTOCOLS_MQTT_VS_COAP_",
+   "name": "IoT Architecture, Protocols (MQTT vs CoAP) & Embedded Security",
+   "module": 4,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 1,
+   "p": 0.6256160816468413,
+   "p_history": 0.0,
+   "p_notes": 0.93,
+   "marks": 10.0,
+   "covers": [
+    "Learning Objectives",
+    "IoT Characteristics",
+    "IoT Architecture",
+    "IoT Protocols: Why Protocols Matter",
+    "MQTT — Message Queuing Telemetry Transport",
+    "MQTT",
+    "Publisher",
+    "Broker",
+    "Subscriber",
+    "Topic",
+    "Advantages and limitations of MQTT",
+    "MQTT QoS Levels"
+   ]
+  },
+  {
+   "rank": 6,
+   "key": "ARMV8_M_ARCHITECTURE_CORTEX_M23_VS_CORTE",
+   "name": "Armv8-M Architecture (Cortex-M23 vs Cortex-M33) & Comparison with Previous Generations",
+   "module": 1,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 1,
+   "p": 0.3757414624215121,
+   "p_history": 0.0,
+   "p_notes": 0.93,
+   "marks": 6.0,
+   "covers": [
+    "Evolution of Cortex-M series",
+    "Block Diagram of Cortex-M23",
+    "TrustZone for ARMv8-M",
+    "Nested Vectored Interrupt Controller (NVIC)",
+    "HISTORY",
+    "ARM Cortex-M Family Comparison Table",
+    "Characteristics of the Cortex-M23 and Cortex-M33 processors",
+    "Applications of the Cortex-M23 and Cortex-M33",
+    "Advantages of the Cortex-M23 and Cortex-M33 processors"
+   ]
+  },
+  {
+   "rank": 7,
+   "key": "SPI_PROTOCOL_FOUR_WIRE_BUS_CLOCK_POLARIT",
+   "name": "SPI Protocol: Four-Wire Bus, Clock Polarity/Phase & EEPROM Interfacing",
+   "module": 3,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 1,
+   "p": 0.3757414624215121,
+   "p_history": 0.0,
+   "p_notes": 0.93,
+   "marks": 6.0,
+   "covers": [
+    "High-speed communication",
+    "Introduction",
+    "SPI Interface",
+    "EEPROM Organization",
+    "SPI EEPROM Write Operation",
+    "SPI EEPROM Read Operation",
+    "Status Register",
+    "SPI Communication Format",
+    "STM32 Software Algorithm",
+    "STM32 HAL Program Structure",
+    "Advantages of SPI EEPROM",
+    "Applications"
+   ]
+  },
+  {
+   "rank": 8,
+   "key": "LCD_MATRIX_KEYPAD",
+   "name": "16x2 LCD (4-bit mode) & Matrix Keypad Interfacing",
+   "module": 2,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 1,
+   "p": 0.37561760456289406,
+   "p_history": 0.0,
+   "p_notes": 0.8060799926358908,
+   "marks": 6.0,
+   "covers": [
+    "Interfacing LCD Display (4-bit mode, init sequence, command/data)",
+    "Matrix Keypad scanning"
+   ]
+  },
+  {
+   "rank": 9,
+   "key": "FREERTOS_ON_STM32_TASK_CREATION_PRIORITY",
+   "name": "FreeRTOS on STM32: Task Creation, Priority Scheduling, Queues & Semaphores",
+   "module": 4,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 1,
+   "p": 0.6256160816468413,
+   "p_history": 0.0,
+   "p_notes": 0.93,
+   "marks": 10.0
+  },
+  {
+   "rank": 10,
+   "key": "STM32_TIMERS_COUNTERS_RTC",
+   "name": "STM32 Timers, Counters, PWM & Real-Time Clock (RTC)",
+   "module": 2,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 1,
+   "p": 0.37559789704931623,
+   "p_history": 0.0,
+   "p_notes": 0.7863625903254015,
+   "marks": 6.0,
+   "covers": [
+    "Basic Timer Configuration (prescaler, ARR)",
+    "Timers as Counters",
+    "Timer-Based Real-Time Clock (RTC), alarms",
+    "PWM"
+   ]
+  },
+  {
+   "rank": 11,
+   "key": "CAN_BUS_STM32",
+   "name": "CAN Bus: Frame Format, Arbitration & CAN between STM32U575 Boards",
+   "module": 3,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 1,
+   "p": 0.37557818953573846,
+   "p_history": 0.0,
+   "p_notes": 0.7666451880149122,
+   "marks": 6.0,
+   "covers": [
+    "CAN frame format, differential bus, arbitration",
+    "Configuring and Implementing CAN Communication between Multiple STM32U575 Microcontrollers"
+   ]
+  },
+  {
+   "rank": 12,
+   "key": "EMBEDDED_C_REGISTER_MANIPULATION_VOLATIL",
+   "name": "Embedded C Register Manipulation & Volatile Qualifier",
+   "module": 1,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 1,
+   "p": 0.37540410649913475,
+   "p_history": 0.0,
+   "p_notes": 0.5924748009389239,
+   "marks": 6.0,
+   "covers": [
+    "Introduction to Embedded C",
+    "Barrel Shifter",
+    "Multiply Register",
+    "ALU (Arithmetic Logic Unit)",
+    "ALU Bus",
+    "Address Register",
+    "Incrementer",
+    "PC (Program Counter)",
+    "Address Bus A[31:0]",
+    "Data In Register",
+    "Data Out Register",
+    "Data Bus D[31:0]"
+   ]
+  },
+  {
+   "rank": 13,
+   "key": "STM32_ADC_SENSORS",
+   "name": "ADC on STM32: Potentiometer, Temperature Sensor, LDR & Microphone",
+   "module": 2,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 1,
+   "p": 0.37559789704931623,
+   "p_history": 0.0,
+   "p_notes": 0.7863625903254015,
+   "marks": 6.0,
+   "covers": [
+    "Analog to Digital Conversion",
+    "Potentiometer, temperature sensor (LM35), LDR, Microphone",
+    "Polling mode ADC reads with HAL"
+   ]
+  },
+  {
+   "rank": 14,
+   "key": "USB_HID_KEYBOARD_MOUSE",
+   "name": "USB HID Device: Enumeration, HID Reports & Keyboard/Mouse Emulation",
+   "module": 3,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 1,
+   "p": 0.37557818953573846,
+   "p_history": 0.0,
+   "p_notes": 0.7666451880149122,
+   "marks": 6.0,
+   "covers": [
+    "USB enumeration",
+    "HID report descriptor and reports",
+    "Creating a USB HID Device for Keyboard / Mouse Emulation"
+   ]
+  },
+  {
+   "rank": 15,
+   "key": "EMBEDDED_SYSTEMS_CLASSIFICATION_MICROCON",
+   "name": "Embedded Systems Classification & Microcontrollers vs Microprocessors",
+   "module": 1,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 1,
+   "p": 0.25080415280884744,
+   "p_history": 0.0,
+   "p_notes": 0.93,
+   "marks": 4.0,
+   "covers": [
+    "MICROCONTROLLERS (PBCST504)",
+    "What is an Embedded System?",
+    "Applications of Embedded Systems",
+    "Microcontroller vs. Microprocessor",
+    "Classification of Processors",
+    "Microcontrollers and processors",
+    "QUESTION BANK"
+   ]
+  },
+  {
+   "rank": 16,
+   "key": "WIRELESS_COMMUNICATION_MODULES_GSM_BLUET",
+   "name": "Wireless Communication Modules: GSM, Bluetooth & LoRa",
+   "module": 4,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 0,
+   "p": 0.0009295335835182248,
+   "p_history": 0.0,
+   "p_notes": 0.93,
+   "marks": 0.0,
+   "covers": [
+    "IoT, Wireless Communication, and RTOS",
+    "Introduction to IoT",
+    "IoT Architecture: Example",
+    "GSM Communication with STM32",
+    "GSM: Making a Voice Call",
+    "Hang up using the appropriate command.                                        Mobile Phone",
+    "GSM: Sending an SMS",
+    "GSM: Internet / Packet Data",
+    "Bluetooth Communication Basics",
+    "Bluetooth Data Flow with STM32",
+    "Smartphone",
+    "LoRa Communication"
+   ]
+  },
+  {
+   "rank": 17,
+   "key": "STM32_INTERRUPT_HANDLING",
+   "name": "Interrupt Handling on STM32: Polling vs Interrupts, NVIC, EXTI & ISRs",
+   "module": 2,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 1,
+   "p": 0.25066058743665165,
+   "p_history": 0.0,
+   "p_notes": 0.7863625903254015,
+   "marks": 4.0,
+   "covers": [
+    "Interrupt Handling",
+    "Polling vs interrupt-driven I/O",
+    "External interrupt (EXTI) configuration in HAL",
+    "Interrupt types, vector table, maskable vs non-maskable"
+   ]
+  },
+  {
+   "rank": 18,
+   "key": "I2C_BUS_PROTOCOL_ADDRESSING_PULL_UP_RESI",
+   "name": "I2C Bus Protocol: Addressing, Pull-Up Resistors & Sensor Interfacing",
+   "module": 3,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 1,
+   "p": 0.2503288442914256,
+   "p_history": 0.0,
+   "p_notes": 0.4544529847654992,
+   "marks": 4.0,
+   "covers": [
+    "START",
+    "High-Speed Mode 3.4 Mbit/s",
+    "Disadvantages",
+    "Applications of I²C",
+    "SS / CS",
+    "Components Required",
+    "I²C Bus",
+    "Working Principle",
+    "Displaying the Temperature on LCD",
+    "C",
+    "Software Flowchart",
+    "I²C – Inter-Integrated Circuit"
+   ]
+  },
+  {
+   "rank": 19,
+   "key": "EMBEDDED_C_PROGRAMMING_BASICS",
+   "name": "Embedded C: Program Structure, Development Cycle & Data Types",
+   "module": 1,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 0,
+   "p": 0.000563071816508129,
+   "p_history": 0.0,
+   "p_notes": 0.5633543517282643,
+   "marks": 0.0,
+   "covers": [
+    "Introduction to Embedded C",
+    "Embedded C vs C",
+    "Embedded C development cycle"
+   ]
+  },
+  {
+   "rank": 20,
+   "key": "IOT_HOME_AUTOMATION_DESIGN",
+   "name": "Designing an IoT-Based Home Automation System",
+   "module": 4,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 0,
+   "p": 0.000563071816508129,
+   "p_history": 0.0,
+   "p_notes": 0.5633543517282643,
+   "marks": 0.0,
+   "covers": [
+    "Designing an IoT-Based Home Automation System",
+    "Project topics: home/office security, voice response"
+   ]
+  },
+  {
+   "rank": 21,
+   "key": "STM32_FAMILY_STM32U575_ARCHITECTURE_POWE",
+   "name": "STM32 Family & STM32U575 Architecture, Power Management & HAL",
+   "module": 2,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 0,
+   "p": 0.0009295335835182248,
+   "p_history": 0.0,
+   "p_notes": 0.93,
+   "marks": 0.0,
+   "covers": [
+    "What is STM32?",
+    "Why STM32 is Popular?",
+    "Features of STM32 Microcontrollers",
+    "STM32 Architecture Overview",
+    "ADC and DAC",
+    "STM32 Development Environment",
+    "Applications of STM32 Microcontrollers",
+    "Advantages of STM32 Family",
+    "Applications of STM32U575",
+    "STM32CubeU5 Firmware Package",
+    "HAL (Hardware Abstraction Layer) Library",
+    "LL (Low-Layer) Library"
+   ]
+  },
+  {
+   "rank": 22,
+   "key": "CODE_MEMORY_OPTIMIZATION_DEBUG_TOOLS",
+   "name": "Code & Memory Optimization, Debugging Strategies and Tools",
+   "module": 4,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 0,
+   "p": 0.000563071816508129,
+   "p_history": 0.0,
+   "p_notes": 0.5633543517282643,
+   "marks": 0.0,
+   "covers": [
+    "Code and Memory Optimization Techniques",
+    "Debugging Strategies and Tools"
+   ]
+  },
+  {
+   "rank": 23,
+   "key": "STM32_DAC_SINE_AUDIO",
+   "name": "DAC on STM32: Simple Output, Sine Wave & Audio Signal Generation",
+   "module": 2,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 0,
+   "p": 0.0007859682113224131,
+   "p_history": 0.0,
+   "p_notes": 0.7863625903254015,
+   "marks": 0.0,
+   "covers": [
+    "Simple DAC Output Generation",
+    "Generating a Sine Wave (lookup table)",
+    "Audio Signal Generation"
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "family": 1,
+   "topic": "ARM_CORTEX_M_ARCHITECTURE_OPERATING_MODE",
+   "module": 1,
+   "p": 0.7238488065149886,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "Model paper"
+   ],
+   "latest": "Explain the purpose of the main stack pointer (MSP) and the process stack pointer (PSP) in a Cortex-M33 processor. Which bit in the control register selects the stack pointer in thread mode?",
+   "checked": true,
+   "wordings": [
+    "Explain the purpose of the main stack pointer (MSP) and the process stack pointer (PSP) in a Cortex-M33 processor. Which bit in the control register selects the stack pointer in thread mode?"
+   ]
+  },
+  {
+   "family": 8,
+   "topic": "ARM_CORTEX_M_ARCHITECTURE_OPERATING_MODE",
+   "module": 1,
+   "p": 0.7238488065149886,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "Model paper"
+   ],
+   "latest": "Using a neat and well-labeled block diagram, explain the typical architecture of an ARM Cortex-M-based microcontroller. Describe the functions and roles of the CPU core, Flash memory, SRAM, bus matrix, and peripheral interfaces within the system.",
+   "checked": true,
+   "wordings": [
+    "Using a neat and well-labeled block diagram, explain the typical architecture of an ARM Cortex-M-based microcontroller. Describe the functions and roles of the CPU core, Flash memory, SRAM, bus matrix, and peripheral interfaces within the system."
+   ]
+  },
+  {
+   "family": 9,
+   "topic": "ARM_CORTEX_M_ARCHITECTURE_OPERATING_MODE",
+   "module": 1,
+   "p": 0.7238488065149886,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "Model paper"
+   ],
+   "latest": "Explain the operating modes (Thread and Handler) and privilege levels (privileged and unprivileged) of the ARM Cortex-M processor. Describe how the CONTROL register is used to manage and switch between privileged and unprivileged execution in Thread mode.",
+   "checked": true,
+   "wordings": [
+    "Explain the operating modes (Thread and Handler) and privilege levels (privileged and unprivileged) of the ARM Cortex-M processor. Describe how the CONTROL register is used to manage and switch between privileged and unprivileged execution in Thread mode."
+   ]
+  },
+  {
+   "family": 22,
+   "topic": "ARM_TRUSTZONE_TECHNOLOGY_FAULT_DEBUGGING",
+   "module": 4,
+   "p": 0.5432871764889707,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "Model paper"
+   ],
+   "latest": "How does fault analysis help in debugging embedded systems? Mention any two common processor faults.",
+   "checked": true,
+   "wordings": [
+    "How does fault analysis help in debugging embedded systems? Mention any two common processor faults."
+   ]
+  },
+  {
+   "family": 23,
+   "topic": "ARM_TRUSTZONE_TECHNOLOGY_FAULT_DEBUGGING",
+   "module": 4,
+   "p": 0.5432871764889707,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "Model paper"
+   ],
+   "latest": "Briefly explain the steps involved in implementing TrustZone on the STM32U575.",
+   "checked": true,
+   "wordings": [
+    "Briefly explain the steps involved in implementing TrustZone on the STM32U575."
+   ]
+  },
+  {
+   "family": 4,
+   "topic": "USART_PROTOCOL_ARCHITECTURE_FRAME_FORMAT",
+   "module": 3,
+   "p": 0.4528514540366498,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "Model paper"
+   ],
+   "latest": "Explain the USART frame format 8N1 and calculate the time, in milliseconds, required to transmit one byte at a baud rate of 9600 bits per second.",
+   "checked": true,
+   "wordings": [
+    "Explain the USART frame format 8N1 and calculate the time, in milliseconds, required to transmit one byte at a baud rate of 9600 bits per second."
+   ]
+  },
+  {
+   "family": 6,
+   "topic": "FREERTOS_ON_STM32_TASK_CREATION_PRIORITY",
+   "module": 4,
+   "p": 0.4528514540366498,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "Model paper"
+   ],
+   "latest": "Explain the concept of a queue in FreeRTOS and distinguish it from a counting semaphore, particularly in the context of inter-task communication and synchronization.",
+   "checked": true,
+   "wordings": [
+    "Explain the concept of a queue in FreeRTOS and distinguish it from a counting semaphore, particularly in the context of inter-task communication and synchronization."
+   ]
+  },
+  {
+   "family": 7,
+   "topic": "IOT_ARCHITECTURE_PROTOCOLS_MQTT_VS_COAP_",
+   "module": 4,
+   "p": 0.4528514540366498,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "Model paper"
+   ],
+   "latest": "Identify two common security threats to IoT devices and explain the security principle or mechanism that can be employed to mitigate each threat.",
+   "checked": true,
+   "wordings": [
+    "Identify two common security threats to IoT devices and explain the security principle or mechanism that can be employed to mitigate each threat."
+   ]
+  },
+  {
+   "family": 16,
+   "topic": "USART_PROTOCOL_ARCHITECTURE_FRAME_FORMAT",
+   "module": 3,
+   "p": 0.4528514540366498,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "Model paper"
+   ],
+   "latest": "Explain how the USART protocol works, including its frame format, baud rate, and the functions of the start, stop, and parity bits. Also explain how HAL code can be used to receive a string from a serial terminal application in interrupt mode and echo the received string back to the terminal.",
+   "checked": true,
+   "wordings": [
+    "Explain how the USART protocol works, including its frame format, baud rate, and the functions of the start, stop, and parity bits. Also explain how HAL code can be used to receive a string from a serial terminal application in interrupt mode and echo the received string back to the terminal."
+   ]
+  },
+  {
+   "family": 20,
+   "topic": "IOT_ARCHITECTURE_PROTOCOLS_MQTT_VS_COAP_",
+   "module": 4,
+   "p": 0.4528514540366498,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "Model paper"
+   ],
+   "latest": "Describe the different layers of IoT architecture and explain the role of each layer. Compare the MQTT and CoAP communication protocols in terms of their underlying transport protocols, communication models, and suitability for resource-constrained IoT devices.",
+   "checked": true,
+   "wordings": [
+    "Describe the different layers of IoT architecture and explain the role of each layer. Compare the MQTT and CoAP communication protocols in terms of their underlying transport protocols, communication models, and suitability for resource-constrained IoT devices."
+   ]
+  },
+  {
+   "family": 21,
+   "topic": "FREERTOS_ON_STM32_TASK_CREATION_PRIORITY",
+   "module": 4,
+   "p": 0.4528514540366498,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "Model paper"
+   ],
+   "latest": "Explain how FreeRTOS can be implemented on an STM32 to create two tasks that blink two LEDs at different rates using vTaskDelay(). Also, describe how a third task can be synchronized using a binary semaphore released by a button interrupt, and explain the purpose and meaning of each parameter passed to xTaskCreate().",
+   "checked": true,
+   "wordings": [
+    "Explain how FreeRTOS can be implemented on an STM32 to create two tasks that blink two LEDs at different rates using vTaskDelay(). Also, describe how a third task can be synchronized using a binary semaphore released by a button interrupt, and explain the purpose and meaning of each parameter passed to xTaskCreate()."
+   ]
+  },
+  {
+   "family": 2,
+   "topic": "GPIO_LED_SEVEN_SEGMENT_RELAY",
+   "module": 2,
+   "p": 0.45276179967351166,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "Model paper"
+   ],
+   "latest": "Write the STM32 HAL statements to toggle an LED that is connected to pin PB7 every 500 ms inside an infinite loop.",
+   "checked": true,
+   "wordings": [
+    "Write the STM32 HAL statements to toggle an LED that is connected to pin PB7 every 500 ms inside an infinite loop."
+   ]
+  },
+  {
+   "family": 12,
+   "topic": "GPIO_LED_SEVEN_SEGMENT_RELAY",
+   "module": 2,
+   "p": 0.45276179967351166,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "Model paper"
+   ],
+   "latest": "Explain how a common-cathode seven-segment display can be interfaced with an STM32 microcontroller. Provide the segment code table for displaying digits 0-3, and demonstrate how STM32 HAL-based code can be used to display a counter from 0 to 9 with a 1-second delay between successive digits.",
+   "checked": true,
+   "wordings": [
+    "Explain how a common-cathode seven-segment display can be interfaced with an STM32 microcontroller. Provide the segment code table for displaying digits 0-3, and demonstrate how STM32 HAL-based code can be used to display a counter from 0 to 9 with a 1-second delay between successive digits."
+   ]
+  },
+  {
+   "family": 10,
+   "topic": "ARMV8_M_ARCHITECTURE_CORTEX_M23_VS_CORTE",
+   "module": 1,
+   "p": 0.271980009132008,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "Model paper"
+   ],
+   "latest": "Explain the Armv8-M architecture and its two profiles, Baseline and Mainline. Describe how the Cortex-M23 and Cortex-M33 processors correspond to these profiles. Discuss the additional features and capabilities provided by the Cortex-M33.",
+   "checked": true,
+   "wordings": [
+    "Explain the Armv8-M architecture and its two profiles, Baseline and Mainline. Describe how the Cortex-M23 and Cortex-M33 processors correspond to these profiles. Discuss the additional features and capabilities provided by the Cortex-M33."
+   ]
+  },
+  {
+   "family": 18,
+   "topic": "SPI_PROTOCOL_FOUR_WIRE_BUS_CLOCK_POLARIT",
+   "module": 3,
+   "p": 0.271980009132008,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "Model paper"
+   ],
+   "latest": "Compare the USART, I2C, SPI, and CAN communication protocols in terms of the number of wires required, communication speed, synchronous or asynchronous operation, network topology, and typical applications.",
+   "checked": true,
+   "wordings": [
+    "Compare the USART, I2C, SPI, and CAN communication protocols in terms of the number of wires required, communication speed, synchronous or asynchronous operation, network topology, and typical applications."
+   ]
+  },
+  {
+   "family": 13,
+   "topic": "LCD_MATRIX_KEYPAD",
+   "module": 2,
+   "p": 0.2718903547688698,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "Model paper"
+   ],
+   "latest": "Explain how a 16x2 character LCD can be interfaced with an STM32 microcontroller using 4-bit mode. Describe the LCD initialization sequence and provide suitable functions for sending command and data bytes to the display.",
+   "checked": true,
+   "wordings": [
+    "Explain how a 16x2 character LCD can be interfaced with an STM32 microcontroller using 4-bit mode. Describe the LCD initialization sequence and provide suitable functions for sending command and data bytes to the display."
+   ]
+  },
+  {
+   "family": 14,
+   "topic": "STM32_ADC_SENSORS",
+   "module": 2,
+   "p": 0.27187608950868714,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "Model paper"
+   ],
+   "latest": "For an LDR-based voltage divider connected to the ADC input of the STM32U575, explain how the ADC can be configured and demonstrate how STM32 HAL code can read the ADC value in polling mode and activate a relay when the measured light level falls below a specified threshold.",
+   "checked": true,
+   "wordings": [
+    "For an LDR-based voltage divider connected to the ADC input of the STM32U575, explain how the ADC can be configured and demonstrate how STM32 HAL code can read the ADC value in polling mode and activate a relay when the measured light level falls below a specified threshold."
+   ]
+  },
+  {
+   "family": 15,
+   "topic": "STM32_TIMERS_COUNTERS_RTC",
+   "module": 2,
+   "p": 0.27187608950868714,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "Model paper"
+   ],
+   "latest": "Explain the operation of a timer in counter mode and in real-time clock (RTC) mode. Describe how the STM32 RTC is configured to maintain accurate time, and explain how an alarm can be configured to generate an interrupt at a specified time.",
+   "checked": true,
+   "wordings": [
+    "Explain the operation of a timer in counter mode and in real-time clock (RTC) mode. Describe how the STM32 RTC is configured to maintain accurate time, and explain how an alarm can be configured to generate an interrupt at a specified time."
+   ]
+  },
+  {
+   "family": 17,
+   "topic": "USB_HID_KEYBOARD_MOUSE",
+   "module": 3,
+   "p": 0.27186182424850447,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "Model paper"
+   ],
+   "latest": "Explain the USB HID enumeration process for a keyboard, including how the host identifies and configures the device. Describe how a keyboard key press is reported using a HID report, and outline the steps required to implement a USB HID keyboard/mouse device on the STM32U575.",
+   "checked": true,
+   "wordings": [
+    "Explain the USB HID enumeration process for a keyboard, including how the host identifies and configures the device. Describe how a keyboard key press is reported using a HID report, and outline the steps required to implement a USB HID keyboard/mouse device on the STM32U575."
+   ]
+  },
+  {
+   "family": 19,
+   "topic": "CAN_BUS_STM32",
+   "module": 3,
+   "p": 0.27186182424850447,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "Model paper"
+   ],
+   "latest": "Explain how CAN communication can be configured between two STM32U575 boards. Describe how HAL code can be used to transmit a CAN data frame with the identifier 0x123 from one node and configure the other node to receive the frame using an interrupt.",
+   "checked": true,
+   "wordings": [
+    "Explain how CAN communication can be configured between two STM32U575 boards. Describe how HAL code can be used to transmit a CAN data frame with the identifier 0x123 from one node and configure the other node to receive the frame using an interrupt."
+   ]
+  },
+  {
+   "family": 11,
+   "topic": "EMBEDDED_C_REGISTER_MANIPULATION_VOLATIL",
+   "module": 1,
+   "p": 0.2717358144502244,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "Model paper"
+   ],
+   "latest": "Explain how bit 5 of a memory-mapped 32-bit GPIOx_ODR register can be set, cleared, toggled, and tested using Embedded C macros. Also, explain the significance of the volatile qualifier when accessing hardware registers, with a suitable example.",
+   "checked": true,
+   "wordings": [
+    "Explain how bit 5 of a memory-mapped 32-bit GPIOx_ODR register can be set, cleared, toggled, and tested using Embedded C macros. Also, explain the significance of the volatile qualifier when accessing hardware registers, with a suitable example."
+   ]
+  },
+  {
+   "family": 0,
+   "topic": "EMBEDDED_SYSTEMS_CLASSIFICATION_MICROCON",
+   "module": 1,
+   "p": 0.18154428667968706,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "Model paper"
+   ],
+   "latest": "Explain the difference between an embedded system and a general-purpose computer. Mention any four applications of embedded systems.",
+   "checked": true,
+   "wordings": [
+    "Explain the difference between an embedded system and a general-purpose computer. Mention any four applications of embedded systems."
+   ]
+  },
+  {
+   "family": 3,
+   "topic": "STM32_INTERRUPT_HANDLING",
+   "module": 2,
+   "p": 0.18144036705636624,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "Model paper"
+   ],
+   "latest": "How does polling differ from interrupt-driven I/O, and how to configure GPIO pin in STM32 HAL as an external interrupt input?",
+   "checked": true,
+   "wordings": [
+    "How does polling differ from interrupt-driven I/O, and how to configure GPIO pin in STM32 HAL as an external interrupt input?"
+   ]
+  },
+  {
+   "family": 5,
+   "topic": "I2C_BUS_PROTOCOL_ADDRESSING_PULL_UP_RESI",
+   "module": 3,
+   "p": 0.18120023517662484,
+   "times": 1,
+   "current_course": true,
+   "sessions": [
+    "Model paper"
+   ],
+   "latest": "Explain the differences between 7-bit and 10-bit I2C addressing, and describe the purpose and importance of pull-up resistors on the SDA and SCL lines.",
+   "checked": true,
+   "wordings": [
+    "Explain the differences between 7-bit and 10-bit I2C addressing, and describe the purpose and importance of pull-up resistors on the SDA and SCL lines."
+   ]
+  }
+ ],
+ "expected_repeats": 9.600000000000001,
+ "reuse_rate": 0.4,
+ "paper": {
+  "1": {
+   "A": [
+    {
+     "topic": "EMBEDDED_SYSTEMS_CLASSIFICATION_MICROCON",
+     "p": 0.25080415280884744,
+     "q_p": 0.18154428667968706,
+     "sessions": [
+      "Model paper"
+     ],
+     "latest": "Explain the difference between an embedded system and a general-purpose computer. Mention any four applications of embedded systems.",
+     "new": false,
+     "checked": true
+    },
+    {
+     "topic": "EMBEDDED_C_PROGRAMMING_BASICS",
+     "p": 0.000563071816508129,
+     "q_p": null,
+     "sessions": [],
+     "latest": "Explain: Embedded C: Program Structure, Development Cycle & Data Types",
+     "new": true,
+     "checked": true
+    }
+   ],
+   "B": [
+    [
+     {
+      "topic": "ARM_CORTEX_M_ARCHITECTURE_OPERATING_MODE",
+      "p": 1.0,
+      "q_p": 0.7238488065149886,
+      "sessions": [
+       "Model paper"
+      ],
+      "latest": "Explain the purpose of the main stack pointer (MSP) and the process stack pointer (PSP) in a Cortex-M33 processor. Which bit in the control register selects the stack pointer in thread mode?",
+      "new": false,
+      "checked": true
+     },
+     {
+      "topic": "ARMV8_M_ARCHITECTURE_CORTEX_M23_VS_CORTE",
+      "p": 0.3757414624215121,
+      "q_p": 0.271980009132008,
+      "sessions": [
+       "Model paper"
+      ],
+      "latest": "Explain the Armv8-M architecture and its two profiles, Baseline and Mainline. Describe how the Cortex-M23 and Cortex-M33 processors correspond to these profiles. Discuss the additional features and capabilities provided by the Cortex-M33.",
+      "new": false,
+      "checked": true
+     }
+    ],
+    [
+     {
+      "topic": "EMBEDDED_C_REGISTER_MANIPULATION_VOLATIL",
+      "p": 0.37540410649913475,
+      "q_p": 0.2717358144502244,
+      "sessions": [
+       "Model paper"
+      ],
+      "latest": "Explain how bit 5 of a memory-mapped 32-bit GPIOx_ODR register can be set, cleared, toggled, and tested using Embedded C macros. Also, explain the significance of the volatile qualifier when accessing hardware registers, with a suitable example.",
+      "new": false,
+      "checked": true
+     }
+    ]
+   ]
+  },
+  "2": {
+   "A": [
+    {
+     "topic": "STM32_INTERRUPT_HANDLING",
+     "p": 0.25066058743665165,
+     "q_p": 0.18144036705636624,
+     "sessions": [
+      "Model paper"
+     ],
+     "latest": "How does polling differ from interrupt-driven I/O, and how to configure GPIO pin in STM32 HAL as an external interrupt input?",
+     "new": false,
+     "checked": true
+    },
+    {
+     "topic": "GPIO_LED_SEVEN_SEGMENT_RELAY",
+     "p": 0.6254922237882233,
+     "q_p": 0.45276179967351166,
+     "sessions": [
+      "Model paper"
+     ],
+     "latest": "Write the STM32 HAL statements to toggle an LED that is connected to pin PB7 every 500 ms inside an infinite loop.",
+     "new": false,
+     "checked": true
+    }
+   ],
+   "B": [
+    [
+     {
+      "topic": "LCD_MATRIX_KEYPAD",
+      "p": 0.37561760456289406,
+      "q_p": 0.2718903547688698,
+      "sessions": [
+       "Model paper"
+      ],
+      "latest": "Explain how a 16x2 character LCD can be interfaced with an STM32 microcontroller using 4-bit mode. Describe the LCD initialization sequence and provide suitable functions for sending command and data bytes to the display.",
+      "new": false,
+      "checked": true
+     },
+     {
+      "topic": "STM32_TIMERS_COUNTERS_RTC",
+      "p": 0.37559789704931623,
+      "q_p": 0.27187608950868714,
+      "sessions": [
+       "Model paper"
+      ],
+      "latest": "Explain the operation of a timer in counter mode and in real-time clock (RTC) mode. Describe how the STM32 RTC is configured to maintain accurate time, and explain how an alarm can be configured to generate an interrupt at a specified time.",
+      "new": false,
+      "checked": true
+     }
+    ],
+    [
+     {
+      "topic": "STM32_ADC_SENSORS",
+      "p": 0.37559789704931623,
+      "q_p": 0.27187608950868714,
+      "sessions": [
+       "Model paper"
+      ],
+      "latest": "For an LDR-based voltage divider connected to the ADC input of the STM32U575, explain how the ADC can be configured and demonstrate how STM32 HAL code can read the ADC value in polling mode and activate a relay when the measured light level falls below a specified threshold.",
+      "new": false,
+      "checked": true
+     },
+     {
+      "topic": "STM32_FAMILY_STM32U575_ARCHITECTURE_POWE",
+      "p": 0.0009295335835182248,
+      "q_p": null,
+      "sessions": [],
+      "latest": "Explain: STM32 Family & STM32U575 Architecture, Power Management & HAL",
+      "new": true,
+      "checked": true
+     }
+    ]
+   ]
+  },
+  "3": {
+   "A": [
+    {
+     "topic": "I2C_BUS_PROTOCOL_ADDRESSING_PULL_UP_RESI",
+     "p": 0.2503288442914256,
+     "q_p": 0.18120023517662484,
+     "sessions": [
+      "Model paper"
+     ],
+     "latest": "Explain the differences between 7-bit and 10-bit I2C addressing, and describe the purpose and importance of pull-up resistors on the SDA and SCL lines.",
+     "new": false,
+     "checked": true
+    },
+    {
+     "topic": "USART_PROTOCOL_ARCHITECTURE_FRAME_FORMAT",
+     "p": 0.6256160816468413,
+     "q_p": 0.4528514540366498,
+     "sessions": [
+      "Model paper"
+     ],
+     "latest": "Explain the USART frame format 8N1 and calculate the time, in milliseconds, required to transmit one byte at a baud rate of 9600 bits per second.",
+     "new": false,
+     "checked": true
+    }
+   ],
+   "B": [
+    [
+     {
+      "topic": "SPI_PROTOCOL_FOUR_WIRE_BUS_CLOCK_POLARIT",
+      "p": 0.3757414624215121,
+      "q_p": 0.271980009132008,
+      "sessions": [
+       "Model paper"
+      ],
+      "latest": "Compare the USART, I2C, SPI, and CAN communication protocols in terms of the number of wires required, communication speed, synchronous or asynchronous operation, network topology, and typical applications.",
+      "new": false,
+      "checked": true
+     },
+     {
+      "topic": "CAN_BUS_STM32",
+      "p": 0.37557818953573846,
+      "q_p": 0.27186182424850447,
+      "sessions": [
+       "Model paper"
+      ],
+      "latest": "Explain how CAN communication can be configured between two STM32U575 boards. Describe how HAL code can be used to transmit a CAN data frame with the identifier 0x123 from one node and configure the other node to receive the frame using an interrupt.",
+      "new": false,
+      "checked": true
+     }
+    ],
+    [
+     {
+      "topic": "USB_HID_KEYBOARD_MOUSE",
+      "p": 0.37557818953573846,
+      "q_p": 0.27186182424850447,
+      "sessions": [
+       "Model paper"
+      ],
+      "latest": "Explain the USB HID enumeration process for a keyboard, including how the host identifies and configures the device. Describe how a keyboard key press is reported using a HID report, and outline the steps required to implement a USB HID keyboard/mouse device on the STM32U575.",
+      "new": false,
+      "checked": true
+     }
+    ]
+   ]
+  },
+  "4": {
+   "A": [
+    {
+     "topic": "IOT_ARCHITECTURE_PROTOCOLS_MQTT_VS_COAP_",
+     "p": 0.6256160816468413,
+     "q_p": 0.4528514540366498,
+     "sessions": [
+      "Model paper"
+     ],
+     "latest": "Identify two common security threats to IoT devices and explain the security principle or mechanism that can be employed to mitigate each threat.",
+     "new": false,
+     "checked": true
+    },
+    {
+     "topic": "FREERTOS_ON_STM32_TASK_CREATION_PRIORITY",
+     "p": 0.6256160816468413,
+     "q_p": 0.4528514540366498,
+     "sessions": [
+      "Model paper"
+     ],
+     "latest": "Explain the concept of a queue in FreeRTOS and distinguish it from a counting semaphore, particularly in the context of inter-task communication and synchronization.",
+     "new": false,
+     "checked": true
+    }
+   ],
+   "B": [
+    [
+     {
+      "topic": "ARM_TRUSTZONE_TECHNOLOGY_FAULT_DEBUGGING",
+      "p": 0.7505533912595059,
+      "q_p": 0.5432871764889707,
+      "sessions": [
+       "Model paper"
+      ],
+      "latest": "How does fault analysis help in debugging embedded systems? Mention any two common processor faults.",
+      "new": false,
+      "checked": true
+     },
+     {
+      "topic": "WIRELESS_COMMUNICATION_MODULES_GSM_BLUET",
+      "p": 0.0009295335835182248,
+      "q_p": null,
+      "sessions": [],
+      "latest": "Explain: Wireless Communication Modules: GSM, Bluetooth & LoRa",
+      "new": true,
+      "checked": true
+     }
+    ],
+    [
+     {
+      "topic": "IOT_HOME_AUTOMATION_DESIGN",
+      "p": 0.000563071816508129,
+      "q_p": null,
+      "sessions": [],
+      "latest": "Explain: Designing an IoT-Based Home Automation System",
+      "new": true,
+      "checked": true
+     },
+     {
+      "topic": "CODE_MEMORY_OPTIMIZATION_DEBUG_TOOLS",
+      "p": 0.000563071816508129,
+      "q_p": null,
+      "sessions": [],
+      "latest": "Explain: Code & Memory Optimization, Debugging Strategies and Tools",
+      "new": true,
+      "checked": true
+     }
+    ]
+   ]
+  }
+ },
+ "warnings": [
+  "Module 1 has only 5 topics: its ranking adds little; study the whole module.",
+  "Module 3 has only 5 topics: its ranking adds little; study the whole module.",
+  "Only 1 past papers with questions: the history part of the forecast is weak.",
+  "No question repeated between the past papers used, so the likely-question list is only a guess."
+ ],
+ "materials": {
+  "syllabus": true,
+  "pattern": "8 x 2 + 4 x 6",
+  "notes_pdfs": 7,
+  "papers": {},
+  "model_paper": true,
+  "model_questions": 24
+ },
+ "materials_report": [
+  "Materials report (each download is tried up to 3 times):",
+  "- Past papers: 10 selected of 10 available; 10 downloaded; read: 9 with text, 1 scan (images only)",
+  "- Used in the forecast: 0 papers (0 questions)",
+  "- Model paper: 24 questions used",
+  "- Notes: 7 PDFs found, 7 downloaded, 7 with text; 7 used for topics and ranking",
+  "- Syllabus: read (4 modules)"
+ ],
+ "part_b_depth": {
+  "1": {
+   "median": 1,
+   "papers": 1
+  },
+  "2": {
+   "median": 2,
+   "papers": 1
+  },
+  "3": {
+   "median": 3,
+   "papers": 1
+  },
+  "4": {
+   "median": 1,
+   "papers": 1
+  }
+ }
+}

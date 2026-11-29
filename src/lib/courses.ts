@@ -16,6 +16,8 @@ export interface PaperQuestion {
   n: string; text: string; marks: number; topic_rank: number | null; seen: string[];
   /** archive courses only */
   topic_came?: boolean;
+  /** first-exam Set 2 only: where the practice question comes from */
+  source?: string;
 }
 export interface ArchiveQuestion { n: string; marks: number; text: string; topic: string | null; topic_rank: number | null }
 export interface Archive {
@@ -33,6 +35,13 @@ export interface PaperSet { A: PaperQuestion[]; B: { module: number; options: Pa
 export interface HoldoutLine {
   paper: string | null; share: string; pct: number; random_pct: number; gain_pp: number; optimistic: boolean;
 }
+/** First-exam tier: a new course with no past paper. old_apply and new_apply are fractions (0 to 1) of course
+ * outcomes at Apply or higher; covered of `of` topics have a question in Set 1 or Set 2. */
+export interface FirstExam {
+  reason: string; old_code: string; overlap: number; old_apply: number; new_apply: number; covered: number; of: number;
+  /** model-paper questions Set 1 does not use */
+  model_left_out: number;
+}
 export interface Headline {
   n: number; of: number; score: number; random: number; total: number;
   basis: 'backtest'; share: string; holdout: HoldoutLine | null;
@@ -48,6 +57,7 @@ export interface Course {
     backtest: Record<string, { mean: number; worst: number; random: number }>; counts: { papers: number; questions: number };
   };
   pdf: { set1: string | null; set2: string | null };
+  first_exam?: FirstExam;
   released_under_bar?: { gain: number; needed: number; reason: string };
   preview_reasons?: string[];
   archive?: Archive;
@@ -79,6 +89,21 @@ export function getCatalogue(): CatalogueEntry[] {
   const file = path.resolve(catalogueFile());
   return fs.existsSync(file) ? (JSON.parse(fs.readFileSync(file, 'utf8')) as CatalogueEntry[]) : [];
 }
+
+/** Distinct `source` strings of a first-exam practice paper's questions, in order of first use. */
+export function practiceSources(set: PaperSet): string[] {
+  const qs = [...set.A, ...set.B.flatMap((b) => b.options.flat())];
+  return [...new Set(qs.map((q) => q.source).filter((s): s is string => typeof s === 'string' && s.length > 0))];
+}
+
+/** Label of a first-exam Set 2, built from the sources its questions actually carry. */
+export function practiceLabel(set: PaperSet): string {
+  const src = practiceSources(set);
+  return `practice questions, not past papers. Sources: ${src.length ? src.join('; ') : 'none recorded'}.`;
+}
+
+/** Whole-number percent of a 0 to 1 share. */
+export const pctOf = (x: number): string => `${Math.round(x * 100)}%`;
 
 /** "2026-11-29" -> "29 Nov 2026"; anything else is returned unchanged. */
 export function longDate(iso: string): string {

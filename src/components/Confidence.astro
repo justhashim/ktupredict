@@ -9,16 +9,19 @@ const ho = c.headline?.holdout ?? null;
 <details id="confidence" class="conf">
   <summary>How sure are we?</summary>
   <div class="body">
+    {c.first_exam && (
+      <p>This is the course's first exam, so there is nothing to test the ranking against: no past paper exists, and we show no backtest. The ranking comes from the official syllabus, the official model paper and the ktunotes notes. Treat the order as a guide to what to read first.</p>
+    )}
     {c.headline && (
       <p>The headline score is the average of predicting each past paper from the papers before it, at the smallest share of the syllabus (up to 60%) where that average reaches 75% of the marks. To pass our quality check, the ranking must beat random picks by at least 10 points on average at 30%, 40%, 50% and 60% of the syllabus.</p>
     )}
     {c.released_under_bar && <p>This course did not meet that bar; see the notice at the top.</p>}
-    {ho ? (
+    {c.first_exam ? null : ho ? (
       <p>The newest paper ({ho.paper ?? 'latest'}) was kept apart and not used to rank topics. The ranking must be at least as good as random picks on it, on average at those same shares.{ho.optimistic && ' Its result is probably a little optimistic, because topics were edited after that paper was seen.'}</p>
     ) : (
       <p>No separate newest-paper check was available for this course.</p>
     )}
-    <p><strong>Papers used ({c.confidence.papers_used.length}):</strong> {c.confidence.papers_used.join(', ')}.</p>
+    <p><strong>{c.first_exam ? 'Official papers used' : 'Papers used'} ({c.confidence.papers_used.length}):</strong> {c.confidence.papers_used.join(', ')}.</p>
     {bt.length > 0 && (
       <table>
         <caption>Share of marks caught by studying the top topics (past-paper test)</caption>
@@ -26,7 +29,7 @@ const ho = c.headline?.holdout ?? null;
         <tbody>{bt.map(([s, v]) => <tr><td>{s}</td><td>{pct(v.mean)}</td><td>{pct(v.worst)}</td><td>{pct(v.random)}</td></tr>)}</tbody>
       </table>
     )}
-    <p>Built from {c.confidence.counts.papers} papers and {c.confidence.counts.questions} questions.</p>
+    {!c.first_exam && <p>Built from {c.confidence.counts.papers} papers and {c.confidence.counts.questions} questions.</p>}
     <p class="sub">Generated {c.generated ?? 'unknown date'}. Forecasts are predictions: use them to decide what to read first, not what to skip.</p>
   </div>
 </details>

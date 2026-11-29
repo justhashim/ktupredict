@@ -35,7 +35,14 @@ def load_overrides(path: Path | None) -> dict[str, dict]:
     if not isinstance(data, dict):
         raise OverrideError(f"{path}: expected an object keyed by course code")
     for code, o in data.items():
-        waive = o.get("waive") if isinstance(o, dict) else None
+        if not isinstance(o, dict):
+            raise OverrideError(f"override for {code}: expected an object")
+        first = o.get("first_exam", False)
+        if not isinstance(first, bool):
+            raise OverrideError(f"override for {code}: 'first_exam' must be true or false")
+        if first and not (isinstance(o.get("reason"), str) and o["reason"].strip()):
+            raise OverrideError(f"override for {code}: 'first_exam' needs a non-empty 'reason'")
+        waive = o.get("waive", [] if first else None)
         if not isinstance(waive, list):
             raise OverrideError(f"override for {code}: 'waive' must be a list")
         for key in waive:

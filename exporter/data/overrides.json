@@ -6,9 +6,7 @@
   "reason": "Released early by the site owner before the 1 Dec 2026 exam."
  },
  "PBCST504": {
-  "waive": [
-   "rule2_backtest"
-  ],
-  "reason": "Released by the site owner before the first PBCST504 exam (Dec 2026). No PBCST504 paper has been set yet, so the ranking could only be tested on papers of the older course CST307 (8085/8086 and 8051), most of whose questions are outside this ARM/STM32 syllabus. The topics follow the official syllabus and the ktunotes topic list, and the predicted paper is the official model paper's questions arranged by topic rank: use it as practice, not as a forecast."
+  "first_exam": true,
+  "reason": "First exam of this 2024-scheme course (Dec 2026). The older course CST307 (8085/8086/8051) was not used: its syllabus is entirely different."
  }
 }

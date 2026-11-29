@@ -176,7 +176,7 @@ body::after {
 /* status chips */
 .chip-s { display: inline-flex; align-items: center; gap: 7px; font: 600 var(--fs-xs)/1.5 var(--font); color: var(--muted); white-space: nowrap; }
 .chip-s::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--dot, var(--muted)); }
-.chip-s.ok { --dot: var(--success); } .chip-s.early { --dot: var(--caution); } .chip-s.past { --dot: var(--past); } .chip-s.none { --dot: var(--line); }
+.chip-s.ok { --dot: var(--success); } .chip-s.early { --dot: var(--caution); } .chip-s.past { --dot: var(--past); } .chip-s.first { --dot: var(--blue); } .chip-s.none { --dot: var(--line); }
 
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: 16px; }

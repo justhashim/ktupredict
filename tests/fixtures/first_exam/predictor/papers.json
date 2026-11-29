@@ -1,0 +1,233 @@
+{
+ "_note": "Fill questions[] for each paper: {q: A1|B11a, marks, topics: [keys from topics.json], text}. Remove a paper if it is a duplicate session.",
+ "papers": [
+  {
+   "id": "MODEL_PBCST504",
+   "label": "Model paper",
+   "type": "regular",
+   "course": "PBCST504",
+   "model": true,
+   "source": "model/PBCST504_model.pdf",
+   "questions": [
+    {
+     "q": "A1",
+     "marks": 2,
+     "topics": [
+      "EMBEDDED_SYSTEMS_CLASSIFICATION_MICROCON"
+     ],
+     "text": "Explain the difference between an embedded system and a general-purpose computer. Mention any four applications of embedded systems.",
+     "checked": true
+    },
+    {
+     "q": "A2",
+     "marks": 2,
+     "topics": [
+      "ARM_CORTEX_M_ARCHITECTURE_OPERATING_MODE"
+     ],
+     "text": "Explain the purpose of the main stack pointer (MSP) and the process stack pointer (PSP) in a Cortex-M33 processor. Which bit in the control register selects the stack pointer in thread mode?",
+     "checked": true
+    },
+    {
+     "q": "A3",
+     "marks": 2,
+     "topics": [
+      "GPIO_LED_SEVEN_SEGMENT_RELAY"
+     ],
+     "text": "Write the STM32 HAL statements to toggle an LED that is connected to pin PB7 every 500 ms inside an infinite loop.",
+     "checked": true
+    },
+    {
+     "q": "A4",
+     "marks": 2,
+     "topics": [
+      "STM32_INTERRUPT_HANDLING"
+     ],
+     "text": "How does polling differ from interrupt-driven I/O, and how to configure GPIO pin in STM32 HAL as an external interrupt input?",
+     "checked": true
+    },
+    {
+     "q": "A5",
+     "marks": 2,
+     "topics": [
+      "USART_PROTOCOL_ARCHITECTURE_FRAME_FORMAT"
+     ],
+     "text": "Explain the USART frame format 8N1 and calculate the time, in milliseconds, required to transmit one byte at a baud rate of 9600 bits per second.",
+     "checked": true
+    },
+    {
+     "q": "A6",
+     "marks": 2,
+     "topics": [
+      "I2C_BUS_PROTOCOL_ADDRESSING_PULL_UP_RESI"
+     ],
+     "text": "Explain the differences between 7-bit and 10-bit I2C addressing, and describe the purpose and importance of pull-up resistors on the SDA and SCL lines.",
+     "checked": true
+    },
+    {
+     "q": "A7",
+     "marks": 2,
+     "topics": [
+      "FREERTOS_ON_STM32_TASK_CREATION_PRIORITY"
+     ],
+     "text": "Explain the concept of a queue in FreeRTOS and distinguish it from a counting semaphore, particularly in the context of inter-task communication and synchronization.",
+     "checked": true
+    },
+    {
+     "q": "A8",
+     "marks": 2,
+     "topics": [
+      "IOT_ARCHITECTURE_PROTOCOLS_MQTT_VS_COAP_"
+     ],
+     "text": "Identify two common security threats to IoT devices and explain the security principle or mechanism that can be employed to mitigate each threat.",
+     "checked": true
+    },
+    {
+     "q": "B9a",
+     "marks": 3,
+     "topics": [
+      "ARM_CORTEX_M_ARCHITECTURE_OPERATING_MODE"
+     ],
+     "text": "Using a neat and well-labeled block diagram, explain the typical architecture of an ARM Cortex-M-based microcontroller. Describe the functions and roles of the CPU core, Flash memory, SRAM, bus matrix, and peripheral interfaces within the system.",
+     "checked": true
+    },
+    {
+     "q": "B9b",
+     "marks": 3,
+     "topics": [
+      "ARM_CORTEX_M_ARCHITECTURE_OPERATING_MODE"
+     ],
+     "text": "Explain the operating modes (Thread and Handler) and privilege levels (privileged and unprivileged) of the ARM Cortex-M processor. Describe how the CONTROL register is used to manage and switch between privileged and unprivileged execution in Thread mode.",
+     "checked": true
+    },
+    {
+     "q": "B10a",
+     "marks": 3,
+     "topics": [
+      "ARMV8_M_ARCHITECTURE_CORTEX_M23_VS_CORTE"
+     ],
+     "text": "Explain the Armv8-M architecture and its two profiles, Baseline and Mainline. Describe how the Cortex-M23 and Cortex-M33 processors correspond to these profiles. Discuss the additional features and capabilities provided by the Cortex-M33.",
+     "checked": true
+    },
+    {
+     "q": "B10b",
+     "marks": 3,
+     "topics": [
+      "EMBEDDED_C_REGISTER_MANIPULATION_VOLATIL"
+     ],
+     "text": "Explain how bit 5 of a memory-mapped 32-bit GPIOx_ODR register can be set, cleared, toggled, and tested using Embedded C macros. Also, explain the significance of the volatile qualifier when accessing hardware registers, with a suitable example.",
+     "checked": true
+    },
+    {
+     "q": "B11a",
+     "marks": 3,
+     "topics": [
+      "GPIO_LED_SEVEN_SEGMENT_RELAY"
+     ],
+     "text": "Explain how a common-cathode seven-segment display can be interfaced with an STM32 microcontroller. Provide the segment code table for displaying digits 0-3, and demonstrate how STM32 HAL-based code can be used to display a counter from 0 to 9 with a 1-second delay between successive digits.",
+     "checked": true
+    },
+    {
+     "q": "B11b",
+     "marks": 3,
+     "topics": [
+      "LCD_MATRIX_KEYPAD"
+     ],
+     "text": "Explain how a 16x2 character LCD can be interfaced with an STM32 microcontroller using 4-bit mode. Describe the LCD initialization sequence and provide suitable functions for sending command and data bytes to the display.",
+     "checked": true
+    },
+    {
+     "q": "B12a",
+     "marks": 3,
+     "topics": [
+      "STM32_ADC_SENSORS"
+     ],
+     "text": "For an LDR-based voltage divider connected to the ADC input of the STM32U575, explain how the ADC can be configured and demonstrate how STM32 HAL code can read the ADC value in polling mode and activate a relay when the measured light level falls below a specified threshold.",
+     "checked": true
+    },
+    {
+     "q": "B12b",
+     "marks": 3,
+     "topics": [
+      "STM32_TIMERS_COUNTERS_RTC"
+     ],
+     "text": "Explain the operation of a timer in counter mode and in real-time clock (RTC) mode. Describe how the STM32 RTC is configured to maintain accurate time, and explain how an alarm can be configured to generate an interrupt at a specified time.",
+     "checked": true
+    },
+    {
+     "q": "B13a",
+     "marks": 3,
+     "topics": [
+      "USART_PROTOCOL_ARCHITECTURE_FRAME_FORMAT"
+     ],
+     "text": "Explain how the USART protocol works, including its frame format, baud rate, and the functions of the start, stop, and parity bits. Also explain how HAL code can be used to receive a string from a serial terminal application in interrupt mode and echo the received string back to the terminal.",
+     "checked": true
+    },
+    {
+     "q": "B13b",
+     "marks": 3,
+     "topics": [
+      "USB_HID_KEYBOARD_MOUSE"
+     ],
+     "text": "Explain the USB HID enumeration process for a keyboard, including how the host identifies and configures the device. Describe how a keyboard key press is reported using a HID report, and outline the steps required to implement a USB HID keyboard/mouse device on the STM32U575.",
+     "checked": true
+    },
+    {
+     "q": "B14a",
+     "marks": 3,
+     "topics": [
+      "SPI_PROTOCOL_FOUR_WIRE_BUS_CLOCK_POLARIT"
+     ],
+     "text": "Compare the USART, I2C, SPI, and CAN communication protocols in terms of the number of wires required, communication speed, synchronous or asynchronous operation, network topology, and typical applications.",
+     "checked": true
+    },
+    {
+     "q": "B14b",
+     "marks": 3,
+     "topics": [
+      "CAN_BUS_STM32"
+     ],
+     "text": "Explain how CAN communication can be configured between two STM32U575 boards. Describe how HAL code can be used to transmit a CAN data frame with the identifier 0x123 from one node and configure the other node to receive the frame using an interrupt.",
+     "checked": true
+    },
+    {
+     "q": "B15a",
+     "marks": 3,
+     "topics": [
+      "IOT_ARCHITECTURE_PROTOCOLS_MQTT_VS_COAP_"
+     ],
+     "text": "Describe the different layers of IoT architecture and explain the role of each layer. Compare the MQTT and CoAP communication protocols in terms of their underlying transport protocols, communication models, and suitability for resource-constrained IoT devices.",
+     "checked": true
+    },
+    {
+     "q": "B15b",
+     "marks": 3,
+     "topics": [
+      "FREERTOS_ON_STM32_TASK_CREATION_PRIORITY"
+     ],
+     "text": "Explain how FreeRTOS can be implemented on an STM32 to create two tasks that blink two LEDs at different rates using vTaskDelay(). Also, describe how a third task can be synchronized using a binary semaphore released by a button interrupt, and explain the purpose and meaning of each parameter passed to xTaskCreate().",
+     "checked": true
+    },
+    {
+     "q": "B16a",
+     "marks": 3,
+     "topics": [
+      "ARM_TRUSTZONE_TECHNOLOGY_FAULT_DEBUGGING"
+     ],
+     "text": "How does fault analysis help in debugging embedded systems? Mention any two common processor faults.",
+     "checked": true
+    },
+    {
+     "q": "B16b",
+     "marks": 3,
+     "topics": [
+      "ARM_TRUSTZONE_TECHNOLOGY_FAULT_DEBUGGING"
+     ],
+     "text": "Briefly explain the steps involved in implementing TrustZone on the STM32U575.",
+     "checked": true
+    }
+   ],
+   "auto": false,
+   "extract_status": "ok"
+  }
+ ]
+}

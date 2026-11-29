@@ -124,5 +124,14 @@
   ],
   "semester": "S5",
   "scheme": "2024"
+ },
+ {
+  "code": "PBCST504",
+  "name": "Microcontrollers",
+  "branches": [
+   "Computer Science and Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2024"
  }
 ]

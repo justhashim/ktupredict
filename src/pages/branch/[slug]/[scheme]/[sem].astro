@@ -22,7 +22,7 @@ const entries = getCatalogue()
 const statusOf = (code: string) => {
   const c = courses.get(code);
   if (!c) return null;
-  return c.status === 'archive' ? 'Exam over' : c.released_under_bar ? 'Released early' : 'Forecast ready';
+  return c.status === 'archive' ? 'Exam over' : c.first_exam ? 'First exam' : c.released_under_bar ? 'Released early' : 'Forecast ready';
 };
 ---
 <Base title={`${b.short} S${n}, ${sc.label}: KTU courses | KTUPredict`} description={`KTU ${b.name} semester ${n} courses (${sc.label}), with exam forecasts where they are ready.`}>
@@ -44,7 +44,7 @@ const statusOf = (code: string) => {
               <span class="code">{e.code}</span>
               <span class="name">{e.name}</span>
               <span class="foot">
-                {st ? <span class={`st chip-s ${st === 'Exam over' ? 'past' : st === 'Released early' ? 'early' : 'ok'}`}>{st}</span> : <span class="st chip-s none">Not ready yet</span>}
+                {st ? <span class={`st chip-s ${st === 'Exam over' ? 'past' : st === 'First exam' ? 'first' : st === 'Released early' ? 'early' : 'ok'}`}>{st}</span> : <span class="st chip-s none">Not ready yet</span>}
                 <span class="go" aria-hidden="true">{st ? 'Open' : 'Request'}</span>
               </span>
             </a>

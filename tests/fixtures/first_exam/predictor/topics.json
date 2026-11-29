@@ -1,0 +1,1665 @@
+{
+ "_note": "Hand-rebuilt 29 Nov 2026: 16 ktunotes topics + 3 syllabus topics; auto splits removed (they were 8085/8086 clusters). OFF_SYLLABUS holds CST307 8085/8086/8051-only questions. Coarse M2/M3 topics split along syllabus lines (29 Nov).",
+ "topics": {
+  "ARM_CORTEX_M_ARCHITECTURE_OPERATING_MODE": {
+   "name": "ARM Cortex-M Architecture: Operating Modes, Privilege Levels & Stack Pointers",
+   "module": 1,
+   "syllabus": "in",
+   "model": true,
+   "notes": [],
+   "weight_hint": 0.307,
+   "source": "ktunotes topics page",
+   "examples": [
+    "Explain the purpose of the main stack pointer (MSP) and the process stack pointer (PSP) in a Cortex-M33 processor. Which bit in the CONTROL register selects the stack pointer in Thread mode?",
+    "Using a neat and well-labeled block diagram, explain the typical architecture of an ARM Cortex-M-based microcontroller. Describe the functions and roles of the CPU core, Flash memory, SRAM, bus matrix, and peripheral interfaces.",
+    "Explain the operating modes (Thread and Handler) and privilege levels (privileged and unprivileged) of the ARM Cortex-M processor. Describe how the CONTROL register is used to manage and switch between privileged and unprivileged execution in Thread mode."
+   ],
+   "notes_see": [
+    "M1:8",
+    "M1:10-11",
+    "M1:14",
+    "M1:16",
+    "M1:20-21",
+    "M1:24",
+    "M1:27",
+    "M1:29-30",
+    "M1:7",
+    "M1:16",
+    "M1:26"
+   ],
+   "notes_see_src": [
+    [
+     "M1 MC -KTUNOTES.LIVE",
+     8,
+     8
+    ],
+    [
+     "M1 MC -KTUNOTES.LIVE",
+     10,
+     11
+    ],
+    [
+     "M1 MC -KTUNOTES.LIVE",
+     14,
+     14
+    ],
+    [
+     "M1 MC -KTUNOTES.LIVE",
+     16,
+     16
+    ],
+    [
+     "M1 MC -KTUNOTES.LIVE",
+     20,
+     21
+    ],
+    [
+     "M1 MC -KTUNOTES.LIVE",
+     24,
+     24
+    ],
+    [
+     "M1 MC -KTUNOTES.LIVE",
+     27,
+     27
+    ],
+    [
+     "M1 MC -KTUNOTES.LIVE",
+     29,
+     30
+    ],
+    [
+     "PBCST504 MC M1-KTUNOTES.LIVE",
+     7,
+     7
+    ],
+    [
+     "PBCST504 MC M1-KTUNOTES.LIVE",
+     16,
+     16
+    ],
+    [
+     "PBCST504 MC M1-KTUNOTES.LIVE",
+     26,
+     26
+    ]
+   ],
+   "covers": [
+    "RAM",
+    "Overview of the ARM Cortex-M Series",
+    "ARM processor Datapath Architecture",
+    "Register Bank",
+    "Processor Core (CPU)",
+    "TrustZone Security Extension",
+    "Nested Vector Interrupt Controller (NVIC)",
+    "Memory System",
+    "Memory Protection Unit (MPU)",
+    "AMBA Bus Architecture",
+    "SysTick Timer",
+    "Debug and Trace Unit"
+   ],
+   "syllabus_items": [
+    "Overview of ARM Cortex, M Series",
+    "Introduction to the Cortex",
+    "M23 and Cortex",
+    "M33 processors and the Armv8-mArchitecture",
+    "Registers, Memory, and Bus Architecture"
+   ],
+   "split": true,
+   "effort_pages": 0,
+   "effort_share": 0.333
+  },
+  "ARMV8_M_ARCHITECTURE_CORTEX_M23_VS_CORTE": {
+   "name": "Armv8-M Architecture (Cortex-M23 vs Cortex-M33) & Comparison with Previous Generations",
+   "module": 1,
+   "syllabus": "in",
+   "model": true,
+   "notes": [],
+   "weight_hint": 1.48,
+   "source": "ktunotes topics page",
+   "examples": [
+    "Explain the Armv8-M architecture and its two profiles: Baseline and Mainline. Describe how the Cortex-M23 and Cortex-M33 processors correspond to these profiles. Discuss the additional features and capabilities provided by the Cortex-M33.",
+    "Compare the Cortex-M33 processor with previous ARM Cortex-M generations (Cortex-M3 and Cortex-M4). Highlight improvements in security, DSP performance, and bus architecture."
+   ],
+   "notes_see": [
+    "M1:12-13",
+    "M1:15",
+    "M1:23",
+    "M1:26",
+    "M1:33",
+    "M1:15",
+    "M1:17-25",
+    "M1:27",
+    "M1:29"
+   ],
+   "notes_see_src": [
+    [
+     "M1 MC -KTUNOTES.LIVE",
+     12,
+     13
+    ],
+    [
+     "M1 MC -KTUNOTES.LIVE",
+     15,
+     15
+    ],
+    [
+     "M1 MC -KTUNOTES.LIVE",
+     23,
+     23
+    ],
+    [
+     "M1 MC -KTUNOTES.LIVE",
+     26,
+     26
+    ],
+    [
+     "M1 MC -KTUNOTES.LIVE",
+     33,
+     33
+    ],
+    [
+     "PBCST504 MC M1-KTUNOTES.LIVE",
+     15,
+     15
+    ],
+    [
+     "PBCST504 MC M1-KTUNOTES.LIVE",
+     17,
+     25
+    ],
+    [
+     "PBCST504 MC M1-KTUNOTES.LIVE",
+     27,
+     27
+    ],
+    [
+     "PBCST504 MC M1-KTUNOTES.LIVE",
+     29,
+     29
+    ]
+   ],
+   "covers": [
+    "Evolution of Cortex-M series",
+    "Block Diagram of Cortex-M23",
+    "TrustZone for ARMv8-M",
+    "Nested Vectored Interrupt Controller (NVIC)",
+    "HISTORY",
+    "ARM Cortex-M Family Comparison Table",
+    "Characteristics of the Cortex-M23 and Cortex-M33 processors",
+    "Applications of the Cortex-M23 and Cortex-M33",
+    "Advantages of the Cortex-M23 and Cortex-M33 processors"
+   ],
+   "syllabus_items": [
+    "Comparison with previous generations of Cortex, M processors",
+    "Audio Signal Generation"
+   ]
+  },
+  "EMBEDDED_SYSTEMS_CLASSIFICATION_MICROCON": {
+   "name": "Embedded Systems Classification & Microcontrollers vs Microprocessors",
+   "module": 1,
+   "syllabus": "in",
+   "model": true,
+   "notes": [],
+   "weight_hint": 1.42,
+   "source": "ktunotes topics page",
+   "examples": [
+    "Compare Harvard and Von Neumann computer architectures with suitable block diagrams. State why Harvard architecture is predominantly adopted in high-speed ARM Cortex-M microcontrollers.",
+    "Explain the difference between an embedded system and a general-purpose computer. Mention any four applications of embedded systems."
+   ],
+   "notes_see": [
+    "M1:2-3",
+    "M1:6-7",
+    "M1:9",
+    "M1:2-6",
+    "M1:10-12",
+    "M1:14",
+    "M1:28"
+   ],
+   "notes_see_src": [
+    [
+     "M1 MC -KTUNOTES.LIVE",
+     2,
+     3
+    ],
+    [
+     "M1 MC -KTUNOTES.LIVE",
+     6,
+     7
+    ],
+    [
+     "M1 MC -KTUNOTES.LIVE",
+     9,
+     9
+    ],
+    [
+     "PBCST504 MC M1-KTUNOTES.LIVE",
+     2,
+     6
+    ],
+    [
+     "PBCST504 MC M1-KTUNOTES.LIVE",
+     10,
+     12
+    ],
+    [
+     "PBCST504 MC M1-KTUNOTES.LIVE",
+     14,
+     14
+    ],
+    [
+     "PBCST504 MC M1-KTUNOTES.LIVE",
+     28,
+     28
+    ]
+   ],
+   "covers": [
+    "MICROCONTROLLERS (PBCST504)",
+    "What is an Embedded System?",
+    "Applications of Embedded Systems",
+    "Microcontroller vs. Microprocessor",
+    "Classification of Processors",
+    "Microcontrollers and processors",
+    "QUESTION BANK"
+   ],
+   "syllabus_items": [
+    "Overview of Embedded Systems",
+    "Applications of Embedded Systems",
+    "Introduction to Embedded C, Microcontrollers vs, Microprocessors",
+    "Classification of processors"
+   ]
+  },
+  "EMBEDDED_C_REGISTER_MANIPULATION_VOLATIL": {
+   "name": "Embedded C Register Manipulation & Volatile Qualifier",
+   "module": 1,
+   "syllabus": "in",
+   "model": true,
+   "notes": [],
+   "weight_hint": 0.445,
+   "source": "ktunotes topics page",
+   "examples": [
+    "Why is the volatile keyword mandatory when defining pointers to memory-mapped peripheral registers in microcontroller programming? Illustrate with a code example showing a potential compiler optimization hazard.",
+    "Explain how bit 5 of a memory-mapped 32-bit GPIOx_ODR register can be set, cleared, toggled, and tested using Embedded C macros. Also, explain the significance of the volatile qualifier when accessing hardware registers, with a suitable example."
+   ],
+   "notes_see": [
+    "M1:4-5",
+    "M1:17-18",
+    "M1:28",
+    "M1:9"
+   ],
+   "notes_see_src": [
+    [
+     "M1 MC -KTUNOTES.LIVE",
+     4,
+     5
+    ],
+    [
+     "M1 MC -KTUNOTES.LIVE",
+     17,
+     18
+    ],
+    [
+     "M1 MC -KTUNOTES.LIVE",
+     28,
+     28
+    ],
+    [
+     "PBCST504 MC M1-KTUNOTES.LIVE",
+     9,
+     9
+    ]
+   ],
+   "covers": [
+    "Introduction to Embedded C",
+    "Barrel Shifter",
+    "Multiply Register",
+    "ALU (Arithmetic Logic Unit)",
+    "ALU Bus",
+    "Address Register",
+    "Incrementer",
+    "PC (Program Counter)",
+    "Address Bus A[31:0]",
+    "Data In Register",
+    "Data Out Register",
+    "Data Bus D[31:0]"
+   ],
+   "split": true,
+   "effort_pages": 0,
+   "effort_share": 0.533
+  },
+  "STM32_FAMILY_STM32U575_ARCHITECTURE_POWE": {
+   "name": "STM32 Family & STM32U575 Architecture, Power Management & HAL",
+   "module": 2,
+   "syllabus": "in",
+   "model": true,
+   "notes": [],
+   "weight_hint": 1.36,
+   "source": "ktunotes topics page",
+   "examples": [
+    "Mention two low-power modes available in the STM32 microcontroller and briefly explain how each mode achieves reduced power consumption.",
+    "Explain the architecture and key features of the STM32U575 microcontroller. Discuss how the STM32CubeIDE and HAL libraries simplify peripheral configuration and cross-platform embedded firmware development."
+   ],
+   "notes_see": [
+    "M2:2-4",
+    "M2:7-10",
+    "M2:12",
+    "M2:15",
+    "M2:19-21",
+    "M2:25-28",
+    "M2:33-34",
+    "M2:36-37",
+    "M2:39-42",
+    "M2:63",
+    "M2:2",
+    "M2:4-5",
+    "M2:13-16",
+    "M2:19-20",
+    "M2:22",
+    "M2:30"
+   ],
+   "notes_see_src": [
+    [
+     "M2 MC-KTUNOTES.LIVE",
+     2,
+     4
+    ],
+    [
+     "M2 MC-KTUNOTES.LIVE",
+     7,
+     10
+    ],
+    [
+     "M2 MC-KTUNOTES.LIVE",
+     12,
+     12
+    ],
+    [
+     "M2 MC-KTUNOTES.LIVE",
+     15,
+     15
+    ],
+    [
+     "M2 MC-KTUNOTES.LIVE",
+     19,
+     21
+    ],
+    [
+     "M2 MC-KTUNOTES.LIVE",
+     25,
+     28
+    ],
+    [
+     "M2 MC-KTUNOTES.LIVE",
+     33,
+     34
+    ],
+    [
+     "M2 MC-KTUNOTES.LIVE",
+     36,
+     37
+    ],
+    [
+     "M2 MC-KTUNOTES.LIVE",
+     39,
+     42
+    ],
+    [
+     "M2 MC-KTUNOTES.LIVE",
+     63,
+     63
+    ],
+    [
+     "PBCST504 MC M2-KTUNOTES.LIVE",
+     2,
+     2
+    ],
+    [
+     "PBCST504 MC M2-KTUNOTES.LIVE",
+     4,
+     5
+    ],
+    [
+     "PBCST504 MC M2-KTUNOTES.LIVE",
+     13,
+     16
+    ],
+    [
+     "PBCST504 MC M2-KTUNOTES.LIVE",
+     19,
+     20
+    ],
+    [
+     "PBCST504 MC M2-KTUNOTES.LIVE",
+     22,
+     22
+    ],
+    [
+     "PBCST504 MC M2-KTUNOTES.LIVE",
+     30,
+     30
+    ]
+   ],
+   "covers": [
+    "What is STM32?",
+    "Why STM32 is Popular?",
+    "Features of STM32 Microcontrollers",
+    "STM32 Architecture Overview",
+    "ADC and DAC",
+    "STM32 Development Environment",
+    "Applications of STM32 Microcontrollers",
+    "Advantages of STM32 Family",
+    "Applications of STM32U575",
+    "STM32CubeU5 Firmware Package",
+    "HAL (Hardware Abstraction Layer) Library",
+    "LL (Low-Layer) Library"
+   ],
+   "syllabus_items": [
+    "Introduction to STM32 Family",
+    "STM32U575 Features and Specifications",
+    "Power Management and Low",
+    "Power Features Libraries",
+    "Introduction to Integrated Development Environment and HAL, Writing, and Debugging Your Fi",
+    "Interfacing Seven",
+    "Analog to Digital Conversion, Potentiometer",
+    "Digital to Analog",
+    "Configuration and Management"
+   ]
+  },
+  "USART_PROTOCOL_ARCHITECTURE_FRAME_FORMAT": {
+   "name": "USART Protocol Architecture, Frame Format & Serial Port Interfacing",
+   "module": 3,
+   "syllabus": "in",
+   "model": true,
+   "notes": [],
+   "weight_hint": 1.54,
+   "source": "ktunotes topics page",
+   "examples": [
+    "Differentiate synchronous USART and asynchronous UART modes. Explain the function of hardware flow control lines (RTS and CTS).",
+    "Explain how the USART protocol works, including its frame format, baud rate, and the functions of the start, stop, and parity bits. Also explain how HAL code can be used to receive a string from a serial terminal application in interrupt mode and echo the received string back to the terminal."
+   ],
+   "notes_see": [
+    "M3:2-12",
+    "M3:32",
+    "M3:48",
+    "M3:3",
+    "M3:5-15",
+    "M3:21",
+    "M3:53"
+   ],
+   "notes_see_src": [
+    [
+     "M3 MC- KTUNOTES.LIVE ",
+     2,
+     12
+    ],
+    [
+     "M3 MC- KTUNOTES.LIVE ",
+     32,
+     32
+    ],
+    [
+     "M3 MC- KTUNOTES.LIVE ",
+     48,
+     48
+    ],
+    [
+     "PBCST504 MC M3 -KTUNOTES.LIVE",
+     3,
+     3
+    ],
+    [
+     "PBCST504 MC M3 -KTUNOTES.LIVE",
+     5,
+     15
+    ],
+    [
+     "PBCST504 MC M3 -KTUNOTES.LIVE",
+     21,
+     21
+    ],
+    [
+     "PBCST504 MC M3 -KTUNOTES.LIVE",
+     53,
+     53
+    ]
+   ],
+   "covers": [
+    "Serial port terminal Application",
+    "USART frame format (start, data, parity, stop), 8N1",
+    "Baud rate and transmission time",
+    "HAL UART receive in interrupt mode, echo"
+   ],
+   "syllabus_items": [
+    "Serial port terminal Application",
+    "Serial communication (USART, I2C, SPI, CAN)"
+   ]
+  },
+  "I2C_BUS_PROTOCOL_ADDRESSING_PULL_UP_RESI": {
+   "name": "I2C Bus Protocol: Addressing, Pull-Up Resistors & Sensor Interfacing",
+   "module": 3,
+   "syllabus": "in",
+   "model": true,
+   "notes": [],
+   "weight_hint": 0.235,
+   "source": "ktunotes topics page",
+   "examples": [
+    "Explain the complete byte transfer sequence on an I2C bus including START, 7-bit slave address, R/W bit, ACK/NACK generation, data byte transfer, and STOP condition with timing diagrams.",
+    "Explain the differences between 7-bit and 10-bit I2C addressing, and describe the purpose and importance of pull-up resistors on the SDA and SCL lines."
+   ],
+   "notes_see": [
+    "M3:13-19",
+    "M3:22",
+    "M3:26",
+    "M3:35-37",
+    "M3:16-20",
+    "M3:29",
+    "M3:34-35",
+    "M3:37",
+    "M3:52"
+   ],
+   "notes_see_src": [
+    [
+     "M3 MC- KTUNOTES.LIVE ",
+     13,
+     19
+    ],
+    [
+     "M3 MC- KTUNOTES.LIVE ",
+     22,
+     22
+    ],
+    [
+     "M3 MC- KTUNOTES.LIVE ",
+     26,
+     26
+    ],
+    [
+     "M3 MC- KTUNOTES.LIVE ",
+     35,
+     37
+    ],
+    [
+     "PBCST504 MC M3 -KTUNOTES.LIVE",
+     16,
+     20
+    ],
+    [
+     "PBCST504 MC M3 -KTUNOTES.LIVE",
+     29,
+     29
+    ],
+    [
+     "PBCST504 MC M3 -KTUNOTES.LIVE",
+     34,
+     35
+    ],
+    [
+     "PBCST504 MC M3 -KTUNOTES.LIVE",
+     37,
+     37
+    ],
+    [
+     "PBCST504 MC M3 -KTUNOTES.LIVE",
+     52,
+     52
+    ]
+   ],
+   "covers": [
+    "START",
+    "High-Speed Mode 3.4 Mbit/s",
+    "Disadvantages",
+    "Applications of I\u00b2C",
+    "SS / CS",
+    "Components Required",
+    "I\u00b2C Bus",
+    "Working Principle",
+    "Displaying the Temperature on LCD",
+    "C",
+    "Software Flowchart",
+    "I\u00b2C \u2013 Inter-Integrated Circuit"
+   ],
+   "syllabus_items": [
+    "Interfacing an I2C Temperature Sensor and Displaying Data on an LCD"
+   ],
+   "split": true,
+   "effort_pages": 0,
+   "effort_share": 0.25
+  },
+  "SPI_PROTOCOL_FOUR_WIRE_BUS_CLOCK_POLARIT": {
+   "name": "SPI Protocol: Four-Wire Bus, Clock Polarity/Phase & EEPROM Interfacing",
+   "module": 3,
+   "syllabus": "in",
+   "model": true,
+   "notes": [],
+   "weight_hint": 1.48,
+   "source": "ktunotes topics page",
+   "examples": [
+    "Explain the four SPI operating modes based on Clock Polarity (CPOL) and Clock Phase (CPHA) with timing diagrams.",
+    "Describe the steps and SPI command sequences required to interface an external SPI-based EEPROM with an STM32 microcontroller for reading and writing data."
+   ],
+   "notes_see": [
+    "M3:20",
+    "M3:23-25",
+    "M3:39-45",
+    "M3:22-25",
+    "M3:38-40"
+   ],
+   "notes_see_src": [
+    [
+     "M3 MC- KTUNOTES.LIVE ",
+     20,
+     20
+    ],
+    [
+     "M3 MC- KTUNOTES.LIVE ",
+     23,
+     25
+    ],
+    [
+     "M3 MC- KTUNOTES.LIVE ",
+     39,
+     45
+    ],
+    [
+     "PBCST504 MC M3 -KTUNOTES.LIVE",
+     22,
+     25
+    ],
+    [
+     "PBCST504 MC M3 -KTUNOTES.LIVE",
+     38,
+     40
+    ]
+   ],
+   "covers": [
+    "High-speed communication",
+    "Introduction",
+    "SPI Interface",
+    "EEPROM Organization",
+    "SPI EEPROM Write Operation",
+    "SPI EEPROM Read Operation",
+    "Status Register",
+    "SPI Communication Format",
+    "STM32 Software Algorithm",
+    "STM32 HAL Program Structure",
+    "Advantages of SPI EEPROM",
+    "Applications"
+   ],
+   "syllabus_items": [
+    "writing to and Reading from an SPI",
+    "based EEPROM"
+   ]
+  },
+  "IOT_ARCHITECTURE_PROTOCOLS_MQTT_VS_COAP_": {
+   "name": "IoT Architecture, Protocols (MQTT vs CoAP) & Embedded Security",
+   "module": 4,
+   "syllabus": "in",
+   "model": true,
+   "notes": [],
+   "weight_hint": 1.48,
+   "source": "ktunotes topics page",
+   "examples": [
+    "Identify two common security threats to IoT devices and explain the security principle or mechanism that can be employed to mitigate each threat.",
+    "Describe the different layers of IoT architecture and explain the role of each layer. Compare the MQTT and CoAP communication protocols in terms of their underlying transport protocols, communication models, and suitability for resource-constrained IoT devices."
+   ],
+   "notes_see": [
+    "M4:3",
+    "M4:9-10",
+    "M4:14-18",
+    "M4:20",
+    "M4:22-23",
+    "M4:25",
+    "M4:28-31",
+    "M4:47",
+    "M4:49",
+    "M4:51",
+    "M4:53",
+    "M4:57",
+    "M4:60",
+    "M4:62"
+   ],
+   "notes_see_src": [
+    [
+     "PBCST504 MC M4-KTUNOTES.LIVE",
+     3,
+     3
+    ],
+    [
+     "PBCST504 MC M4-KTUNOTES.LIVE",
+     9,
+     10
+    ],
+    [
+     "PBCST504 MC M4-KTUNOTES.LIVE",
+     14,
+     18
+    ],
+    [
+     "PBCST504 MC M4-KTUNOTES.LIVE",
+     20,
+     20
+    ],
+    [
+     "PBCST504 MC M4-KTUNOTES.LIVE",
+     22,
+     23
+    ],
+    [
+     "PBCST504 MC M4-KTUNOTES.LIVE",
+     25,
+     25
+    ],
+    [
+     "PBCST504 MC M4-KTUNOTES.LIVE",
+     28,
+     31
+    ],
+    [
+     "PBCST504 MC M4-KTUNOTES.LIVE",
+     47,
+     47
+    ],
+    [
+     "PBCST504 MC M4-KTUNOTES.LIVE",
+     49,
+     49
+    ],
+    [
+     "PBCST504 MC M4-KTUNOTES.LIVE",
+     51,
+     51
+    ],
+    [
+     "PBCST504 MC M4-KTUNOTES.LIVE",
+     53,
+     53
+    ],
+    [
+     "PBCST504 MC M4-KTUNOTES.LIVE",
+     57,
+     57
+    ],
+    [
+     "PBCST504 MC M4-KTUNOTES.LIVE",
+     60,
+     60
+    ],
+    [
+     "PBCST504 MC M4-KTUNOTES.LIVE",
+     62,
+     62
+    ]
+   ],
+   "covers": [
+    "Learning Objectives",
+    "IoT Characteristics",
+    "IoT Architecture",
+    "IoT Protocols: Why Protocols Matter",
+    "MQTT \u2014 Message Queuing Telemetry Transport",
+    "MQTT",
+    "Publisher",
+    "Broker",
+    "Subscriber",
+    "Topic",
+    "Advantages and limitations of MQTT",
+    "MQTT QoS Levels"
+   ],
+   "syllabus_items": [
+    "Introduction to IoT",
+    "IoT Architecture",
+    "Protocols (MQTT, CoAP)",
+    "IoT Security",
+    "Small home/office security system"
+   ]
+  },
+  "WIRELESS_COMMUNICATION_MODULES_GSM_BLUET": {
+   "name": "Wireless Communication Modules: GSM, Bluetooth & LoRa",
+   "module": 4,
+   "syllabus": "in",
+   "model": true,
+   "notes": [],
+   "weight_hint": 1.3,
+   "source": "ktunotes topics page",
+   "examples": [
+    "Explain how an STM32 microcontroller can be interfaced with a GSM module using AT commands to send sensor alert SMS and establish an HTTP connection.",
+    "Explain the working principle of LoRa wireless technology. Contrast LoRaWAN with cellular GSM in terms of range, battery life, data rate, and operating frequency bands."
+   ],
+   "notes_see": [
+    "M4:2",
+    "M4:4",
+    "M4:13",
+    "M4:32-45",
+    "M4:48",
+    "M4:61"
+   ],
+   "notes_see_src": [
+    [
+     "PBCST504 MC M4-KTUNOTES.LIVE",
+     2,
+     2
+    ],
+    [
+     "PBCST504 MC M4-KTUNOTES.LIVE",
+     4,
+     4
+    ],
+    [
+     "PBCST504 MC M4-KTUNOTES.LIVE",
+     13,
+     13
+    ],
+    [
+     "PBCST504 MC M4-KTUNOTES.LIVE",
+     32,
+     45
+    ],
+    [
+     "PBCST504 MC M4-KTUNOTES.LIVE",
+     48,
+     48
+    ],
+    [
+     "PBCST504 MC M4-KTUNOTES.LIVE",
+     61,
+     61
+    ]
+   ],
+   "covers": [
+    "IoT, Wireless Communication, and RTOS",
+    "Introduction to IoT",
+    "IoT Architecture: Example",
+    "GSM Communication with STM32",
+    "GSM: Making a Voice Call",
+    "Hang up using the appropriate command.                                        Mobile Phone",
+    "GSM: Sending an SMS",
+    "GSM: Internet / Packet Data",
+    "Bluetooth Communication Basics",
+    "Bluetooth Data Flow with STM32",
+    "Smartphone",
+    "LoRa Communication"
+   ],
+   "syllabus_items": [
+    "Interfacing GSM (Call, SMS, Internet)",
+    "Bluetooth Communication Basics",
+    "LoRa Communication Basics and Applications",
+    "Designing an IoT-Based Home Automation System"
+   ]
+  },
+  "FREERTOS_ON_STM32_TASK_CREATION_PRIORITY": {
+   "name": "FreeRTOS on STM32: Task Creation, Priority Scheduling, Queues & Semaphores",
+   "module": 4,
+   "syllabus": "in",
+   "model": true,
+   "notes": [],
+   "weight_hint": 1.54,
+   "source": "ktunotes topics page",
+   "examples": [
+    "Explain the concept of a queue in FreeRTOS and distinguish it from a counting semaphore, particularly in the context of inter-task communication and synchronization.",
+    "Explain how FreeRTOS can be implemented on an STM32 to create two tasks that blink two LEDs at different rates using vTaskDelay(). Also, describe how a third task can be synchronized using a binary semaphore released by a button interrupt, and explain the purpose and meaning of each parameter passed to xTaskCreate()."
+   ],
+   "notes_see": [
+    "M4:59"
+   ],
+   "notes_see_src": [
+    [
+     "PBCST504 MC M4-KTUNOTES.LIVE",
+     59,
+     59
+    ]
+   ],
+   "covers": [],
+   "syllabus_items": [
+    "Task Creation, Scheduling, and Management",
+    "RTOS Timers, Delays, and RTC Integration",
+    "Queues and Semaphores"
+   ]
+  },
+  "ARM_TRUSTZONE_TECHNOLOGY_FAULT_DEBUGGING": {
+   "name": "ARM TrustZone Technology & Fault Debugging on STM32U575",
+   "module": 4,
+   "syllabus": "in",
+   "model": true,
+   "notes": [],
+   "weight_hint": 1.42,
+   "source": "ktunotes topics page",
+   "examples": [
+    "How does fault analysis help in debugging embedded systems? Mention any two common processor faults (e.g. HardFault, UsageFault) and how fault status registers assist in diagnosis.",
+    "Briefly explain the security architecture and steps involved in implementing ARM TrustZone technology on the STM32U575 microcontroller (Secure vs Non-Secure domains, SAU, IDAU)."
+   ],
+   "notes_see": [
+    "M4:46",
+    "M4:52",
+    "M4:58"
+   ],
+   "notes_see_src": [
+    [
+     "PBCST504 MC M4-KTUNOTES.LIVE",
+     46,
+     46
+    ],
+    [
+     "PBCST504 MC M4-KTUNOTES.LIVE",
+     52,
+     52
+    ],
+    [
+     "PBCST504 MC M4-KTUNOTES.LIVE",
+     58,
+     58
+    ]
+   ],
+   "covers": [
+    "Introduction to ARM TrustZone",
+    "Secure and Non-secure states",
+    "Secure boot and TrustZone"
+   ],
+   "syllabus_items": [
+    "Introduction to ARM Trust Zone",
+    "Trust Zone",
+    "Implementing Trust Zone in STM32U575",
+    "Advanced Debugging and Optimization",
+    "Debugging Strategies and Tools Suggestion on Project Topics \u25cf Identify real world problems",
+    "ARM based voice response system etc"
+   ]
+  },
+  "EMBEDDED_C_PROGRAMMING_BASICS": {
+   "name": "Embedded C: Program Structure, Development Cycle & Data Types",
+   "module": 1,
+   "syllabus": "in",
+   "model": false,
+   "notes": [],
+   "weight_hint": 0.6,
+   "source": "syllabus (hand-added)",
+   "notes_see": [
+    "M1:5-11"
+   ],
+   "covers": [
+    "Introduction to Embedded C",
+    "Embedded C vs C",
+    "Embedded C development cycle"
+   ]
+  },
+  "IOT_HOME_AUTOMATION_DESIGN": {
+   "name": "Designing an IoT-Based Home Automation System",
+   "module": 4,
+   "syllabus": "in",
+   "model": false,
+   "notes": [],
+   "weight_hint": 0.6,
+   "source": "syllabus (hand-added)",
+   "notes_see": [],
+   "covers": [
+    "Designing an IoT-Based Home Automation System",
+    "Project topics: home/office security, voice response"
+   ]
+  },
+  "CODE_MEMORY_OPTIMIZATION_DEBUG_TOOLS": {
+   "name": "Code & Memory Optimization, Debugging Strategies and Tools",
+   "module": 4,
+   "syllabus": "in",
+   "model": false,
+   "notes": [],
+   "weight_hint": 0.6,
+   "source": "syllabus (hand-added)",
+   "notes_see": [],
+   "covers": [
+    "Code and Memory Optimization Techniques",
+    "Debugging Strategies and Tools"
+   ]
+  },
+  "OFF_SYLLABUS": {
+   "name": "Not in the current syllabus (old-course questions)",
+   "module": 0,
+   "syllabus": "old",
+   "model": false,
+   "notes": [],
+   "source": "bucket"
+  },
+  "STM32_INTERRUPT_HANDLING": {
+   "name": "Interrupt Handling on STM32: Polling vs Interrupts, NVIC, EXTI & ISRs",
+   "module": 2,
+   "syllabus": "in",
+   "model": true,
+   "notes": [],
+   "weight_hint": 0.74,
+   "source": "ktunotes topics page",
+   "examples": [],
+   "notes_see": [
+    "M2:11",
+    "M2:17-18",
+    "M2:24",
+    "M2:31-32",
+    "M2:35",
+    "M2:3",
+    "M2:6",
+    "M2:10-12",
+    "M2:17-18",
+    "M2:45-50",
+    "M2:52"
+   ],
+   "notes_see_src": [
+    [
+     "M2 MC-KTUNOTES.LIVE",
+     11,
+     11
+    ],
+    [
+     "M2 MC-KTUNOTES.LIVE",
+     17,
+     18
+    ],
+    [
+     "M2 MC-KTUNOTES.LIVE",
+     24,
+     24
+    ],
+    [
+     "M2 MC-KTUNOTES.LIVE",
+     31,
+     32
+    ],
+    [
+     "M2 MC-KTUNOTES.LIVE",
+     35,
+     35
+    ],
+    [
+     "PBCST504 MC M2-KTUNOTES.LIVE",
+     3,
+     3
+    ],
+    [
+     "PBCST504 MC M2-KTUNOTES.LIVE",
+     6,
+     6
+    ],
+    [
+     "PBCST504 MC M2-KTUNOTES.LIVE",
+     10,
+     12
+    ],
+    [
+     "PBCST504 MC M2-KTUNOTES.LIVE",
+     17,
+     18
+    ],
+    [
+     "PBCST504 MC M2-KTUNOTES.LIVE",
+     45,
+     50
+    ],
+    [
+     "PBCST504 MC M2-KTUNOTES.LIVE",
+     52,
+     52
+    ]
+   ],
+   "covers": [
+    "Interrupt Handling",
+    "Polling vs interrupt-driven I/O",
+    "External interrupt (EXTI) configuration in HAL",
+    "Interrupt types, vector table, maskable vs non-maskable"
+   ],
+   "syllabus_items": [
+    "Interrupt Handling",
+    "Timer and Counter Applications",
+    "Basic Timer Configuration",
+    "Timers as Counters, Timer",
+    "Time Clock (RTC)"
+   ]
+  },
+  "STM32_TIMERS_COUNTERS_RTC": {
+   "name": "STM32 Timers, Counters, PWM & Real-Time Clock (RTC)",
+   "module": 2,
+   "syllabus": "in",
+   "model": true,
+   "notes": [],
+   "weight_hint": 0.74,
+   "source": "ktunotes topics page",
+   "examples": [],
+   "notes_see": [
+    "M2:11",
+    "M2:17-18",
+    "M2:24",
+    "M2:31-32",
+    "M2:35",
+    "M2:3",
+    "M2:6",
+    "M2:10-12",
+    "M2:17-18",
+    "M2:45-50",
+    "M2:52"
+   ],
+   "notes_see_src": [
+    [
+     "M2 MC-KTUNOTES.LIVE",
+     11,
+     11
+    ],
+    [
+     "M2 MC-KTUNOTES.LIVE",
+     17,
+     18
+    ],
+    [
+     "M2 MC-KTUNOTES.LIVE",
+     24,
+     24
+    ],
+    [
+     "M2 MC-KTUNOTES.LIVE",
+     31,
+     32
+    ],
+    [
+     "M2 MC-KTUNOTES.LIVE",
+     35,
+     35
+    ],
+    [
+     "PBCST504 MC M2-KTUNOTES.LIVE",
+     3,
+     3
+    ],
+    [
+     "PBCST504 MC M2-KTUNOTES.LIVE",
+     6,
+     6
+    ],
+    [
+     "PBCST504 MC M2-KTUNOTES.LIVE",
+     10,
+     12
+    ],
+    [
+     "PBCST504 MC M2-KTUNOTES.LIVE",
+     17,
+     18
+    ],
+    [
+     "PBCST504 MC M2-KTUNOTES.LIVE",
+     45,
+     50
+    ],
+    [
+     "PBCST504 MC M2-KTUNOTES.LIVE",
+     52,
+     52
+    ]
+   ],
+   "covers": [
+    "Basic Timer Configuration (prescaler, ARR)",
+    "Timers as Counters",
+    "Timer-Based Real-Time Clock (RTC), alarms",
+    "PWM"
+   ],
+   "syllabus_items": [
+    "Interrupt Handling",
+    "Timer and Counter Applications",
+    "Basic Timer Configuration",
+    "Timers as Counters, Timer",
+    "Time Clock (RTC)"
+   ]
+  },
+  "GPIO_LED_SEVEN_SEGMENT_RELAY": {
+   "name": "GPIO with HAL: LED Blinking, Seven-Segment Display & Relay Interfacing",
+   "module": 2,
+   "syllabus": "in",
+   "model": true,
+   "notes": [],
+   "weight_hint": 0.77,
+   "source": "ktunotes topics page",
+   "examples": [],
+   "notes_see": [
+    "M2:5",
+    "M2:16",
+    "M2:43-54",
+    "M2:57",
+    "M2:9",
+    "M2:23-28"
+   ],
+   "notes_see_src": [
+    [
+     "M2 MC-KTUNOTES.LIVE",
+     5,
+     5
+    ],
+    [
+     "M2 MC-KTUNOTES.LIVE",
+     16,
+     16
+    ],
+    [
+     "M2 MC-KTUNOTES.LIVE",
+     43,
+     54
+    ],
+    [
+     "M2 MC-KTUNOTES.LIVE",
+     57,
+     57
+    ],
+    [
+     "PBCST504 MC M2-KTUNOTES.LIVE",
+     9,
+     9
+    ],
+    [
+     "PBCST504 MC M2-KTUNOTES.LIVE",
+     23,
+     28
+    ]
+   ],
+   "covers": [
+    "Writing and Debugging Your First Program (LED Interfacing)",
+    "Interfacing Seven-Segment Display (segment codes)",
+    "Relay Interfacing"
+   ],
+   "syllabus_items": [
+    "Segment Display",
+    "LCD Display, and Matrix Keypad"
+   ]
+  },
+  "LCD_MATRIX_KEYPAD": {
+   "name": "16x2 LCD (4-bit mode) & Matrix Keypad Interfacing",
+   "module": 2,
+   "syllabus": "in",
+   "model": true,
+   "notes": [],
+   "weight_hint": 0.77,
+   "source": "ktunotes topics page",
+   "examples": [],
+   "notes_see": [
+    "M2:5",
+    "M2:16",
+    "M2:43-54",
+    "M2:57",
+    "M2:9",
+    "M2:23-28"
+   ],
+   "notes_see_src": [
+    [
+     "M2 MC-KTUNOTES.LIVE",
+     5,
+     5
+    ],
+    [
+     "M2 MC-KTUNOTES.LIVE",
+     16,
+     16
+    ],
+    [
+     "M2 MC-KTUNOTES.LIVE",
+     43,
+     54
+    ],
+    [
+     "M2 MC-KTUNOTES.LIVE",
+     57,
+     57
+    ],
+    [
+     "PBCST504 MC M2-KTUNOTES.LIVE",
+     9,
+     9
+    ],
+    [
+     "PBCST504 MC M2-KTUNOTES.LIVE",
+     23,
+     28
+    ]
+   ],
+   "covers": [
+    "Interfacing LCD Display (4-bit mode, init sequence, command/data)",
+    "Matrix Keypad scanning"
+   ],
+   "syllabus_items": [
+    "Segment Display",
+    "LCD Display, and Matrix Keypad"
+   ]
+  },
+  "STM32_ADC_SENSORS": {
+   "name": "ADC on STM32: Potentiometer, Temperature Sensor, LDR & Microphone",
+   "module": 2,
+   "syllabus": "in",
+   "model": true,
+   "notes": [],
+   "weight_hint": 0.74,
+   "source": "ktunotes topics page",
+   "examples": [],
+   "notes_see": [
+    "M2:6",
+    "M2:13-14",
+    "M2:22-23",
+    "M2:29-30",
+    "M2:58-61",
+    "M2:64-74",
+    "M2:76-86",
+    "M2:7-8",
+    "M2:21",
+    "M2:29",
+    "M2:31-44"
+   ],
+   "notes_see_src": [
+    [
+     "M2 MC-KTUNOTES.LIVE",
+     6,
+     6
+    ],
+    [
+     "M2 MC-KTUNOTES.LIVE",
+     13,
+     14
+    ],
+    [
+     "M2 MC-KTUNOTES.LIVE",
+     22,
+     23
+    ],
+    [
+     "M2 MC-KTUNOTES.LIVE",
+     29,
+     30
+    ],
+    [
+     "M2 MC-KTUNOTES.LIVE",
+     58,
+     61
+    ],
+    [
+     "M2 MC-KTUNOTES.LIVE",
+     64,
+     74
+    ],
+    [
+     "M2 MC-KTUNOTES.LIVE",
+     76,
+     86
+    ],
+    [
+     "PBCST504 MC M2-KTUNOTES.LIVE",
+     7,
+     8
+    ],
+    [
+     "PBCST504 MC M2-KTUNOTES.LIVE",
+     21,
+     21
+    ],
+    [
+     "PBCST504 MC M2-KTUNOTES.LIVE",
+     29,
+     29
+    ],
+    [
+     "PBCST504 MC M2-KTUNOTES.LIVE",
+     31,
+     44
+    ]
+   ],
+   "covers": [
+    "Analog to Digital Conversion",
+    "Potentiometer, temperature sensor (LM35), LDR, Microphone",
+    "Polling mode ADC reads with HAL"
+   ],
+   "syllabus_items": [
+    "Relay Interfacing",
+    "Simple DAC Output Generation"
+   ]
+  },
+  "STM32_DAC_SINE_AUDIO": {
+   "name": "DAC on STM32: Simple Output, Sine Wave & Audio Signal Generation",
+   "module": 2,
+   "syllabus": "in",
+   "model": true,
+   "notes": [],
+   "weight_hint": 0.74,
+   "source": "ktunotes topics page",
+   "examples": [],
+   "notes_see": [
+    "M2:6",
+    "M2:13-14",
+    "M2:22-23",
+    "M2:29-30",
+    "M2:58-61",
+    "M2:64-74",
+    "M2:76-86",
+    "M2:7-8",
+    "M2:21",
+    "M2:29",
+    "M2:31-44"
+   ],
+   "notes_see_src": [
+    [
+     "M2 MC-KTUNOTES.LIVE",
+     6,
+     6
+    ],
+    [
+     "M2 MC-KTUNOTES.LIVE",
+     13,
+     14
+    ],
+    [
+     "M2 MC-KTUNOTES.LIVE",
+     22,
+     23
+    ],
+    [
+     "M2 MC-KTUNOTES.LIVE",
+     29,
+     30
+    ],
+    [
+     "M2 MC-KTUNOTES.LIVE",
+     58,
+     61
+    ],
+    [
+     "M2 MC-KTUNOTES.LIVE",
+     64,
+     74
+    ],
+    [
+     "M2 MC-KTUNOTES.LIVE",
+     76,
+     86
+    ],
+    [
+     "PBCST504 MC M2-KTUNOTES.LIVE",
+     7,
+     8
+    ],
+    [
+     "PBCST504 MC M2-KTUNOTES.LIVE",
+     21,
+     21
+    ],
+    [
+     "PBCST504 MC M2-KTUNOTES.LIVE",
+     29,
+     29
+    ],
+    [
+     "PBCST504 MC M2-KTUNOTES.LIVE",
+     31,
+     44
+    ]
+   ],
+   "covers": [
+    "Simple DAC Output Generation",
+    "Generating a Sine Wave (lookup table)",
+    "Audio Signal Generation"
+   ],
+   "syllabus_items": [
+    "Relay Interfacing",
+    "Simple DAC Output Generation"
+   ]
+  },
+  "CAN_BUS_STM32": {
+   "name": "CAN Bus: Frame Format, Arbitration & CAN between STM32U575 Boards",
+   "module": 3,
+   "syllabus": "in",
+   "model": true,
+   "notes": [],
+   "weight_hint": 0.71,
+   "source": "ktunotes topics page",
+   "examples": [],
+   "notes_see": [
+    "M3:27-31",
+    "M3:33-34",
+    "M3:46-47",
+    "M3:49-63",
+    "M3:2",
+    "M3:4",
+    "M3:26-28",
+    "M3:30-33",
+    "M3:41-51",
+    "M3:54"
+   ],
+   "notes_see_src": [
+    [
+     "M3 MC- KTUNOTES.LIVE ",
+     27,
+     31
+    ],
+    [
+     "M3 MC- KTUNOTES.LIVE ",
+     33,
+     34
+    ],
+    [
+     "M3 MC- KTUNOTES.LIVE ",
+     46,
+     47
+    ],
+    [
+     "M3 MC- KTUNOTES.LIVE ",
+     49,
+     63
+    ],
+    [
+     "PBCST504 MC M3 -KTUNOTES.LIVE",
+     2,
+     2
+    ],
+    [
+     "PBCST504 MC M3 -KTUNOTES.LIVE",
+     4,
+     4
+    ],
+    [
+     "PBCST504 MC M3 -KTUNOTES.LIVE",
+     26,
+     28
+    ],
+    [
+     "PBCST504 MC M3 -KTUNOTES.LIVE",
+     30,
+     33
+    ],
+    [
+     "PBCST504 MC M3 -KTUNOTES.LIVE",
+     41,
+     51
+    ],
+    [
+     "PBCST504 MC M3 -KTUNOTES.LIVE",
+     54,
+     54
+    ]
+   ],
+   "covers": [
+    "CAN frame format, differential bus, arbitration",
+    "Configuring and Implementing CAN Communication between Multiple STM32U575 Microcontrollers"
+   ],
+   "syllabus_items": [
+    "Configuring and Implementing CAN Communication between Multiple STM32U575 Microcontrollers",
+    "Creating a USB HID Device for Keyboard / Mouse Emulation"
+   ]
+  },
+  "USB_HID_KEYBOARD_MOUSE": {
+   "name": "USB HID Device: Enumeration, HID Reports & Keyboard/Mouse Emulation",
+   "module": 3,
+   "syllabus": "in",
+   "model": true,
+   "notes": [],
+   "weight_hint": 0.71,
+   "source": "ktunotes topics page",
+   "examples": [],
+   "notes_see": [
+    "M3:27-31",
+    "M3:33-34",
+    "M3:46-47",
+    "M3:49-63",
+    "M3:2",
+    "M3:4",
+    "M3:26-28",
+    "M3:30-33",
+    "M3:41-51",
+    "M3:54"
+   ],
+   "notes_see_src": [
+    [
+     "M3 MC- KTUNOTES.LIVE ",
+     27,
+     31
+    ],
+    [
+     "M3 MC- KTUNOTES.LIVE ",
+     33,
+     34
+    ],
+    [
+     "M3 MC- KTUNOTES.LIVE ",
+     46,
+     47
+    ],
+    [
+     "M3 MC- KTUNOTES.LIVE ",
+     49,
+     63
+    ],
+    [
+     "PBCST504 MC M3 -KTUNOTES.LIVE",
+     2,
+     2
+    ],
+    [
+     "PBCST504 MC M3 -KTUNOTES.LIVE",
+     4,
+     4
+    ],
+    [
+     "PBCST504 MC M3 -KTUNOTES.LIVE",
+     26,
+     28
+    ],
+    [
+     "PBCST504 MC M3 -KTUNOTES.LIVE",
+     30,
+     33
+    ],
+    [
+     "PBCST504 MC M3 -KTUNOTES.LIVE",
+     41,
+     51
+    ],
+    [
+     "PBCST504 MC M3 -KTUNOTES.LIVE",
+     54,
+     54
+    ]
+   ],
+   "covers": [
+    "USB enumeration",
+    "HID report descriptor and reports",
+    "Creating a USB HID Device for Keyboard / Mouse Emulation"
+   ],
+   "syllabus_items": [
+    "Configuring and Implementing CAN Communication between Multiple STM32U575 Microcontrollers",
+    "Creating a USB HID Device for Keyboard / Mouse Emulation"
+   ]
+  }
+ }
+}

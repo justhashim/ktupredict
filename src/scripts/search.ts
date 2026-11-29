@@ -7,6 +7,8 @@ export interface IndexEntry {
   live: boolean;
   /** present (true) only for archive courses: a past result, still worth opening */
   archive?: boolean;
+  /** present (true) only for live first-exam courses: no past paper exists yet */
+  first_exam?: boolean;
 }
 
 const MAX = 20;

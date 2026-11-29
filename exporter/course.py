@@ -5,6 +5,7 @@ import math
 import re
 
 from .archive import SESSION_CODE, archive_block, real_paper, real_text_problems
+from .first_exam import build_practice_set2, coverage, model_left_out, syllabus_checks
 from .garble import build_vocab, question_clean, strip_notes
 from .gate import GateResult, garble_reasons, gate, papers_reasons
 from .headline import Headline, headline, modules_of
@@ -122,7 +123,14 @@ def build_course(ci: CourseInput, catalogue_entry: dict | None,
     snapshot, the forecast gate does not apply, and the text checks still do (including on the real paper)."""
     res = ci.results
     vocab = build_vocab(ci)
-    if archive is None:
+    first = archive is None and bool((override or {}).get("first_exam"))
+    if first:
+        # first-exam tier: rules 1 and 2, the holdout, the headline and the past-paper warnings do not apply
+        h = None
+        result = GateResult(True, [])
+        result.reasons, fe_info = syllabus_checks(ci)
+        result.passed = not result.reasons
+    elif archive is None:
         h = headline(ci)
         result = gate(ci, h, (override or {}).get("waive", ()))
         if result.released_under_bar is not None:
@@ -143,7 +151,16 @@ def build_course(ci: CourseInput, catalogue_entry: dict | None,
         extra = f" ({len(why) - 1} more)" if len(why) > 1 else ""
         result.reasons.append(f"Set 1 cannot be filled with clean text: {why[0]}{extra}")
         result.passed = False
-    set2 = build_set2(ci, vocab, set1) if set1 is not None else None
+    if first:
+        set2 = build_practice_set2(ci, vocab, set1) if set1 is not None else None
+        covered, of = coverage(ci, set1, set2)
+        if covered < of:
+            why2 = "" if set2 is not None else " (no Set 2: practice.json cannot fill every module with clean questions)"
+            result.reasons.append(f"first-exam tier needs Set 1 and Set 2 together to cover every topic "
+                                  f"(they cover {covered} of {of}){why2}")
+        result.passed = not result.reasons
+    else:
+        set2 = build_set2(ci, vocab, set1) if set1 is not None else None
 
     ranks = {t["key"]: t["rank"] for t in res["topics"]}
     urls, files = notes_urls(ci.materials), notes_files(ci.materials)
@@ -164,7 +181,7 @@ def build_course(ci: CourseInput, catalogue_entry: dict | None,
     topics = []
     for t in res["topics"]:
         meta = ci.topics.get(t["key"], {})
-        past, past_total = _past_questions(ci, vocab, t["key"], t["name"], t.get("covers"))
+        past, past_total = ([], 0) if first else _past_questions(ci, vocab, t["key"], t["name"], t.get("covers"))
         topics.append({
             "rank": t["rank"], "name": t["name"], "module": t["module"],
             "tier": tier_for(t["rank"], n_topics), "asked": t["asked"], "papers": n_papers,
@@ -201,7 +218,7 @@ def build_course(ci: CourseInput, catalogue_entry: dict | None,
         "confidence": {
             "papers_used": [p.get("label") for p in res.get("papers", [])],
             "basis": h.basis if h else None,
-            "backtest": res.get("backtest", {}),
+            "backtest": {} if first else res.get("backtest", {}),
             "counts": {"papers": len(res.get("papers", [])), "questions": int(res.get("n_questions") or 0)},
         },
         "pdf": {"set1": f"/pdf/{code}-set1.pdf" if set1 else None,
@@ -215,6 +232,9 @@ def build_course(ci: CourseInput, catalogue_entry: dict | None,
                 continue
             for q in [*ps["A"], *[q for b in ps["B"] for o in b["options"] for q in o]]:
                 q["topic_came"] = q["topic_rank"] in came_ranks
+    if first and result.passed:
+        course["first_exam"] = {"reason": override["reason"], **fe_info, "covered": covered, "of": of,
+                                "model_left_out": model_left_out(ci, set1)}
     if result.passed and result.released_under_bar is not None:
         course["released_under_bar"] = dict(result.released_under_bar)
     if not result.passed:
