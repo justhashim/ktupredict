@@ -25,7 +25,7 @@ d1, x1 = outline("KTU", SIZE, 2, BASE)
 d2, x2 = outline("Predict", SIZE, x1 + 2, BASE)
 width = round(x2 + 4)
 logo = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {H}" width="{width}" height="{H}" role="img" aria-label="KTUPredict">
-  <style>.a{{fill:{INK}}}.b{{fill:{INK}}}@media (prefers-color-scheme:dark){{.a{{fill:#F8FAFF}}}}</style>
+  <style>.a{{fill:{INK}}}.b{{fill:{INK}}}@media (prefers-color-scheme:dark){{.a,.b{{fill:#F8FAFF}}}}</style>
   <rect x="{x1 + 1:.1f}" y="27" width="{x2 - x1 + 2:.1f}" height="14" rx="2" fill="{HL}"/>
   <path class="a" d="{d1}"/>
   <path class="b" d="{d2}"/>
