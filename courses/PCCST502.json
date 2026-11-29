@@ -1,0 +1,747 @@
+{
+ "code": "PCCST502",
+ "name": "Design and Analysis of Algorithms",
+ "old_codes": [
+  "CST306",
+  "CS302"
+ ],
+ "branches": [
+  "Computer Science and Engineering"
+ ],
+ "semester": "S5",
+ "scheme": "2024",
+ "status": "archive",
+ "generated": "2026-11-29",
+ "skill_version": null,
+ "pattern": {
+  "part_a": 8,
+  "part_a_marks": 3,
+  "part_b_marks": 9,
+  "modules": 4,
+  "total": 60
+ },
+ "headline": null,
+ "topics": [
+  {
+   "rank": 1,
+   "name": "Solving Recurrences: Master Theorem, Recursion Tree & Substitution Methods",
+   "module": 1,
+   "tier": "must",
+   "asked": 5,
+   "papers": 5,
+   "notes": [],
+   "came": true,
+   "marks": 14
+  },
+  {
+   "rank": 2,
+   "name": "Complexity Theory: P, NP, NP-Complete, Reductions & Cook's Theorem",
+   "module": 4,
+   "tier": "must",
+   "asked": 5,
+   "papers": 5,
+   "notes": [],
+   "came": true,
+   "marks": 9
+  },
+  {
+   "rank": 3,
+   "name": "Shortest Path Algorithms: Dijkstra & Bellman-Ford",
+   "module": 3,
+   "tier": "must",
+   "asked": 5,
+   "papers": 5,
+   "notes": [],
+   "came": true,
+   "marks": 4
+  },
+  {
+   "rank": 4,
+   "name": "Connected Components & Strongly Connected Components (Kosaraju's Algorithm)",
+   "module": 2,
+   "tier": "must",
+   "asked": 2,
+   "papers": 5,
+   "notes": [],
+   "came": false,
+   "marks": 0
+  },
+  {
+   "rank": 5,
+   "name": "Dynamic Programming: Principle of Optimality, 0/1 Knapsack, Floyd-Warshall & LCS",
+   "module": 3,
+   "tier": "must",
+   "asked": 5,
+   "papers": 5,
+   "notes": [],
+   "came": true,
+   "marks": 4
+  },
+  {
+   "rank": 6,
+   "name": "Divide and Conquer: Quick Sort, Merge Sort & Strassen's Matrix Multiplication",
+   "module": 1,
+   "tier": "must",
+   "asked": 5,
+   "papers": 5,
+   "notes": [],
+   "came": true,
+   "marks": 9
+  },
+  {
+   "rank": 7,
+   "name": "Branch and Bound: Traveling Salesperson Problem & 0/1 Knapsack",
+   "module": 4,
+   "tier": "must",
+   "asked": 5,
+   "papers": 5,
+   "notes": [],
+   "came": true,
+   "marks": 3
+  },
+  {
+   "rank": 8,
+   "name": "Greedy Strategy & Applications: Fractional Knapsack & Activity Selection Problem",
+   "module": 2,
+   "tier": "must",
+   "asked": 5,
+   "papers": 5,
+   "notes": [],
+   "came": true,
+   "marks": 5
+  },
+  {
+   "rank": 9,
+   "name": "Asymptotic Notations: Big-O, Big-Omega, Big-Theta, Little-o & Little-omega",
+   "module": 1,
+   "tier": "must",
+   "asked": 5,
+   "papers": 5,
+   "notes": [],
+   "came": true,
+   "marks": 3
+  },
+  {
+   "rank": 10,
+   "name": "Minimum Spanning Trees: Kruskal's & Prim's Algorithms",
+   "module": 3,
+   "tier": "must",
+   "asked": 5,
+   "papers": 5,
+   "notes": [],
+   "came": true,
+   "marks": 3
+  },
+  {
+   "rank": 11,
+   "name": "Backtracking: N-Queens, Sum of Subsets & Hamiltonian Circuit",
+   "module": 4,
+   "tier": "must",
+   "asked": 3,
+   "papers": 5,
+   "notes": [],
+   "came": true,
+   "marks": 3
+  },
+  {
+   "rank": 12,
+   "name": "Topological Sorting (DFS Finish Times & Kahn's Indegree Algorithm)",
+   "module": 2,
+   "tier": "must",
+   "asked": 4,
+   "papers": 5,
+   "notes": [],
+   "came": true,
+   "marks": 3
+  },
+  {
+   "rank": 13,
+   "name": "Analysis of Non-Recursive & Recursive Algorithms: Lower Bounds & Order Statistics",
+   "module": 1,
+   "tier": "must",
+   "asked": 4,
+   "papers": 5,
+   "notes": [],
+   "came": false,
+   "marks": 0
+  },
+  {
+   "rank": 14,
+   "name": "Approximation Algorithms: Vertex Cover & Traveling Salesperson Problem (TSP)",
+   "module": 4,
+   "tier": "must",
+   "asked": 3,
+   "papers": 5,
+   "notes": [],
+   "came": false,
+   "marks": 0
+  },
+  {
+   "rank": 15,
+   "name": "Graph Traversals (DFS & BFS) & Edge Classification: traversal, first, breadth",
+   "module": 2,
+   "tier": "high",
+   "asked": 3,
+   "papers": 5,
+   "notes": [],
+   "came": true,
+   "marks": 9
+  },
+  {
+   "rank": 16,
+   "name": "Dynamic Programming: Matrix Chain Multiplication & Optimal Binary Search Trees (OBST): sequence, whose, dimensions",
+   "module": 3,
+   "tier": "high",
+   "asked": 2,
+   "papers": 5,
+   "notes": [],
+   "came": true,
+   "marks": 5
+  },
+  {
+   "rank": 17,
+   "name": "Graph Traversals (DFS & BFS) & Edge Classification: problem, colouring, graph",
+   "module": 2,
+   "tier": "high",
+   "asked": 3,
+   "papers": 5,
+   "notes": [],
+   "came": false,
+   "marks": 0
+  },
+  {
+   "rank": 18,
+   "name": "Dynamic Programming: Matrix Chain Multiplication & Optimal Binary Search Trees (OBST): required, a2, optimum",
+   "module": 3,
+   "tier": "high",
+   "asked": 1,
+   "papers": 5,
+   "notes": [],
+   "came": false,
+   "marks": 0
+  },
+  {
+   "rank": 19,
+   "name": "Recurrence Equations, Solution of Recurrence Equations: Iteration Method",
+   "module": 1,
+   "tier": "high",
+   "asked": 5,
+   "papers": 5,
+   "notes": [],
+   "came": true,
+   "marks": 4
+  },
+  {
+   "rank": 20,
+   "name": "Classes: Randomized Algorithms",
+   "module": 4,
+   "tier": "high",
+   "asked": 3,
+   "papers": 5,
+   "notes": [],
+   "came": false,
+   "marks": 0
+  },
+  {
+   "rank": 21,
+   "name": "Graph Traversals (DFS & BFS) & Edge Classification: vertex, set, let",
+   "module": 2,
+   "tier": "high",
+   "asked": 1,
+   "papers": 5,
+   "notes": [],
+   "came": false,
+   "marks": 0
+  },
+  {
+   "rank": 22,
+   "name": "Dynamic Programming: Matrix Chain Multiplication & Optimal Binary Search Trees (OBST): dynamic, matrix, programming",
+   "module": 3,
+   "tier": "high",
+   "asked": 2,
+   "papers": 5,
+   "notes": [],
+   "came": false,
+   "marks": 0
+  },
+  {
+   "rank": 23,
+   "name": "AVL Property",
+   "module": 1,
+   "tier": "high",
+   "asked": 4,
+   "papers": 5,
+   "notes": [],
+   "came": true,
+   "marks": 3
+  },
+  {
+   "rank": 24,
+   "name": "Classes: Bin Packing",
+   "module": 4,
+   "tier": "high",
+   "asked": 2,
+   "papers": 5,
+   "notes": [],
+   "came": true,
+   "marks": 9
+  },
+  {
+   "rank": 25,
+   "name": "Graph Traversals (DFS & BFS) & Edge Classification: category, starting, order",
+   "module": 2,
+   "tier": "high",
+   "asked": 1,
+   "papers": 5,
+   "notes": [],
+   "came": false,
+   "marks": 0
+  },
+  {
+   "rank": 26,
+   "name": "Clearitt Learning",
+   "module": 1,
+   "tier": "high",
+   "asked": 4,
+   "papers": 5,
+   "notes": [],
+   "came": false,
+   "marks": 0
+  },
+  {
+   "rank": 27,
+   "name": "Definitions of Monte Carlo and Las Vegas algorithms",
+   "module": 4,
+   "tier": "high",
+   "asked": 3,
+   "papers": 5,
+   "notes": [],
+   "came": true,
+   "marks": 3
+  },
+  {
+   "rank": 28,
+   "name": "Dynamic Programming: Matrix Chain Multiplication & Optimal Binary Search Trees (OBST) (other)",
+   "module": 3,
+   "tier": "high",
+   "asked": 2,
+   "papers": 5,
+   "notes": [],
+   "came": false,
+   "marks": 0
+  },
+  {
+   "rank": 29,
+   "name": "Graph Traversals (DFS & BFS) & Edge Classification (other)",
+   "module": 2,
+   "tier": "quick",
+   "asked": 3,
+   "papers": 5,
+   "notes": [],
+   "came": false,
+   "marks": 0
+  },
+  {
+   "rank": 30,
+   "name": "Algorithms: Characteristics",
+   "module": 1,
+   "tier": "quick",
+   "asked": 1,
+   "papers": 5,
+   "notes": [],
+   "came": false,
+   "marks": 0
+  },
+  {
+   "rank": 31,
+   "name": "Clearitt Learning",
+   "module": 3,
+   "tier": "quick",
+   "asked": 2,
+   "papers": 5,
+   "notes": [],
+   "came": false,
+   "marks": 0
+  },
+  {
+   "rank": 32,
+   "name": "Clearitt Learning",
+   "module": 4,
+   "tier": "quick",
+   "asked": 0,
+   "papers": 5,
+   "notes": [],
+   "came": false,
+   "marks": 0
+  },
+  {
+   "rank": 33,
+   "name": "Clearitt Learning",
+   "module": 2,
+   "tier": "quick",
+   "asked": 3,
+   "papers": 5,
+   "notes": [],
+   "came": false,
+   "marks": 0
+  },
+  {
+   "rank": 34,
+   "name": "Why it matters?",
+   "module": 1,
+   "tier": "quick",
+   "asked": 2,
+   "papers": 5,
+   "notes": [],
+   "came": false,
+   "marks": 0
+  },
+  {
+   "rank": 35,
+   "name": "Algorithm FirstFit(s[1..n])",
+   "module": 4,
+   "tier": "quick",
+   "asked": 0,
+   "papers": 5,
+   "notes": [],
+   "came": false,
+   "marks": 0
+  },
+  {
+   "rank": 36,
+   "name": "Disjoint set operations",
+   "module": 2,
+   "tier": "quick",
+   "asked": 2,
+   "papers": 5,
+   "notes": [],
+   "came": true,
+   "marks": 3
+  },
+  {
+   "rank": 37,
+   "name": "Property 3: Transitive Property",
+   "module": 1,
+   "tier": "quick",
+   "asked": 0,
+   "papers": 5,
+   "notes": [],
+   "came": false,
+   "marks": 0
+  },
+  {
+   "rank": 38,
+   "name": "Clearitt Learning",
+   "module": 2,
+   "tier": "quick",
+   "asked": 1,
+   "papers": 5,
+   "notes": [],
+   "came": false,
+   "marks": 0
+  },
+  {
+   "rank": 39,
+   "name": "Comparing Polynomial Functions",
+   "module": 1,
+   "tier": "quick",
+   "asked": 0,
+   "papers": 5,
+   "notes": [],
+   "came": false,
+   "marks": 0
+  },
+  {
+   "rank": 40,
+   "name": "Union and find algorithms",
+   "module": 2,
+   "tier": "quick",
+   "asked": 1,
+   "papers": 5,
+   "notes": [],
+   "came": false,
+   "marks": 0
+  },
+  {
+   "rank": 41,
+   "name": "Criteria for Analysing Algorithms",
+   "module": 1,
+   "tier": "quick",
+   "asked": 0,
+   "papers": 5,
+   "notes": [],
+   "came": false,
+   "marks": 0
+  }
+ ],
+ "predicted": null,
+ "backup": null,
+ "module_notes": [],
+ "confidence": {
+  "papers_used": [
+   "Jun 2022 CST306",
+   "May 2023 CST306",
+   "Jun 2023 CST306",
+   "2024 CST306",
+   "Jan 2024 CST306"
+  ],
+  "basis": null,
+  "backtest": {
+   "20%": {
+    "mean": 0.3373076923076923,
+    "worst": 0.29,
+    "random": 0.24626794871794871
+   },
+   "30%": {
+    "mean": 0.5556410256410257,
+    "worst": 0.5512820512820513,
+    "random": 0.3481711538461538
+   },
+   "40%": {
+    "mean": 0.5956410256410256,
+    "worst": 0.5512820512820513,
+    "random": 0.45705320512820513
+   },
+   "50%": {
+    "mean": 0.7538461538461538,
+    "worst": 0.7,
+    "random": 0.5691025641025641
+   },
+   "60%": {
+    "mean": 0.8223076923076923,
+    "worst": 0.76,
+    "random": 0.6612615384615386
+   },
+   "70%": {
+    "mean": 0.8715384615384616,
+    "worst": 0.82,
+    "random": 0.7686384615384616
+   },
+   "80%": {
+    "mean": 0.9307692307692308,
+    "worst": 0.9,
+    "random": 0.8602685897435898
+   }
+  },
+  "counts": {
+   "papers": 5,
+   "questions": 131
+  }
+ },
+ "pdf": {
+  "set1": null,
+  "set2": null
+ },
+ "archive": {
+  "exam": "Nov 2026",
+  "n": 14,
+  "of": 41,
+  "share": "40%",
+  "total": 60,
+  "score": 47,
+  "random": 30,
+  "curve": [
+   {
+    "share": "20%",
+    "n": 7,
+    "forecast": 0.5,
+    "random": 0.2717
+   },
+   {
+    "share": "30%",
+    "n": 11,
+    "forecast": 0.7333333333333333,
+    "random": 0.3794
+   },
+   {
+    "share": "40%",
+    "n": 14,
+    "forecast": 0.7833333333333333,
+    "random": 0.49779999999999996
+   },
+   {
+    "share": "50%",
+    "n": 20,
+    "forecast": 0.85,
+    "random": 0.6057
+   },
+   {
+    "share": "60%",
+    "n": 26,
+    "forecast": 0.9,
+    "random": 0.6974
+   }
+  ],
+  "real_paper": [
+   {
+    "n": "A1",
+    "marks": 3,
+    "text": "Define Big-O, Big-Omega, Big-Theta with examples and graphs.",
+    "topic": "Asymptotic Notations: Big-O, Big-Omega, Big-Theta, Little-o & Little-omega",
+    "topic_rank": 9
+   },
+   {
+    "n": "A2",
+    "marks": 3,
+    "text": "Construct AVL tree inserting 1,2,3,4,5,6; state rotation at each insertion.",
+    "topic": "AVL Property",
+    "topic_rank": 23
+   },
+   {
+    "n": "A3",
+    "marks": 3,
+    "text": "Linked-list representation of UNION(5,9) for S1={2,5,7,10}, S2={3,6,9}.",
+    "topic": "Disjoint set operations",
+    "topic_rank": 36
+   },
+   {
+    "n": "A4",
+    "marks": 3,
+    "text": "Topological sort of DAG on A..I with intermediate steps.",
+    "topic": "Topological Sorting (DFS Finish Times & Kahn's Indegree Algorithm)",
+    "topic_rank": 12
+   },
+   {
+    "n": "A5",
+    "marks": 3,
+    "text": "Apply Kruskal's algorithm to find MST of given graph.",
+    "topic": "Minimum Spanning Trees: Kruskal's & Prim's Algorithms",
+    "topic_rank": 10
+   },
+   {
+    "n": "A6",
+    "marks": 3,
+    "text": "Write the control abstraction of backtracking.",
+    "topic": "Backtracking: N-Queens, Sum of Subsets & Hamiltonian Circuit",
+    "topic_rank": 11
+   },
+   {
+    "n": "A7",
+    "marks": 3,
+    "text": "Define Travelling Salesman Problem. Give an example.",
+    "topic": "Branch and Bound: Traveling Salesperson Problem & 0/1 Knapsack",
+    "topic_rank": 7
+   },
+   {
+    "n": "A8",
+    "marks": 3,
+    "text": "Differentiate Las Vegas and Monte Carlo algorithms with one example each.",
+    "topic": "Definitions of Monte Carlo and Las Vegas algorithms",
+    "topic_rank": 27
+   },
+   {
+    "n": "B9a",
+    "marks": 5,
+    "text": "Recursion tree: T(n)=T(n/4)+T(3n/4)+cn.",
+    "topic": "Solving Recurrences: Master Theorem, Recursion Tree & Substitution Methods",
+    "topic_rank": 1
+   },
+   {
+    "n": "B9b",
+    "marks": 4,
+    "text": "Substitution method: T(n)=3T(n/3)+cn^2.",
+    "topic": "Solving Recurrences: Master Theorem, Recursion Tree & Substitution Methods",
+    "topic_rank": 1
+   },
+   {
+    "n": "B10a",
+    "marks": 5,
+    "text": "State Master theorem; T(n)=2T(n/4)+sqrt(n) log^2 n.",
+    "topic": "Solving Recurrences: Master Theorem, Recursion Tree & Substitution Methods",
+    "topic_rank": 1
+   },
+   {
+    "n": "B10b",
+    "marks": 4,
+    "text": "Iteration method: T(n)=2T(n/2)+n^2.",
+    "topic": "Recurrence Equations, Solution of Recurrence Equations: Iteration Method",
+    "topic_rank": 19
+   },
+   {
+    "n": "B11a",
+    "marks": 4,
+    "text": "BFS traversal from A, alphabetical tie-break.",
+    "topic": "Graph Traversals (DFS & BFS) & Edge Classification: traversal, first, breadth",
+    "topic_rank": 15
+   },
+   {
+    "n": "B11b",
+    "marks": 5,
+    "text": "Explain Strassen's matrix multiplication with example; analyse complexity.",
+    "topic": "Divide and Conquer: Quick Sort, Merge Sort & Strassen's Matrix Multiplication",
+    "topic_rank": 6
+   },
+   {
+    "n": "B12a",
+    "marks": 5,
+    "text": "DFS algorithm; analyse time complexity with adjacency list.",
+    "topic": "Graph Traversals (DFS & BFS) & Edge Classification: traversal, first, breadth",
+    "topic_rank": 15
+   },
+   {
+    "n": "B12b",
+    "marks": 4,
+    "text": "2-way merge sort on [24,18,21,15,30,12,27,9]; recurrence and complexity.",
+    "topic": "Divide and Conquer: Quick Sort, Merge Sort & Strassen's Matrix Multiplication",
+    "topic_rank": 6
+   },
+   {
+    "n": "B13a",
+    "marks": 4,
+    "text": "Dijkstra from A on given directed graph.",
+    "topic": "Shortest Path Algorithms: Dijkstra & Bellman-Ford",
+    "topic_rank": 3
+   },
+   {
+    "n": "B13b",
+    "marks": 5,
+    "text": "Fractional knapsack n=4, m=25, W=(20,15,10,5), P=(40,30,25,10).",
+    "topic": "Greedy Strategy & Applications: Fractional Knapsack & Activity Selection Problem",
+    "topic_rank": 8
+   },
+   {
+    "n": "B14a",
+    "marks": 4,
+    "text": "Write Floyd-Warshall all-pairs shortest path algorithm.",
+    "topic": "Dynamic Programming: Principle of Optimality, 0/1 Knapsack, Floyd-Warshall & LCS",
+    "topic_rank": 5
+   },
+   {
+    "n": "B14b",
+    "marks": 5,
+    "text": "Optimal parenthesization A1A2A3: 5x4, 4x6, 6x2; min scalar multiplications.",
+    "topic": "Dynamic Programming: Matrix Chain Multiplication & Optimal Binary Search Trees (OBST): sequence, whose, dimensions",
+    "topic_rank": 16
+   },
+   {
+    "n": "B15a",
+    "marks": 3,
+    "text": "Define Bin Packing formally: objective and constraints.",
+    "topic": "Classes: Bin Packing",
+    "topic_rank": 24
+   },
+   {
+    "n": "B15b",
+    "marks": 6,
+    "text": "Items 4,8,2,6,5 (cap 10): FF, BF, FFD; compare; optimal bins.",
+    "topic": "Classes: Bin Packing",
+    "topic_rank": 24
+   },
+   {
+    "n": "B16a",
+    "marks": 3,
+    "text": "Minimum vertex cover and maximum clique of given 5-vertex graph.",
+    "topic": "Complexity Theory: P, NP, NP-Complete, Reductions & Cook's Theorem",
+    "topic_rank": 2
+   },
+   {
+    "n": "B16b",
+    "marks": 6,
+    "text": "Define NP-Complete; prove Vertex Cover is NP-Complete.",
+    "topic": "Complexity Theory: P, NP, NP-Complete, Reductions & Cook's Theorem",
+    "topic_rank": 2
+   }
+  ],
+  "came": 18
+ }
+}
