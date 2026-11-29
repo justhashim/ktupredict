@@ -12,6 +12,7 @@ const ho = c.headline?.holdout ?? null;
     {c.headline && (
       <p>The headline score is the average of predicting each past paper from the papers before it, at the smallest share of the syllabus (up to 60%) where that average reaches 75% of the marks. To pass our quality check, the ranking must beat random picks by at least 10 points on average at 30%, 40%, 50% and 60% of the syllabus.</p>
     )}
+    {c.released_under_bar && <p>This course did not meet that bar; see the notice at the top.</p>}
     {ho ? (
       <p>The newest paper ({ho.paper ?? 'latest'}) was kept apart and not used to rank topics. The ranking must be at least as good as random picks on it, on average at those same shares.{ho.optimistic && ' Its result is probably a little optimistic, because topics were edited after that paper was seen.'}</p>
     ) : (
