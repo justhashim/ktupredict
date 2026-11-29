@@ -44,6 +44,8 @@ jobs:
       - name: Install poppler (PDF text checks)
         run: sudo apt-get update && sudo apt-get install -y poppler-utils
       - run: npm ci
+      - name: Install Chromium for the browser tests
+        run: npx playwright install --with-deps chromium
       - name: Test build (site fixtures, including the hostile-text course)
         run: npm run build:test
       - name: Site tests
