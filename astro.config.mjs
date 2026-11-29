@@ -15,6 +15,7 @@ const liveCodes = new Set(
 const MAIN = new Set(['/', '/about/']);
 
 export default defineConfig({
+  devToolbar: { enabled: false },
   site: 'https://ktupredict.vercel.app',
   integrations: [sitemap({
     filter: (page) => {
