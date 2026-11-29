@@ -14,6 +14,8 @@ const tilesFor = (scheme: string) => BRANCHES.map((b) => {
   const entries = catalogue.filter((e) => e.branches.includes(b.name) && e.scheme === scheme);
   return { ...b, count: entries.length, ready: entries.filter((e) => readyCodes.has(e.code)).length };
 }).filter((t) => t.count > 0);
+// A scheme with no tiles gets no radio and no grid
+const schemes = SCHEMES.map((sc) => ({ ...sc, tiles: tilesFor(sc.id) })).filter((sc) => sc.tiles.length > 0);
 const ready = [...live.values()];
 const readyList = [...ready, ...archived];
 const SKIP = new Set(['and', 'of', 'to', 'the', 'in', 'for', '&']);
@@ -69,16 +71,18 @@ const excerpt = sample ? sample.topics.slice(0, 5) : [];
       <h2 id="browse-h">Browse by branch</h2>
       <fieldset class="schemepick">
         <legend>Which scheme are you on?</legend>
-        {SCHEMES.map((sc, i) => (
+        {schemes.map((sc, i) => (
           <label class="opt">
             <input type="radio" name="scheme" value={sc.id} id={`sc-${sc.id}`} checked={i === 0} />
             <span class="otext"><strong>{sc.label}</strong></span>
           </label>
         ))}
       </fieldset>
-      {SCHEMES.map((sc) => (
-        <ul class:list={['btiles', `tiles-${sc.id}`]} data-tiles={sc.id}>
-          {tilesFor(sc.id).map((b) => (
+      {schemes.map((sc) => (
+        <>
+        <h3 class={`tilehead head-${sc.id}`} id={`th-${sc.id}`} data-head={sc.id}>{sc.label}</h3>
+        <ul class:list={['btiles', `tiles-${sc.id}`]} data-tiles={sc.id} aria-labelledby={`th-${sc.id}`}>
+          {sc.tiles.map((b) => (
             <li>
               <a class="btile" href={`/branch/${b.slug}/${sc.id}/`} data-branch={b.name} data-scheme={sc.id} data-b={b.slug}>
                 <span class="bi"><BranchIcon icon={b.icon} size={32} /></span>
@@ -88,6 +92,7 @@ const excerpt = sample ? sample.topics.slice(0, 5) : [];
             </li>
           ))}
         </ul>
+        </>
       ))}
       <p class="sub">Don't see your branch or course? Search for it and use the request button on its page.</p>
     </section>
@@ -132,7 +137,13 @@ const excerpt = sample ? sample.topics.slice(0, 5) : [];
   .opt:has(input:checked) { border-color: var(--fg); box-shadow: inset 0 0 0 1px var(--fg); }
   .opt input { accent-color: var(--fg); width: 18px; height: 18px; margin: 0; flex: none; }
   .otext { display: grid; gap: 2px; }
-  #browse:has(#sc-2019:checked) .tiles-2024, #browse:has(#sc-2024:checked) .tiles-2019 { display: none; }
+  .tilehead { font-size: var(--fs-md); }
+  .btiles[hidden], .tilehead[hidden] { display: none; }
+  /* with :has() the radios drive the view and the headings are redundant; without it both grids show, each under its heading (scheme.ts also hides the unselected one) */
+  @supports selector(:has(*)) {
+    .tilehead { display: none; }
+    #browse:has(#sc-2019:checked) .tiles-2024, #browse:has(#sc-2024:checked) .tiles-2019 { display: none; }
+  }
   .btiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); gap: var(--s3); }
   .btile { display: grid; gap: var(--s3); align-content: start; height: 100%; padding: var(--s5) var(--s4); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-sheet); color: var(--fg); text-decoration: none; position: relative; transition: border-color var(--t-mid); }
   .btile:hover { border-color: var(--fg); }

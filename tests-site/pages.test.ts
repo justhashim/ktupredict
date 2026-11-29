@@ -164,3 +164,18 @@ test('footer on every kind of page', () => {
 test('about page says an owner can release a course below the bar', () => {
   assert.match(textOf(main(readPage('about'))), /owner can release a course that misses the second check, and its page then says so/);
 });
+
+test('home scheme grids: each has a heading, each radio has a non-empty grid, and the script can hide the unselected one', () => {
+  const html = readPage('');
+  const radios = [...html.matchAll(/<input type="radio" name="scheme" value="(\d+)"/g)].map((m) => m[1]);
+  assert.ok(radios.length >= 1);
+  for (const id of radios) {
+    assert.match(html, new RegExp(`<h3[^>]*id="th-${id}"[^>]*>${id} scheme</h3>`));
+    const ul = html.match(new RegExp(`<ul[^>]*data-tiles="${id}"[^>]*>([\\s\\S]*?)</ul>`));
+    assert.ok(ul && /class="btile"/.test(ul[1]), `grid ${id} has tiles`);
+  }
+  assert.equal((html.match(/data-tiles="/g) ?? []).length, radios.length);
+  // the :has() hiding sits inside @supports, so browsers without it show both grids under their headings
+  const css = fs.readdirSync(path.join(DIST, '_astro')).filter((f) => f.endsWith('.css')).map((f) => fs.readFileSync(path.join(DIST, '_astro', f), 'utf8')).join('\n');
+  assert.match(css, /@supports selector\(:has\(\*\)\)/);
+});

@@ -192,3 +192,20 @@ test('with reduced motion the "Must do" tags are visible', async () => {
   assert.ok(opacities.every((o) => o === '1'), opacities.join(','));
   await ctx.close();
 });
+
+test('scheme picker works when localStorage throws: no errors, 2024 by default, choosing 2019 shows the 2019 grid', async () => {
+  const ctx = await browser.newContext();
+  await ctx.addInitScript(() => { Object.defineProperty(window, 'localStorage', { get() { throw new DOMException('denied', 'SecurityError'); } }); });
+  const page = await ctx.newPage();
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(String(e)));
+  await page.goto(`${base}/`);
+  assert.ok(await page.locator('#sc-2024').isChecked());
+  assert.ok(await page.locator('[data-tiles="2024"]').isVisible());
+  assert.ok(await page.locator('[data-tiles="2019"]').isHidden());
+  await page.locator('label.opt', { has: page.locator('#sc-2019') }).click();
+  assert.ok(await page.locator('[data-tiles="2019"]').isVisible());
+  assert.ok(await page.locator('[data-tiles="2024"]').isHidden());
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});

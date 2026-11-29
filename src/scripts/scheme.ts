@@ -14,7 +14,16 @@ document.querySelectorAll<HTMLElement>('[data-scheme]').forEach((el) => {
   if (id === last) el.setAttribute('data-last', '');
   el.addEventListener('click', () => write(id));
 });
+// Show only the grid of the chosen scheme. Browsers with :has() already do this in CSS; this covers the rest.
+const sync = (): void => {
+  const picked = document.querySelector<HTMLInputElement>('input[name="scheme"]:checked')?.value;
+  if (!picked) return;
+  document.querySelectorAll<HTMLElement>('[data-tiles], [data-head]').forEach((el) => {
+    el.hidden = (el.dataset.tiles ?? el.dataset.head) !== picked;
+  });
+};
 document.querySelectorAll<HTMLInputElement>('input[name="scheme"]').forEach((r) => {
   if (last && r.value === last) r.checked = true;
-  r.addEventListener('change', () => { if (r.checked) write(r.value); });
+  r.addEventListener('change', () => { if (r.checked) write(r.value); sync(); });
 });
+sync();
