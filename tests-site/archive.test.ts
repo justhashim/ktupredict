@@ -115,6 +115,7 @@ test('archive course is not a live search result, and has print routes', () => {
   const idx = JSON.parse(fs.readFileSync(path.join(DIST, 'search-index.json'), 'utf8'));
   const e = idx.find((x: any) => x.code === 'ARC502');
   assert.equal(e.live, false);
+  assert.deepEqual(e.old_codes, ['CST306']);
   assert.ok(pageExists('print/ARC502/set1'));
   assert.ok(textOf(readPage('print/ARC502/set1')).includes('As predicted before the Nov 2026 exam'));
 });

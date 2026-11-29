@@ -115,5 +115,14 @@
   ],
   "semester": "S3",
   "scheme": "2019"
+ },
+ {
+  "code": "ARC502",
+  "name": "Archived Algorithms",
+  "branches": [
+   "Computer Science and Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2024"
  }
 ]

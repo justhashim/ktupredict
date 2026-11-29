@@ -1,7 +1,9 @@
 {
  "code": "ARC502",
  "name": "Archived Algorithms",
- "old_codes": [],
+ "old_codes": [
+  "CST306"
+ ],
  "branches": [
   "Computer Science and Engineering"
  ],
