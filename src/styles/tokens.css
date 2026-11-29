@@ -120,8 +120,28 @@ body::before {
   mask-image: linear-gradient(to bottom, #000 0%, rgb(0 0 0 / 0.35) 70%, transparent 100%);
 }
 body { isolation: isolate; }
-/* the hero band carries its own brighter grid */
+/* grain: a faint noise layer over the whole page so flat areas never look dead */
+:root { --grain: 0.04; --glow-a: rgb(91 120 255 / 0.20); --glow-b: rgb(20 184 166 / 0.14); --glow-c: rgb(168 85 247 / 0.12); --edge-hi: rgb(255 255 255 / 0); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --grain: 0.06; --glow-a: rgb(91 120 255 / 0.30); --glow-b: rgb(20 184 166 / 0.18); --glow-c: rgb(168 85 247 / 0.20); --edge-hi: rgb(255 255 255 / 0.08); } }
+:root[data-theme="dark"] { --grain: 0.06; --glow-a: rgb(91 120 255 / 0.30); --glow-b: rgb(20 184 166 / 0.18); --glow-c: rgb(168 85 247 / 0.20); --edge-hi: rgb(255 255 255 / 0.08); }
+body::after {
+  content: ""; position: fixed; inset: 0; z-index: 100; pointer-events: none; opacity: var(--grain);
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+/* surfaces get a hairline highlight on their top edge in dark mode, so cards read as raised */
+.btile, .semgrid li, .scheme, .ccard, .sheet, .excerpt, .ready, .top, .support, .links, .conf, .paper, .real { box-shadow: inset 0 1px 0 var(--edge-hi); }
+/* the hero: a soft, faintly coloured spotlight behind the forecast preview, and a grid that fades out toward the edges */
+.hero.band::after {
+  content: ""; position: absolute; z-index: -1; inset: calc(-1 * var(--band-pad, 48px)) 0; left: 50%; width: 100vw; transform: translateX(-50%); pointer-events: none;
+  background:
+    radial-gradient(34% 50% at 70% 45%, var(--glow-a), transparent 72%),
+    radial-gradient(26% 40% at 90% 78%, var(--glow-b), transparent 72%),
+    radial-gradient(26% 38% at 55% 12%, var(--glow-c), transparent 72%);
+  filter: blur(24px);
+}
 .hero.band::before {
+  -webkit-mask-image: radial-gradient(85% 100% at 60% 40%, #000 30%, transparent 85%);
+  mask-image: radial-gradient(85% 100% at 60% 40%, #000 30%, transparent 85%);
   background-image: linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px), radial-gradient(70% 90% at 75% 40%, var(--blue-50), transparent 70%), linear-gradient(var(--hero-bg), var(--hero-bg));
   border-bottom: 1px solid var(--line);
   background-size: 40px 40px, 40px 40px, auto, auto; background-position: -1px -1px, -1px -1px, 0 0, 0 0;
