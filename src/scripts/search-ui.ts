@@ -217,8 +217,7 @@ document.querySelectorAll<HTMLElement>('[data-search]').forEach((box) => {
     else if (e.key === 'Enter') {
       const opts = options();
       const target = active >= 0 ? opts[active] : (noMatch ? undefined : opts[0]);
-      if (target?.target === '_blank') { e.preventDefault(); window.open(target.href, '_blank', 'noopener,noreferrer'); }
-      else if (target) { e.preventDefault(); window.location.href = target.href; }
+      if (target) { e.preventDefault(); target.click(); }
     } else if (e.key === 'Escape') {
       if (!panel.hidden) { e.preventDefault(); open(false); } else if (input.value) { input.value = ''; clear.hidden = true; }
     }

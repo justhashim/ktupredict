@@ -52,5 +52,10 @@ const ogImage = new URL('/og.png', Astro.site).href;
     <main id="main"><slot /></main>
     <Footer />
     <SearchPalette />
+    <script>
+      if (import.meta.env.PUBLIC_AUDIENCE_METRICS === '1') {
+        import('../scripts/audience').then(({ measure }) => measure());
+      }
+    </script>
   </body>
 </html>
