@@ -5,6 +5,7 @@ import TopicRow from '../components/TopicRow.astro';
 import { getArchiveCourses, getCatalogue, getLiveCourses } from '../lib/courses.ts';
 import BranchIcon from '../components/BranchIcon.astro';
 import { BRANCHES, SCHEMES } from '../lib/branches.ts';
+import { FORM } from '../site.config.ts';
 
 const live = new Map(getLiveCourses().map((c) => [c.code, c]));
 const archived = getArchiveCourses();
@@ -57,6 +58,16 @@ const excerpt = sample ? sample.topics.slice(0, 5) : [];
         </aside>
       )}
     </section>
+    <div class="reqstrip" id="request">
+      <details>
+        <summary>Can't find your course? <span class="rq">Request it</span></summary>
+        <div class="reqbody">
+          <p class="sub">Pick it and the request form opens with the course filled in.</p>
+          <SearchBox id="request-search" mode="request" />
+          <noscript><p class="sub"><a href={FORM.url} rel="noopener noreferrer" target="_blank">Open the request form<span class="sr-only"> (opens in a new tab)</span></a></p></noscript>
+        </div>
+      </details>
+    </div>
     {readyList.length > 0 && (
       <section id="ready" class="readysec dots" aria-labelledby="ready-h">
         <h2 id="ready-h">Ready now</h2>
@@ -95,7 +106,7 @@ const excerpt = sample ? sample.topics.slice(0, 5) : [];
         </ul>
         </>
       ))}
-      <p class="sub">Don't see your branch or course? Search for it and use the request button on its page.</p>
+      <p class="sub">Don't see your branch or course? <a href="#request">Request it</a>.</p>
     </section>
   </div>
 </Base>
@@ -125,6 +136,14 @@ const excerpt = sample ? sample.topics.slice(0, 5) : [];
   .proof { margin: 0; font-size: var(--fs-base); max-width: 50ch; color: var(--muted); padding: var(--s3) var(--s4); border-radius: var(--r-sheet); background: color-mix(in srgb, var(--surface) 70%, transparent); border: 1px solid var(--line); }
   .proof :global(.hl) { color: var(--fg); font-weight: 700; }
   .proof a { font-weight: 600; white-space: nowrap; }
+  /* compact request entry: one line closed; sits above the later sections so its dropdown is not painted under them */
+  .reqstrip { position: relative; z-index: 4; }
+  .reqstrip summary { display: flex; flex-wrap: wrap; gap: 0 var(--s2); align-items: center; min-height: 44px; cursor: pointer; color: var(--muted); list-style: none; border-radius: var(--r-ctl); }
+  .reqstrip summary::-webkit-details-marker { display: none; }
+  .reqstrip .rq { color: var(--fg); font-weight: 650; text-decoration: underline; text-underline-offset: 3px; }
+  .reqstrip summary:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+  .reqbody { display: grid; gap: var(--s3); padding: var(--s2) 0 var(--s3); }
+  .reqbody .sub { margin: 0; }
   .readysec h2, #browse h2 { font-size: var(--fs-xl); }
   .ready { list-style: none; margin: 0; padding: var(--s2); display: grid; gap: 2px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-sheet); }
   .ready a { display: grid; grid-template-columns: 7rem minmax(0, 1fr) auto; gap: var(--s1) var(--s3); align-items: center; padding: var(--s3) var(--s4); min-height: 56px; text-decoration: none; color: var(--fg); border-radius: 12px; transition: background-color var(--t-mid) var(--ease); }

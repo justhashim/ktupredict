@@ -2,6 +2,7 @@
 // Arrow keys move, Enter opens, Escape closes. "/" focuses it from anywhere on the page.
 // Results come from /search-index.json and are rendered with textContent only (course text is untrusted).
 import { filterIndex, groupHits, isReady, type IndexEntry } from './search.ts';
+import { requestUrl } from '../lib/form.ts';
 
 let index: IndexEntry[] | null = null;
 let loading: Promise<void> | null = null;
@@ -55,7 +56,23 @@ const statusOf = (e: IndexEntry): { label: string; kind: keyof typeof STATUS } =
   return { label: STATUS[kind], kind };
 };
 
-const option = (e: IndexEntry, id: string, words: readonly string[]): HTMLLIElement => {
+/** A link to the prefilled request form. It opens in a new tab, so the student keeps their place here. */
+const requestLink = (id: string, label: string, target: { code: string; name: string; branches: string[] }): HTMLAnchorElement => {
+  const a = document.createElement('a');
+  a.id = id;
+  a.href = requestUrl(target);
+  a.target = '_blank';
+  a.rel = 'noopener noreferrer';
+  a.setAttribute('role', 'option');
+  a.setAttribute('aria-selected', 'false');
+  a.tabIndex = -1;
+  a.textContent = label;
+  return a;
+};
+
+type Mode = 'course' | 'request';
+
+const option = (e: IndexEntry, id: string, words: readonly string[], mode: Mode): HTMLLIElement => {
   const li = document.createElement('li');
   li.setAttribute('role', 'presentation');
   const a = document.createElement('a');
@@ -82,8 +99,30 @@ const option = (e: IndexEntry, id: string, words: readonly string[]): HTMLLIElem
   const s = document.createElement('span');
   s.className = `s chip-s ${st.kind}`;
   s.textContent = st.label;
+  if (isReady(e)) {
+    a.append(t, m, s);
+    li.append(a);
+    return li;
+  }
+  // Not ready: the row itself requests it in the picker; in the hero search the page stays one tap away and Request sits beside it.
+  if (mode === 'request') {
+    const r = requestLink(id, '', e);
+    r.className = 'opt';
+    s.textContent = 'Request';
+    s.className = 's chip-s req-chip';
+    const sr = document.createElement('span');
+    sr.className = 'sr-only';
+    sr.textContent = ' (opens the request form in a new tab)';
+    r.append(t, m, s, sr);
+    li.append(r);
+    return li;
+  }
   a.append(t, m, s);
-  li.append(a);
+  const r = requestLink(`${id}-req`, 'Request', e);
+  r.classList.add('req');
+  r.setAttribute('aria-label', `Request ${e.code} ${e.name}, opens the form in a new tab`);
+  li.classList.add('has-req');
+  li.append(a, r);
   return li;
 };
 
@@ -102,9 +141,10 @@ document.querySelectorAll<HTMLElement>('[data-search]').forEach((box) => {
   const clear = box.querySelector<HTMLButtonElement>('.clear');
   const status = box.querySelector<HTMLElement>('.status');
   if (!input || !list || !panel || !clear || !status) return;
+  const mode: Mode = box.dataset.mode === 'request' ? 'request' : 'course';
 
   let active = -1;
-  const options = (): HTMLAnchorElement[] => Array.from(list.querySelectorAll<HTMLAnchorElement>('.opt'));
+  const options = (): HTMLAnchorElement[] => Array.from(list.querySelectorAll<HTMLAnchorElement>('.opt, .req'));
 
   const setActive = (i: number): void => {
     const opts = options();
@@ -127,9 +167,10 @@ document.querySelectorAll<HTMLElement>('[data-search]').forEach((box) => {
     clear.hidden = q.length === 0;
     // split the query on runs of whitespace: "machine  learning" -> ["machine", "learning"]; "cst306" stays one word
     const words = q.toLowerCase().split(/\s+/).filter(Boolean);
+    if (!q && mode === 'request') { list.replaceChildren(); status.textContent = ''; open(false); return; }
     if (!q) {
       const ready = index.filter(isReady);
-      list.replaceChildren(group('Ready now'), ...ready.map((e, i) => option(e, `opt-${i}`, [])));
+      list.replaceChildren(group('Ready now'), ...ready.map((e, i) => option(e, `opt-${i}`, [], mode)));
       status.textContent = '';
       open(ready.length > 0);
       return;
@@ -138,18 +179,26 @@ document.querySelectorAll<HTMLElement>('[data-search]').forEach((box) => {
     if (hits.length === 0) {
       const li = document.createElement('li');
       li.className = 'empty';
-      li.textContent = `No course matches “${q}”. Try the course code, like PCCST503, or an older code like CST306.`;
+      li.setAttribute('role', 'presentation');
+      const msg = document.createElement('p');
+      msg.textContent = `No course matches “${q}”. Check the code, or request it.`;
+      // A code has no spaces and a digit; anything else is taken as the course name.
+      const isCode = /^\S*\d\S*$/.test(q);
+      const r = requestLink('opt-req-any', `Request “${q}”`, { code: isCode ? q : '', name: isCode ? '' : q, branches: [] });
+      r.className = 'req';
+      li.append(msg, r);
       list.replaceChildren(li);
-      status.textContent = 'No matching courses';
+      status.textContent = 'No matching courses. A request option is available.';
       open(true);
+      setActive(0);
       return;
     }
     const { ready, rest } = groupHits(hits, '', ALL_RESULTS);
-    const sections = [['Ready now', ready], ['All courses', rest]] as const;
+    const sections = [['Ready now', ready], [mode === 'request' ? 'Not ready: request one' : 'All courses', rest]] as const;
     let n = 0;
     const rows = sections
       .filter(([, items]) => items.length > 0)
-      .flatMap(([label, items]) => [group(label), ...items.map((e) => option(e, `opt-${n++}`, words))]);
+      .flatMap(([label, items]) => [group(label), ...items.map((e) => option(e, `opt-${n++}`, words, mode))]);
     list.replaceChildren(...rows);
     status.textContent = `${hits.length} course${hits.length === 1 ? '' : 's'} found`;
     open(true);
@@ -166,21 +215,22 @@ document.querySelectorAll<HTMLElement>('[data-search]').forEach((box) => {
     else if (e.key === 'Enter') {
       const opts = options();
       const target = opts[active] ?? opts[0];
-      if (target) { e.preventDefault(); window.location.href = target.href; }
+      if (target?.target === '_blank') { e.preventDefault(); window.open(target.href, '_blank', 'noopener,noreferrer'); }
+      else if (target) { e.preventDefault(); window.location.href = target.href; }
     } else if (e.key === 'Escape') {
       if (!panel.hidden) { e.preventDefault(); open(false); } else if (input.value) { input.value = ''; clear.hidden = true; }
     }
   });
   clear.addEventListener('click', () => { input.value = ''; input.focus(); runNow(); });
   list.addEventListener('mousemove', (e) => {
-    const o = (e.target as HTMLElement).closest<HTMLAnchorElement>('.opt');
+    const o = (e.target as HTMLElement).closest<HTMLAnchorElement>('.opt, .req');
     if (o) setActive(options().indexOf(o));
   });
   document.addEventListener('pointerdown', (e) => { if (!box.contains(e.target as Node)) open(false); });
   box.addEventListener('focusout', (e) => { if (!box.contains(e.relatedTarget as Node | null)) open(false); });
 
   // "/" focuses this box instead of opening the header palette, unless the student is already typing somewhere.
-  window.addEventListener('keydown', (e) => {
+  if (mode === 'course') window.addEventListener('keydown', (e) => {
     const t = e.target as HTMLElement;
     const typing = t.closest('input, textarea, [contenteditable="true"]') !== null;
     if (e.key === '/' && !typing && !e.ctrlKey && !e.metaKey) {
