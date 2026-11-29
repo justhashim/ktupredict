@@ -1,22 +1,23 @@
 ---
-import Base from '../../../layouts/Base.astro';
-import BranchIcon from '../../../components/BranchIcon.astro';
-import Crumbs from '../../../components/Crumbs.astro';
-import { BRANCHES, SEMESTERS, branchBySlug } from '../../../lib/branches.ts';
-import { getArchiveCourses, getCatalogue, getLiveCourses } from '../../../lib/courses.ts';
+import Base from '../../../../layouts/Base.astro';
+import BranchIcon from '../../../../components/BranchIcon.astro';
+import Crumbs from '../../../../components/Crumbs.astro';
+import { BRANCHES, SCHEMES, SEMESTERS, branchBySlug, schemeById } from '../../../../lib/branches.ts';
+import { getArchiveCourses, getCatalogue, getLiveCourses } from '../../../../lib/courses.ts';
 
 export function getStaticPaths() {
   const cat = getCatalogue();
-  return BRANCHES.flatMap((b) => SEMESTERS
-    .filter((s) => cat.some((e) => e.semester === s && e.branches.includes(b.name)))
-    .map((s) => ({ params: { slug: b.slug, sem: s.toLowerCase() } })));
+  return BRANCHES.flatMap((b) => SCHEMES.flatMap((sc) => SEMESTERS
+    .filter((s) => cat.some((e) => e.semester === s && e.scheme === sc.id && e.branches.includes(b.name)))
+    .map((s) => ({ params: { slug: b.slug, scheme: sc.id, sem: s.toLowerCase() } }))));
 }
 const b = branchBySlug(Astro.params.slug!)!;
+const sc = schemeById(Astro.params.scheme!)!;
 const sem = Astro.params.sem!.toUpperCase();
 const n = Number(sem.slice(1));
 const courses = new Map([...getLiveCourses(), ...getArchiveCourses()].map((c) => [c.code, c]));
 const entries = getCatalogue()
-  .filter((e) => e.semester === sem && e.branches.includes(b.name))
+  .filter((e) => e.semester === sem && e.scheme === sc.id && e.branches.includes(b.name))
   .sort((x, y) => Number(courses.has(y.code)) - Number(courses.has(x.code)) || x.code.localeCompare(y.code));
 const statusOf = (code: string) => {
   const c = courses.get(code);
@@ -24,15 +25,15 @@ const statusOf = (code: string) => {
   return c.status === 'archive' ? 'Exam over' : c.released_under_bar ? 'Released early' : 'Forecast ready';
 };
 ---
-<Base title={`${b.short} semester ${n}: KTU courses | KTUPredict`} description={`KTU ${b.name} semester ${n} courses, with exam forecasts where they are ready.`}>
+<Base title={`${b.short} S${n}, ${sc.label}: KTU courses | KTUPredict`} description={`KTU ${b.name} semester ${n} courses (${sc.label}), with exam forecasts where they are ready.`}>
   <div class="wrap">
     <header class="shead">
-      <Crumbs items={[{ href: '/', label: 'Home' }, { href: `/branch/${b.slug}/`, label: b.short }, { label: `Semester ${n}` }]} />
+      <Crumbs items={[{ href: '/', label: 'Home' }, { href: `/branch/${b.slug}/`, label: b.short }, { href: `/branch/${b.slug}/${sc.id}/`, label: sc.label }, { label: `Semester ${n}` }]} />
       <div class="title">
         <span class="icon"><BranchIcon icon={b.icon} size={36} /></span>
         <h1>{b.short}, semester {n}</h1>
       </div>
-      <p class="sub">{entries.length} courses. Courses with a forecast are listed first; the rest can be requested from their page.</p>
+      <p class="sub">{sc.label}, {entries.length} courses. Courses with a forecast are listed first; the rest can be requested from their page.</p>
     </header>
     <ul class="clist" id="browse">
       {entries.map((e) => {

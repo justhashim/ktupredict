@@ -26,17 +26,23 @@ test('home browse: one tile per core branch, each opening its branch page', () =
   const slugs = { 'Computer Science and Engineering': 'cse', 'Electronics and Communication Engineering': 'ece', 'Electrical and Electronics Engineering': 'eee', 'Mechanical Engineering': 'me', 'Civil Engineering': 'ce' };
   for (const [b, slug] of Object.entries(slugs)) {
     assert.ok(t.includes(b), b);
-    assert.match(html, new RegExp(`<a class="btile" href="/branch/${slug}/" data-branch="${b}"`));
+    assert.match(html, new RegExp(`<a class="btile" href="/branch/${slug}/(2024|2019)/" data-branch="${b}"`));
     assert.ok(pageExists(`branch/${slug}`), slug);
   }
+  assert.ok(t.includes('Which scheme are you on?'));
+  assert.ok(pageExists('branch/cse/2024') && pageExists('branch/ce/2019'));
+  assert.ok(html.slice(html.indexOf('data-tiles="2024"'), html.indexOf('data-tiles="2019"')).includes('/branch/cse/2024/'));
+  assert.match(html, /<input type="radio" name="scheme" value="2024"[^>]*checked/);
   assert.match(t, /Study the topics most likely to come/);
   assert.ok(html.includes('id="search"'));
 });
 
-test('branch page lists semesters; semester page lists its courses and marks ready ones', () => {
-  const br = readPage('branch/cse');
-  assert.match(br, /href="\/branch\/cse\/s5\/"[^>]*data-semester="S5"/);
-  const sem = readPage('branch/cse/s5');
+test('branch page asks the scheme; scheme page lists semesters; semester page lists that scheme only', () => {
+  const pick = readPage('branch/cse');
+  assert.ok(pick.includes('href="/branch/cse/2024/"') && textOf(main(pick)).includes('Which scheme are you on?'));
+  const br = readPage('branch/cse/2024');
+  assert.match(br, /href="\/branch\/cse\/2024\/s5\/"[^>]*data-semester="S5"/);
+  const sem = readPage('branch/cse/2024/s5');
   const row = (code: string) => sem.match(new RegExp(`<a href="/${code}/"[\\s\\S]*?</a>`))?.[0] ?? '';
   assert.ok(/Forecast ready|Released early|Exam over/.test(textOf(row('PCCST502'))), row('PCCST502'));
   assert.ok(textOf(row('PCCST501')).includes('Not ready yet'), row('PCCST501'));
@@ -47,8 +53,9 @@ test('branch-less live course has a page, is searchable, is outside branch brows
   assert.ok(pageExists('PCEOT501'));
   const e = idx.find((x: any) => x.code === 'PCEOT501');
   assert.deepEqual([e.live, e.branches], [true, []]);
-  for (const s of ['cse', 'ece', 'eee', 'me', 'ce']) assert.ok(!readPage(`branch/${s}`).includes('/PCEOT501/'));
-  assert.ok(!readPage('branch/cse/s5').includes('/PCEOT501/'));
+  assert.ok(!readPage('branch/cse/2024/s5').includes('/PCEOT501/'));
+  const browse = readPage('').slice(readPage('').indexOf('id="browse"'));
+  assert.ok(!browse.includes('/PCEOT501/'));
   const html = readPage('');
   assert.ok(html.slice(0, html.indexOf('id="browse"')).includes('href="/PCEOT501/"'));
   assert.ok(filterIndex(idx, 'pceot')[0].code === 'PCEOT501');
