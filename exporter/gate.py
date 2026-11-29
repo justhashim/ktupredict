@@ -1,14 +1,15 @@
-"""Quality gate rules 1-4 (rule 5, clean Set 1 text, is applied in course.py)."""
+"""Quality gate rules 1-4 (rule 5, Set 1 fillable with clean text, is applied in course.py)."""
 from __future__ import annotations
 
 import re
 from dataclasses import dataclass, field
 
-from .headline import Headline
+from .headline import Headline, backtest_gain_pp, holdout_gain_pp
 from .load import CourseInput
 
 MIN_PAPERS = 4
-MIN_GAIN_PP = 10.0
+MIN_GAIN_PP = 10.0  # average gain over random at 30-60%, rolling backtest
+MIN_HOLDOUT_GAIN_PP = 0.0  # newest paper: not worse than random
 MAX_FLAGGED = 0.20
 BLOCKING = (
     r"looks like a different course",
@@ -58,13 +59,17 @@ def gate(ci: CourseInput, h: Headline | None) -> GateResult:
         reasons.append(f"{n} usable past papers (needs {MIN_PAPERS})")
     if h is None:
         reasons.append("no headline score: curves incomplete")
-    elif h.gain_pp < MIN_GAIN_PP:
-        reasons.append(f"ranking beats random by {round(h.gain_pp)} points (needs 10)")
-    at40 = (ci.results.get("backtest") or {}).get("40%")
-    if not (isinstance(at40, dict) and _num(at40.get("worst")) and _num(at40.get("random"))):
-        reasons.append("backtest at 40% missing")
-    elif at40["worst"] < at40["random"]:
-        reasons.append("backtest worst case below random at 40%")
+    bg = backtest_gain_pp(ci.results)
+    if bg is None:
+        reasons.append("backtest missing: cannot check the gain over random")
+    elif bg < MIN_GAIN_PP:
+        reasons.append(f"ranking beats random by {bg:.1f} points on past papers (needs 10)")
+    if ci.results.get("holdout"):
+        hg = holdout_gain_pp(ci.results)
+        if hg is None:
+            reasons.append("newest-paper check missing: its curves are incomplete")
+        elif hg < MIN_HOLDOUT_GAIN_PP:
+            reasons.append(f"ranking is worse than random picks on the newest paper ({-hg:.1f} points below)")
     fs = flagged_share(ci)
     if not ci.results.get("questions"):
         reasons.append("no questions to check for garbling")

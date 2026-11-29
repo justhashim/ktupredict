@@ -9,7 +9,7 @@ from exporter.load import load_course
 
 FIX = Path(__file__).parent / "fixtures"
 CATALOGUE_FIXTURE = FIX / "catalogue.json"
-LIVE = ["PCCST502", "PCEOT501"]
+LIVE = ["PCCST501", "PCEOT501"]  # PCCST502 (DAA) fails the 29 Nov rule: 7.3 points on past papers
 
 
 class ExportTests(unittest.TestCase):
@@ -57,8 +57,8 @@ class ExportTests(unittest.TestCase):
             ex.build_course = real
         self.assertFalse(res["PCEOT501"].passed)
         self.assertIn("kaboom", res["PCEOT501"].reasons[0])
-        self.assertTrue(res["PCCST502"].passed)
-        self.assertEqual([p.name for p in d.glob("*.json")], ["PCCST502.json"])
+        self.assertTrue(res["PCCST501"].passed)
+        self.assertEqual([p.name for p in d.glob("*.json")], ["PCCST501.json"])
 
     def test_failed_export_keeps_existing_courses(self):
         from unittest import mock
@@ -83,15 +83,22 @@ class ExportTests(unittest.TestCase):
             self.assertIsInstance(conf["counts"]["questions"], int)
 
     def test_contract_fields(self):
-        c = self.course("PCCST502")
+        c = self.course("PCCST502", "courses-preview")
         for k in ["code", "name", "branches", "semester", "scheme", "status", "generated", "skill_version", "pattern",
                   "headline", "topics", "predicted", "backup", "module_notes", "confidence", "pdf", "old_codes"]:
             self.assertIn(k, c)
-        self.assertEqual(c["status"], "live")
+        self.assertEqual(c["status"], "preview")
         self.assertEqual(c["branches"], ["Computer Science and Engineering"])
         self.assertEqual(c["pdf"], {"set1": "/pdf/PCCST502-set1.pdf", "set2": "/pdf/PCCST502-set2.pdf"})
         self.assertEqual(c["headline"]["total"], 60)
-        self.assertEqual((c["headline"]["score"], c["headline"]["random"], c["headline"]["basis"]), (45, 37, "holdout"))
+        h = c["headline"]
+        self.assertEqual((h["score"], h["random"], h["basis"], h["share"]), (46, 43, "backtest", "60%"))
+        self.assertNotIn("paper", h)
+        ho = h["holdout"]
+        self.assertEqual((ho["paper"], ho["share"], ho["optimistic"]), ("Model paper", "60%", True))
+        self.assertEqual((round(ho["pct"], 1), round(ho["random_pct"], 1), round(ho["gain_pp"], 1)), (80.0, 70.5, 10.5))
+        self.assertEqual(c["confidence"]["basis"], "backtest")
+        self.assertNotIn("paper", c["confidence"])
         self.assertEqual(c["pattern"], {"part_a": 8, "part_a_marks": 3, "part_b_marks": 9, "modules": 4, "total": 60})
         self.assertEqual(c["scheme"], "2024")
         self.assertEqual(c["old_codes"], ["CST306", "CS302"])
@@ -109,7 +116,7 @@ class ExportTests(unittest.TestCase):
                 for qq in opt:
                     self.assertIn(qq["topic_rank"], ranks)
         self.assertIn("papers_used", c["confidence"])
-        self.assertNotIn("preview_reasons", c)
+        self.assertEqual(len(c["preview_reasons"]), 1)
 
     def test_branchless_live_course(self):
         c = self.course("PCEOT501")
@@ -122,10 +129,10 @@ class ExportTests(unittest.TestCase):
         names = sorted(p.stem for p in (self.tmp / "courses-preview").glob("*.json"))
         self.assertEqual(names, ["GAMAT301", "PCCST501", "PCCST502", "PCEOT501", "PECST522"])
         cn = self.course("PCCST501", "courses-preview")
-        self.assertEqual(cn["status"], "preview")
-        self.assertEqual(cn["preview_reasons"], ["ranking beats random by 6 points (needs 10)"])
+        self.assertEqual(cn["status"], "live")
         daa = self.course("PCCST502", "courses-preview")
-        self.assertEqual(daa["status"], "live")
+        self.assertEqual(daa["status"], "preview")
+        self.assertEqual(daa["preview_reasons"], ["ranking beats random by 7.3 points on past papers (needs 10)"])
 
     def test_gamat_skipped_not_crashed(self):
         gamat = dict(self.res)["GAMAT301"]
@@ -140,7 +147,7 @@ class ExportTests(unittest.TestCase):
     def test_module_notes(self):
         self.assertEqual(self.course("PCEOT501")["module_notes"],
                          [{"module": 4, "text": "Ranking adds little in this module: study the whole module."}])
-        self.assertEqual(self.course("PCCST502")["module_notes"], [])
+        self.assertEqual(self.course("PCCST502", "courses-preview")["module_notes"], [])
 
     def test_unfillable_set1_fails_gate(self):
         import copy
