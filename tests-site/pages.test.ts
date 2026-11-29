@@ -100,8 +100,8 @@ test('every page has canonical, Open Graph, Twitter and theme-color metadata', (
     assert.ok(h.includes('<meta property="og:image" content="https://ktupredict.vercel.app/og.png"'));
     assert.ok(h.includes('<meta name="twitter:card" content="summary_large_image"'));
     assert.match(h, /<meta name="twitter:image" content="https:\/\/ktupredict\.vercel\.app\/og\.png"/);
-    assert.match(h, /<meta name="theme-color" content="#F5F6FB"[^>]*light/);
-    assert.match(h, /<meta name="theme-color" content="#0B0F24"[^>]*dark/);
+    assert.match(h, /<meta name="theme-color" content="#ECECE8"[^>]*light/);
+    assert.match(h, /<meta name="theme-color" content="#1C1C1A"[^>]*dark/);
     assert.ok(h.includes('href="/favicon.svg"') && h.includes('href="/apple-touch-icon.png"') && h.includes('href="/site.webmanifest"'));
   }
 });
@@ -121,8 +121,8 @@ test('brand files exist at the sizes promised', () => {
   assert.deepEqual(png('favicon-32.png'), [32, 32]);
   assert.deepEqual(png('apple-touch-icon.png'), [180, 180]);
   const m = JSON.parse(fs.readFileSync(path.join(DIST, 'site.webmanifest'), 'utf8'));
-  assert.equal(m.theme_color, '#5B4CE6');
-  assert.equal(m.background_color, '#F5F6FB');
+  assert.equal(m.theme_color, '#1C1C1A');
+  assert.equal(m.background_color, '#ECECE8');
   assert.match(fs.readFileSync(path.join(DIST, 'robots.txt'), 'utf8'), /Sitemap: https:\/\/ktupredict\.vercel\.app\/sitemap-index\.xml/);
 });
 

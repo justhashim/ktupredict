@@ -99,6 +99,35 @@ class ArchiveTests(unittest.TestCase):
         self.assertIsNone(self.c["backup"])
         self.assertEqual(self.c["pdf"], {"set1": None, "set2": None})
 
+    def test_archive_records_live_gate_failures_without_blocking(self):
+        # rules 1, 4, 5 are run on the snapshot; blind_auto has no clean Set 1 (rule 5): recorded, still archive
+        w = self.c["archive"]["would_fail"]
+        self.assertEqual(self.c["status"], "archive")
+        self.assertTrue(any(x.startswith("Set 1 cannot be filled with clean text") for x in w), w)
+        self.assertFalse(any("beats random" in x or "newest paper" in x for x in w), w)  # rules 2 and 3 do not apply
+
+    def test_archive_that_passes_the_rules_records_nothing(self):
+        d = self.tmp / "fixedout2"
+        spec = {"PCCST502": {**SPEC["PCCST502"], "snapshot": "blind_fixed"}}
+        run_export(FIX, d, CAT, preview=False, archive=write_archive(self.tmp, spec))
+        c = json.loads((d / "PCCST502.json").read_text())
+        self.assertEqual(c["archive"]["would_fail"], [])
+
+    def test_archive_with_too_few_papers_records_rule_1(self):
+        def trim(root):
+            p = root / "S5/DAA/predictor/blind_auto/results.json"
+            r = json.loads(p.read_text())
+            r["papers"] = r["papers"][:2]
+            p.write_text(json.dumps(r))
+        root = self.tmp / "few"
+        shutil.rmtree(root, ignore_errors=True)
+        shutil.copytree(FIX / "S5/DAA/predictor", root / "S5/DAA/predictor")
+        trim(root)
+        run_export(root, self.tmp / "fewout", CAT, preview=False, archive=write_archive(self.tmp))
+        c = json.loads((self.tmp / "fewout" / "PCCST502.json").read_text())
+        self.assertEqual(c["status"], "archive")
+        self.assertIn("2 usable past papers (needs 4)", c["archive"]["would_fail"])
+
     def test_uses_snapshot_not_current_forecast(self):
         self.assertEqual(self.c["confidence"]["counts"]["papers"], 5)  # blind_auto had five papers
 

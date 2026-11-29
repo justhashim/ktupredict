@@ -20,6 +20,8 @@ export interface Archive {
   exam: string; n: number; of: number; share: string; total: number; score: number; random: number; came: number;
   /** the blind headline the snapshot made before the exam */
   said: { n: number; score: number };
+  /** live-gate rules 1, 4, 5 this snapshot fails: recorded, not blocking */
+  would_fail?: string[];
   curve: { share: string; n: number; forecast: number; random: number }[];
   real_paper: ArchiveQuestion[];
 }

@@ -15,7 +15,7 @@ const marks = (n: number) => `${n} mark${n === 1 ? '' : 's'}`;
         ? <span class="chip came">Came: {t.marks} marks</span>
         : <span class="chip no">Didn't come</span>)}
       <span class="mod">Module {t.module}</span>
-      <span class={`tier ${t.tier}`}>{TIER_LABEL[t.tier]}</span>
+      {!archive && <span class={`tier ${t.tier}`}>{TIER_LABEL[t.tier]}</span>}
       <span class="asked">asked in {t.asked} of {t.papers} papers</span>
       {t.notes.length === 0 ? (
         <span class="nonotes">Not in the notes</span>

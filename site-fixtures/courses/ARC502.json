@@ -1553,6 +1553,10 @@
   "said": {
    "n": 14,
    "score": 45
-  }
+  },
+  "would_fail": [
+   "30% of questions flagged as garbled (max 20%)",
+   "Set 1 cannot be filled with clean text: Module 2: no clean past wording"
+  ]
  }
 }

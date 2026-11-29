@@ -8,6 +8,9 @@ const pct = (x: number) => `${Math.round(x * 100)}%`;
   <h2 id="how-h">Exam over: how the forecast did ({a.exam})</h2>
   <p class="main">We said: study the top <strong class="n">{a.n}</strong> topics, about {a.said.score}/{a.total}. The real paper gave <strong class="key">{a.score}/{a.total}</strong> for those {a.n} topics <span class="rnd">(random picks: {a.random}/{a.total}).</span></p>
   <p class="plain">This forecast was rebuilt without the real paper by the automatic pipeline, then scored against it. It is a past result, not a promise.</p>
+  {a.would_fail && a.would_fail.length > 0 && (
+    <p class="plain">This run would not have passed our live quality check ({a.would_fail.join('; ')}). It is shown as a record, not as a forecast to study from.</p>
+  )}
   <table>
     <caption>Share of the real paper&#39;s marks a student could answer, by share of the {a.of} syllabus topics studied (top-ranked first)</caption>
     <thead><tr><th>Studied</th><th>Topics</th><th>Forecast</th><th>Random</th></tr></thead>

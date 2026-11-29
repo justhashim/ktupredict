@@ -1,9 +1,6 @@
 ---
-import '@fontsource/familjen-grotesk/latin-600.css';
-import '@fontsource/familjen-grotesk/latin-700.css';
-import '@fontsource-variable/instrument-sans/wght.css';
-import bodyFont from '@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2?url';
-import displayFont from '@fontsource/familjen-grotesk/files/familjen-grotesk-latin-700-normal.woff2?url';
+import '@fontsource-variable/archivo/wdth.css';
+import bodyFont from '@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url';
 import '../styles/tokens.css';
 import '../styles/leaderboard.css';
 import Header from '../components/Header.astro';
@@ -41,10 +38,9 @@ const ogImage = new URL('/og.png', Astro.site).href;
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
-    <meta name="theme-color" content="#F5F6FB" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0B0F24" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#ECECE8" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1C1C1A" media="(prefers-color-scheme: dark)" />
     <link rel="preload" href={bodyFont} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
