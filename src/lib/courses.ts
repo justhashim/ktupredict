@@ -18,6 +18,8 @@ export interface PaperQuestion {
 export interface ArchiveQuestion { n: string; marks: number; text: string; topic: string | null; topic_rank: number | null }
 export interface Archive {
   exam: string; n: number; of: number; share: string; total: number; score: number; random: number; came: number;
+  /** the blind headline the snapshot made before the exam */
+  said: { n: number; score: number };
   curve: { share: string; n: number; forecast: number; random: number }[];
   real_paper: ArchiveQuestion[];
 }

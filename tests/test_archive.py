@@ -46,10 +46,16 @@ class ArchiveTests(unittest.TestCase):
         rows = {r["share"]: r for r in a["curve"]}
         self.assertEqual([round(rows[s]["forecast"] * 100) for s in ("20%", "30%", "40%", "50%", "60%")], [50, 73, 78, 85, 90])
         self.assertEqual([round(rows[s]["random"] * 100) for s in ("20%", "30%", "40%", "50%", "60%")], [27, 38, 50, 61, 70])
-        self.assertEqual(a["share"], "40%")
-        self.assertEqual((a["score"], a["random"]), (47, 30))
         self.assertGreater(a["n"], 0)
-        self.assertEqual(a["n"], rows["40%"]["n"])
+        self.assertEqual(a["n"], rows[a["share"]]["n"])
+
+    def test_share_is_the_blind_headline_not_picked_after_the_paper(self):
+        # the snapshot's own headline (backtest only) says 50%, N=20, about 45/60; the real paper first reaches 75%
+        # at 40% (47/60), which would be hindsight. Scored at 50%: 85% of 60 = 51, random 60.6% = 36 (score.py agrees).
+        a = self.c["archive"]
+        self.assertEqual((a["share"], a["n"]), ("50%", 20))
+        self.assertEqual(a["said"], {"n": 20, "score": 45})
+        self.assertEqual((a["score"], a["random"]), (51, 36))
 
     def test_topics_marked_came(self):
         t = self.c["topics"]

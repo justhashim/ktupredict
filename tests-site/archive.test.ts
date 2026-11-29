@@ -14,7 +14,7 @@ const a = arc.archive;
 test('archive page leads with the score in the big headline', () => {
   assert.equal(arc.status, 'archive');
   assert.match(html, /<h2[^>]*>Exam over: how the forecast did \(Nov 2026\)<\/h2>/);
-  assert.ok(text.includes(`The top ${a.n} topics covered ${a.score}/60 of the real paper (random picks: ${a.random}/60)`), text.slice(0, 600));
+  assert.ok(text.includes(`We said: study the top ${a.n} topics, about ${a.said.score}/60. The real paper gave ${a.score}/60 for those ${a.n} topics (random picks: ${a.random}/60).`), text.slice(0, 600));
   assert.match(html, /<strong class="key"[^>]*>\d+\/60<\/strong>/);
   assert.ok(text.includes('This forecast was rebuilt without the real paper by the automatic pipeline, then scored against it. It is a past result, not a promise.'));
   assert.ok(!text.includes('Passed quality check'));
