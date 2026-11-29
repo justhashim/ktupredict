@@ -179,3 +179,15 @@ test('home scheme grids: each has a heading, each radio has a non-empty grid, an
   const css = fs.readdirSync(path.join(DIST, '_astro')).filter((f) => f.endsWith('.css')).map((f) => fs.readFileSync(path.join(DIST, '_astro', f), 'utf8')).join('\n');
   assert.match(css, /@supports selector\(:has\(\*\)\)/);
 });
+
+test('no built branch page shows "0 courses", and branch pages link only to schemes that have courses', () => {
+  const root = path.join(DIST, 'branch');
+  const walk = (d: string): string[] => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(path.join(d, e.name)) : e.name === 'index.html' ? [path.join(d, e.name)] : []);
+  const files = walk(root);
+  assert.ok(files.length > 5);
+  for (const f of files) {
+    const h = fs.readFileSync(f, 'utf8');
+    assert.ok(!/\b0 courses?\b/.test(textOf(h)), f);
+    for (const m of h.matchAll(/href="(\/branch\/[^"]+)"/g)) assert.ok(pageExists(m[1].slice(1, -1)), `${f} links to missing ${m[1]}`);
+  }
+});
