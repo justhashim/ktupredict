@@ -191,3 +191,7 @@ test('no built branch page shows "0 courses", and branch pages link only to sche
     for (const m of h.matchAll(/href="(\/branch\/[^"]+)"/g)) assert.ok(pageExists(m[1].slice(1, -1)), `${f} links to missing ${m[1]}`);
   }
 });
+
+test('breadcrumb separator is silent to screen readers', () => {
+  assert.match(readPage('branch/cse/2024/s5'), /content:\s*"\/"\s*\/\s*""/);
+});

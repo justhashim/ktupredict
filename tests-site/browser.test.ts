@@ -209,3 +209,12 @@ test('scheme picker works when localStorage throws: no errors, 2024 by default, 
   assert.deepEqual(errors, []);
   await ctx.close();
 });
+
+test('breadcrumb links are 44px tall', async () => {
+  const page = await browser.newPage({ viewport: { width: 375, height: 812 } });
+  await page.goto(`${base}/branch/cse/2024/s5/`);
+  const links = await page.locator('.crumbs a').all();
+  assert.ok(links.length >= 2);
+  for (const a of links) assert.ok(((await a.boundingBox())?.height ?? 0) >= 44);
+  await page.close();
+});

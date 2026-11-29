@@ -12,7 +12,7 @@ const { items } = Astro.props;
 </nav>
 <style>
   .crumbs ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 0; font-size: var(--fs-xs); font-weight: 600; color: var(--muted); }
-  .crumbs li + li::before { content: "/"; margin: 0 10px; color: var(--rule); }
-  .crumbs a { color: var(--blue); text-decoration: none; }
+  .crumbs li + li::before { content: "/" / ""; margin: 0 10px; color: var(--rule); }
+  .crumbs a { color: var(--blue); text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
   .crumbs a:hover { text-decoration: underline; }
 </style>
