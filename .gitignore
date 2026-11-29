@@ -6,4 +6,5 @@ courses-preview/
 __pycache__/
 .vercel/
 .env.analytics
+.env.development.local
 .superpowers/

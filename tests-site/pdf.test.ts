@@ -35,7 +35,7 @@ test('every live course has its PDFs on disk, labelled, with the footer', () => 
         continue;
       }
       const file = path.join('public', rel);
-      assert.ok(fs.existsSync(file), `${file} missing: run npm run pdf`);
+      assert.ok(fs.existsSync(file), `${file} missing: run pnpm run pdf`);
       const t = pdfText(file);
       const which = c.first_exam
         ? (set === 'set1' ? 'Set 1: official model paper questions' : 'Set 2')
