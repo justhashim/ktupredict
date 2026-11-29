@@ -138,7 +138,7 @@ test('with JavaScript off the header search is a link to the home search', async
   await ctx.close();
 });
 
-test('palette still opens when localStorage throws (nothing here uses storage)', async () => {
+test('palette still opens when localStorage throws (only the scheme picker uses storage, and it guards every access)', async () => {
   const ctx = await browser.newContext();
   await ctx.addInitScript(() => { Object.defineProperty(window, 'localStorage', { get() { throw new DOMException('denied', 'SecurityError'); } }); });
   const page = await ctx.newPage();
