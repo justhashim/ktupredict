@@ -1,43 +1,55 @@
-// Renders public/og.png (1200x630), favicon-32.png and apple-touch-icon.png with headless Chromium.
-// Run: node scripts/build_brand.mjs   (logo paths come from scripts/build_logo.py)
+// Renders public/og.png (1200x630), favicon-32.png and apple-touch-icon.png with headless Chromium,
+// in the site's own look: off-white page, fine grid, ink type in Archivo, one blue, coloured module dots.
+// Run: node scripts/build_brand.mjs
 import fs from 'node:fs';
-import path from 'node:path';
 import os from 'node:os';
+import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { chromium } from 'playwright';
 
-const fonts = path.resolve('node_modules/@fontsource');
-const fam = pathToFileURL(`${fonts}/familjen-grotesk/files/familjen-grotesk-latin-700-normal.woff2`).href;
-const atk = pathToFileURL(`${fonts}/atkinson-hyperlegible/files/atkinson-hyperlegible-latin-400-normal.woff2`).href;
-const logo = fs.readFileSync('src/assets/logo.svg', 'utf8').replace(/<style>[\s\S]*?<\/style>/, '<style>.a,.b{fill:#1F2D6E}</style>').replace(/ width="\d+" height="\d+"/, ' width="640" height="auto"');
-const mark = fs.readFileSync('src/assets/mark.svg', 'utf8');
+const archivo = pathToFileURL(path.resolve('node_modules/@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2')).href;
+const face = `@font-face{font-family:A;src:url(${archivo}) format("woff2");font-weight:100 900;font-stretch:62% 125%}`;
 
-const og = `<!doctype html><meta charset="utf-8"><style>
-@font-face{font-family:F;src:url(${fam});font-weight:700}
-@font-face{font-family:A;src:url(${atk})}
-*{box-sizing:border-box}body{margin:0;width:1200px;height:630px;background:#F8FAFF;color:#1F2D6E;position:relative;overflow:hidden;font-family:A}
-.margin{position:absolute;left:96px;top:0;bottom:0;width:3px;background:#E04A5F}
-.rules{position:absolute;inset:0;background:repeating-linear-gradient(to bottom,transparent 0 55px,#DCE3F7 55px 56px)}
-.in{position:absolute;left:150px;right:80px;top:96px}
-svg.l{display:block;width:560px;height:auto}
-h1{font:700 76px/1.08 F;margin:72px 0 0;max-width:900px}
-h1 span{background:linear-gradient(transparent 58%,#FFE14D 58% 94%,transparent 94%);padding:0 6px;margin:0 -6px}
-p{font-size:30px;margin:28px 0 0;color:#5A6378}
-.m{position:absolute;right:72px;bottom:64px;width:112px;height:112px}.m svg{width:100%;height:100%}
-</style><div class="rules"></div><div class="margin"></div><div class="in">${logo.replace('<svg ', '<svg class="l" ')}
-<h1>See what to study for your <span>KTU exam</span></h1><p>ktupredict.vercel.app</p></div><div class="m">${mark}</div>`;
+const rows = [
+  ['1', 'OSI vs TCP/IP, layering', '#1f4fc9', 1],
+  ['2', 'TCP: connection, congestion', '#0b7268', 1],
+  ['3', 'Ethernet frame, MAC addresses', '#5a37c8', 0.67],
+  ['4', 'Guided and unguided media', '#9a5a00', 0.78],
+].map(([n, t, c, w]) => `<div class="r"><span class="n">${n}</span><div><div class="t">${t}</div><div class="b"><i style="width:${w * 100}%;background:${c}"></i></div></div></div>`).join('');
 
-const icon = (px, bleed) => `<!doctype html><style>body{margin:0;width:${px}px;height:${px}px;background:#FFE14D}svg{width:100%;height:100%;display:block}${bleed ? '' : ''}</style>${mark.replace(/<rect[^>]*\/>/, '')}`;
+const og = `<!doctype html><meta charset="utf-8"><style>${face}
+*{box-sizing:border-box}
+body{margin:0;width:1200px;height:630px;overflow:hidden;font-family:A;color:#111a2e;background:#f7f9fc;position:relative}
+body::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgb(36 86 214/.07) 1px,transparent 1px),linear-gradient(90deg,rgb(36 86 214/.07) 1px,transparent 1px);background-size:32px 32px}
+body::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 80% at 80% 45%,#eaf1ff,transparent 70%)}
+.in{position:relative;z-index:1;display:grid;grid-template-columns:1fr 430px;gap:56px;height:100%;padding:72px 80px;align-items:center}
+.logo{font-weight:800;font-stretch:85%;font-size:40px;letter-spacing:-.02em}.logo b{color:#2456d6;font-weight:800}
+h1{font-weight:750;font-stretch:82%;font-size:84px;line-height:1;letter-spacing:-.01em;margin:40px 0 0}
+p{font-size:28px;color:#5a6781;margin:26px 0 0}
+.card{background:#fff;border:1px solid #dfe5ef;border-radius:16px;padding:26px 28px;display:grid;gap:18px}
+.r{display:grid;grid-template-columns:34px 1fr;gap:8px;align-items:start}
+.n{font-weight:650;font-size:24px;color:#5a6781}
+.t{font-weight:650;font-size:22px;line-height:1.25}
+.b{height:6px;width:200px;background:#eff3f9;border-radius:3px;margin-top:10px;overflow:hidden}.b i{display:block;height:100%;border-radius:3px}
+</style><div class="in"><div><div class="logo">KTU<b>Predict</b></div><h1>See what to study for your KTU exam</h1><p>Ranked topics, notes pages and predicted papers</p></div><div class="card">${rows}</div></div>`;
+
+const icon = (px) => `<!doctype html><meta charset="utf-8"><style>${face}
+body{margin:0;width:${px}px;height:${px}px;display:grid;place-items:center;background:#2456d6;border-radius:${Math.round(px * 0.2)}px;color:#fff;font-family:A;font-weight:800;font-stretch:80%;font-size:${Math.round(px * 0.5)}px;letter-spacing:-.03em}
+</style>KP`;
 
 const b = await chromium.launch();
 try {
-  const p = await b.newPage({ viewport: { width: 1200, height: 630 } });
-  const tpl = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'og-')), 'og.html');
-  fs.writeFileSync(tpl, og);
-  await p.goto(pathToFileURL(tpl).href); await p.evaluate(() => document.fonts.ready);
-  await p.screenshot({ path: 'public/og.png' });
-  for (const [px, file] of [[32, 'public/favicon-32.png'], [180, 'public/apple-touch-icon.png']]) {
-    const q = await b.newPage({ viewport: { width: px, height: px } });
-    await q.setContent(icon(px)); await q.screenshot({ path: file });
-  }
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'brand-'));
+  const render = async (html, w, h, out) => {
+    const file = path.join(dir, `${path.basename(out)}.html`);
+    fs.writeFileSync(file, html);
+    const p = await b.newPage({ viewport: { width: w, height: h } });
+    await p.goto(pathToFileURL(file).href);
+    await p.evaluate(() => document.fonts.ready);
+    await p.screenshot({ path: out, omitBackground: true });
+    await p.close();
+  };
+  await render(og, 1200, 630, 'public/og.png');
+  await render(icon(32), 32, 32, 'public/favicon-32.png');
+  await render(icon(180), 180, 180, 'public/apple-touch-icon.png');
 } finally { await b.close(); }
