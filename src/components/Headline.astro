@@ -4,6 +4,7 @@ interface Props { h: Headline; bar?: { gain: number; needed: number; reason: str
 const { h, bar } = Astro.props;
 const ho = h.holdout;
 const pct = (x: number) => `${Math.round(x)}%`;
+const isModel = !!ho && /model/i.test(ho.paper ?? '');
 ---
 <div class="headline">
   <p class="main">
@@ -15,7 +16,7 @@ const pct = (x: number) => `${Math.round(x)}%`;
     <p class="bar" role="note"><strong>Below our usual bar:</strong> on past papers this ranking beat random picks by about {Math.round(bar.gain)} points; we normally require {Math.round(bar.needed)}. {bar.reason} Use it as a rough priority and cover every module.</p>
   )}
   {ho && (
-    <p class="holdout">On the {ho.paper ?? 'newest paper'} (newest paper, not used to rank): {pct(ho.pct)} of marks vs {pct(ho.random_pct)} for random picks, at {ho.share}.{ho.optimistic && ' This is probably a little optimistic, because topics were edited after that paper was seen.'}</p>
+    <p class="holdout">{isModel ? 'On the official model paper (not a real exam; not used to rank)' : `On the ${ho.paper ?? 'newest paper'} (newest paper, not used to rank)`}: {pct(ho.pct)} of marks vs {pct(ho.random_pct)} for random picks, when studying {ho.share} of the syllabus.{ho.optimistic && ' This is probably a little optimistic, because topics were edited after that paper was seen.'}</p>
   )}
   {ho && ho.gain_pp < 5 && (
     <p class="caveat" role="note">On the newest paper this ranking is about even with random picks. Cover every module.</p>

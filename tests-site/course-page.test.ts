@@ -23,10 +23,10 @@ test('title and headline', () => {
 });
 
 test('holdout line sits under the headline, with optimistic wording only when marked', () => {
-  assert.ok(text.includes('On the Model paper (newest paper, not used to rank): 80% of marks vs 71% for random picks, at 60%.'), text.slice(0, 900));
+  assert.ok(text.includes('On the official model paper (not a real exam; not used to rank): 80% of marks vs 71% for random picks, when studying 60% of the syllabus.'), text.slice(0, 900));
   assert.match(text, /probably a little optimistic/);
   const t = textOf(main(readPage('PCEOT501')));
-  assert.ok(t.includes('On the Nov 2026 (newest paper, not used to rank): 83% of marks vs 70% for random picks, at 60%.'));
+  assert.ok(t.includes('On the Nov 2026 (newest paper, not used to rank): 83% of marks vs 70% for random picks, when studying 60% of the syllabus.'));
   assert.doesNotMatch(t, /probably a little optimistic/);
 });
 
