@@ -54,6 +54,7 @@
      "file": null
     }
    ],
+   "marks": 133,
    "past": [
     {
      "session": "Model paper",
@@ -183,6 +184,7 @@
      "file": null
     }
    ],
+   "marks": 130,
    "past": [
     {
      "session": "Model paper",
@@ -287,6 +289,7 @@
      "file": null
     }
    ],
+   "marks": 121,
    "past": [
     {
      "session": "Model paper",
@@ -405,6 +408,7 @@
      "file": null
     }
    ],
+   "marks": 79.5,
    "past": [
     {
      "session": "Jun 2026",
@@ -483,6 +487,7 @@
      "file": null
     }
    ],
+   "marks": 79,
    "past": [
     {
      "session": "Model paper",
@@ -547,6 +552,7 @@
      "file": null
     }
    ],
+   "marks": 74.5,
    "past": [
     {
      "session": "Model paper",
@@ -623,6 +629,7 @@
    "asked": 7,
    "papers": 9,
    "notes": [],
+   "marks": 74,
    "past": [
     {
      "session": "Jun 2026",
@@ -692,6 +699,7 @@
      "file": null
     }
    ],
+   "marks": 73,
    "past": [
     {
      "session": "Jun 2026",
@@ -760,6 +768,7 @@
      "file": null
     }
    ],
+   "marks": 76,
    "past": [
     {
      "session": "Model paper",
@@ -829,6 +838,7 @@
      "file": null
     }
    ],
+   "marks": 59,
    "past": [
     {
      "session": "Model paper",
@@ -902,6 +912,7 @@
      "file": null
     }
    ],
+   "marks": 57,
    "past": [
     {
      "session": "Model paper",
@@ -965,6 +976,7 @@
      "file": null
     }
    ],
+   "marks": 53.5,
    "past": [
     {
      "session": "Model paper",
@@ -1034,6 +1046,7 @@
      "file": null
     }
    ],
+   "marks": 58,
    "past": [
     {
      "session": "Model paper",
@@ -1117,6 +1130,7 @@
      "file": null
     }
    ],
+   "marks": 54,
    "past": [
     {
      "session": "Model paper",
@@ -1195,6 +1209,7 @@
      "file": null
     }
    ],
+   "marks": 41,
    "past": [
     {
      "session": "Model paper",
@@ -1274,6 +1289,7 @@
      "file": null
     }
    ],
+   "marks": 37,
    "past": [
     {
      "session": "Model paper",
@@ -1332,6 +1348,7 @@
      "file": null
     }
    ],
+   "marks": 40,
    "past": [
     {
      "session": "Model paper",
@@ -1390,6 +1407,7 @@
      "file": null
     }
    ],
+   "marks": 21,
    "past": [
     {
      "session": "Model paper",
@@ -1433,6 +1451,7 @@
      "file": null
     }
    ],
+   "marks": 19,
    "past": [
     {
      "session": "Model paper",
@@ -1476,6 +1495,7 @@
      "file": null
     }
    ],
+   "marks": 14,
    "past": [
     {
      "session": "Model paper",
@@ -1509,6 +1529,7 @@
      "file": null
     }
    ],
+   "marks": 32,
    "past": [
     {
      "session": "Model paper",
@@ -1567,6 +1588,7 @@
      "file": null
     }
    ],
+   "marks": 7.5,
    "past": [
     {
      "session": "Dec 2023",
@@ -1588,6 +1610,7 @@
    "asked": 4,
    "papers": 9,
    "notes": [],
+   "marks": 21,
    "past": [
     {
      "session": "May 2025",
@@ -1631,6 +1654,7 @@
      "file": null
     }
    ],
+   "marks": 6,
    "past": [
     {
      "session": "2025",
@@ -1658,7 +1682,8 @@
      "url": "https://drive.google.com/file/d/1sNL6gVAt0q5YtUAlPVU73IPm3ez34NZ_/view",
      "file": null
     }
-   ]
+   ],
+   "marks": 0
   },
   {
    "rank": 26,
@@ -1667,7 +1692,8 @@
    "tier": "quick",
    "asked": 0,
    "papers": 9,
-   "notes": []
+   "notes": [],
+   "marks": 0
   }
  ],
  "predicted": {
