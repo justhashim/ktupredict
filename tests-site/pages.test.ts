@@ -111,3 +111,7 @@ test('footer on every kind of page', () => {
     assert.match(textOf(readPage(r)), /Not affiliated with APJ Abdul Kalam Technological University/);
   }
 });
+
+test('about page says an owner can release a course below the bar', () => {
+  assert.match(textOf(main(readPage('about'))), /owner can release a course that misses the second check, and its page then says so/);
+});

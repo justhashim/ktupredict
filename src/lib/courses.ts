@@ -26,6 +26,7 @@ export interface Course {
     backtest: Record<string, { mean: number; worst: number; random: number }>; counts: { papers: number; questions: number };
   };
   pdf: { set1: string | null; set2: string | null };
+  released_under_bar?: { gain: number; needed: number; reason: string };
   preview_reasons?: string[];
 }
 export interface CatalogueEntry { code: string; name: string; branches: string[]; semester: string; scheme: string }

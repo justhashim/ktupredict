@@ -35,7 +35,7 @@ const description = `${code} ${name}: topics ranked by how often they come in KT
             ? <p class="badge">Passed quality check</p>
             : <p class="preview">PREVIEW: failed gate because {(course.preview_reasons ?? []).join('; ')}</p>}
         </header>
-        {course.headline && <Headline h={course.headline} />}
+        {course.headline && <Headline h={course.headline} bar={course.released_under_bar} />}
         {(course.pdf.set1 || course.pdf.set2) && (
           <div class="downloads">
             {course.pdf.set1 && <a class="btn" href={course.pdf.set1} download>Download Set 1 (PDF)</a>}
