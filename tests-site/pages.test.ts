@@ -77,12 +77,53 @@ test('filterIndex', () => {
   assert.equal(filterIndex(many, 'same').length, 20);
 });
 
-test('sitemap excludes print routes', () => {
+test('sitemap lists main pages and live courses only', () => {
   const xml = fs.readFileSync(path.join(DIST, 'sitemap-0.xml'), 'utf8');
   assert.ok(xml.includes('https://ktupredict.vercel.app/PCCST502/'));
-  assert.ok(xml.includes('https://ktupredict.vercel.app/PCCST501/'));
   assert.ok(xml.includes('https://ktupredict.vercel.app/PCEOT501/'));
+  assert.ok(xml.includes('<loc>https://ktupredict.vercel.app/</loc>'));
+  assert.ok(xml.includes('https://ktupredict.vercel.app/about/'));
+  // PCCST501 is a not-ready page in the fixtures: it exists but is not advertised
+  assert.ok(!xml.includes('/PCCST501/'));
   assert.ok(!xml.includes('/print/'));
+  assert.ok(!xml.includes('/404'));
+});
+
+test('every page has canonical, Open Graph, Twitter and theme-color metadata', () => {
+  for (const r of ['', 'about', 'PCCST502', 'PCCST501']) {
+    const h = readPage(r);
+    const url = `https://ktupredict.vercel.app/${r ? r + '/' : ''}`;
+    assert.ok(h.includes(`<link rel="canonical" href="${url}"`), r);
+    assert.ok(h.includes(`<meta property="og:url" content="${url}"`), r);
+    assert.match(h, /<meta property="og:title" content="[^"]+"/);
+    assert.match(h, /<meta property="og:description" content="[^"]+"/);
+    assert.ok(h.includes('<meta property="og:image" content="https://ktupredict.vercel.app/og.png"'));
+    assert.ok(h.includes('<meta name="twitter:card" content="summary_large_image"'));
+    assert.match(h, /<meta name="twitter:image" content="https:\/\/ktupredict\.vercel\.app\/og\.png"/);
+    assert.match(h, /<meta name="theme-color" content="#F8FAFF"[^>]*light/);
+    assert.match(h, /<meta name="theme-color" content="#0E1538"[^>]*dark/);
+    assert.ok(h.includes('href="/favicon.svg"') && h.includes('href="/apple-touch-icon.png"') && h.includes('href="/site.webmanifest"'));
+  }
+});
+
+test('course descriptions come from the data and say two or one predicted papers', () => {
+  assert.ok(readPage('PCCST502').includes('<meta name="description" content="Design and Analysis of Algorithms (PCCST502): ranked topics, notes pages and two predicted papers for the KTU exam."'));
+  assert.ok(readPage('PCEOT501').includes('ranked topics, notes pages and a predicted paper for the KTU exam."'));
+});
+
+test('no runtime font or third-party requests', () => {
+  for (const r of ['', 'about', 'PCCST502']) assert.doesNotMatch(readPage(r), /fonts\.googleapis|fonts\.gstatic/);
+});
+
+test('brand files exist at the sizes promised', () => {
+  const png = (f: string) => { const b = fs.readFileSync(path.join(DIST, f)); return [b.readUInt32BE(16), b.readUInt32BE(20)]; };
+  assert.deepEqual(png('og.png'), [1200, 630]);
+  assert.deepEqual(png('favicon-32.png'), [32, 32]);
+  assert.deepEqual(png('apple-touch-icon.png'), [180, 180]);
+  const m = JSON.parse(fs.readFileSync(path.join(DIST, 'site.webmanifest'), 'utf8'));
+  assert.equal(m.theme_color, '#1F2D6E');
+  assert.equal(m.background_color, '#F8FAFF');
+  assert.match(fs.readFileSync(path.join(DIST, 'robots.txt'), 'utf8'), /Sitemap: https:\/\/ktupredict\.vercel\.app\/sitemap-index\.xml/);
 });
 
 test('about page', () => {

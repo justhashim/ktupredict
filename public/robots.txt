@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /print/
 
 Sitemap: https://ktupredict.vercel.app/sitemap-index.xml
