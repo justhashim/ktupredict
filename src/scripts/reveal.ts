@@ -1,5 +1,5 @@
-// The one motion on the site: each MUST DO stamp lands when its row first scrolls into view,
-// a few at a time. Without JS (or IntersectionObserver) the stamps are simply printed.
+// The one motion on the site: each top-topic tag settles in when its row first scrolls into view,
+// a few at a time. Without JS (or IntersectionObserver) the tags are simply shown.
 const stamps = Array.from(document.querySelectorAll<HTMLElement>('.tier.must, .stamp[data-land]'));
 if (!('IntersectionObserver' in window)) {
   stamps.forEach((s) => s.classList.add('in'));

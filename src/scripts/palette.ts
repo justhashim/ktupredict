@@ -74,15 +74,26 @@ if (dlg && input && list && typeof dlg.showModal === 'function') {
     setActive(0);
   };
 
+  let opener: HTMLElement | null = null;
+  const setExpanded = (on: boolean): void => { for (const t of triggers) t.setAttribute('aria-expanded', String(on)); };
+  setExpanded(false);
+
   const open = (): void => {
     if (dlg.open) return;
+    opener = document.activeElement instanceof HTMLElement && document.activeElement !== document.body ? document.activeElement : null;
     dlg.showModal();
+    setExpanded(true);
     input.value = '';
     void load().then(render);
     input.focus();
   };
   const close = (): void => { if (dlg.open) dlg.close(); };
-  dlg.addEventListener('close', () => { (triggers[0] ?? document.body).focus?.(); });
+  dlg.addEventListener('close', () => {
+    setExpanded(false);
+    const back = opener && opener.isConnected ? opener : (triggers[0] ?? document.body);
+    opener = null;
+    back.focus?.();
+  });
   dlg.addEventListener('click', (e) => { if (e.target === dlg) close(); });
   input.addEventListener('input', () => { void load().then(render); });
   input.addEventListener('keydown', (e) => {

@@ -113,6 +113,23 @@ test('palette: Ctrl+K opens, groups, arrows move, Escape closes and returns focu
   await page.close();
 });
 
+test('palette: focus returns to whatever opened it, and the trigger reports expanded state', async () => {
+  const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  await page.goto(`${base}/PCCST503/`);
+  const trigger = page.locator('[data-search-open]').first();
+  assert.equal(await trigger.getAttribute('aria-expanded'), 'false');
+  const other = page.locator('main a[href]').first();
+  await other.focus();
+  const href = await other.getAttribute('href');
+  await page.keyboard.press('/');
+  await page.locator('dialog#palette').waitFor({ state: 'visible' });
+  assert.equal(await trigger.getAttribute('aria-expanded'), 'true');
+  await page.keyboard.press('Escape');
+  await page.waitForFunction((h) => (document.activeElement as HTMLAnchorElement | null)?.getAttribute('href') === h, href);
+  await page.waitForFunction(() => document.querySelector('[data-search-open]')?.getAttribute('aria-expanded') === 'false');
+  await page.close();
+});
+
 test('with JavaScript off the header search is a link to the home search', async () => {
   const ctx = await browser.newContext({ javaScriptEnabled: false });
   const page = await ctx.newPage();
