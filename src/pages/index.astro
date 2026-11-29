@@ -105,7 +105,8 @@ const excerpt = sample ? sample.topics.slice(0, 5) : [];
 </script>
 <style>
   section { display: grid; gap: var(--s4); align-content: start; }
-  .hero { grid-template-columns: 1fr; gap: var(--s7); padding: var(--s2) 0 var(--s4); --band-bg: var(--hero-bg); --band-pad: 48px; color: var(--hero-fg); }
+  /* above the later sections, so the search dropdown is never painted under them */
+  .hero { position: relative; z-index: 5; grid-template-columns: 1fr; gap: var(--s7); padding: var(--s2) 0 var(--s4); --band-bg: var(--hero-bg); --band-pad: 48px; color: var(--hero-fg); }
   .hero h1 { color: var(--hero-fg); }
   .hero .lede { color: var(--hero-muted); }
   .hero :global(.lbl) { color: var(--hero-muted); }
