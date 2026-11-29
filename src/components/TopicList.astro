@@ -10,7 +10,7 @@ const cutAt = cut && cut.n < topics.length ? cut.n : null;
   {archive
     ? <p class="sub">The forecast's topics in ranked order, each marked with whether it came in the real paper.</p>
     : firstExam
-    ? <p class="sub">Study from the top. Topics are ranked from the official syllabus, the official model paper and the ktunotes notes; there is no past paper to count.</p>
+    ? <p class="sub">Study from the top.</p>
     : <p class="sub">Study from the top. The bar shows how often each topic was asked.</p>}
   <ol class="board">
     {topics.map((t, i) => (

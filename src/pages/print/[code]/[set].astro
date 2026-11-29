@@ -1,5 +1,5 @@
 ---
-import { builtBeforeExam, getCourses, practiceLabel } from '../../../lib/courses.ts';
+import { builtBeforeExam, getCourses } from '../../../lib/courses.ts';
 import type { Course, PaperQuestion } from '../../../lib/courses.ts';
 
 export function getStaticPaths() {
@@ -14,8 +14,8 @@ const { course, set } = Astro.props;
 const paper = (set === 'set1' ? course.predicted : course.backup)!;
 const label = course.first_exam
   ? (set === 'set1'
-    ? "KTUPredict practice paper, Set 1: the official model paper's questions regrouped into the exam layout. Not an official KTU paper."
-    : `KTUPredict practice paper, Set 2: ${practiceLabel(paper)} Not an official KTU paper.`)
+    ? 'KTUPredict practice paper, Set 1: official model paper questions. Not an official KTU paper.'
+    : 'KTUPredict practice paper, Set 2. Not an official KTU paper.')
   : set === 'set1'
   ? 'KTUPredict practice paper, Set 1: built from the most repeated past questions. Not an official KTU paper.'
   : 'KTUPredict practice paper, Set 2: built from the next most repeated past questions. Not an official KTU paper.';
@@ -40,7 +40,7 @@ const aTotal = course.pattern.part_a * course.pattern.part_a_marks;
     <h2>PART A <span class="rule">Answer all questions. Each carries {course.pattern.part_a_marks} marks. ({aTotal} marks)</span></h2>
     <ol class="qs">
       {paper.A.map((q) => (
-        <li><span class="n">{q.n}.</span><span class="t">{q.text}{q.source && <span class="src">Source: {q.source}</span>}</span><span class="m">{q.marks}</span></li>
+        <li><span class="n">{q.n}.</span><span class="t">{q.text}</span><span class="m">{q.marks}</span></li>
       ))}
     </ol>
     <h2>PART B <span class="rule">Answer any one full question from each module. Each question carries {course.pattern.part_b_marks} marks.</span></h2>
@@ -52,7 +52,7 @@ const aTotal = course.pattern.part_a * course.pattern.part_a_marks;
             {i > 0 && <p class="or">OR</p>}
             <ol class="qs">
               {opt.map((q: PaperQuestion) => (
-                <li><span class="n">{q.n}.</span><span class="t">{q.text}{q.source && <span class="src">Source: {q.source}</span>}</span><span class="m">{q.marks}</span></li>
+                <li><span class="n">{q.n}.</span><span class="t">{q.text}</span><span class="m">{q.marks}</span></li>
               ))}
             </ol>
           </>
