@@ -8,10 +8,10 @@ export const GET: APIRoute = () => {
   const out = new Map<string, IndexEntry>();
   for (const e of getCatalogue()) {
     const c = courses.get(e.code);
-    out.set(e.code, { code: e.code, name: e.name, old_codes: c?.old_codes ?? [], branches: e.branches, semester: e.semester, live: c?.status === 'live', ...(archiveCodes.has(e.code) ? { archive: true } : {}) });
+    out.set(e.code, { code: e.code, name: e.name, old_codes: c?.old_codes ?? [], branches: e.branches, semester: e.semester, live: c?.status === 'live', ...(c?.status === 'live' && c.first_exam ? { first_exam: true } : {}), ...(archiveCodes.has(e.code) ? { archive: true } : {}) });
   }
   for (const c of getCourses()) {
-    if (!out.has(c.code)) out.set(c.code, { code: c.code, name: c.name, old_codes: c.old_codes, branches: c.branches, semester: c.semester, live: c.status === 'live', ...(c.status === 'archive' ? { archive: true } : {}) });
+    if (!out.has(c.code)) out.set(c.code, { code: c.code, name: c.name, old_codes: c.old_codes, branches: c.branches, semester: c.semester, live: c.status === 'live', ...(c.status === 'live' && c.first_exam ? { first_exam: true } : {}), ...(c.status === 'archive' ? { archive: true } : {}) });
   }
   const list = [...out.values()].sort((a, b) => a.code.localeCompare(b.code));
   return new Response(JSON.stringify(list), { headers: { 'Content-Type': 'application/json' } });

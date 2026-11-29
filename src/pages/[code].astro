@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import FirstExamNotice from '../components/FirstExamNotice.astro';
 import Headline from '../components/Headline.astro';
 import ArchiveScore from '../components/ArchiveScore.astro';
 import PaperView from '../components/PaperView.astro';
@@ -9,7 +10,7 @@ import CourseRail from '../components/CourseRail.astro';
 import RequestButton from '../components/RequestButton.astro';
 import SupportCard from '../components/SupportCard.astro';
 import { BRANCHES } from '../lib/branches.ts';
-import { builtBeforeExam, getCatalogue, getCourses } from '../lib/courses.ts';
+import { builtBeforeExam, getCatalogue, getCourses, practiceLabel } from '../lib/courses.ts';
 import type { Course, CatalogueEntry } from '../lib/courses.ts';
 
 export function getStaticPaths() {
@@ -26,10 +27,14 @@ const code = (course ?? entry)!.code;
 const name = (course ?? entry)!.name;
 const archive = course?.status === 'archive' ? course : null;
 const asOf = archive && builtBeforeExam(archive) ? 'as predicted' : 'as rebuilt without the real paper';
-const title = archive
+const title = course?.first_exam
+  ? `${code} ${name}: important topics and practice papers | KTUPredict`
+  : archive
   ? `${code} ${name}: exam over, how the forecast did | KTUPredict`
   : `${code} ${name}: important topics and predicted paper | KTUPredict`;
-const description = archive
+const description = course?.first_exam
+  ? `${name} (${code}): ranked topics, notes pages and ${course.backup ? 'two practice papers' : 'a practice paper'} for the first KTU exam. No past paper exists yet.`
+  : archive
   ? `${name} (${code}): the forecast scored against the real ${archive.archive!.exam} paper. A past result, not a promise.`
   : course
   ? `${name} (${code}): ranked topics, notes pages and ${course.backup ? 'two predicted papers' : 'a predicted paper'} for the KTU exam.`
@@ -47,6 +52,8 @@ const description = archive
           {course.old_codes.length > 0 && <p class="sub">Earlier codes: {course.old_codes.join(', ')}</p>}
           {course.status === 'archive'
             ? <p class="badge">Exam over</p>
+            : course.first_exam
+            ? <p class="badge first">First exam: no past papers yet</p>
             : course.released_under_bar
             ? <p class="badge early">Released early, below our usual bar</p>
             : course.status === 'live'
@@ -54,11 +61,12 @@ const description = archive
             : <p class="preview">PREVIEW: failed gate because {(course.preview_reasons ?? []).join('; ')}</p>}
         </header>
         {archive?.archive && <ArchiveScore a={archive.archive} generated={archive.generated} />}
+        {course.first_exam && <FirstExamNotice f={course.first_exam} />}
         {!archive && course.headline && <Headline h={course.headline} bar={course.released_under_bar} />}
         </div>
         <div class="c-rail"><CourseRail c={course} archive={!!archive} asOf={asOf} /></div>
         <div class="c-rest">
-        <TopicList topics={course.topics} code={course.code} archive={!!archive} exam={archive?.archive?.exam} cut={archive?.archive ? { n: archive.archive.n, score: archive.archive.score, total: archive.archive.total } : course.headline ? { n: course.headline.n, score: course.headline.score, total: course.headline.total } : null} />
+        <TopicList topics={course.topics} code={course.code} archive={!!archive} exam={archive?.archive?.exam} firstExam={!!course.first_exam} cut={archive?.archive ? { n: archive.archive.n, score: archive.archive.score, total: archive.archive.total } : course.headline ? { n: course.headline.n, score: course.headline.score, total: course.headline.total } : null} />
         {archive?.archive && <SupportCard variant="result" />}
         {!archive && <SupportCard variant="end" course={course.name} />}
         {!archive && <section id="plan" aria-labelledby="plan-h">
@@ -70,16 +78,20 @@ const description = archive
         </section>}
         {course.predicted && (
           <section id="predicted" aria-labelledby="pred-h">
-            <h2 id="pred-h">{archive ? `Predicted paper (Set 1), ${asOf}` : 'Predicted paper (Set 1)'}</h2>
-            <p class="sub">KTUPredict practice paper, Set 1: built from the most repeated past questions. Not an official KTU paper. Laid out like the real exam: Part A is {course.pattern.part_a} questions of {course.pattern.part_a_marks} marks (answer all); Part B has two {course.pattern.part_b_marks}-mark questions per module (answer one from each module).</p>
-            <PaperView set={course.predicted} partAMarks={course.pattern.part_a_marks} partBMarks={course.pattern.part_b_marks} archive={!!archive} />
+            <h2 id="pred-h">{course.first_exam ? 'Practice paper (Set 1): official model paper' : archive ? `Predicted paper (Set 1), ${asOf}` : 'Predicted paper (Set 1)'}</h2>
+            <p class="sub">{course.first_exam
+              ? `KTUPredict practice paper, Set 1: the official model paper's questions regrouped into the exam layout, so their marks and numbering can differ from the model paper.${course.first_exam.model_left_out > 0 ? ` ${course.first_exam.model_left_out} model-paper question${course.first_exam.model_left_out === 1 ? ' is' : 's are'} left out.` : ''} Not an official KTU paper.`
+              : 'KTUPredict practice paper, Set 1: built from the most repeated past questions. Not an official KTU paper.'} Laid out like the real exam: Part A is {course.pattern.part_a} questions of {course.pattern.part_a_marks} marks (answer all); Part B has two {course.pattern.part_b_marks}-mark questions per module (answer one from each module).</p>
+            <PaperView set={course.predicted} partAMarks={course.pattern.part_a_marks} partBMarks={course.pattern.part_b_marks} archive={!!archive} firstExam={!!course.first_exam} />
           </section>
         )}
         {course.backup && (
           <section id="backup" aria-labelledby="back-h">
-            <h2 id="back-h">Backup paper (Set 2)</h2>
-            <p class="sub">KTUPredict practice paper, Set 2: built from the next most repeated past questions. Not an official KTU paper. If a predicted question does not come, these are other often-asked questions.</p>
-            <PaperView set={course.backup} partAMarks={course.pattern.part_a_marks} partBMarks={course.pattern.part_b_marks} archive={!!archive} />
+            <h2 id="back-h">{course.first_exam ? 'Practice paper (Set 2)' : 'Backup paper (Set 2)'}</h2>
+            <p class="sub">{course.first_exam
+              ? `KTUPredict practice paper, Set 2: ${practiceLabel(course.backup)} Not an official KTU paper. The source of each question is shown next to it.`
+              : 'KTUPredict practice paper, Set 2: built from the next most repeated past questions. Not an official KTU paper. If a predicted question does not come, these are other often-asked questions.'}</p>
+            <PaperView set={course.backup} partAMarks={course.pattern.part_a_marks} partBMarks={course.pattern.part_b_marks} archive={!!archive} firstExam={!!course.first_exam} />
           </section>
         )}
         {archive?.archive && (
@@ -149,6 +161,7 @@ const description = archive
   .badge { margin: var(--s2) 0 0; font-weight: 600; padding: 3px 10px; background: var(--surface); border: 1px solid var(--line); color: var(--fg); border-radius: var(--r-pill); font-size: var(--fs-xs); display: inline-flex; align-items: center; gap: 6px; }
   .badge::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--success); }
   .badge.early::before { background: var(--warn); }
+  .badge.first::before { background: var(--blue); }
   .badge.early { background: var(--warn-bg); color: var(--warn-text); border: 1px solid var(--warn-line); }
   .preview { margin: var(--s2) 0 0; padding: var(--s4) var(--s5); border: 1px solid var(--warn-line); background: var(--warn-bg); font-weight: 600; border-radius: var(--r-sheet); }
   section { display: grid; gap: var(--s3); align-content: start; }

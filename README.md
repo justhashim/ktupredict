@@ -30,6 +30,23 @@ Module-level warnings do not block; they become "study this whole module" notes.
 
 The headline ("study N topics, about X/60") is read from the curves the predictor stored in `results.json`, not recomputed: the last `holdout` entry's curve named by `rank_method` when present, otherwise the backtest mean. The page says "on the model paper" when that holdout paper is the official model paper.
 
+### First-exam tier
+
+A course whose first exam has not happened has no past paper, so the normal gate always removes it (rule 1 cannot be waived). The owner may opt it in with `{"first_exam": true, "reason": "..."}` in `exporter/data/overrides.json` (`waive` is then optional). The tier is meant only for a course whose predecessor has a completely different syllabus and which is more application-level. Every check is required (`exporter/first_exam.py`), otherwise the course is skipped with the reasons and never goes live:
+
+- the predictor folder's `subject.json` has a `syllabus_change` object (`old_code`, 2 to 12 capitals or digits, `overlap`, `old_co_levels`, `new_co_levels`);
+- `syllabus_change.overlap` is between 0 and 0.10 (the share of the old course's past questions that fit the new syllabus);
+- the new course outcomes' share at Apply or higher (Bloom level names: Remember, Understand, Apply, Analyse/Analyze, Evaluate, Create) is strictly greater than the old course's;
+- the course has no usable past papers of its own, in `papers.json` or in `results.json` (the model paper is the entry with `model: true`); if one appears, the tier no longer applies and the override must be removed;
+- at least one official model paper with questions;
+- Set 1 fills with clean text (rule 5, built from the model paper as usual);
+- at most 20% of questions flagged as garbled, and no "looks like a different course" warning;
+- Set 1 and Set 2 together have a question for every topic.
+
+Rules 1 and 2, the holdout check, the headline and the warnings "Only N past papers", "No past papers with questions" and "No question repeated" do not apply. Set 2 comes from `practice.json` in the predictor folder: `{"questions": [{"module", "part": "A"|"B", "marks", "topic", "text", "source"}]}`. Per module the first Part A questions fill the A slots and the first two Part B questions become the two options (marks come from the paper pattern); a question whose topic belongs to another module is dropped; a text already in Set 1 or Set 2 is never repeated; each question keeps its `source`. If any module cannot be filled there is no Set 2, and the topic-coverage check then normally fails. The file is untrusted text and is type-checked on load.
+
+The course JSON gets `status: "live"`, `headline: null` and a `first_exam` block (`reason`, `old_code`, `overlap`, `old_apply`, `new_apply` as 0 to 1 fractions, `covered`, `of`, `model_left_out`). The page shows the badge "First exam: no past papers yet" and a notice (no past paper, no accuracy measurable, built from the syllabus, model paper and notes, why the old course was not used with the overlap and the two Apply shares, "Set 1 and Set 2 together cover N of N topics", cover every module), no headline and no backtest table. Set 1 is described as the model paper's questions arranged by topic rank, Set 2 as practice questions that are not past papers, each with its source shown (page and PDF). Home and semester lists show a "First exam" chip.
+
 ## Skill changes the site depends on
 
 - Record a `url` for each notes record in `materials.json` (the Drive `/file/d/<id>/view` link; `fetch.py` already sees the file id). Until then, topics show "Module 3 notes · pages 55-79" and the notes file name without a link. Re-run `ktu.py prepare` after the change.

@@ -49,9 +49,9 @@ const highlight = (el: HTMLElement, text: string, words: readonly string[]): voi
   el.append(text.slice(end));
 };
 
-const STATUS = { past: 'Exam over', ok: 'Forecast', none: 'Not ready' } as const;
+const STATUS = { past: 'Exam over', first: 'First exam', ok: 'Forecast', none: 'Not ready' } as const;
 const statusOf = (e: IndexEntry): { label: string; kind: keyof typeof STATUS } => {
-  const kind: keyof typeof STATUS = e.archive ? 'past' : (e.live ? 'ok' : 'none');
+  const kind: keyof typeof STATUS = e.archive ? 'past' : e.first_exam && e.live ? 'first' : (e.live ? 'ok' : 'none');
   return { label: STATUS[kind], kind };
 };
 

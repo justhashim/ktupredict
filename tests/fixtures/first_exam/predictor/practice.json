@@ -1,0 +1,133 @@
+{
+ "_note": "Practice questions for a course with no past papers (PBCST504, first exam Dec 2026). Sources: the ktunotes important-topics list, the question lists inside the ktunotes notes, and, where neither has one, questions written by KTUPredict from the syllabus. None is a past-paper question. Curated by hand 29 Nov 2026.",
+ "questions": [
+  {
+   "module": 1,
+   "part": "A",
+   "marks": 2,
+   "topic": "EMBEDDED_C_PROGRAMMING_BASICS",
+   "text": "Why are fixed-width data types (uint8_t, uint16_t, uint32_t) preferred in embedded C?",
+   "source": "ktunotes notes, Module 1 question list"
+  },
+  {
+   "module": 1,
+   "part": "A",
+   "marks": 2,
+   "topic": "ARM_CORTEX_M_ARCHITECTURE_OPERATING_MODE",
+   "text": "What is the xPSR (program status register) of a Cortex-M processor and what does it store? Name its condition flags.",
+   "source": "ktunotes notes, Module 1 question list (adapted: Cortex-M has xPSR, not CPSR)"
+  },
+  {
+   "module": 1,
+   "part": "B",
+   "marks": 6,
+   "topic": "EMBEDDED_C_PROGRAMMING_BASICS",
+   "text": "Explain the structure of an Embedded C program with a neat diagram.",
+   "source": "ktunotes notes, Module 1 question list"
+  },
+  {
+   "module": 1,
+   "part": "B",
+   "marks": 6,
+   "topic": "ARMV8_M_ARCHITECTURE_CORTEX_M23_VS_CORTE",
+   "text": "Compare the Cortex-M33 processor with previous ARM Cortex-M generations (Cortex-M3 and Cortex-M4). Highlight improvements in security, DSP performance, and bus architecture.",
+   "source": "ktunotes important topics"
+  },
+  {
+   "module": 2,
+   "part": "A",
+   "marks": 2,
+   "topic": "STM32_FAMILY_STM32U575_ARCHITECTURE_POWE",
+   "text": "Mention two low-power modes available in the STM32 microcontroller and briefly explain how each mode achieves reduced power consumption.",
+   "source": "ktunotes important topics"
+  },
+  {
+   "module": 2,
+   "part": "A",
+   "marks": 2,
+   "topic": "STM32_DAC_SINE_AUDIO",
+   "text": "What is a DAC? Write the STM32 HAL statements to output 1.65 V on channel 1 of a 12-bit DAC with a 3.3 V reference.",
+   "source": "KTUPredict, written from the syllabus (no past or notes question exists)"
+  },
+  {
+   "module": 2,
+   "part": "B",
+   "marks": 6,
+   "topic": "STM32_FAMILY_STM32U575_ARCHITECTURE_POWE",
+   "text": "Explain the architecture and key features of the STM32U575 microcontroller. Discuss how the STM32CubeIDE and HAL libraries simplify peripheral configuration and cross-platform embedded firmware development.",
+   "source": "ktunotes important topics"
+  },
+  {
+   "module": 2,
+   "part": "B",
+   "marks": 6,
+   "topic": "STM32_DAC_SINE_AUDIO",
+   "text": "Explain how a sine wave can be generated using the DAC of an STM32 microcontroller with a lookup table, and write the HAL code for it. How can the same approach be extended to generate an audio signal?",
+   "source": "KTUPredict, written from the syllabus (no past or notes question exists)"
+  },
+  {
+   "module": 3,
+   "part": "A",
+   "marks": 2,
+   "topic": "SPI_PROTOCOL_FOUR_WIRE_BUS_CLOCK_POLARIT",
+   "text": "Define CPOL and CPHA. List the four SPI modes.",
+   "source": "ktunotes notes, Module 3 question list"
+  },
+  {
+   "module": 3,
+   "part": "A",
+   "marks": 2,
+   "topic": "USART_PROTOCOL_ARCHITECTURE_FRAME_FORMAT",
+   "text": "Differentiate synchronous USART and asynchronous UART modes. Explain the function of hardware flow control lines (RTS and CTS).",
+   "source": "ktunotes important topics"
+  },
+  {
+   "module": 3,
+   "part": "B",
+   "marks": 6,
+   "topic": "I2C_BUS_PROTOCOL_ADDRESSING_PULL_UP_RESI",
+   "text": "Explain the complete byte transfer sequence on an I2C bus including START, 7-bit slave address, R/W bit, ACK/NACK generation, data byte transfer, and STOP condition with timing diagrams.",
+   "source": "ktunotes important topics"
+  },
+  {
+   "module": 3,
+   "part": "B",
+   "marks": 6,
+   "topic": "SPI_PROTOCOL_FOUR_WIRE_BUS_CLOCK_POLARIT",
+   "text": "Explain the write and read operations of an SPI EEPROM, including WREN, status register and the HAL code.",
+   "source": "ktunotes notes, Module 3 question list"
+  },
+  {
+   "module": 4,
+   "part": "A",
+   "marks": 2,
+   "topic": "CODE_MEMORY_OPTIMIZATION_DEBUG_TOOLS",
+   "text": "List any four code or memory optimization techniques used in embedded firmware and state the benefit of each.",
+   "source": "KTUPredict, written from the syllabus (no past or notes question exists)"
+  },
+  {
+   "module": 4,
+   "part": "A",
+   "marks": 2,
+   "topic": "WIRELESS_COMMUNICATION_MODULES_GSM_BLUET",
+   "text": "Contrast LoRaWAN with cellular GSM in terms of range, battery life, data rate, and operating frequency bands.",
+   "source": "ktunotes important topics"
+  },
+  {
+   "module": 4,
+   "part": "B",
+   "marks": 6,
+   "topic": "WIRELESS_COMMUNICATION_MODULES_GSM_BLUET",
+   "text": "Explain how an STM32 microcontroller can be interfaced with a GSM module using AT commands to send sensor alert SMS and establish an HTTP connection.",
+   "source": "ktunotes important topics"
+  },
+  {
+   "module": 4,
+   "part": "B",
+   "marks": 6,
+   "topic": "IOT_HOME_AUTOMATION_DESIGN",
+   "text": "Design an IoT-based home automation system using an STM32 microcontroller. Draw the block diagram and explain how the sensors, relays, wireless module and an MQTT broker work together.",
+   "source": "KTUPredict, written from the syllabus (no past or notes question exists)"
+  }
+ ]
+}

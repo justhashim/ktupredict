@@ -1,0 +1,50 @@
+{
+ "pattern": {
+  "part_a": 8,
+  "part_a_marks": 2,
+  "part_b_marks": 6,
+  "subq": 24
+ },
+ "_pattern_note": "from the syllabus: 8 x 2 + 4 modules x 6",
+ "code": "PBCST504",
+ "name": "Microcontrollers",
+ "short": "MC",
+ "old_codes": [],
+ "semester": "S5",
+ "modules": 4,
+ "course_boost": 3.0,
+ "new_topic_questions": {},
+ "skip_old": [
+  "CST307"
+ ],
+ "_skip_note": "CST307 (8085/8086/8051) dropped 29 Nov 2026 at the owner's request: its syllabus shares almost nothing with PBCST504. Its papers and transcriptions are kept in pyq/, transcribed/ and with_cst307/.",
+ "syllabus_change": {
+  "old_code": "CST307",
+  "old_name": "Microprocessors and Microcontrollers (2019 scheme)",
+  "old_questions": 203,
+  "old_questions_in_new_syllabus": 9,
+  "overlap": 0.044,
+  "overlap_note": "Hand-tagged: of 203 questions on 7 distinct CST307 papers, 9 fit PBCST504 (microprocessor vs microcontroller, interrupt basics, vector table); every question naming 8085/8086/8051 or 8255/8254/8257/8259 is off-syllabus.",
+  "old_co_levels": [
+   "Understand",
+   "Apply",
+   "Apply",
+   "Understand",
+   "Understand"
+  ],
+  "new_co_levels": [
+   "Understand",
+   "Apply",
+   "Apply",
+   "Apply",
+   "Apply"
+  ],
+  "old_topics": "8085/8086 architecture and assembly, 8086 stack and interrupts, 8259/8255/8254/8257 interfacing chips, 8051 architecture and instructions",
+  "new_topics": "ARM Cortex-M23/M33, STM32U575 peripherals with HAL (GPIO, LCD, keypad, ADC, DAC, timers, RTC), USART/I2C/SPI/CAN/USB HID, IoT (MQTT, CoAP, GSM, Bluetooth, LoRa), FreeRTOS, TrustZone",
+  "sources": [
+   "old syllabus: CST307 syllabus PDF (Drive 1Tdml34nLN2vE4kl26MrK0zgTzhn0NnGo)",
+   "new syllabus: syllabus/PBCST504.pdf"
+  ],
+  "checked": "by hand, 29 Nov 2026"
+ }
+}
