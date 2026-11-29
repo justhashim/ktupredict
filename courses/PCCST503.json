@@ -55,6 +55,13 @@
     }
    ],
    "marks": 133,
+   "short": [
+    "A linear SVM finds the hyperplane w.x + b = 0 that separates two classes with the maximum margin.",
+    "The margin lies between the planes w.x + b = +1 and w.x + b = -1 through the nearest points. Its width is 2 / |w|, so maximising the margin means minimising |w|.",
+    "Constraint for every point: y_i (w.x_i + b) >= 1, with y_i = +1 or -1. Predict the sign of w.x + b.",
+    "Support vectors are the points closest to the hyperplane. Only they define it, and removing other points changes nothing.",
+    "Soft margin allows some errors, controlled by C. A large C allows few errors but a narrower margin."
+   ],
    "past": [
     {
      "session": "Model paper",
@@ -185,6 +192,13 @@
     }
    ],
    "marks": 130,
+   "short": [
+    "Confusion matrix counts TP, FP, FN, TN. Accuracy = (TP + TN) / (TP + TN + FP + FN). Error rate = 1 - Accuracy.",
+    "Precision = TP / (TP + FP). Recall (sensitivity) = TP / (TP + FN). Specificity = TN / (TN + FP).",
+    "F1 = 2 * Precision * Recall / (Precision + Recall), the harmonic mean of precision and recall.",
+    "ROC curve plots TPR (recall) against FPR = FP / (FP + TN) at different thresholds. AUC is the area under it. 1 is perfect, 0.5 is random guessing.",
+    "Accuracy misleads on imbalanced data, so prefer precision, recall and F1 there."
+   ],
    "past": [
     {
      "session": "Model paper",
@@ -290,6 +304,13 @@
     }
    ],
    "marks": 121,
+   "short": [
+    "MLE picks the parameter that makes the observed data most likely: theta_MLE = argmax P(D | theta). It uses only the data.",
+    "Steps: write the likelihood L(theta), take the log, differentiate, set it to zero and solve.",
+    "Coin example: 7 heads in 10 flips, L = theta^7 (1 - theta)^3, so theta_MLE = 7/10 = 0.7.",
+    "MAP combines the data with a prior: theta_MAP = argmax P(D | theta) P(theta). Posterior is proportional to likelihood * prior.",
+    "Full Bayesian estimation keeps the whole posterior distribution instead of one value. MAP equals MLE when the prior is uniform."
+   ],
    "past": [
     {
      "session": "Model paper",
@@ -409,6 +430,13 @@
     }
    ],
    "marks": 79.5,
+   "short": [
+    "K-means partitions n objects into k clusters by minimising the squared error E = sum over clusters, sum over x in C_i of |x - m_i|^2, where m_i is the cluster mean.",
+    "Steps: pick k initial centres, assign each point to its nearest centre, recompute each centre as the cluster mean, repeat until assignments stop changing.",
+    "Complexity is O(nkt) for n objects, k clusters and t iterations. It ends at a local optimum, so results depend on the initial centres.",
+    "Weaknesses: k must be given in advance, it needs a defined mean, it is sensitive to outliers, and it suits only compact, similar-sized, roughly spherical clusters.",
+    "EM is a soft version of K-means: each object gets a membership probability for every cluster instead of a hard assignment."
+   ],
    "past": [
     {
      "session": "Jun 2026",
@@ -488,6 +516,13 @@
     }
    ],
    "marks": 79,
+   "short": [
+    "A decision tree splits data recursively on attributes. Internal nodes test an attribute, branches are outcomes, leaves give the class.",
+    "Entropy H(S) = -sum p_i log2 p_i. It is 0 for a pure set and 1 for a 50/50 binary split. Gini = 1 - sum p_i^2.",
+    "Information Gain(S, A) = H(S) - sum (|S_v| / |S|) H(S_v). ID3 picks the attribute with the highest gain.",
+    "ID3 steps: compute entropy of the target, compute gain of each attribute, split on the best one, repeat on each subset until pure or no attributes remain.",
+    "ID3 overfits and handles only categorical attributes. Prune the tree to reduce overfitting."
+   ],
    "past": [
     {
      "session": "Model paper",
@@ -553,6 +588,13 @@
     }
    ],
    "marks": 74.5,
+   "short": [
+    "Agglomerative clustering is bottom-up. Each object starts as its own cluster, and the two closest clusters are merged until one remains or a stopping condition holds.",
+    "Steps: compute the distance matrix, merge the closest pair, update distances using a linkage rule, repeat. Cut the dendrogram at a chosen level to get k clusters.",
+    "Single linkage uses the minimum distance between clusters (nearest neighbour). Complete linkage uses the maximum. Average linkage uses the mean of all pair distances.",
+    "Divisive clustering is top-down: start with one cluster and split. AGNES is agglomerative, DIANA is divisive.",
+    "A merge cannot be undone, and the method scales poorly. No k is needed in advance."
+   ],
    "past": [
     {
      "session": "Model paper",
@@ -630,6 +672,13 @@
    "papers": 9,
    "notes": [],
    "marks": 74,
+   "short": [
+    "Backpropagation trains a multilayer network by sending the output error backwards and using the chain rule to find the gradient of the loss for every weight.",
+    "Steps: initialise weights, forward pass to get outputs, compute the error, backward pass to get deltas, update weights, repeat over epochs until the error is small.",
+    "Output delta (sigmoid, squared error): delta_k = (t_k - o_k) o_k (1 - o_k). Hidden delta: delta_j = o_j (1 - o_j) sum (w_jk delta_k).",
+    "Weight update: w_ij = w_ij + eta * delta_j * o_i, where eta is the learning rate. Bias is updated the same way with input 1.",
+    "It uses gradient descent. It can get stuck in local minima, and sigmoid layers can cause vanishing gradients."
+   ],
    "past": [
     {
      "session": "Jun 2026",
@@ -700,6 +749,13 @@
     }
    ],
    "marks": 73,
+   "short": [
+    "Traditional programming: Data + Rules gives Output. Machine learning: Data + Output gives Rules (the model).",
+    "ML learns patterns from examples, so it suits problems where rules are hard to write, such as images, speech and spam filtering.",
+    "Supervised learning uses labelled data (classification, regression). Unsupervised learning uses unlabelled data (clustering, dimensionality reduction).",
+    "Semi-supervised learning mixes a little labelled data with a lot of unlabelled data. Reinforcement learning learns from rewards and penalties by interacting with an environment.",
+    "ML workflow: collect data, prepare it, choose a model, train, evaluate, tune, deploy."
+   ],
    "past": [
     {
      "session": "Jun 2026",
@@ -769,6 +825,13 @@
     }
    ],
    "marks": 76,
+   "short": [
+    "Naive Bayes classifies using Bayes' theorem: P(C|X) = P(X|C) P(C) / P(X). Posterior = likelihood * prior / evidence.",
+    "Naive assumption: features are independent given the class, so P(X|C) = P(x1|C) P(x2|C) ... P(xn|C).",
+    "Predict the class with the largest P(C) * product of P(x_i|C). P(X) is the same for all classes, so it can be dropped.",
+    "Laplace smoothing adds 1 to each count so that an unseen value does not make the whole product zero.",
+    "It is fast and works well on text and small data. The independence assumption is rarely true but still often works. Gaussian NB handles continuous features."
+   ],
    "past": [
     {
      "session": "Model paper",
@@ -839,6 +902,13 @@
     }
    ],
    "marks": 59,
+   "short": [
+    "Non-linear SVM maps data into a higher-dimensional space where it can become linearly separable, then finds the maximum-margin hyperplane there.",
+    "Kernel trick: compute K(x, z) = phi(x).phi(z) directly, without building phi(x). This avoids the huge cost of explicit high-dimensional features.",
+    "Polynomial kernel: K(x, z) = (x.z + c)^d. RBF (Gaussian) kernel: K(x, z) = exp(-gamma * |x - z|^2). Linear kernel: K(x, z) = x.z.",
+    "A linear boundary in the high-dimensional space becomes a curved boundary in the original space.",
+    "A large gamma gives a wiggly boundary that overfits. A small gamma gives a smoother one. The soft-margin C trades margin width against errors."
+   ],
    "past": [
     {
      "session": "Model paper",
@@ -913,6 +983,13 @@
     }
    ],
    "marks": 57,
+   "short": [
+    "PCA reduces dimensions by projecting data onto new orthogonal axes (principal components) that capture the most variance.",
+    "Steps: standardise or mean-centre the data, compute the covariance matrix, find its eigenvalues and eigenvectors, sort by eigenvalue, keep the top k, project the data.",
+    "The first component has the highest variance, and each next one has the most remaining variance while staying orthogonal to the earlier ones.",
+    "Explained variance ratio of a component = its eigenvalue / sum of all eigenvalues. Keep enough components to reach a target such as 95%.",
+    "PCA is unsupervised and linear. It is lossy, and components are harder to interpret than the original features."
+   ],
    "past": [
     {
      "session": "Model paper",
@@ -977,6 +1054,13 @@
     }
    ],
    "marks": 53.5,
+   "short": [
+    "Simple linear regression: y = a + b x. Multiple regression: y = a0 + a1 x1 + ... + an xn. The line is fitted by minimising squared error.",
+    "Cost J = (1/2m) sum (h(x_i) - y_i)^2.",
+    "Gradient descent update: w_j = w_j - alpha * dJ/dw_j, repeated for all parameters at once. Alpha is the learning rate.",
+    "For y = mx + c: dJ/dm = (1/m) sum (h - y) x and dJ/dc = (1/m) sum (h - y).",
+    "Alpha too small means slow convergence, too large means divergence. Scale features to help gradient descent converge."
+   ],
    "past": [
     {
      "session": "Model paper",
@@ -1047,6 +1131,13 @@
     }
    ],
    "marks": 58,
+   "short": [
+    "A feed-forward MLP has an input layer, one or more hidden layers and an output layer. Each neuron computes a weighted sum plus bias, then applies an activation function.",
+    "Net input: z = sum(w_i x_i) + b, output y = f(z). Information flows forward only, with no loops.",
+    "Sigmoid: f(z) = 1 / (1 + e^-z), range 0 to 1, used for probabilities. Tanh: range -1 to 1, zero-centred. ReLU: f(z) = max(0, z).",
+    "Non-linear activations let hidden layers learn non-linear patterns. Without them, stacked layers collapse into one linear model.",
+    "ReLU is cheap and avoids vanishing gradients for positive inputs. Sigmoid and tanh saturate at the ends, so gradients become tiny."
+   ],
    "past": [
     {
      "session": "Model paper",
@@ -1131,6 +1222,13 @@
     }
    ],
    "marks": 54,
+   "short": [
+    "Ensemble methods combine many models to get better accuracy than one model.",
+    "Bagging (bootstrap aggregation): train each model on a bootstrap sample drawn with replacement, then take a majority vote (classification) or average (regression). It reduces variance.",
+    "Boosting trains models in sequence. Misclassified tuples get higher weights, and each model's vote is weighted by its accuracy. It mainly reduces bias. AdaBoost is the standard example.",
+    "AdaBoost starts with equal tuple weights 1/d. Each round raises the weights of misclassified tuples and lowers the rest.",
+    "Random forest is bagging of decision trees plus a random feature subset at each split. Bagging models train in parallel, boosting models train one after another."
+   ],
    "past": [
     {
      "session": "Model paper",
@@ -1210,6 +1308,13 @@
     }
    ],
    "marks": 41,
+   "short": [
+    "Supervised learning learns a mapping from inputs x to a known output y using labelled examples. Each example is a feature vector, such as x = [area, bedrooms].",
+    "Problem formulation: choose a hypothesis h(x), such as h(x) = w1 x1 + w2 x2 + b, then pick parameters that minimise a loss over the training data.",
+    "Common losses: squared error for regression, cross-entropy for classification, hinge loss for SVM.",
+    "Optimisation adjusts the parameters to reduce the loss, usually by gradient descent: w = w - alpha * dJ/dw.",
+    "Regression predicts a continuous value. Classification predicts a discrete class."
+   ],
    "past": [
     {
      "session": "Model paper",
@@ -1290,6 +1395,13 @@
     }
    ],
    "marks": 37,
+   "short": [
+    "Generalisation is performing well on unseen data. Overfitting means low training error but high test error. Underfitting means high error on both.",
+    "Overfitting causes: too complex a model, little data, noisy data, too many features, too long training. Fixes: more data, simpler model, cross-validation, early stopping, regularisation.",
+    "Regularisation adds a penalty to the loss: J = loss + lambda * penalty. A larger lambda means a simpler model.",
+    "Ridge (L2) penalty = lambda * sum w_j^2. It shrinks weights but rarely makes them exactly zero.",
+    "LASSO (L1) penalty = lambda * sum |w_j|. It drives some weights to exactly zero, so it also does feature selection."
+   ],
    "past": [
     {
      "session": "Model paper",
@@ -1349,6 +1461,12 @@
     }
    ],
    "marks": 40,
+   "short": [
+    "K-fold cross-validation: split the data into k equal folds. Train on k-1 folds, test on the remaining one, repeat k times, then average the results. Every sample is tested once.",
+    "Leave-one-out is k-fold with k = n. Stratified k-fold keeps the class proportions in each fold. Stratified 10-fold is the usual recommendation.",
+    "Bootstrap samples n tuples with replacement. About 63.2% of the original tuples land in the training sample, and the other 36.8% (about e^-1) form the test set.",
+    "Bootstrap works well on small datasets. Cross-validation uses data efficiently and gives a low-bias estimate of accuracy."
+   ],
    "past": [
     {
      "session": "Model paper",
@@ -1408,6 +1526,13 @@
     }
    ],
    "marks": 21,
+   "short": [
+    "Logistic regression is a classifier. It passes the linear score z = w.x + b through the sigmoid to get a probability.",
+    "Sigmoid: h(x) = 1 / (1 + e^-z). Output is between 0 and 1. Predict class 1 if h(x) >= 0.5, which means z >= 0.",
+    "Log-odds (logit): ln(p / (1 - p)) = w.x + b. Odds = p / (1 - p).",
+    "Loss is cross-entropy: J = -(1/m) sum [y log h + (1 - y) log(1 - h)]. Gradient descent update: w = w - alpha * (1/m) sum (h - y) x.",
+    "Types: binomial (two classes), multinomial (3+ unordered), ordinal (3+ ordered). The decision boundary is linear."
+   ],
    "past": [
     {
      "session": "Model paper",
@@ -1452,6 +1577,13 @@
     }
    ],
    "marks": 19,
+   "short": [
+    "A perceptron is a single neuron for binary classification. It computes z = sum(w_i x_i) + b and applies a step function: output 1 if z >= 0, else 0.",
+    "Weights set how much each input matters. Bias shifts the decision boundary away from the origin.",
+    "Learning rule: w_i = w_i + eta * (t - y) * x_i, and b = b + eta * (t - y). Weights change only on mistakes.",
+    "A single-layer perceptron learns only linearly separable problems (AND, OR) and cannot learn XOR. A multilayer perceptron can.",
+    "The perceptron convergence theorem says the rule converges if the data is linearly separable."
+   ],
    "past": [
     {
      "session": "Model paper",
@@ -1496,6 +1628,13 @@
     }
    ],
    "marks": 14,
+   "short": [
+    "The normal equation solves linear regression in one step with no learning rate and no iterations.",
+    "Write the model as y = X w, where X has a column of ones for the intercept. Then w = (X^T X)^-1 X^T y.",
+    "Steps: build X and y, compute X^T X, invert it, multiply by X^T y.",
+    "It needs X^T X to be invertible, and inversion costs about O(n^3) in the number of features, so it is slow for very many features. Gradient descent scales better.",
+    "Normal equation: no feature scaling needed, no alpha, one step. Gradient descent: iterative, needs alpha, works for large feature counts."
+   ],
    "past": [
     {
      "session": "Model paper",
@@ -1530,6 +1669,12 @@
     }
    ],
    "marks": 32,
+   "short": [
+    "Clustering compares objects with distance (dissimilarity) or similarity measures. A distance metric has d(i,j) >= 0, d(i,i) = 0, d(i,j) = d(j,i) and the triangle inequality.",
+    "Euclidean: d = sqrt(sum (x_i - y_i)^2). Manhattan: d = sum |x_i - y_i|. Example for (1,2) and (3,5): Euclidean 3.61, Manhattan 5.",
+    "Minkowski: d = (sum |x_i - y_i|^p)^(1/p). p = 1 gives Manhattan and p = 2 gives Euclidean.",
+    "Cosine similarity = (v1 . v2) / (|v1| |v2|). It compares the angle between vectors, not their size, so it suits text and documents."
+   ],
    "past": [
     {
      "session": "Model paper",
@@ -1589,6 +1734,12 @@
     }
    ],
    "marks": 7.5,
+   "short": [
+    "MAE = (1/n) sum |y - y_hat|. It is in the target's units and less sensitive to outliers.",
+    "MSE = (1/n) sum (y - y_hat)^2. RMSE = sqrt(MSE). Both punish large errors more, and RMSE is back in the target's units.",
+    "R^2 = 1 - RSS / TSS, where RSS = sum (y - y_hat)^2 and TSS = sum (y - y_mean)^2. It is the fraction of variance explained.",
+    "R^2 = 1 is a perfect fit, 0 is no better than predicting the mean, and below 0 is worse than the mean. Lower MAE, MSE and RMSE mean a better model."
+   ],
    "past": [
     {
      "session": "Dec 2023",
@@ -1611,6 +1762,13 @@
    "papers": 9,
    "notes": [],
    "marks": 21,
+   "short": [
+    "Expected test error = Bias^2 + Variance + Irreducible error (noise).",
+    "Bias is error from overly simple assumptions, which causes underfitting. Variance is sensitivity to the training sample, which causes overfitting.",
+    "Simple models have high bias and low variance. Complex models have low bias and high variance.",
+    "Increasing complexity lowers bias but raises variance. Test error is lowest at the best balance.",
+    "Reduce variance with more data, regularisation, bagging or a simpler model. Reduce bias with a more flexible model or better features."
+   ],
    "past": [
     {
      "session": "May 2025",
@@ -1655,6 +1813,12 @@
     }
    ],
    "marks": 6,
+   "short": [
+    "Training set fits the model parameters. Validation set tunes hyperparameters and selects the model. Test set gives the final unbiased performance estimate.",
+    "The test set must be used only once at the end. Tuning on it leaks information and gives an optimistic estimate.",
+    "Common splits are 70/30 or 80/20 (train/test), or 60/20/20 with a validation set. Use random or stratified splitting.",
+    "High training accuracy with low validation accuracy signals overfitting. Low accuracy on both signals underfitting."
+   ],
    "past": [
     {
      "session": "2025",
@@ -1683,7 +1847,14 @@
      "file": null
     }
    ],
-   "marks": 0
+   "marks": 0,
+   "short": [
+    "KNN is a supervised, non-parametric, instance-based (lazy) method. It stores the training data and does the work at prediction time.",
+    "Steps: choose k, compute the distance from the new point to every training point, take the k nearest, then vote (classification) or average (regression).",
+    "Euclidean d = sqrt(sum (x_i - y_i)^2). Manhattan d = sum |x_i - y_i|.",
+    "Small k gives a noisy boundary and overfits. Large k over-smooths and underfits. Choose k by validation, and an odd k avoids ties in two-class problems.",
+    "Scale the features first, because large-range features dominate the distance. Prediction is slow on big data."
+   ]
   },
   {
    "rank": 26,
@@ -1693,7 +1864,14 @@
    "asked": 0,
    "papers": 9,
    "notes": [],
-   "marks": 0
+   "marks": 0,
+   "short": [
+    "MDS maps objects to a low-dimensional space (usually 2D or 3D) so that the distances between points match the original pairwise dissimilarities as closely as possible.",
+    "Input is a distance (dissimilarity) matrix, not raw features. Output is coordinates for each object, used mainly for visualisation.",
+    "Classical MDS: square the distances, double-centre the matrix, take the top eigenvectors and scale them by the square roots of their eigenvalues. With Euclidean distances it matches PCA.",
+    "Metric MDS minimises stress = sqrt(sum (d_ij - d'_ij)^2 / sum d_ij^2), where d' is the distance in the low-dimensional map. Non-metric MDS preserves only the rank order.",
+    "Lower stress means a better fit. Unlike PCA, MDS can start from distances alone."
+   ]
   }
  ],
  "predicted": {
