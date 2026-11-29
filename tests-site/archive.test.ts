@@ -24,7 +24,7 @@ test('archive page leads with the score in the big headline', () => {
 test('score curve table lists forecast and random at each share', () => {
   const t = html.slice(html.indexOf('id="how-we-did"'), html.indexOf('id="topics"'));
   for (const r of a.curve) assert.ok(t.includes(r.share), r.share);
-  assert.match(textOf(t), /Forecast.*Random picks/);
+  assert.match(textOf(t), /Forecast.*Random/);
 });
 
 test('topic rows say came with marks, or did not come; came gets the highlighter', () => {

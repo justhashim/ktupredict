@@ -9,9 +9,9 @@ const pct = (x: number) => `${Math.round(x * 100)}%`;
   <p class="main">The top <strong class="n">{a.n}</strong> topics covered <strong class="key">{a.score}/{a.total}</strong> of the real paper <span class="rnd">(random picks: {a.random}/{a.total})</span></p>
   <p class="plain">This forecast was rebuilt without the real paper by the automatic pipeline, then scored against it. It is a past result, not a promise.</p>
   <table>
-    <caption>Share of the real paper's marks a student could answer after studying the top topics</caption>
-    <thead><tr><th>Syllabus studied</th><th>Topics</th><th>Forecast</th><th>Random picks</th></tr></thead>
-    <tbody>{a.curve.map((r) => <tr><td>{r.share}</td><td>{r.n} of {a.of}</td><td>{pct(r.forecast)}</td><td>{pct(r.random)}</td></tr>)}</tbody>
+    <caption>Share of the real paper&#39;s marks a student could answer, by share of the {a.of} syllabus topics studied (top-ranked first)</caption>
+    <thead><tr><th>Studied</th><th>Topics</th><th>Forecast</th><th>Random</th></tr></thead>
+    <tbody>{a.curve.map((r) => <tr><td>{r.share}</td><td>{r.n}</td><td>{pct(r.forecast)}</td><td>{pct(r.random)}</td></tr>)}</tbody>
   </table>
   <p class="sub">{a.came} of the {a.of} forecast topics came in the real paper. Part B counts the better question of each pair.</p>
 </section>
