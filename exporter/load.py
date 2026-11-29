@@ -27,6 +27,7 @@ class CourseInput:
     notes_text: str
     practice: list = field(default_factory=list)  # validated practice.json questions (first-exam tier)
     short_notes: dict = field(default_factory=dict)  # validated short_notes.json: topic key -> list of points
+    short_notes_dropped: list = field(default_factory=list)  # keys (or the whole file) dropped as invalid, for a WARN line
 
     @property
     def code(self) -> str:
@@ -87,21 +88,31 @@ def clean_short_points(points) -> list[str] | None:
     return out
 
 
-def load_short_notes(path: Path) -> dict[str, list[str]]:
-    """short_notes.json is untrusted text: {"notes": {KEY: {"points": [...]}}}. Invalid entries are dropped."""
+def read_short_notes(path: Path) -> tuple[dict[str, list[str]], list[str]]:
+    """short_notes.json is untrusted text: {"notes": {KEY: {"points": [...]}}}. Returns the valid entries and a
+    description of each thing dropped (an invalid entry, or the whole file)."""
     if not path.is_file():
-        return {}
+        return {}, []
     try:
         data = _json(path)
     except ValueError:
-        return {}
+        return {}, ["file is not valid JSON"]
     notes = data.get("notes") if isinstance(data, dict) else None
+    if not isinstance(notes, dict):
+        return {}, ['file has no "notes" object']
     out: dict[str, list[str]] = {}
-    for key, v in (notes.items() if isinstance(notes, dict) else []):
+    dropped: list[str] = []
+    for key, v in notes.items():
         pts = clean_short_points(v.get("points")) if isinstance(v, dict) else None
         if pts:
             out[key] = pts
-    return out
+        else:
+            dropped.append(f"{key}: points must be a list of 1-{MAX_SHORT_POINTS} strings of 1-{MAX_SHORT_LEN} characters")
+    return out, dropped
+
+
+def load_short_notes(path: Path) -> dict[str, list[str]]:
+    return read_short_notes(path)[0]
 
 
 def load_course(folder: Path) -> CourseInput:
@@ -115,6 +126,7 @@ def load_course(folder: Path) -> CourseInput:
     if notes_dir.is_dir():
         for p in sorted(notes_dir.glob("*.txt")):
             notes.append(p.read_text(encoding="utf-8", errors="replace"))
+    short_notes, short_dropped = read_short_notes(folder / "short_notes.json")
     return CourseInput(
         folder=folder,
         subject=_json(folder / "subject.json"),
@@ -125,5 +137,6 @@ def load_course(folder: Path) -> CourseInput:
         forecast_md=(folder / "FORECAST.md").read_text(encoding="utf-8"),
         notes_text="\n".join(notes),
         practice=load_practice(folder / "practice.json"),
-        short_notes=load_short_notes(folder / "short_notes.json"),
+        short_notes=short_notes,
+        short_notes_dropped=short_dropped,
     )

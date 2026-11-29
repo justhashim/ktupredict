@@ -6,7 +6,7 @@ const { t, archive = false, after = false, anchor = true, index = null, showPast
 const past = showPast ? (t.past ?? []) : [];
 const links = t.notes.map((n) => {
   const base = n.pages ? (n.module === t.module ? 'Notes' : `Module ${n.module} notes`) : `Module ${n.module} notes`;
-  return { n, label: n.pages ? `${base} ${pagesText(n.pages)}` : base, long: n.pages ? `${base} ${pagesText(n.pages).replace(/^p\. /, 'pages ')}` : base };
+  return { n, label: n.pages ? `${base} ${pagesText(n.pages)}` : base, long: n.pages ? `${base} ${pagesText(n.pages).replace(/^p\. /, pagesText(n.pages).includes('–') ? 'pages ' : 'page ')}` : base };
 });
 const short = showPast ? (t.short ?? []) : [];
 const marks = (n: number) => `${n} mark${n === 1 ? '' : 's'}`;
@@ -22,7 +22,6 @@ const marks = (n: number) => `${n} mark${n === 1 ? '' : 's'}`;
       {!archive && <span class={`tier ${t.tier}`}>{TIER_LABEL[t.tier]}</span>}
       <span class="mod">Module {t.module}</span>
       {firstExam ? (t.asked > 0 && <span class="asked">in model paper</span>) : <span class="asked">asked in {t.asked} of {t.papers} papers</span>}
-      {!archive && showPast && (t.marks ?? 0) > 0 && <span class="mk">{t.marks} mark{t.marks === 1 ? '' : 's'}</span>}
       {links.length === 0 ? (
         <span class="nonotes">Not in the notes</span>
       ) : (

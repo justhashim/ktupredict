@@ -5,7 +5,7 @@ from pathlib import Path
 
 import json
 
-from exporter.load import LoadError, load_course, load_short_notes
+from exporter.load import LoadError, load_course, load_short_notes, read_short_notes
 
 FIX = Path(__file__).parent / "fixtures"
 CN = FIX / "S5/CNW/predictor"
@@ -50,10 +50,6 @@ class LoadTests(unittest.TestCase):
             self.assertEqual(load_course(tmp).materials, {})
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
 class ShortNotesTests(unittest.TestCase):
     def load(self, data, raw=None):
         with tempfile.TemporaryDirectory() as d:
@@ -81,3 +77,20 @@ class ShortNotesTests(unittest.TestCase):
         self.assertEqual(self.load(None, raw="{not json"), {})
         self.assertEqual(self.load([1]), {})
         self.assertEqual(self.load({"notes": [1]}), {})
+
+
+class ShortNotesDroppedTests(unittest.TestCase):
+    def test_dropped_entries_are_reported(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "short_notes.json"
+            p.write_text(json.dumps({"notes": {"OK": {"points": ["a"]}, "BAD": {"points": []}}}))
+            notes, dropped = read_short_notes(p)
+            self.assertEqual(list(notes), ["OK"])
+            self.assertEqual(len(dropped), 1)
+            self.assertTrue(dropped[0].startswith("BAD:"))
+            p.write_text("{nope")
+            self.assertEqual(read_short_notes(p), ({}, ["file is not valid JSON"]))
+
+
+if __name__ == "__main__":
+    unittest.main()

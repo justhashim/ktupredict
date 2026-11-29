@@ -7,7 +7,7 @@ from pathlib import Path
 
 from exporter.course import build_course
 from exporter.export import OverrideError, load_overrides, report, run_export
-from exporter.first_exam import build_practice_set2, coverage
+from exporter.first_exam import build_practice_set2, coverage, family_of, has_families
 from exporter.garble import build_vocab
 from exporter.load import load_course, load_practice
 from exporter.papers import build_set1
@@ -550,10 +550,6 @@ class LoadPracticeTests(unittest.TestCase):
         self.assertEqual(load_course(FIX / "S5/DAA/predictor").practice, [])
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
 class MarksAndShortTests(unittest.TestCase):
     def test_every_topic_has_marks_from_results(self):
         ci = base()
@@ -585,3 +581,33 @@ class MarksAndShortTests(unittest.TestCase):
     def test_no_short_key_without_notes(self):
         course, _ = run(base())
         self.assertTrue(all("short" not in t for t in course["topics"]))
+
+
+class FamilySourceAndWarningTests(unittest.TestCase):
+    def test_family_from_results_when_topics_json_lacks_it_and_topics_json_wins(self):
+        ci = base()
+        keys = [t["key"] for t in ci.results["topics"]]
+        res = copy.deepcopy(ci.results)
+        for i, t in enumerate(res["topics"]):
+            t["family"] = f"R{i // 4}"
+        n_res = len({f"R{i // 4}" for i in range(len(keys))})
+        ci2 = with_(ci, results=res)
+        self.assertEqual(family_of(ci2, keys[5]), "R1")
+        self.assertTrue(has_families(ci2))
+        topics = copy.deepcopy(ci.topics)
+        topics[keys[5]]["family"] = "T"
+        self.assertEqual(family_of(with_(ci2, topics=topics), keys[5]), "T")
+        self.assertEqual(coverage(ci2)[1], n_res)
+
+    def test_warnings_for_unknown_keys_and_dropped_entries(self):
+        ci = base()
+        key = ci.results["topics"][0]["key"]
+        course, result = run(with_(ci, short_notes={key: ["a"], "NOPE": ["b"]},
+                                   short_notes_dropped=["BAD: points must be a list"]))
+        self.assertTrue(any("NOPE is not a topic" in w for w in result.warnings), result.warnings)
+        self.assertTrue(any("dropped BAD" in w for w in result.warnings), result.warnings)
+        self.assertTrue(any(l.startswith("WARN ") for l in report([("X", result)])))
+
+
+if __name__ == "__main__":
+    unittest.main()

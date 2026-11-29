@@ -3,6 +3,8 @@ import type { Topic } from '../lib/courses.ts';
 import TopicRow from './TopicRow.astro';
 interface Props { topics: Topic[]; code: string; archive?: boolean; exam?: string; cut?: { n: number; score: number; total: number } | null; firstExam?: boolean; modules?: number }
 const { topics, code, archive = false, exam = '', cut = null, firstExam = false, modules = 0 } = Astro.props;
+const hasMarks = topics.some((t) => (t.marks ?? 0) > 0);
+const showTools = !archive && (modules > 1 || hasMarks);
 const cutAt = cut && cut.n < topics.length ? cut.n : null;
 ---
 <section id="topics" class="topics" data-course={code} data-cut={cutAt ?? undefined} aria-labelledby="topics-h">
@@ -12,23 +14,27 @@ const cutAt = cut && cut.n < topics.length ? cut.n : null;
     : firstExam
     ? <p class="sub">Study from the top.</p>
     : <p class="sub">Study from the top. The bar shows how often each topic was asked.</p>}
-  {!archive && (
+  {showTools && (
     <div class="tools" data-js data-tools>
       <noscript><style>[data-tools] {display: none !important;}</style></noscript>
-      <div class="tgroup" role="group" aria-labelledby="tools-mod">
-        <p class="tlabel" id="tools-mod">By module</p>
-        <div class="seg" data-filters>
-          <button type="button" data-filter="all" aria-pressed="true">All</button>
-          {Array.from({ length: modules }, (_, i) => i + 1).map((m) => <button type="button" data-filter={String(m)} aria-pressed="false">M{m}</button>)}
+      {modules > 1 && (
+        <div class="tgroup" role="group" aria-labelledby="tools-mod">
+          <p class="tlabel" id="tools-mod">By module</p>
+          <div class="seg" data-filters>
+            <button type="button" data-filter="all" aria-pressed="true">All</button>
+            {Array.from({ length: modules }, (_, i) => i + 1).map((m) => <button type="button" data-filter={String(m)} aria-pressed="false">M{m}</button>)}
+          </div>
         </div>
-      </div>
-      <div class="tgroup" role="group" aria-labelledby="tools-ord">
-        <p class="tlabel" id="tools-ord">Order</p>
-        <div class="seg" data-sorts>
-          <button type="button" data-sort="rank" aria-pressed="true">By rank</button>
-          <button type="button" data-sort="marks" aria-pressed="false">By marks</button>
+      )}
+      {hasMarks && (
+        <div class="tgroup" role="group" aria-labelledby="tools-ord">
+          <p class="tlabel" id="tools-ord">Order</p>
+          <div class="seg" data-sorts>
+            <button type="button" data-sort="rank" aria-pressed="true"><span class="by">By </span>rank</button>
+            <button type="button" data-sort="marks" aria-pressed="false"><span class="by">By </span>marks</button>
+          </div>
         </div>
-      </div>
+      )}
       <p class="sr-only" role="status" aria-live="polite" data-status></p>
     </div>
   )}

@@ -144,8 +144,10 @@ def build_practice_set2(ci: CourseInput, vocab, set1: PaperSet) -> PaperSet | No
 
 
 def family_of(ci: CourseInput, key: str) -> str:
-    """The topic's family from topics.json, else the topic's own key."""
+    """The topic's family: topics.json wins, then results.json, else the topic's own key."""
     fam = (ci.topics.get(key) or {}).get("family")
+    if not (isinstance(fam, str) and fam):
+        fam = next((t.get("family") for t in ci.results.get("topics", []) if t.get("key") == key), None)
     return fam if isinstance(fam, str) and fam else key
 
 

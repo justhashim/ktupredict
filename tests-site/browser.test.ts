@@ -184,7 +184,7 @@ test('controls wrap cleanly at 360px with no horizontal scroll', async () => {
   await page.close();
 });
 
-test('sort by marks reorders rows, composes with the module filter, and back to rank restores the order', async () => {
+test('sort by marks reorders rows, composes with the module filter, and back to rank restores the order (no marks are shown)', async () => {
   const page = await browser.newPage();
   await page.goto(`${base}/PCCST502/`);
   const ranks = () => page.locator('li.topic:visible').evaluateAll((els) => els.map((e) => Number((e as HTMLElement).dataset.rank)));
@@ -200,11 +200,10 @@ test('sort by marks reorders rows, composes with the module filter, and back to 
   assert.ok(mods.length > 0 && mods.every((x) => x === '2'));
   const m2 = await marks();
   assert.deepEqual(m2, [...m2].sort((a, b) => b - a));
-  assert.ok(await page.locator('li.topic .mk:visible').count() > 0);
   await page.locator('button[data-filter="all"]').click();
   await page.locator('button[data-sort="rank"]').click();
   assert.deepEqual(await ranks(), before);
-  assert.equal(await page.locator('li.topic .mk:visible').count(), 0);
+  assert.ok(!/\d+ marks?\b/.test(await page.locator('li.topic .meta').first().innerText()));
   await page.close();
 });
 
@@ -267,5 +266,33 @@ test('chai: mobile shows only the end card, desktop also shows the rail card', a
   assert.ok((await page.locator('.support.end').isVisible()));
   await page.setViewportSize({ width: 1280, height: 900 });
   assert.equal((await visible()).length, 2, 'desktop');
+  await page.close();
+});
+
+test('the two disclosures in a row have separate 44px tap areas, and a tap just below "Short note" opens it', async () => {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  await page.goto(`${base}/PCCST502/`);
+  const row = page.locator('li.topic[data-rank="1"]');
+  const sum = row.locator('details.short summary');
+  const past = row.locator('details.past summary');
+  await sum.scrollIntoViewIfNeeded();
+  const a = (await sum.boundingBox())!, b = (await past.boundingBox())!;
+  assert.ok(a.height >= 44 && b.height >= 44, `${a.height} ${b.height}`);
+  assert.ok(a.y + a.height <= b.y + 0.5, `short ${a.y + a.height} overlaps past ${b.y}`);
+  await page.mouse.click(a.x + 20, a.y + a.height - 3);
+  assert.equal(await row.locator('details.short').evaluate((e) => (e as HTMLDetailsElement).open), true);
+  assert.equal(await row.locator('details.past').evaluate((e) => (e as HTMLDetailsElement).open), false);
+  await page.close();
+});
+
+test('on phones the controls bar stays in view while the topic list scrolls', async () => {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  await page.goto(`${base}/PCCST502/`);
+  await page.locator('li.topic[data-rank="8"]').scrollIntoViewIfNeeded();
+  await page.evaluate(() => scrollBy(0, 200));
+  const r = (await page.locator('.tools').boundingBox())!;
+  assert.ok(r.y >= 0 && r.y < 5 && r.height < 70, JSON.stringify(r));
+  const over = await page.locator('.tools button').evaluateAll((els) => els.filter((e) => e.getBoundingClientRect().right > innerWidth).length);
+  assert.equal(over, 0);
   await page.close();
 });

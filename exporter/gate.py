@@ -26,6 +26,7 @@ class GateResult:
     released_under_bar: dict | None = None  # set when an owner override waived rule 2 and the course now passes
     archive: bool = False  # an archive course: shown as a past result, the forecast gate does not apply
     would_fail: list[str] = field(default_factory=list)  # archive only: rules 1, 4, 5 it fails, recorded not blocking
+    warnings: list[str] = field(default_factory=list)  # never block; printed as WARN lines by the export
 
 
 WAIVABLE = ("rule2_backtest",)  # the only check an owner override may waive

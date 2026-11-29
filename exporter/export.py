@@ -152,4 +152,8 @@ def report(results: list[tuple[str, GateResult]]) -> list[str]:
             return f"LIVE* {c} (override: {r.released_under_bar['reason']})"
         return f"LIVE {c}"
 
-    return [line(c, r) for c, r in results]
+    out: list[str] = []
+    for c, r in results:
+        out.append(line(c, r))
+        out += [f"WARN {c}: {w}" for w in r.warnings]
+    return out
