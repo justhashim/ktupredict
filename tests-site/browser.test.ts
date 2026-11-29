@@ -152,3 +152,15 @@ test('rank numbers never wrap and rows stay compact at 1280px', async () => {
   assert.ok(ranks.every((h) => h < 40), String(ranks));
   await page.close();
 });
+
+test('rail filter is one horizontal row of equal 44px buttons; on mobile it sits above the list and the sheets below it', async () => {
+  const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  await page.goto(`${base}/PCCST503/`);
+  const bs = await page.locator('.seg button').evaluateAll((els) => els.map((e) => { const r = e.getBoundingClientRect(); return [Math.round(r.top), Math.round(r.width), Math.round(r.height)]; }));
+  assert.ok(bs.every((b) => b[0] === bs[0][0] && b[2] >= 44), JSON.stringify(bs));
+  assert.ok(bs.every((b) => Math.abs(b[1] - bs[0][1]) <= 1));
+  await page.setViewportSize({ width: 375, height: 812 });
+  const y = await page.evaluate(() => ['.seg', '#topics', '.sheets', '.links'].map((s) => document.querySelector(s)!.getBoundingClientRect().top + scrollY));
+  assert.ok(y[0] < y[1] && y[1] < y[2] && y[2] < y[3], String(y));
+  await page.close();
+});

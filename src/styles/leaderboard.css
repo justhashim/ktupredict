@@ -5,9 +5,10 @@
 .topic .rank { font: 700 var(--fs-lg)/1.1 var(--display); color: var(--fg); text-align: right; padding-right: 12px; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .topic .body { display: grid; gap: 4px; min-width: 0; align-content: start; }
 .topic .tname { margin: 0; font: 600 var(--fs-base)/1.3 var(--body); }
-/* the signature: a highlighter swatch behind the name, as wide as the topic's weight */
-.topic .tn { --weight: 1; background: linear-gradient(var(--highlighter), var(--highlighter)) no-repeat 0 60% / calc(var(--weight) * 100%) 45%; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
-.topic:target .tn { --weight: 1; }
+/* the signature: a bar under the meta line, as wide as the topic's share of past papers. The "asked in N of M papers" text is its accessible value. */
+.topic .tn { text-wrap: balance; }
+.topic .wbar { display: block; height: 6px; width: 100%; max-width: 240px; border-radius: 3px; background: var(--track); overflow: hidden; margin-top: 2px; }
+.topic .wbar::after { content: ""; display: block; height: 100%; width: calc(var(--weight) * 100%); background: var(--bar); border-radius: 3px; }
 .topic .meta { margin: 0; display: flex; flex-wrap: wrap; gap: 0 12px; font-size: var(--fs-xs); line-height: 1.4; color: var(--muted); max-width: none; }
 .topic .meta .tier { font-weight: 700; color: var(--fg); }
 .topic .meta .tier.quick { font-weight: 400; color: var(--muted); }
@@ -36,6 +37,7 @@
   .topic .past::details-content { height: 0; overflow: clip; transition: height 180ms ease, content-visibility 180ms allow-discrete; }
   .topic .past[open]::details-content { height: auto; }
 }
+@media (max-width: 1023px) { .topic { scroll-margin-top: 72px; } }
 @media (min-width: 640px) {
   .topic .body { position: relative; }
   .topic:has(.past) .tname { padding-right: 9rem; }

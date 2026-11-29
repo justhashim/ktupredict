@@ -115,12 +115,14 @@ const description = archive
   .course { gap: var(--s6); }
   .c-top, .c-rest { display: grid; gap: var(--s6); align-content: start; min-width: 0; }
   .c-rest { gap: var(--s7); }
-  .c-rail { min-width: 0; }
+  .c-rail { min-width: 0; display: contents; }
+  .c-top { order: 0; }
+  .c-rest { order: 2; }
   @media (min-width: 1024px) {
     .course { grid-template-columns: minmax(0, 1fr) 320px; column-gap: var(--s7); row-gap: var(--s7); align-items: start; }
     .c-top { grid-column: 1; grid-row: 1; }
     .c-rest { grid-column: 1; grid-row: 2; }
-    .c-rail { grid-column: 2; grid-row: 1 / span 2; height: 0; min-height: 100%; align-self: stretch; }
+    .c-rail { display: block; grid-column: 2; grid-row: 1 / span 2; height: 0; min-height: 100%; align-self: stretch; }
     .c-rail :global(.rail) { position: sticky; top: 24px; }
   }
   .real { list-style: none; margin: 0; padding: var(--s2) var(--s4); display: grid; background: var(--sheet); color: var(--sheet-fg); border: 1px solid var(--sheet-line); border-radius: var(--r-sheet); }
