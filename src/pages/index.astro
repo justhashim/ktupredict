@@ -58,7 +58,7 @@ const excerpt = sample ? sample.topics.slice(0, 5) : [];
       )}
     </section>
     {readyList.length > 0 && (
-      <section id="ready" class="readysec" aria-labelledby="ready-h">
+      <section id="ready" class="readysec lit lit-ready" aria-labelledby="ready-h">
         <h2 id="ready-h">Ready now</h2>
         <ul class="ready">
           {readyList.map((c) => (
@@ -67,7 +67,7 @@ const excerpt = sample ? sample.topics.slice(0, 5) : [];
         </ul>
       </section>
     )}
-    <section id="browse" aria-labelledby="browse-h">
+    <section id="browse" class="lit lit-browse" aria-labelledby="browse-h">
       <h2 id="browse-h">Browse by branch</h2>
       <fieldset class="schemepick">
         <legend>Which scheme are you on?</legend>
