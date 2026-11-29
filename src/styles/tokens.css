@@ -109,13 +109,13 @@
 .band::before { content: ""; position: absolute; z-index: -1; top: calc(-1 * var(--band-pad, 48px)); bottom: calc(-1 * var(--band-pad, 48px)); left: 50%; width: 100vw; transform: translateX(-50%); background: var(--band-bg); }
 html, body { overflow-x: clip; }
 /* a faint graph-paper grid behind every page, fading out toward the bottom of the screen */
-:root { --grid-line: rgb(0 0 0 / 0.045); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --grid-line: rgb(255 255 255 / 0.06); } }
-:root[data-theme="dark"] { --grid-line: rgb(255 255 255 / 0.06); }
+:root { --grid-line: rgb(0 0 0 / 0.028); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --grid-line: rgb(255 255 255 / 0.035); } }
+:root[data-theme="dark"] { --grid-line: rgb(255 255 255 / 0.035); }
 body::before {
   content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
   background-image: linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-  background-size: 32px 32px; background-position: -1px -1px;
+  background-size: 40px 40px; background-position: -1px -1px;
   -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgb(0 0 0 / 0.35) 70%, transparent 100%);
   mask-image: linear-gradient(to bottom, #000 0%, rgb(0 0 0 / 0.35) 70%, transparent 100%);
 }
@@ -124,7 +124,7 @@ body { isolation: isolate; }
 .hero.band::before {
   background-image: linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px), radial-gradient(70% 90% at 75% 40%, var(--blue-50), transparent 70%), linear-gradient(var(--hero-bg), var(--hero-bg));
   border-bottom: 1px solid var(--line);
-  background-size: 32px 32px, 32px 32px, auto, auto; background-position: -1px -1px, -1px -1px, 0 0, 0 0;
+  background-size: 40px 40px, 40px 40px, auto, auto; background-position: -1px -1px, -1px -1px, 0 0, 0 0;
 }
 :root { --hero-bg: #ffffff; --hero-fg: var(--fg); --hero-muted: var(--muted); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --hero-bg: #000000; } }
