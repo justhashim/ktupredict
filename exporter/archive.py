@@ -15,7 +15,7 @@ import statistics
 from pathlib import Path
 
 from .garble import META, question_clean, strip_notes
-from .headline import SHARES, TARGET, effort_map, take_share
+from .headline import SHARES, effort_map, headline, take_share
 from .load import CourseInput
 from .papers import MADE_UP
 
@@ -137,7 +137,11 @@ def archive_block(ci: CourseInput, actual: dict, exam: str, total: int) -> tuple
         got, avail = _attainable(qs, set(top))
         rnd = statistics.mean(_attainable(qs, set(take_share(_shuffled(rng, order), effort, f)))[0] for _ in range(TRIALS))
         curve.append({"share": s, "n": len(top), "forecast": got / avail, "random": rnd / avail})
-    pick = next((r for r in curve if r["forecast"] >= TARGET), curve[-1])
+    # the share is the one the snapshot itself headlined before the exam, not one chosen after seeing the paper
+    h = headline(ci)
+    if h is None:
+        raise ArchiveError("archive snapshot has no headline score: its backtest curves are incomplete")
+    pick = next(r for r in curve if r["share"] == h.share)
     marks: dict[str, int] = {}
     for q in qs:
         for t in q["topics"]:
@@ -145,6 +149,7 @@ def archive_block(ci: CourseInput, actual: dict, exam: str, total: int) -> tuple
     block = {
         "exam": exam, "n": pick["n"], "of": len(order), "share": pick["share"], "total": total,
         "score": round(pick["forecast"] * total), "random": round(pick["random"] * total),
+        "said": {"n": h.n, "score": h.score},
         "curve": curve,
     }
     return block, marks, ranks

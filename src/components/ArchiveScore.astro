@@ -6,7 +6,7 @@ const pct = (x: number) => `${Math.round(x * 100)}%`;
 ---
 <section id="how-we-did" class="how" aria-labelledby="how-h">
   <h2 id="how-h">Exam over: how the forecast did ({a.exam})</h2>
-  <p class="main">The top <strong class="n">{a.n}</strong> topics covered <strong class="key">{a.score}/{a.total}</strong> of the real paper <span class="rnd">(random picks: {a.random}/{a.total})</span></p>
+  <p class="main">We said: study the top <strong class="n">{a.n}</strong> topics, about {a.said.score}/{a.total}. The real paper gave <strong class="key">{a.score}/{a.total}</strong> for those {a.n} topics <span class="rnd">(random picks: {a.random}/{a.total}).</span></p>
   <p class="plain">This forecast was rebuilt without the real paper by the automatic pipeline, then scored against it. It is a past result, not a promise.</p>
   <table>
     <caption>Share of the real paper&#39;s marks a student could answer, by share of the {a.of} syllabus topics studied (top-ranked first)</caption>
