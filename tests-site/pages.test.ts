@@ -215,3 +215,14 @@ test('every buymeachai.in link on every built page is the SUPPORT url, opens saf
   const header = home.slice(home.indexOf('<header'), home.indexOf('</header>'));
   assert.ok(header.includes(SUPPORT.url));
 });
+
+test('support, header, request and rail links that open a new tab say so to screen readers', () => {
+  const NOTICE = /<span class="sr-only"[^>]*> \(opens in a new tab\)<\/span>/;
+  for (const route of ['', 'PCCST503', 'ARC502', 'PCCST501']) {
+    const h = readPage(route);
+    const links = [...h.matchAll(/<a\b[^>]*target="_blank"[^>]*>[\s\S]*?<\/a>/g)].map((m) => m[0])
+      .filter((a) => /buymeachai\.in|forms\/d\/e|wa\.me/.test(a));
+    assert.ok(links.length > 0, route);
+    for (const a of links) assert.match(a, NOTICE, `${route}: ${a.slice(0, 120)}`);
+  }
+});
