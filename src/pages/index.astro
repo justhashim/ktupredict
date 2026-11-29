@@ -58,16 +58,16 @@ const excerpt = sample ? sample.topics.slice(0, 5) : [];
       )}
     </section>
     {readyList.length > 0 && (
-      <section id="ready" class="readysec lit lit-ready" aria-labelledby="ready-h">
+      <section id="ready" class="readysec dots" aria-labelledby="ready-h">
         <h2 id="ready-h">Ready now</h2>
-        <ul class="ready">
+        <ul class="ready spot" data-spot>
           {readyList.map((c) => (
             <li><a href={`/${c.code}/`}><span class="code">{c.code}</span><span class="cname">{c.name}</span><span class={`st chip-s ${c.status === 'archive' ? 'past' : c.released_under_bar ? 'early' : 'ok'}`}>{statusOf(c)}</span></a></li>
           ))}
         </ul>
       </section>
     )}
-    <section id="browse" class="lit lit-browse" aria-labelledby="browse-h">
+    <section id="browse" class="beam" aria-labelledby="browse-h">
       <h2 id="browse-h">Browse by branch</h2>
       <fieldset class="schemepick">
         <legend>Which scheme are you on?</legend>
@@ -84,7 +84,8 @@ const excerpt = sample ? sample.topics.slice(0, 5) : [];
         <ul class:list={['btiles', `tiles-${sc.id}`]} data-tiles={sc.id} aria-labelledby={`th-${sc.id}`}>
           {sc.tiles.map((b) => (
             <li>
-              <a class="btile" href={`/branch/${b.slug}/${sc.id}/`} data-branch={b.name} data-scheme={sc.id} data-b={b.slug}>
+              <a class="btile spot" data-spot href={`/branch/${b.slug}/${sc.id}/`} data-branch={b.name} data-scheme={sc.id} data-b={b.slug}>
+                <span class="chev" aria-hidden="true"></span>
                 <span class="bi"><BranchIcon icon={b.icon} size={32} /></span>
                 <span class="bn">{b.name}</span>
                 <span class="bc">{b.count} courses{b.ready > 0 && <span class="br">{b.ready} ready</span>}</span>
@@ -100,6 +101,7 @@ const excerpt = sample ? sample.topics.slice(0, 5) : [];
 </Base>
 <script>
   import '../scripts/scheme.ts';
+  import '../scripts/spotlight.ts';
 </script>
 <style>
   section { display: grid; gap: var(--s4); align-content: start; }
@@ -146,9 +148,9 @@ const excerpt = sample ? sample.topics.slice(0, 5) : [];
   }
   .btiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); gap: var(--s3); }
   .btile { display: grid; gap: var(--s3); align-content: start; height: 100%; padding: var(--s5) var(--s4); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-sheet); color: var(--fg); text-decoration: none; position: relative; transition: border-color var(--t-mid); }
-  .btile:hover { border-color: var(--fg); }
-  .btile::after { content: ""; position: absolute; right: var(--s4); top: var(--s5); width: 8px; height: 8px; border-top: 1.5px solid var(--muted); border-right: 1.5px solid var(--muted); transform: rotate(45deg); transition: transform var(--t-mid), border-color var(--t-mid); }
-  .btile:hover::after { transform: translateX(3px) rotate(45deg); border-color: var(--blue); }
+  .btile:hover { border-color: var(--line); }
+  .btile .chev { position: absolute; right: var(--s4); top: var(--s5); width: 8px; height: 8px; border-top: 1.5px solid var(--muted); border-right: 1.5px solid var(--muted); transform: rotate(45deg); transition: transform var(--t-mid), border-color var(--t-mid); }
+  .btile:hover .chev { transform: translateX(3px) rotate(45deg); border-color: var(--blue); }
   .bi { display: grid; place-items: center; width: 48px; height: 48px; border-radius: var(--r-sheet); background: var(--cat-bg); color: var(--cat); }
   .bn { font: 700 var(--fs-base)/1.3 var(--font); padding-right: var(--s4); }
   .bc { display: flex; flex-wrap: wrap; gap: var(--s2); align-items: center; font-size: var(--fs-xs); color: var(--muted); }
