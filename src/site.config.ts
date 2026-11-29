@@ -1,4 +1,4 @@
-export const SITE = { url: 'https://ktupredict.vercel.app', name: 'KTUPredict' } as const;
+export const SITE = { url: 'https://ktupredict.live', name: 'KTUPredict' } as const;
 
 export const FORM = {
   url: 'https://docs.google.com/forms/d/e/1FAIpQLSdny13r4zzwfQwvKS3qzbtRh9U3YioSrECGkmtzn5M3VX6BYw/viewform',

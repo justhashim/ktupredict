@@ -86,10 +86,10 @@ test('filterIndex', () => {
 
 test('sitemap lists main pages and live courses only', () => {
   const xml = fs.readFileSync(path.join(DIST, 'sitemap-0.xml'), 'utf8');
-  assert.ok(xml.includes('https://ktupredict.vercel.app/PCCST502/'));
-  assert.ok(xml.includes('https://ktupredict.vercel.app/PCEOT501/'));
-  assert.ok(xml.includes('<loc>https://ktupredict.vercel.app/</loc>'));
-  assert.ok(xml.includes('https://ktupredict.vercel.app/about/'));
+  assert.ok(xml.includes('https://ktupredict.live/PCCST502/'));
+  assert.ok(xml.includes('https://ktupredict.live/PCEOT501/'));
+  assert.ok(xml.includes('<loc>https://ktupredict.live/</loc>'));
+  assert.ok(xml.includes('https://ktupredict.live/about/'));
   // PCCST501 is a not-ready page in the fixtures: it exists but is not advertised
   assert.ok(!xml.includes('/PCCST501/'));
   assert.ok(!xml.includes('/print/'));
@@ -99,14 +99,14 @@ test('sitemap lists main pages and live courses only', () => {
 test('every page has canonical, Open Graph, Twitter and theme-color metadata', () => {
   for (const r of ['', 'about', 'PCCST502', 'PCCST501']) {
     const h = readPage(r);
-    const url = `https://ktupredict.vercel.app/${r ? r + '/' : ''}`;
+    const url = `https://ktupredict.live/${r ? r + '/' : ''}`;
     assert.ok(h.includes(`<link rel="canonical" href="${url}"`), r);
     assert.ok(h.includes(`<meta property="og:url" content="${url}"`), r);
     assert.match(h, /<meta property="og:title" content="[^"]+"/);
     assert.match(h, /<meta property="og:description" content="[^"]+"/);
-    assert.ok(h.includes('<meta property="og:image" content="https://ktupredict.vercel.app/og.png"'));
+    assert.ok(h.includes('<meta property="og:image" content="https://ktupredict.live/og.png"'));
     assert.ok(h.includes('<meta name="twitter:card" content="summary_large_image"'));
-    assert.match(h, /<meta name="twitter:image" content="https:\/\/ktupredict\.vercel\.app\/og\.png"/);
+    assert.match(h, /<meta name="twitter:image" content="https:\/\/ktupredict\.live\/og\.png"/);
     assert.match(h, /<meta name="theme-color" content="#FFFFFF"[^>]*light/);
     assert.match(h, /<meta name="theme-color" content="#000000"[^>]*dark/);
     assert.ok(h.includes('href="/favicon.svg"') && h.includes('href="/apple-touch-icon.png"') && h.includes('href="/site.webmanifest"'));
@@ -130,7 +130,7 @@ test('brand files exist at the sizes promised', () => {
   const m = JSON.parse(fs.readFileSync(path.join(DIST, 'site.webmanifest'), 'utf8'));
   assert.equal(m.theme_color, '#000000');
   assert.equal(m.background_color, '#FFFFFF');
-  assert.match(fs.readFileSync(path.join(DIST, 'robots.txt'), 'utf8'), /Sitemap: https:\/\/ktupredict\.vercel\.app\/sitemap-index\.xml/);
+  assert.match(fs.readFileSync(path.join(DIST, 'robots.txt'), 'utf8'), /Sitemap: https:\/\/ktupredict\.live\/sitemap-index\.xml/);
 });
 
 test('about page', () => {

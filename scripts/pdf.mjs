@@ -15,7 +15,7 @@ const live = fs.readdirSync(coursesDir).filter((f) => f.endsWith('.json'))
 
 const wanted = new Map();
 const NOT_AFFILIATED = 'Not affiliated with APJ Abdul Kalam Technological University';
-const footer = (code) => `<div style="font:8px system-ui,sans-serif;color:#333;width:100%;padding:0 16mm;display:flex;justify-content:space-between;gap:12px"><span>ktupredict.vercel.app/${code} · topics and notes pages for every question</span><span>${NOT_AFFILIATED}</span></div>`;
+const footer = (code) => `<div style="font:8px system-ui,sans-serif;color:#333;width:100%;padding:0 16mm;display:flex;justify-content:space-between;gap:12px"><span>ktupredict.live/${code} · topics and notes pages for every question</span><span>${NOT_AFFILIATED}</span></div>`;
 for (const c of live) for (const set of ['set1', 'set2']) if (c.pdf?.[set] && /^[A-Za-z0-9]+$/.test(c.code)) wanted.set(`${c.code}-${set}.pdf`, { code: c.code, set });
 
 fs.mkdirSync(outDir, { recursive: true });
