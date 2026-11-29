@@ -52,7 +52,8 @@
      "marks": 3,
      "text": "What is a support vector?"
     }
-   ]
+   ],
+   "past_total": 3
   },
   {
    "rank": 2,
@@ -61,7 +62,14 @@
    "tier": "must",
    "asked": 4,
    "papers": 8,
-   "notes": []
+   "notes": [],
+   "past": [
+    {
+     "session": "Dec 2025",
+     "marks": 9,
+     "text": "Explain the maximum margin hyperplane in a linear SVM."
+    }
+   ]
   },
   {
    "rank": 3,

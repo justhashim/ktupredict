@@ -211,5 +211,8 @@ test('page layout: rail after the headline, in one column order; cut line; no ch
   const rows = readPage('PCCST503').match(/<li[^>]*class="topic[^"]*"[^>]*>/g) ?? [];
   assert.equal(rows.filter((r) => /\bafter\b/.test(r)).length, rows.length - loadFixture('PCCST503').headline.n);
   // expandable past questions use <details> so they work without JavaScript
-  assert.match(h, /<details class="past"[\s\S]*?2 past questions/);
+  assert.match(h, /<details class="past"[\s\S]*?2 of 3 past questions \(others unreadable\)/);
+  // a topic whose tagged questions are all readable keeps the plain count
+  assert.match(h, /<summary><span>1 past question<\/span>/);
+  assert.equal((textOf(h).match(/others unreadable/g) ?? []).length, 1);
 });

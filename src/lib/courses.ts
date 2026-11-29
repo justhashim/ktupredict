@@ -9,6 +9,8 @@ export interface Topic {
   came?: boolean; marks?: number;
   /** every past question tagged to this topic, newest first */
   past?: { session: string; marks: number; text: string }[];
+  /** tagged past questions, readable or not; present only when more than `past` shows */
+  past_total?: number;
 }
 export interface PaperQuestion {
   n: string; text: string; marks: number; topic_rank: number | null; seen: string[];

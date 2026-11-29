@@ -53,19 +53,55 @@ def _with_ranks(ps: PaperSet | None, ranks: dict[str, int]) -> dict | None:
     }
 
 
-def _past_questions(ci: CourseInput, vocab, key: str) -> list[dict]:
-    """Every clean past question tagged to this topic, newest paper first, with its marks and session."""
-    out = []
+WORD = re.compile(r"[A-Za-z]{4,}")
+ACRONYM = re.compile(r"\b[A-Z]{3,}\b")
+# too generic to show a wording belongs to a topic ("tree" is in "Recursion Tree" and in every AVL question)
+GENERIC = {"tree", "algorithm", "method", "analysi", "problem", "program", "system", "example", "perform", "following"}
+
+
+def _stem(w: str) -> str:
+    w = w.lower()
+    for suf in ("ing", "es", "s"):
+        if w.endswith(suf) and len(w) - len(suf) >= 4:
+            return w[: -len(suf)]
+    return w
+
+
+def _topic_words(name: str, covers: list) -> set[str] | None:
+    """Content words (4+ letters, plus acronyms in the name) a past wording of this topic should share one of.
+    None when the topic has no `covers` to judge by: keyword-only topics ("Module 3: soc") cannot call anything unrelated."""
+    if not covers:
+        return None
+    text = " ".join([name, *[c for c in covers if isinstance(c, str)]])
+    words = {_stem(w) for w in WORD.findall(text)} - GENERIC
+    return words | {a.lower() for a in ACRONYM.findall(name)}
+
+
+def _shares_word(text: str, words: set[str]) -> bool:
+    return any(_stem(w) in words for w in re.findall(r"[A-Za-z]{3,}", text))
+
+
+def _past_questions(ci: CourseInput, vocab, key: str, name: str = "", covers: list | None = None) -> tuple[list[dict], int]:
+    """Clean past questions tagged to this topic, newest paper first, with marks and session; wordings that share no
+    content word with the topic are dropped. Also the count of tagged questions (readable or not, related or not judged)."""
+    words = _topic_words(name, covers or [])
+    out, total = [], 0
     for p in reversed(ci.papers):
         if p.get("auto") and not str(p.get("extract_status", "")).startswith("ok"):
             continue
         for q in p.get("questions", []):
+            if key not in (q.get("topics") or []):
+                continue
             text = q.get("text") or ""
-            if key in (q.get("topics") or []) and isinstance(q.get("marks"), int) and text \
-                    and question_clean({"text": text, "checked": True}, vocab):
+            if isinstance(q.get("marks"), int) and text and question_clean({"text": text, "checked": True}, vocab):
+                if words is not None and not _shares_word(text, words):
+                    continue
                 out.append({"session": SESSION_CODE.sub("", str(p.get("label", ""))).strip(),
                             "marks": q["marks"], "text": strip_notes(text)})
-    return out
+                total += 1
+            else:
+                total += 1
+    return out, total
 
 
 def _headline_dict(h: Headline | None) -> dict | None:
@@ -127,12 +163,14 @@ def build_course(ci: CourseInput, catalogue_entry: dict | None,
     topics = []
     for t in res["topics"]:
         meta = ci.topics.get(t["key"], {})
+        past, past_total = _past_questions(ci, vocab, t["key"], t["name"], t.get("covers"))
         topics.append({
             "rank": t["rank"], "name": t["name"], "module": t["module"],
             "tier": tier_for(t["rank"], n_topics), "asked": t["asked"], "papers": n_papers,
             "notes": [{"module": l.module, "pages": l.pages, "url": l.url, "file": l.file}
                       for l in notes_links(meta, urls, files)],
-            **({"past": past} if (past := _past_questions(ci, vocab, t["key"])) else {}),
+            **({"past": past} if past else {}),
+            **({"past_total": past_total} if past_total > len(past) else {}),
             **({"came": marks.get(t["key"], 0) > 0, "marks": marks.get(t["key"], 0)} if arch else {}),
         })
 
