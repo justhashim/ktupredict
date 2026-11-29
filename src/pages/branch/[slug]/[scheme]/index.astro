@@ -6,7 +6,10 @@ import { BRANCHES, SCHEMES, SEMESTERS, branchBySlug, schemeById } from '../../..
 import { getArchiveCourses, getCatalogue, getLiveCourses } from '../../../../lib/courses.ts';
 
 export function getStaticPaths() {
-  return BRANCHES.flatMap((b) => SCHEMES.map((s) => ({ params: { slug: b.slug, scheme: s.id } })));
+  const cat = getCatalogue();
+  return BRANCHES.flatMap((b) => SCHEMES
+    .filter((s) => cat.some((e) => e.scheme === s.id && e.branches.includes(b.name)))
+    .map((s) => ({ params: { slug: b.slug, scheme: s.id } })));
 }
 const b = branchBySlug(Astro.params.slug!)!;
 const sc = schemeById(Astro.params.scheme!)!;

@@ -12,7 +12,7 @@ const b = branchBySlug(Astro.params.slug!)!;
 const cat = getCatalogue().filter((e) => e.branches.includes(b.name));
 const options = SCHEMES.map((s) => ({ ...s, count: cat.filter((e) => e.scheme === s.id).length })).filter((s) => s.count > 0);
 ---
-<Base title={`${b.name}: pick your scheme | KTUPredict`} description={`KTU ${b.name} courses for the 2024 and 2019 schemes.`}>
+<Base title={`${b.name}: pick your scheme | KTUPredict`} description={`KTU ${b.name} courses for the ${options.map((s) => s.id).join(' and ')} ${options.length === 1 ? 'scheme' : 'schemes'}.`}>
   <div class="wrap" data-b={b.slug}>
     <header class="bhead">
       <Crumbs items={[{ href: '/', label: 'Home' }, { label: b.short }]} />
