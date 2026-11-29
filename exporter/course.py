@@ -215,7 +215,7 @@ def build_course(ci: CourseInput, catalogue_entry: dict | None,
         "topics": topics,
         "predicted": _with_ranks(set1, ranks),
         "backup": _with_ranks(set2, ranks),
-        "module_notes": _module_notes(ci),
+        "module_notes": [] if first else _module_notes(ci),
         "confidence": {
             "papers_used": [p.get("label") for p in res.get("papers", [])],
             "basis": h.basis if h else None,

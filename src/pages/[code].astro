@@ -85,9 +85,9 @@ const description = course?.first_exam
         </section>}
         {course.predicted && (
           <section id="predicted" aria-labelledby="pred-h">
-            <h2 id="pred-h">{course.first_exam ? 'Practice paper (Set 1): official model paper' : archive ? `Predicted paper (Set 1), ${asOf}` : 'Predicted paper (Set 1)'}</h2>
+            <h2 id="pred-h">{course.first_exam ? 'Practice paper (Set 1)' : archive ? `Predicted paper (Set 1), ${asOf}` : 'Predicted paper (Set 1)'}</h2>
             {course.first_exam
-              ? <p class="sub">The official model paper's questions, in exam layout.</p>
+              ? <p class="sub">Model paper questions, regrouped{course.first_exam.model_left_out > 0 ? `; ${course.first_exam.model_left_out} left out` : ''}. Not an official KTU paper.</p>
               : <p class="sub">KTUPredict practice paper, Set 1: built from the most repeated past questions. Not an official KTU paper. Laid out like the real exam: Part A is {course.pattern.part_a} questions of {course.pattern.part_a_marks} marks (answer all); Part B has two {course.pattern.part_b_marks}-mark questions per module (answer one from each module).</p>}
             <PaperView set={course.predicted} partAMarks={course.pattern.part_a_marks} partBMarks={course.pattern.part_b_marks} archive={!!archive} firstExam={!!course.first_exam} />
           </section>
@@ -96,7 +96,7 @@ const description = course?.first_exam
           <section id="backup" aria-labelledby="back-h">
             <h2 id="back-h">{course.first_exam ? 'Practice paper (Set 2)' : 'Backup paper (Set 2)'}</h2>
             {course.first_exam
-              ? <p class="sub">More practice questions, not past papers.</p>
+              ? <p class="sub">More practice questions, not past papers. Not an official KTU paper.</p>
               : <p class="sub">KTUPredict practice paper, Set 2: built from the next most repeated past questions. Not an official KTU paper. If a predicted question does not come, these are other often-asked questions.</p>}
             <PaperView set={course.backup} partAMarks={course.pattern.part_a_marks} partBMarks={course.pattern.part_b_marks} archive={!!archive} firstExam={!!course.first_exam} />
           </section>
