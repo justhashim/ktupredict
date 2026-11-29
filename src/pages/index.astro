@@ -36,11 +36,11 @@ const excerpt = sample ? sample.topics.slice(0, 5) : [];
   <div class="wrap">
     <section class="hero band" aria-labelledby="hero-h">
       <div class="hero-main">
-        <h1 id="hero-h" class="rise" style="--d:0">Which exam is next?</h1>
-        <p class="lede rise" style="--d:2">Study the topics most likely to come. Exam forecasts for KTU courses, with the notes pages to read.</p>
-        <div class="rise" style="--d:3"><SearchBox /></div>
+        <h1 id="hero-h">Which exam is next?</h1>
+        <p class="lede">Study the topics most likely to come. Exam forecasts for KTU courses, with the notes pages to read.</p>
+        <div><SearchBox /></div>
         {archived.length > 0 && (
-          <div id="how-we-did" class="proofs rise" style="--d:4">
+          <div id="how-we-did" class="proofs">
             {archived.map((c) => (
               <p class="proof">How we did: {short(c)}, {c.archive!.exam}, the top {c.archive!.n} topics covered <span class="hl">{c.archive!.score}/{c.archive!.total}</span> of the real paper (random picks: {c.archive!.random}/{c.archive!.total}). <a href={`/${c.code}/`}>See how</a></p>
             ))}
@@ -48,7 +48,7 @@ const excerpt = sample ? sample.topics.slice(0, 5) : [];
         )}
       </div>
       {sample && excerpt.length > 0 && (
-        <aside class="excerpt rise" style="--d:3" aria-labelledby="ex-h">
+        <aside class="excerpt" aria-labelledby="ex-h">
           <h2 id="ex-h">What a forecast looks like</h2>
           <p class="sub">The top of the ranked list for <a href={`/${sample.code}/`}>{sample.code} {sample.name}</a>.</p>
           <ol class="board">
@@ -114,7 +114,7 @@ const excerpt = sample ? sample.topics.slice(0, 5) : [];
   @media (min-width: 1024px) { .hero { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: var(--s8); align-items: center; padding-top: var(--s6); } }
   .excerpt {
     background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-sheet); padding: var(--s5) var(--s4) var(--s3);
-    display: grid; gap: var(--s2);; position: relative;
+    display: grid; gap: var(--s2); position: relative;
   }
   .excerpt h2 { font-size: var(--fs-md); padding: 0 var(--s2); }
   .excerpt .sub { padding: 0 var(--s2); font-size: var(--fs-xs); }
@@ -123,7 +123,7 @@ const excerpt = sample ? sample.topics.slice(0, 5) : [];
   .proof :global(.hl) { color: var(--fg); font-weight: 700; }
   .proof a { font-weight: 600; white-space: nowrap; }
   .readysec h2, #browse h2 { font-size: var(--fs-xl); }
-  .ready { list-style: none; margin: 0; padding: var(--s2); display: grid; gap: 2px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-sheet);; }
+  .ready { list-style: none; margin: 0; padding: var(--s2); display: grid; gap: 2px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-sheet); }
   .ready a { display: grid; grid-template-columns: 7rem minmax(0, 1fr) auto; gap: var(--s1) var(--s3); align-items: center; padding: var(--s3) var(--s4); min-height: 56px; text-decoration: none; color: var(--fg); border-radius: 12px; transition: background-color var(--t-mid) var(--ease); }
   .ready a:hover { background: var(--surface-2); }
   .ready a:hover .cname { color: var(--accent); }
