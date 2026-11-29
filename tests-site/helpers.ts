@@ -5,10 +5,10 @@ import type { AddressInfo } from 'node:net';
 
 export const DIST = path.resolve('dist-test');
 
-/** Pages come from `npm run build:test`, which `npm run test:site` runs once before the tests. */
+/** Pages come from `pnpm run build:test`, which `pnpm run test:site` runs once before the tests. */
 export function readPage(route: string): string {
   const file = path.join(DIST, route, 'index.html');
-  if (!fs.existsSync(file)) throw new Error(`${file} missing: run npm run build:test (npm run test:site does)`);
+  if (!fs.existsSync(file)) throw new Error(`${file} missing: run pnpm run build:test (pnpm run test:site does)`);
   return fs.readFileSync(file, 'utf8');
 }
 

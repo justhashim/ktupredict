@@ -1,5 +1,5 @@
 // Prints Set 1 / Set 2 for every live course into public/pdf/ with headless Chromium.
-// First run needs: npx playwright install chromium
+// First run needs: pnpm exec playwright install chromium
 import { build, preview } from 'astro';
 import fs from 'node:fs';
 import net from 'node:net';

@@ -8,9 +8,9 @@ A Python export (`exporter/`, standard library only) turns a predictor folder in
 
 1. Run the predictor for a course (`ktu.py prepare ...`, then any fixes).
 2. Export: `python3 -m exporter export --study "$HOME/Documents/Study Materials"`
-   It prints `LIVE <code>` or `SKIP <code>: <reasons>` for every course. To look at failing courses too, add `--preview` (writes `courses-preview/`, never committed), then `COURSES_DIR=courses-preview npm run dev`. Preview pages show a "PREVIEW: failed gate because ..." banner.
-3. PDFs: `npm run pdf` (first time only: `npx playwright install chromium`). It rebuilds the site, prints Set 1 and Set 2 for every live course into `public/pdf/`, and deletes PDFs of courses that are no longer live.
-4. Tests: `python3 -m unittest discover -s tests && npm run test:site`
+   It prints `LIVE <code>` or `SKIP <code>: <reasons>` for every course. To look at failing courses too, add `--preview` (writes `courses-preview/`, never committed), then `COURSES_DIR=courses-preview pnpm run dev`. Preview pages show a "PREVIEW: failed gate because ..." banner.
+3. PDFs: `pnpm run pdf` (first time only: `pnpm exec playwright install chromium`). It rebuilds the site, prints Set 1 and Set 2 for every live course into `public/pdf/`, and deletes PDFs of courses that are no longer live.
+4. Tests: `python3 -m unittest discover -s tests && pnpm run test:site`
 5. Commit course updates on a branch and open a pull request. Vercel builds from Git.
 6. Refresh the course list now and then: `python3 -m exporter catalogue` (reads the ktunotes catalogue, keeps CSE, ECE, EEE, Mechanical and Civil, writes `data/catalogue.json`).
 
@@ -18,11 +18,11 @@ Requests come in through the Google Form (see `src/site.config.ts` for the URL a
 
 ## Private audience analytics
 
-The Astro report is a separate local build. `npm run analytics` prints a `file://` URL to a report in a directory accessible to your OS account. There is no hosted dashboard, sign-in page, or public data-read API. Keep the generated report off shared drives and hosting.
+The Astro report is a separate local build. `pnpm run analytics` prints a `file://` URL to a report in a directory accessible to your OS account. There is no hosted dashboard, sign-in page, or public data-read API. Keep the generated report off shared drives and hosting.
 
 1. Create a dedicated [Upstash Redis database](https://upstash.com/docs/redis/features/restapi). In the Vercel **Production** environment, set `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` (the standard token), and `AUDIENCE_ORIGIN=https://ktupredict.vercel.app` (use the exact production origin, with no trailing slash).
 2. Set `PUBLIC_AUDIENCE_METRICS=1` in Production and redeploy. The tracker is disabled by default. The collector is write-only and its origin check filters normal cross-site browser requests; it does not authenticate analytics events. Rate-limit `/api/measure` in the [Vercel Firewall](https://vercel.com/docs/vercel-firewall/vercel-waf/rate-limiting) if available, and monitor usage.
-3. Locally, set `UPSTASH_REDIS_REST_URL` and `AUDIENCE_READ_TOKEN` (the read-only token) in the gitignored `.env.analytics`; restrict the file to your OS account. Run `npm run analytics` when you want a fresh 30-day snapshot.
+3. Locally, set `UPSTASH_REDIS_REST_URL` and `AUDIENCE_READ_TOKEN` (the read-only token) in the gitignored `.env.analytics`; restrict the file to your OS account. Run `pnpm run analytics` when you want a fresh 30-day snapshot.
 
 Use **course traffic and request-form opens** to decide which forecasts to prioritize (check actual submissions in Google Forms). Compare **scroll depth, notes and PDF clicks** to decide what should sit higher on course pages. Compare **first content, focused time to first action, and focused time per view** by viewport size to separate rendering delays from possible navigation friction. Long focused time can mean reading or idling; check it against actions. Timing and rates reflect received events only. The report stores daily aggregates for about 31 days and does not show identities, individual journeys, raw searches, or recordings.
 
@@ -77,8 +77,8 @@ The course JSON gets `status: "live"`, `headline: null` and a `first_exam` block
 
 ## Development
 
-- `npm install`, `npm run dev`, `npm run build`
-- `npm run test:site` builds the fixture site (`site-fixtures/`) once, then runs the Node and Playwright tests in `tests-site/`.
+- Install [pnpm](https://pnpm.io/installation) using the version in `package.json`, then run `pnpm install --frozen-lockfile`, `pnpm run dev`, or `pnpm run build`.
+- `pnpm run test:site` builds the fixture site (`site-fixtures/`) once, then runs the Node and Playwright tests in `tests-site/`.
 - Fixtures for the exporter tests are copies of real predictor folders (`scripts/copy_fixtures.sh`); the repo is private.
 - `scripts/build_wordlist.py` rebuilds `exporter/data/common_words.txt` from local text only.
 - Astro is pinned to 7.4.1 because later 7.4.x releases need Node 22.23.4 or newer.
