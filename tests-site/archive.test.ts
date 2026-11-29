@@ -27,6 +27,15 @@ test('cut line on an archive page speaks of the real paper, not past papers', ()
   assert.ok(!/end here: [^]*?on past papers/.test(textOf(html.slice(html.indexOf('id="topics"'), html.indexOf('id="predicted"')))));
 });
 
+test('archive that would fail the live rules says so, and shows no tier pills', () => {
+  assert.ok(text.includes('This run would not have passed our live quality check (30% of questions flagged as garbled (max 20%); Set 1 cannot be filled with clean text: Module 2: no clean past wording). It is shown as a record, not as a forecast to study from.'), text.slice(0, 900));
+  assert.ok(!/Must do|Quick revise/.test(textOf(html.slice(html.indexOf('id="topics"'), html.indexOf('id="predicted"')))));
+  assert.ok(!/class="tier /.test(html));
+  const live = readPage('PCCST502');
+  assert.ok(/class="tier must"/.test(live));
+  assert.ok(!live.includes('would not have passed our live quality check'));
+});
+
 test('score curve table lists forecast and random at each share', () => {
   const t = html.slice(html.indexOf('id="how-we-did"'), html.indexOf('id="topics"'));
   for (const r of a.curve) assert.ok(t.includes(r.share), r.share);

@@ -25,6 +25,7 @@ class GateResult:
     reasons: list[str] = field(default_factory=list)
     released_under_bar: dict | None = None  # set when an owner override waived rule 2 and the course now passes
     archive: bool = False  # an archive course: shown as a past result, the forecast gate does not apply
+    would_fail: list[str] = field(default_factory=list)  # archive only: rules 1, 4, 5 it fails, recorded not blocking
 
 
 WAIVABLE = ("rule2_backtest",)  # the only check an owner override may waive
@@ -57,12 +58,28 @@ def _num(x) -> bool:
     return isinstance(x, (int, float)) and not isinstance(x, bool) and x == x
 
 
+def papers_reasons(ci: CourseInput) -> list[str]:
+    """Rule 1: enough usable past papers."""
+    n = usable_papers(ci)
+    return [f"{n} usable past papers (needs {MIN_PAPERS})"] if n < MIN_PAPERS else []
+
+
+def garble_reasons(ci: CourseInput) -> list[str]:
+    """Rule 4: few garbled questions, and no blocking warning from the predictor."""
+    out: list[str] = []
+    fs = flagged_share(ci)
+    if not ci.results.get("questions"):
+        out.append("no questions to check for garbling")
+    elif fs > MAX_FLAGGED:
+        out.append(f"{round(fs * 100)}% of questions flagged as garbled (max 20%)")
+    out += [f"blocking warning: {w}" for w in blocking_warnings(ci)]
+    return out
+
+
 def gate(ci: CourseInput, h: Headline | None, waive: tuple[str, ...] | list[str] = ()) -> GateResult:
     reasons: list[str] = []
     waived_gain: float | None = None
-    n = usable_papers(ci)
-    if n < MIN_PAPERS:
-        reasons.append(f"{n} usable past papers (needs {MIN_PAPERS})")
+    reasons += papers_reasons(ci)
     if h is None:
         reasons.append("no headline score: curves incomplete")
     bg = backtest_gain_pp(ci.results)
@@ -79,13 +96,7 @@ def gate(ci: CourseInput, h: Headline | None, waive: tuple[str, ...] | list[str]
             reasons.append("newest-paper check missing: its curves are incomplete")
         elif hg < MIN_HOLDOUT_GAIN_PP:
             reasons.append(f"ranking is worse than random picks on the newest paper ({-hg:.1f} points below)")
-    fs = flagged_share(ci)
-    if not ci.results.get("questions"):
-        reasons.append("no questions to check for garbling")
-    elif fs > MAX_FLAGGED:
-        reasons.append(f"{round(fs * 100)}% of questions flagged as garbled (max 20%)")
-    for w in blocking_warnings(ci):
-        reasons.append(f"blocking warning: {w}")
+    reasons += garble_reasons(ci)
     released = None
     if not reasons and waived_gain is not None:
         released = {"gain": round(waived_gain, 1), "needed": MIN_GAIN_PP}

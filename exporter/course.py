@@ -6,7 +6,7 @@ import re
 
 from .archive import archive_block, real_paper, real_text_problems
 from .garble import build_vocab, question_clean, strip_notes
-from .gate import GateResult, gate
+from .gate import GateResult, garble_reasons, gate, papers_reasons
 from .headline import Headline, headline, modules_of
 from .links import notes_files, notes_links, notes_urls
 from .load import CourseInput
@@ -99,9 +99,13 @@ def build_course(ci: CourseInput, catalogue_entry: dict | None,
         for problem in real_text_problems(archive["actual"], vocab):
             result.reasons.append(problem)
         result.passed = not result.reasons
+        # the live rules that still make sense for a past forecast (1, 4, 5) are recorded, never blocking
+        result.would_fail = papers_reasons(ci) + garble_reasons(ci)
     set1, why = build_set1(ci, vocab)
     if set1 is None and archive is not None:
-        pass  # a past forecast whose old wordings are garbled keeps its topics and score; no paper is shown
+        # a past forecast whose old wordings are garbled keeps its topics and score; no paper is shown
+        extra = f" ({len(why) - 1} more)" if len(why) > 1 else ""
+        result.would_fail.append(f"Set 1 cannot be filled with clean text: {why[0]}{extra}")
     elif set1 is None:
         extra = f" ({len(why) - 1} more)" if len(why) > 1 else ""
         result.reasons.append(f"Set 1 cannot be filled with clean text: {why[0]}{extra}")
@@ -119,6 +123,7 @@ def build_course(ci: CourseInput, catalogue_entry: dict | None,
         arch, marks, _ = archive_block(ci, archive["actual"], archive["exam"], total)
         names = {t["key"]: t["name"] for t in res["topics"]}
         arch["real_paper"] = real_paper(archive["actual"], ranks, names)
+        arch["would_fail"] = list(result.would_fail)
         arch["came"] = sum(1 for t in res["topics"] if marks.get(t["key"]))
     topics = []
     for t in res["topics"]:
