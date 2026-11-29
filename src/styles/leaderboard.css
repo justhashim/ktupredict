@@ -44,3 +44,8 @@
 .topic .past ol li + li { border-top: 1px solid var(--line); padding-top: 14px; }
 .topic .past .ph { font-size: var(--fs-xs); color: var(--muted); font-weight: 600; }
 .topic .past .pt { font-size: var(--fs-base); line-height: 1.6; color: var(--fg); }
+
+/* Reduced motion: the tags must stay visible. This loads after the .js opacity rule, so it wins on order. */
+@media (prefers-reduced-motion: reduce) {
+  .js .topic .meta .tier.must { opacity: 1; transform: none; }
+}

@@ -181,3 +181,14 @@ test('rail filter is one horizontal row of equal 44px buttons; on mobile it sits
   assert.ok(y[0] < y[1] && y[1] < y[2] && y[2] < y[3], String(y));
   await page.close();
 });
+
+test('with reduced motion the "Must do" tags are visible', async () => {
+  const ctx = await browser.newContext({ reducedMotion: 'reduce' });
+  const page = await ctx.newPage();
+  await page.goto(`${base}/PCCST503/`);
+  const tags = page.locator('.topic .meta .tier.must');
+  assert.ok((await tags.count()) > 0);
+  const opacities = await tags.evaluateAll((els) => els.map((e) => getComputedStyle(e).opacity));
+  assert.ok(opacities.every((o) => o === '1'), opacities.join(','));
+  await ctx.close();
+});
