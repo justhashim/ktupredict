@@ -42,7 +42,7 @@ const marks = (q: PaperQuestion) => `${q.marks} mark${q.marks === 1 ? '' : 's'}`
   ))}
 </div>
 <style>
-  .paper { display: grid; gap: var(--s3); background: var(--surface); color: var(--fg); border: 1px solid var(--line); border-radius: 20px; padding: var(--s6) var(--s5); box-shadow: var(--shadow); }
+  .paper { display: grid; gap: var(--s3); background: var(--surface); color: var(--fg); border: 1px solid var(--line); border-radius: var(--r-sheet); padding: var(--s6) var(--s5);; }
   .paper a { color: var(--sheet-fg); }
   h3 { font-size: var(--fs-md); margin-top: var(--s4); border-bottom: 1px solid var(--line); padding-bottom: var(--s2); }
   h3 .rule { font: 400 var(--fs-base) var(--body); color: var(--sheet-muted); margin-left: var(--s2); letter-spacing: 0; }
@@ -54,7 +54,7 @@ const marks = (q: PaperQuestion) => `${q.marks} mark${q.marks === 1 ? '' : 's'}`
   .qm { margin: var(--s1) 0 0; font-size: var(--fs-xs); color: var(--sheet-muted); display: flex; flex-wrap: wrap; gap: 0 12px; max-width: none; }
   .qm .mk { font-weight: 700; color: var(--sheet-fg); }
   .qm .res { font-weight: 700; }
-  .qm .res.hit { color: var(--on-hl); background: linear-gradient(90deg, var(--amber), var(--amber-2)); padding: 0 8px; border-radius: var(--r-pill); }
+  .qm .res.hit { color: var(--on-hl); background: var(--blue); color: var(--accent-fg); padding: 0 8px; border-radius: var(--r-pill); }
   .group { display: grid; gap: var(--s1); }
   .glabel { margin: var(--s2) 0 0; font-weight: 700; }
   .or { margin: 0; padding: 6px 0; text-align: center; font: 600 var(--fs-xs) var(--body); color: var(--muted); }
