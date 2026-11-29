@@ -48,8 +48,8 @@ const sheets = [
   )}
   {!archive && sheets.length > 0 && <div class="r-support"><SupportCard variant="rail" /></div>}
   <div class="links r-links">
-    <a class="share" href={waHref} rel="noopener noreferrer" target="_blank" data-share>Share with your class</a>
-    {!archive && <a href={FORM.url} rel="noopener noreferrer" target="_blank">Request another course</a>}
+    <a class="share" href={waHref} rel="noopener noreferrer" target="_blank" data-share>Share with your class<span class="sr-only"> (opens in a new tab)</span></a>
+    {!archive && <a href={FORM.url} rel="noopener noreferrer" target="_blank">Request another course<span class="sr-only"> (opens in a new tab)</span></a>}
   </div>
 </aside>
 <script>
