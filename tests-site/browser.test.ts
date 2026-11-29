@@ -1,30 +1,16 @@
 import test, { after, before } from 'node:test';
 import assert from 'node:assert/strict';
-import fs from 'node:fs';
-import http from 'node:http';
-import path from 'node:path';
-import type { AddressInfo } from 'node:net';
+import type http from 'node:http';
 import { chromium, type Browser } from 'playwright';
-import { DIST, loadFixture } from './helpers.ts';
+import { loadFixture, serveDist } from './helpers.ts';
 
-const TYPES: Record<string, string> = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.xml': 'application/xml' };
 let server: http.Server;
 let base = '';
 let browser: Browser;
 const daa = loadFixture('PCCST502');
 
 before(async () => {
-  server = http.createServer((req, res) => {
-    const url = decodeURIComponent((req.url ?? '/').split('?')[0]);
-    let file = path.join(DIST, url);
-    if (!file.startsWith(DIST)) { res.writeHead(403).end(); return; }
-    if (fs.existsSync(file) && fs.statSync(file).isDirectory()) file = path.join(file, 'index.html');
-    if (!fs.existsSync(file)) { res.writeHead(404).end('nf'); return; }
-    res.writeHead(200, { 'Content-Type': TYPES[path.extname(file)] ?? 'application/octet-stream' });
-    res.end(fs.readFileSync(file));
-  });
-  await new Promise<void>((r) => server.listen(0, '127.0.0.1', r));
-  base = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
+  ({ base, server } = await serveDist());
   browser = await chromium.launch();
 });
 after(async () => { await browser?.close(); server?.close(); });

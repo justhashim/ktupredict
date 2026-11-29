@@ -10,6 +10,7 @@ let loading: Promise<void> | null = null;
 const MAX_BRANCHES_SHOWN = 3;
 const MAX_OLD_CODES_SHOWN = 2;
 const ALL_RESULTS = 99;
+const MAX_TYPED = 100;
 
 const fetchIndex = async (): Promise<void> => {
   try {
@@ -104,7 +105,7 @@ const option = (e: IndexEntry, id: string, words: readonly string[], mode: Mode)
     li.append(a);
     return li;
   }
-  // Not ready: the row itself requests it in the picker; in the hero search the page stays one tap away and Request sits beside it.
+  // Not ready: in the picker the row itself requests it. In the hero search it stays a link to the course page, which has its own request button.
   if (mode === 'request') {
     const r = requestLink(id, '', e);
     r.className = 'opt';
@@ -118,11 +119,7 @@ const option = (e: IndexEntry, id: string, words: readonly string[], mode: Mode)
     return li;
   }
   a.append(t, m, s);
-  const r = requestLink(`${id}-req`, 'Request', e);
-  r.classList.add('req');
-  r.setAttribute('aria-label', `Request ${e.code} ${e.name}, opens the form in a new tab`);
-  li.classList.add('has-req');
-  li.append(a, r);
+  li.append(a);
   return li;
 };
 
@@ -144,6 +141,9 @@ document.querySelectorAll<HTMLElement>('[data-search]').forEach((box) => {
   const mode: Mode = box.dataset.mode === 'request' ? 'request' : 'course';
 
   let active = -1;
+  // true while the list holds only the "request what you typed" row: Enter must not open the form from there
+  let noMatch = false;
+  const oid = (k: number | string): string => `${input.id}-opt-${k}`;
   const options = (): HTMLAnchorElement[] => Array.from(list.querySelectorAll<HTMLAnchorElement>('.opt, .req'));
 
   const setActive = (i: number): void => {
@@ -158,7 +158,7 @@ document.querySelectorAll<HTMLElement>('[data-search]').forEach((box) => {
   const open = (on: boolean): void => {
     panel.hidden = !on;
     input.setAttribute('aria-expanded', String(on));
-    if (!on) { active = -1; input.removeAttribute('aria-activedescendant'); }
+    if (!on) { active = -1; noMatch = false; input.removeAttribute('aria-activedescendant'); list.replaceChildren(); }
   };
 
   const render = (): void => {
@@ -170,7 +170,7 @@ document.querySelectorAll<HTMLElement>('[data-search]').forEach((box) => {
     if (!q && mode === 'request') { list.replaceChildren(); status.textContent = ''; open(false); return; }
     if (!q) {
       const ready = index.filter(isReady);
-      list.replaceChildren(group('Ready now'), ...ready.map((e, i) => option(e, `opt-${i}`, [], mode)));
+      list.replaceChildren(group('Ready now'), ...ready.map((e, i) => option(e, oid(i), [], mode)));
       status.textContent = '';
       open(ready.length > 0);
       return;
@@ -181,24 +181,26 @@ document.querySelectorAll<HTMLElement>('[data-search]').forEach((box) => {
       li.className = 'empty';
       li.setAttribute('role', 'presentation');
       const msg = document.createElement('p');
-      msg.textContent = `No course matches “${q}”. Check the code, or request it.`;
-      // A code has no spaces and a digit; anything else is taken as the course name.
-      const isCode = /^\S*\d\S*$/.test(q);
-      const r = requestLink('opt-req-any', `Request “${q}”`, { code: isCode ? q : '', name: isCode ? '' : q, branches: [] });
+      msg.textContent = 'No match. Try the course code, like PCCST503.';
+      // A code is letters and digits with at least one digit; anything else is taken as the course name. Typed text is capped.
+      const typed = q.slice(0, MAX_TYPED);
+      const isCode = /^[A-Za-z0-9]*\d[A-Za-z0-9]*$/.test(typed);
+      const r = requestLink(oid('request'), `Request “${typed}”`, { code: isCode ? typed.toUpperCase() : '', name: isCode ? '' : typed, branches: [] });
       r.className = 'req';
       li.append(msg, r);
       list.replaceChildren(li);
       status.textContent = 'No matching courses. A request option is available.';
       open(true);
-      setActive(0);
+      noMatch = true;
       return;
     }
+    noMatch = false;
     const { ready, rest } = groupHits(hits, '', ALL_RESULTS);
     const sections = [['Ready now', ready], [mode === 'request' ? 'Not ready: request one' : 'All courses', rest]] as const;
     let n = 0;
     const rows = sections
       .filter(([, items]) => items.length > 0)
-      .flatMap(([label, items]) => [group(label), ...items.map((e) => option(e, `opt-${n++}`, words, mode))]);
+      .flatMap(([label, items]) => [group(label), ...items.map((e) => option(e, oid(n++), words, mode))]);
     list.replaceChildren(...rows);
     status.textContent = `${hits.length} course${hits.length === 1 ? '' : 's'} found`;
     open(true);
@@ -214,7 +216,7 @@ document.querySelectorAll<HTMLElement>('[data-search]').forEach((box) => {
     else if (e.key === 'ArrowUp') { e.preventDefault(); setActive(active - 1); }
     else if (e.key === 'Enter') {
       const opts = options();
-      const target = opts[active] ?? opts[0];
+      const target = active >= 0 ? opts[active] : (noMatch ? undefined : opts[0]);
       if (target?.target === '_blank') { e.preventDefault(); window.open(target.href, '_blank', 'noopener,noreferrer'); }
       else if (target) { e.preventDefault(); window.location.href = target.href; }
     } else if (e.key === 'Escape') {
