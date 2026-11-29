@@ -1,6 +1,7 @@
 ---
 import type { Course } from '../lib/courses.ts';
 import { FORM } from '../site.config.ts';
+import SupportCard from './SupportCard.astro';
 interface Props { c: Course; archive?: boolean; asOf?: string }
 const { c, archive = false, asOf = 'as predicted' } = Astro.props;
 const total = c.topics.length;
@@ -45,6 +46,7 @@ const sheets = [
       ))}
     </div>
   )}
+  {!archive && sheets.length > 0 && <div class="r-support"><SupportCard variant="rail" /></div>}
   <div class="links r-links">
     <a class="share" href={waHref} rel="noopener noreferrer" target="_blank" data-share>Share with your class</a>
     {!archive && <a href={FORM.url} rel="noopener noreferrer" target="_blank">Request another course</a>}
@@ -94,6 +96,7 @@ const sheets = [
     .r-progress { order: 1; }
     .r-filter { order: 1; position: sticky; top: 0; z-index: 5; background: var(--bg); padding: var(--s2) 0; margin: calc(-1 * var(--s2)) 0; }
     .r-sheets { order: 3; }
-    .r-links { order: 4; }
+    .r-support { order: 4; }
+    .r-links { order: 5; }
   }
 </style>

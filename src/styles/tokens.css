@@ -91,6 +91,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 .site-header nav { display: flex; gap: var(--s5); font-size: 1rem; }
 .site-header nav a { color: var(--muted); min-height: 44px; display: inline-flex; align-items: center; font-weight: 600; text-decoration: none; }
 .site-header nav a:hover { color: var(--fg); }
+.site-header nav .support-link { color: var(--blue); }
 .search-trigger { display: inline-flex; align-items: center; gap: var(--s3); min-height: 44px; padding: 0 var(--s2) 0 var(--s3); border: 1px solid var(--line); border-radius: var(--r-ctl); background: var(--bg); color: var(--muted); font: 500 0.95rem var(--font); text-decoration: none; cursor: pointer; transition: border-color var(--t-fast), color var(--t-fast); }
 .search-trigger:hover { text-decoration: none; border-color: var(--blue); color: var(--fg); }
 .search-trigger kbd, .kbd { font: 600 var(--fs-xs)/1 var(--font); padding: 4px 6px; border: 1px solid var(--line); border-radius: 4px; color: var(--muted); background: var(--surface); }

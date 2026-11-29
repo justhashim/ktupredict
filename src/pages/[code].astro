@@ -7,6 +7,7 @@ import TopicList from '../components/TopicList.astro';
 import Confidence from '../components/Confidence.astro';
 import CourseRail from '../components/CourseRail.astro';
 import RequestButton from '../components/RequestButton.astro';
+import SupportCard from '../components/SupportCard.astro';
 import { builtBeforeExam, getCatalogue, getCourses } from '../lib/courses.ts';
 import type { Course, CatalogueEntry } from '../lib/courses.ts';
 
@@ -52,11 +53,13 @@ const description = archive
             : <p class="preview">PREVIEW: failed gate because {(course.preview_reasons ?? []).join('; ')}</p>}
         </header>
         {archive?.archive && <ArchiveScore a={archive.archive} generated={archive.generated} />}
+        {archive?.archive && <SupportCard variant="result" />}
         {!archive && course.headline && <Headline h={course.headline} bar={course.released_under_bar} />}
         </div>
         <div class="c-rail"><CourseRail c={course} archive={!!archive} asOf={asOf} /></div>
         <div class="c-rest">
         <TopicList topics={course.topics} code={course.code} archive={!!archive} exam={archive?.archive?.exam} cut={archive?.archive ? { n: archive.archive.n, score: archive.archive.score, total: archive.archive.total } : course.headline ? { n: course.headline.n, score: course.headline.score, total: course.headline.total } : null} />
+        {!archive && <SupportCard variant="end" course={course.name} />}
         {!archive && <section id="plan" aria-labelledby="plan-h">
           <h2 id="plan-h">What to do tonight</h2>
           <p>Pick one Part B question in each module and get solid on it: that covers {course.pattern.modules * course.pattern.part_b_marks} marks. Then learn the Part A definitions and comparisons, which are short and worth {course.pattern.part_a_marks} marks each. Use the notes pages next to each question.</p>

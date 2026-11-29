@@ -20,38 +20,36 @@ test('not-ready page', () => {
   assert.match(html, /<title>PCCST501 Computer Networks: important topics and predicted paper \| KTUPredict<\/title>/);
 });
 
-test('home browse', () => {
+test('home browse: one tile per core branch, each opening its branch page', () => {
   const html = readPage('');
   const t = textOf(main(html));
-  for (const b of ['Computer Science and Engineering', 'Electronics and Communication Engineering', 'Electrical and Electronics Engineering', 'Mechanical Engineering', 'Civil Engineering']) {
+  const slugs = { 'Computer Science and Engineering': 'cse', 'Electronics and Communication Engineering': 'ece', 'Electrical and Electronics Engineering': 'eee', 'Mechanical Engineering': 'me', 'Civil Engineering': 'ce' };
+  for (const [b, slug] of Object.entries(slugs)) {
     assert.ok(t.includes(b), b);
+    assert.match(html, new RegExp(`<a class="btile" href="/branch/${slug}/" data-branch="${b}"`));
+    assert.ok(pageExists(`branch/${slug}`), slug);
   }
-  assert.match(t, /Study the topics most likely to come\. Exam forecasts for KTU courses, with the notes pages to read\./);
-  assert.match(html, /<meta name="description" content="Study the topics most likely to come\./);
-  assert.match(html, /<details[^>]*data-branch="Computer Science and Engineering"/);
-  assert.ok(/data-semester="S5"/.test(html));
-  assert.ok(html.includes('href="/PCCST502/"'));
-  assert.ok(html.includes('href="/PCCST501/"'));
+  assert.match(t, /Study the topics most likely to come/);
   assert.ok(html.includes('id="search"'));
 });
 
-test('live courses are marked ready in browse', () => {
-  const full = readPage('');
-  const html = full.slice(full.indexOf('id="browse"'));
-  const m = html.match(/<li[^>]*>\s*<a href="\/PCCST502\/"[\s\S]*?<\/li>/);
-  assert.ok(m && /ready/i.test(m[0]));
-  const n = html.match(/<li[^>]*>\s*<a href="\/PCCST501\/"[\s\S]*?<\/li>/);
-  assert.ok(n && !/ready/i.test(n[0]));
+test('branch page lists semesters; semester page lists its courses and marks ready ones', () => {
+  const br = readPage('branch/cse');
+  assert.match(br, /href="\/branch\/cse\/s5\/"[^>]*data-semester="S5"/);
+  const sem = readPage('branch/cse/s5');
+  const row = (code: string) => sem.match(new RegExp(`<a href="/${code}/"[\\s\\S]*?</a>`))?.[0] ?? '';
+  assert.ok(/Forecast ready|Released early|Exam over/.test(textOf(row('PCCST502'))), row('PCCST502'));
+  assert.ok(textOf(row('PCCST501')).includes('Not ready yet'), row('PCCST501'));
+  assert.ok(sem.includes('aria-label="Breadcrumb"'));
 });
 
 test('branch-less live course has a page, is searchable, is outside branch browsing', () => {
   assert.ok(pageExists('PCEOT501'));
   const e = idx.find((x: any) => x.code === 'PCEOT501');
   assert.deepEqual([e.live, e.branches], [true, []]);
+  for (const s of ['cse', 'ece', 'eee', 'me', 'ce']) assert.ok(!readPage(`branch/${s}`).includes('/PCEOT501/'));
+  assert.ok(!readPage('branch/cse/s5').includes('/PCEOT501/'));
   const html = readPage('');
-  const browse = html.slice(html.indexOf('id="browse"'), html.indexOf('</main>'));
-  assert.ok(browse.includes('/PCCST502/'));
-  assert.ok(!browse.includes('/PCEOT501/'));
   assert.ok(html.slice(0, html.indexOf('id="browse"')).includes('href="/PCEOT501/"'));
   assert.ok(filterIndex(idx, 'pceot')[0].code === 'PCEOT501');
 });
@@ -101,8 +99,8 @@ test('every page has canonical, Open Graph, Twitter and theme-color metadata', (
     assert.ok(h.includes('<meta property="og:image" content="https://ktupredict.vercel.app/og.png"'));
     assert.ok(h.includes('<meta name="twitter:card" content="summary_large_image"'));
     assert.match(h, /<meta name="twitter:image" content="https:\/\/ktupredict\.vercel\.app\/og\.png"/);
-    assert.match(h, /<meta name="theme-color" content="#ECECE8"[^>]*light/);
-    assert.match(h, /<meta name="theme-color" content="#1C1C1A"[^>]*dark/);
+    assert.match(h, /<meta name="theme-color" content="#F7F9FC"[^>]*light/);
+    assert.match(h, /<meta name="theme-color" content="#0D1424"[^>]*dark/);
     assert.ok(h.includes('href="/favicon.svg"') && h.includes('href="/apple-touch-icon.png"') && h.includes('href="/site.webmanifest"'));
   }
 });
@@ -122,8 +120,8 @@ test('brand files exist at the sizes promised', () => {
   assert.deepEqual(png('favicon-32.png'), [32, 32]);
   assert.deepEqual(png('apple-touch-icon.png'), [180, 180]);
   const m = JSON.parse(fs.readFileSync(path.join(DIST, 'site.webmanifest'), 'utf8'));
-  assert.equal(m.theme_color, '#1C1C1A');
-  assert.equal(m.background_color, '#ECECE8');
+  assert.equal(m.theme_color, '#2456D6');
+  assert.equal(m.background_color, '#F7F9FC');
   assert.match(fs.readFileSync(path.join(DIST, 'robots.txt'), 'utf8'), /Sitemap: https:\/\/ktupredict\.vercel\.app\/sitemap-index\.xml/);
 });
 

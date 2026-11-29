@@ -32,8 +32,7 @@ const sems = SEMESTERS.map((s) => {
       {sems.map((s) => (
         <li>
           <a class="semtile" href={`/branch/${b.slug}/s${s.n}/`} data-semester={s.sem}>
-            <span class="num">S{s.n}</span>
-            <span class="lbl">Semester {s.n}</span>
+            <span class="num" aria-label={`Semester ${s.n}`}>S{s.n}</span>
             <span class="cnt">{s.count} course{s.count === 1 ? '' : 's'}</span>
             {s.ready > 0 && <span class="rdy">{s.ready} with a forecast</span>}
           </a>
@@ -50,7 +49,7 @@ const sems = SEMESTERS.map((s) => {
   .semgrid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: var(--s3); }
   .semgrid li { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-sheet); transition: border-color var(--t-mid); }
   .semgrid li:hover { border-color: var(--blue); }
-  .semtile { display: grid; gap: 2px; padding: var(--s5) var(--s4); min-height: 150px; text-decoration: none; color: var(--ink); position: relative; transition: background-color var(--t-mid); }
+  .semtile { display: grid; gap: 2px; padding: var(--s5) var(--s4); min-height: 128px; text-decoration: none; color: var(--ink); position: relative; transition: background-color var(--t-mid); }
   .semtile { border-radius: var(--r-sheet); }
   .semtile::after { content: ""; position: absolute; right: var(--s4); top: var(--s5); width: 9px; height: 9px; border-top: 2px solid var(--blue); border-right: 2px solid var(--blue); transform: rotate(45deg); transition: transform var(--t-mid); }
   .semtile:hover::after { transform: translateX(3px) rotate(45deg); }
