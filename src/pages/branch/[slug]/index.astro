@@ -1,0 +1,61 @@
+---
+import Base from '../../../layouts/Base.astro';
+import BranchIcon from '../../../components/BranchIcon.astro';
+import Crumbs from '../../../components/Crumbs.astro';
+import { BRANCHES, SEMESTERS, branchBySlug } from '../../../lib/branches.ts';
+import { getArchiveCourses, getCatalogue, getLiveCourses } from '../../../lib/courses.ts';
+
+export function getStaticPaths() {
+  return BRANCHES.map((b) => ({ params: { slug: b.slug } }));
+}
+const b = branchBySlug(Astro.params.slug!)!;
+const ready = new Set([...getLiveCourses(), ...getArchiveCourses()].map((c) => c.code));
+const entries = getCatalogue().filter((e) => e.branches.includes(b.name));
+const sems = SEMESTERS.map((s) => {
+  const list = entries.filter((e) => e.semester === s);
+  return { sem: s, n: Number(s.slice(1)), count: list.length, ready: list.filter((e) => ready.has(e.code)).length };
+}).filter((s) => s.count > 0);
+---
+<Base title={`${b.name}: KTU courses by semester | KTUPredict`} description={`Every KTU ${b.name} course by semester, with exam forecasts where they are ready.`}>
+  <div class="wrap">
+    <header class="bhead">
+      <Crumbs items={[{ href: '/', label: 'Home' }, { label: b.short }]} />
+      <div class="title">
+        <span class="icon"><BranchIcon icon={b.icon} size={56} /></span>
+        <div>
+          <h1>{b.name}</h1>
+          <p class="sub">{entries.length} courses across {sems.length} semesters. Pick a semester.</p>
+        </div>
+      </div>
+    </header>
+    <ul class="semgrid">
+      {sems.map((s) => (
+        <li>
+          <a class="semtile" href={`/branch/${b.slug}/s${s.n}/`} data-semester={s.sem}>
+            <span class="num">S{s.n}</span>
+            <span class="lbl">Semester {s.n}</span>
+            <span class="cnt">{s.count} course{s.count === 1 ? '' : 's'}</span>
+            {s.ready > 0 && <span class="rdy">{s.ready} with a forecast</span>}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</Base>
+<style>
+  .bhead { display: grid; gap: var(--s4); }
+  .title { display: flex; gap: var(--s4); align-items: center; }
+  .icon { flex: none; display: grid; place-items: center; width: 84px; height: 84px; background: var(--blue-100); color: var(--blue); border-radius: var(--r-sheet); }
+  .title h1 { margin-bottom: var(--s1); }
+  .semgrid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: var(--s3); }
+  .semgrid li { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-sheet); transition: border-color var(--t-mid); }
+  .semgrid li:hover { border-color: var(--blue); }
+  .semtile { display: grid; gap: 2px; padding: var(--s5) var(--s4); min-height: 150px; text-decoration: none; color: var(--ink); position: relative; transition: background-color var(--t-mid); }
+  .semtile { border-radius: var(--r-sheet); }
+  .semtile::after { content: ""; position: absolute; right: var(--s4); top: var(--s5); width: 9px; height: 9px; border-top: 2px solid var(--blue); border-right: 2px solid var(--blue); transform: rotate(45deg); transition: transform var(--t-mid); }
+  .semtile:hover::after { transform: translateX(3px) rotate(45deg); }
+  .num { font: 750 var(--fs-2xl)/1 var(--font); font-variation-settings: "wdth" 82; color: var(--blue); margin-bottom: var(--s2); }
+  .lbl { font-weight: 700; color: var(--toner); }
+  .cnt { font-size: var(--fs-xs); color: var(--muted); }
+  .rdy { justify-self: start; margin-top: var(--s2); font: 700 0.75rem/1 var(--font); color: var(--blue); background: var(--blue-100); padding: 5px 8px; border-radius: var(--r-pill); }
+</style>
