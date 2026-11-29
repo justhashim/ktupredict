@@ -24,27 +24,22 @@ test('no headline, no holdout, no below-the-bar notice', () => {
   assert.doesNotMatch(t, /Below our usual bar|on past papers|newest paper/);
 });
 
-test('notice explains the tier, the old course and the coverage', () => {
+test('the badge reads at a glance and opens a short explanation', () => {
   const f = c.first_exam;
-  assert.ok(t.includes("This is the course's first exam, so no past paper exists and we cannot test how well this ranking does."));
-  assert.ok(t.includes('built from the official syllabus, the official model paper and the ktunotes notes'));
-  assert.ok(t.includes(`We did not use the older course ${f.old_code}: only ${Math.round(f.overlap * 100)}% of its questions fit this syllabus`));
-  assert.ok(t.includes(`Apply or higher: ${Math.round(f.new_apply * 100)}% of this course's outcomes, ${Math.round(f.old_apply * 100)}% of ${f.old_code}'s`));
-  assert.ok(t.includes(`Set 1 and Set 2 together cover ${f.covered} of ${f.of} topics.`));
-  assert.ok(t.includes('cover every module'));
+  const box = html.match(/<details class="badge-why"[^>]*>([\s\S]*?)<\/details>/)?.[1] ?? '';
+  assert.ok(textOf(box).startsWith('First exam: no past papers yet'), box.slice(0, 300));
+  const why = textOf(box);
+  assert.ok(why.includes(`${f.old_code} was not used: only ${Math.round(f.overlap * 100)}% of its questions fit this syllabus.`));
+  assert.ok(why.includes(`Set 1 and Set 2 cover ${f.covered} of ${f.of} topics.`));
+  assert.ok(!html.includes('data-first-exam'), 'no separate notice block');
 });
 
-test('Set 1 and Set 2 headings do not claim past questions', () => {
+test('Set 1 and Set 2 captions are short and do not claim past questions', () => {
   const s1 = textOf(section('predicted', 'backup'));
-  assert.ok(s1.includes("the official model paper's questions regrouped into the exam layout, so their marks and numbering can differ from the model paper."));
-  const left = c.first_exam.model_left_out;
-  assert.ok(left > 0);
-  assert.ok(s1.includes(`${left} model-paper question${left === 1 ? ' is' : 's are'} left out.`), s1.slice(0, 600));
+  assert.ok(s1.includes("The official model paper's questions, in exam layout."));
   assert.doesNotMatch(s1, /most repeated|Asked /);
   const s2 = textOf(section('backup', 'confidence'));
-  const sources = [...new Set([...c.backup.A, ...c.backup.B.flatMap((b: any) => b.options.flat())].map((q: any) => q.source))];
-  assert.ok(sources.length >= 2);
-  assert.ok(s2.includes(`practice questions, not past papers. Sources: ${sources.join('; ')}.`), s2.slice(0, 700));
+  assert.ok(s2.includes('More practice questions, not past papers.'));
   assert.doesNotMatch(s2, /most repeated|often-asked/);
 });
 
@@ -75,18 +70,15 @@ test('search index and palette mark the course as a first exam', () => {
   assert.ok(js.includes('First exam'));
 });
 
-test('every Set 2 question shows its source', () => {
-  const qs = [...c.backup.A, ...c.backup.B.flatMap((b: any) => b.options.flat())];
-  assert.equal(qs.length, 16);
-  const s2 = section('backup', 'confidence');
-  assert.equal((s2.match(/class="src[^"]*"/g) ?? []).length, 16);
-  const text = textOf(s2);
-  for (const q of qs) assert.ok(text.includes(`Source: ${q.source}`), q.source);
+test('questions carry no source labels on the page', () => {
+  assert.equal(c.backup.A.length + c.backup.B.flatMap((b: any) => b.options.flat()).length, 16);
+  assert.ok(!t.includes('Source:'));
+  assert.equal((section('backup', 'confidence').match(/class="src[^"]*"/g) ?? []).length, 0);
 });
 
 test('confidence section has no backtest table and says nothing can be tested', () => {
   const conf = textOf(html.slice(html.indexOf('id="confidence"')));
-  assert.ok(conf.includes('nothing to test the ranking against'));
+  assert.ok(conf.includes('no past paper to test the ranking against'));
   assert.ok(!html.includes('<table'));
 });
 
@@ -106,14 +98,12 @@ test('home and semester lists show the "First exam" chip', () => {
   assert.match(home, /chip-s first/);
 });
 
-test('print pages say the first-exam labels and show sources', () => {
+test('print pages use short first-exam labels and no sources', () => {
   assert.ok(pageExists('print/PBCST504/set1') && pageExists('print/PBCST504/set2'));
   const p1 = textOf(readPage('print/PBCST504/set1'));
-  assert.ok(p1.includes("Set 1: the official model paper's questions regrouped into the exam layout. Not an official KTU paper."));
+  assert.ok(p1.includes('KTUPredict practice paper, Set 1: official model paper questions. Not an official KTU paper.'));
   assert.doesNotMatch(p1, /most repeated/);
   const p2 = textOf(readPage('print/PBCST504/set2'));
-  const sources = [...new Set([...c.backup.A, ...c.backup.B.flatMap((b: any) => b.options.flat())].map((q: any) => q.source))];
-  assert.ok(p2.includes(`Set 2: practice questions, not past papers. Sources: ${sources.join('; ')}. Not an official KTU paper.`));
-  assert.doesNotMatch(p2, /most repeated/);
-  for (const q of [...c.backup.A, ...c.backup.B.flatMap((b: any) => b.options.flat())]) assert.ok(p2.includes(`Source: ${q.source}`), q.source);
+  assert.ok(p2.includes('KTUPredict practice paper, Set 2. Not an official KTU paper.'));
+  assert.doesNotMatch(p2, /most repeated|Source:/);
 });
