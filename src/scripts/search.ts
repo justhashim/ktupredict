@@ -5,6 +5,8 @@ export interface IndexEntry {
   branches: string[];
   semester: string | null;
   live: boolean;
+  /** present (true) only for archive courses: a past result, still worth opening */
+  archive?: boolean;
 }
 
 const MAX = 20;
@@ -21,4 +23,16 @@ export function filterIndex(index: IndexEntry[], query: string): IndexEntry[] {
   const live = hits.filter((e) => e.live);
   const rest = hits.filter((e) => !e.live);
   return [...live, ...rest].slice(0, MAX);
+}
+
+export const isReady = (e: IndexEntry): boolean => e.live || e.archive === true;
+
+export interface Groups { ready: IndexEntry[]; rest: IndexEntry[] }
+
+/** Split hits into "Ready now" (live and archive) and "All courses" (the rest). An empty query lists every ready course and the first few others. */
+export function groupHits(index: IndexEntry[], query: string, restLimit = 8): Groups {
+  const hits = query.trim() ? filterIndex(index, query) : index;
+  const ready = hits.filter(isReady);
+  const rest = hits.filter((e) => !isReady(e));
+  return { ready, rest: query.trim() ? rest : rest.slice(0, restLimit) };
 }
