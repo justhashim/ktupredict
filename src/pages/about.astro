@@ -26,6 +26,10 @@ import { NOT_AFFILIATED } from '../site.config.ts';
       <h2>Credit and affiliation</h2>
       <p>{NOT_AFFILIATED}. Notes and past papers are hosted by <a href="https://ktunotes.in">ktunotes</a>; we only link to them. Thanks to them for making these available.</p>
     </section>
+    {process.env.VERCEL === '1' && <section>
+      <h2>Vercel Web Analytics</h2>
+      <p>We use <a href="https://vercel.com/docs/analytics/privacy-policy">Vercel Web Analytics</a> for aggregate traffic and page views. We remove query strings and fragments from reported page URLs and skip page-view events when your browser signals Global Privacy Control or Do Not Track.</p>
+    </section>}
     {import.meta.env.PUBLIC_AUDIENCE_METRICS === '1' && <section>
       <h2>How we measure site usage</h2>
       <p>We count page views, coarse screen sizes and traffic sources, scroll milestones, selected study-link clicks, and timing. These are stored as daily totals for 31 days. We don’t use analytics cookies, visitor IDs, search terms, or session recordings. The analytics script skips browsers reporting Global Privacy Control or Do Not Track.</p>
