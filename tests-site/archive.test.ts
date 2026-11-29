@@ -16,7 +16,7 @@ test('archive page leads with the score in the big headline', () => {
   assert.match(html, /<h2[^>]*>Exam over: how the forecast did \(Nov 2026\)<\/h2>/);
   assert.ok(text.includes(`We said: study the top ${a.n} topics, about ${a.said.score}/60. The real paper gave ${a.score}/60 for those ${a.n} topics (random picks: ${a.random}/60).`), text.slice(0, 600));
   assert.match(html, /<strong class="key"[^>]*>\d+\/60<\/strong>/);
-  assert.ok(text.includes('This forecast was rebuilt without the real paper by the automatic pipeline, then scored against it. It is a past result, not a promise.'));
+  assert.ok(text.includes('It is a past result, not a promise.'));
   assert.ok(!text.includes('Passed quality check'));
   assert.ok(!/Study the top \d+ topics/.test(text));
   assert.match(html, /<p class="badge"[^>]*>Exam over<\/p>/);
@@ -34,6 +34,10 @@ test('archive that would fail the live rules says so, and shows no tier pills', 
   const live = readPage('PCCST502');
   assert.ok(/class="tier must"/.test(live));
   assert.ok(!live.includes('would not have passed our live quality check'));
+});
+
+test('archive says when the snapshot was made and which papers it used', () => {
+  assert.ok(text.includes('Rebuilt on 29 Nov 2026 from papers up to Apr 2026, without the Nov 2026 paper, by the automatic pipeline. Scored against the real paper.'), text.slice(0, 700));
 });
 
 test('score curve table lists forecast and random at each share', () => {

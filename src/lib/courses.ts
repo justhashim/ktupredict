@@ -20,6 +20,8 @@ export interface Archive {
   exam: string; n: number; of: number; share: string; total: number; score: number; random: number; came: number;
   /** the blind headline the snapshot made before the exam */
   said: { n: number; score: number };
+  /** newest real paper the snapshot used, and the real exam's date (ISO) when known */
+  latest_paper?: string | null; exam_date?: string;
   /** live-gate rules 1, 4, 5 this snapshot fails: recorded, not blocking */
   would_fail?: string[];
   curve: { share: string; n: number; forecast: number; random: number }[];
@@ -74,6 +76,20 @@ export function getArchiveCourses(): Course[] {
 export function getCatalogue(): CatalogueEntry[] {
   const file = path.resolve(catalogueFile());
   return fs.existsSync(file) ? (JSON.parse(fs.readFileSync(file, 'utf8')) as CatalogueEntry[]) : [];
+}
+
+/** "2026-11-29" -> "29 Nov 2026"; anything else is returned unchanged. */
+export function longDate(iso: string): string {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
+  if (!m) return iso;
+  const mon = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][Number(m[2]) - 1];
+  return mon ? `${Number(m[3])} ${mon} ${m[1]}` : iso;
+}
+
+/** True only when an archive's snapshot is known to be older than the exam it was scored against. */
+export function builtBeforeExam(c: Pick<Course, 'generated' | 'archive'>): boolean {
+  const d = c.archive?.exam_date;
+  return !!c.generated && !!d && c.generated < d;
 }
 
 export function getCourse(code: string): Course | undefined {

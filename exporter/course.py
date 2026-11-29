@@ -4,7 +4,7 @@ from __future__ import annotations
 import math
 import re
 
-from .archive import archive_block, real_paper, real_text_problems
+from .archive import SESSION_CODE, archive_block, real_paper, real_text_problems
 from .garble import build_vocab, question_clean, strip_notes
 from .gate import GateResult, garble_reasons, gate, papers_reasons
 from .headline import Headline, headline, modules_of
@@ -51,9 +51,6 @@ def _with_ranks(ps: PaperSet | None, ranks: dict[str, int]) -> dict | None:
         "A": [conv(q) for q in ps["A"]],
         "B": [{"module": b["module"], "options": [[conv(q) for q in opt] for opt in b["options"]]} for b in ps["B"]],
     }
-
-
-SESSION_CODE = re.compile(r"\s+[A-Z]{2,}\d{2,}[A-Z]*$")
 
 
 def _past_questions(ci: CourseInput, vocab, key: str) -> list[dict]:
@@ -121,6 +118,8 @@ def build_course(ci: CourseInput, catalogue_entry: dict | None,
     if archive is not None:
         total = ci.subject["pattern"]["part_a"] * ci.subject["pattern"]["part_a_marks"] + modules_of(ci) * ci.subject["pattern"]["part_b_marks"]
         arch, marks, _ = archive_block(ci, archive["actual"], archive["exam"], total)
+        if archive.get("date"):
+            arch["exam_date"] = archive["date"]
         names = {t["key"]: t["name"] for t in res["topics"]}
         arch["real_paper"] = real_paper(archive["actual"], ranks, names)
         arch["would_fail"] = list(result.would_fail)

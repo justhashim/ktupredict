@@ -1,5 +1,5 @@
 ---
-import { getCourses } from '../../../lib/courses.ts';
+import { builtBeforeExam, getCourses } from '../../../lib/courses.ts';
 import type { Course, PaperQuestion } from '../../../lib/courses.ts';
 
 export function getStaticPaths() {
@@ -15,9 +15,10 @@ const paper = (set === 'set1' ? course.predicted : course.backup)!;
 const label = set === 'set1'
   ? 'KTUPredict practice paper, Set 1: built from the most repeated past questions. Not an official KTU paper.'
   : 'KTUPredict practice paper, Set 2: built from the next most repeated past questions. Not an official KTU paper.';
-const asPredicted = course.status === 'archive'
+const asPredicted = course.status !== 'archive' ? ''
+  : builtBeforeExam(course)
   ? ` As predicted before the ${course.archive?.exam ?? ''} exam; that exam is over.`
-  : '';
+  : ` As rebuilt without the real ${course.archive?.exam ?? ''} paper; that exam is over.`;
 const aTotal = course.pattern.part_a * course.pattern.part_a_marks;
 ---
 <!doctype html>
