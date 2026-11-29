@@ -1,0 +1,47 @@
+---
+import type { Topic } from '../lib/courses.ts';
+import { isAllowedUrl, pagesText, TIER_LABEL, weightOf } from '../lib/links.ts';
+interface Props { t: Topic; archive?: boolean; after?: boolean; anchor?: boolean; index?: number | null; showPast?: boolean }
+const { t, archive = false, after = false, anchor = true, index = null, showPast = true } = Astro.props;
+const past = showPast ? (t.past ?? []) : [];
+const marks = (n: number) => `${n} mark${n === 1 ? '' : 's'}`;
+---
+<li class:list={['topic', { after }]} id={anchor ? `t${t.rank}` : undefined} data-module={t.module} data-rank={t.rank} value={t.rank}>
+  <span class="rank">{t.rank}</span>
+  <div class="body">
+    <p class="tname"><span class="tn" style={`--weight:${weightOf(t.asked, t.papers)}${index != null ? `;--i:${index}` : ''}`} data-swipe={index != null ? '' : undefined}>{t.name}</span></p>
+    <p class="meta">
+      {archive && (t.came
+        ? <span class="chip came">Came: {t.marks} marks</span>
+        : <span class="chip no">Didn't come</span>)}
+      <span class="mod">Module {t.module}</span>
+      <span class={`tier ${t.tier}`}>{TIER_LABEL[t.tier]}</span>
+      <span class="asked">asked in {t.asked} of {t.papers} papers</span>
+      {t.notes.length === 0 ? (
+        <span class="nonotes">Not in the notes</span>
+      ) : (
+        t.notes.map((n) => {
+          const label = `${n.module === t.module ? 'Notes' : `Module ${n.module} notes`} ${pagesText(n.pages)}`;
+          return (
+            <span class="notes">
+              {isAllowedUrl(n.url)
+                ? <a href={n.url} rel="noopener noreferrer" target="_blank">{label}</a>
+                : <>{label}</>}
+              {!isAllowedUrl(n.url) && n.file && <span class="file"> ({n.file})</span>}
+            </span>
+          );
+        })
+      )}
+    </p>
+    {past.length > 0 && (
+      <details class="past">
+        <summary><span>{past.length} past question{past.length === 1 ? '' : 's'}</span></summary>
+        <ol>
+          {past.map((q) => (
+            <li><span class="ph">{q.session}, {marks(q.marks)}</span><span class="pt">{q.text}</span></li>
+          ))}
+        </ol>
+      </details>
+    )}
+  </div>
+</li>

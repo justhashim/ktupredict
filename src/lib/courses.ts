@@ -7,6 +7,8 @@ export interface Topic {
   asked: number; papers: number; notes: NotesRef[];
   /** archive courses only: did this topic come in the real paper, and for how many marks */
   came?: boolean; marks?: number;
+  /** every past question tagged to this topic, newest first */
+  past?: { session: string; marks: number; text: string }[];
 }
 export interface PaperQuestion {
   n: string; text: string; marks: number; topic_rank: number | null; seen: string[];

@@ -42,7 +42,44 @@
    "tier": "must",
    "asked": 6,
    "papers": 8,
-   "notes": []
+   "notes": [],
+   "past": [
+    {
+     "session": "May 2026",
+     "marks": 10,
+     "text": "With the help of a board level schematic explain the different elements of Arduino UNO board."
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 14,
+     "text": "Explain the components of Arduino Uno board with the help of block level schematic diagram."
+    },
+    {
+     "session": "May 2024",
+     "marks": 3,
+     "text": "Justify the recommendation for Arduino Uno board over other boards for beginners."
+    },
+    {
+     "session": "May 2024",
+     "marks": 7,
+     "text": "Explain the different pins of Arduino Uno Board."
+    },
+    {
+     "session": "Jan 2024",
+     "marks": 14,
+     "text": "Draw the board level schematic representation of Arduino Uno and explain each component."
+    },
+    {
+     "session": "Jun 2023",
+     "marks": 8,
+     "text": "Explain different pins/parts of Arduino Board."
+    },
+    {
+     "session": "Jun 2022",
+     "marks": 14,
+     "text": "Briefly explain the architecture of Arduino board with neat block diagram."
+    }
+   ]
   },
   {
    "rank": 2,
@@ -51,7 +88,29 @@
    "tier": "must",
    "asked": 4,
    "papers": 8,
-   "notes": []
+   "notes": [],
+   "past": [
+    {
+     "session": "Jan 2026",
+     "marks": 10,
+     "text": "Write a program to display numbers 0 to 9 using a 7-segment display interfaced with Arduino UNO."
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 14,
+     "text": "Write an embedded C program to monitor the temperature of a system using LM35 and seven segment display with the aid of Arduino Uno board."
+    },
+    {
+     "session": "May 2024",
+     "marks": 14,
+     "text": "Write a program to monitor the room temperature by interfacing LM35 and seven segment display with Arduino Uno board."
+    },
+    {
+     "session": "Jan 2024",
+     "marks": 14,
+     "text": "Explain in detail the interfacing of temperature sensor LM35 with relevant program and circuit connection."
+    }
+   ]
   },
   {
    "rank": 3,
@@ -60,7 +119,34 @@
    "tier": "must",
    "asked": 5,
    "papers": 8,
-   "notes": []
+   "notes": [],
+   "past": [
+    {
+     "session": "Nov 2026",
+     "marks": 4,
+     "text": "Write an 8051 ALP/Embedded C program to copy a block of 12 bytes of data from internal RAM locations starting at 30H to locations starting at 50H."
+    },
+    {
+     "session": "Jan 2026",
+     "marks": 8,
+     "text": "Write an assembly language program to add 10 numbers stored from 4601H to 460AH, store the result at location 460BH."
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 6,
+     "text": "Write an ALP to add two 8 bit numbers which are stored in the memory locations 4550H and 4551H whose result should be stored in the locations 4552H and 4553H respectively."
+    },
+    {
+     "session": "May 2024",
+     "marks": 4,
+     "text": "Write an ALP program to transfer a block of data from internal memory location to external memory location."
+    },
+    {
+     "session": "Jan 2024",
+     "marks": 8,
+     "text": "Write an assembly language program to add the first 20 natural numbers and store the sum in a RAM location."
+    }
+   ]
   },
   {
    "rank": 4,
@@ -69,7 +155,19 @@
    "tier": "must",
    "asked": 1,
    "papers": 8,
-   "notes": []
+   "notes": [],
+   "past": [
+    {
+     "session": "Nov 2026",
+     "marks": 5,
+     "text": "Write an ARM assembly language program to find the greatest common divisor (GCD) of two non-zero unsigned 32-bit numbers in R1 and R2 by repeated subtraction, and place the result in R0."
+    },
+    {
+     "session": "Nov 2026",
+     "marks": 5,
+     "text": "Write an ARM assembly language program to count the number of 1s in the 32-bit number stored in R1 and place the count in R0."
+    }
+   ]
   },
   {
    "rank": 5,
@@ -78,7 +176,34 @@
    "tier": "must",
    "asked": 5,
    "papers": 8,
-   "notes": []
+   "notes": [],
+   "past": [
+    {
+     "session": "May 2026",
+     "marks": 6,
+     "text": "Describe the hardware-software co-design steps in the Embedded System development process."
+    },
+    {
+     "session": "Jan 2026",
+     "marks": 10,
+     "text": "Identify the different steps involved in the Embedded System Design Process."
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 10,
+     "text": "Explain in detail the embedded system design process."
+    },
+    {
+     "session": "May 2024",
+     "marks": 14,
+     "text": "Explain in detail the steps involved in embedded system design process with neat diagram."
+    },
+    {
+     "session": "Jun 2022",
+     "marks": 8,
+     "text": "Explain in detail the design process in embedded system."
+    }
+   ]
   },
   {
    "rank": 6,
@@ -87,7 +212,54 @@
    "tier": "must",
    "asked": 7,
    "papers": 8,
-   "notes": []
+   "notes": [],
+   "past": [
+    {
+     "session": "Nov 2026",
+     "marks": 4,
+     "text": "Explain the Interrupt Priority (IP) register of the 8051 and how the 8051 responds when two or more interrupts are requested at the same time, including the default priority order."
+    },
+    {
+     "session": "May 2026",
+     "marks": 4,
+     "text": "Summarize the interrupt sources of 8051 microcontroller."
+    },
+    {
+     "session": "Jan 2026",
+     "marks": 3,
+     "text": "Define an interrupt of 8051."
+    },
+    {
+     "session": "Jan 2026",
+     "marks": 10,
+     "text": "With the help of a diagram explain in detail the interrupt structure of 8051 microcontroller."
+    },
+    {
+     "session": "Jan 2026",
+     "marks": 4,
+     "text": "Describe the steps to be done by the microcontroller to handle the occurrence of an interrupt."
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 3,
+     "text": "Discuss about Interrupt Enable (IE) and Interrupt Priority (IP) register in 8051 microcontroller."
+    },
+    {
+     "session": "May 2024",
+     "marks": 7,
+     "text": "Explain the various interrupts in 8051 microcontrollers with their priority."
+    },
+    {
+     "session": "Jun 2023",
+     "marks": 8,
+     "text": "What are the steps followed by the Microcontroller upon activation of an interrupt? How can an interrupt be enabled or disabled?"
+    },
+    {
+     "session": "Jun 2022",
+     "marks": 3,
+     "text": "Name the interrupts of 8051 microcontroller."
+    }
+   ]
   },
   {
    "rank": 7,
@@ -96,7 +268,24 @@
    "tier": "must",
    "asked": 3,
    "papers": 8,
-   "notes": []
+   "notes": [],
+   "past": [
+    {
+     "session": "May 2026",
+     "marks": 5,
+     "text": "Write an ALP to turn on and turn off an LED by interfacing with 8051 microcontroller"
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 6,
+     "text": "Write an ALP to turn on and turn off an LED with 8051 microcontroller."
+    },
+    {
+     "session": "Jan 2024",
+     "marks": 14,
+     "text": "Explain the interfacing of an LED with 8051 microcontroller using a connection diagram. Write an embedded C program to blink an LED with 8051 microcontroller."
+    }
+   ]
   },
   {
    "rank": 8,
@@ -105,7 +294,14 @@
    "tier": "must",
    "asked": 1,
    "papers": 8,
-   "notes": []
+   "notes": [],
+   "past": [
+    {
+     "session": "Nov 2026",
+     "marks": 4,
+     "text": "Explain any four differences between RISC and CISC architectures, and state why the ARM processor is classified as a RISC processor."
+    }
+   ]
   },
   {
    "rank": 9,
@@ -114,7 +310,39 @@
    "tier": "must",
    "asked": 6,
    "papers": 8,
-   "notes": []
+   "notes": [],
+   "past": [
+    {
+     "session": "May 2026",
+     "marks": 8,
+     "text": "Discuss the features of the communication protocols RS 232 and SPI."
+    },
+    {
+     "session": "Jan 2026",
+     "marks": 5,
+     "text": "Identify the features of communication protocols a) USB b) I2C."
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 4,
+     "text": "Explain the term SPI protocol."
+    },
+    {
+     "session": "May 2024",
+     "marks": 7,
+     "text": "Explain SPI communication protocol."
+    },
+    {
+     "session": "Jan 2024",
+     "marks": 3,
+     "text": "Compare I2C and SPI protocols."
+    },
+    {
+     "session": "Jun 2022",
+     "marks": 14,
+     "text": "Briefly explain the SPI and USB protocol with example."
+    }
+   ]
   },
   {
    "rank": 10,
@@ -123,7 +351,34 @@
    "tier": "must",
    "asked": 4,
    "papers": 8,
-   "notes": []
+   "notes": [],
+   "past": [
+    {
+     "session": "Jan 2026",
+     "marks": 3,
+     "text": "Describe the function of a Task scheduler in an Operating System."
+    },
+    {
+     "session": "Jan 2024",
+     "marks": 10,
+     "text": "Describe the functions performed by an operating system."
+    },
+    {
+     "session": "Jun 2023",
+     "marks": 7,
+     "text": "Explain the characteristics of a Real Time embedded operating system."
+    },
+    {
+     "session": "Jun 2023",
+     "marks": 7,
+     "text": "What are the services provided by the Real Time Operating System (RTOS)? Explain the difference between RTOS and general operating system."
+    },
+    {
+     "session": "Jun 2022",
+     "marks": 14,
+     "text": "What is an Embedded operating system? Briefly explain the types of embedded operating system."
+    }
+   ]
   },
   {
    "rank": 11,
@@ -132,7 +387,29 @@
    "tier": "must",
    "asked": 4,
    "papers": 8,
-   "notes": []
+   "notes": [],
+   "past": [
+    {
+     "session": "Apr 2025",
+     "marks": 3,
+     "text": "Compare an immediate addressing mode with an indexed addressing mode in 8051 with suitable examples."
+    },
+    {
+     "session": "Jan 2024",
+     "marks": 4,
+     "text": "Describe the different types of addressing modes in 8051."
+    },
+    {
+     "session": "Jun 2023",
+     "marks": 7,
+     "text": "CPU can access data in various ways which are called addressing modes. Explain the various addressing modes used by the 8051 microcontroller."
+    },
+    {
+     "session": "Jun 2022",
+     "marks": 10,
+     "text": "Explain briefly the five addressing modes of 8051 with example for each."
+    }
+   ]
   },
   {
    "rank": 12,
@@ -141,7 +418,14 @@
    "tier": "must",
    "asked": 1,
    "papers": 8,
-   "notes": []
+   "notes": [],
+   "past": [
+    {
+     "session": "Nov 2026",
+     "marks": 4,
+     "text": "Explain the operating modes of the ARM processor, classifying them as privileged and unprivileged modes."
+    }
+   ]
   },
   {
    "rank": 13,
@@ -150,7 +434,34 @@
    "tier": "must",
    "asked": 5,
    "papers": 8,
-   "notes": []
+   "notes": [],
+   "past": [
+    {
+     "session": "May 2026",
+     "marks": 10,
+     "text": "Write a program (embedded C) to display numbers \"0 to 9\" continuously on a 7-segment display interfaced with Port 2 of 8051."
+    },
+    {
+     "session": "Jan 2026",
+     "marks": 10,
+     "text": "Write an embedded C program to display 'MCES END SEM EXAM'25' on an LCD interfaced with ports P2 and P1 of 8051."
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 8,
+     "text": "Explain the interfacing of a seven segment display with 8051 microcontroller."
+    },
+    {
+     "session": "May 2024",
+     "marks": 7,
+     "text": "Explain about the interfacing of LCD peripheral with 8051 Microcontroller. Write an ALP to display the message 'HELLO' in LCD Display."
+    },
+    {
+     "session": "Jun 2022",
+     "marks": 5,
+     "text": "Interface an LCD display to 8051 and write an ALP to display the message 'VERY GOOD'."
+    }
+   ]
   },
   {
    "rank": 14,
@@ -159,7 +470,34 @@
    "tier": "must",
    "asked": 5,
    "papers": 8,
-   "notes": []
+   "notes": [],
+   "past": [
+    {
+     "session": "Nov 2026",
+     "marks": 5,
+     "text": "Explain the memory organization in 8051 microcontroller."
+    },
+    {
+     "session": "Jan 2026",
+     "marks": 10,
+     "text": "Describe the memory organization of 8051 with a list of any 5 SFR and its role."
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 8,
+     "text": "Explain in detail the internal memory organization of 8051 microcontroller."
+    },
+    {
+     "session": "May 2024",
+     "marks": 10,
+     "text": "Explain in detail about the memory organization of 8051 Microcontroller."
+    },
+    {
+     "session": "Jan 2024",
+     "marks": 6,
+     "text": "Explain the memory organization in 8051 microcontrollers."
+    }
+   ]
   },
   {
    "rank": 15,
@@ -168,7 +506,19 @@
    "tier": "must",
    "asked": 2,
    "papers": 8,
-   "notes": []
+   "notes": [],
+   "past": [
+    {
+     "session": "Jan 2026",
+     "marks": 6,
+     "text": "Identify the addressing modes used in the following instructions of 8051: a) MOVX @DPTR, A b) PUSH 0E0H c) ADD A, R5 d) MOV @R1, A e) MOVC A, @A+DPTR f) MOV A, #10001001B."
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 4,
+     "text": "Consider the instruction MOV DPTR, A. Is this a valid one? Comment with reason."
+    }
+   ]
   },
   {
    "rank": 16,
@@ -177,7 +527,14 @@
    "tier": "must",
    "asked": 1,
    "papers": 8,
-   "notes": []
+   "notes": [],
+   "past": [
+    {
+     "session": "Nov 2026",
+     "marks": 3,
+     "text": "List any four registers in the ARM programmer's model and explain the role of each."
+    }
+   ]
   },
   {
    "rank": 17,
@@ -186,7 +543,34 @@
    "tier": "must",
    "asked": 4,
    "papers": 8,
-   "notes": []
+   "notes": [],
+   "past": [
+    {
+     "session": "May 2026",
+     "marks": 9,
+     "text": "Summarize the embedded system development Water-fall lifecycle model."
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 4,
+     "text": "Discuss the waterfall model of embedded product development lifecycle."
+    },
+    {
+     "session": "May 2024",
+     "marks": 14,
+     "text": "Explain in detail any two embedded product life cycle models with necessary diagrams."
+    },
+    {
+     "session": "Jun 2023",
+     "marks": 3,
+     "text": "Developing an embedded system mainly goes through various phases of the development life cycle. List down the various stages of the Embedded Product Development life cycle."
+    },
+    {
+     "session": "Jun 2023",
+     "marks": 7,
+     "text": "Draw the waterfall model of the embedded product development process and explain it."
+    }
+   ]
   },
   {
    "rank": 18,
@@ -195,7 +579,29 @@
    "tier": "must",
    "asked": 4,
    "papers": 8,
-   "notes": []
+   "notes": [],
+   "past": [
+    {
+     "session": "Nov 2026",
+     "marks": 5,
+     "text": "Explain the interfacing of a stepper motor with the 8051 microcontroller."
+    },
+    {
+     "session": "May 2026",
+     "marks": 7,
+     "text": "Write a program to rotate stepper motor in the clockwise direction in a loop."
+    },
+    {
+     "session": "May 2024",
+     "marks": 7,
+     "text": "Write an Arduino sketch to control speed and direction of spin of a dc motor."
+    },
+    {
+     "session": "Jun 2022",
+     "marks": 14,
+     "text": "Briefly explain how the stepper motor is controlled with the aid of Arduino."
+    }
+   ]
   },
   {
    "rank": 19,
@@ -204,7 +610,19 @@
    "tier": "must",
    "asked": 2,
    "papers": 8,
-   "notes": []
+   "notes": [],
+   "past": [
+    {
+     "session": "May 2026",
+     "marks": 3,
+     "text": "Illustrate how an LED can be connected to pin P2.3 of 8051."
+    },
+    {
+     "session": "Jun 2023",
+     "marks": 6,
+     "text": "LEDs are connected to ports P1 and P2. Write an 8051 C programming code that shows the count from 0 to FFH (0000 0000 to 1111 1111 in binary) on the LEDs."
+    }
+   ]
   },
   {
    "rank": 20,
@@ -213,7 +631,14 @@
    "tier": "must",
    "asked": 1,
    "papers": 8,
-   "notes": []
+   "notes": [],
+   "past": [
+    {
+     "session": "Nov 2026",
+     "marks": 3,
+     "text": "What is meant by conditional execution in ARM? Explain the significance of condition flags with one suitable example."
+    }
+   ]
   },
   {
    "rank": 21,
@@ -222,7 +647,34 @@
    "tier": "must",
    "asked": 5,
    "papers": 8,
-   "notes": []
+   "notes": [],
+   "past": [
+    {
+     "session": "Nov 2026",
+     "marks": 4,
+     "text": "Explain the on-chip peripherals of the 8051 microcontroller other than memory, stating one typical use of each."
+    },
+    {
+     "session": "May 2026",
+     "marks": 3,
+     "text": "Define the term 'computer architecture' and summarize the type of computer architecture and instruction type of 8051 microcontroller."
+    },
+    {
+     "session": "May 2024",
+     "marks": 10,
+     "text": "Explain the architecture of 8051 Microcontroller with neat block diagram."
+    },
+    {
+     "session": "Jan 2024",
+     "marks": 10,
+     "text": "Explain the architecture of 8051 microcontroller with neat diagram."
+    },
+    {
+     "session": "Jun 2023",
+     "marks": 7,
+     "text": "Draw and compare Von-Neumann and Harvard architecture."
+    }
+   ]
   },
   {
    "rank": 22,
@@ -231,7 +683,24 @@
    "tier": "must",
    "asked": 3,
    "papers": 8,
-   "notes": []
+   "notes": [],
+   "past": [
+    {
+     "session": "Jan 2026",
+     "marks": 10,
+     "text": "With the help of a diagram explain in detail the interrupt structure of 8051 microcontroller."
+    },
+    {
+     "session": "Jan 2024",
+     "marks": 14,
+     "text": "Explain LCD interfacing with 8051 microcontroller. Write an embedded C program to send letters B, C and E to the LCD using delays."
+    },
+    {
+     "session": "Jun 2023",
+     "marks": 8,
+     "text": "With the help of a suitable example explain how LCD interfacing is done in 8051 microcontroller."
+    }
+   ]
   },
   {
    "rank": 23,
@@ -240,7 +709,14 @@
    "tier": "must",
    "asked": 1,
    "papers": 8,
-   "notes": []
+   "notes": [],
+   "past": [
+    {
+     "session": "May 2026",
+     "marks": 8,
+     "text": "Write an assembly language program to perform the following arithmetic operations a) addition b) subtraction"
+    }
+   ]
   },
   {
    "rank": 24,
@@ -249,7 +725,29 @@
    "tier": "must",
    "asked": 4,
    "papers": 8,
-   "notes": []
+   "notes": [],
+   "past": [
+    {
+     "session": "May 2026",
+     "marks": 8,
+     "text": "Explain in detail the software development tools used in Embedded System design process."
+    },
+    {
+     "session": "May 2024",
+     "marks": 3,
+     "text": "Explain the need of Tool chains in embedded system."
+    },
+    {
+     "session": "Jan 2024",
+     "marks": 14,
+     "text": "Explain Tool chain in embedded system architecture."
+    },
+    {
+     "session": "Jun 2023",
+     "marks": 7,
+     "text": "List the software development tools in an embedded system and state the function of Compiler and Debugger."
+    }
+   ]
   },
   {
    "rank": 25,
@@ -258,7 +756,29 @@
    "tier": "must",
    "asked": 4,
    "papers": 8,
-   "notes": []
+   "notes": [],
+   "past": [
+    {
+     "session": "May 2026",
+     "marks": 9,
+     "text": "Describe in detail 4 different operating modes of Timer and counter operation of 16-bit Timer0/1 in 8051."
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 8,
+     "text": "What is a TMOD register? Explain the different modes of timer used in 8051."
+    },
+    {
+     "session": "Jun 2023",
+     "marks": 3,
+     "text": "8051 uses certain timers/counters. What are those timers and which register is used to set the various timer operation modes?"
+    },
+    {
+     "session": "Jun 2022",
+     "marks": 10,
+     "text": "What is the difference between timer and counter operation of 8051? How to start/stop the timer/counter of 8051 when i) GATE control is not used ii) GATE control is used."
+    }
+   ]
   },
   {
    "rank": 26,
@@ -267,7 +787,14 @@
    "tier": "must",
    "asked": 1,
    "papers": 8,
-   "notes": []
+   "notes": [],
+   "past": [
+    {
+     "session": "Jun 2023",
+     "marks": 7,
+     "text": "Write down the step by step process of writing an Assembly Language Program (ALP) with the help of a suitable example."
+    }
+   ]
   },
   {
    "rank": 27,
@@ -276,7 +803,39 @@
    "tier": "must",
    "asked": 4,
    "papers": 8,
-   "notes": []
+   "notes": [],
+   "past": [
+    {
+     "session": "Nov 2026",
+     "marks": 3,
+     "text": "Distinguish between hard and soft real-time systems with one application of each."
+    },
+    {
+     "session": "Jan 2026",
+     "marks": 3,
+     "text": "Differentiate between hard-Realtime and soft-Realtime task."
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 10,
+     "text": "Describe a task with the help of a state transition diagram. List the various types of tasks."
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 4,
+     "text": "Compare a preemptible task and a non-preemptible task."
+    },
+    {
+     "session": "Jun 2023",
+     "marks": 3,
+     "text": "Define task and task state."
+    },
+    {
+     "session": "Jun 2023",
+     "marks": 7,
+     "text": "Write a short note on Context Switch and Task Synchronization."
+    }
+   ]
   },
   {
    "rank": 28,
@@ -285,7 +844,24 @@
    "tier": "must",
    "asked": 3,
    "papers": 8,
-   "notes": []
+   "notes": [],
+   "past": [
+    {
+     "session": "May 2026",
+     "marks": 3,
+     "text": "Explain the role of SCON register in selecting different modes of serial communication in 8051."
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 6,
+     "text": "Describe the 8051 serial communication procedure and its registers in detail."
+    },
+    {
+     "session": "May 2024",
+     "marks": 7,
+     "text": "Explain about the serial communication registers in 8051 Microcontroller."
+    }
+   ]
   },
   {
    "rank": 29,
@@ -294,7 +870,19 @@
    "tier": "must",
    "asked": 2,
    "papers": 8,
-   "notes": []
+   "notes": [],
+   "past": [
+    {
+     "session": "Apr 2025",
+     "marks": 3,
+     "text": "What is embedded C programming? How is it different from assembly level programming?"
+    },
+    {
+     "session": "May 2024",
+     "marks": 3,
+     "text": "Differentiate ALP & embedded C programming."
+    }
+   ]
   },
   {
    "rank": 30,
@@ -303,7 +891,44 @@
    "tier": "must",
    "asked": 5,
    "papers": 8,
-   "notes": []
+   "notes": [],
+   "past": [
+    {
+     "session": "May 2026",
+     "marks": 3,
+     "text": "Define an Embedded System and describe the components also."
+    },
+    {
+     "session": "May 2026",
+     "marks": 3,
+     "text": "List 3 examples of embedded systems from consumer electronics."
+    },
+    {
+     "session": "Jan 2026",
+     "marks": 3,
+     "text": "List the advantages of Embedded Systems."
+    },
+    {
+     "session": "Jan 2026",
+     "marks": 5,
+     "text": "Illustrate the application of Embedded System in Automotive Electronics."
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 10,
+     "text": "Define an embedded system and list any four features of an embedded system. Explain the applications of embedded system in consumer electronics and robotics."
+    },
+    {
+     "session": "May 2024",
+     "marks": 3,
+     "text": "Define an Embedded system."
+    },
+    {
+     "session": "Jun 2022",
+     "marks": 3,
+     "text": "What is an embedded system? What are the components of embedded system?"
+    }
+   ]
   },
   {
    "rank": 31,
@@ -312,7 +937,24 @@
    "tier": "must",
    "asked": 3,
    "papers": 8,
-   "notes": []
+   "notes": [],
+   "past": [
+    {
+     "session": "May 2026",
+     "marks": 4,
+     "text": "Write a program to blink an LED continuously."
+    },
+    {
+     "session": "Jan 2026",
+     "marks": 8,
+     "text": "Write a program to blink an LED with a push button switch interfaced with Arduino UNO."
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 3,
+     "text": "Write a sketch to blink an LED using Arduino."
+    }
+   ]
   },
   {
    "rank": 32,
@@ -321,7 +963,14 @@
    "tier": "high",
    "asked": 1,
    "papers": 8,
-   "notes": []
+   "notes": [],
+   "past": [
+    {
+     "session": "May 2026",
+     "marks": 6,
+     "text": "a) MUL AB c) DIV AB d) MOVX A, @DPTR explain the functions of register Accumulator in the above given instructions."
+    }
+   ]
   },
   {
    "rank": 33,
@@ -330,7 +979,29 @@
    "tier": "high",
    "asked": 3,
    "papers": 8,
-   "notes": []
+   "notes": [],
+   "past": [
+    {
+     "session": "May 2026",
+     "marks": 3,
+     "text": "List 3 examples for RTOS."
+    },
+    {
+     "session": "May 2026",
+     "marks": 6,
+     "text": "Compare GPIO with RTOS."
+    },
+    {
+     "session": "Jan 2024",
+     "marks": 14,
+     "text": "Explain RTOS and compare RTOS with General purpose OS."
+    },
+    {
+     "session": "Jun 2022",
+     "marks": 3,
+     "text": "What is called RTOS?"
+    }
+   ]
   },
   {
    "rank": 34,
@@ -339,7 +1010,29 @@
    "tier": "high",
    "asked": 3,
    "papers": 8,
-   "notes": []
+   "notes": [],
+   "past": [
+    {
+     "session": "Nov 2026",
+     "marks": 3,
+     "text": "Show the instructions to (a) enable the Timer 1 interrupt and external hardware interrupt 0 (EX0), (b) then disable (mask) only the Timer 1 interrupt, and (c) disable all the interrupts with a single instruction. 8051 assembly instructions or Embedded C statements may be used."
+    },
+    {
+     "session": "Jan 2026",
+     "marks": 3,
+     "text": "Describe register format and functions of each bit of IE register."
+    },
+    {
+     "session": "Jan 2024",
+     "marks": 3,
+     "text": "Describe the function of TCON special function register."
+    },
+    {
+     "session": "Jan 2024",
+     "marks": 3,
+     "text": "Explain PCON special function register."
+    }
+   ]
   },
   {
    "rank": 35,
@@ -348,7 +1041,14 @@
    "tier": "high",
    "asked": 1,
    "papers": 8,
-   "notes": []
+   "notes": [],
+   "past": [
+    {
+     "session": "Jun 2023",
+     "marks": 6,
+     "text": "Assume that bit P2.3 is an input and represents the condition of an oven. If it goes high, it means that the oven is hot. Monitor the bit continuously. Whenever it goes high, send a high-to-low pulse to port P1.5 to turn on a buzzer."
+    }
+   ]
   },
   {
    "rank": 36,
@@ -357,7 +1057,24 @@
    "tier": "high",
    "asked": 3,
    "papers": 8,
-   "notes": []
+   "notes": [],
+   "past": [
+    {
+     "session": "Jan 2026",
+     "marks": 7,
+     "text": "Draw and explain state transition diagram/process life cycle of a process in an OS."
+    },
+    {
+     "session": "Jan 2026",
+     "marks": 9,
+     "text": "Describe the functions of an OS."
+    },
+    {
+     "session": "May 2024",
+     "marks": 7,
+     "text": "Compare General Purpose OS and Real Time OS."
+    }
+   ]
   },
   {
    "rank": 37,
@@ -366,7 +1083,19 @@
    "tier": "high",
    "asked": 2,
    "papers": 8,
-   "notes": []
+   "notes": [],
+   "past": [
+    {
+     "session": "Apr 2025",
+     "marks": 8,
+     "text": "What is a TMOD register? Explain the different modes of timer used in 8051."
+    },
+    {
+     "session": "May 2024",
+     "marks": 7,
+     "text": "Explain the structure of TMOD register."
+    }
+   ]
   },
   {
    "rank": 38,
@@ -375,7 +1104,14 @@
    "tier": "high",
    "asked": 1,
    "papers": 8,
-   "notes": []
+   "notes": [],
+   "past": [
+    {
+     "session": "Nov 2026",
+     "marks": 5,
+     "text": "Write an 8051 ALP/Embedded C program to toggle all the bits of P1 continuously, with a software delay of about 100 ms between toggles. Assume a crystal frequency of 11.0592 MHz."
+    }
+   ]
   },
   {
    "rank": 39,
@@ -384,7 +1120,29 @@
    "tier": "high",
    "asked": 4,
    "papers": 8,
-   "notes": []
+   "notes": [],
+   "past": [
+    {
+     "session": "Jan 2026",
+     "marks": 7,
+     "text": "Differentiate between microkernel and monolithic kernel."
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 10,
+     "text": "Define the term kernel. What are its functions? Discuss the two types of kernels with suitable examples."
+    },
+    {
+     "session": "May 2024",
+     "marks": 3,
+     "text": "List the advantage and disadvantages of Monolithic Kernel."
+    },
+    {
+     "session": "Jun 2022",
+     "marks": 3,
+     "text": "What do you meant by kernel function?"
+    }
+   ]
   },
   {
    "rank": 40,
@@ -393,7 +1151,14 @@
    "tier": "high",
    "asked": 1,
    "papers": 8,
-   "notes": []
+   "notes": [],
+   "past": [
+    {
+     "session": "Jun 2022",
+     "marks": 9,
+     "text": "Explain briefly the interrupts of 8051, indicate their vector addresses."
+    }
+   ]
   },
   {
    "rank": 41,
@@ -402,7 +1167,14 @@
    "tier": "high",
    "asked": 1,
    "papers": 8,
-   "notes": []
+   "notes": [],
+   "past": [
+    {
+     "session": "May 2026",
+     "marks": 5,
+     "text": "List out the type of instructions in 8051 microcontrollers."
+    }
+   ]
   },
   {
    "rank": 42,
@@ -411,7 +1183,39 @@
    "tier": "high",
    "asked": 4,
    "papers": 8,
-   "notes": []
+   "notes": [],
+   "past": [
+    {
+     "session": "Jan 2026",
+     "marks": 6,
+     "text": "Describe how we can program Arduino using the Arduino IDE."
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 3,
+     "text": "How can we configure Arduino Uno pins as input and output. Give examples."
+    },
+    {
+     "session": "Jun 2023",
+     "marks": 3,
+     "text": "Why should we use Arduino? In which language was the Arduino software written?"
+    },
+    {
+     "session": "Jun 2023",
+     "marks": 3,
+     "text": "What is an IDE? What are the features of Arduino IDE?"
+    },
+    {
+     "session": "Jun 2022",
+     "marks": 3,
+     "text": "What is Arduino?"
+    },
+    {
+     "session": "Jun 2022",
+     "marks": 3,
+     "text": "Why we should use Arduino?"
+    }
+   ]
   },
   {
    "rank": 43,
@@ -420,7 +1224,14 @@
    "tier": "high",
    "asked": 1,
    "papers": 8,
-   "notes": []
+   "notes": [],
+   "past": [
+    {
+     "session": "Jun 2023",
+     "marks": 8,
+     "text": "Write a program to play buzzer sound using Arduino Uno."
+    }
+   ]
   },
   {
    "rank": 44,
@@ -429,7 +1240,14 @@
    "tier": "high",
    "asked": 1,
    "papers": 8,
-   "notes": []
+   "notes": [],
+   "past": [
+    {
+     "session": "Nov 2026",
+     "marks": 4,
+     "text": "Differentiate between an assembler directive and an instruction. Explain any three assembler directives of the 8051 with an example for each."
+    }
+   ]
   },
   {
    "rank": 45,
@@ -438,7 +1256,24 @@
    "tier": "high",
    "asked": 2,
    "papers": 8,
-   "notes": []
+   "notes": [],
+   "past": [
+    {
+     "session": "Jan 2024",
+     "marks": 7,
+     "text": "Describe middleware and device drivers in embedded system software."
+    },
+    {
+     "session": "Jan 2024",
+     "marks": 7,
+     "text": "Explain about memory and device peripherals in embedded systems."
+    },
+    {
+     "session": "Jun 2023",
+     "marks": 7,
+     "text": "Describe the parallel port and serial port device drivers in embedded systems."
+    }
+   ]
   },
   {
    "rank": 46,
@@ -447,7 +1282,19 @@
    "tier": "high",
    "asked": 1,
    "papers": 8,
-   "notes": []
+   "notes": [],
+   "past": [
+    {
+     "session": "Nov 2026",
+     "marks": 3,
+     "text": "An 8051 running from an 11.0592 MHz crystal must communicate with a PC at 19200 baud. Show that this baud rate cannot be obtained with SMOD = 0 when Timer 1 is used in Mode 2, and find the value to be loaded into TH1 when SMOD = 1."
+    },
+    {
+     "session": "Nov 2026",
+     "marks": 4,
+     "text": "Write an 8051 ALP/Embedded C program to receive bytes of data serially at 4800 baud and display each received byte on P2. Use 8-bit data and 1 stop bit, and assume a crystal frequency of 11.0592 MHz."
+    }
+   ]
   },
   {
    "rank": 47,
@@ -456,7 +1303,14 @@
    "tier": "high",
    "asked": 1,
    "papers": 8,
-   "notes": []
+   "notes": [],
+   "past": [
+    {
+     "session": "May 2024",
+     "marks": 4,
+     "text": "Write an assembly language code to push R5, R6 and A onto the stack and then pop them back into R2, R3 and B, where register B=register A, R2=R6 and R3=R5."
+    }
+   ]
   },
   {
    "rank": 48,
@@ -465,7 +1319,29 @@
    "tier": "high",
    "asked": 3,
    "papers": 8,
-   "notes": []
+   "notes": [],
+   "past": [
+    {
+     "session": "May 2026",
+     "marks": 6,
+     "text": "Describe the functional layers of an OS in detail."
+    },
+    {
+     "session": "May 2024",
+     "marks": 3,
+     "text": "Explain the different functional layers of a computer system?"
+    },
+    {
+     "session": "May 2024",
+     "marks": 7,
+     "text": "Explain the functional block diagram of an OS."
+    },
+    {
+     "session": "Jan 2024",
+     "marks": 4,
+     "text": "Explain the functional layers of a computer system."
+    }
+   ]
   },
   {
    "rank": 49,
@@ -474,7 +1350,19 @@
    "tier": "high",
    "asked": 2,
    "papers": 8,
-   "notes": []
+   "notes": [],
+   "past": [
+    {
+     "session": "Nov 2026",
+     "marks": 3,
+     "text": "Timer 0 of an 8051 running from an 11.0592 MHz crystal is operated in Mode 1 with TH0 = B8H and TL0 = 00H. Find the time delay generated before TF0 is set. What is the maximum delay obtainable in this mode?"
+    },
+    {
+     "session": "Jan 2026",
+     "marks": 4,
+     "text": "Given the clock frequency = 11.0592MHz of 8051, calculate the hexadecimal value to be loaded into the Timer0 register to generate a delay of 1ms."
+    }
+   ]
   },
   {
    "rank": 50,
@@ -483,7 +1371,14 @@
    "tier": "high",
    "asked": 1,
    "papers": 8,
-   "notes": []
+   "notes": [],
+   "past": [
+    {
+     "session": "Nov 2026",
+     "marks": 3,
+     "text": "Show the status of the CY, AC and P flags after the following instructions are executed: MOV A, #5AH; ADD A, #6BH"
+    }
+   ]
   },
   {
    "rank": 51,
@@ -492,7 +1387,24 @@
    "tier": "high",
    "asked": 3,
    "papers": 8,
-   "notes": []
+   "notes": [],
+   "past": [
+    {
+     "session": "Jan 2026",
+     "marks": 9,
+     "text": "Draw and explain in detail the Embedded System Hardware Architecture."
+    },
+    {
+     "session": "May 2024",
+     "marks": 3,
+     "text": "Define an Embedded system."
+    },
+    {
+     "session": "Jun 2022",
+     "marks": 6,
+     "text": "List the hardware units that must be present in the embedded systems."
+    }
+   ]
   },
   {
    "rank": 52,
@@ -501,7 +1413,14 @@
    "tier": "high",
    "asked": 1,
    "papers": 8,
-   "notes": []
+   "notes": [],
+   "past": [
+    {
+     "session": "May 2024",
+     "marks": 7,
+     "text": "Explain how RS232 helps in communication."
+    }
+   ]
   },
   {
    "rank": 53,
@@ -510,7 +1429,14 @@
    "tier": "high",
    "asked": 1,
    "papers": 8,
-   "notes": []
+   "notes": [],
+   "past": [
+    {
+     "session": "Jun 2023",
+     "marks": 3,
+     "text": "In many microprocessors there are two different instructions for subtraction. What instruction does 8051 use and which circuitry is used to perform subtraction?"
+    }
+   ]
   },
   {
    "rank": 54,
@@ -519,7 +1445,24 @@
    "tier": "high",
    "asked": 3,
    "papers": 8,
-   "notes": []
+   "notes": [],
+   "past": [
+    {
+     "session": "Apr 2025",
+     "marks": 10,
+     "text": "Describe the unique features of an 8051 microcontroller with a neat diagram showing its architecture and related hardware."
+    },
+    {
+     "session": "May 2024",
+     "marks": 3,
+     "text": "List the main features of 8051 Microcontroller."
+    },
+    {
+     "session": "Jun 2022",
+     "marks": 3,
+     "text": "List few features of 8051 microcontroller?"
+    }
+   ]
   },
   {
    "rank": 55,
@@ -528,7 +1471,14 @@
    "tier": "high",
    "asked": 1,
    "papers": 8,
-   "notes": []
+   "notes": [],
+   "past": [
+    {
+     "session": "Nov 2026",
+     "marks": 5,
+     "text": "Write an 8051 ALP/Embedded C program to toggle bit P2.4 continuously every 250 ms. Use Timer 1 in Mode 1 to create the delay, and assume a crystal frequency of 11.0592 MHz."
+    }
+   ]
   },
   {
    "rank": 56,
@@ -537,7 +1487,14 @@
    "tier": "high",
    "asked": 1,
    "papers": 8,
-   "notes": []
+   "notes": [],
+   "past": [
+    {
+     "session": "May 2024",
+     "marks": 3,
+     "text": "Explain the function of the instructions in 8051 microcontroller: MUL AB & DIV AB."
+    }
+   ]
   },
   {
    "rank": 57,
@@ -546,7 +1503,24 @@
    "tier": "high",
    "asked": 3,
    "papers": 8,
-   "notes": []
+   "notes": [],
+   "past": [
+    {
+     "session": "Jan 2026",
+     "marks": 4,
+     "text": "Compare general purpose computer system with an Embedded System."
+    },
+    {
+     "session": "Jan 2024",
+     "marks": 3,
+     "text": "List the general features of an embedded system."
+    },
+    {
+     "session": "Jun 2022",
+     "marks": 7,
+     "text": "Define kernel? What are the different functions handled by a general purpose kernel?"
+    }
+   ]
   },
   {
    "rank": 58,
@@ -555,7 +1529,14 @@
    "tier": "high",
    "asked": 1,
    "papers": 8,
-   "notes": []
+   "notes": [],
+   "past": [
+    {
+     "session": "Nov 2026",
+     "marks": 5,
+     "text": "Write an 8051 ALP/Embedded C program that continuously reads bit P1.6 and sends it to P1.1, while simultaneously generating a square wave of 500 us period on pin P2.6 using the Timer 0 interrupt. Assume a crystal frequency of 11.0592 MHz."
+    }
+   ]
   },
   {
    "rank": 59,
@@ -564,7 +1545,24 @@
    "tier": "high",
    "asked": 3,
    "papers": 8,
-   "notes": []
+   "notes": [],
+   "past": [
+    {
+     "session": "Nov 2026",
+     "marks": 6,
+     "text": "Explain the role of the accumulator (A), the B register and the Program Status Word (PSW) in the 8051. For PSW = 18H, identify the register bank selected and the internal RAM address of R3."
+    },
+    {
+     "session": "May 2024",
+     "marks": 3,
+     "text": "Describe the different types of buses used in 8051 Microcontroller."
+    },
+    {
+     "session": "Jun 2022",
+     "marks": 8,
+     "text": "Briefly explain the registers used in the 8051 microcontroller."
+    }
+   ]
   },
   {
    "rank": 60,
@@ -573,7 +1571,14 @@
    "tier": "high",
    "asked": 1,
    "papers": 8,
-   "notes": []
+   "notes": [],
+   "past": [
+    {
+     "session": "Jun 2022",
+     "marks": 4,
+     "text": "Explain the function of the pins of 9-pin RS-232 connector."
+    }
+   ]
   },
   {
    "rank": 61,
@@ -582,7 +1587,29 @@
    "tier": "high",
    "asked": 4,
    "papers": 8,
-   "notes": []
+   "notes": [],
+   "past": [
+    {
+     "session": "Nov 2026",
+     "marks": 3,
+     "text": "State two differences between a microprocessor and a microcontroller, and explain why a microcontroller is preferred in an electronic energy meter."
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 3,
+     "text": "Differentiate between a microprocessor and a microcontroller."
+    },
+    {
+     "session": "Jan 2024",
+     "marks": 3,
+     "text": "Differentiate between RISC and CISC architectures."
+    },
+    {
+     "session": "Jun 2023",
+     "marks": 3,
+     "text": "Differentiate between Microcontroller and Microprocessor."
+    }
+   ]
   },
   {
    "rank": 62,
@@ -591,7 +1618,14 @@
    "tier": "high",
    "asked": 1,
    "papers": 8,
-   "notes": []
+   "notes": [],
+   "past": [
+    {
+     "session": "Jun 2022",
+     "marks": 3,
+     "text": "Define baud rate."
+    }
+   ]
   },
   {
    "rank": 63,
@@ -600,7 +1634,24 @@
    "tier": "quick",
    "asked": 3,
    "papers": 8,
-   "notes": []
+   "notes": [],
+   "past": [
+    {
+     "session": "Nov 2026",
+     "marks": 3,
+     "text": "Explain the characteristics of an embedded system."
+    },
+    {
+     "session": "May 2026",
+     "marks": 5,
+     "text": "Discuss the desirable features and characteristics of an Embedded System."
+    },
+    {
+     "session": "Jun 2023",
+     "marks": 3,
+     "text": "What are the important characteristics of an Embedded System?"
+    }
+   ]
   },
   {
    "rank": 64,
@@ -609,7 +1660,14 @@
    "tier": "quick",
    "asked": 1,
    "papers": 8,
-   "notes": []
+   "notes": [],
+   "past": [
+    {
+     "session": "Jun 2022",
+     "marks": 3,
+     "text": "What is the various programmed data transfer method?"
+    }
+   ]
   },
   {
    "rank": 65,
@@ -618,7 +1676,19 @@
    "tier": "quick",
    "asked": 2,
    "papers": 8,
-   "notes": []
+   "notes": [],
+   "past": [
+    {
+     "session": "May 2026",
+     "marks": 8,
+     "text": "Explain in detail memory hierarchy and virtual memory concept in an OS."
+    },
+    {
+     "session": "May 2024",
+     "marks": 3,
+     "text": "Describe the memory allocations in Arduino Uno."
+    }
+   ]
   },
   {
    "rank": 66,
@@ -627,7 +1697,19 @@
    "tier": "quick",
    "asked": 2,
    "papers": 8,
-   "notes": []
+   "notes": [],
+   "past": [
+    {
+     "session": "May 2026",
+     "marks": 7,
+     "text": "Illustrate basic GPIO functions available in Arduino UNO."
+    },
+    {
+     "session": "Jan 2026",
+     "marks": 4,
+     "text": "Define GPIO and its associated functions."
+    }
+   ]
   },
   {
    "rank": 67,
@@ -636,7 +1718,19 @@
    "tier": "quick",
    "asked": 2,
    "papers": 8,
-   "notes": []
+   "notes": [],
+   "past": [
+    {
+     "session": "Jan 2024",
+     "marks": 3,
+     "text": "Describe the basic commands in Arduino."
+    },
+    {
+     "session": "Jun 2023",
+     "marks": 7,
+     "text": "State the function of Scheduler. Also illustrate the basic mechanism of pre-emptive scheduling."
+    }
+   ]
   },
   {
    "rank": 68,
@@ -645,7 +1739,19 @@
    "tier": "quick",
    "asked": 2,
    "papers": 8,
-   "notes": []
+   "notes": [],
+   "past": [
+    {
+     "session": "May 2026",
+     "marks": 3,
+     "text": "Describe the technical specifications of Arduino UNO."
+    },
+    {
+     "session": "Jun 2023",
+     "marks": 6,
+     "text": "Give technical specifications of Arduino Uno."
+    }
+   ]
   },
   {
    "rank": 69,
@@ -654,7 +1760,14 @@
    "tier": "quick",
    "asked": 1,
    "papers": 8,
-   "notes": []
+   "notes": [],
+   "past": [
+    {
+     "session": "May 2026",
+     "marks": 9,
+     "text": "With the help of the pinout of 8051 microcontroller, Illustrate the alternate functions of I/O ports P3, P2 and P0."
+    }
+   ]
   },
   {
    "rank": 70,
@@ -663,7 +1776,14 @@
    "tier": "quick",
    "asked": 1,
    "papers": 8,
-   "notes": []
+   "notes": [],
+   "past": [
+    {
+     "session": "Jun 2023",
+     "marks": 7,
+     "text": "How are ports and pins associated in 8051 Microcontroller? Draw a suitable diagram to illustrate your answer."
+    }
+   ]
   },
   {
    "rank": 71,
@@ -672,7 +1792,19 @@
    "tier": "quick",
    "asked": 2,
    "papers": 8,
-   "notes": []
+   "notes": [],
+   "past": [
+    {
+     "session": "Nov 2026",
+     "marks": 6,
+     "text": "Explain the role of the accumulator (A), the B register and the Program Status Word (PSW) in the 8051. For PSW = 18H, identify the register bank selected and the internal RAM address of R3."
+    },
+    {
+     "session": "Jan 2026",
+     "marks": 4,
+     "text": "Illustrate the register format of PSW with functions of each bit."
+    }
+   ]
   },
   {
    "rank": 72,
@@ -681,7 +1813,14 @@
    "tier": "quick",
    "asked": 1,
    "papers": 8,
-   "notes": []
+   "notes": [],
+   "past": [
+    {
+     "session": "Jun 2022",
+     "marks": 7,
+     "text": "Explain the memory management units and address translation techniques."
+    }
+   ]
   },
   {
    "rank": 73,
@@ -690,7 +1829,14 @@
    "tier": "quick",
    "asked": 1,
    "papers": 8,
-   "notes": []
+   "notes": [],
+   "past": [
+    {
+     "session": "Jun 2023",
+     "marks": 7,
+     "text": "What hardware and software resources are required for designing an embedded system for an alarm clock? List your assumptions and support your answer with the help of a suitable block diagram."
+    }
+   ]
   },
   {
    "rank": 74,
@@ -699,7 +1845,19 @@
    "tier": "quick",
    "asked": 2,
    "papers": 8,
-   "notes": []
+   "notes": [],
+   "past": [
+    {
+     "session": "Apr 2025",
+     "marks": 3,
+     "text": "What is SoC? Give example."
+    },
+    {
+     "session": "Jan 2024",
+     "marks": 3,
+     "text": "Explain the concept of SoC."
+    }
+   ]
   },
   {
    "rank": 75,
@@ -708,7 +1866,19 @@
    "tier": "quick",
    "asked": 2,
    "papers": 8,
-   "notes": []
+   "notes": [],
+   "past": [
+    {
+     "session": "Jan 2026",
+     "marks": 3,
+     "text": "List out the features of Atmega328P in Arduino UNO."
+    },
+    {
+     "session": "Jan 2024",
+     "marks": 3,
+     "text": "List the main features of Atmega328."
+    }
+   ]
   },
   {
    "rank": 76,
@@ -717,7 +1887,19 @@
    "tier": "quick",
    "asked": 2,
    "papers": 8,
-   "notes": []
+   "notes": [],
+   "past": [
+    {
+     "session": "Apr 2025",
+     "marks": 3,
+     "text": "Define the term POSIX."
+    },
+    {
+     "session": "Jan 2024",
+     "marks": 3,
+     "text": "Explain the POSIX standard."
+    }
+   ]
   },
   {
    "rank": 77,
@@ -726,7 +1908,14 @@
    "tier": "quick",
    "asked": 1,
    "papers": 8,
-   "notes": []
+   "notes": [],
+   "past": [
+    {
+     "session": "Jun 2022",
+     "marks": 6,
+     "text": "Draw the pin diagram of 8051 microcontroller."
+    }
+   ]
   },
   {
    "rank": 78,
@@ -735,7 +1924,14 @@
    "tier": "quick",
    "asked": 1,
    "papers": 8,
-   "notes": []
+   "notes": [],
+   "past": [
+    {
+     "session": "Jun 2023",
+     "marks": 6,
+     "text": "Define sensors and actuators. Explain how they interact with the physical world."
+    }
+   ]
   },
   {
    "rank": 79,
@@ -744,7 +1940,14 @@
    "tier": "quick",
    "asked": 1,
    "papers": 8,
-   "notes": []
+   "notes": [],
+   "past": [
+    {
+     "session": "Jun 2022",
+     "marks": 4,
+     "text": "After reset, the contents of internal memory of 8051 with address 0AH and 0BH contains data 22H and 33H, respectively. Sketch the contents of internal memory from address 07H to 0BH and the value of register SP, after executing the following code:\nPUSH 0AH\n:\nMOV 81H, #0BH\nPOP 09H."
+    }
+   ]
   },
   {
    "rank": 80,
@@ -753,7 +1956,14 @@
    "tier": "quick",
    "asked": 1,
    "papers": 8,
-   "notes": []
+   "notes": [],
+   "past": [
+    {
+     "session": "Apr 2025",
+     "marks": 4,
+     "text": "Define an Operating System. Give examples."
+    }
+   ]
   },
   {
    "rank": 81,
@@ -762,7 +1972,14 @@
    "tier": "quick",
    "asked": 1,
    "papers": 8,
-   "notes": []
+   "notes": [],
+   "past": [
+    {
+     "session": "Jun 2023",
+     "marks": 3,
+     "text": "What are the components of an 8051 microcontroller?"
+    }
+   ]
   },
   {
    "rank": 82,
@@ -771,7 +1988,14 @@
    "tier": "quick",
    "asked": 1,
    "papers": 8,
-   "notes": []
+   "notes": [],
+   "past": [
+    {
+     "session": "Jan 2024",
+     "marks": 3,
+     "text": "Explain about data pointer in 8051."
+    }
+   ]
   },
   {
    "rank": 83,
@@ -780,7 +2004,14 @@
    "tier": "quick",
    "asked": 1,
    "papers": 8,
-   "notes": []
+   "notes": [],
+   "past": [
+    {
+     "session": "Jan 2026",
+     "marks": 3,
+     "text": "Define the terms a) system clock b) system buses of a computer."
+    }
+   ]
   },
   {
    "rank": 84,
@@ -789,7 +2020,14 @@
    "tier": "quick",
    "asked": 1,
    "papers": 8,
-   "notes": []
+   "notes": [],
+   "past": [
+    {
+     "session": "Jan 2026",
+     "marks": 3,
+     "text": "Draw the structure of I/O Port1 of 8051 microcontrollers."
+    }
+   ]
   },
   {
    "rank": 85,
@@ -798,7 +2036,14 @@
    "tier": "quick",
    "asked": 1,
    "papers": 8,
-   "notes": []
+   "notes": [],
+   "past": [
+    {
+     "session": "May 2026",
+     "marks": 3,
+     "text": "Describe the basic block diagram of a computer."
+    }
+   ]
   },
   {
    "rank": 86,
@@ -807,7 +2052,14 @@
    "tier": "quick",
    "asked": 1,
    "papers": 8,
-   "notes": []
+   "notes": [],
+   "past": [
+    {
+     "session": "Jun 2022",
+     "marks": 3,
+     "text": "What is watch dog timer?"
+    }
+   ]
   },
   {
    "rank": 87,
@@ -816,7 +2068,14 @@
    "tier": "quick",
    "asked": 1,
    "papers": 8,
-   "notes": []
+   "notes": [],
+   "past": [
+    {
+     "session": "Apr 2025",
+     "marks": 3,
+     "text": "Differentiate between an assembler and an interpreter."
+    }
+   ]
   },
   {
    "rank": 88,
@@ -825,7 +2084,14 @@
    "tier": "quick",
    "asked": 1,
    "papers": 8,
-   "notes": []
+   "notes": [],
+   "past": [
+    {
+     "session": "Jan 2026",
+     "marks": 3,
+     "text": "Identify the different types of Embedded Systems."
+    }
+   ]
   },
   {
    "rank": 89,
@@ -834,7 +2100,14 @@
    "tier": "quick",
    "asked": 1,
    "papers": 8,
-   "notes": []
+   "notes": [],
+   "past": [
+    {
+     "session": "Jun 2023",
+     "marks": 3,
+     "text": "When is RTOS necessary and when is it not necessary in an embedded system?"
+    }
+   ]
   },
   {
    "rank": 90,
@@ -843,7 +2116,14 @@
    "tier": "quick",
    "asked": 1,
    "papers": 8,
-   "notes": []
+   "notes": [],
+   "past": [
+    {
+     "session": "Apr 2025",
+     "marks": 3,
+     "text": "What is abstraction?"
+    }
+   ]
   },
   {
    "rank": 91,
@@ -852,7 +2132,14 @@
    "tier": "quick",
    "asked": 1,
    "papers": 8,
-   "notes": []
+   "notes": [],
+   "past": [
+    {
+     "session": "Jan 2026",
+     "marks": 3,
+     "text": "Describe different mode options available in the pin function of Arduino UNO: pinMode (pin no, Mode)"
+    }
+   ]
   },
   {
    "rank": 92,
@@ -861,7 +2148,14 @@
    "tier": "quick",
    "asked": 1,
    "papers": 8,
-   "notes": []
+   "notes": [],
+   "past": [
+    {
+     "session": "May 2026",
+     "marks": 3,
+     "text": "Identify the digital I/O pins of Arduino UNO which has the PWM feature."
+    }
+   ]
   }
  ],
  "predicted": {
