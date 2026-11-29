@@ -71,11 +71,14 @@ def find_folders(study: Path) -> list[Path]:
 
 def run_export(study: Path, out: Path, catalogue: Path, preview: bool,
                overrides: Path | None = DEFAULT_OVERRIDES,
-               archive: Path | None = None) -> list[tuple[str, GateResult]]:
+               archive: Path | None = None, drive: bool = False,
+               drive_loader=None) -> list[tuple[str, GateResult]]:
     out = Path(out)
     cat = _catalogue(catalogue)
     ovr = load_overrides(overrides)
     arc = load_archive(archive)
+    if drive and drive_loader is None:
+        from .notes_drive import load_drive_notes as drive_loader
     dest = out.parent / "courses-preview" if preview else out
     dest.parent.mkdir(parents=True, exist_ok=True)
     stage = Path(tempfile.mkdtemp(prefix=f".{dest.name}.", dir=dest.parent))
@@ -84,13 +87,14 @@ def run_export(study: Path, out: Path, catalogue: Path, preview: bool,
     for folder in find_folders(study):
         try:
             ci = load_course(folder)
+            nd = drive_loader(ci.code, folder) if drive_loader else None
             if ci.code in arc:
                 snap, actual = load_archive_inputs(ci, arc[ci.code])
                 course, result = build_course(snap, cat.get(ci.code), None,
                                               {"exam": arc[ci.code]["exam"], "actual": actual,
-                                               "date": arc[ci.code].get("date")})
+                                               "date": arc[ci.code].get("date")}, nd)
             else:
-                course, result = build_course(ci, cat.get(ci.code), ovr.get(ci.code))
+                course, result = build_course(ci, cat.get(ci.code), ovr.get(ci.code), None, nd)
         except LoadError as e:
             results.append((folder.parent.name, GateResult(False, [f"missing files: {', '.join(e.missing)}"])))
             continue

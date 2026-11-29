@@ -15,6 +15,7 @@ def main(argv: list[str] | None = None) -> int:
     ex.add_argument("--catalogue", type=Path, default=Path("data/catalogue.json"))
     ex.add_argument("--overrides", type=Path, default=None, help="owner overrides file (default: exporter/data/overrides.json)")
     ex.add_argument("--archive", type=Path, default=None, help="archive courses file (default: exporter/data/archive.json)")
+    ex.add_argument("--no-drive", action="store_true", help="do not look up Drive links for notes")
     ex.add_argument("--preview", action="store_true", help="also write failing courses, to courses-preview/")
     cat = sub.add_parser("catalogue", help="snapshot the ktunotes course list for the core branches")
     cat.add_argument("--skill", type=Path, default=Path.home() / ".claude/skills/ktu-exam-predictor")
@@ -25,7 +26,7 @@ def main(argv: list[str] | None = None) -> int:
 
         try:
             results = run_export(args.study, args.out, args.catalogue, args.preview, args.overrides or DEFAULT_OVERRIDES,
-                                 args.archive or DEFAULT_ARCHIVE)
+                                 args.archive or DEFAULT_ARCHIVE, drive=not args.no_drive)
         except OverrideError as e:
             print(f"error: {e}", file=sys.stderr)
             return 1
