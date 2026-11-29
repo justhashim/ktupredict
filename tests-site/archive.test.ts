@@ -28,7 +28,7 @@ test('cut line on an archive page speaks of the real paper, not past papers', ()
 });
 
 test('archive that would fail the live rules says so, and shows no tier pills', () => {
-  assert.ok(text.includes('This run would not have passed our live quality check (30% of questions flagged as garbled (max 20%); Set 1 cannot be filled with clean text: Module 2: no clean past wording). It is shown as a record, not as a forecast to study from.'), text.slice(0, 900));
+  assert.ok(text.includes('This run would not have passed our live quality check (30% of questions flagged as garbled (max 20%); its practice paper could not be filled with clean question wordings). It is shown as a record, not as a forecast to study from.'), text.slice(0, 900));
   assert.ok(!/Must do|Quick revise/.test(textOf(html.slice(html.indexOf('id="topics"'), html.indexOf('id="predicted"')))));
   assert.ok(!/class="tier /.test(html));
   const live = readPage('PCCST502');
