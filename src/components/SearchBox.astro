@@ -12,9 +12,9 @@
 <style>
   .search { display: grid; gap: 8px; max-width: 36rem; }
   .lbl { font: 600 var(--fs-xs) var(--body); color: var(--muted); }
-  input { font: inherit; font-size: 1.125rem; padding: var(--s3) var(--s5); border-radius: 14px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); width: 100%; min-height: 60px; box-shadow: var(--shadow); transition: border-color var(--t-mid) var(--ease), box-shadow var(--t-mid) var(--ease); }
+  input { font: inherit; font-size: 1.125rem; padding: var(--s3) var(--s5); border-radius: 14px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); width: 100%; min-height: 60px;; transition: border-color var(--t-mid) var(--ease), box-shadow var(--t-mid) var(--ease); }
   input:hover { border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); }
-  input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft), var(--shadow); }
+  input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--blue-100); }
   input::placeholder { color: var(--muted); opacity: 1; }
   .results { list-style: none; margin: 0; padding: 0; }
   .results li { padding: 10px 2px; border-bottom: 1px solid var(--line); }

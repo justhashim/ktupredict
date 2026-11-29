@@ -55,11 +55,11 @@ const sheets = [
 </script>
 <style>
   .rail { display: grid; gap: var(--s4); align-content: start; }
-  .progress { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: var(--s1) var(--s3); align-items: center; padding: var(--s4); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-sheet); box-shadow: var(--shadow); }
+  .progress { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: var(--s1) var(--s3); align-items: center; padding: var(--s4); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-sheet);; }
   .ptext { margin: 0; font-size: var(--fs-xs); color: var(--muted); }
   .ptext strong { color: var(--fg); font: 700 var(--fs-md)/1.1 var(--display); display: block; }
   .ring .track { fill: none; stroke: var(--surface-2); stroke-width: 6; }
-  .ring .fill { fill: none; stroke: var(--amber); stroke-width: 6; stroke-linecap: round; }
+  .ring .fill { fill: none; stroke: var(--blue); stroke-width: 6; stroke-linecap: round; }
   [data-js] { visibility: hidden; }
   :global([data-js][data-ready]) { visibility: visible; }
   .filter { display: grid; gap: var(--s2); }
@@ -68,19 +68,17 @@ const sheets = [
   .seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; width: 100%; padding: 4px; gap: 2px; background: var(--surface-2); border-radius: var(--r-pill); }
   .seg button { font: 600 0.95rem var(--body); border: 0; background: transparent; color: var(--muted); padding: 0 var(--s2); min-height: 44px; cursor: pointer; text-align: center; border-radius: var(--r-pill); transition: background-color var(--t-mid) var(--ease), color var(--t-mid) var(--ease), box-shadow var(--t-mid) var(--ease), transform var(--t-fast) var(--ease); }
   .seg button:hover { color: var(--fg); }
-  .seg button[aria-pressed="true"] { background: var(--surface); color: var(--fg); box-shadow: 0 1px 2px rgb(0 0 0 / 0.08), 0 4px 12px -4px rgb(0 0 0 / 0.18); }
+  .seg button[aria-pressed="true"] { background: var(--surface); color: var(--blue); box-shadow: 0 0 0 1px var(--line); }
   .sheets { display: grid; gap: var(--s3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
   .sheet {
     position: relative; overflow: hidden; display: grid; gap: var(--s2); align-content: start; padding: var(--s5) var(--s4) var(--s4);
-    background: var(--surface); color: var(--fg); border: 1px solid var(--line); border-radius: var(--r-sheet); text-decoration: none; box-shadow: var(--shadow);
+    background: var(--surface); color: var(--fg); border: 1px solid var(--line); border-radius: var(--r-sheet); text-decoration: none;;
     transition: transform var(--t-mid) var(--ease), box-shadow var(--t-mid) var(--ease), border-color var(--t-mid) var(--ease);
   }
-  /* a folded paper corner */
-  .sheet::before { content: ""; position: absolute; top: 0; right: 0; width: 28px; height: 28px; background: linear-gradient(225deg, var(--bg) 50%, var(--surface-2) 50%); border-bottom-left-radius: 8px; }
-  .sheet:hover { transform: translateY(-3px); box-shadow: var(--shadow-lift); border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); }
+  .sheet:hover { transform: translateY(-3px);; border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); }
   .sheet .s-title { font: 700 var(--fs-lg)/1 var(--display); letter-spacing: -0.02em; }
   .sheet .s-desc { font-size: var(--fs-xs); color: var(--muted); line-height: 1.45; }
-  .sheet .s-get { margin-top: var(--s2); justify-self: stretch; justify-content: center; background: var(--accent); color: var(--accent-fg); font-weight: 600; font-size: 0.9rem; padding: 0 var(--s4); border-radius: var(--r-ctl); min-height: 44px; display: inline-flex; align-items: center; box-shadow: 0 10px 22px -12px var(--accent); transition: filter var(--t-fast); }
+  .sheet .s-get { margin-top: var(--s2); justify-self: stretch; justify-content: center; background: var(--accent); color: var(--accent-fg); font-weight: 600; font-size: 0.9rem; padding: 0 var(--s4); border-radius: var(--r-ctl); min-height: 44px; display: inline-flex; align-items: center; transition: filter var(--t-fast); }
   .sheet:hover .s-get { filter: brightness(1.08); }
   .sheet:active { transform: scale(0.99); }
   .links { display: grid; gap: 0; padding: var(--s2) var(--s4); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-sheet); }
@@ -94,7 +92,7 @@ const sheets = [
   @media (max-width: 1023px) {
     .rail { display: contents; }
     .r-progress { order: 1; }
-    .r-filter { order: 1; position: sticky; top: 68px; z-index: 5; background: var(--header-bg); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); padding: var(--s2) 0; margin: calc(-1 * var(--s2)) 0; }
+    .r-filter { order: 1; position: sticky; top: 0; z-index: 5; background: var(--bg); padding: var(--s2) 0; margin: calc(-1 * var(--s2)) 0; }
     .r-sheets { order: 3; }
     .r-links { order: 4; }
   }

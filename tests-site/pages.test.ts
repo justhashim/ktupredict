@@ -26,7 +26,8 @@ test('home browse', () => {
   for (const b of ['Computer Science and Engineering', 'Electronics and Communication Engineering', 'Electrical and Electronics Engineering', 'Mechanical Engineering', 'Civil Engineering']) {
     assert.ok(t.includes(b), b);
   }
-  assert.match(t, /Study the topics that actually come\. Exam forecasts for KTU courses, with the notes pages to read\./);
+  assert.match(t, /Study the topics most likely to come\. Exam forecasts for KTU courses, with the notes pages to read\./);
+  assert.match(html, /<meta name="description" content="Study the topics most likely to come\./);
   assert.match(html, /<details[^>]*data-branch="Computer Science and Engineering"/);
   assert.ok(/data-semester="S5"/.test(html));
   assert.ok(html.includes('href="/PCCST502/"'));
