@@ -54,34 +54,47 @@ const sheets = [
   import '../scripts/share.ts';
 </script>
 <style>
-  .rail { display: grid; gap: var(--s5); align-content: start; }
-  .progress { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: var(--s1) var(--s3); align-items: center; }
-  .ptext { margin: 0; font-size: var(--fs-base); color: var(--muted); }
+  .rail { display: grid; gap: var(--s4); align-content: start; }
+  .progress { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: var(--s1) var(--s3); align-items: center; padding: var(--s4); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-sheet); box-shadow: var(--shadow); }
+  .ptext { margin: 0; font-size: var(--fs-xs); color: var(--muted); }
   .ptext strong { color: var(--fg); font: 700 var(--fs-md)/1.1 var(--display); display: block; }
-  .ring .track { fill: none; stroke: var(--line); stroke-width: 6; }
-  .ring .fill { fill: none; stroke: var(--fg); stroke-width: 6; stroke-linecap: butt; }
+  .ring .track { fill: none; stroke: var(--surface-2); stroke-width: 6; }
+  .ring .fill { fill: none; stroke: var(--amber); stroke-width: 6; stroke-linecap: round; }
   [data-js] { visibility: hidden; }
   :global([data-js][data-ready]) { visibility: visible; }
   .filter { display: grid; gap: var(--s2); }
-  .flabel { margin: 0; font: 400 var(--fs-xs)/1.4 var(--body); color: var(--muted); }
-  .seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; width: 100%; border: 1px solid var(--fg); border-radius: var(--r-ctl); overflow: hidden; }
-  .seg button { font: 600 var(--fs-base) var(--body); border: 0; border-right: 1px solid var(--fg); background: transparent; color: var(--fg); padding: 0 var(--s2); min-height: 44px; cursor: pointer; text-align: center; }
-  .seg button:last-child { border-right: 0; }
-  .seg button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
+  .flabel { margin: 0; font: 500 var(--fs-xs)/1.4 var(--body); color: var(--muted); }
+  /* segmented control: a sliding light surface on a sunken track */
+  .seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; width: 100%; padding: 4px; gap: 2px; background: var(--surface-2); border-radius: var(--r-pill); }
+  .seg button { font: 600 0.95rem var(--body); border: 0; background: transparent; color: var(--muted); padding: 0 var(--s2); min-height: 44px; cursor: pointer; text-align: center; border-radius: var(--r-pill); transition: background-color var(--t-mid) var(--ease), color var(--t-mid) var(--ease), box-shadow var(--t-mid) var(--ease), transform var(--t-fast) var(--ease); }
+  .seg button:hover { color: var(--fg); }
+  .seg button[aria-pressed="true"] { background: var(--surface); color: var(--fg); box-shadow: 0 1px 2px rgb(0 0 0 / 0.08), 0 4px 12px -4px rgb(0 0 0 / 0.18); }
   .sheets { display: grid; gap: var(--s3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
-  .sheet { display: grid; gap: var(--s2); align-content: start; padding: var(--s4); background: var(--sheet); color: var(--sheet-fg); border: 1px solid var(--sheet-line); border-top: 3px solid var(--hl); border-radius: var(--r-sheet); text-decoration: none; }
-  .sheet .s-title { font: 700 var(--fs-md)/1.1 var(--display); }
-  .sheet .s-desc { font-size: var(--fs-xs); color: var(--sheet-muted); line-height: 1.4; }
-  .sheet .s-get { margin-top: var(--s1); justify-self: start; background: var(--sheet-fg); color: var(--sheet); font-weight: 700; font-size: var(--fs-xs); padding: var(--s3) var(--s4); border-radius: var(--r-ctl); min-height: 44px; display: inline-flex; align-items: center; }
-  .sheet:hover .s-get { text-decoration: underline; }
-  .links { display: grid; gap: var(--s1); }
-  .links a { color: var(--fg); min-height: 44px; display: inline-flex; align-items: center; }
+  .sheet {
+    position: relative; overflow: hidden; display: grid; gap: var(--s2); align-content: start; padding: var(--s5) var(--s4) var(--s4);
+    background: var(--surface); color: var(--fg); border: 1px solid var(--line); border-radius: var(--r-sheet); text-decoration: none; box-shadow: var(--shadow);
+    transition: transform var(--t-mid) var(--ease), box-shadow var(--t-mid) var(--ease), border-color var(--t-mid) var(--ease);
+  }
+  /* a folded paper corner */
+  .sheet::before { content: ""; position: absolute; top: 0; right: 0; width: 28px; height: 28px; background: linear-gradient(225deg, var(--bg) 50%, var(--surface-2) 50%); border-bottom-left-radius: 8px; }
+  .sheet:hover { transform: translateY(-3px); box-shadow: var(--shadow-lift); border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); }
+  .sheet .s-title { font: 700 var(--fs-lg)/1 var(--display); letter-spacing: -0.02em; }
+  .sheet .s-desc { font-size: var(--fs-xs); color: var(--muted); line-height: 1.45; }
+  .sheet .s-get { margin-top: var(--s2); justify-self: stretch; justify-content: center; background: var(--accent); color: var(--accent-fg); font-weight: 600; font-size: 0.9rem; padding: 0 var(--s4); border-radius: var(--r-ctl); min-height: 44px; display: inline-flex; align-items: center; box-shadow: 0 10px 22px -12px var(--accent); transition: filter var(--t-fast); }
+  .sheet:hover .s-get { filter: brightness(1.08); }
+  .sheet:active { transform: scale(0.99); }
+  .links { display: grid; gap: 0; padding: var(--s2) var(--s4); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-sheet); }
+  .links a { color: var(--fg); min-height: 44px; display: flex; align-items: center; justify-content: space-between; text-decoration: none; font-weight: 500; }
+  .links a + a { border-top: 1px solid var(--line); }
+  .links a::after { content: ""; width: 7px; height: 7px; border-top: 2px solid var(--muted); border-right: 2px solid var(--muted); transform: rotate(45deg); transition: transform var(--t-fast) var(--ease), border-color var(--t-fast); }
+  .links a:hover::after { transform: translateX(3px) rotate(45deg); border-color: var(--accent); }
+  .links a:hover { color: var(--accent); }
   @media (min-width: 1024px) { .sheets { grid-template-columns: 1fr; } }
   /* below 1024px the rail dissolves so each piece takes its place in the page order: filter above the list, downloads below it */
   @media (max-width: 1023px) {
     .rail { display: contents; }
     .r-progress { order: 1; }
-    .r-filter { order: 1; position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); padding: var(--s2) 0; margin: calc(-1 * var(--s2)) 0; }
+    .r-filter { order: 1; position: sticky; top: 68px; z-index: 5; background: var(--header-bg); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); padding: var(--s2) 0; margin: calc(-1 * var(--s2)) 0; }
     .r-sheets { order: 3; }
     .r-links { order: 4; }
   }

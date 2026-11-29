@@ -42,20 +42,20 @@ const marks = (q: PaperQuestion) => `${q.marks} mark${q.marks === 1 ? '' : 's'}`
   ))}
 </div>
 <style>
-  .paper { display: grid; gap: var(--s3); background: var(--sheet); color: var(--sheet-fg); border: 1px solid var(--sheet-line); border-radius: var(--r-sheet); padding: var(--s5) var(--s4) var(--s5); }
+  .paper { display: grid; gap: var(--s3); background: var(--surface); color: var(--fg); border: 1px solid var(--line); border-radius: 20px; padding: var(--s6) var(--s5); box-shadow: var(--shadow); }
   .paper a { color: var(--sheet-fg); }
-  h3 { font-size: var(--fs-md); margin-top: var(--s2); border-bottom: 2px solid var(--sheet-fg); padding-bottom: 6px; }
+  h3 { font-size: var(--fs-md); margin-top: var(--s4); border-bottom: 1px solid var(--line); padding-bottom: var(--s2); }
   h3 .rule { font: 400 var(--fs-base) var(--body); color: var(--sheet-muted); margin-left: var(--s2); letter-spacing: 0; }
   h3:first-child { margin-top: 0; }
   .qlist { list-style: none; margin: 0; padding: 0; display: grid; }
   .q { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: var(--s2); padding: var(--s3) 0; border-bottom: 1px solid var(--sheet-line); }
-  .qn { font: 700 var(--fs-base)/1.55 var(--display); text-align: right; }
+  .qn { font: 700 var(--fs-base)/1.6 var(--display); text-align: right; color: var(--accent); }
   .qt { margin: 0; }
   .qm { margin: var(--s1) 0 0; font-size: var(--fs-xs); color: var(--sheet-muted); display: flex; flex-wrap: wrap; gap: 0 12px; max-width: none; }
   .qm .mk { font-weight: 700; color: var(--sheet-fg); }
   .qm .res { font-weight: 700; }
-  .qm .res.hit { color: var(--on-hl); background-image: linear-gradient(var(--hl), var(--hl)); background-size: 100% 100%; padding: 0 0.25em; border-radius: 2px; }
+  .qm .res.hit { color: var(--on-hl); background: linear-gradient(90deg, var(--amber), var(--amber-2)); padding: 0 8px; border-radius: var(--r-pill); }
   .group { display: grid; gap: var(--s1); }
   .glabel { margin: var(--s2) 0 0; font-weight: 700; }
-  .or { margin: 0; padding: 6px 0; text-align: center; font: 700 var(--fs-xs) var(--body); color: var(--sheet-muted); border-bottom: 1px solid var(--sheet-line); }
+  .or { margin: 0; padding: 6px 0; text-align: center; font: 600 var(--fs-xs) var(--body); color: var(--muted); }
 </style>
