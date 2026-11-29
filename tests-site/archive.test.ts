@@ -134,3 +134,9 @@ test('getCourses allows live and archive, never preview', () => {
     fs.rmSync(dir, { recursive: true, force: true });
   }
 });
+
+test('the result support card sits after the topic list, not above it', () => {
+  const h = readPage('ARC502');
+  assert.ok(h.indexOf('class="support result"') > h.indexOf('id="topics"'));
+  assert.equal((h.match(/class="support result"/g) ?? []).length, 1);
+});

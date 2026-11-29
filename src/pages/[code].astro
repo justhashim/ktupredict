@@ -54,12 +54,12 @@ const description = archive
             : <p class="preview">PREVIEW: failed gate because {(course.preview_reasons ?? []).join('; ')}</p>}
         </header>
         {archive?.archive && <ArchiveScore a={archive.archive} generated={archive.generated} />}
-        {archive?.archive && <SupportCard variant="result" />}
         {!archive && course.headline && <Headline h={course.headline} bar={course.released_under_bar} />}
         </div>
         <div class="c-rail"><CourseRail c={course} archive={!!archive} asOf={asOf} /></div>
         <div class="c-rest">
         <TopicList topics={course.topics} code={course.code} archive={!!archive} exam={archive?.archive?.exam} cut={archive?.archive ? { n: archive.archive.n, score: archive.archive.score, total: archive.archive.total } : course.headline ? { n: course.headline.n, score: course.headline.score, total: course.headline.total } : null} />
+        {archive?.archive && <SupportCard variant="result" />}
         {!archive && <SupportCard variant="end" course={course.name} />}
         {!archive && <section id="plan" aria-labelledby="plan-h">
           <h2 id="plan-h">What to do tonight</h2>
