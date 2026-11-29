@@ -11,11 +11,12 @@
 </script>
 <style>
   .search { display: grid; gap: 8px; max-width: 36rem; }
-  .lbl { font: 700 var(--fs-m) var(--body); }
-  input { font: inherit; font-size: 1.25rem; padding: 14px 16px; border-radius: 6px; border: 2px solid var(--fg); background: var(--field); color: var(--fg); width: 100%; min-height: 56px; }
+  .lbl { font: 700 var(--fs-base) var(--body); }
+  input { font: inherit; font-size: 1.25rem; padding: var(--s3) var(--s4); border-radius: 6px; border: 2px solid var(--fg); background: var(--field); color: var(--fg); width: 100%; min-height: 56px; }
   input::placeholder { color: var(--muted); opacity: 1; }
   .results { list-style: none; margin: 0; padding: 0; }
   .results li { padding: 10px 2px; border-bottom: 1px solid var(--line); }
-  .results li:first-child { border-top: 1px solid var(--line); }
-  .results a { font-weight: 700; }
+    .results a { font-weight: 700; }
+  .results .grp { font: 700 var(--fs-xs)/1.4 var(--body); text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); padding: var(--s3) 2px var(--s1); border-bottom: 0; }
+  .results .empty { color: var(--muted); }
 </style>

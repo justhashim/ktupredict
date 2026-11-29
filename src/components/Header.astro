@@ -4,8 +4,11 @@ import logo from '../assets/logo.svg';
 <header class="site-header">
   <div class="in">
     <a class="brand" href="/"><img src={logo.src} width={logo.width} height={logo.height} alt="KTUPredict" /></a>
+    <a class="search-trigger" href="/#search" data-search-open aria-keyshortcuts="Control+K" aria-label="Search courses">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="M11 11l4 4"/></svg>
+      <span class="long" aria-hidden="true">Search courses</span><span class="short" aria-hidden="true">Search</span><kbd aria-hidden="true">Ctrl K</kbd>
+    </a>
     <nav aria-label="Main">
-      <a href="/#search">Search</a>
       <a href="/about/">About</a>
     </nav>
   </div>
