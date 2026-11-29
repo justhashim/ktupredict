@@ -5,7 +5,7 @@ import math
 import re
 
 from .archive import SESSION_CODE, archive_block, real_paper, real_text_problems
-from .first_exam import build_practice_set2, coverage, model_left_out, syllabus_checks
+from .first_exam import build_practice_set2, coverage, has_families, model_left_out, syllabus_checks
 from .garble import build_vocab, question_clean, strip_notes
 from .gate import GateResult, garble_reasons, gate, papers_reasons
 from .headline import Headline, headline, modules_of
@@ -105,6 +105,14 @@ def _past_questions(ci: CourseInput, vocab, key: str, name: str = "", covers: li
     return out, total
 
 
+def _num(x) -> int | float:
+    """Past-paper marks as a clean number: whole when whole, else one decimal; 0 when missing."""
+    if not isinstance(x, (int, float)) or isinstance(x, bool) or x != x or x < 0:
+        return 0
+    x = round(float(x), 1)
+    return int(x) if x == int(x) else x
+
+
 def _headline_dict(h: Headline | None) -> dict | None:
     if h is None:
         return None
@@ -156,7 +164,8 @@ def build_course(ci: CourseInput, catalogue_entry: dict | None,
         covered, of = coverage(ci, set1, set2)
         if covered < of:
             why2 = "" if set2 is not None else " (no Set 2: practice.json cannot fill every module with clean questions)"
-            result.reasons.append(f"first-exam tier needs Set 1 and Set 2 together to cover every topic "
+            unit = "topic group" if has_families(ci) else "topic"
+            result.reasons.append(f"first-exam tier needs Set 1 and Set 2 together to cover every {unit} "
                                   f"(they cover {covered} of {of}){why2}")
         result.passed = not result.reasons
     else:
@@ -189,6 +198,8 @@ def build_course(ci: CourseInput, catalogue_entry: dict | None,
             "notes": [{"module": l.module, "pages": l.pages, "url": l.url, "file": l.file}
                       for l in notes_links(meta, urls, files, notes_drive,
                                    t["module"] if no_pages else None, file_urls)],
+            **({"marks": _num(t.get("marks"))} if not arch else {}),
+            **({"short": ci.short_notes[t["key"]]} if t["key"] in ci.short_notes else {}),
             **({"past": past} if past else {}),
             **({"past_total": past_total} if past_total > len(past) else {}),
             **({"came": marks.get(t["key"], 0) > 0, "marks": marks.get(t["key"], 0)} if arch else {}),
@@ -235,6 +246,7 @@ def build_course(ci: CourseInput, catalogue_entry: dict | None,
                 q["topic_came"] = q["topic_rank"] in came_ranks
     if first and result.passed:
         course["first_exam"] = {"reason": override["reason"], **fe_info, "covered": covered, "of": of,
+                                **({"groups": True} if has_families(ci) else {}),
                                 "model_left_out": model_left_out(ci, set1)}
     if result.passed and result.released_under_bar is not None:
         course["released_under_bar"] = dict(result.released_under_bar)

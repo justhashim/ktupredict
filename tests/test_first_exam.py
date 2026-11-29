@@ -472,6 +472,38 @@ class CoverageTests(unittest.TestCase):
         self.assertEqual(coverage(ci, s1, None), (c1, n))
         self.assertEqual(coverage(ci), (0, n))
 
+    def test_families_count_once_and_any_member_covers(self):
+        ci = base()
+        keys = [t["key"] for t in ci.results["topics"]]
+        topics = copy.deepcopy(ci.topics)
+        for i, k in enumerate(keys):
+            topics[k]["family"] = f"F{i // 3}"  # groups of three
+        ci = with_(ci, topics=topics)
+        vocab = build_vocab(ci)
+        s1, _ = build_set1(ci, vocab)
+        s2 = build_practice_set2(ci, vocab, s1)
+        n_fam = len({f"F{i // 3}" for i in range(len(keys))})
+        self.assertEqual(coverage(ci, s1, s2), (n_fam, n_fam))
+        one = {"A": [{"topic": keys[1], "text": "x"}], "B": []}  # a middle member covers its family
+        self.assertEqual(coverage(ci, one), (1, n_fam))
+
+    def test_family_course_reasons_and_block_say_groups(self):
+        ci = base()
+        keys = [t["key"] for t in ci.results["topics"]]
+        topics = copy.deepcopy(ci.topics)
+        for i, k in enumerate(keys):
+            topics[k]["family"] = f"F{i // 3}"
+        course, result = run(with_(ci, topics=topics))
+        self.assertTrue(result.passed)
+        self.assertTrue(course["first_exam"]["groups"])
+        practice = [q for q in ci.practice if q["module"] != 4]
+        _, bad = run(with_(ci, topics=topics, practice=practice))
+        self.assertTrue(any("cover every topic group (they cover" in x for x in bad.reasons), bad.reasons)
+
+    def test_no_families_no_groups_flag(self):
+        course, _ = run(base())
+        self.assertNotIn("groups", course["first_exam"])
+
     def test_topics_not_in_results_do_not_count(self):
         ci = base()
         s = {"A": [{"topic": "NOT_A_TOPIC", "text": "x"}], "B": []}
@@ -520,3 +552,36 @@ class LoadPracticeTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class MarksAndShortTests(unittest.TestCase):
+    def test_every_topic_has_marks_from_results(self):
+        ci = base()
+        course, _ = run(ci)
+        by_name = {t["name"]: t for t in ci.results["topics"]}
+        for t in course["topics"]:
+            m = by_name[t["name"]].get("marks")
+            self.assertIsInstance(t["marks"], (int, float))
+            self.assertEqual(t["marks"], round(m, 1) if isinstance(m, (int, float)) else 0)
+
+    def test_marks_missing_or_bad_is_zero_and_whole_is_int(self):
+        ci = base()
+        res = copy.deepcopy(ci.results)
+        res["topics"][0]["marks"] = 16.0
+        res["topics"][1]["marks"] = "lots"
+        res["topics"][2]["marks"] = 2.25
+        del res["topics"][3]["marks"]
+        t = run(with_(ci, results=res))[0]["topics"]
+        self.assertEqual([t[0]["marks"], t[1]["marks"], t[2]["marks"], t[3]["marks"]], [16, 0, 2.2, 0])
+        self.assertIsInstance(t[0]["marks"], int)
+
+    def test_short_notes_land_on_their_topic_only(self):
+        ci = base()
+        key = ci.results["topics"][0]["key"]
+        course, _ = run(with_(ci, short_notes={key: ["a", "b"], "NOT_A_TOPIC": ["c"]}))
+        self.assertEqual(course["topics"][0]["short"], ["a", "b"])
+        self.assertTrue(all("short" not in t for t in course["topics"][1:]))
+
+    def test_no_short_key_without_notes(self):
+        course, _ = run(base())
+        self.assertTrue(all("short" not in t for t in course["topics"]))

@@ -143,11 +143,22 @@ def build_practice_set2(ci: CourseInput, vocab, set1: PaperSet) -> PaperSet | No
     return {"A": a, "B": b}
 
 
+def family_of(ci: CourseInput, key: str) -> str:
+    """The topic's family from topics.json, else the topic's own key."""
+    fam = (ci.topics.get(key) or {}).get("family")
+    return fam if isinstance(fam, str) and fam else key
+
+
+def has_families(ci: CourseInput) -> bool:
+    return any(family_of(ci, t["key"]) != t["key"] for t in ci.results["topics"])
+
+
 def coverage(ci: CourseInput, *sets: PaperSet | None) -> tuple[int, int]:
-    """(topics with at least one question in the given sets, topics)."""
-    keys = {t["key"] for t in ci.results["topics"]}
-    hit = {q["topic"] for s in sets if s is not None for q in _flat(s)}
-    return len(keys & hit), len(keys)
+    """(topic families with at least one question in the given sets, topic families). A topic without a
+    family is its own family."""
+    fams = {t["key"]: family_of(ci, t["key"]) for t in ci.results["topics"]}
+    hit = {fams[q["topic"]] for s in sets if s is not None for q in _flat(s) if q["topic"] in fams}
+    return len(hit), len(set(fams.values()))
 
 
 def model_left_out(ci: CourseInput, set1: PaperSet | None) -> int:

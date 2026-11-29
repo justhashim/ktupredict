@@ -26,6 +26,7 @@ class CourseInput:
     forecast_md: str
     notes_text: str
     practice: list = field(default_factory=list)  # validated practice.json questions (first-exam tier)
+    short_notes: dict = field(default_factory=dict)  # validated short_notes.json: topic key -> list of points
 
     @property
     def code(self) -> str:
@@ -67,6 +68,42 @@ def load_practice(path: Path) -> list[dict]:
     return out
 
 
+MAX_SHORT_POINTS = 8
+MAX_SHORT_LEN = 300
+
+
+def clean_short_points(points) -> list[str] | None:
+    """1-8 strings, each 1-300 characters after collapsing whitespace; anything else is dropped (None)."""
+    if not isinstance(points, list) or not 1 <= len(points) <= MAX_SHORT_POINTS:
+        return None
+    out = []
+    for p in points:
+        if not isinstance(p, str):
+            return None
+        p = " ".join(p.split())
+        if not 1 <= len(p) <= MAX_SHORT_LEN:
+            return None
+        out.append(p)
+    return out
+
+
+def load_short_notes(path: Path) -> dict[str, list[str]]:
+    """short_notes.json is untrusted text: {"notes": {KEY: {"points": [...]}}}. Invalid entries are dropped."""
+    if not path.is_file():
+        return {}
+    try:
+        data = _json(path)
+    except ValueError:
+        return {}
+    notes = data.get("notes") if isinstance(data, dict) else None
+    out: dict[str, list[str]] = {}
+    for key, v in (notes.items() if isinstance(notes, dict) else []):
+        pts = clean_short_points(v.get("points")) if isinstance(v, dict) else None
+        if pts:
+            out[key] = pts
+    return out
+
+
 def load_course(folder: Path) -> CourseInput:
     folder = Path(folder)
     missing = [n for n in REQUIRED if not (folder / n).is_file()]
@@ -88,4 +125,5 @@ def load_course(folder: Path) -> CourseInput:
         forecast_md=(folder / "FORECAST.md").read_text(encoding="utf-8"),
         notes_text="\n".join(notes),
         practice=load_practice(folder / "practice.json"),
+        short_notes=load_short_notes(folder / "short_notes.json"),
     )
