@@ -218,3 +218,14 @@ test('breadcrumb links are 44px tall', async () => {
   for (const a of links) assert.ok(((await a.boundingBox())?.height ?? 0) >= 44);
   await page.close();
 });
+
+test('chai: mobile shows only the end card, desktop also shows the rail card', async () => {
+  const page = await browser.newPage({ viewport: { width: 375, height: 812 } });
+  await page.goto(`${base}/PCCST503/`);
+  const visible = async () => page.locator('.support').evaluateAll((els) => els.filter((e) => e.getClientRects().length > 0).map((e) => e.className));
+  assert.equal((await visible()).length, 1, 'mobile');
+  assert.ok((await page.locator('.support.end').isVisible()));
+  await page.setViewportSize({ width: 1280, height: 900 });
+  assert.equal((await visible()).length, 2, 'desktop');
+  await page.close();
+});
