@@ -27,7 +27,7 @@
   --fs-xs: 0.8125rem; --fs-base: 1rem; --fs-md: 1.25rem; --fs-lg: 1.5625rem; --fs-xl: 1.953rem; --fs-2xl: 2.441rem; --fs-3xl: 3.052rem; --fs-4xl: 3.815rem;
   --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 64px;
   --r-ctl: 4px; --r-sheet: 2px; --r-pill: 4px;
-  --ease: cubic-bezier(0.2, 0.9, 0.3, 1.25);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --t-fast: 120ms; --t-mid: 160ms; --t-slow: 280ms;
   --fs-s: var(--fs-base); --fs-m: var(--fs-base); --fs-l: var(--fs-md);
   color-scheme: light;
@@ -92,17 +92,9 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 /* the key number on a page: boxed like a value in a drawing's title block */
 .hl { display: inline-block; color: var(--blue-deep); padding: 0 0.16em; border: 2px solid var(--blue); line-height: 1.05; }
 
-/* the rubber stamp */
-.stamp {
-  display: inline-block; font: 800 var(--fs-xs)/1 var(--font); font-variation-settings: "wdth" 75; letter-spacing: 0.08em; text-transform: uppercase;
-  color: var(--stamp); border: 2px solid var(--stamp); border-radius: 3px; padding: 4px 7px 3px; transform: rotate(-4deg);
-  -webkit-mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='90' height='40'><filter id='s'><feTurbulence type='fractalNoise' baseFrequency='0.55' numOctaves='2' seed='4'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -2.2 1.75'/></filter><rect width='100%' height='100%' filter='url(%23s)'/></svg>");
-  mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='90' height='40'><filter id='s'><feTurbulence type='fractalNoise' baseFrequency='0.55' numOctaves='2' seed='4'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -2.2 1.75'/></filter><rect width='100%' height='100%' filter='url(%23s)'/></svg>");
-}
-/* the one motion on the site: a stamp lands when its row first scrolls into view */
-.js .stamp[data-land] { opacity: 0; transform: scale(1.7) rotate(-14deg); }
-.js .stamp[data-land].in { animation: land var(--t-slow) var(--ease) forwards; animation-delay: calc(var(--i, 0) * 90ms); }
-@keyframes land { 0% { opacity: 0; transform: scale(1.7) rotate(-14deg); } 70% { opacity: 1; transform: scale(0.94) rotate(-3deg); } 100% { opacity: 0.92; transform: scale(1) rotate(-4deg); } }
+/* tags on top topics slide into place once, when their row first scrolls into view */
+@keyframes land { from { opacity: 0; transform: translateX(-6px); } to { opacity: 1; transform: none; } }
+.stamp { display: inline-block; font: 800 var(--fs-xs)/1 var(--font); font-variation-settings: "wdth" 78; letter-spacing: 0.08em; text-transform: uppercase; color: var(--on-hl); background: var(--blue); border-radius: 2px; padding: 4px 7px 3px; }
 
 /* header: the sheet's border, a heavy rule over a thin one */
 .site-header { border-bottom: 1px solid var(--toner); box-shadow: 0 3px 0 -1px var(--paper), 0 4px 0 -1px var(--toner); background: var(--paper); margin-bottom: 4px; }
@@ -124,5 +116,5 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
-  .js .stamp[data-land] { opacity: 0.92; transform: rotate(-4deg); }
+  .js .stamp[data-land], .js .topic .meta .tier.must { opacity: 1; transform: none; }
 }

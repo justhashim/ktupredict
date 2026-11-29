@@ -12,7 +12,7 @@ const pct = (x: number) => `${Math.round(x)}%`;
     <span class="l3">Random picks: {h.random}/{h.total}</span>
   </p>
   {bar && (
-    <p class="bar" role="note"><strong>Below our usual bar:</strong> on past papers this ranking beat random picks by about {Math.round(bar.gain)} points; we normally require {Math.round(bar.needed)}. It was released early for the 1 Dec exam. Use it as a rough priority and cover every module.</p>
+    <p class="bar" role="note"><strong>Below our usual bar:</strong> on past papers this ranking beat random picks by about {Math.round(bar.gain)} points; we normally require {Math.round(bar.needed)}. {bar.reason} Use it as a rough priority and cover every module.</p>
   )}
   {ho && (
     <p class="holdout">On the {ho.paper ?? 'newest paper'} (newest paper, not used to rank): {pct(ho.pct)} of marks vs {pct(ho.random_pct)} for random picks, at {ho.share}.{ho.optimistic && ' This is probably a little optimistic, because topics were edited after that paper was seen.'}</p>

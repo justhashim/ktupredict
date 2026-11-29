@@ -18,18 +18,21 @@
 .topic .tn { text-wrap: balance; }
 .topic .meta { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; font-size: var(--fs-xs); line-height: 1.4; color: var(--muted); max-width: none; }
 .topic .meta a { color: var(--pen); }
-/* tiers: Must do is a rubber stamp, High is underlined in pen, Quick revise is plain */
+/* tiers: Must do is a solid blue tag, High is underlined, Quick revise is plain */
 .topic .meta .tier { font-weight: 700; color: var(--ink); }
 .topic .meta .tier.must {
-  color: var(--stamp); border: 2px solid var(--stamp); border-radius: 3px; padding: 3px 6px 2px; transform: rotate(-4deg);
-  font: 800 0.72rem/1 var(--font); font-variation-settings: "wdth" 75; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.92;
+  color: var(--on-hl); background: var(--blue); border-radius: 2px; padding: 3px 7px 2px;
+  font: 800 0.72rem/1 var(--font); font-variation-settings: "wdth" 78; letter-spacing: 0.08em; text-transform: uppercase;
 }
 .topic .meta .tier.high { text-decoration: underline 2px var(--pen); text-underline-offset: 4px; }
 .topic .meta .tier.quick { font-weight: 500; color: var(--muted); }
-.js .topic .meta .tier.must { opacity: 0; transform: scale(1.7) rotate(-14deg); }
+.js .topic .meta .tier.must {
+  color: var(--on-hl); background: var(--blue); border-radius: 2px; padding: 3px 7px 2px;
+  font: 800 0.72rem/1 var(--font); font-variation-settings: "wdth" 78; letter-spacing: 0.08em; text-transform: uppercase;
+}
 .js .topic .meta .tier.must.in { animation: land var(--t-slow) var(--ease) forwards; animation-delay: calc(var(--i, 0) * 90ms); }
 .topic .chip { font: 800 0.72rem/1 var(--font); font-variation-settings: "wdth" 75; letter-spacing: 0.06em; text-transform: uppercase; padding: 3px 6px 2px; border-radius: 3px; white-space: nowrap; }
-.topic .chip.came { color: var(--stamp); border: 2px solid var(--stamp); transform: rotate(-4deg); display: inline-block; }
+.topic .chip.came { color: var(--on-hl); background: var(--blue); display: inline-block; }
 .topic .chip.no { color: var(--muted); border: 1.5px dashed var(--rule); }
 
 /* the squares: one per 10% of past papers that asked this topic */
