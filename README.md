@@ -49,7 +49,7 @@ The course JSON gets `status: "live"`, `headline: null` and a `first_exam` block
 
 ## Skill changes the site depends on
 
-- Record a `url` for each notes record in `materials.json` (the Drive `/file/d/<id>/view` link; `fetch.py` already sees the file id). Until then, topics show "Module 3 notes · pages 55-79" and the notes file name without a link. Re-run `ktu.py prepare` after the change.
+- Done (skill v1.5.0): each notes record in `materials.json` has a `url` (the Drive `/file/d/<id>/view` link). Notes links now resolve offline from `materials.json` (`exporter/links.py`), in this order: the exact file named in the topic's `notes_src` (stems compared without `.pdf` and surrounding spaces, case-sensitive first, then case-insensitive), the same file through the `--drive` resolver, the module's first notes url from `materials.json`, then the `--drive` module fallback. A notes file name is matched to a module by an `M`, `MOD` or `MODULE` token (1 to 6, such as "CN Module 1" or "PBCST504 MC M4"); a name that names several modules ("M1-M4 FULL") or only a course code gets none. Every url still goes through `is_allowed_url`. Old predictor folders without a `url` still show "Module 3 notes · pages 55-79" and the file name without a link; re-run `ktu.py prepare` to refresh them.
 - Store the "looks like a different course" warning in `results.json` `warnings`, so the gate can see it (today it is only in console output and `FORECAST.md` when present).
 
 ## Safety rules

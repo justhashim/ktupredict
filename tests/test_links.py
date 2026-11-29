@@ -1,6 +1,6 @@
 import unittest
 
-from exporter.links import NotesLink, is_allowed_url, notes_files, notes_links, notes_urls
+from exporter.links import NotesLink, is_allowed_url, module_in_name, notes_file_urls, notes_files, notes_links, notes_urls
 
 
 class LinkTests(unittest.TestCase):
@@ -45,6 +45,95 @@ class LinkTests(unittest.TestCase):
 
     def test_malformed_page_ref_skipped(self):
         self.assertEqual(notes_links({"notes": ["garbage"]}, {}, {}), [])
+
+    def test_module_in_name(self):
+        cases = {
+            "M1 MC -KTUNOTES.LIVE.pdf": 1, "CN Module 1-KTUNOTES.LIVE.pdf": 1, "ML MOD 3-KTUNOTES.LIVE.pdf": 3,
+            "PCCST503 ML M2-KTUNOTES.LIVE.pdf": 2, "GYMAT301 M3 -KTUNOTES.LIVE.pdf": 3,
+            "GAMAT301 module1-KTUNOTES.LIVE.pdf": 1, "PBCST504 MC M4-KTUNOTES.LIVE.pdf": 4,
+            "DAA m5_notes.pdf": 5, "X MODULE_06.pdf": 6, "X M 02.pdf": 2, "M3 MC- KTUNOTES.LIVE .pdf": 3,
+        }
+        for name, want in cases.items():
+            self.assertEqual(module_in_name(name), want, name)
+
+    def test_module_in_name_none(self):
+        for name in ["DAA M1-M4 FULL SHORT-KTUNOTES.LIVE.pdf", "M1 & M2 notes.pdf", "PCCST503 full.pdf",
+                     "GAMAT301.pdf", "GAMAT301 syllabus.pdf", "ML notes.pdf", "M7 extra.pdf", "MOD 7.pdf",
+                     "M10 x.pdf", "M11.pdf", "AM1 x.pdf", "M0 x.pdf", "M1 module 2.pdf"]:
+            self.assertIsNone(module_in_name(name), name)
+
+    def test_files_map_new_names(self):
+        recs = [{"kind": "notes", "name": "CN Module 1-KTUNOTES.LIVE.pdf"}, {"kind": "notes", "name": "DAA M1-M4 FULL.pdf"}]
+        self.assertEqual(notes_files({"records": recs}), {1: "CN Module 1-KTUNOTES.LIVE.pdf"})
+
+    A = "https://drive.google.com/file/d/AAAAAAAAAA/view"
+    B = "https://drive.google.com/file/d/BBBBBBBBBB/view"
+    MOD = "https://drive.google.com/file/d/MMMMMMMMMM/view"
+
+    def _mat(self):
+        return {"records": [
+            {"kind": "notes", "name": "M1 MC -KTUNOTES.LIVE.pdf", "url": self.A},
+            {"kind": "notes", "name": "M1 MC part2-KTUNOTES.LIVE.pdf", "url": self.B},
+            {"kind": "notes", "name": "M3 MC- KTUNOTES.LIVE .pdf", "url": self.MOD},
+            {"kind": "notes", "name": "M4 bad.pdf", "url": "https://evil.com/x"},
+            {"kind": "paper", "name": "M2 p.pdf", "url": self.A}]}
+
+    def test_exact_file_by_notes_src(self):
+        m = self._mat()
+        fu = notes_file_urls(m)
+        meta = {"notes": ["M1:3-5", "M1:9"],
+                "notes_src": [["M1 MC -KTUNOTES.LIVE", 3, 5], ["M1 MC part2-KTUNOTES.LIVE", 9, 9]]}
+        got = notes_links(meta, notes_urls(m), notes_files(m), None, None, fu)
+        self.assertEqual(got, [NotesLink(1, "3-5", self.A, None), NotesLink(1, "9", self.B, None)])
+
+    def test_stem_matching_whitespace_and_case(self):
+        fu = notes_file_urls(self._mat())
+        self.assertEqual(fu.get("M3 MC- KTUNOTES.LIVE "), self.MOD)
+        self.assertEqual(fu.get("m3 mc- ktunotes.live.pdf"), self.MOD)
+        self.assertEqual(fu.get("  M1 MC -KTUNOTES.LIVE.PDF "), self.A)
+        self.assertIsNone(fu.get("M9 nothing"))
+
+    def test_case_sensitive_first(self):
+        recs = {"records": [{"kind": "notes", "name": "M1 a.pdf", "url": self.A},
+                            {"kind": "notes", "name": "M1 A.pdf", "url": self.B}]}
+        fu = notes_file_urls(recs)
+        self.assertEqual(fu.get("M1 A"), self.B)
+        self.assertEqual(fu.get("M1 a"), self.A)
+        self.assertEqual(fu.get("m1 a"), self.A)
+
+    def test_disallowed_url_dropped_from_file_map(self):
+        fu = notes_file_urls(self._mat())
+        self.assertIsNone(fu.get("M4 bad"))
+        meta = {"notes": ["M4:2"], "notes_src": [["M4 bad", 2, 2]]}
+        got = notes_links(meta, {}, {4: "M4 bad.pdf"}, None, None, fu)
+        self.assertEqual(got, [NotesLink(4, "2", None, "M4 bad.pdf")])
+
+    def test_fallback_to_module_url_when_src_unknown(self):
+        m = self._mat()
+        meta = {"notes": ["M1:3-5"], "notes_src": [["Other file", 3, 5]]}
+        got = notes_links(meta, notes_urls(m), notes_files(m), None, None, notes_file_urls(m))
+        self.assertEqual(got, [NotesLink(1, "3-5", self.A, None)])
+
+    def test_materials_file_beats_drive_resolver(self):
+        class Drive:
+            def url_for_file(self, name): return "https://drive.google.com/file/d/DDDDDDDDDD/view"
+            def url_for_module(self, m): return "https://drive.google.com/file/d/EEEEEEEEEE/view"
+            def __bool__(self): return True
+        m = self._mat()
+        meta = {"notes": ["M1:3-5", "M1:20"], "notes_src": [["M1 MC -KTUNOTES.LIVE", 3, 5], ["Unknown", 20, 20]]}
+        got = notes_links(meta, notes_urls(m), notes_files(m), Drive(), None, notes_file_urls(m))
+        self.assertEqual([l.url for l in got], [self.A, "https://drive.google.com/file/d/DDDDDDDDDD/view"])
+
+    def test_no_materials_url_behaves_as_before(self):
+        meta = {"notes": ["M3:55-79"], "notes_src": [["M3 x", 55, 79]]}
+        got = notes_links(meta, {}, {3: "M3 x.pdf"}, None, None, notes_file_urls({"records": [{"kind": "notes", "name": "M3 x.pdf"}]}))
+        self.assertEqual(got, [NotesLink(3, "55-79", None, "M3 x.pdf")])
+
+    def test_no_pages_topic_links_module_offline(self):
+        m = self._mat()
+        self.assertEqual(notes_links({}, notes_urls(m), notes_files(m), None, 3, notes_file_urls(m)),
+                         [NotesLink(3, "", self.MOD, None)])
+        self.assertEqual(notes_links({}, {}, {}, None, 3), [])
 
 
 if __name__ == "__main__":

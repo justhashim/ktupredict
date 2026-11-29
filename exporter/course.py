@@ -9,7 +9,7 @@ from .first_exam import build_practice_set2, coverage, model_left_out, syllabus_
 from .garble import build_vocab, question_clean, strip_notes
 from .gate import GateResult, garble_reasons, gate, papers_reasons
 from .headline import Headline, headline, modules_of
-from .links import notes_files, notes_links, notes_urls
+from .links import notes_file_urls, notes_files, notes_links, notes_urls
 from .load import CourseInput
 from .papers import PaperSet, build_set1, build_set2
 
@@ -164,6 +164,7 @@ def build_course(ci: CourseInput, catalogue_entry: dict | None,
 
     ranks = {t["key"]: t["rank"] for t in res["topics"]}
     urls, files = notes_urls(ci.materials), notes_files(ci.materials)
+    file_urls = notes_file_urls(ci.materials)
     no_pages = not any(ci.topics.get(t["key"], {}).get("notes") for t in res["topics"])  # no page data anywhere
     n_topics = len(res["topics"])
     n_papers = len(res.get("papers", []))  # same population as `asked`: the model paper counts
@@ -187,7 +188,7 @@ def build_course(ci: CourseInput, catalogue_entry: dict | None,
             "tier": tier_for(t["rank"], n_topics), "asked": t["asked"], "papers": n_papers,
             "notes": [{"module": l.module, "pages": l.pages, "url": l.url, "file": l.file}
                       for l in notes_links(meta, urls, files, notes_drive,
-                                   t["module"] if no_pages else None)],
+                                   t["module"] if no_pages else None, file_urls)],
             **({"past": past} if past else {}),
             **({"past_total": past_total} if past_total > len(past) else {}),
             **({"came": marks.get(t["key"], 0) > 0, "marks": marks.get(t["key"], 0)} if arch else {}),

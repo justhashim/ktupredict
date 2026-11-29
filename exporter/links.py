@@ -6,7 +6,9 @@ from dataclasses import dataclass
 from urllib.parse import urlsplit
 
 DRIVE_PATH = re.compile(r"^/file/d/[A-Za-z0-9_-]{10,}/view$")
-MODULE_IN_NAME = re.compile(r"^M(\d+)\b")
+# An M / MOD / MODULE token for modules 1-6: not preceded by a letter (so course codes like PCCST503 or GAMAT301 and
+# words like "ML" never match), not followed by a digit.
+MODULE_IN_NAME = re.compile(r"(?i)(?:^|[^A-Za-z])(?:MODULE|MOD|M)[\s_-]*0?([1-6])(?!\d)")
 PAGE_REF = re.compile(r"^M(\d+):(\d+)(?:-(\d+))?$")
 
 
@@ -27,13 +29,52 @@ def is_allowed_url(url: str) -> bool:
     return host in ("ktunotes.in", "ktunotes.live") or host.endswith(".ktunotes.live")
 
 
+def module_in_name(name: str) -> int | None:
+    """The one module (1-6) a notes file name names; None when it names none or several ("M1-M4 FULL")."""
+    found = {int(m.group(1)) for m in MODULE_IN_NAME.finditer(str(name))}
+    return found.pop() if len(found) == 1 else None
+
+
 def _notes_records(materials: dict):
     for r in materials.get("records") or []:
         if not isinstance(r, dict) or r.get("kind") != "notes":
             continue
-        m = MODULE_IN_NAME.match(str(r.get("name", "")))
-        if m:
-            yield int(m.group(1)), r
+        module = module_in_name(r.get("name", ""))
+        if module is not None:
+            yield module, r
+
+
+def _stem(name: str) -> str:
+    return re.sub(r"(?i)\.pdf\s*$", "", str(name).strip()).strip()
+
+
+class FileUrls:
+    """Notes file stem -> allowed url, from materials records. Exact (case-sensitive) match first, then case-insensitive."""
+
+    def __init__(self) -> None:
+        self._exact: dict[str, str] = {}
+        self._folded: dict[str, str] = {}
+
+    def add(self, name: str, url: str) -> None:
+        stem = _stem(name)
+        if stem:
+            self._exact.setdefault(stem, url)
+            self._folded.setdefault(stem.casefold(), url)
+
+    def get(self, name: str) -> str | None:
+        stem = _stem(name)
+        return self._exact.get(stem) or self._folded.get(stem.casefold())
+
+    def __bool__(self) -> bool:
+        return bool(self._exact)
+
+
+def notes_file_urls(materials: dict) -> FileUrls:
+    out = FileUrls()
+    for r in materials.get("records") or []:
+        if isinstance(r, dict) and r.get("kind") == "notes" and is_allowed_url(r.get("url", "")):
+            out.add(r.get("name", ""), r["url"])
+    return out
 
 
 def notes_urls(materials: dict) -> dict[int, str]:
@@ -72,9 +113,10 @@ def _src_for(ref_index: int, module: int, pages: str, notes_src: list, n_refs: i
 
 
 def notes_links(topic_meta: dict, urls: dict[int, str], files: dict[int, str], drive=None,
-                topic_module: int | None = None) -> list[NotesLink]:
-    """`drive` (notes_drive.DriveNotes) resolves file names to Drive URLs; the exact notes_src file wins, then the
-    module's first notes file. A topic with no page references still links its own module's notes file."""
+                topic_module: int | None = None, file_urls: FileUrls | None = None) -> list[NotesLink]:
+    """Order: the exact notes_src file's url from materials (`file_urls`), the same file via `drive`
+    (notes_drive.DriveNotes), the module's materials url, then the drive module fallback. A topic with no page
+    references still links its own module's notes file."""
     refs = list(topic_meta.get("notes", []))
     notes_src = topic_meta.get("notes_src") or []
     out = []
@@ -86,19 +128,22 @@ def notes_links(topic_meta: dict, urls: dict[int, str], files: dict[int, str], d
         pages = m.group(2) if m.group(3) is None else f"{m.group(2)}-{m.group(3)}"
         url = None
         file = files.get(module)
-        if drive:
-            src = _src_for(i, module, pages, notes_src, len(refs))
-            if src is not None:
+        src = _src_for(i, module, pages, notes_src, len(refs)) if (drive or file_urls) else None
+        if src is not None:
+            if file_urls:
+                url = file_urls.get(str(src[0]))
+            if drive:
                 file = str(src[0])
-                url = drive.url_for_file(file)
+                if url is None:
+                    url = drive.url_for_file(file)
         if url is None:
             url = urls.get(module)
         if url is None and drive:
             rec = files.get(module)
             url = (drive.url_for_file(rec) if rec else None) or drive.url_for_module(module)
         out.append(NotesLink(module, pages, url, None if url else file))
-    if not out and drive and topic_module is not None:
-        url = urls.get(topic_module) or drive.url_for_module(topic_module)
+    if not out and topic_module is not None and (drive or urls):
+        url = urls.get(topic_module) or (drive.url_for_module(topic_module) if drive else None)
         if url:
             out.append(NotesLink(topic_module, "", url, None))
     return out
