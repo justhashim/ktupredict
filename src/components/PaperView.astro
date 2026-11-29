@@ -1,5 +1,6 @@
 ---
 import type { PaperSet, PaperQuestion } from '../lib/courses.ts';
+import { sessionLabels } from '../lib/links.ts';
 interface Props { set: PaperSet; partAMarks: number; partBMarks: number; archive?: boolean }
 const { set, partAMarks, partBMarks, archive = false } = Astro.props;
 const marks = (q: PaperQuestion) => `${q.marks} mark${q.marks === 1 ? '' : 's'}`;
@@ -12,7 +13,7 @@ const marks = (q: PaperQuestion) => `${q.marks} mark${q.marks === 1 ? '' : 's'}`
         <span class="qn">{q.n}</span>
         <div>
           <p class="qt">{q.text}</p>
-          <p class="qm"><span class="mk">{marks(q)}</span>{q.seen.length > 0 && <span>asked {q.seen.join(', ')}</span>}{q.topic_rank != null && <a href={`#t${q.topic_rank}`}>topic {q.topic_rank} and notes</a>}{archive && <span class:list={['res', { hit: q.topic_came }]}>{q.topic_came ? 'topic came' : 'topic did not come'}</span>}</p>
+          <p class="qm"><span class="mk">{marks(q)}</span>{q.seen.length > 0 && <span title={q.seen.join(', ')}>Asked {sessionLabels(q.seen).join(', ')}</span>}{q.topic_rank != null && <a href={`#t${q.topic_rank}`}>Topic {q.topic_rank}</a>}{archive && <span class:list={['res', { hit: q.topic_came }]}>{q.topic_came ? 'topic came' : 'topic did not come'}</span>}</p>
         </div>
       </li>
     ))}
@@ -30,7 +31,7 @@ const marks = (q: PaperQuestion) => `${q.marks} mark${q.marks === 1 ? '' : 's'}`
                 <span class="qn">{q.n}</span>
                 <div>
                   <p class="qt">{q.text}</p>
-                  <p class="qm"><span class="mk">{marks(q)}</span>{q.seen.length > 0 && <span>asked {q.seen.join(', ')}</span>}{q.topic_rank != null && <a href={`#t${q.topic_rank}`}>topic {q.topic_rank} and notes</a>}{archive && <span class:list={['res', { hit: q.topic_came }]}>{q.topic_came ? 'topic came' : 'topic did not come'}</span>}</p>
+                  <p class="qm"><span class="mk">{marks(q)}</span>{q.seen.length > 0 && <span title={q.seen.join(', ')}>Asked {sessionLabels(q.seen).join(', ')}</span>}{q.topic_rank != null && <a href={`#t${q.topic_rank}`}>Topic {q.topic_rank}</a>}{archive && <span class:list={['res', { hit: q.topic_came }]}>{q.topic_came ? 'topic came' : 'topic did not come'}</span>}</p>
                 </div>
               </li>
             ))}
@@ -41,20 +42,20 @@ const marks = (q: PaperQuestion) => `${q.marks} mark${q.marks === 1 ? '' : 's'}`
   ))}
 </div>
 <style>
-  .paper { display: grid; gap: 14px; background: var(--sheet); color: var(--sheet-fg); border: 1px solid var(--sheet-line); border-left: 2px solid var(--margin); border-radius: 3px; padding: 20px 18px 24px 20px; }
+  .paper { display: grid; gap: var(--s3); background: var(--sheet); color: var(--sheet-fg); border: 1px solid var(--sheet-line); border-radius: var(--r-sheet); padding: var(--s5) var(--s4) var(--s5); }
   .paper a { color: var(--sheet-fg); }
-  h3 { font-size: var(--fs-l); margin-top: 6px; border-bottom: 2px solid var(--sheet-fg); padding-bottom: 6px; }
-  h3 .rule { font: 400 var(--fs-m) var(--body); color: var(--sheet-muted); margin-left: 8px; letter-spacing: 0; }
+  h3 { font-size: var(--fs-md); margin-top: var(--s2); border-bottom: 2px solid var(--sheet-fg); padding-bottom: 6px; }
+  h3 .rule { font: 400 var(--fs-base) var(--body); color: var(--sheet-muted); margin-left: var(--s2); letter-spacing: 0; }
   h3:first-child { margin-top: 0; }
   .qlist { list-style: none; margin: 0; padding: 0; display: grid; }
-  .q { display: grid; grid-template-columns: 2.4rem 1fr; gap: 8px; padding: 12px 0; border-bottom: 1px solid var(--sheet-line); }
-  .qn { font: 700 1.1rem/1.5 var(--display); text-align: right; }
+  .q { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: var(--s2); padding: var(--s3) 0; border-bottom: 1px solid var(--sheet-line); }
+  .qn { font: 700 var(--fs-base)/1.55 var(--display); text-align: right; }
   .qt { margin: 0; }
-  .qm { margin: 4px 0 0; font-size: var(--fs-s); color: var(--sheet-muted); display: flex; flex-wrap: wrap; gap: 2px 16px; }
+  .qm { margin: var(--s1) 0 0; font-size: var(--fs-xs); color: var(--sheet-muted); display: flex; flex-wrap: wrap; gap: 0 12px; max-width: none; }
   .qm .mk { font-weight: 700; color: var(--sheet-fg); }
   .qm .res { font-weight: 700; }
   .qm .res.hit { color: var(--on-hl); background-image: linear-gradient(var(--hl), var(--hl)); background-size: 100% 100%; padding: 0 0.25em; border-radius: 2px; }
-  .group { display: grid; gap: 4px; }
-  .glabel { margin: 8px 0 0; font-weight: 700; }
-  .or { margin: 0; padding: 6px 0; text-align: center; font: 700 var(--fs-s) var(--body); color: var(--sheet-muted); border-bottom: 1px solid var(--sheet-line); }
+  .group { display: grid; gap: var(--s1); }
+  .glabel { margin: var(--s2) 0 0; font-weight: 700; }
+  .or { margin: 0; padding: 6px 0; text-align: center; font: 700 var(--fs-xs) var(--body); color: var(--sheet-muted); border-bottom: 1px solid var(--sheet-line); }
 </style>
