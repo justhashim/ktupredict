@@ -5,7 +5,7 @@
 # KTUPredict
 
 [![tests](https://github.com/justhashim/ktupredict/actions/workflows/tests.yml/badge.svg)](https://github.com/justhashim/ktupredict/actions/workflows/tests.yml)
-[![Live site](https://img.shields.io/badge/live-ktupredict.vercel.app-111?style=flat-square)](https://ktupredict.vercel.app)
+[![Live site](https://img.shields.io/badge/live-ktupredict.live-111?style=flat-square)](https://ktupredict.live)
 ![Node.js](https://img.shields.io/badge/Node.js-%3E%3D22.22-3c873a?style=flat-square)
 
 [Run locally](#run-locally) · [Publish a course](#publish-a-course) · [How forecasts work](#how-forecasts-work)
