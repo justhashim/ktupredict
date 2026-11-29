@@ -8,9 +8,12 @@ export interface Topic {
 }
 export interface PaperQuestion { n: string; text: string; marks: number; topic_rank: number | null; seen: string[] }
 export interface PaperSet { A: PaperQuestion[]; B: { module: number; options: PaperQuestion[][] }[] }
+export interface HoldoutLine {
+  paper: string | null; share: string; pct: number; random_pct: number; gain_pp: number; optimistic: boolean;
+}
 export interface Headline {
   n: number; of: number; score: number; random: number; total: number;
-  basis: 'holdout' | 'backtest'; paper: string | null; share?: string;
+  basis: 'backtest'; share: string; holdout: HoldoutLine | null;
 }
 export interface Course {
   code: string; name: string; old_codes: string[]; branches: string[]; semester: string | null; scheme: string;
@@ -19,7 +22,7 @@ export interface Course {
   headline: Headline | null; topics: Topic[]; predicted: PaperSet | null; backup: PaperSet | null;
   module_notes: { module: number; text: string }[];
   confidence: {
-    papers_used: string[]; basis: string | null; paper: string | null; optimistic?: boolean;
+    papers_used: string[]; basis: string | null;
     backtest: Record<string, { mean: number; worst: number; random: number }>; counts: { papers: number; questions: number };
   };
   pdf: { set1: string | null; set2: string | null };

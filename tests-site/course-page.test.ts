@@ -18,18 +18,37 @@ test('title and headline', () => {
   assert.match(html, /<title>PCCST502 Design and Analysis of Algorithms: important topics and predicted paper \| KTUPredict<\/title>/);
   assert.match(html, /<link rel="canonical" href="https:\/\/ktupredict\.vercel\.app\/PCCST502\/"/);
   const h = daa.headline;
-  assert.ok(text.includes(`Study these ${h.n} topics → about ${h.score}/60 on the model paper (random picks: ${h.random}/60)`), text.slice(0, 600));
+  assert.ok(text.includes(`Study these ${h.n} topics → about ${h.score}/60 on past papers (random picks: ${h.random}/60)`), text.slice(0, 600));
+  assert.ok(!/on the model paper|on the last paper/.test(text));
 });
 
-test('headline says last paper only for a real paper', () => {
+test('holdout line sits under the headline, with optimistic wording only when marked', () => {
+  assert.ok(text.includes('On the Model paper (newest paper, not used to rank): 80% of marks vs 71% for random picks, at 60%.'), text.slice(0, 900));
+  assert.match(text, /probably a little optimistic/);
   const t = textOf(main(readPage('PCEOT501')));
-  assert.match(t, /Study these \d+ topics → about \d+\/60 on the last paper \(random picks: \d+\/60\)/);
+  assert.ok(t.includes('On the Nov 2026 (newest paper, not used to rank): 83% of marks vs 70% for random picks, at 60%.'));
+  assert.doesNotMatch(t, /probably a little optimistic/);
 });
 
-test('headline wording for a backtest basis', () => {
-  const t = textOf(main(readPage('BTK101')));
-  assert.match(t, /about \d+\/60 on past papers \(random picks: \d+\/60\)/);
-  assert.ok(!/on the last paper/.test(t));
+test('even-with-random caveat only when the holdout gain is below 5 points', () => {
+  const caveat = 'On the newest paper this ranking is about even with random picks. Cover every module.';
+  assert.ok(textOf(main(readPage('BTK101'))).includes(caveat));
+  assert.ok(!text.includes(caveat));
+  assert.ok(!textOf(main(readPage('PCEOT501'))).includes(caveat));
+});
+
+test('no holdout line without a holdout', () => {
+  const t = textOf(main(xss));
+  assert.ok(!/newest paper/.test(t));
+  assert.match(t, /on past papers \(random picks/);
+});
+
+test('headline never says last paper', () => {
+  for (const code of ['PCEOT501', 'BTK101']) {
+    const t = textOf(main(readPage(code)));
+    assert.match(t, /Study these \d+ topics → about \d+\/60 on past papers \(random picks: \d+\/60\)/);
+    assert.ok(!/on the last paper/.test(t));
+  }
   assert.ok(!/href="\/pdf\/BTK101/.test(readPage('BTK101')));
 });
 
@@ -124,6 +143,17 @@ test('how sure are we is collapsed', () => {
   assert.doesNotMatch(html, /ktu\.py|prepare/);
   assert.match(textOf(html), /Built from \d+ papers and \d+ questions/);
   assert.match(text, /How sure are we\?/);
+});
+
+test('how sure are we states the rule and the newest-paper check', () => {
+  const t = textOf(html);
+  assert.match(t, /average of predicting each past paper from the papers before it/);
+  assert.match(t, /beat random picks by at least 10 points on average at 30%, 40%, 50% and 60%/);
+  assert.match(t, /Model paper\) was kept apart and not used to rank topics/);
+  assert.match(t, /at least as good as random picks on it/);
+  assert.match(t, /probably a little optimistic/);
+  assert.doesNotMatch(t, /track record/i);
+  assert.match(textOf(xss), /No separate newest-paper check was available/);
 });
 
 test('not-ready course not shown as live', () => {
