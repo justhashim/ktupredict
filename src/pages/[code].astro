@@ -33,7 +33,7 @@ const description = archive
   ? `${name} (${code}): ranked topics, notes pages and ${course.backup ? 'two predicted papers' : 'a predicted paper'} for the KTU exam.`
   : `${name} (${code}): not ready yet. Request it and the most-requested KTU courses get forecast next.`;
 ---
-<Base title={title} description={description}>
+<Base title={title} description={description} noindex={!course}>
   <div class:list={['wrap', { course: !!course }]}>
     {course ? (
       <>
