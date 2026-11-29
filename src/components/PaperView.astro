@@ -5,22 +5,22 @@ const { set, partAMarks, partBMarks } = Astro.props;
 const marks = (q: PaperQuestion) => `${q.marks} mark${q.marks === 1 ? '' : 's'}`;
 ---
 <div class="paper">
-  <h3>Part A · answer all questions</h3>
+  <h3>Part A <span class="rule">answer all questions</span></h3>
   <ol class="qlist">
     {set.A.map((q) => (
       <li class="q" data-part="A" value={Number(q.n)}>
         <span class="qn">{q.n}</span>
         <div>
           <p class="qt">{q.text}</p>
-          <p class="qm">{marks(q)}{q.seen.length > 0 && <> · asked {q.seen.join(', ')}</>}{q.topic_rank != null && <> · <a href={`#t${q.topic_rank}`}>topic {q.topic_rank} and notes</a></>}</p>
+          <p class="qm"><span class="mk">{marks(q)}</span>{q.seen.length > 0 && <span>asked {q.seen.join(', ')}</span>}{q.topic_rank != null && <a href={`#t${q.topic_rank}`}>topic {q.topic_rank} and notes</a>}</p>
         </div>
       </li>
     ))}
   </ol>
-  <h3>Part B · answer one full question from each module</h3>
+  <h3>Part B <span class="rule">answer one full question from each module</span></h3>
   {set.B.map((blk) => (
     <section class="group" data-module-group={blk.module}>
-      <p class="glabel"><span class={`mod m${blk.module}`}>M{blk.module}</span> Module {blk.module}: answer one of these {blk.options.length} questions</p>
+      <p class="glabel">Module {blk.module}: answer one of these {blk.options.length} questions</p>
       {blk.options.map((opt, i) => (
         <>
           {i > 0 && <p class="or">or</p>}
@@ -30,7 +30,7 @@ const marks = (q: PaperQuestion) => `${q.marks} mark${q.marks === 1 ? '' : 's'}`
                 <span class="qn">{q.n}</span>
                 <div>
                   <p class="qt">{q.text}</p>
-                  <p class="qm">{marks(q)}{q.seen.length > 0 && <> · asked {q.seen.join(', ')}</>}{q.topic_rank != null && <> · <a href={`#t${q.topic_rank}`}>topic {q.topic_rank} and notes</a></>}</p>
+                  <p class="qm"><span class="mk">{marks(q)}</span>{q.seen.length > 0 && <span>asked {q.seen.join(', ')}</span>}{q.topic_rank != null && <a href={`#t${q.topic_rank}`}>topic {q.topic_rank} and notes</a>}</p>
                 </div>
               </li>
             ))}
@@ -41,14 +41,18 @@ const marks = (q: PaperQuestion) => `${q.marks} mark${q.marks === 1 ? '' : 's'}`
   ))}
 </div>
 <style>
-  .paper { display: grid; gap: 14px; }
-  h3 { font-size: 1.05rem; margin-top: 6px; }
-  .qlist { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-  .q { display: grid; grid-template-columns: 2.8rem 1fr; gap: 8px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
-  .qn { font: 800 1.05rem var(--display); color: var(--muted); text-align: right; }
+  .paper { display: grid; gap: 14px; background: var(--sheet); color: var(--sheet-fg); border: 1px solid var(--sheet-line); border-left: 2px solid var(--margin); border-radius: 3px; padding: 20px 18px 24px 20px; }
+  .paper a { color: var(--sheet-fg); }
+  h3 { font-size: var(--fs-l); margin-top: 6px; border-bottom: 2px solid var(--sheet-fg); padding-bottom: 6px; }
+  h3 .rule { font: 400 var(--fs-m) var(--body); color: var(--sheet-muted); margin-left: 8px; letter-spacing: 0; }
+  h3:first-child { margin-top: 0; }
+  .qlist { list-style: none; margin: 0; padding: 0; display: grid; }
+  .q { display: grid; grid-template-columns: 2.4rem 1fr; gap: 8px; padding: 12px 0; border-bottom: 1px solid var(--sheet-line); }
+  .qn { font: 700 1.1rem/1.5 var(--display); text-align: right; }
   .qt { margin: 0; }
-  .qm { margin: 2px 0 0; font: 500 0.78rem var(--mono); color: var(--muted); }
-  .group { display: grid; gap: 8px; }
-  .glabel { margin: 4px 0 0; font: 500 0.82rem var(--mono); color: var(--muted); display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-  .or { margin: 0; text-align: center; font: 700 0.8rem var(--mono); color: var(--muted); }
+  .qm { margin: 4px 0 0; font-size: var(--fs-s); color: var(--sheet-muted); display: flex; flex-wrap: wrap; gap: 2px 16px; }
+  .qm .mk { font-weight: 700; color: var(--sheet-fg); }
+  .group { display: grid; gap: 4px; }
+  .glabel { margin: 8px 0 0; font-weight: 700; }
+  .or { margin: 0; padding: 6px 0; text-align: center; font: 700 var(--fs-s) var(--body); color: var(--sheet-muted); border-bottom: 1px solid var(--sheet-line); }
 </style>
