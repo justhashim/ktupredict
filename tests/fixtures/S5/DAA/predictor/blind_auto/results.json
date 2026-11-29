@@ -1,0 +1,2959 @@
+{
+ "generated": "2026-11-29",
+ "subject": {
+  "code": "PCCST502",
+  "name": "Design and Analysis of Algorithms"
+ },
+ "target": {
+  "label": "Nov 2026",
+  "type": "regular",
+  "course": "PCCST502"
+ },
+ "papers": [
+  {
+   "id": "JUN22_CST306",
+   "label": "Jun 2022 CST306",
+   "type": "regular",
+   "course": "CST306"
+  },
+  {
+   "id": "MAY23_CST306",
+   "label": "May 2023 CST306",
+   "type": "supplementary",
+   "course": "CST306"
+  },
+  {
+   "id": "JUN23_CST306",
+   "label": "Jun 2023 CST306",
+   "type": "regular",
+   "course": "CST306"
+  },
+  {
+   "id": "Y24_CST306",
+   "label": "2024 CST306",
+   "type": "regular",
+   "course": "CST306"
+  },
+  {
+   "id": "JAN24_CST306",
+   "label": "Jan 2024 CST306",
+   "type": "supplementary",
+   "course": "CST306"
+  }
+ ],
+ "n_questions": 131,
+ "n_families": 105,
+ "alpha_history": 0.25,
+ "behaviour": {
+  "per_paper": [
+   {
+    "paper": "May 2023 CST306",
+    "type": "supplementary",
+    "course": "CST306",
+    "questions": 30,
+    "repeats": 6,
+    "rate": 0.2
+   },
+   {
+    "paper": "Jun 2023 CST306",
+    "type": "regular",
+    "course": "CST306",
+    "questions": 21,
+    "repeats": 4,
+    "rate": 0.19047619047619047
+   },
+   {
+    "paper": "2024 CST306",
+    "type": "regular",
+    "course": "CST306",
+    "questions": 28,
+    "repeats": 8,
+    "rate": 0.2857142857142857
+   },
+   {
+    "paper": "Jan 2024 CST306",
+    "type": "supplementary",
+    "course": "CST306",
+    "questions": 24,
+    "repeats": 8,
+    "rate": 0.3333333333333333
+   }
+  ]
+ },
+ "backtest": {
+  "20%": {
+   "mean": 0.3373076923076923,
+   "worst": 0.29,
+   "random": 0.24626794871794871
+  },
+  "30%": {
+   "mean": 0.5556410256410257,
+   "worst": 0.5512820512820513,
+   "random": 0.3481711538461538
+  },
+  "40%": {
+   "mean": 0.5956410256410256,
+   "worst": 0.5512820512820513,
+   "random": 0.45705320512820513
+  },
+  "50%": {
+   "mean": 0.7538461538461538,
+   "worst": 0.7,
+   "random": 0.5691025641025641
+  },
+  "60%": {
+   "mean": 0.8223076923076923,
+   "worst": 0.76,
+   "random": 0.6612615384615386
+  },
+  "70%": {
+   "mean": 0.8715384615384616,
+   "worst": 0.82,
+   "random": 0.7686384615384616
+  },
+  "80%": {
+   "mean": 0.9307692307692308,
+   "worst": 0.9,
+   "random": 0.8602685897435898
+  }
+ },
+ "holdout": [],
+ "topics": [
+  {
+   "rank": 1,
+   "key": "SOLVING_RECURRENCES_MASTER_THEOREM_RECUR",
+   "name": "Solving Recurrences: Master Theorem, Recursion Tree & Substitution Methods",
+   "module": 1,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 5,
+   "p": 0.8964944673219719,
+   "p_history": 0.7959778692878877,
+   "p_notes": 0.93,
+   "covers": [
+    "Clearitt Learning",
+    "Algorithm: Basics",
+    "Performance Analysis",
+    "Space complexity",
+    "Iteration method",
+    "Recursion tree method",
+    "Substitution method",
+    "Master's theorem",
+    "Balanced Search Trees: AVL Trees",
+    "Minimum and maximum height",
+    "Expected Questions",
+    "Define an algorithm. List its characteristics. (Section 1)"
+   ]
+  },
+  {
+   "rank": 2,
+   "key": "COMPLEXITY_THEORY_P_NP_NP_COMPLETE_REDUC",
+   "name": "Complexity Theory: P, NP, NP-Complete, Reductions & Cook's Theorem",
+   "module": 4,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 5,
+   "p": 0.8940004768417077,
+   "p_history": 0.7860019073668307,
+   "p_notes": 0.93,
+   "covers": [
+    "Clearitt Learning",
+    "Complexity Classes: P, NP, NP-Hard, NP-Complete",
+    "Class P",
+    "Class NP",
+    "NP-Completeness Proofs",
+    "CLIQUE is NP-complete",
+    "VERTEX COVER is NP-hard (and NP-complete)",
+    "TSP is NP-complete (HAM-CYCLE ≤p TSP)",
+    "Randomized quick sort",
+    "Expected Questions",
+    "Comparison",
+    "Points to note"
+   ]
+  },
+  {
+   "rank": 3,
+   "key": "SHORTEST_PATH_ALGORITHMS_DIJKSTRA_BELLMA",
+   "name": "Shortest Path Algorithms: Dijkstra & Bellman-Ford",
+   "module": 3,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 5,
+   "p": 0.8931541393334608,
+   "p_history": 0.7826165573338428,
+   "p_notes": 0.93,
+   "covers": [
+    "Clearitt Learning",
+    "Dijkstra's algorithm",
+    "All Pairs Shortest Path: Floyd-Warshall Algorithm",
+    "Expected Questions"
+   ]
+  },
+  {
+   "rank": 4,
+   "key": "CONNECTED_COMPONENTS_STRONGLY_CONNECTED_",
+   "name": "Connected Components & Strongly Connected Components (Kosaraju's Algorithm)",
+   "module": 2,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 2,
+   "p": 0.8511909653822674,
+   "p_history": 0.6799685520719598,
+   "p_notes": 0.9082651031523699,
+   "covers": [
+    "Clearitt Learning",
+    "Depth First Search (DFS)",
+    "Strongly Connected Components (SCC)",
+    "Worked example",
+    "Expected Questions",
+    "While S is not Empty"
+   ]
+  },
+  {
+   "rank": 5,
+   "key": "DYNAMIC_PROGRAMMING_PRINCIPLE_OF_OPTIMAL",
+   "name": "Dynamic Programming: Principle of Optimality, 0/1 Knapsack, Floyd-Warshall & LCS",
+   "module": 3,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 5,
+   "p": 0.8923004958333662,
+   "p_history": 0.7792019833334648,
+   "p_notes": 0.93,
+   "covers": [
+    "Clearitt Learning",
+    "Greedy Strategy",
+    "Control abstraction",
+    "Fractional knapsack problem"
+   ]
+  },
+  {
+   "rank": 6,
+   "key": "DIVIDE_AND_CONQUER_QUICK_SORT_MERGE_SORT",
+   "name": "Divide and Conquer: Quick Sort, Merge Sort & Strassen's Matrix Multiplication",
+   "module": 1,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 5,
+   "p": 0.891439673806879,
+   "p_history": 0.775758695227516,
+   "p_notes": 0.93,
+   "covers": [
+    "Correctness",
+    "Efficiency",
+    "Simplicity",
+    "Scalability",
+    "Maintainability",
+    "SPACE COMPLEXITY",
+    "WHY ANALYZE ALGORITHMS?",
+    "INSERTION SORT ALGORITHM",
+    "BASIC IDEA OF ANALYSIS",
+    "WORST-CASE ANALYSIS",
+    "WHY IGNORE CONSTANTS?",
+    "ANALYSIS OF RECURSIVE ALGORITHMS"
+   ]
+  },
+  {
+   "rank": 7,
+   "key": "BRANCH_AND_BOUND_TRAVELING_SALESPERSON_P",
+   "name": "Branch and Bound: Traveling Salesperson Problem & 0/1 Knapsack",
+   "module": 4,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 5,
+   "p": 0.8751385011711563,
+   "p_history": 0.775758695227516,
+   "p_notes": 0.9082651031523699,
+   "covers": [
+    "Clearitt Learning",
+    "Branch and Bound",
+    "Basic terms",
+    "Three search strategies",
+    "Control abstraction (LC search)",
+    "Backtracking versus Branch and Bound",
+    "Short points to remember",
+    "Travelling Salesman Problem by Branch and Bound",
+    "Worked example (5 cities)",
+    "Algorithm",
+    "Complexity and short points",
+    "Tractable and Intractable Problems"
+   ]
+  },
+  {
+   "rank": 8,
+   "key": "GREEDY_STRATEGY_APPLICATIONS_FRACTIONAL_",
+   "name": "Greedy Strategy & Applications: Fractional Knapsack & Activity Selection Problem",
+   "module": 2,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 5,
+   "p": 0.8497705525601225,
+   "p_history": 0.6990822102404897,
+   "p_notes": 0.9
+  },
+  {
+   "rank": 9,
+   "key": "ASYMPTOTIC_NOTATIONS_BIG_O_BIG_OMEGA_BIG",
+   "name": "Asymptotic Notations: Big-O, Big-Omega, Big-Theta, Little-o & Little-omega",
+   "module": 1,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 5,
+   "p": 0.8905718065968027,
+   "p_history": 0.7722872263872109,
+   "p_notes": 0.93,
+   "covers": [
+    "Clearitt Learning",
+    "Asymptotic Notations",
+    "Properties of asymptotic notations",
+    "Importance of Space Complexity",
+    "CRITERIA FOR A GOOD ALGORITHM",
+    "TIME COMPLEXITY",
+    "INTRODUCTION TO ASYMPTOTIC ANALYSIS",
+    "Order of Growth",
+    "Big-O Notation",
+    "Common Big-O Complexities",
+    "Omega Notation",
+    "Graphical Interpretation"
+   ]
+  },
+  {
+   "rank": 10,
+   "key": "MINIMUM_SPANNING_TREES_KRUSKAL_S_PRIM_S_",
+   "name": "Minimum Spanning Trees: Kruskal's & Prim's Algorithms",
+   "module": 3,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 5,
+   "p": 0.8896970333920267,
+   "p_history": 0.7687881335681064,
+   "p_notes": 0.93,
+   "covers": [
+    "Clearitt Learning",
+    "Minimum Cost Spanning Tree",
+    "Prim's algorithm",
+    "Kruskal's algorithm"
+   ]
+  },
+  {
+   "rank": 11,
+   "key": "BACKTRACKING_N_QUEENS_SUM_OF_SUBSETS_HAM",
+   "name": "Backtracking: N-Queens, Sum of Subsets & Hamiltonian Circuit",
+   "module": 4,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 3,
+   "p": 0.8561221951812279,
+   "p_history": 0.6344887807249118,
+   "p_notes": 0.93
+  },
+  {
+   "rank": 12,
+   "key": "TOPOLOGICAL_SORTING_DFS_FINISH_TIMES_KAH",
+   "name": "Topological Sorting (DFS Finish Times & Kahn's Indegree Algorithm)",
+   "module": 2,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 4,
+   "p": 0.8475502856322781,
+   "p_history": 0.6654058330720025,
+   "p_notes": 0.9082651031523699,
+   "covers": [
+    "Clearitt Learning",
+    "Topological Sorting",
+    "Divide and Conquer",
+    "Control abstraction",
+    "Two-way merge sort"
+   ]
+  },
+  {
+   "rank": 13,
+   "key": "ANALYSIS_OF_NON_RECURSIVE_RECURSIVE_ALGO",
+   "name": "Analysis of Non-Recursive & Recursive Algorithms: Lower Bounds & Order Statistics",
+   "module": 1,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 4,
+   "p": 0.8117149159335361,
+   "p_history": 0.6400092216525591,
+   "p_notes": 0.8689501473605283,
+   "covers": [
+    "Clearitt Learning",
+    "Time complexity",
+    "Best, Worst and Average Case",
+    "Time and Space Complexity of Simple Algorithms",
+    "Rules for reading loops",
+    "Common loop patterns",
+    "Worked examples",
+    "Analysis of Recursive Algorithms",
+    "Recurrence relations",
+    "Common Time Complexities",
+    "SPACE COMPLEXITY",
+    "BEST, AVERAGE, AND WORST CASE ANALYSIS"
+   ]
+  },
+  {
+   "rank": 14,
+   "key": "APPROXIMATION_ALGORITHMS_VERTEX_COVER_TR",
+   "name": "Approximation Algorithms: Vertex Cover & Traveling Salesperson Problem (TSP)",
+   "module": 4,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 3,
+   "p": 0.7408089087647955,
+   "p_history": 0.46653380320639637,
+   "p_notes": 0.8322339439509286,
+   "covers": [
+    "Clearitt Learning",
+    "Approximation Algorithms",
+    "Bin packing"
+   ]
+  },
+  {
+   "rank": 15,
+   "key": "GRAPH_TRAVERSALS_DFS_BFS_EDGE_CLASSIFICA_TRAVERS",
+   "name": "Graph Traversals (DFS & BFS) & Edge Classification: traversal, first, breadth",
+   "module": 2,
+   "notes": [],
+   "notes_parent": [],
+   "parent": "GRAPH_TRAVERSALS_DFS_BFS_EDGE_CLASSIFICA",
+   "asked": 3,
+   "p": 0.6727897455276469,
+   "p_history": 0.6937116621976498,
+   "p_notes": 0.6658157733043126,
+   "family": "Graph Traversals (DFS & BFS) & Edge Classification (other)"
+  },
+  {
+   "rank": 16,
+   "key": "DYNAMIC_PROGRAMMING_MATRIX_CHAIN_MULTIPL_SEQUENC",
+   "name": "Dynamic Programming: Matrix Chain Multiplication & Optimal Binary Search Trees (OBST): sequence, whose, dimensions",
+   "module": 3,
+   "notes": [],
+   "notes_parent": [],
+   "parent": "DYNAMIC_PROGRAMMING_MATRIX_CHAIN_MULTIPL",
+   "asked": 2,
+   "p": 0.4841517677134012,
+   "p_history": 0.5230332395840128,
+   "p_notes": 0.47119127708986397,
+   "family": "Dynamic Programming: Matrix Chain Multiplication & Optimal Binary Search Trees (OBST) (other)"
+  },
+  {
+   "rank": 17,
+   "key": "GRAPH_TRAVERSALS_DFS_BFS_EDGE_CLASSIFICA_PROBLEM",
+   "name": "Graph Traversals (DFS & BFS) & Edge Classification: problem, colouring, graph",
+   "module": 2,
+   "notes": [],
+   "notes_parent": [],
+   "parent": "GRAPH_TRAVERSALS_DFS_BFS_EDGE_CLASSIFICA",
+   "asked": 3,
+   "p": 0.611844140881634,
+   "p_history": 0.6966621305261089,
+   "p_notes": 0.5835714776668091,
+   "family": "Graph Traversals (DFS & BFS) & Edge Classification (other)"
+  },
+  {
+   "rank": 18,
+   "key": "DYNAMIC_PROGRAMMING_MATRIX_CHAIN_MULTIPL_REQUIRE",
+   "name": "Dynamic Programming: Matrix Chain Multiplication & Optimal Binary Search Trees (OBST): required, a2, optimum",
+   "module": 3,
+   "notes": [],
+   "notes_parent": [],
+   "parent": "DYNAMIC_PROGRAMMING_MATRIX_CHAIN_MULTIPL",
+   "asked": 1,
+   "p": 0.4482238636835352,
+   "p_history": 0.3793216234645489,
+   "p_notes": 0.47119127708986397,
+   "family": "Dynamic Programming: Matrix Chain Multiplication & Optimal Binary Search Trees (OBST) (other)"
+  },
+  {
+   "rank": 19,
+   "key": "M1_ITERATION_METHOD",
+   "name": "Recurrence Equations, Solution of Recurrence Equations: Iteration Method",
+   "module": 1,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 5,
+   "p": 0.4440455349960023,
+   "p_history": 0.6746960376960156,
+   "p_notes": 0.3671620340959979
+  },
+  {
+   "rank": 20,
+   "key": "M4_RANDOMIZED_ALGORITHMS",
+   "name": "Classes: Randomized Algorithms",
+   "module": 4,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 3,
+   "p": 0.3930723691934533,
+   "p_history": 0.47080337448581955,
+   "p_notes": 0.3671620340959979,
+   "family": "Classes"
+  },
+  {
+   "rank": 21,
+   "key": "GRAPH_TRAVERSALS_DFS_BFS_EDGE_CLASSIFICA_VERTEX",
+   "name": "Graph Traversals (DFS & BFS) & Edge Classification: vertex, set, let",
+   "module": 2,
+   "notes": [],
+   "notes_parent": [],
+   "parent": "GRAPH_TRAVERSALS_DFS_BFS_EDGE_CLASSIFICA",
+   "asked": 1,
+   "p": 0.5398653452166552,
+   "p_history": 0.5655251364251843,
+   "p_notes": 0.5313120814804788,
+   "family": "Graph Traversals (DFS & BFS) & Edge Classification (other)"
+  },
+  {
+   "rank": 22,
+   "key": "DYNAMIC_PROGRAMMING_MATRIX_CHAIN_MULTIPL_DYNAMIC",
+   "name": "Dynamic Programming: Matrix Chain Multiplication & Optimal Binary Search Trees (OBST): dynamic, matrix, programming",
+   "module": 3,
+   "notes": [],
+   "notes_parent": [],
+   "parent": "DYNAMIC_PROGRAMMING_MATRIX_CHAIN_MULTIPL",
+   "asked": 2,
+   "p": 0.4454897474886282,
+   "p_history": 0.36838515868492094,
+   "p_notes": 0.47119127708986397,
+   "family": "Dynamic Programming: Matrix Chain Multiplication & Optimal Binary Search Trees (OBST) (other)"
+  },
+  {
+   "rank": 23,
+   "key": "AVL_PROPERTY",
+   "name": "AVL Property",
+   "module": 1,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 4,
+   "p": 0.42806471126030565,
+   "p_history": 0.610772742753229,
+   "p_notes": 0.3671620340959979,
+   "covers": [
+    "AVL ROTATIONS",
+    "LL Rotation",
+    "RR Rotation",
+    "LR Rotation",
+    "RL Rotation",
+    "LL ROTATION (RIGHT ROTATION)",
+    "RR ROTATION (LEFT ROTATION)",
+    "AVL INSERTION",
+    "AVL DELETION",
+    "Leaf Node",
+    "One Child",
+    "Two Children"
+   ]
+  },
+  {
+   "rank": 24,
+   "key": "M4_BIN_PACKING",
+   "name": "Classes: Bin Packing",
+   "module": 4,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 2,
+   "p": 0.3721812917634964,
+   "p_history": 0.38723906476599207,
+   "p_notes": 0.3671620340959979,
+   "family": "Classes"
+  },
+  {
+   "rank": 25,
+   "key": "GRAPH_TRAVERSALS_DFS_BFS_EDGE_CLASSIFICA_CATEGOR",
+   "name": "Graph Traversals (DFS & BFS) & Edge Classification: category, starting, order",
+   "module": 2,
+   "notes": [],
+   "notes_parent": [],
+   "parent": "GRAPH_TRAVERSALS_DFS_BFS_EDGE_CLASSIFICA",
+   "asked": 1,
+   "p": 0.5277030321998886,
+   "p_history": 0.5168758843581176,
+   "p_notes": 0.5313120814804788,
+   "family": "Graph Traversals (DFS & BFS) & Edge Classification (other)"
+  },
+  {
+   "rank": 26,
+   "key": "CLEARITT_LEARNING",
+   "name": "Clearitt Learning",
+   "module": 1,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 4,
+   "p": 0.4030410358227834,
+   "p_history": 0.51067804100314,
+   "p_notes": 0.3671620340959979,
+   "covers": [
+    "Rotations",
+    "Insertion and deletion"
+   ]
+  },
+  {
+   "rank": 27,
+   "key": "M4_DEFINITIONS_OF_MONTE_CARLO_AND_LAS_VE",
+   "name": "Definitions of Monte Carlo and Las Vegas algorithms",
+   "module": 4,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 3,
+   "p": 0.3934638870224727,
+   "p_history": 0.4723694458018972,
+   "p_notes": 0.3671620340959979
+  },
+  {
+   "rank": 28,
+   "key": "DYNAMIC_PROGRAMMING_MATRIX_CHAIN_MULTIPL",
+   "name": "Dynamic Programming: Matrix Chain Multiplication & Optimal Binary Search Trees (OBST) (other)",
+   "module": 3,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 2,
+   "p": 0.1952792423472748,
+   "p_history": 0.5130886844990208,
+   "p_notes": 0.08934276163002615,
+   "family": "Dynamic Programming: Matrix Chain Multiplication & Optimal Binary Search Trees (OBST) (other)",
+   "covers": [
+    "Clearitt Learning",
+    "Dynamic Programming",
+    "Matrix chain multiplication"
+   ]
+  },
+  {
+   "rank": 29,
+   "key": "GRAPH_TRAVERSALS_DFS_BFS_EDGE_CLASSIFICA",
+   "name": "Graph Traversals (DFS & BFS) & Edge Classification (other)",
+   "module": 2,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 3,
+   "p": 0.4673983990917242,
+   "p_history": 0.7151503067383698,
+   "p_notes": 0.38481442987617565,
+   "family": "Graph Traversals (DFS & BFS) & Edge Classification (other)",
+   "covers": [
+    "Clearitt Learning",
+    "Graphs: Representation and Traversal",
+    "Representations",
+    "Breadth First Search (BFS)",
+    "Mark all vertices unvisited",
+    "Algorithm DFS(G, u)",
+    "Path Compression"
+   ]
+  },
+  {
+   "rank": 30,
+   "key": "M1_CHARACTERISTICS",
+   "name": "Algorithms: Characteristics",
+   "module": 1,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 1,
+   "p": 0.39367348041145145,
+   "p_history": 0.47320781935781214,
+   "p_notes": 0.3671620340959979
+  },
+  {
+   "rank": 31,
+   "key": "CLEARITT_LEARNING_2_2_2",
+   "name": "Clearitt Learning",
+   "module": 3,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 2,
+   "p": 0.3721812917634964,
+   "p_history": 0.38723906476599207,
+   "p_notes": 0.3671620340959979,
+   "covers": [
+    "Backtracking",
+    "Control abstraction",
+    "N-Queens problem"
+   ]
+  },
+  {
+   "rank": 32,
+   "key": "CLEARITT_LEARNING_2_2_2_2",
+   "name": "Clearitt Learning",
+   "module": 4,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 0,
+   "p": 0.34456171974611577,
+   "p_history": 0.27676077669646953,
+   "p_notes": 0.3671620340959979,
+   "covers": [
+    "Randomized Algorithms",
+    "INTRODUCTION TO ALGORITHMS",
+    "IMPORTANCE OF ALGORITHMS",
+    "INPUT",
+    "OUTPUT",
+    "DEFINITENESS (UNAMBIGUITY)",
+    "FINITENESS",
+    "EFFECTIVENESS",
+    "CORRECTNESS",
+    "GENERALITY",
+    "EFFICIENCY",
+    "DETERMINISM"
+   ]
+  },
+  {
+   "rank": 33,
+   "key": "CLEARITT_LEARNING_2_2",
+   "name": "Clearitt Learning",
+   "module": 2,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 3,
+   "p": 0.41742221443733485,
+   "p_history": 0.5682027554613457,
+   "p_notes": 0.3671620340959979,
+   "covers": [
+    "Matrix multiplication and Strassen's algorithm"
+   ]
+  },
+  {
+   "rank": 34,
+   "key": "WHY_IT_MATTERS",
+   "name": "Why it matters?",
+   "module": 1,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 2,
+   "p": 0.3721812917634964,
+   "p_history": 0.38723906476599207,
+   "p_notes": 0.3671620340959979,
+   "covers": [
+    "Simple C Program To Demonstrate Time Complexity"
+   ]
+  },
+  {
+   "rank": 35,
+   "key": "ALGORITHM_FIRSTFIT_S_1_N",
+   "name": "Algorithm FirstFit(s[1..n])",
+   "module": 4,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 0,
+   "p": 0.34456171974611577,
+   "p_history": 0.27676077669646953,
+   "p_notes": 0.3671620340959979,
+   "covers": [
+    "Worked example",
+    "Short points to remember",
+    "Randomized Algorithms",
+    "Monte Carlo and Las Vegas algorithms",
+    "Randomized Quick Sort",
+    "Algorithm RQuickSort(A, p, r)",
+    "Analysis",
+    "Quick Revision Sheet and Likely Questions",
+    "One-line revision"
+   ]
+  },
+  {
+   "rank": 36,
+   "key": "M2_DISJOINT_SET_OPERATIONS",
+   "name": "Disjoint set operations",
+   "module": 2,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 2,
+   "p": 0.4074975099907495,
+   "p_history": 0.5285039376750045,
+   "p_notes": 0.3671620340959979
+  },
+  {
+   "rank": 37,
+   "key": "PROPERTY_3_TRANSITIVE_PROPERTY",
+   "name": "Property 3: Transitive Property",
+   "module": 1,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 0,
+   "p": 0.34456171974611577,
+   "p_history": 0.27676077669646953,
+   "p_notes": 0.3671620340959979
+  },
+  {
+   "rank": 38,
+   "key": "CLEARITT_LEARNING_2",
+   "name": "Clearitt Learning",
+   "module": 2,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 1,
+   "p": 0.35282719855704037,
+   "p_history": 0.30982269194016787,
+   "p_notes": 0.3671620340959979,
+   "covers": [
+    "Disjoint Sets",
+    "Representations",
+    "Operations",
+    "Improving Find and Union"
+   ]
+  },
+  {
+   "rank": 39,
+   "key": "COMPARING_POLYNOMIAL_FUNCTIONS",
+   "name": "Comparing Polynomial Functions",
+   "module": 1,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 0,
+   "p": 0.34456171974611577,
+   "p_history": 0.27676077669646953,
+   "p_notes": 0.3671620340959979
+  },
+  {
+   "rank": 40,
+   "key": "M2_UNION_AND_FIND_ALGORITHMS",
+   "name": "Union and find algorithms",
+   "module": 2,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 1,
+   "p": 0.35282719855704037,
+   "p_history": 0.30982269194016787,
+   "p_notes": 0.3671620340959979
+  },
+  {
+   "rank": 41,
+   "key": "M1_CRITERIA_FOR_ANALYSING_ALGORITHMS",
+   "name": "Criteria for Analysing Algorithms",
+   "module": 1,
+   "notes": [],
+   "notes_parent": [],
+   "parent": null,
+   "asked": 0,
+   "p": 0.34456171974611577,
+   "p_history": 0.27676077669646953,
+   "p_notes": 0.3671620340959979
+  }
+ ],
+ "questions": [
+  {
+   "family": 79,
+   "topic": "CONNECTED_COMPONENTS_STRONGLY_CONNECTED_",
+   "module": 2,
+   "p": 0.21276023317856765,
+   "times": 2,
+   "current_course": false,
+   "sessions": [
+    "2024 CST306",
+    "Jan 2024 CST306"
+   ],
+   "latest": "write an algorithm to find strongly connected components of a graph. Illustrate with an example.",
+   "checked": false,
+   "wordings": [
+    "Give an algorithm for computing connected components in a graph using Disjoint Set data structur€ operations. Explain the working of this algorithm on thc graph given below. oRr 14 a) Give an appropriate algorithm for Oefr First Search in a given connected (e) graph. Derive the time complexity of the algorithm with proper justification. b) What are strongly connected components of a directed graph? Explain with an (s) example. 1200csT!to6052302",
+    "write an algorithm to find strongly connected components of a graph. Illustrate with an example."
+   ]
+  },
+  {
+   "family": 10,
+   "topic": "ANALYSIS_OF_NON_RECURSIVE_RECURSIVE_ALGO",
+   "module": 1,
+   "p": 0.2028929603487758,
+   "times": 4,
+   "current_course": false,
+   "sessions": [
+    "Jun 2022 CST306",
+    "May 2023 CST306",
+    "2024 CST306",
+    "Jan 2024 CST306"
+   ],
+   "latest": "Discuss the concept of best case, worst case and average case complexity of an algorithm with linear search algorithm.",
+   "checked": true,
+   "wordings": [
+    "a) Illustrate best case, average case and worst-case complexity with insertion sort algorithm.",
+    "Discuss the concept of best case, worst case and average case complexity of an algorithm with linear search algorithm.",
+    "Illushate the best case, wSrst case and average case of linear search algorithm with proper examples.",
+    "Illusfiate best case, average case and worst-case complexity with insertion sort algorithm."
+   ]
+  },
+  {
+   "family": 13,
+   "topic": "ASYMPTOTIC_NOTATIONS_BIG_O_BIG_OMEGA_BIG",
+   "module": 1,
+   "p": 0.17808296651616817,
+   "times": 4,
+   "current_course": false,
+   "sessions": [
+    "Jun 2022 CST306",
+    "May 2023 CST306",
+    "Jun 2023 CST306",
+    "Jan 2024 CST306"
+   ],
+   "latest": "Define the asymptotic notations: Big Oh, Big Omega, Theta, little oh and little omega.",
+   "checked": true,
+   "wordings": [
+    "Define Big Oh, Big Omega and Theta notations and illustrate them graphicatly.",
+    "Define the asymptotic notations: Big Oh, Big Omega, Theta, little oh and little omega.",
+    "a) Define Big Oh, Big Omega and Theta notations and illustrate them graphically.",
+    "Define the asymptotic notations: Big Oh, Big Omeg4 Theta and little omega."
+   ]
+  },
+  {
+   "family": 23,
+   "topic": "BACKTRACKING_N_QUEENS_SUM_OF_SUBSETS_HAM",
+   "module": 4,
+   "p": 0.14266188222075624,
+   "times": 2,
+   "current_course": false,
+   "sessions": [
+    "Jun 2022 CST306",
+    "May 2023 CST306"
+   ],
+   "latest": "Define nqueens problem. Draw the state space tree for 4-queens problem using backtracking method.",
+   "checked": true,
+   "wordings": [
+    "Discuss the control abstraction used in backtracking design technique. Draw the . state space tree for 4-queens problem.",
+    "Define nqueens problem. Draw the state space tree for 4-queens problem using backtracking method."
+   ]
+  },
+  {
+   "family": 75,
+   "topic": "GRAPH_TRAVERSALS_DFS_BFS_EDGE_CLASSIFICA_VERTEX",
+   "module": 2,
+   "p": 0.13494254686049134,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "2024 CST306"
+   ],
+   "latest": "Let G = (V, E) be a graph with vertex set V and edge set E. Define the optiinization and decision versions of CLIQUE problem in G.",
+   "checked": false,
+   "wordings": [
+    "Let G = (V, E) be a graph with vertex set V and edge set E. Define the optiinization and decision versions of CLIQUE problem in G."
+   ]
+  },
+  {
+   "family": 21,
+   "topic": "MINIMUM_SPANNING_TREES_KRUSKAL_S_PRIM_S_",
+   "module": 3,
+   "p": 0.13343103203480802,
+   "times": 3,
+   "current_course": false,
+   "sessions": [
+    "Jun 2022 CST306",
+    "May 2023 CST306",
+    "2024 CST306"
+   ],
+   "latest": "Give Kruskal's algorithm for minimum cost spanning tree computation. Apply the algorithm to find the minimum cost spanning tree for the following graph",
+   "checked": true,
+   "wordings": [
+    "Apply Kruskal algorithm to find minimum cost spanning tree for the following graph",
+    "Give Kruskal's algorithm for minimum cost spanning tree computation. Apply the algorithm to find the minimum cost spanning tree for the following graph",
+    "Write Kruskal's algorithm to find the minimum cost spanning tree ofa given weighted connected graph. What is the time complexity of the algorithm? Justifr your answer."
+   ]
+  },
+  {
+   "family": 17,
+   "topic": "GRAPH_TRAVERSALS_DFS_BFS_EDGE_CLASSIFICA_CATEGOR",
+   "module": 2,
+   "p": 0.13190250454486846,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jun 2022 CST306"
+   ],
+   "latest": "Perfiorm DFS traversal on the following graph starting from node A. When multiple nodes are available for next traversal choose nodes in alphabetical order. Classiff the edges ofthe graph into different category.",
+   "checked": false,
+   "wordings": [
+    "Perfiorm DFS traversal on the following graph starting from node A. When multiple nodes are available for next traversal choose nodes in alphabetical order. Classiff the edges ofthe graph into different category."
+   ]
+  },
+  {
+   "family": 49,
+   "topic": "APPROXIMATION_ALGORITHMS_VERTEX_COVER_TR",
+   "module": 4,
+   "p": 0.12344638871080582,
+   "times": 2,
+   "current_course": false,
+   "sessions": [
+    "May 2023 CST306",
+    "2024 CST306"
+   ],
+   "latest": "Define bin packing problem. Discuss the first fit strategy for solving it. State the approximation ratio of the algorithm.",
+   "checked": true,
+   "wordings": [
+    "Define bin packing problem. Discuss the first fit strategy for solving it. State the approximation ratio of the algorithm.",
+    "Define Bin Packing problem. Give the First Fit heuristc approximation for this problem. What is the approximation ratio ofthis heuristic? rl+!t*"
+   ]
+  },
+  {
+   "family": 32,
+   "topic": "GREEDY_STRATEGY_APPLICATIONS_FRACTIONAL_",
+   "module": 2,
+   "p": 0.11682285591033852,
+   "times": 3,
+   "current_course": false,
+   "sessions": [
+    "May 2023 CST306",
+    "Jun 2023 CST306",
+    "2024 CST306"
+   ],
+   "latest": "Give the control abstraction of Divide and Conquer algorithm design strategy.",
+   "checked": true,
+   "wordings": [
+    "Give the control abstraction of Divide and Conquer algorithm design strategy.",
+    "Write the conffol abstraction of divide and conquer strategy.",
+    "Give the control abstraction of divide and conquer algorithm design strategy."
+   ]
+  },
+  {
+   "family": 14,
+   "topic": "GRAPH_TRAVERSALS_DFS_BFS_EDGE_CLASSIFICA_TRAVERS",
+   "module": 2,
+   "p": 0.11211185970418619,
+   "times": 2,
+   "current_course": false,
+   "sessions": [
+    "Jun 2022 CST306",
+    "Jan 2024 CST306"
+   ],
+   "latest": "Give Breadth First search algorithm for graph traversal. perform its complexity analysis.",
+   "checked": false,
+   "wordings": [
+    "Give Breadth First Search algorithm for graph traversal. Perform its complexity 'f analysis.",
+    "Give Breadth First search algorithm for graph traversal. perform its complexity analysis."
+   ]
+  },
+  {
+   "family": 82,
+   "topic": "DYNAMIC_PROGRAMMING_MATRIX_CHAIN_MULTIPL_REQUIRE",
+   "module": 3,
+   "p": 0.11203621470615548,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "2024 CST306"
+   ],
+   "latest": "Given a chain of 4 matrices < Al, A2, A3, A4 > with dimensions <5 x 4>, <4 x 6>, <6 x 2>, and 4 x 7>. Fully parenthesisze the given matrices so that the numbcr of scalar multiplications required to compute their product is minimum. What is the value of optimum number of scalr multiplicationsto compute the product ofthe given chain of matrices?",
+   "checked": false,
+   "wordings": [
+    "Given a chain of 4 matrices < Al, A2, A3, A4 > with dimensions <5 x 4>, <4 x 6>, <6 x 2>, and 4 x 7>. Fully parenthesisze the given matrices so that the numbcr of scalar multiplications required to compute their product is minimum. What is the value of optimum number of scalr multiplicationsto compute the product ofthe given chain of matrices?"
+   ]
+  },
+  {
+   "family": 53,
+   "topic": "SOLVING_RECURRENCES_MASTER_THEOREM_RECUR",
+   "module": 1,
+   "p": 0.1092410047664404,
+   "times": 3,
+   "current_course": false,
+   "sessions": [
+    "Jun 2023 CST306",
+    "2024 CST306",
+    "Jan 2024 CST306"
+   ],
+   "latest": "Solve the following recurence using iteration method. T(n)=2T(n/2) + n .;",
+   "checked": false,
+   "wordings": [
+    "Solve the following recuffence equations using Master theorem. a. T(n) = 3T(n/2) + n2 b. T(n) = 2T(n/2) + n log n",
+    "Solve the following recurrence using recursion tree method. T(n)= 2T(n/2) + |",
+    "Solve the following recurence using iteration method. T(n)=2T(n/2) + n .;"
+   ]
+  },
+  {
+   "family": 54,
+   "topic": "SOLVING_RECURRENCES_MASTER_THEOREM_RECUR",
+   "module": 1,
+   "p": 0.1092410047664404,
+   "times": 3,
+   "current_course": false,
+   "sessions": [
+    "Jun 2023 CST306",
+    "2024 CST306",
+    "Jan 2024 CST306"
+   ],
+   "latest": "Define AVL tree. What is the advantage of AVL tree? Give an example",
+   "checked": false,
+   "wordings": [
+    "Define AVL tree. Explain the rotations performed for insertion in AVL tree.",
+    "Explain about any two cases of rotations in an AVL-Tree with proper example.",
+    "Define AVL tree. What is the advantage of AVL tree? Give an example"
+   ]
+  },
+  {
+   "family": 31,
+   "topic": "TOPOLOGICAL_SORTING_DFS_FINISH_TIMES_KAH",
+   "module": 2,
+   "p": 0.10592511183474657,
+   "times": 2,
+   "current_course": false,
+   "sessions": [
+    "May 2023 CST306",
+    "Jun 2023 CST306"
+   ],
+   "latest": "Find any ONE topological ordering ofthe following the graph",
+   "checked": true,
+   "wordings": [
+    "Find any ONE topological ordering ofthe following the graph",
+    "Find the different topological ordering ofthe given graph."
+   ]
+  },
+  {
+   "family": 37,
+   "topic": "GRAPH_TRAVERSALS_DFS_BFS_EDGE_CLASSIFICA_PROBLEM",
+   "module": 2,
+   "p": 0.101956049329428,
+   "times": 2,
+   "current_course": false,
+   "sessions": [
+    "May 2023 CST306",
+    "Jan 2024 CST306"
+   ],
+   "latest": "Define graph colouring problem.",
+   "checked": true,
+   "wordings": [
+    "Define graph colouring problem.",
+    "Define graph colouring problem."
+   ]
+  },
+  {
+   "family": 89,
+   "topic": "M1_CHARACTERISTICS",
+   "module": 1,
+   "p": 0.09840102267878653,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jan 2024 CST306"
+   ],
+   "latest": "What are the characteristics of a good algorithm?",
+   "checked": false,
+   "wordings": [
+    "What are the characteristics of a good algorithm?"
+   ]
+  },
+  {
+   "family": 9,
+   "topic": "M4_DEFINITIONS_OF_MONTE_CARLO_AND_LAS_VE",
+   "module": 4,
+   "p": 0.09834863356738216,
+   "times": 3,
+   "current_course": false,
+   "sessions": [
+    "Jun 2022 CST306",
+    "Jun 2023 CST306",
+    "2024 CST306"
+   ],
+   "latest": "Compare Las Vegas Algorithm and Monte Carlo algorithms.",
+   "checked": false,
+   "wordings": [
+    "Compare Las Vegas and Monte Carlo algorithms.",
+    "Differentiate Las Vegas and Monte Carlo algorithms",
+    "Compare Las Vegas Algorithm and Monte Carlo algorithms."
+   ]
+  },
+  {
+   "family": 22,
+   "topic": "SHORTEST_PATH_ALGORITHMS_DIJKSTRA_BELLMA",
+   "module": 3,
+   "p": 0.08929967101502265,
+   "times": 2,
+   "current_course": false,
+   "sessions": [
+    "Jun 2022 CST306",
+    "May 2023 CST306"
+   ],
+   "latest": "Write Floyd Warshall algorithm for all pair shortest path problem and perform its complexity analysis.",
+   "checked": true,
+   "wordings": [
+    "Discuss Floyd-Warshall algorithm for all pair shortest path problem. Solve the following instance using the algorithm.",
+    "Write Floyd Warshall algorithm for all pair shortest path problem and perform its complexity analysis."
+   ]
+  },
+  {
+   "family": 2,
+   "topic": "M2_UNION_AND_FIND_ALGORITHMS",
+   "module": 2,
+   "p": 0.08819125212756936,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jun 2022 CST306"
+   ],
+   "latest": "Discuss briefly the heuristics, union by rank and path compression, to improve the running time of disjoint set data structure.",
+   "checked": false,
+   "wordings": [
+    "Discuss briefly the heuristics, union by rank and path compression, to improve the running time of disjoint set data structure."
+   ]
+  },
+  {
+   "family": 4,
+   "topic": "GREEDY_STRATEGY_APPLICATIONS_FRACTIONAL_",
+   "module": 2,
+   "p": 0.07788190394022569,
+   "times": 2,
+   "current_course": false,
+   "sessions": [
+    "Jun 2022 CST306",
+    "2024 CST306"
+   ],
+   "latest": "Give the control abstraction of greedy algorithm design strategy. Module W",
+   "checked": false,
+   "wordings": [
+    "Give the control abstraction of Greedy strategy.",
+    "Give the control abstraction of greedy algorithm design strategy. Module W"
+   ]
+  },
+  {
+   "family": 45,
+   "topic": "GREEDY_STRATEGY_APPLICATIONS_FRACTIONAL_",
+   "module": 2,
+   "p": 0.07788190394022569,
+   "times": 2,
+   "current_course": false,
+   "sessions": [
+    "May 2023 CST306",
+    "Jan 2024 CST306"
+   ],
+   "latest": "Write the control abstraction for Gieedf design technique. Give a greedy algorithm for fractional knapsack problem.",
+   "checked": true,
+   "wordings": [
+    "Write the control abstraction for Gieedf design technique. Give a greedy algorithm for fractional knapsack problem.",
+    "write the confor abstraction for Greedy design technique. Give a greedy algorithm for fractional knapsack problem."
+   ]
+  },
+  {
+   "family": 12,
+   "topic": "SOLVING_RECURRENCES_MASTER_THEOREM_RECUR",
+   "module": 1,
+   "p": 0.07282733651096028,
+   "times": 2,
+   "current_course": false,
+   "sessions": [
+    "Jun 2022 CST306",
+    "May 2023 CST306"
+   ],
+   "latest": "Solve the following recurrence using recursion tree method: \\ r@)=rrC)*n2,r(L1=1",
+   "checked": true,
+   "wordings": [
+    "Solve the following recurrence using recursion tree method D r@):r(;) +r(!)+cn 2) r@):zrO+n",
+    "Solve the following recurrence using recursion tree method: \\ r@)=rrC)*n2,r(L1=1"
+   ]
+  },
+  {
+   "family": 7,
+   "topic": "BACKTRACKING_N_QUEENS_SUM_OF_SUBSETS_HAM",
+   "module": 4,
+   "p": 0.07133094111037812,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jun 2022 CST306"
+   ],
+   "latest": "Compare backtracking and branch-and-bound design techniques.",
+   "checked": false,
+   "wordings": [
+    "Compare backtracking and branch-and-bound design techniques."
+   ]
+  },
+  {
+   "family": 35,
+   "topic": "BACKTRACKING_N_QUEENS_SUM_OF_SUBSETS_HAM",
+   "module": 4,
+   "p": 0.07133094111037812,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "May 2023 CST306"
+   ],
+   "latest": "Distinguish the branch-and-bound technique from the backtracking technique.",
+   "checked": true,
+   "wordings": [
+    "Distinguish the branch-and-bound technique from the backtracking technique."
+   ]
+  },
+  {
+   "family": 83,
+   "topic": "BACKTRACKING_N_QUEENS_SUM_OF_SUBSETS_HAM",
+   "module": 4,
+   "p": 0.07133094111037812,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "2024 CST306"
+   ],
+   "latest": ",b) Define the control abstraction for Backtracking oR<",
+   "checked": false,
+   "wordings": [
+    ",b) Define the control abstraction for Backtracking oR<"
+   ]
+  },
+  {
+   "family": 85,
+   "topic": "BACKTRACKING_N_QUEENS_SUM_OF_SUBSETS_HAM",
+   "module": 4,
+   "p": 0.07133094111037812,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "2024 CST306"
+   ],
+   "latest": "Define n{ueens problan. Draw the state space diagram of 4nueens problem by applying backtrack method.",
+   "checked": false,
+   "wordings": [
+    "Define n{ueens problan. Draw the state space diagram of 4nueens problem by applying backtrack method."
+   ]
+  },
+  {
+   "family": 26,
+   "topic": "APPROXIMATION_ALGORITHMS_VERTEX_COVER_TR",
+   "module": 4,
+   "p": 0.06172319435540291,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jun 2022 CST306"
+   ],
+   "latest": "Writ€ randqnizd quickset algorithm and perform its expeed 1ryrrrg tirn€ analysis. 2t e) $fine appwhstbilt algori*m. Give an appnoximation a$uithm for bin .: pac*ing usiry first fit heuristb and give its approxim*ion ralio.",
+   "checked": false,
+   "wordings": [
+    "Writ€ randqnizd quickset algorithm and perform its expeed 1ryrrrg tirn€ analysis. 2t e) $fine appwhstbilt algori*m. Give an appnoximation a$uithm for bin .: pac*ing usiry first fit heuristb and give its approxim*ion ralio."
+   ]
+  },
+  {
+   "family": 36,
+   "topic": "APPROXIMATION_ALGORITHMS_VERTEX_COVER_TR",
+   "module": 4,
+   "p": 0.06172319435540291,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "May 2023 CST306"
+   ],
+   "latest": "algorithm. Discuss the need for approximation",
+   "checked": true,
+   "wordings": [
+    "algorithm. Discuss the need for approximation"
+   ]
+  },
+  {
+   "family": 63,
+   "topic": "DYNAMIC_PROGRAMMING_MATRIX_CHAIN_MULTIPL_SEQUENC",
+   "module": 3,
+   "p": 0.06050830376604048,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jun 2023 CST306"
+   ],
+   "latest": "Find the optimal parenthesis of matrix chain product whose sequence of dimensions is 5 x 4, 4 x 6, 6 x2, 2 x7",
+   "checked": false,
+   "wordings": [
+    "Find the optimal parenthesis of matrix chain product whose sequence of dimensions is 5 x 4, 4 x 6, 6 x2, 2 x7"
+   ]
+  },
+  {
+   "family": 103,
+   "topic": "DYNAMIC_PROGRAMMING_MATRIX_CHAIN_MULTIPL_SEQUENC",
+   "module": 3,
+   "p": 0.06050830376604048,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jan 2024 CST306"
+   ],
+   "latest": "Find an optimal paranthesization of a matrix-chain product whose sequence of dimensions is 4xI0,I0x3 ,3x12,12x20.2ox7 using dynamic programming b) Explain how Traveiling saresman probre'fi;can be sorved using Branch and Bound method.",
+   "checked": false,
+   "wordings": [
+    "Find an optimal paranthesization of a matrix-chain product whose sequence of dimensions is 4xI0,I0x3 ,3x12,12x20.2ox7 using dynamic programming b) Explain how Traveiling saresman probre'fi;can be sorved using Branch and Bound method."
+   ]
+  },
+  {
+   "family": 16,
+   "topic": "GRAPH_TRAVERSALS_DFS_BFS_EDGE_CLASSIFICA_TRAVERS",
+   "module": 2,
+   "p": 0.056055929852093095,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jun 2022 CST306"
+   ],
+   "latest": "Give Depth First Serach algorith for graph traversal. Perform its time complexity analysis.",
+   "checked": false,
+   "wordings": [
+    "Give Depth First Serach algorith for graph traversal. Perform its time complexity analysis."
+   ]
+  },
+  {
+   "family": 41,
+   "topic": "GRAPH_TRAVERSALS_DFS_BFS_EDGE_CLASSIFICA_TRAVERS",
+   "module": 2,
+   "p": 0.056055929852093095,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "May 2023 CST306"
+   ],
+   "latest": "Give BFS algorithm for grbph traversal and perform its complexity analysis.",
+   "checked": true,
+   "wordings": [
+    "Give BFS algorithm for grbph traversal and perform its complexity analysis."
+   ]
+  },
+  {
+   "family": 24,
+   "topic": "DYNAMIC_PROGRAMMING_MATRIX_CHAIN_MULTIPL_DYNAMIC",
+   "module": 3,
+   "p": 0.055676403068831454,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jun 2022 CST306"
+   ],
+   "latest": "Discuss the elements of dynamic programming by considering the matrix chain multiplication problem. 03*csT3ffitrnzs2",
+   "checked": false,
+   "wordings": [
+    "Discuss the elements of dynamic programming by considering the matrix chain multiplication problem. 03*csT3ffitrnzs2"
+   ]
+  },
+  {
+   "family": 34,
+   "topic": "DYNAMIC_PROGRAMMING_MATRIX_CHAIN_MULTIPL_DYNAMIC",
+   "module": 3,
+   "p": 0.055676403068831454,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "May 2023 CST306"
+   ],
+   "latest": "Explain about the structure of an optimal paranthesization of matrix-chain multiplication problem.",
+   "checked": true,
+   "wordings": [
+    "Explain about the structure of an optimal paranthesization of matrix-chain multiplication problem."
+   ]
+  },
+  {
+   "family": 47,
+   "topic": "DYNAMIC_PROGRAMMING_MATRIX_CHAIN_MULTIPL_DYNAMIC",
+   "module": 3,
+   "p": 0.055676403068831454,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "May 2023 CST306"
+   ],
+   "latest": "Consider the following four matrices and perform chain matrix multiplication using the dynamic programming approach. Finally give the optimal cost of multiplication and optimal parenthesization. ABCD 4x5 5x3 3x2 2x7",
+   "checked": true,
+   "wordings": [
+    "Consider the following four matrices and perform chain matrix multiplication using the dynamic programming approach. Finally give the optimal cost of multiplication and optimal parenthesization. ABCD 4x5 5x3 3x2 2x7"
+   ]
+  },
+  {
+   "family": 3,
+   "topic": "TOPOLOGICAL_SORTING_DFS_FINISH_TIMES_KAH",
+   "module": 2,
+   "p": 0.05296255591737328,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jun 2022 CST306"
+   ],
+   "latest": "consider the directed acyclic graph G=(v,E) given in the following figure. Find any topologicalordering of G.",
+   "checked": false,
+   "wordings": [
+    "consider the directed acyclic graph G=(v,E) given in the following figure. Find any topologicalordering of G."
+   ]
+  },
+  {
+   "family": 28,
+   "topic": "TOPOLOGICAL_SORTING_DFS_FINISH_TIMES_KAH",
+   "module": 2,
+   "p": 0.05296255591737328,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "May 2023 CST306"
+   ],
+   "latest": "Let f (n) = 7n * 4.Prove that this is of the order of O(n).",
+   "checked": true,
+   "wordings": [
+    "Let f (n) = 7n * 4.Prove that this is of the order of O(n)."
+   ]
+  },
+  {
+   "family": 71,
+   "topic": "TOPOLOGICAL_SORTING_DFS_FINISH_TIMES_KAH",
+   "module": 2,
+   "p": 0.05296255591737328,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "2024 CST306"
+   ],
+   "latest": "Obtain the topological sort order ofthe given graph G=(V,E)",
+   "checked": false,
+   "wordings": [
+    "Obtain the topological sort order ofthe given graph G=(V,E)"
+   ]
+  },
+  {
+   "family": 78,
+   "topic": "TOPOLOGICAL_SORTING_DFS_FINISH_TIMES_KAH",
+   "module": 2,
+   "p": 0.05296255591737328,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "2024 CST306"
+   ],
+   "latest": "Create an AVL tree by inserting the values from l to 8 in increasing order.",
+   "checked": false,
+   "wordings": [
+    "Create an AVL tree by inserting the values from l to 8 in increasing order."
+   ]
+  },
+  {
+   "family": 59,
+   "topic": "GRAPH_TRAVERSALS_DFS_BFS_EDGE_CLASSIFICA_PROBLEM",
+   "module": 2,
+   "p": 0.050978024664714,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jun 2023 CST306"
+   ],
+   "latest": "Define graph coloring problem. '1r",
+   "checked": false,
+   "wordings": [
+    "Define graph coloring problem. '1r"
+   ]
+  },
+  {
+   "family": 30,
+   "topic": "M2_DISJOINT_SET_OPERATIONS",
+   "module": 2,
+   "p": 0.050928210455324315,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "May 2023 CST306"
+   ],
+   "latest": "Define MAKE-SET(x), UNIoN(x,y) and FIND_sET(x) operations of disjoint set data structure with a suitable example.",
+   "checked": true,
+   "wordings": [
+    "Define MAKE-SET(x), UNIoN(x,y) and FIND_sET(x) operations of disjoint set data structure with a suitable example."
+   ]
+  },
+  {
+   "family": 39,
+   "topic": "M2_DISJOINT_SET_OPERATIONS",
+   "module": 2,
+   "p": 0.050928210455324315,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "May 2023 CST306"
+   ],
+   "latest": "What are the operations supported by Disjoint Data Structure? Explain the working of Disjoint Set Data Structure for computing Connected Components of an undirected graph given in the following Figure. r",
+   "checked": true,
+   "wordings": [
+    "What are the operations supported by Disjoint Data Structure? Explain the working of Disjoint Set Data Structure for computing Connected Components of an undirected graph given in the following Figure. r"
+   ]
+  },
+  {
+   "family": 42,
+   "topic": "M2_DISJOINT_SET_OPERATIONS",
+   "module": 2,
+   "p": 0.050928210455324315,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "May 2023 CST306"
+   ],
+   "latest": "Perform the following operations in the given AVL trees. I ) Insert 54 in Tree I 2) Delete 15 from Tree2.",
+   "checked": true,
+   "wordings": [
+    "Perform the following operations in the given AVL trees. I ) Insert 54 in Tree I 2) Delete 15 from Tree2."
+   ]
+  },
+  {
+   "family": 98,
+   "topic": "M2_DISJOINT_SET_OPERATIONS",
+   "module": 2,
+   "p": 0.050928210455324315,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jan 2024 CST306"
+   ],
+   "latest": "Explain the different operations possibre on disjoint sets. Implement LINION using linked list representation ofdisjoint sets.",
+   "checked": false,
+   "wordings": [
+    "Explain the different operations possibre on disjoint sets. Implement LINION using linked list representation ofdisjoint sets."
+   ]
+  },
+  {
+   "family": 38,
+   "topic": "ANALYSIS_OF_NON_RECURSIVE_RECURSIVE_ALGO",
+   "module": 1,
+   "p": 0.05072324008719395,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "May 2023 CST306"
+   ],
+   "latest": "Perform complexity analysis for the following code segments: l) For i:l to n do Forj:ltondo ' End for End for 2) Function F(n) return(l) Else return (n*F(n-l))",
+   "checked": true,
+   "wordings": [
+    "Perform complexity analysis for the following code segments: l) For i:l to n do Forj:ltondo ' End for End for 2) Function F(n) return(l) Else return (n*F(n-l))"
+   ]
+  },
+  {
+   "family": 50,
+   "topic": "ANALYSIS_OF_NON_RECURSIVE_RECURSIVE_ALGO",
+   "module": 1,
+   "p": 0.05072324008719395,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "May 2023 CST306"
+   ],
+   "latest": "Give a randomized version of quicksort algorithm and perform its expected running time analysis.",
+   "checked": true,
+   "wordings": [
+    "Give a randomized version of quicksort algorithm and perform its expected running time analysis."
+   ]
+  },
+  {
+   "family": 69,
+   "topic": "ANALYSIS_OF_NON_RECURSIVE_RECURSIVE_ALGO",
+   "module": 1,
+   "p": 0.05072324008719395,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "2024 CST306"
+   ],
+   "latest": "Explain the best case and worst case of a search operation in a binary search tree.",
+   "checked": false,
+   "wordings": [
+    "Explain the best case and worst case of a search operation in a binary search tree."
+   ]
+  },
+  {
+   "family": 60,
+   "topic": "WHY_IT_MATTERS",
+   "module": 1,
+   "p": 0.046514461290563684,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jun 2023 CST306"
+   ],
+   "latest": "Find the time complexity of following code segment (i)for (int i : l; i <=n; i c) { // some O(l) expressions for(int i = n; i > 0; i /=.c) { // some O(l) exPressions It (ii) for (int i = l; i <= n; i += c) { // some O( I ) exPressions for (int i = n; i > 0; i -= c) { // some O(1) exPressions",
+   "checked": false,
+   "wordings": [
+    "Find the time complexity of following code segment (i)for (int i : l; i <=n; i c) { // some O(l) expressions for(int i = n; i > 0; i /=.c) { // some O(l) exPressions It (ii) for (int i = l; i <= n; i += c) { // some O( I ) exPressions for (int i = n; i > 0; i -= c) { // some O(1) exPressions"
+   ]
+  },
+  {
+   "family": 8,
+   "topic": "COMPLEXITY_THEORY_P_NP_NP_COMPLETE_REDUC",
+   "module": 4,
+   "p": 0.044692144924064287,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jun 2022 CST306"
+   ],
+   "latest": "Define P, NP and NP complete domains.",
+   "checked": false,
+   "wordings": [
+    "Define P, NP and NP complete domains."
+   ]
+  },
+  {
+   "family": 25,
+   "topic": "COMPLEXITY_THEORY_P_NP_NP_COMPLETE_REDUC",
+   "module": 4,
+   "p": 0.044692144924064287,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jun 2022 CST306"
+   ],
+   "latest": "Define Travellint Satesnsr koblem (TSP).Apply hanch sd bound technique to solve tlre trlo*itq i oTTSP. Assume tha the st#ing vcrtex as A. Drarv the stats s@ tiee futAcfi *p. ltfodubV I9 a) Prave that CLIQtIE troblem is NP Complete. (?)",
+   "checked": false,
+   "wordings": [
+    "Define Travellint Satesnsr koblem (TSP).Apply hanch sd bound technique to solve tlre trlo*itq i oTTSP. Assume tha the st#ing vcrtex as A. Drarv the stats s@ tiee futAcfi *p. ltfodubV I9 a) Prave that CLIQtIE troblem is NP Complete. (?)"
+   ]
+  },
+  {
+   "family": 51,
+   "topic": "COMPLEXITY_THEORY_P_NP_NP_COMPLETE_REDUC",
+   "module": 4,
+   "p": 0.044692144924064287,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "May 2023 CST306"
+   ],
+   "latest": "Prove that vertex cover problem is NP Complete. !t**rf",
+   "checked": true,
+   "wordings": [
+    "Prove that vertex cover problem is NP Complete. !t**rf"
+   ]
+  },
+  {
+   "family": 58,
+   "topic": "COMPLEXITY_THEORY_P_NP_NP_COMPLETE_REDUC",
+   "module": 4,
+   "p": 0.044692144924064287,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jun 2023 CST306"
+   ],
+   "latest": "Differentiate P and NP problem:.Giy. one example to each. ,",
+   "checked": false,
+   "wordings": [
+    "Differentiate P and NP problem:.Giy. one example to each. ,"
+   ]
+  },
+  {
+   "family": 67,
+   "topic": "COMPLEXITY_THEORY_P_NP_NP_COMPLETE_REDUC",
+   "module": 4,
+   "p": 0.044692144924064287,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jun 2023 CST306"
+   ],
+   "latest": "Prove that Clique Decision problem is NP-complete.",
+   "checked": false,
+   "wordings": [
+    "Prove that Clique Decision problem is NP-complete."
+   ]
+  },
+  {
+   "family": 86,
+   "topic": "COMPLEXITY_THEORY_P_NP_NP_COMPLETE_REDUC",
+   "module": 4,
+   "p": 0.044692144924064287,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "2024 CST306"
+   ],
+   "latest": "Let G : (V, E) be a graph with vertex set V and edge set E. Prove that the decision version of Clique problem in G belongs to the complexity class NP.",
+   "checked": false,
+   "wordings": [
+    "Let G : (V, E) be a graph with vertex set V and edge set E. Prove that the decision version of Clique problem in G belongs to the complexity class NP."
+   ]
+  },
+  {
+   "family": 88,
+   "topic": "COMPLEXITY_THEORY_P_NP_NP_COMPLETE_REDUC",
+   "module": 4,
+   "p": 0.044692144924064287,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "2024 CST306"
+   ],
+   "latest": "Let G = (V, E) be a graph with vertex set V and edge set E. What is meant by a vertex cover of G? Also prove that the decision version of vertex cover problem is NP-Hard.",
+   "checked": false,
+   "wordings": [
+    "Let G = (V, E) be a graph with vertex set V and edge set E. What is meant by a vertex cover of G? Also prove that the decision version of vertex cover problem is NP-Hard."
+   ]
+  },
+  {
+   "family": 96,
+   "topic": "COMPLEXITY_THEORY_P_NP_NP_COMPLETE_REDUC",
+   "module": 4,
+   "p": 0.044692144924064287,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jan 2024 CST306"
+   ],
+   "latest": "What do you mean by tractable problem? Give an example.",
+   "checked": false,
+   "wordings": [
+    "What do you mean by tractable problem? Give an example."
+   ]
+  },
+  {
+   "family": 104,
+   "topic": "COMPLEXITY_THEORY_P_NP_NP_COMPLETE_REDUC",
+   "module": 4,
+   "p": 0.044692144924064287,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jan 2024 CST306"
+   ],
+   "latest": "Explain backtracking technique. How 4_queens problem can be solved using backhacking? b) Explain Floyd-Warshalt Atgorithm. Using the algorithm find all pair of shortest (S) paths in the following graph. ucmrer. ModulcY 19 a) Discuss fie dvahges of ran&miecdalguithms wer determini.ctic ffi1. Discuss Las Vqrs sd Mdre Cdlo algorittms wi€r a suitable cxrylc. b) Give a randqnid vtrdon of quL*aort algorithm md perform its cagoqld :t runningtime and5rsis. oR' ma) Define bin packhg poblem. Discuss the firsi fit sfdery fu solviry it tht llrc apprexirmtion rdo of the dgoridrn. b) Piove that v€rG( owrr problern is NP Comflete. ' +tt't fuo 3of3",
+   "checked": false,
+   "wordings": [
+    "Explain backtracking technique. How 4_queens problem can be solved using backhacking? b) Explain Floyd-Warshalt Atgorithm. Using the algorithm find all pair of shortest (S) paths in the following graph. ucmrer. ModulcY 19 a) Discuss fie dvahges of ran&miecdalguithms wer determini.ctic ffi1. Discuss Las Vqrs sd Mdre Cdlo algorittms wi€r a suitable cxrylc. b) Give a randqnid vtrdon of quL*aort algorithm md perform its cagoqld :t runningtime and5rsis. oR' ma) Define bin packhg poblem. Discuss the firsi fit sfdery fu solviry it tht llrc apprexirmtion rdo of the dgoridrn. b) Piove that v€rG( owrr problern is NP Comflete. ' +tt't fuo 3of3"
+   ]
+  },
+  {
+   "family": 19,
+   "topic": "SHORTEST_PATH_ALGORITHMS_DIJKSTRA_BELLMA",
+   "module": 3,
+   "p": 0.04464983550751132,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jun 2022 CST306"
+   ],
+   "latest": "Apply Dijkstra's algorithm for single source shortest path to solve the following graph.Assume the source as node A.",
+   "checked": false,
+   "wordings": [
+    "Apply Dijkstra's algorithm for single source shortest path to solve the following graph.Assume the source as node A."
+   ]
+  },
+  {
+   "family": 44,
+   "topic": "SHORTEST_PATH_ALGORITHMS_DIJKSTRA_BELLMA",
+   "module": 3,
+   "p": 0.04464983550751132,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "May 2023 CST306"
+   ],
+   "latest": "6a) Write Dijkstra's algorithm for single sounce shortest path. Perform its complexity analysis.",
+   "checked": true,
+   "wordings": [
+    "6a) Write Dijkstra's algorithm for single sounce shortest path. Perform its complexity analysis."
+   ]
+  },
+  {
+   "family": 62,
+   "topic": "SHORTEST_PATH_ALGORITHMS_DIJKSTRA_BELLMA",
+   "module": 3,
+   "p": 0.04464983550751132,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jun 2023 CST306"
+   ],
+   "latest": "minimum cost spanning tree' 16 a) Apply Kruskal's algorithm for finding 11 2l b) Apply Dijikstra's algorithm for finding the shortest path from vertex A to all i. other vertices. f Module IV",
+   "checked": false,
+   "wordings": [
+    "minimum cost spanning tree' 16 a) Apply Kruskal's algorithm for finding 11 2l b) Apply Dijikstra's algorithm for finding the shortest path from vertex A to all i. other vertices. f Module IV"
+   ]
+  },
+  {
+   "family": 80,
+   "topic": "SHORTEST_PATH_ALGORITHMS_DIJKSTRA_BELLMA",
+   "module": 3,
+   "p": 0.04464983550751132,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "2024 CST306"
+   ],
+   "latest": "Apply Dijkstar's algorithm on the given graph to find the shortest path to all destinations starting from verQx with label I",
+   "checked": false,
+   "wordings": [
+    "Apply Dijkstar's algorithm on the given graph to find the shortest path to all destinations starting from verQx with label I"
+   ]
+  },
+  {
+   "family": 84,
+   "topic": "SHORTEST_PATH_ALGORITHMS_DIJKSTRA_BELLMA",
+   "module": 3,
+   "p": 0.04464983550751132,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "2024 CST306"
+   ],
+   "latest": "Consider the weighted directed graph given in the following Figure. 12(xrcST3060.52302 Construct the weight adjacency matrix of the given graph. Apply the Floyd- Warshall algorithm to construct the matrix Dzthat represents the shortest paths distance between all vertices i and j (l <= i <: 5 and I <= j <= 5) through intermediate vertices I and?.",
+   "checked": false,
+   "wordings": [
+    "Consider the weighted directed graph given in the following Figure. 12(xrcST3060.52302 Construct the weight adjacency matrix of the given graph. Apply the Floyd- Warshall algorithm to construct the matrix Dzthat represents the shortest paths distance between all vertices i and j (l <= i <: 5 and I <= j <= 5) through intermediate vertices I and?."
+   ]
+  },
+  {
+   "family": 102,
+   "topic": "SHORTEST_PATH_ALGORITHMS_DIJKSTRA_BELLMA",
+   "module": 3,
+   "p": 0.04464983550751132,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jan 2024 CST306"
+   ],
+   "latest": "write Dijkstra's argorithm for singre source shortest path. perform its complexity analysis.",
+   "checked": false,
+   "wordings": [
+    "write Dijkstra's argorithm for singre source shortest path. perform its complexity analysis."
+   ]
+  },
+  {
+   "family": 6,
+   "topic": "DYNAMIC_PROGRAMMING_PRINCIPLE_OF_OPTIMAL",
+   "module": 3,
+   "p": 0.04460716085575444,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jun 2022 CST306"
+   ],
+   "latest": "!7 Discuss briefly the elements of dynamic g)gramming with a suitable example. '",
+   "checked": false,
+   "wordings": [
+    "!7 Discuss briefly the elements of dynamic g)gramming with a suitable example. '"
+   ]
+  },
+  {
+   "family": 20,
+   "topic": "DYNAMIC_PROGRAMMING_PRINCIPLE_OF_OPTIMAL",
+   "module": 3,
+   "p": 0.04460716085575444,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jun 2022 CST306"
+   ],
+   "latest": "Consider the following instance of Fractional Knapsack problem with 3 objects. The capacity of the knapsack is 20 units. The weights and profits of the 3 items resprctively are nepresented by the vectors (wl,w2,w3) : (18,15,10) and $tl,p2,p3\\125,24,15). Using a greedy strategy compute the optimal solution to this instance.",
+   "checked": false,
+   "wordings": [
+    "Consider the following instance of Fractional Knapsack problem with 3 objects. The capacity of the knapsack is 20 units. The weights and profits of the 3 items resprctively are nepresented by the vectors (wl,w2,w3) : (18,15,10) and $tl,p2,p3\\125,24,15). Using a greedy strategy compute the optimal solution to this instance."
+   ]
+  },
+  {
+   "family": 33,
+   "topic": "DYNAMIC_PROGRAMMING_PRINCIPLE_OF_OPTIMAL",
+   "module": 3,
+   "p": 0.04460716085575444,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "May 2023 CST306"
+   ],
+   "latest": "Apply greedy algorithm for fractional knapsack to find the optimal ordering for loading the items in the knapsack. Let the knapsack capacity, M:I5 Items Weight Profit I 8 24 2 9 t8 3 5 20",
+   "checked": true,
+   "wordings": [
+    "Apply greedy algorithm for fractional knapsack to find the optimal ordering for loading the items in the knapsack. Let the knapsack capacity, M:I5 Items Weight Profit I 8 24 2 9 t8 3 5 20"
+   ]
+  },
+  {
+   "family": 57,
+   "topic": "DYNAMIC_PROGRAMMING_PRINCIPLE_OF_OPTIMAL",
+   "module": 3,
+   "p": 0.04460716085575444,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jun 2023 CST306"
+   ],
+   "latest": "What is Principle of Optimality?",
+   "checked": false,
+   "wordings": [
+    "What is Principle of Optimality?"
+   ]
+  },
+  {
+   "family": 72,
+   "topic": "DYNAMIC_PROGRAMMING_PRINCIPLE_OF_OPTIMAL",
+   "module": 3,
+   "p": 0.04460716085575444,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "2024 CST306"
+   ],
+   "latest": "Consider an instance of fractional knapsack problem rvith 3 objects and capaciq'' 20Kg. The profit and weight vectors corresponding to the 3 objects respectively are ( 10, 15, 20) and (8, 10, 20). Compute an optimal solution to this instance of fractional knapsack problem. What will be the profit earned corresponding to this solution?",
+   "checked": false,
+   "wordings": [
+    "Consider an instance of fractional knapsack problem rvith 3 objects and capaciq'' 20Kg. The profit and weight vectors corresponding to the 3 objects respectively are ( 10, 15, 20) and (8, 10, 20). Compute an optimal solution to this instance of fractional knapsack problem. What will be the profit earned corresponding to this solution?"
+   ]
+  },
+  {
+   "family": 73,
+   "topic": "DYNAMIC_PROGRAMMING_PRINCIPLE_OF_OPTIMAL",
+   "module": 3,
+   "p": 0.04460716085575444,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "2024 CST306"
+   ],
+   "latest": "J+ What are the main steps involved in solving a computational problem using the algorithm design strategy Dynamic Programming.",
+   "checked": false,
+   "wordings": [
+    "J+ What are the main steps involved in solving a computational problem using the algorithm design strategy Dynamic Programming."
+   ]
+  },
+  {
+   "family": 81,
+   "topic": "DYNAMIC_PROGRAMMING_PRINCIPLE_OF_OPTIMAL",
+   "module": 3,
+   "p": 0.04460716085575444,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "2024 CST306"
+   ],
+   "latest": "Formally state the fractional knapsack problem. Give an algorithm for computing an optimal solution to this problem using greedy strategy. What is its tirne complexity? Justify your answer.",
+   "checked": false,
+   "wordings": [
+    "Formally state the fractional knapsack problem. Give an algorithm for computing an optimal solution to this problem using greedy strategy. What is its tirne complexity? Justify your answer."
+   ]
+  },
+  {
+   "family": 101,
+   "topic": "DYNAMIC_PROGRAMMING_PRINCIPLE_OF_OPTIMAL",
+   "module": 3,
+   "p": 0.04460716085575444,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jan 2024 CST306"
+   ],
+   "latest": "Find an optimal solution to the fractionar knapsack instance n=5, md0, (pr,pz,.....ps) : (3020,100,90,160) and (wr,wz,.....ws) : (s,10,20,30,40), Where m is the knapsack capacity, pi is the profit of ith item and wi is the weight of is item.",
+   "checked": false,
+   "wordings": [
+    "Find an optimal solution to the fractionar knapsack instance n=5, md0, (pr,pz,.....ps) : (3020,100,90,160) and (wr,wz,.....ws) : (s,10,20,30,40), Where m is the knapsack capacity, pi is the profit of ith item and wi is the weight of is item."
+   ]
+  },
+  {
+   "family": 5,
+   "topic": "DIVIDE_AND_CONQUER_QUICK_SORT_MERGE_SORT",
+   "module": 1,
+   "p": 0.044564127340943,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jun 2022 CST306"
+   ],
+   "latest": "r6 Why Strassen's matrix multiplication algorithm is better than traditional divide and conquer algorithm for multilpying two square matrices? what is the recurence for'the number of computational steps taken by Strassen's atgorithm and its time complexity? :",
+   "checked": false,
+   "wordings": [
+    "r6 Why Strassen's matrix multiplication algorithm is better than traditional divide and conquer algorithm for multilpying two square matrices? what is the recurence for'the number of computational steps taken by Strassen's atgorithm and its time complexity? :"
+   ]
+  },
+  {
+   "family": 18,
+   "topic": "DIVIDE_AND_CONQUER_QUICK_SORT_MERGE_SORT",
+   "module": 1,
+   "p": 0.044564127340943,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jun 2022 CST306"
+   ],
+   "latest": "Illustrate the divide and conquer approach by applying 2 way mergO sort for the inptrt array: fl5,l2,l4,l7,ll,l3,l2,l6]. Write the recurrence for merge sort and give the complexity.",
+   "checked": false,
+   "wordings": [
+    "Illustrate the divide and conquer approach by applying 2 way mergO sort for the inptrt array: fl5,l2,l4,l7,ll,l3,l2,l6]. Write the recurrence for merge sort and give the complexity."
+   ]
+  },
+  {
+   "family": 43,
+   "topic": "DIVIDE_AND_CONQUER_QUICK_SORT_MERGE_SORT",
+   "module": 1,
+   "p": 0.044564127340943,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "May 2023 CST306"
+   ],
+   "latest": "write a divide and conquer algorithm for 2-way merge sort and perform its complexity analysis.",
+   "checked": true,
+   "wordings": [
+    "write a divide and conquer algorithm for 2-way merge sort and perform its complexity analysis."
+   ]
+  },
+  {
+   "family": 68,
+   "topic": "DIVIDE_AND_CONQUER_QUICK_SORT_MERGE_SORT",
+   "module": 1,
+   "p": 0.044564127340943,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jun 2023 CST306"
+   ],
+   "latest": "Explain randomized quick sort with the help of suitable examples.",
+   "checked": false,
+   "wordings": [
+    "Explain randomized quick sort with the help of suitable examples."
+   ]
+  },
+  {
+   "family": 87,
+   "topic": "DIVIDE_AND_CONQUER_QUICK_SORT_MERGE_SORT",
+   "module": 1,
+   "p": 0.044564127340943,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "2024 CST306"
+   ],
+   "latest": "Give the randomized version ofQuick Sort and prove that the expected number of comparisons performed by this algorithm is O(nlog2n)",
+   "checked": false,
+   "wordings": [
+    "Give the randomized version ofQuick Sort and prove that the expected number of comparisons performed by this algorithm is O(nlog2n)"
+   ]
+  },
+  {
+   "family": 100,
+   "topic": "DIVIDE_AND_CONQUER_QUICK_SORT_MERGE_SORT",
+   "module": 1,
+   "p": 0.044564127340943,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jan 2024 CST306"
+   ],
+   "latest": "Illustrate the divide and conquer approach by apprying 2 way mergesort for the input amry: It5,l2,l4,r7,lr,r3,l2,r6J. write the recurrence for merge sort and give the complexity.",
+   "checked": false,
+   "wordings": [
+    "Illustrate the divide and conquer approach by apprying 2 way mergesort for the input amry: It5,l2,l4,r7,lr,r3,l2,r6J. write the recurrence for merge sort and give the complexity."
+   ]
+  },
+  {
+   "family": 61,
+   "topic": "ASYMPTOTIC_NOTATIONS_BIG_O_BIG_OMEGA_BIG",
+   "module": 1,
+   "p": 0.04452074162904204,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jun 2023 CST306"
+   ],
+   "latest": "Findthebestcase,worstcaseandaveragecasetimecomplexityofbinarysearch. b) Findthetimecomplexityoffollowingfunctionusingrecursiontreemethod.Q) (i) T(n) :/l(11/) + n2 (ii) T(n): T(n/3) + T(2nl3) +n",
+   "checked": false,
+   "wordings": [
+    "Findthebestcase,worstcaseandaveragecasetimecomplexityofbinarysearch. b) Findthetimecomplexityoffollowingfunctionusingrecursiontreemethod.Q) (i) T(n) :/l(11/) + n2 (ii) T(n): T(n/3) + T(2nl3) +n"
+   ]
+  },
+  {
+   "family": 70,
+   "topic": "ASYMPTOTIC_NOTATIONS_BIG_O_BIG_OMEGA_BIG",
+   "module": 1,
+   "p": 0.04452074162904204,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "2024 CST306"
+   ],
+   "latest": "Is n2 e o(nz)? (Little o). Justiff your answer.",
+   "checked": false,
+   "wordings": [
+    "Is n2 e o(nz)? (Little o). Justiff your answer."
+   ]
+  },
+  {
+   "family": 93,
+   "topic": "MINIMUM_SPANNING_TREES_KRUSKAL_S_PRIM_S_",
+   "module": 3,
+   "p": 0.04447701067826934,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jan 2024 CST306"
+   ],
+   "latest": "Define spanning fiee of a graph. write the total number of spanning trees possible for a complete graph with 4 vertices.",
+   "checked": false,
+   "wordings": [
+    "Define spanning fiee of a graph. write the total number of spanning trees possible for a complete graph with 4 vertices."
+   ]
+  },
+  {
+   "family": 46,
+   "topic": "BRANCH_AND_BOUND_TRAVELING_SALESPERSON_P",
+   "module": 4,
+   "p": 0.043749212373065526,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "May 2023 CST306"
+   ],
+   "latest": "Define Travelling Salesman Problem. Solve the following instance ofTSP using branch and bound technique. The cost matrix is given below: A l0 8 9 7 B l0 l0 5 6 C 8 l0 8 9",
+   "checked": true,
+   "wordings": [
+    "Define Travelling Salesman Problem. Solve the following instance ofTSP using branch and bound technique. The cost matrix is given below: A l0 8 9 7 B l0 l0 5 6 C 8 l0 8 9"
+   ]
+  },
+  {
+   "family": 56,
+   "topic": "BRANCH_AND_BOUND_TRAVELING_SALESPERSON_P",
+   "module": 4,
+   "p": 0.043749212373065526,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jun 2023 CST306"
+   ],
+   "latest": "Differentiate backtracking technique from branch and bound technique.",
+   "checked": false,
+   "wordings": [
+    "Differentiate backtracking technique from branch and bound technique."
+   ]
+  },
+  {
+   "family": 65,
+   "topic": "BRANCH_AND_BOUND_TRAVELING_SALESPERSON_P",
+   "module": 4,
+   "p": 0.043749212373065526,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jun 2023 CST306"
+   ],
+   "latest": "a) Define TSP problem. Apply branch and bound algorithm for solving TSP. (e) rt b) Write Floyd Warshall's algorithm for finding all pairs shortest path algorithm. Mofu& V",
+   "checked": false,
+   "wordings": [
+    "a) Define TSP problem. Apply branch and bound algorithm for solving TSP. (e) rt b) Write Floyd Warshall's algorithm for finding all pairs shortest path algorithm. Mofu& V"
+   ]
+  },
+  {
+   "family": 74,
+   "topic": "BRANCH_AND_BOUND_TRAVELING_SALESPERSON_P",
+   "module": 4,
+   "p": 0.043749212373065526,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "2024 CST306"
+   ],
+   "latest": "List any three diffenences between Backtracking and Branch and Bound strategies.",
+   "checked": false,
+   "wordings": [
+    "List any three diffenences between Backtracking and Branch and Bound strategies."
+   ]
+  },
+  {
+   "family": 95,
+   "topic": "BRANCH_AND_BOUND_TRAVELING_SALESPERSON_P",
+   "module": 4,
+   "p": 0.043749212373065526,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jan 2024 CST306"
+   ],
+   "latest": "Define Travelling Salesman problem.",
+   "checked": false,
+   "wordings": [
+    "Define Travelling Salesman problem."
+   ]
+  },
+  {
+   "family": 91,
+   "topic": "GRAPH_TRAVERSALS_DFS_BFS_EDGE_CLASSIFICA",
+   "module": 2,
+   "p": 0.038943001207484444,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jan 2024 CST306"
+   ],
+   "latest": "answer. Can we use DFS to detect cycles in a graph? Justi$ your",
+   "checked": false,
+   "wordings": [
+    "answer. Can we use DFS to detect cycles in a graph? Justi$ your"
+   ]
+  },
+  {
+   "family": 99,
+   "topic": "GRAPH_TRAVERSALS_DFS_BFS_EDGE_CLASSIFICA",
+   "module": 2,
+   "p": 0.038943001207484444,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jan 2024 CST306"
+   ],
+   "latest": "Give Depth First search argorithm for graph traversar. How the edges of a graph are classified based on DFS?",
+   "checked": false,
+   "wordings": [
+    "Give Depth First search argorithm for graph traversar. How the edges of a graph are classified based on DFS?"
+   ]
+  },
+  {
+   "family": 1,
+   "topic": "SOLVING_RECURRENCES_MASTER_THEOREM_RECUR",
+   "module": 1,
+   "p": 0.03641366825548014,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jun 2022 CST306"
+   ],
+   "latest": "Solve the recurrence T(n) :ta (;) * nlogn.using Master theorem.",
+   "checked": false,
+   "wordings": [
+    "Solve the recurrence T(n) :ta (;) * nlogn.using Master theorem."
+   ]
+  },
+  {
+   "family": 11,
+   "topic": "SOLVING_RECURRENCES_MASTER_THEOREM_RECUR",
+   "module": 1,
+   "p": 0.03641366825548014,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jun 2022 CST306"
+   ],
+   "latest": "Give the general idea oithe substitution method for solving recuffences. Solve the following recunence usingsubstitution method. tTlt, r(n)=zrf)+n",
+   "checked": false,
+   "wordings": [
+    "Give the general idea oithe substitution method for solving recuffences. Solve the following recunence usingsubstitution method. tTlt, r(n)=zrf)+n"
+   ]
+  },
+  {
+   "family": 29,
+   "topic": "SOLVING_RECURRENCES_MASTER_THEOREM_RECUR",
+   "module": 1,
+   "p": 0.03641366825548014,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "May 2023 CST306"
+   ],
+   "latest": "Solve the following recurence using Master theorem. a) r(n) = ar Q) +n'z b) r(n) =zrH+n",
+   "checked": true,
+   "wordings": [
+    "Solve the following recurence using Master theorem. a) r(n) = ar Q) +n'z b) r(n) =zrH+n"
+   ]
+  },
+  {
+   "family": 77,
+   "topic": "SOLVING_RECURRENCES_MASTER_THEOREM_RECUR",
+   "module": 1,
+   "p": 0.03641366825548014,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "2024 CST306"
+   ],
+   "latest": "b; Solve the following recurrences using Master's theorem. Dr(n) =zr(i)+r iD r(n) = zr (*) + ttn",
+   "checked": false,
+   "wordings": [
+    "b; Solve the following recurrences using Master's theorem. Dr(n) =zr(i)+r iD r(n) = zr (*) + ttn"
+   ]
+  },
+  {
+   "family": 90,
+   "topic": "SOLVING_RECURRENCES_MASTER_THEOREM_RECUR",
+   "module": 1,
+   "p": 0.03641366825548014,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jan 2024 CST306"
+   ],
+   "latest": "Solve T(n):4T(n/2) + n3 using master method.",
+   "checked": false,
+   "wordings": [
+    "Solve T(n):4T(n/2) + n3 using master method."
+   ]
+  },
+  {
+   "family": 97,
+   "topic": "SOLVING_RECURRENCES_MASTER_THEOREM_RECUR",
+   "module": 1,
+   "p": 0.03641366825548014,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jan 2024 CST306"
+   ],
+   "latest": "Sdlve the following recwrence using recursion tree method. T(nfT(n/3) + T(2nl3)+cn 12(xlcsr306052304",
+   "checked": false,
+   "wordings": [
+    "Sdlve the following recwrence using recursion tree method. T(nfT(n/3) + T(2nl3)+cn 12(xlcsr306052304"
+   ]
+  },
+  {
+   "family": 0,
+   "topic": "CLEARITT_LEARNING_2_2",
+   "module": 2,
+   "p": 0.034779053228365636,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jun 2022 CST306"
+   ],
+   "latest": "Let f (n) :3n3 + 2nz + 3 for an algorithm, Let g(n) = n3. prove that f(n) of this algorithm is in O(n3)",
+   "checked": false,
+   "wordings": [
+    "Let f (n) :3n3 + 2nz + 3 for an algorithm, Let g(n) = n3. prove that f(n) of this algorithm is in O(n3)"
+   ]
+  },
+  {
+   "family": 55,
+   "topic": "CLEARITT_LEARNING_2_2",
+   "module": 2,
+   "p": 0.034779053228365636,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jun 2023 CST306"
+   ],
+   "latest": "Compare Strassen's matrix multiplication with ordinary matrix multiplication.",
+   "checked": false,
+   "wordings": [
+    "Compare Strassen's matrix multiplication with ordinary matrix multiplication."
+   ]
+  },
+  {
+   "family": 92,
+   "topic": "CLEARITT_LEARNING_2_2",
+   "module": 2,
+   "p": 0.034779053228365636,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jan 2024 CST306"
+   ],
+   "latest": "Sfassen's multiplication method is used to multiply two nxn matrices when n is a power of 2. How it can be modified when n is not a power of 2?",
+   "checked": false,
+   "wordings": [
+    "Sfassen's multiplication method is used to multiply two nxn matrices when n is a power of 2. How it can be modified when n is not a power of 2?"
+   ]
+  },
+  {
+   "family": 27,
+   "topic": "M4_DEFINITIONS_OF_MONTE_CARLO_AND_LAS_VE",
+   "module": 4,
+   "p": 0.032782877855794056,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jun 2022 CST306"
+   ],
+   "latest": "Dircuss the dvantages of rardolnized algorithms over determinigb.tlgorithms. Discuss Las Vegas and Montc Car{o algorithms with a suitah c@. rl *** Pagp !*of4",
+   "checked": false,
+   "wordings": [
+    "Dircuss the dvantages of rardolnized algorithms over determinigb.tlgorithms. Discuss Las Vegas and Montc Car{o algorithms with a suitah c@. rl *** Pagp !*of4"
+   ]
+  },
+  {
+   "family": 48,
+   "topic": "M4_RANDOMIZED_ALGORITHMS",
+   "module": 4,
+   "p": 0.03275025712085384,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "May 2023 CST306"
+   ],
+   "latest": "Explain the benefits of randomized algorithm over deterministic algorithm. Discuss briefly the major categories ofrandomized algorithms. Give example for each category.",
+   "checked": true,
+   "wordings": [
+    "Explain the benefits of randomized algorithm over deterministic algorithm. Discuss briefly the major categories ofrandomized algorithms. Give example for each category."
+   ]
+  },
+  {
+   "family": 64,
+   "topic": "CLEARITT_LEARNING_2_2_2",
+   "module": 3,
+   "p": 0.031009640860375786,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jun 2023 CST306"
+   ],
+   "latest": "Explain 4 queen problem. Draw the state space tree for 4 queen problem.",
+   "checked": false,
+   "wordings": [
+    "Explain 4 queen problem. Draw the state space tree for 4 queen problem."
+   ]
+  },
+  {
+   "family": 66,
+   "topic": "M4_BIN_PACKING",
+   "module": 4,
+   "p": 0.031009640860375786,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jun 2023 CST306"
+   ],
+   "latest": "Explain the first fit-decreasing strategy of bin packing algorithm.",
+   "checked": false,
+   "wordings": [
+    "Explain the first fit-decreasing strategy of bin packing algorithm."
+   ]
+  },
+  {
+   "family": 94,
+   "topic": "DYNAMIC_PROGRAMMING_MATRIX_CHAIN_MULTIPL",
+   "module": 3,
+   "p": 0.024405602753361743,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jan 2024 CST306"
+   ],
+   "latest": "write a recurence to represent the number of ways to parenthesize a chain of n mafices.",
+   "checked": false,
+   "wordings": [
+    "write a recurence to represent the number of ways to parenthesize a chain of n mafices."
+   ]
+  },
+  {
+   "family": 15,
+   "topic": "AVL_PROPERTY",
+   "module": 1,
+   "p": 0.02229110727578165,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "Jun 2022 CST306"
+   ],
+   "latest": "Define AVL tree. Construct an AVL tree by inserting the keys: 44,17,32,78,50, 88, 48, 62, 54 into an initially empty tree. Write clearly the type of rotation performed at the time of each insertion.",
+   "checked": false,
+   "wordings": [
+    "Define AVL tree. Construct an AVL tree by inserting the keys: 44,17,32,78,50, 88, 48, 62, 54 into an initially empty tree. Write clearly the type of rotation performed at the time of each insertion."
+   ]
+  },
+  {
+   "family": 40,
+   "topic": "AVL_PROPERTY",
+   "module": 1,
+   "p": 0.02229110727578165,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "May 2023 CST306"
+   ],
+   "latest": "Illustrate the advantage of AVL trees with a suitable example. Discuss the various rotations required to balance the height of AVL tree during insertion and deletion.",
+   "checked": true,
+   "wordings": [
+    "Illustrate the advantage of AVL trees with a suitable example. Discuss the various rotations required to balance the height of AVL tree during insertion and deletion."
+   ]
+  },
+  {
+   "family": 76,
+   "topic": "M1_ITERATION_METHOD",
+   "module": 1,
+   "p": 0.01902716856933798,
+   "times": 1,
+   "current_course": false,
+   "sessions": [
+    "2024 CST306"
+   ],
+   "latest": "Solve the following recurrence using substitution method. r(n) = zt + cnz",
+   "checked": false,
+   "wordings": [
+    "Solve the following recurrence using substitution method. r(n) = zt + cnz"
+   ]
+  }
+ ],
+ "expected_repeats": 6.367346938775509,
+ "reuse_rate": 0.24489795918367346,
+ "paper": {
+  "1": {
+   "A": [
+    {
+     "topic": "AVL_PROPERTY",
+     "p": 0.42806471126030565,
+     "q_p": 0.1092410047664404,
+     "sessions": [
+      "Jun 2023 CST306",
+      "2024 CST306",
+      "Jan 2024 CST306"
+     ],
+     "latest": "Define AVL tree. What is the advantage of AVL tree? Give an example",
+     "new": false,
+     "checked": false
+    },
+    {
+     "topic": "SOLVING_RECURRENCES_MASTER_THEOREM_RECUR",
+     "p": 0.8964944673219719,
+     "q_p": 0.1092410047664404,
+     "sessions": [
+      "Jun 2023 CST306",
+      "2024 CST306",
+      "Jan 2024 CST306"
+     ],
+     "latest": "Solve the following recurence using iteration method. T(n)=2T(n/2) + n .;",
+     "new": false,
+     "checked": false
+    }
+   ],
+   "B": [
+    [
+     {
+      "topic": "DIVIDE_AND_CONQUER_QUICK_SORT_MERGE_SORT",
+      "p": 0.891439673806879,
+      "q_p": 0.05072324008719395,
+      "sessions": [
+       "May 2023 CST306"
+      ],
+      "latest": "Give a randomized version of quicksort algorithm and perform its expected running time analysis.",
+      "new": false,
+      "checked": true
+     },
+     {
+      "topic": "ASYMPTOTIC_NOTATIONS_BIG_O_BIG_OMEGA_BIG",
+      "p": 0.8905718065968027,
+      "q_p": 0.17808296651616817,
+      "sessions": [
+       "Jun 2022 CST306",
+       "May 2023 CST306",
+       "Jun 2023 CST306",
+       "Jan 2024 CST306"
+      ],
+      "latest": "Define the asymptotic notations: Big Oh, Big Omega, Theta, little oh and little omega.",
+      "new": false,
+      "checked": true
+     }
+    ],
+    [
+     {
+      "topic": "ANALYSIS_OF_NON_RECURSIVE_RECURSIVE_ALGO",
+      "p": 0.8117149159335361,
+      "q_p": 0.2028929603487758,
+      "sessions": [
+       "Jun 2022 CST306",
+       "May 2023 CST306",
+       "2024 CST306",
+       "Jan 2024 CST306"
+      ],
+      "latest": "Discuss the concept of best case, worst case and average case complexity of an algorithm with linear search algorithm.",
+      "new": false,
+      "checked": true
+     },
+     {
+      "topic": "M1_ITERATION_METHOD",
+      "p": 0.4440455349960023,
+      "q_p": 0.07282733651096028,
+      "sessions": [
+       "Jun 2022 CST306",
+       "May 2023 CST306"
+      ],
+      "latest": "Solve the following recurrence using recursion tree method: \\ r@)=rrC)*n2,r(L1=1",
+      "new": false,
+      "checked": true
+     }
+    ]
+   ]
+  },
+  "2": {
+   "A": [
+    {
+     "topic": "TOPOLOGICAL_SORTING_DFS_FINISH_TIMES_KAH",
+     "p": 0.8475502856322781,
+     "q_p": 0.10592511183474657,
+     "sessions": [
+      "May 2023 CST306",
+      "Jun 2023 CST306"
+     ],
+     "latest": "Find any ONE topological ordering ofthe following the graph",
+     "new": false,
+     "checked": true
+    },
+    {
+     "topic": "GRAPH_TRAVERSALS_DFS_BFS_EDGE_CLASSIFICA_PROBLEM",
+     "p": 0.611844140881634,
+     "q_p": 0.101956049329428,
+     "sessions": [
+      "May 2023 CST306",
+      "Jan 2024 CST306"
+     ],
+     "latest": "Define graph colouring problem.",
+     "new": false,
+     "checked": true
+    }
+   ],
+   "B": [
+    [
+     {
+      "topic": "CONNECTED_COMPONENTS_STRONGLY_CONNECTED_",
+      "p": 0.8511909653822674,
+      "q_p": 0.21276023317856765,
+      "sessions": [
+       "2024 CST306",
+       "Jan 2024 CST306"
+      ],
+      "latest": "write an algorithm to find strongly connected components of a graph. Illustrate with an example.",
+      "new": false,
+      "checked": false
+     },
+     {
+      "topic": "GREEDY_STRATEGY_APPLICATIONS_FRACTIONAL_",
+      "p": 0.8497705525601225,
+      "q_p": 0.14266188222075624,
+      "sessions": [
+       "Jun 2022 CST306",
+       "May 2023 CST306"
+      ],
+      "latest": "Define nqueens problem. Draw the state space tree for 4-queens problem using backtracking method.",
+      "new": false,
+      "checked": true
+     }
+    ],
+    [
+     {
+      "topic": "GRAPH_TRAVERSALS_DFS_BFS_EDGE_CLASSIFICA_TRAVERS",
+      "p": 0.6727897455276469,
+      "q_p": 0.11211185970418619,
+      "sessions": [
+       "Jun 2022 CST306",
+       "Jan 2024 CST306"
+      ],
+      "latest": "Give Breadth First search algorithm for graph traversal. perform its complexity analysis.",
+      "new": false,
+      "checked": false
+     },
+     {
+      "topic": "GRAPH_TRAVERSALS_DFS_BFS_EDGE_CLASSIFICA_VERTEX",
+      "p": 0.5398653452166552,
+      "q_p": 0.13494254686049134,
+      "sessions": [
+       "2024 CST306"
+      ],
+      "latest": "Let G = (V, E) be a graph with vertex set V and edge set E. Define the optiinization and decision versions of CLIQUE problem in G.",
+      "new": false,
+      "checked": false
+     }
+    ]
+   ]
+  },
+  "3": {
+   "A": [
+    {
+     "topic": "DYNAMIC_PROGRAMMING_PRINCIPLE_OF_OPTIMAL",
+     "p": 0.8923004958333662,
+     "q_p": 0.04460716085575444,
+     "sessions": [
+      "Jun 2022 CST306"
+     ],
+     "latest": "!7 Discuss briefly the elements of dynamic g)gramming with a suitable example. '",
+     "new": false,
+     "checked": false
+    },
+    {
+     "topic": "DYNAMIC_PROGRAMMING_MATRIX_CHAIN_MULTIPL_DYNAMIC",
+     "p": 0.4454897474886282,
+     "q_p": 0.055676403068831454,
+     "sessions": [
+      "Jun 2022 CST306"
+     ],
+     "latest": "Discuss the elements of dynamic programming by considering the matrix chain multiplication problem. 03*csT3ffitrnzs2",
+     "new": false,
+     "checked": false
+    }
+   ],
+   "B": [
+    [
+     {
+      "topic": "SHORTEST_PATH_ALGORITHMS_DIJKSTRA_BELLMA",
+      "p": 0.8931541393334608,
+      "q_p": 0.08929967101502265,
+      "sessions": [
+       "Jun 2022 CST306",
+       "May 2023 CST306"
+      ],
+      "latest": "Write Floyd Warshall algorithm for all pair shortest path problem and perform its complexity analysis.",
+      "new": false,
+      "checked": true
+     },
+     {
+      "topic": "MINIMUM_SPANNING_TREES_KRUSKAL_S_PRIM_S_",
+      "p": 0.8896970333920267,
+      "q_p": 0.13343103203480802,
+      "sessions": [
+       "Jun 2022 CST306",
+       "May 2023 CST306",
+       "2024 CST306"
+      ],
+      "latest": "Give Kruskal's algorithm for minimum cost spanning tree computation. Apply the algorithm to find the minimum cost spanning tree for the following graph",
+      "new": false,
+      "checked": true
+     }
+    ],
+    [
+     {
+      "topic": "DYNAMIC_PROGRAMMING_MATRIX_CHAIN_MULTIPL_SEQUENC",
+      "p": 0.4841517677134012,
+      "q_p": 0.06050830376604048,
+      "sessions": [
+       "Jun 2023 CST306"
+      ],
+      "latest": "Find the optimal parenthesis of matrix chain product whose sequence of dimensions is 5 x 4, 4 x 6, 6 x2, 2 x7",
+      "new": false,
+      "checked": false
+     },
+     {
+      "topic": "DYNAMIC_PROGRAMMING_MATRIX_CHAIN_MULTIPL_REQUIRE",
+      "p": 0.4482238636835352,
+      "q_p": 0.11203621470615548,
+      "sessions": [
+       "2024 CST306"
+      ],
+      "latest": "Given a chain of 4 matrices < Al, A2, A3, A4 > with dimensions <5 x 4>, <4 x 6>, <6 x 2>, and 4 x 7>. Fully parenthesisze the given matrices so that the numbcr of scalar multiplications required to compute their product is minimum. What is the value of optimum number of scalr multiplicationsto compute the product ofthe given chain of matrices?",
+      "new": false,
+      "checked": false
+     }
+    ]
+   ]
+  },
+  "4": {
+   "A": [
+    {
+     "topic": "BRANCH_AND_BOUND_TRAVELING_SALESPERSON_P",
+     "p": 0.8751385011711563,
+     "q_p": 0.044692144924064287,
+     "sessions": [
+      "Jun 2022 CST306"
+     ],
+     "latest": "Define Travellint Satesnsr koblem (TSP).Apply hanch sd bound technique to solve tlre trlo*itq i oTTSP. Assume tha the st#ing vcrtex as A. Drarv the stats s@ tiee futAcfi *p. ltfodubV I9 a) Prave that CLIQtIE troblem is NP Complete. (?)",
+     "new": false,
+     "checked": false
+    },
+    {
+     "topic": "COMPLEXITY_THEORY_P_NP_NP_COMPLETE_REDUC",
+     "p": 0.8940004768417077,
+     "q_p": 0.044692144924064287,
+     "sessions": [
+      "Jun 2022 CST306"
+     ],
+     "latest": "Define P, NP and NP complete domains.",
+     "new": false,
+     "checked": false
+    }
+   ],
+   "B": [
+    [
+     {
+      "topic": "BACKTRACKING_N_QUEENS_SUM_OF_SUBSETS_HAM",
+      "p": 0.8561221951812279,
+      "q_p": 0.07133094111037812,
+      "sessions": [
+       "Jun 2022 CST306"
+      ],
+      "latest": "Compare backtracking and branch-and-bound design techniques.",
+      "new": false,
+      "checked": false
+     },
+     {
+      "topic": "APPROXIMATION_ALGORITHMS_VERTEX_COVER_TR",
+      "p": 0.7408089087647955,
+      "q_p": 0.12344638871080582,
+      "sessions": [
+       "May 2023 CST306",
+       "2024 CST306"
+      ],
+      "latest": "Define bin packing problem. Discuss the first fit strategy for solving it. State the approximation ratio of the algorithm.",
+      "new": false,
+      "checked": true
+     }
+    ],
+    [
+     {
+      "topic": "M4_RANDOMIZED_ALGORITHMS",
+      "p": 0.3930723691934533,
+      "q_p": 0.044564127340943,
+      "sessions": [
+       "Jun 2023 CST306"
+      ],
+      "latest": "Explain randomized quick sort with the help of suitable examples.",
+      "new": false,
+      "checked": false
+     },
+     {
+      "topic": "M4_BIN_PACKING",
+      "p": 0.3721812917634964,
+      "q_p": 0.031009640860375786,
+      "sessions": [
+       "Jun 2023 CST306"
+      ],
+      "latest": "Explain the first fit-decreasing strategy of bin packing algorithm.",
+      "new": false,
+      "checked": false
+     }
+    ]
+   ]
+  }
+ },
+ "warnings": [
+  "Left out because their drafted questions look garbled (fix them in papers.json): 2025 CST306 (19 questions, 2 in Part A)"
+ ],
+ "materials": {
+  "syllabus": true,
+  "pattern": "8 x 3 + 4 x 9",
+  "notes_pdfs": 6,
+  "papers": {
+   "CST306": 5
+  },
+  "model_paper": true,
+  "model_questions": 0
+ },
+ "materials_report": [
+  "Materials report (each download is tried up to 3 times):",
+  "- Past papers: 10 selected of 21 available; 10 downloaded; read: 8 with text, 2 scans (images only)",
+  "- Used in the forecast: 5 papers (131 questions)",
+  "- Read with gaps (used, but the OCR text lost some questions):",
+  "  - Jun 2023 CST306: 17 of 20 questions; missing B18, B19, B20 (read them from pyq/img/)",
+  "  - 2024 CST306: 19 of 20 questions; missing B14 (read them from pyq/img/)",
+  "  - Jan 2024 CST306: 18 of 20 questions; missing B19, B20 (read them from pyq/img/)",
+  "- Not used:",
+  "  - May 2024 CST306: duplicate of 2024 CST306",
+  "  - 2025 CST306: drafted questions look garbled (fix them in papers.json)",
+  "  - Apr 2025 CST306: duplicate of 2025 CST306",
+  "  - Dec 2025 CST306: no questions yet (scan: transcribe it from pyq/img/)",
+  "  - Apr 2026 CST306: no questions yet (scan: transcribe it from pyq/img/)",
+  "- Model paper: found, no questions yet (scan: transcribe it from model/img/)",
+  "- Notes: 6 PDFs found, 6 downloaded, 4 with text; 4 used for topics and ranking; 2 scans (not used until read from notes/img/)",
+  "- Syllabus: read (4 modules)",
+  "- To get what was missed: transcribe the scanned papers (step 3) so they count; read the missing questions from pyq/img/ into papers.json (step 3)"
+ ],
+ "part_b_depth": {
+  "1": {
+   "median": 4,
+   "papers": 5
+  },
+  "2": {
+   "median": 3,
+   "papers": 2
+  },
+  "3": {
+   "median": 3,
+   "papers": 5
+  },
+  "4": {
+   "median": 4,
+   "papers": 3
+  }
+ }
+}

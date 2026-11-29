@@ -1,0 +1,1273 @@
+{
+ "_note": "Drafted automatically: 16 from ktunotes topics page, 10 from notes (not in ktunotes list), 8 from syllabus (not in topic list). Edit freely: merge, split, rename, add topics from scanned notes.",
+ "topics": {
+  "ASYMPTOTIC_NOTATIONS_BIG_O_BIG_OMEGA_BIG": {
+   "name": "Asymptotic Notations: Big-O, Big-Omega, Big-Theta, Little-o & Little-omega",
+   "module": 1,
+   "syllabus": "in",
+   "model": true,
+   "notes": [],
+   "weight_hint": 1.54,
+   "source": "ktunotes topics page",
+   "examples": [
+    "Define Big-O, Big-Omega, and Big-Theta asymptotic notations with their mathematical definitions and graphical representations.",
+    "Distinguish between Big-O and little-o notations. Show that if f(n) = o(g(n)), then f(n) = O(g(n)), but the converse is not necessarily true.",
+    "Using the basic mathematical definition of Big-O, prove that 3n² + 5n + 7 is O(n²). Specify valid values for constants c and n0."
+   ],
+   "notes_see": [
+    "M1:5-6",
+    "M1:11",
+    "M1:13-14",
+    "M1:20",
+    "M1:22-27",
+    "M1:30",
+    "M1:32"
+   ],
+   "notes_see_src": [
+    [
+     "DAA M1-M4 FULL SHORT-KTUNOTES.LIVE",
+     5,
+     6
+    ],
+    [
+     "M1 DAA PCCST502 KTUNOTES.LIVE ",
+     11,
+     11
+    ],
+    [
+     "M1 DAA PCCST502 KTUNOTES.LIVE ",
+     13,
+     14
+    ],
+    [
+     "M1 DAA PCCST502 KTUNOTES.LIVE ",
+     20,
+     20
+    ],
+    [
+     "M1 DAA PCCST502 KTUNOTES.LIVE ",
+     22,
+     27
+    ],
+    [
+     "M1 DAA PCCST502 KTUNOTES.LIVE ",
+     30,
+     30
+    ],
+    [
+     "M1 DAA PCCST502 KTUNOTES.LIVE ",
+     32,
+     32
+    ]
+   ],
+   "covers": [
+    "Clearitt Learning",
+    "Asymptotic Notations",
+    "Properties of asymptotic notations",
+    "Importance of Space Complexity",
+    "CRITERIA FOR A GOOD ALGORITHM",
+    "TIME COMPLEXITY",
+    "INTRODUCTION TO ASYMPTOTIC ANALYSIS",
+    "Order of Growth",
+    "Big-O Notation",
+    "Common Big-O Complexities",
+    "Omega Notation",
+    "Graphical Interpretation"
+   ],
+   "syllabus_items": [
+    "Asymptotic Notations and their properties"
+   ]
+  },
+  "SOLVING_RECURRENCES_MASTER_THEOREM_RECUR": {
+   "name": "Solving Recurrences: Master Theorem, Recursion Tree & Substitution Methods",
+   "module": 1,
+   "syllabus": "in",
+   "model": true,
+   "notes": [],
+   "weight_hint": 1.54,
+   "source": "ktunotes topics page",
+   "examples": [
+    "State Master Theorem for divide-and-conquer recurrences. Solve: (i) T(n) = 4T(n/2) + n, (ii) T(n) = 2T(n/2) + n log n.",
+    "Solve the recurrence relation T(n) = T(n/3) + T(2n/3) + cn using the Recursion Tree method. Determine the depth of the tree, cost at each level, and overall asymptotic complexity.",
+    "Solve the recurrence T(n) = 2T(n/2) + n² using the Substitution method. Prove your upper bound using mathematical induction."
+   ],
+   "notes_see": [
+    "M1:2",
+    "M1:9-12",
+    "M1:17",
+    "M1:44-45",
+    "M1:48-52"
+   ],
+   "notes_see_src": [
+    [
+     "DAA M1-M4 FULL SHORT-KTUNOTES.LIVE",
+     2,
+     2
+    ],
+    [
+     "DAA M1-M4 FULL SHORT-KTUNOTES.LIVE",
+     9,
+     12
+    ],
+    [
+     "DAA M1-M4 FULL SHORT-KTUNOTES.LIVE",
+     17,
+     17
+    ],
+    [
+     "M1 DAA PCCST502 KTUNOTES.LIVE ",
+     44,
+     45
+    ],
+    [
+     "M1 DAA PCCST502 KTUNOTES.LIVE ",
+     48,
+     52
+    ]
+   ],
+   "covers": [
+    "Clearitt Learning",
+    "Algorithm: Basics",
+    "Performance Analysis",
+    "Space complexity",
+    "Iteration method",
+    "Recursion tree method",
+    "Substitution method",
+    "Master's theorem",
+    "Balanced Search Trees: AVL Trees",
+    "Minimum and maximum height",
+    "Expected Questions",
+    "Define an algorithm. List its characteristics. (Section 1)"
+   ],
+   "syllabus_items": [
+    "Recursion Tree Method",
+    "Substitution method and Master’s Theorem (proof not expected)",
+    "Balanced Search Trees"
+   ]
+  },
+  "DIVIDE_AND_CONQUER_QUICK_SORT_MERGE_SORT": {
+   "name": "Divide and Conquer: Quick Sort, Merge Sort & Strassen's Matrix Multiplication",
+   "module": 1,
+   "syllabus": "in",
+   "model": true,
+   "notes": [],
+   "weight_hint": 1.48,
+   "source": "ktunotes topics page",
+   "examples": [
+    "What is the principle of Divide and Conquer? State the recurrence relation for Strassen's matrix multiplication and compare its asymptotic complexity with classical matrix multiplication.",
+    "Explain the Worst-Case and Best-Case analysis of Quick Sort. Derive the recurrence relation for both cases and explain how randomized partitioning avoids the worst case.",
+    "Explain Strassen's Matrix Multiplication algorithm. Compute the product of A = [[1, 3], [7, 5]] and B = [[6, 8], [4, 2]] showing the intermediate submatrices M1 through M7."
+   ],
+   "notes_see": [
+    "M1:8",
+    "M1:15",
+    "M1:19",
+    "M1:34",
+    "M1:37",
+    "M1:39",
+    "M1:42-43",
+    "M1:46-47"
+   ],
+   "notes_see_src": [
+    [
+     "M1 DAA PCCST502 KTUNOTES.LIVE ",
+     8,
+     8
+    ],
+    [
+     "M1 DAA PCCST502 KTUNOTES.LIVE ",
+     15,
+     15
+    ],
+    [
+     "M1 DAA PCCST502 KTUNOTES.LIVE ",
+     19,
+     19
+    ],
+    [
+     "M1 DAA PCCST502 KTUNOTES.LIVE ",
+     34,
+     34
+    ],
+    [
+     "M1 DAA PCCST502 KTUNOTES.LIVE ",
+     37,
+     37
+    ],
+    [
+     "M1 DAA PCCST502 KTUNOTES.LIVE ",
+     39,
+     39
+    ],
+    [
+     "M1 DAA PCCST502 KTUNOTES.LIVE ",
+     42,
+     43
+    ],
+    [
+     "M1 DAA PCCST502 KTUNOTES.LIVE ",
+     46,
+     47
+    ]
+   ],
+   "covers": [
+    "Correctness",
+    "Efficiency",
+    "Simplicity",
+    "Scalability",
+    "Maintainability",
+    "SPACE COMPLEXITY",
+    "WHY ANALYZE ALGORITHMS?",
+    "INSERTION SORT ALGORITHM",
+    "BASIC IDEA OF ANALYSIS",
+    "WORST-CASE ANALYSIS",
+    "WHY IGNORE CONSTANTS?",
+    "ANALYSIS OF RECURSIVE ALGORITHMS"
+   ],
+   "syllabus_items": [
+    "Randomized version of Quick Sort algorithm with analysis"
+   ]
+  },
+  "ANALYSIS_OF_NON_RECURSIVE_RECURSIVE_ALGO": {
+   "name": "Analysis of Non-Recursive & Recursive Algorithms: Lower Bounds & Order Statistics",
+   "module": 1,
+   "syllabus": "in",
+   "model": false,
+   "notes": [],
+   "weight_hint": 1.42,
+   "source": "ktunotes topics page",
+   "examples": [
+    "Explain the Quickselect algorithm for finding the k-th smallest element in an unsorted array. Derive its expected running time of $O(n)$.",
+    "Prove that any comparison-based sorting algorithm requires at least Ω(n log n) comparisons in the worst case using a decision tree model."
+   ],
+   "notes_see": [
+    "M1:3-4",
+    "M1:7-8",
+    "M1:10",
+    "M1:12",
+    "M1:29",
+    "M1:36",
+    "M1:38",
+    "M1:40-41"
+   ],
+   "notes_see_src": [
+    [
+     "DAA M1-M4 FULL SHORT-KTUNOTES.LIVE",
+     3,
+     4
+    ],
+    [
+     "DAA M1-M4 FULL SHORT-KTUNOTES.LIVE",
+     7,
+     8
+    ],
+    [
+     "M1 DAA PCCST502 KTUNOTES.LIVE ",
+     10,
+     10
+    ],
+    [
+     "M1 DAA PCCST502 KTUNOTES.LIVE ",
+     12,
+     12
+    ],
+    [
+     "M1 DAA PCCST502 KTUNOTES.LIVE ",
+     29,
+     29
+    ],
+    [
+     "M1 DAA PCCST502 KTUNOTES.LIVE ",
+     36,
+     36
+    ],
+    [
+     "M1 DAA PCCST502 KTUNOTES.LIVE ",
+     38,
+     38
+    ],
+    [
+     "M1 DAA PCCST502 KTUNOTES.LIVE ",
+     40,
+     41
+    ]
+   ],
+   "covers": [
+    "Clearitt Learning",
+    "Time complexity",
+    "Best, Worst and Average Case",
+    "Time and Space Complexity of Simple Algorithms",
+    "Rules for reading loops",
+    "Common loop patterns",
+    "Worked examples",
+    "Analysis of Recursive Algorithms",
+    "Recurrence relations",
+    "Common Time Complexities",
+    "SPACE COMPLEXITY",
+    "BEST, AVERAGE, AND WORST CASE ANALYSIS"
+   ],
+   "syllabus_items": [
+    "Analysis of Recursive Algorithms"
+   ]
+  },
+  "GRAPH_TRAVERSALS_DFS_BFS_EDGE_CLASSIFICA": {
+   "name": "Graph Traversals (DFS & BFS) & Edge Classification (other)",
+   "module": 2,
+   "syllabus": "in",
+   "model": true,
+   "notes": [],
+   "weight_hint": 0.198,
+   "source": "ktunotes topics page",
+   "examples": [
+    "Explain Depth First Search (DFS) algorithm on graphs. Illustrate tree edges, back edges, forward edges, and cross edges with a neat directed graph example.",
+    "Compare Breadth First Search (BFS) and Depth First Search (DFS) in terms of data structures used, time and space complexity, and specific graph applications (shortest unweighted path vs cycle detection)."
+   ],
+   "notes_see": [
+    "M2:22-23",
+    "M2:2-6",
+    "M2:12"
+   ],
+   "notes_see_src": [
+    [
+     "DAA M1-M4 FULL SHORT-KTUNOTES.LIVE",
+     22,
+     23
+    ],
+    [
+     "M2 DAA PCCST502 KTUNOTES.LIVE ",
+     2,
+     6
+    ],
+    [
+     "M2 DAA PCCST502 KTUNOTES.LIVE ",
+     12,
+     12
+    ]
+   ],
+   "covers": [
+    "Clearitt Learning",
+    "Graphs: Representation and Traversal",
+    "Representations",
+    "Breadth First Search (BFS)",
+    "Mark all vertices unvisited",
+    "Algorithm DFS(G, u)",
+    "Path Compression"
+   ],
+   "syllabus_items": [
+    "BFS",
+    "DFS and their analysis",
+    "Divide and Conquer Strategy",
+    "Control Abstraction",
+    "Merge Sort",
+    "Strassen’s Matrix Multiplication, Analysis"
+   ],
+   "split": true,
+   "effort_pages": 0,
+   "effort_share": 0.2,
+   "notes_parent": []
+  },
+  "TOPOLOGICAL_SORTING_DFS_FINISH_TIMES_KAH": {
+   "name": "Topological Sorting (DFS Finish Times & Kahn's Indegree Algorithm)",
+   "module": 2,
+   "syllabus": "in",
+   "model": true,
+   "notes": [],
+   "weight_hint": 1.42,
+   "source": "ktunotes topics page",
+   "examples": [
+    "Find the Topological Sort ordering of the given Directed Acyclic Graph (DAG) with vertices V = {A, B, C, D, E} and edges B->E, B->C, E->C, E->A, A->C, A->D, C->D using DFS-based finish time ordering. Show discovery and finish timestamps for all vertices.",
+    "Explain Kahn's algorithm (source removal method) for topological sorting. How can this algorithm be modified to detect if a directed graph contains a cycle?"
+   ],
+   "notes_see": [
+    "M2:26-27",
+    "M2:9-10"
+   ],
+   "notes_see_src": [
+    [
+     "DAA M1-M4 FULL SHORT-KTUNOTES.LIVE",
+     26,
+     27
+    ],
+    [
+     "M2 DAA PCCST502 KTUNOTES.LIVE ",
+     9,
+     10
+    ]
+   ],
+   "covers": [
+    "Clearitt Learning",
+    "Topological Sorting",
+    "Divide and Conquer",
+    "Control abstraction",
+    "Two-way merge sort"
+   ],
+   "syllabus_items": [
+    "Topological Sorting"
+   ]
+  },
+  "CONNECTED_COMPONENTS_STRONGLY_CONNECTED_": {
+   "name": "Connected Components & Strongly Connected Components (Kosaraju's Algorithm)",
+   "module": 2,
+   "syllabus": "in",
+   "model": true,
+   "notes": [],
+   "weight_hint": 1.42,
+   "source": "ktunotes topics page",
+   "examples": [
+    "Define Connected Components of an undirected graph. How can Breadth First Search (BFS) or Depth First Search (DFS) be used to find all connected components?",
+    "Write an algorithm to find all connected components of an undirected graph. Trace it on graph G having components {a,b,c,d} with edges (a,b),(a,c),(b,c),(b,d) and {e,f,g} with edges (e,f),(e,g).",
+    "Explain Kosaraju's algorithm for finding Strongly Connected Components (SCC) in a directed graph. Trace it on a sample graph and state its time complexity."
+   ],
+   "notes_see": [
+    "M2:21",
+    "M2:24-25",
+    "M2:30",
+    "M2:7-8"
+   ],
+   "notes_see_src": [
+    [
+     "DAA M1-M4 FULL SHORT-KTUNOTES.LIVE",
+     21,
+     21
+    ],
+    [
+     "DAA M1-M4 FULL SHORT-KTUNOTES.LIVE",
+     24,
+     25
+    ],
+    [
+     "DAA M1-M4 FULL SHORT-KTUNOTES.LIVE",
+     30,
+     30
+    ],
+    [
+     "M2 DAA PCCST502 KTUNOTES.LIVE ",
+     7,
+     8
+    ]
+   ],
+   "covers": [
+    "Clearitt Learning",
+    "Depth First Search (DFS)",
+    "Strongly Connected Components (SCC)",
+    "Worked example",
+    "Expected Questions",
+    "While S is not Empty"
+   ],
+   "syllabus_items": [
+    "Connected components of a",
+    "Strongly Connected Components"
+   ]
+  },
+  "GREEDY_STRATEGY_APPLICATIONS_FRACTIONAL_": {
+   "name": "Greedy Strategy & Applications: Fractional Knapsack & Activity Selection Problem",
+   "module": 2,
+   "syllabus": "in",
+   "model": false,
+   "notes": [],
+   "weight_hint": 1.48,
+   "source": "ktunotes topics page",
+   "examples": [
+    "Formulate the Activity Selection Problem. Explain how sorting by non-decreasing finish times yields an optimal schedule of non-overlapping activities.",
+    "Explain the greedy algorithmic paradigm. State and prove the greedy choice property and optimal substructure property for the Fractional Knapsack Problem."
+   ],
+   "notes_see": [
+    "M2:15"
+   ],
+   "notes_see_src": [
+    [
+     "M2 DAA PCCST502 KTUNOTES.LIVE ",
+     15,
+     15
+    ]
+   ],
+   "covers": [],
+   "syllabus_items": [
+    "Control Abstraction",
+    "Control Abstraction",
+    "Control Abstraction, N",
+    "Queens Problem, Algorithm"
+   ]
+  },
+  "MINIMUM_SPANNING_TREES_KRUSKAL_S_PRIM_S_": {
+   "name": "Minimum Spanning Trees: Kruskal's & Prim's Algorithms",
+   "module": 3,
+   "syllabus": "in",
+   "model": true,
+   "notes": [],
+   "weight_hint": 1.54,
+   "source": "ktunotes topics page",
+   "examples": [
+    "Trace Kruskal's algorithm and Prim's algorithm to find the Minimum Spanning Tree (MST) of a weighted undirected graph. Explain how Disjoint Set Union (Union-Find) is used to detect cycles in Kruskal's algorithm.",
+    "Explain the cut property of Minimum Spanning Trees. Prove that the lightest edge crossing any cut in a connected weighted graph belongs to an MST."
+   ],
+   "notes_see": [
+    "M3:32-34",
+    "M3:44"
+   ],
+   "notes_see_src": [
+    [
+     "DAA M1-M4 FULL SHORT-KTUNOTES.LIVE",
+     32,
+     34
+    ],
+    [
+     "DAA M1-M4 FULL SHORT-KTUNOTES.LIVE",
+     44,
+     44
+    ]
+   ],
+   "covers": [
+    "Clearitt Learning",
+    "Minimum Cost Spanning Tree",
+    "Prim's algorithm",
+    "Kruskal's algorithm"
+   ],
+   "syllabus_items": [
+    "Minimum Cost Spanning Tree",
+    "Kruskal’s and Prim’s, Analysis"
+   ]
+  },
+  "SHORTEST_PATH_ALGORITHMS_DIJKSTRA_BELLMA": {
+   "name": "Shortest Path Algorithms: Dijkstra & Bellman-Ford",
+   "module": 3,
+   "syllabus": "in",
+   "model": true,
+   "notes": [],
+   "weight_hint": 1.48,
+   "source": "ktunotes topics page",
+   "examples": [
+    "Trace Dijkstra's algorithm for the given directed weighted graph starting from source vertex 1. Graph: V = {1, 2, 3, 4, 5}, directed edges: (5->2: 4), (5->4: 2), (4->2: 1), (4->3: 1), (2->1: 3), (1->4: 3), (1->3: 6), (3->4: 2). Show distance arrays and visited sets at each step.",
+    "Explain Bellman-Ford single-source shortest path algorithm. Show step-by-step relaxation and explain how it detects reachable negative-weight cycles."
+   ],
+   "notes_see": [
+    "M3:35-36",
+    "M3:39-40",
+    "M3:43"
+   ],
+   "notes_see_src": [
+    [
+     "DAA M1-M4 FULL SHORT-KTUNOTES.LIVE",
+     35,
+     36
+    ],
+    [
+     "DAA M1-M4 FULL SHORT-KTUNOTES.LIVE",
+     39,
+     40
+    ],
+    [
+     "DAA M1-M4 FULL SHORT-KTUNOTES.LIVE",
+     43,
+     43
+    ]
+   ],
+   "covers": [
+    "Clearitt Learning",
+    "Dijkstra's algorithm",
+    "All Pairs Shortest Path: Floyd-Warshall Algorithm",
+    "Expected Questions"
+   ],
+   "syllabus_items": [
+    "Analysis of union by rank with path compression",
+    "Shortest Path Problem",
+    "Dijkstra’s Algorithm, Analysis",
+    "All Pairs Shortest Path Algorithm, Floyd"
+   ]
+  },
+  "DYNAMIC_PROGRAMMING_PRINCIPLE_OF_OPTIMAL": {
+   "name": "Dynamic Programming: Principle of Optimality, 0/1 Knapsack, Floyd-Warshall & LCS",
+   "module": 3,
+   "syllabus": "in",
+   "model": true,
+   "notes": [],
+   "weight_hint": 1.54,
+   "source": "ktunotes topics page",
+   "examples": [
+    "Explain the Principle of Optimality in Dynamic Programming. How does Dynamic Programming differ from the Greedy approach?",
+    "Apply the Floyd-Warshall algorithm to find all-pairs shortest paths for the directed weighted graph with vertices {1, 2, 3, 4, 5} and edges (1->2: 2), (2->1: 3), (1->3: 6), (1->4: 3), (2->4: 1), (5->2: 4), (4->3: 1), (3->4: 2), (5->4: 2), (4->5: 4). Show the distance matrices D(0) through D(5).",
+    "Solve the 0/1 Knapsack problem using Dynamic Programming for capacity W = 5 with 3 items of weights (2, 3, 4) and values (3, 4, 5). Construct the DP table and trace selected items.",
+    "Find the Longest Common Subsequence (LCS) of sequences X = 'ABCBDAB' and Y = 'BDCABA' using Dynamic Programming. Construct the DP cost table and trace the backtrack path to reconstruct the LCS."
+   ],
+   "notes_see": [
+    "M3:31"
+   ],
+   "notes_see_src": [
+    [
+     "DAA M1-M4 FULL SHORT-KTUNOTES.LIVE",
+     31,
+     31
+    ]
+   ],
+   "covers": [
+    "Clearitt Learning",
+    "Greedy Strategy",
+    "Control abstraction",
+    "Fractional knapsack problem"
+   ],
+   "syllabus_items": [
+    "Fractional Knapsack",
+    "Dynamic Programming",
+    "Optimality Principle"
+   ]
+  },
+  "DYNAMIC_PROGRAMMING_MATRIX_CHAIN_MULTIPL": {
+   "name": "Dynamic Programming: Matrix Chain Multiplication & Optimal Binary Search Trees (OBST) (other)",
+   "module": 3,
+   "syllabus": "in",
+   "model": false,
+   "notes": [],
+   "weight_hint": 0.146,
+   "source": "ktunotes topics page",
+   "examples": [
+    "Formulate the Matrix Chain Multiplication problem. Given dimensions <5, 10, 3, 12, 5, 50>, compute the minimum number of scalar multiplications required using dynamic programming and display the m and s tables.",
+    "Define Optimal Binary Search Trees (OBST). Derive the dynamic programming recurrence relation for constructing an OBST given search probabilities p_i and q_i."
+   ],
+   "notes_see": [
+    "M3:37-38"
+   ],
+   "notes_see_src": [
+    [
+     "DAA M1-M4 FULL SHORT-KTUNOTES.LIVE",
+     37,
+     38
+    ]
+   ],
+   "covers": [
+    "Clearitt Learning",
+    "Dynamic Programming",
+    "Matrix chain multiplication"
+   ],
+   "syllabus_items": [
+    "Matrix Chain Multiplication, Analysis"
+   ],
+   "split": true,
+   "effort_pages": 0,
+   "effort_share": 0.125,
+   "notes_parent": []
+  },
+  "BACKTRACKING_N_QUEENS_SUM_OF_SUBSETS_HAM": {
+   "name": "Backtracking: N-Queens, Sum of Subsets & Hamiltonian Circuit",
+   "module": 4,
+   "syllabus": "in",
+   "model": true,
+   "notes": [],
+   "weight_hint": 1.48,
+   "source": "ktunotes topics page",
+   "examples": [
+    "Explain the state space tree for the 4-Queens problem using Backtracking. Illustrate how dead ends are detected and backtracked.",
+    "Explain the Backtracking solution for the Subset Sum problem. Draw the complete state space tree for set S = {3, 5, 6, 7} and target sum d = 15.",
+    "Describe the Backtracking algorithm to find a Hamiltonian Cycle in an undirected graph. What bounding condition is checked before adding a vertex to the path?"
+   ],
+   "covers": [],
+   "syllabus_items": [
+    "Warshall Algorithm, Analysis, Backtracking"
+   ]
+  },
+  "BRANCH_AND_BOUND_TRAVELING_SALESPERSON_P": {
+   "name": "Branch and Bound: Traveling Salesperson Problem & 0/1 Knapsack",
+   "module": 4,
+   "syllabus": "in",
+   "model": true,
+   "notes": [],
+   "weight_hint": 1.42,
+   "source": "ktunotes topics page",
+   "examples": [
+    "Solve the Traveling Salesperson Problem (TSP) using LC Branch and Bound with a cost matrix. Show row and column reductions, state space tree, and the optimal tour.",
+    "Explain the 0/1 Knapsack problem using LC Branch and Bound. Contrast FIFO Branch and Bound with Least-Cost (LC) Branch and Bound."
+   ],
+   "notes_see": [
+    "M4:45-46",
+    "M4:2-5"
+   ],
+   "notes_see_src": [
+    [
+     "DAA M1-M4 FULL SHORT-KTUNOTES.LIVE",
+     45,
+     46
+    ],
+    [
+     "PCCST502 DAA M4-KTUNOTES.LIVE",
+     2,
+     5
+    ]
+   ],
+   "covers": [
+    "Clearitt Learning",
+    "Branch and Bound",
+    "Basic terms",
+    "Three search strategies",
+    "Control abstraction (LC search)",
+    "Backtracking versus Branch and Bound",
+    "Short points to remember",
+    "Travelling Salesman Problem by Branch and Bound",
+    "Worked example (5 cities)",
+    "Algorithm",
+    "Complexity and short points",
+    "Tractable and Intractable Problems"
+   ],
+   "syllabus_items": [
+    "Control Abstraction",
+    "Travelling Salesman Problem, Algorithm, Complexity",
+    "Tractable and Intractable Problems, Complexity"
+   ]
+  },
+  "COMPLEXITY_THEORY_P_NP_NP_COMPLETE_REDUC": {
+   "name": "Complexity Theory: P, NP, NP-Complete, Reductions & Cook's Theorem",
+   "module": 4,
+   "syllabus": "in",
+   "model": true,
+   "notes": [],
+   "weight_hint": 1.48,
+   "source": "ktunotes topics page",
+   "examples": [
+    "Define the complexity classes P, NP, and NP-Complete. What does it mean for a problem to be NP-Hard?",
+    "Explain the concept of polynomial-time reduction (P <=_P Q). Prove that if Q is solvable in polynomial time and P <=_P Q, then P is also solvable in polynomial time.",
+    "State Cook's Theorem. Explain the significance of the 3-SAT problem in proving that other problems (such as Vertex Cover and Clique) are NP-Complete."
+   ],
+   "notes_see": [
+    "M4:47-50",
+    "M4:53-54",
+    "M4:6-9",
+    "M4:12"
+   ],
+   "notes_see_src": [
+    [
+     "DAA M1-M4 FULL SHORT-KTUNOTES.LIVE",
+     47,
+     50
+    ],
+    [
+     "DAA M1-M4 FULL SHORT-KTUNOTES.LIVE",
+     53,
+     54
+    ],
+    [
+     "PCCST502 DAA M4-KTUNOTES.LIVE",
+     6,
+     9
+    ],
+    [
+     "PCCST502 DAA M4-KTUNOTES.LIVE",
+     12,
+     12
+    ]
+   ],
+   "covers": [
+    "Clearitt Learning",
+    "Complexity Classes: P, NP, NP-Hard, NP-Complete",
+    "Class P",
+    "Class NP",
+    "NP-Completeness Proofs",
+    "CLIQUE is NP-complete",
+    "VERTEX COVER is NP-hard (and NP-complete)",
+    "TSP is NP-complete (HAM-CYCLE ≤p TSP)",
+    "Randomized quick sort",
+    "Expected Questions",
+    "Comparison",
+    "Points to note"
+   ],
+   "syllabus_items": [
+    "Time and Space Complexity, Best, Worst, and Average Case Complexities",
+    "Time and Space Complexity Calculation of simple algorithms",
+    "P, NP",
+    "NP- Hard and NP-Complete Classes",
+    "NP Completeness proof"
+   ]
+  },
+  "APPROXIMATION_ALGORITHMS_VERTEX_COVER_TR": {
+   "name": "Approximation Algorithms: Vertex Cover & Traveling Salesperson Problem (TSP)",
+   "module": 4,
+   "syllabus": "in",
+   "model": false,
+   "notes": [],
+   "weight_hint": 1.36,
+   "source": "ktunotes topics page",
+   "examples": [
+    "Explain what is meant by an approximation algorithm and define the approximation ratio. Describe the 2-approximation algorithm for the Vertex Cover problem and prove its approximation bound.",
+    "Explain the 2-approximation algorithm for the Metric Traveling Salesperson Problem (Metric TSP) using Minimum Spanning Trees and preorder walk."
+   ],
+   "notes_see": [
+    "M4:51"
+   ],
+   "notes_see_src": [
+    [
+     "DAA M1-M4 FULL SHORT-KTUNOTES.LIVE",
+     51,
+     51
+    ]
+   ],
+   "covers": [
+    "Clearitt Learning",
+    "Approximation Algorithms",
+    "Bin packing"
+   ],
+   "syllabus_items": [
+    "Clique Problem and Vertex Cover Problem",
+    "Approximation algorithms"
+   ]
+  },
+  "CLEARITT_LEARNING": {
+   "name": "Clearitt Learning",
+   "module": 1,
+   "syllabus": "in",
+   "model": false,
+   "notes": [],
+   "weight_hint": 0.6,
+   "source": "notes (not in ktunotes list)",
+   "notes_see": [
+    "M1:13-16"
+   ],
+   "notes_see_src": [
+    [
+     "DAA M1-M4 FULL SHORT-KTUNOTES.LIVE",
+     13,
+     16
+    ]
+   ],
+   "covers": [
+    "Rotations",
+    "Insertion and deletion"
+   ]
+  },
+  "CLEARITT_LEARNING_2": {
+   "name": "Clearitt Learning",
+   "module": 2,
+   "syllabus": "in",
+   "model": false,
+   "notes": [],
+   "weight_hint": 0.6,
+   "source": "notes (not in ktunotes list)",
+   "notes_see": [
+    "M2:18-20"
+   ],
+   "notes_see_src": [
+    [
+     "DAA M1-M4 FULL SHORT-KTUNOTES.LIVE",
+     18,
+     20
+    ]
+   ],
+   "covers": [
+    "Disjoint Sets",
+    "Representations",
+    "Operations",
+    "Improving Find and Union"
+   ]
+  },
+  "CLEARITT_LEARNING_2_2": {
+   "name": "Clearitt Learning",
+   "module": 2,
+   "syllabus": "in",
+   "model": false,
+   "notes": [],
+   "weight_hint": 0.6,
+   "source": "notes (not in ktunotes list)",
+   "notes_see": [
+    "M2:28-29"
+   ],
+   "notes_see_src": [
+    [
+     "DAA M1-M4 FULL SHORT-KTUNOTES.LIVE",
+     28,
+     29
+    ]
+   ],
+   "covers": [
+    "Matrix multiplication and Strassen's algorithm"
+   ]
+  },
+  "CLEARITT_LEARNING_2_2_2": {
+   "name": "Clearitt Learning",
+   "module": 3,
+   "syllabus": "in",
+   "model": false,
+   "notes": [],
+   "weight_hint": 0.6,
+   "source": "notes (not in ktunotes list)",
+   "notes_see": [
+    "M3:41-42"
+   ],
+   "notes_see_src": [
+    [
+     "DAA M1-M4 FULL SHORT-KTUNOTES.LIVE",
+     41,
+     42
+    ]
+   ],
+   "covers": [
+    "Backtracking",
+    "Control abstraction",
+    "N-Queens problem"
+   ]
+  },
+  "CLEARITT_LEARNING_2_2_2_2": {
+   "name": "Clearitt Learning",
+   "module": 4,
+   "syllabus": "in",
+   "model": false,
+   "notes": [],
+   "weight_hint": 0.6,
+   "source": "notes (not in ktunotes list)",
+   "notes_see": [
+    "M4:52",
+    "M4:2-7"
+   ],
+   "notes_see_src": [
+    [
+     "DAA M1-M4 FULL SHORT-KTUNOTES.LIVE",
+     52,
+     52
+    ],
+    [
+     "M1 DAA PCCST502 KTUNOTES.LIVE ",
+     2,
+     7
+    ]
+   ],
+   "covers": [
+    "Randomized Algorithms",
+    "INTRODUCTION TO ALGORITHMS",
+    "IMPORTANCE OF ALGORITHMS",
+    "INPUT",
+    "OUTPUT",
+    "DEFINITENESS (UNAMBIGUITY)",
+    "FINITENESS",
+    "EFFECTIVENESS",
+    "CORRECTNESS",
+    "GENERALITY",
+    "EFFICIENCY",
+    "DETERMINISM"
+   ]
+  },
+  "WHY_IT_MATTERS": {
+   "name": "Why it matters?",
+   "module": 1,
+   "syllabus": "in",
+   "model": false,
+   "notes": [],
+   "weight_hint": 0.6,
+   "source": "notes (not in ktunotes list)",
+   "notes_see": [
+    "M1:16-18"
+   ],
+   "notes_see_src": [
+    [
+     "M1 DAA PCCST502 KTUNOTES.LIVE ",
+     16,
+     18
+    ]
+   ],
+   "covers": [
+    "Simple C Program To Demonstrate Time Complexity"
+   ]
+  },
+  "PROPERTY_3_TRANSITIVE_PROPERTY": {
+   "name": "Property 3: Transitive Property",
+   "module": 1,
+   "syllabus": "in",
+   "model": false,
+   "notes": [],
+   "weight_hint": 0.6,
+   "source": "notes (not in ktunotes list)",
+   "notes_see": [
+    "M1:28"
+   ],
+   "notes_see_src": [
+    [
+     "M1 DAA PCCST502 KTUNOTES.LIVE ",
+     28,
+     28
+    ]
+   ],
+   "covers": []
+  },
+  "COMPARING_POLYNOMIAL_FUNCTIONS": {
+   "name": "Comparing Polynomial Functions",
+   "module": 1,
+   "syllabus": "in",
+   "model": false,
+   "notes": [],
+   "weight_hint": 0.6,
+   "source": "notes (not in ktunotes list)",
+   "notes_see": [
+    "M1:33"
+   ],
+   "notes_see_src": [
+    [
+     "M1 DAA PCCST502 KTUNOTES.LIVE ",
+     33,
+     33
+    ]
+   ],
+   "covers": []
+  },
+  "AVL_PROPERTY": {
+   "name": "AVL Property",
+   "module": 1,
+   "syllabus": "in",
+   "model": false,
+   "notes": [],
+   "weight_hint": 0.6,
+   "source": "notes (not in ktunotes list)",
+   "notes_see": [
+    "M1:53-58",
+    "M1:14",
+    "M1:17-20"
+   ],
+   "notes_see_src": [
+    [
+     "M1 DAA PCCST502 KTUNOTES.LIVE ",
+     53,
+     58
+    ],
+    [
+     "M2 DAA PCCST502 KTUNOTES.LIVE ",
+     14,
+     14
+    ],
+    [
+     "M2 DAA PCCST502 KTUNOTES.LIVE ",
+     17,
+     20
+    ]
+   ],
+   "covers": [
+    "AVL ROTATIONS",
+    "LL Rotation",
+    "RR Rotation",
+    "LR Rotation",
+    "RL Rotation",
+    "LL ROTATION (RIGHT ROTATION)",
+    "RR ROTATION (LEFT ROTATION)",
+    "AVL INSERTION",
+    "AVL DELETION",
+    "Leaf Node",
+    "One Child",
+    "Two Children"
+   ],
+   "syllabus_items": [
+    "AVL Trees (Insertion and deletion operations with all rotations in detail, algorithms not "
+   ]
+  },
+  "ALGORITHM_FIRSTFIT_S_1_N": {
+   "name": "Algorithm FirstFit(s[1..n])",
+   "module": 4,
+   "syllabus": "in",
+   "model": false,
+   "notes": [],
+   "weight_hint": 0.6,
+   "source": "notes (not in ktunotes list)",
+   "notes_see": [
+    "M4:10-11"
+   ],
+   "notes_see_src": [
+    [
+     "PCCST502 DAA M4-KTUNOTES.LIVE",
+     10,
+     11
+    ]
+   ],
+   "covers": [
+    "Worked example",
+    "Short points to remember",
+    "Randomized Algorithms",
+    "Monte Carlo and Las Vegas algorithms",
+    "Randomized Quick Sort",
+    "Algorithm RQuickSort(A, p, r)",
+    "Analysis",
+    "Quick Revision Sheet and Likely Questions",
+    "One-line revision"
+   ]
+  },
+  "M1_CHARACTERISTICS": {
+   "name": "Algorithms: Characteristics",
+   "module": 1,
+   "syllabus": "in",
+   "model": false,
+   "notes": [],
+   "weight_hint": 0.6,
+   "examples": [
+    "Algorithms"
+   ],
+   "source": "syllabus (not in topic list)"
+  },
+  "M1_CRITERIA_FOR_ANALYSING_ALGORITHMS": {
+   "name": "Criteria for Analysing Algorithms",
+   "module": 1,
+   "syllabus": "in",
+   "model": false,
+   "notes": [],
+   "weight_hint": 0.6,
+   "examples": [
+    "Algorithms"
+   ],
+   "source": "syllabus (not in topic list)"
+  },
+  "M1_ITERATION_METHOD": {
+   "name": "Recurrence Equations, Solution of Recurrence Equations: Iteration Method",
+   "module": 1,
+   "syllabus": "in",
+   "model": false,
+   "notes": [],
+   "weight_hint": 0.6,
+   "examples": [
+    "Recurrence Equations, Solution of Recurrence Equations"
+   ],
+   "source": "syllabus (not in topic list)"
+  },
+  "M2_DISJOINT_SET_OPERATIONS": {
+   "name": "Disjoint set operations",
+   "module": 2,
+   "syllabus": "in",
+   "model": false,
+   "notes": [],
+   "weight_hint": 0.6,
+   "examples": [
+    "Disjoint Sets"
+   ],
+   "source": "syllabus (not in topic list)"
+  },
+  "M2_UNION_AND_FIND_ALGORITHMS": {
+   "name": "Union and find algorithms",
+   "module": 2,
+   "syllabus": "in",
+   "model": false,
+   "notes": [],
+   "weight_hint": 0.6,
+   "examples": [
+    "Disjoint Sets"
+   ],
+   "source": "syllabus (not in topic list)"
+  },
+  "M4_BIN_PACKING": {
+   "name": "Classes: Bin Packing",
+   "module": 4,
+   "syllabus": "in",
+   "model": false,
+   "notes": [],
+   "weight_hint": 0.6,
+   "examples": [
+    "Classes"
+   ],
+   "source": "syllabus (not in topic list)"
+  },
+  "M4_RANDOMIZED_ALGORITHMS": {
+   "name": "Classes: Randomized Algorithms",
+   "module": 4,
+   "syllabus": "in",
+   "model": false,
+   "notes": [],
+   "weight_hint": 0.6,
+   "examples": [
+    "Classes"
+   ],
+   "source": "syllabus (not in topic list)"
+  },
+  "M4_DEFINITIONS_OF_MONTE_CARLO_AND_LAS_VE": {
+   "name": "Definitions of Monte Carlo and Las Vegas algorithms",
+   "module": 4,
+   "syllabus": "in",
+   "model": false,
+   "notes": [],
+   "weight_hint": 0.6,
+   "examples": [
+    "Classes"
+   ],
+   "source": "syllabus (not in topic list)"
+  },
+  "OFF_SYLLABUS": {
+   "name": "Not in the current syllabus (old-course questions)",
+   "module": 0,
+   "syllabus": "old",
+   "model": false,
+   "notes": [],
+   "source": "bucket"
+  },
+  "GRAPH_TRAVERSALS_DFS_BFS_EDGE_CLASSIFICA_TRAVERS": {
+   "name": "Graph Traversals (DFS & BFS) & Edge Classification: traversal, first, breadth",
+   "module": 2,
+   "syllabus": "in",
+   "model": true,
+   "notes": [],
+   "notes_parent": [],
+   "parent": "GRAPH_TRAVERSALS_DFS_BFS_EDGE_CLASSIFICA",
+   "source": "split by past questions",
+   "weight_hint": 0.854,
+   "effort_share": 0.333
+  },
+  "GRAPH_TRAVERSALS_DFS_BFS_EDGE_CLASSIFICA_CATEGOR": {
+   "name": "Graph Traversals (DFS & BFS) & Edge Classification: category, starting, order",
+   "module": 2,
+   "syllabus": "in",
+   "model": true,
+   "notes": [],
+   "notes_parent": [],
+   "parent": "GRAPH_TRAVERSALS_DFS_BFS_EDGE_CLASSIFICA",
+   "source": "split by past questions",
+   "weight_hint": 0.54,
+   "effort_share": 0.133
+  },
+  "GRAPH_TRAVERSALS_DFS_BFS_EDGE_CLASSIFICA_PROBLEM": {
+   "name": "Graph Traversals (DFS & BFS) & Edge Classification: problem, colouring, graph",
+   "module": 2,
+   "syllabus": "in",
+   "model": true,
+   "notes": [],
+   "notes_parent": [],
+   "parent": "GRAPH_TRAVERSALS_DFS_BFS_EDGE_CLASSIFICA",
+   "source": "split by past questions",
+   "weight_hint": 0.662,
+   "effort_share": 0.2
+  },
+  "GRAPH_TRAVERSALS_DFS_BFS_EDGE_CLASSIFICA_VERTEX": {
+   "name": "Graph Traversals (DFS & BFS) & Edge Classification: vertex, set, let",
+   "module": 2,
+   "syllabus": "in",
+   "model": true,
+   "notes": [],
+   "notes_parent": [],
+   "parent": "GRAPH_TRAVERSALS_DFS_BFS_EDGE_CLASSIFICA",
+   "source": "split by past questions",
+   "weight_hint": 0.54,
+   "effort_share": 0.133
+  },
+  "DYNAMIC_PROGRAMMING_MATRIX_CHAIN_MULTIPL_DYNAMIC": {
+   "name": "Dynamic Programming: Matrix Chain Multiplication & Optimal Binary Search Trees (OBST): dynamic, matrix, programming",
+   "module": 3,
+   "syllabus": "in",
+   "model": false,
+   "notes": [],
+   "notes_parent": [],
+   "parent": "DYNAMIC_PROGRAMMING_MATRIX_CHAIN_MULTIPL",
+   "source": "split by past questions",
+   "weight_hint": 0.77,
+   "effort_share": 0.25
+  },
+  "DYNAMIC_PROGRAMMING_MATRIX_CHAIN_MULTIPL_SEQUENC": {
+   "name": "Dynamic Programming: Matrix Chain Multiplication & Optimal Binary Search Trees (OBST): sequence, whose, dimensions",
+   "module": 3,
+   "syllabus": "in",
+   "model": false,
+   "notes": [],
+   "notes_parent": [],
+   "parent": "DYNAMIC_PROGRAMMING_MATRIX_CHAIN_MULTIPL",
+   "source": "split by past questions",
+   "weight_hint": 0.77,
+   "effort_share": 0.25
+  },
+  "DYNAMIC_PROGRAMMING_MATRIX_CHAIN_MULTIPL_REQUIRE": {
+   "name": "Dynamic Programming: Matrix Chain Multiplication & Optimal Binary Search Trees (OBST): required, a2, optimum",
+   "module": 3,
+   "syllabus": "in",
+   "model": false,
+   "notes": [],
+   "notes_parent": [],
+   "parent": "DYNAMIC_PROGRAMMING_MATRIX_CHAIN_MULTIPL",
+   "source": "split by past questions",
+   "weight_hint": 0.77,
+   "effort_share": 0.25
+  }
+ },
+ "_split_built_without": []
+}

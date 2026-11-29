@@ -6,6 +6,7 @@ import shutil
 import tempfile
 from pathlib import Path
 
+from .archive import ArchiveError, load_archive_inputs, validate_spec
 from .course import build_course
 from .gate import WAIVABLE, GateResult
 from .load import LoadError, load_course
@@ -43,15 +44,38 @@ def load_overrides(path: Path | None) -> dict[str, dict]:
     return data
 
 
+DEFAULT_ARCHIVE = Path(__file__).parent / "data" / "archive.json"
+
+
+def load_archive(path: Path | None) -> dict[str, dict]:
+    """{course code: {"snapshot": folder, "actual": tagged paper, "exam": label}}: courses shown as a past result."""
+    if path is None or not Path(path).is_file():
+        return {}
+    try:
+        data = json.loads(Path(path).read_text(encoding="utf-8"))
+    except ValueError as e:
+        raise OverrideError(f"{path}: not valid JSON ({e})") from e
+    if not isinstance(data, dict):
+        raise OverrideError(f"{path}: expected an object keyed by course code")
+    for code, spec in data.items():
+        try:
+            validate_spec(code, spec)
+        except ValueError as e:
+            raise OverrideError(str(e)) from e
+    return data
+
+
 def find_folders(study: Path) -> list[Path]:
     return sorted(p for p in Path(study).glob("*/*/predictor") if p.is_dir())
 
 
 def run_export(study: Path, out: Path, catalogue: Path, preview: bool,
-               overrides: Path | None = DEFAULT_OVERRIDES) -> list[tuple[str, GateResult]]:
+               overrides: Path | None = DEFAULT_OVERRIDES,
+               archive: Path | None = None) -> list[tuple[str, GateResult]]:
     out = Path(out)
     cat = _catalogue(catalogue)
     ovr = load_overrides(overrides)
+    arc = load_archive(archive)
     dest = out.parent / "courses-preview" if preview else out
     dest.parent.mkdir(parents=True, exist_ok=True)
     stage = Path(tempfile.mkdtemp(prefix=f".{dest.name}.", dir=dest.parent))
@@ -60,9 +84,17 @@ def run_export(study: Path, out: Path, catalogue: Path, preview: bool,
     for folder in find_folders(study):
         try:
             ci = load_course(folder)
-            course, result = build_course(ci, cat.get(ci.code), ovr.get(ci.code))
+            if ci.code in arc:
+                snap, actual = load_archive_inputs(ci, arc[ci.code])
+                course, result = build_course(snap, cat.get(ci.code), None,
+                                              {"exam": arc[ci.code]["exam"], "actual": actual})
+            else:
+                course, result = build_course(ci, cat.get(ci.code), ovr.get(ci.code))
         except LoadError as e:
             results.append((folder.parent.name, GateResult(False, [f"missing files: {', '.join(e.missing)}"])))
+            continue
+        except ArchiveError as e:
+            results.append((ci.code, GateResult(False, [str(e)], archive=True)))
             continue
         except Exception as e:  # one bad course must not stop the others
             results.append((folder.parent.name, GateResult(False, [f"unreadable predictor output: {type(e).__name__}: {e}"])))
@@ -102,6 +134,8 @@ def report(results: list[tuple[str, GateResult]]) -> list[str]:
     def line(c: str, r: GateResult) -> str:
         if not r.passed:
             return f"SKIP {c}: {'; '.join(r.reasons)}"
+        if r.archive:
+            return f"ARCHIVE {c}"
         if r.released_under_bar:
             return f"LIVE* {c} (override: {r.released_under_bar['reason']})"
         return f"LIVE {c}"

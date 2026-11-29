@@ -1,0 +1,3040 @@
+{
+ "_note": "Fill questions[] for each paper: {q: A1|B11a, marks, topics: [keys from topics.json], text}. Remove a paper if it is a duplicate session.",
+ "papers": [
+  {
+   "id": "JUN22_CST306",
+   "label": "Jun 2022 CST306",
+   "type": "regular",
+   "course": "CST306",
+   "source": "pyq/KTUNOTES_LIVE_CST306_ALGORITHM_ANALYSIS_AND_DESIGN_JUN_2022_REGULAR.pdf",
+   "questions": [
+    {
+     "q": "A1",
+     "marks": 3,
+     "topics": [
+      "ASYMPTOTIC_NOTATIONS_BIG_O_BIG_OMEGA_BIG"
+     ],
+     "text": "Let f(n) = 3n^3 + 2n^2 + 3 for an algorithm, and let g(n) = n^3. Prove that f(n) of this algorithm is in O(n^3).",
+     "hand_tag": true
+    },
+    {
+     "q": "A2",
+     "marks": 3,
+     "topics": [
+      "SOLVING_RECURRENCES_MASTER_THEOREM_RECUR"
+     ],
+     "text": "Solve the recurrence T(n) = 3T(n/4) + n log n using Master theorem.",
+     "tag_score": 0.35,
+     "auto_tag": true
+    },
+    {
+     "q": "A3",
+     "marks": 3,
+     "topics": [
+      "M2_UNION_BY_RANK_PATH_COMPRESSION"
+     ],
+     "text": "Discuss briefly the heuristics, union by rank and path compression, to improve the running time of the disjoint set data structure.",
+     "tag_score": 0.575,
+     "auto_tag": true
+    },
+    {
+     "q": "A4",
+     "marks": 3,
+     "topics": [
+      "TOPOLOGICAL_SORTING_DFS_FINISH_TIMES_KAH"
+     ],
+     "text": "Consider the directed acyclic graph G=(V,E) given in the following figure. Find any topological ordering of G. [Figure: vertices u, v, w (top row) and x, y, z (bottom row). Edges: u->v, u->x, x->v, v->y, w->y, w->z, y->x.]",
+     "tag_score": 0.225,
+     "auto_tag": true
+    },
+    {
+     "q": "A5",
+     "marks": 3,
+     "topics": [
+      "GREEDY_STRATEGY_APPLICATIONS_FRACTIONAL_"
+     ],
+     "text": "Give the control abstraction of Greedy strategy.",
+     "tag_score": 0.472,
+     "auto_tag": true
+    },
+    {
+     "q": "A6",
+     "marks": 3,
+     "topics": [
+      "M2_STRASSEN_MATRIX_MULTIPLICATION"
+     ],
+     "text": "Why is Strassen's matrix multiplication algorithm better than the traditional divide and conquer algorithm for multiplying two square matrices? What is the recurrence for the number of computational steps taken by Strassen's algorithm and its time complexity?",
+     "tag_score": 0.345,
+     "auto_tag": true
+    },
+    {
+     "q": "A7",
+     "marks": 3,
+     "topics": [
+      "DYNAMIC_PROGRAMMING_PRINCIPLE_OF_OPTIMAL"
+     ],
+     "text": "Discuss briefly the elements of dynamic programming with a suitable example.",
+     "hand_tag": true
+    },
+    {
+     "q": "A8",
+     "marks": 3,
+     "topics": [
+      "BACKTRACKING_N_QUEENS_SUM_OF_SUBSETS_HAM",
+      "M4_BRANCH_AND_BOUND_CONTROL_ABSTRACTION"
+     ],
+     "text": "Compare backtracking and branch-and-bound design techniques.",
+     "hand_tag": true
+    },
+    {
+     "q": "A9",
+     "marks": 3,
+     "topics": [
+      "COMPLEXITY_THEORY_P_NP_NP_COMPLETE_REDUC"
+     ],
+     "text": "Define P, NP and NP-complete domains.",
+     "tag_score": 0.298,
+     "auto_tag": true
+    },
+    {
+     "q": "A10",
+     "marks": 3,
+     "topics": [
+      "M4_DEFINITIONS_OF_MONTE_CARLO_AND_LAS_VE"
+     ],
+     "text": "Compare Las Vegas and Monte Carlo algorithms.",
+     "tag_score": 0.235,
+     "auto_tag": true
+    },
+    {
+     "q": "B11a",
+     "marks": 9,
+     "topics": [
+      "ANALYSIS_OF_NON_RECURSIVE_RECURSIVE_ALGO"
+     ],
+     "text": "Illustrate best case, average case and worst-case complexity with insertion sort algorithm.",
+     "tag_score": 0.319,
+     "auto_tag": true
+    },
+    {
+     "q": "B11b",
+     "marks": 5,
+     "topics": [
+      "SOLVING_RECURRENCES_MASTER_THEOREM_RECUR"
+     ],
+     "text": "Give the general idea of the substitution method for solving recurrences. Solve the following recurrence using substitution method. T(n) = 2T(n/2) + n",
+     "hand_tag": true
+    },
+    {
+     "q": "B12a",
+     "marks": 8,
+     "topics": [
+      "SOLVING_RECURRENCES_MASTER_THEOREM_RECUR"
+     ],
+     "text": "Solve the following recurrence using recursion tree method. 1) T(n) = T(n/3) + T(2n/3) + cn 2) T(n) = 2T(n/2) + n",
+     "hand_tag": true
+    },
+    {
+     "q": "B12b",
+     "marks": 6,
+     "topics": [
+      "ASYMPTOTIC_NOTATIONS_BIG_O_BIG_OMEGA_BIG"
+     ],
+     "text": "Define Big Oh, Big Omega and Theta notations and illustrate them graphically.",
+     "tag_score": 0.162,
+     "auto_tag": true
+    },
+    {
+     "q": "B13a",
+     "marks": 7,
+     "topics": [
+      "GRAPH_TRAVERSALS_DFS_BFS_EDGE_CLASSIFICA_TRAVERS"
+     ],
+     "text": "Give Breadth First Search algorithm for graph traversal. Perform its complexity analysis.",
+     "tag_score": 0.635,
+     "auto_tag": true
+    },
+    {
+     "q": "B13b",
+     "marks": 7,
+     "topics": [
+      "AVL_PROPERTY"
+     ],
+     "text": "Define AVL tree. Construct an AVL tree by inserting the keys 44, 17, 32, 78, 50, 88, 48, 62, 54 into an initially empty tree. Write clearly the type of rotation performed at the time of each insertion.",
+     "tag_score": 0.308,
+     "auto_tag": true
+    },
+    {
+     "q": "B14a",
+     "marks": 7,
+     "topics": [
+      "GRAPH_TRAVERSALS_DFS_BFS_EDGE_CLASSIFICA_TRAVERS"
+     ],
+     "text": "Give Depth First Search algorithm for graph traversal. Perform its time complexity analysis.",
+     "tag_score": 0.44,
+     "auto_tag": true
+    },
+    {
+     "q": "B14b",
+     "marks": 7,
+     "topics": [
+      "GRAPH_TRAVERSALS_DFS_BFS_EDGE_CLASSIFICA"
+     ],
+     "text": "Perform DFS traversal on the following graph starting from node A. When multiple nodes are available for next traversal choose nodes in alphabetical order. Classify the edges of the graph into different categories. [Figure: directed graph on vertices u, v, w, x, y, z. Edges: u->v, u->x, x->v, v->y, y->x, w->y, w->z, and a self-loop on z. Note the figure is labelled u..z, not A.]",
+     "tag_score": 0.336,
+     "auto_tag": true
+    },
+    {
+     "q": "B15a",
+     "marks": 7,
+     "topics": [
+      "DIVIDE_AND_CONQUER_QUICK_SORT_MERGE_SORT"
+     ],
+     "text": "Illustrate the divide and conquer approach by applying 2-way merge sort to the input array [15,12,14,17,11,13,12,16]. Write the recurrence for merge sort and give the complexity.",
+     "tag_score": 0.411,
+     "auto_tag": true
+    },
+    {
+     "q": "B15b",
+     "marks": 7,
+     "topics": [
+      "SHORTEST_PATH_ALGORITHMS_DIJKSTRA_BELLMA"
+     ],
+     "text": "Apply Dijkstra's algorithm for single source shortest path to solve the following graph. Assume the source as node A. [Figure: undirected weighted graph on A..F; edge weights as best read: A-B 4, A-D 1, B-D 2, B-C 2, C-D 3, C-E 1, C-F 12, D-E 4, E-F 7; some labels hard to read.]",
+     "tag_score": 0.205,
+     "auto_tag": true
+    },
+    {
+     "q": "B16a",
+     "marks": 7,
+     "topics": [
+      "GREEDY_STRATEGY_APPLICATIONS_FRACTIONAL_"
+     ],
+     "text": "Consider the following instance of the Fractional Knapsack problem with 3 objects. The capacity of the knapsack is 20 units. The weights and profits of the 3 items respectively are represented by the vectors (w1,w2,w3) = (18,15,10) and (p1,p2,p3) = (25,24,15). Using a greedy strategy compute the optimal solution to this instance.",
+     "tag_score": 0.384,
+     "auto_tag": true
+    },
+    {
+     "q": "B16b",
+     "marks": 7,
+     "topics": [
+      "MINIMUM_SPANNING_TREES_KRUSKAL_S_PRIM_S_"
+     ],
+     "text": "Apply Kruskal's algorithm to find the minimum cost spanning tree for the following graph. [Figure: undirected weighted graph on A,B,C,D,E,F,G,H,I. Edges: A-B 4, A-H 8, B-C 8, B-H 11, C-D 7, C-F 4, C-I 2, D-E 9, D-F 14, E-F 10, F-G 2, G-H 1, G-I 6, H-I 7.]",
+     "tag_score": 0.238,
+     "auto_tag": true
+    },
+    {
+     "q": "B17a",
+     "marks": 8,
+     "topics": [
+      "FLOYD_WARSHALL_ALL_PAIRS_SHORTEST_PATH"
+     ],
+     "text": "Discuss Floyd-Warshall algorithm for the all pairs shortest path problem. Solve the following instance using the algorithm. [Figure: directed weighted graph on A, B, C with 6 edges, weights 1, 1, 8, 9, 5, 7; exact arrow directions hard to read.]",
+     "tag_score": 0.36,
+     "auto_tag": true
+    },
+    {
+     "q": "B17b",
+     "marks": 6,
+     "topics": [
+      "BACKTRACKING_N_QUEENS_SUM_OF_SUBSETS_HAM"
+     ],
+     "text": "Discuss the control abstraction used in the backtracking design technique. Draw the state space tree for the 4-queens problem.",
+     "tag_score": 0.432,
+     "auto_tag": true
+    },
+    {
+     "q": "B18a",
+     "marks": 5,
+     "topics": [
+      "DYNAMIC_PROGRAMMING_MATRIX_CHAIN_MULTIPL_DYNAMIC"
+     ],
+     "text": "Discuss the elements of dynamic programming by considering the matrix chain multiplication problem.",
+     "tag_score": 0.736,
+     "auto_tag": true
+    },
+    {
+     "q": "B18b",
+     "marks": 9,
+     "topics": [
+      "BRANCH_AND_BOUND_TRAVELING_SALESPERSON_P"
+     ],
+     "text": "Define the Travelling Salesman Problem (TSP). Apply branch and bound technique to solve the following instance of TSP. Assume that the starting vertex is A. Draw the state space tree for each step. [Figure: directed weighted graph on A, B, C; edge weights as best read: A->B 4, B->A 3, A->C 2, C->A 1, B->C 8 (diagonal), C->B 4; directions uncertain.]",
+     "tag_score": 0.173,
+     "auto_tag": true
+    },
+    {
+     "q": "B19a",
+     "marks": 7,
+     "topics": [
+      "M4_NP_COMPLETENESS_CLIQUE_VERTEX_COVER"
+     ],
+     "text": "Prove that the CLIQUE problem is NP-complete.",
+     "tag_score": 0.535,
+     "auto_tag": true
+    },
+    {
+     "q": "B19b",
+     "marks": 7,
+     "topics": [
+      "M4_RANDOMIZED_QUICK_SORT"
+     ],
+     "text": "Write the randomized quicksort algorithm and perform its expected running time analysis.",
+     "hand_tag": true
+    },
+    {
+     "q": "B20a",
+     "marks": 7,
+     "topics": [
+      "APPROXIMATION_ALGORITHMS_VERTEX_COVER_TR"
+     ],
+     "text": "Define approximation algorithm. Give an approximation algorithm for bin packing using first fit heuristic and give its approximation ratio.",
+     "tag_score": 0.658,
+     "auto_tag": true
+    },
+    {
+     "q": "B20b",
+     "marks": 7,
+     "topics": [
+      "M4_DEFINITIONS_OF_MONTE_CARLO_AND_LAS_VE"
+     ],
+     "text": "Discuss the advantages of randomized algorithms over deterministic algorithms. Discuss Las Vegas and Monte Carlo algorithms with a suitable example.",
+     "tag_score": 0.236,
+     "auto_tag": true
+    }
+   ],
+   "auto": false,
+   "scheme": "2019",
+   "extract_status": "ok"
+  },
+  {
+   "id": "MAY23_CST306",
+   "label": "May 2023 CST306",
+   "type": "supplementary",
+   "course": "CST306",
+   "source": "pyq/KTUNOTES_LIVE_CST306_ALGORITHM_ANALYSIS_AND_DESIGN_MAY_2023_REGULAR.pdf",
+   "questions": [
+    {
+     "q": "A1",
+     "marks": 3,
+     "topics": [
+      "ASYMPTOTIC_NOTATIONS_BIG_O_BIG_OMEGA_BIG"
+     ],
+     "text": "Let f (n) = 7n * 4.Prove that this is of the order of O(n).",
+     "hand_tag": true
+    },
+    {
+     "q": "A2",
+     "marks": 3,
+     "topics": [
+      "SOLVING_RECURRENCES_MASTER_THEOREM_RECUR"
+     ],
+     "text": "Solve the following recurence using Master theorem. a) r(n) = ar Q) +n'z b) r(n) =zrH+n",
+     "tag_score": 0.096,
+     "auto_tag": true
+    },
+    {
+     "q": "A3",
+     "marks": 3,
+     "topics": [
+      "M2_UNION_AND_FIND_ALGORITHMS",
+      "M2_DISJOINT_SET_OPERATIONS"
+     ],
+     "text": "Define MAKE-SET(x), UNIoN(x,y) and FIND_sET(x) operations of disjoint set data structure with a suitable example.",
+     "tag_score": 0.506,
+     "auto_tag": true
+    },
+    {
+     "q": "A4",
+     "marks": 3,
+     "topics": [
+      "TOPOLOGICAL_SORTING_DFS_FINISH_TIMES_KAH"
+     ],
+     "text": "Find any ONE topological ordering ofthe following the graph",
+     "tag_score": 0.416,
+     "auto_tag": true
+    },
+    {
+     "q": "A5",
+     "marks": 3,
+     "topics": [
+      "DIVIDE_AND_CONQUER_QUICK_SORT_MERGE_SORT"
+     ],
+     "text": "Give the control abstraction of Divide and Conquer algorithm design strategy.",
+     "tag_score": 0.397,
+     "auto_tag": true
+    },
+    {
+     "q": "A6",
+     "marks": 3,
+     "topics": [
+      "GREEDY_STRATEGY_APPLICATIONS_FRACTIONAL_"
+     ],
+     "text": "Apply greedy algorithm for fractional knapsack to find the optimal ordering for loading the items in the knapsack. Let the knapsack capacity, M:I5 Items Weight Profit I 8 24 2 9 t8 3 5 20",
+     "tag_score": 0.348,
+     "auto_tag": true
+    },
+    {
+     "q": "A7",
+     "marks": 3,
+     "topics": [
+      "DYNAMIC_PROGRAMMING_MATRIX_CHAIN_MULTIPL"
+     ],
+     "text": "Explain about the structure of an optimal paranthesization of matrix-chain multiplication problem.",
+     "tag_score": 0.15,
+     "auto_tag": true
+    },
+    {
+     "q": "A8",
+     "marks": 3,
+     "topics": [
+      "BACKTRACKING_N_QUEENS_SUM_OF_SUBSETS_HAM",
+      "M4_BRANCH_AND_BOUND_CONTROL_ABSTRACTION"
+     ],
+     "text": "Distinguish the branch-and-bound technique from the backtracking technique.",
+     "hand_tag": true
+    },
+    {
+     "q": "A9",
+     "marks": 3,
+     "topics": [
+      "APPROXIMATION_ALGORITHMS_VERTEX_COVER_TR"
+     ],
+     "text": "algorithm. Discuss the need for approximation",
+     "tag_score": 0.363,
+     "auto_tag": true
+    },
+    {
+     "q": "A10",
+     "marks": 3,
+     "topics": [
+      "OFF_SYLLABUS"
+     ],
+     "text": "Define graph colouring problem.",
+     "hand_tag": true
+    },
+    {
+     "q": "B11a",
+     "marks": 6,
+     "topics": [
+      "ASYMPTOTIC_NOTATIONS_BIG_O_BIG_OMEGA_BIG"
+     ],
+     "text": "Define the asymptotic notations: Big Oh, Big Omega, Theta, little oh and little omega.",
+     "tag_score": 0.222,
+     "auto_tag": true
+    },
+    {
+     "q": "B11b",
+     "marks": 8,
+     "topics": [
+      "SOLVING_RECURRENCES_MASTER_THEOREM_RECUR"
+     ],
+     "text": "Solve the following recurrence using recursion tree method: \\ r@)=rrC)*n2,r(L1=1",
+     "hand_tag": true
+    },
+    {
+     "q": "B12a",
+     "marks": 6,
+     "topics": [
+      "ANALYSIS_OF_NON_RECURSIVE_RECURSIVE_ALGO"
+     ],
+     "text": "Perform complexity analysis for the following code segments: l) For i:l to n do Forj:ltondo ' End for End for 2) Function F(n) return(l) Else return (n*F(n-l))",
+     "tag_score": 0.155,
+     "auto_tag": true
+    },
+    {
+     "q": "B12b",
+     "marks": 8,
+     "topics": [
+      "ANALYSIS_OF_NON_RECURSIVE_RECURSIVE_ALGO"
+     ],
+     "text": "Discuss the concept of best case, worst case and average case complexity of an algorithm with linear search algorithm.",
+     "tag_score": 0.291,
+     "auto_tag": true
+    },
+    {
+     "q": "B13a",
+     "marks": 7,
+     "topics": [
+      "M2_DISJOINT_SET_OPERATIONS"
+     ],
+     "text": "What are the operations supported by Disjoint Data Structure? Explain the working of Disjoint Set Data Structure for computing Connected Components of an undirected graph given in the following Figure. r",
+     "tag_score": 0.363,
+     "auto_tag": true
+    },
+    {
+     "q": "B13b",
+     "marks": 7,
+     "topics": [
+      "AVL_PROPERTY"
+     ],
+     "text": "Illustrate the advantage of AVL trees with a suitable example. Discuss the various rotations required to balance the height of AVL tree during insertion and deletion.",
+     "tag_score": 0.409,
+     "auto_tag": true
+    },
+    {
+     "q": "B14a",
+     "marks": 7,
+     "topics": [
+      "GRAPH_TRAVERSALS_DFS_BFS_EDGE_CLASSIFICA_TRAVERS",
+      "GRAPH_TRAVERSALS_DFS_BFS_EDGE_CLASSIFICA_VERTEX"
+     ],
+     "text": "Give BFS algorithm for grbph traversal and perform its complexity analysis.",
+     "tag_score": 0.448,
+     "auto_tag": true
+    },
+    {
+     "q": "B14b",
+     "marks": 7,
+     "topics": [
+      "AVL_PROPERTY"
+     ],
+     "text": "Perform the following operations in the given AVL trees. I ) Insert 54 in Tree I 2) Delete 15 from Tree2.",
+     "tag_score": 0.176,
+     "auto_tag": true
+    },
+    {
+     "q": "B15a",
+     "marks": 7,
+     "topics": [
+      "DIVIDE_AND_CONQUER_QUICK_SORT_MERGE_SORT"
+     ],
+     "text": "write a divide and conquer algorithm for 2-way merge sort and perform its complexity analysis.",
+     "tag_score": 0.424,
+     "auto_tag": true
+    },
+    {
+     "q": "B15b",
+     "marks": 7,
+     "topics": [
+      "MINIMUM_SPANNING_TREES_KRUSKAL_S_PRIM_S_"
+     ],
+     "text": "Give Kruskal's algorithm for minimum cost spanning tree computation. Apply the algorithm to find the minimum cost spanning tree for the following graph",
+     "tag_score": 0.507,
+     "auto_tag": true
+    },
+    {
+     "q": "B16a",
+     "marks": 7,
+     "topics": [
+      "SHORTEST_PATH_ALGORITHMS_DIJKSTRA_BELLMA"
+     ],
+     "text": "6a) Write Dijkstra's algorithm for single sounce shortest path. Perform its complexity analysis.",
+     "tag_score": 0.261,
+     "auto_tag": true
+    },
+    {
+     "q": "B16b",
+     "marks": 7,
+     "topics": [
+      "GREEDY_STRATEGY_APPLICATIONS_FRACTIONAL_"
+     ],
+     "text": "Write the control abstraction for Gieedf design technique. Give a greedy algorithm for fractional knapsack problem.",
+     "tag_score": 0.451,
+     "auto_tag": true
+    },
+    {
+     "q": "B17a",
+     "marks": 5,
+     "topics": [
+      "FLOYD_WARSHALL_ALL_PAIRS_SHORTEST_PATH"
+     ],
+     "text": "Write Floyd Warshall algorithm for all pair shortest path problem and perform its complexity analysis.",
+     "tag_score": 0.306,
+     "auto_tag": true
+    },
+    {
+     "q": "B17b",
+     "marks": 9,
+     "topics": [
+      "BRANCH_AND_BOUND_TRAVELING_SALESPERSON_P"
+     ],
+     "text": "Define Travelling Salesman Problem. Solve the following instance ofTSP using branch and bound technique. The cost matrix is given below: A l0 8 9 7 B l0 l0 5 6 C 8 l0 8 9",
+     "tag_score": 0.172,
+     "auto_tag": true
+    },
+    {
+     "q": "B18a",
+     "marks": 8,
+     "topics": [
+      "DYNAMIC_PROGRAMMING_MATRIX_CHAIN_MULTIPL_DYNAMIC"
+     ],
+     "text": "Consider the following four matrices and perform chain matrix multiplication using the dynamic programming approach. Finally give the optimal cost of multiplication and optimal parenthesization. ABCD 4x5 5x3 3x2 2x7",
+     "tag_score": 0.406,
+     "auto_tag": true
+    },
+    {
+     "q": "B18b",
+     "marks": 6,
+     "topics": [
+      "M3_N_QUEENS"
+     ],
+     "text": "Define nqueens problem. Draw the state space tree for 4-queens problem using backtracking method.",
+     "tag_score": 0.476,
+     "auto_tag": true
+    },
+    {
+     "q": "B19a",
+     "marks": 7,
+     "topics": [
+      "M4_DEFINITIONS_OF_MONTE_CARLO_AND_LAS_VE"
+     ],
+     "text": "Explain the benefits of randomized algorithm over deterministic algorithm. Discuss briefly the major categories ofrandomized algorithms. Give example for each category.",
+     "hand_tag": true
+    },
+    {
+     "q": "B19b",
+     "marks": 7,
+     "topics": [
+      "APPROXIMATION_ALGORITHMS_VERTEX_COVER_TR"
+     ],
+     "text": "Define bin packing problem. Discuss the first fit strategy for solving it. State the approximation ratio of the algorithm.",
+     "tag_score": 0.598,
+     "auto_tag": true
+    },
+    {
+     "q": "B20a",
+     "marks": 7,
+     "topics": [
+      "M4_RANDOMIZED_QUICK_SORT"
+     ],
+     "text": "Give a randomized version of quicksort algorithm and perform its expected running time analysis.",
+     "hand_tag": true
+    },
+    {
+     "q": "B20b",
+     "marks": 7,
+     "topics": [
+      "M4_NP_COMPLETENESS_CLIQUE_VERTEX_COVER"
+     ],
+     "text": "Prove that vertex cover problem is NP Complete. !t**rf",
+     "tag_score": 0.344,
+     "auto_tag": true
+    }
+   ],
+   "auto": true,
+   "scheme": "2019",
+   "extract_status": "ok"
+  },
+  {
+   "id": "JUN23_CST306",
+   "label": "Jun 2023 CST306",
+   "type": "regular",
+   "course": "CST306",
+   "source": "pyq/KTUNOTES_LIVE_CST306_ALGORITHM_ANALYSIS_AND_DESIGN_JUN_2023_REGULAR.pdf",
+   "questions": [
+    {
+     "q": "A1",
+     "marks": 3,
+     "topics": [
+      "ASYMPTOTIC_NOTATIONS_BIG_O_BIG_OMEGA_BIG"
+     ],
+     "text": "Show that for any real constants a and b, where b > 0, (n + a)^b = O(n^b).",
+     "tag_score": 0.124,
+     "auto_tag": true
+    },
+    {
+     "q": "A2",
+     "marks": 3,
+     "topics": [
+      "SOLVING_RECURRENCES_MASTER_THEOREM_RECUR"
+     ],
+     "text": "Solve the following recurrence equations using Master theorem. a. T(n) = 3T(n/2) + n^2  b. T(n) = 2T(n/2) + n log n",
+     "hand_tag": true
+    },
+    {
+     "q": "A3",
+     "marks": 3,
+     "topics": [
+      "AVL_PROPERTY"
+     ],
+     "text": "Define AVL tree. Explain the rotations performed for insertion in AVL tree.",
+     "tag_score": 0.416,
+     "auto_tag": true
+    },
+    {
+     "q": "A4",
+     "marks": 3,
+     "topics": [
+      "TOPOLOGICAL_SORTING_DFS_FINISH_TIMES_KAH"
+     ],
+     "text": "Find the different topological orderings of the given graph. [Figure: DAG on A,B,C,D,E. Edges: A->B, A->C, A->D, B->C, B->D, C->E, D->E.]",
+     "tag_score": 0.271,
+     "auto_tag": true
+    },
+    {
+     "q": "A5",
+     "marks": 3,
+     "topics": [
+      "DIVIDE_AND_CONQUER_QUICK_SORT_MERGE_SORT"
+     ],
+     "text": "Write the control abstraction of divide and conquer strategy.",
+     "tag_score": 0.428,
+     "auto_tag": true
+    },
+    {
+     "q": "A6",
+     "marks": 3,
+     "topics": [
+      "M2_STRASSEN_MATRIX_MULTIPLICATION"
+     ],
+     "text": "Compare Strassen's matrix multiplication with ordinary matrix multiplication.",
+     "tag_score": 0.509,
+     "auto_tag": true
+    },
+    {
+     "q": "A7",
+     "marks": 3,
+     "topics": [
+      "BACKTRACKING_N_QUEENS_SUM_OF_SUBSETS_HAM",
+      "M4_BRANCH_AND_BOUND_CONTROL_ABSTRACTION"
+     ],
+     "text": "Differentiate backtracking technique from branch and bound technique.",
+     "hand_tag": true
+    },
+    {
+     "q": "A8",
+     "marks": 3,
+     "topics": [
+      "DYNAMIC_PROGRAMMING_PRINCIPLE_OF_OPTIMAL"
+     ],
+     "text": "What is the Principle of Optimality?",
+     "tag_score": 0.389,
+     "auto_tag": true
+    },
+    {
+     "q": "A9",
+     "marks": 3,
+     "topics": [
+      "COMPLEXITY_THEORY_P_NP_NP_COMPLETE_REDUC"
+     ],
+     "text": "Differentiate P and NP problems. Give one example for each.",
+     "tag_score": 0.488,
+     "auto_tag": true
+    },
+    {
+     "q": "A10",
+     "marks": 3,
+     "topics": [
+      "OFF_SYLLABUS"
+     ],
+     "text": "Define graph coloring problem.",
+     "hand_tag": true
+    },
+    {
+     "q": "B11a",
+     "marks": 7,
+     "topics": [
+      "ASYMPTOTIC_NOTATIONS_BIG_O_BIG_OMEGA_BIG"
+     ],
+     "text": "Define Big Oh, Big Omega and Theta notations and illustrate them graphically.",
+     "tag_score": 0.162,
+     "auto_tag": true
+    },
+    {
+     "q": "B11b",
+     "marks": 7,
+     "topics": [
+      "ANALYSIS_OF_NON_RECURSIVE_RECURSIVE_ALGO"
+     ],
+     "text": "Find the time complexity of the following code segments. (i) for (int i = 1; i <= n; i *= c) { // some O(1) expressions }  for (int i = n; i > 0; i /= c) { // some O(1) expressions }  (ii) for (int i = 1; i <= n; i += c) { // some O(1) expressions }  for (int i = n; i > 0; i -= c) { // some O(1) expressions }",
+     "tag_score": 0.187,
+     "auto_tag": true
+    },
+    {
+     "q": "B12a",
+     "marks": 7,
+     "topics": [
+      "ANALYSIS_OF_NON_RECURSIVE_RECURSIVE_ALGO"
+     ],
+     "text": "Find the best case, worst case and average case time complexity of binary search.",
+     "tag_score": 0.366,
+     "auto_tag": true
+    },
+    {
+     "q": "B12b",
+     "marks": 7,
+     "topics": [
+      "SOLVING_RECURRENCES_MASTER_THEOREM_RECUR"
+     ],
+     "text": "Find the time complexity of the following functions using recursion tree method. (i) T(n) = 2T(n/2) + n^2  (ii) T(n) = T(n/3) + T(2n/3) + n",
+     "hand_tag": true
+    },
+    {
+     "q": "B13a",
+     "marks": 7,
+     "topics": [
+      "AVL_PROPERTY"
+     ],
+     "text": "Construct an AVL tree by inserting the following elements in the order given: 21, 26, 30, 9, 4, 14, 28, 18, 15.",
+     "tag_score": 0.159,
+     "auto_tag": true
+    },
+    {
+     "q": "B13b",
+     "marks": 7,
+     "topics": [
+      "M2_UNION_AND_FIND_ALGORITHMS"
+     ],
+     "text": "Explain union and find algorithms in disjoint datasets.",
+     "tag_score": 0.422,
+     "auto_tag": true
+    },
+    {
+     "q": "B14a",
+     "marks": 7,
+     "topics": [
+      "GRAPH_TRAVERSALS_DFS_BFS_EDGE_CLASSIFICA_TRAVERS",
+      "GRAPH_TRAVERSALS_DFS_BFS_EDGE_CLASSIFICA_PROBLEM"
+     ],
+     "text": "Write DFS algorithm for graph traversal. Also derive its time complexity.",
+     "tag_score": 0.422,
+     "auto_tag": true
+    },
+    {
+     "q": "B14b",
+     "marks": 7,
+     "topics": [
+      "CONNECTED_COMPONENTS_STRONGLY_CONNECTED_"
+     ],
+     "text": "Find the strongly connected components of the given directed graph. [Figure: vertices 0..7. Edges: 0->1, 1->2, 2->3, 3->0, 2->4, 4->5, 5->6, 6->4, 6->7.]",
+     "tag_score": 0.584,
+     "auto_tag": true
+    },
+    {
+     "q": "B15a",
+     "marks": 7,
+     "topics": [
+      "DIVIDE_AND_CONQUER_QUICK_SORT_MERGE_SORT",
+      "ANALYSIS_OF_NON_RECURSIVE_RECURSIVE_ALGO"
+     ],
+     "text": "Explain 2-way merge sort algorithm with an example and derive its time complexity.",
+     "tag_score": 0.228,
+     "auto_tag": true
+    },
+    {
+     "q": "B15b",
+     "marks": 7,
+     "topics": [
+      "GREEDY_STRATEGY_APPLICATIONS_FRACTIONAL_"
+     ],
+     "text": "Find the optimal solution for the following Fractional Knapsack problem. Given number of items n = 7, capacity of sack m = 15, W = {1, 3, 5, 4, 1, 3, 2} and P = {10, 15, 7, 8, 9, 4}. [Note: the paper lists 7 weights but only 6 profits.]",
+     "tag_score": 0.369,
+     "auto_tag": true
+    },
+    {
+     "q": "B16a",
+     "marks": 7,
+     "topics": [
+      "MINIMUM_SPANNING_TREES_KRUSKAL_S_PRIM_S_"
+     ],
+     "text": "Apply Kruskal's algorithm for finding the minimum cost spanning tree. [Figure: undirected weighted graph on vertices 0..6. Edges: 0-1 2, 0-5 3, 1-2 11, 1-6 12, 2-6 1, 2-3 9, 6-3 4, 6-5 7, 6-4 13, 3-4 6, 5-4 5.]",
+     "tag_score": 0.459,
+     "auto_tag": true
+    },
+    {
+     "q": "B16b",
+     "marks": 7,
+     "topics": [
+      "SHORTEST_PATH_ALGORITHMS_DIJKSTRA_BELLMA"
+     ],
+     "text": "Apply Dijkstra's algorithm for finding the shortest path from vertex A to all other vertices. [Figure: undirected weighted graph on A..G. Edges: A-B 5, A-C 6, B-C 15, B-D 7, B-E 8, C-D 2, C-F 4, D-E 2, D-F 9, D-G 10, E-G 3, F-G 8.]",
+     "tag_score": 0.23,
+     "auto_tag": true
+    },
+    {
+     "q": "B17a",
+     "marks": 8,
+     "topics": [
+      "DYNAMIC_PROGRAMMING_MATRIX_CHAIN_MULTIPL_SEQUENC"
+     ],
+     "text": "Find the optimal parenthesization of the matrix chain product whose sequence of dimensions is 5 x 4, 4 x 6, 6 x 2, 2 x 7.",
+     "tag_score": 0.617,
+     "auto_tag": true
+    },
+    {
+     "q": "B17b",
+     "marks": 6,
+     "topics": [
+      "M3_N_QUEENS"
+     ],
+     "text": "Explain the 4-queens problem. Draw the state space tree for the 4-queens problem.",
+     "tag_score": 0.432,
+     "auto_tag": true
+    },
+    {
+     "q": "B18a",
+     "marks": 9,
+     "topics": [
+      "BRANCH_AND_BOUND_TRAVELING_SALESPERSON_P"
+     ],
+     "text": "Define TSP problem. Apply branch and bound algorithm for solving TSP. [Figure: undirected weighted graph on A,B,C,D. Edges: A-B 10, A-C 50, A-D 45, B-C 25, B-D 25, C-D 40; label placement ambiguous.]",
+     "hand_tag": true
+    },
+    {
+     "q": "B18b",
+     "marks": 5,
+     "topics": [
+      "FLOYD_WARSHALL_ALL_PAIRS_SHORTEST_PATH"
+     ],
+     "text": "Write Floyd-Warshall's algorithm for finding all pairs shortest paths.",
+     "tag_score": 0.556,
+     "auto_tag": true
+    },
+    {
+     "q": "B19a",
+     "marks": 7,
+     "topics": [
+      "APPROXIMATION_ALGORITHMS_VERTEX_COVER_TR"
+     ],
+     "text": "Explain the first fit decreasing strategy of the bin packing algorithm.",
+     "hand_tag": true
+    },
+    {
+     "q": "B19b",
+     "marks": 7,
+     "topics": [
+      "M4_NP_COMPLETENESS_CLIQUE_VERTEX_COVER"
+     ],
+     "text": "Prove that the Clique decision problem is NP-complete.",
+     "tag_score": 0.485,
+     "auto_tag": true
+    },
+    {
+     "q": "B20a",
+     "marks": 7,
+     "topics": [
+      "M4_DEFINITIONS_OF_MONTE_CARLO_AND_LAS_VE"
+     ],
+     "text": "Differentiate Las Vegas and Monte Carlo algorithms.",
+     "tag_score": 0.235,
+     "auto_tag": true
+    },
+    {
+     "q": "B20b",
+     "marks": 7,
+     "topics": [
+      "M4_RANDOMIZED_QUICK_SORT"
+     ],
+     "text": "Explain randomized quick sort with the help of suitable examples.",
+     "tag_score": 0.234,
+     "auto_tag": true
+    }
+   ],
+   "auto": false,
+   "scheme": "2019",
+   "extract_status": "ok"
+  },
+  {
+   "id": "Y24_CST306",
+   "label": "2024 CST306",
+   "type": "regular",
+   "course": "CST306",
+   "source": "pyq/KTUNOTES_LIVE_CST306_ALGORITHM_ANALYSIS_AND_DESIGN_2024_REGULAR.pdf",
+   "questions": [
+    {
+     "q": "A1",
+     "marks": 3,
+     "topics": [
+      "ANALYSIS_OF_NON_RECURSIVE_RECURSIVE_ALGO"
+     ],
+     "text": "Explain the best case and worst case of a search operation in a binary search tree.",
+     "hand_tag": true
+    },
+    {
+     "q": "A2",
+     "marks": 3,
+     "topics": [
+      "ASYMPTOTIC_NOTATIONS_BIG_O_BIG_OMEGA_BIG"
+     ],
+     "text": "Is n^2 in o(n^2)? (Little o). Justify your answer.",
+     "hand_tag": true
+    },
+    {
+     "q": "A3",
+     "marks": 3,
+     "topics": [
+      "AVL_PROPERTY"
+     ],
+     "text": "Explain any two cases of rotations in an AVL tree with proper example.",
+     "tag_score": 0.395,
+     "auto_tag": true
+    },
+    {
+     "q": "A4",
+     "marks": 3,
+     "topics": [
+      "TOPOLOGICAL_SORTING_DFS_FINISH_TIMES_KAH"
+     ],
+     "text": "Obtain the topological sort order of the given graph G=(V,E). [Figure: vertices A,B,C,D,E. Edges: B->E, B->C, E->A, E->C, A->C, A->D, C->D.]",
+     "tag_score": 0.351,
+     "auto_tag": true
+    },
+    {
+     "q": "A5",
+     "marks": 3,
+     "topics": [
+      "DIVIDE_AND_CONQUER_QUICK_SORT_MERGE_SORT"
+     ],
+     "text": "Give the control abstraction of divide and conquer algorithm design strategy.",
+     "tag_score": 0.397,
+     "auto_tag": true
+    },
+    {
+     "q": "A6",
+     "marks": 3,
+     "topics": [
+      "GREEDY_STRATEGY_APPLICATIONS_FRACTIONAL_"
+     ],
+     "text": "Consider an instance of the fractional knapsack problem with 3 objects and capacity 20 Kg. The profit and weight vectors corresponding to the 3 objects respectively are (10, 15, 20) and (8, 10, 20). Compute an optimal solution to this instance of the fractional knapsack problem. What will be the profit earned corresponding to this solution?",
+     "tag_score": 0.401,
+     "auto_tag": true
+    },
+    {
+     "q": "A7",
+     "marks": 3,
+     "topics": [
+      "DYNAMIC_PROGRAMMING_MATRIX_CHAIN_MULTIPL_DYNAMIC"
+     ],
+     "text": "What are the main steps involved in solving a computational problem using the algorithm design strategy Dynamic Programming?",
+     "tag_score": 0.319,
+     "auto_tag": true
+    },
+    {
+     "q": "A8",
+     "marks": 3,
+     "topics": [
+      "BACKTRACKING_N_QUEENS_SUM_OF_SUBSETS_HAM",
+      "M4_BRANCH_AND_BOUND_CONTROL_ABSTRACTION"
+     ],
+     "text": "List any three differences between Backtracking and Branch and Bound strategies.",
+     "hand_tag": true
+    },
+    {
+     "q": "A9",
+     "marks": 3,
+     "topics": [
+      "M4_NP_COMPLETENESS_CLIQUE_VERTEX_COVER"
+     ],
+     "text": "Let G = (V, E) be a graph with vertex set V and edge set E. Define the optimization and decision versions of the CLIQUE problem in G.",
+     "hand_tag": true
+    },
+    {
+     "q": "A10",
+     "marks": 3,
+     "topics": [
+      "M4_DEFINITIONS_OF_MONTE_CARLO_AND_LAS_VE"
+     ],
+     "text": "Compare Las Vegas algorithm and Monte Carlo algorithms.",
+     "tag_score": 0.235,
+     "auto_tag": true
+    },
+    {
+     "q": "B11a",
+     "marks": 7,
+     "topics": [
+      "ANALYSIS_OF_NON_RECURSIVE_RECURSIVE_ALGO"
+     ],
+     "text": "Illustrate the best case, worst case and average case of linear search algorithm with proper examples.",
+     "tag_score": 0.267,
+     "auto_tag": true
+    },
+    {
+     "q": "B11b",
+     "marks": 7,
+     "topics": [
+      "SOLVING_RECURRENCES_MASTER_THEOREM_RECUR"
+     ],
+     "text": "Solve the following recurrence using recursion tree method. T(n) = 2T(n/2) + 1",
+     "hand_tag": true
+    },
+    {
+     "q": "B12a",
+     "marks": 8,
+     "topics": [
+      "SOLVING_RECURRENCES_MASTER_THEOREM_RECUR"
+     ],
+     "text": "Solve the following recurrence using substitution method. T(n) = 3T(n/4) + cn^2",
+     "hand_tag": true
+    },
+    {
+     "q": "B12b",
+     "marks": 6,
+     "topics": [
+      "SOLVING_RECURRENCES_MASTER_THEOREM_RECUR"
+     ],
+     "text": "Solve the following recurrences using Master's theorem. i) T(n) = 2T(n/4) + 1  ii) T(n) = 2T(n/4) + sqrt(n)",
+     "tag_score": 0.169,
+     "auto_tag": true
+    },
+    {
+     "q": "B13a",
+     "marks": 7,
+     "topics": [
+      "AVL_PROPERTY"
+     ],
+     "text": "Create an AVL tree by inserting the values from 1 to 8 in increasing order.",
+     "tag_score": 0.131,
+     "auto_tag": true
+    },
+    {
+     "q": "B13b",
+     "marks": 7,
+     "topics": [
+      "CONNECTED_COMPONENTS_STRONGLY_CONNECTED_"
+     ],
+     "text": "Give an algorithm for computing connected components in a graph using Disjoint Set data structure operations. Explain the working of this algorithm on the graph given below. [Figure: undirected graph with two components. Edges: a-b, a-c, b-c, b-d, e-f, e-g.]",
+     "tag_score": 0.368,
+     "auto_tag": true
+    },
+    {
+     "q": "B14a",
+     "marks": 9,
+     "topics": [
+      "GRAPH_TRAVERSALS_DFS_BFS_EDGE_CLASSIFICA"
+     ],
+     "text": "Give an appropriate algorithm for Depth First Search in a given connected graph. Derive the time complexity of the algorithm with proper justification.",
+     "hand_tag": true
+    },
+    {
+     "q": "B14b",
+     "marks": 5,
+     "topics": [
+      "CONNECTED_COMPONENTS_STRONGLY_CONNECTED_"
+     ],
+     "text": "What are strongly connected components of a directed graph? Explain with an example.",
+     "tag_score": 0.639,
+     "auto_tag": true
+    },
+    {
+     "q": "B15a",
+     "marks": 6,
+     "topics": [
+      "SHORTEST_PATH_ALGORITHMS_DIJKSTRA_BELLMA"
+     ],
+     "text": "Apply Dijkstra's algorithm on the given graph to find the shortest path to all destinations starting from vertex with label 1. [Figure: directed weighted graph on vertices 1..5. Edges: 1->2 10, 1->3 3, 2->3 1, 3->2 4, 2->4 2, 3->4 8, 3->5 2, 4->5 7, 5->4 9.]",
+     "tag_score": 0.421,
+     "auto_tag": true
+    },
+    {
+     "q": "B15b",
+     "marks": 8,
+     "topics": [
+      "MINIMUM_SPANNING_TREES_KRUSKAL_S_PRIM_S_"
+     ],
+     "text": "Write Kruskal's algorithm to find the minimum cost spanning tree of a given weighted connected graph. What is the time complexity of the algorithm? Justify your answer.",
+     "tag_score": 0.429,
+     "auto_tag": true
+    },
+    {
+     "q": "B16a",
+     "marks": 9,
+     "topics": [
+      "GREEDY_STRATEGY_APPLICATIONS_FRACTIONAL_"
+     ],
+     "text": "Formally state the fractional knapsack problem. Give an algorithm for computing an optimal solution to this problem using greedy strategy. What is its time complexity? Justify your answer.",
+     "tag_score": 0.484,
+     "auto_tag": true
+    },
+    {
+     "q": "B16b",
+     "marks": 5,
+     "topics": [
+      "GREEDY_STRATEGY_APPLICATIONS_FRACTIONAL_"
+     ],
+     "text": "Give the control abstraction of greedy algorithm design strategy.",
+     "tag_score": 0.429,
+     "auto_tag": true
+    },
+    {
+     "q": "B17a",
+     "marks": 9,
+     "topics": [
+      "DYNAMIC_PROGRAMMING_MATRIX_CHAIN_MULTIPL_REQUIRE"
+     ],
+     "text": "Given a chain of 4 matrices <A1, A2, A3, A4> with dimensions <5 x 4>, <4 x 6>, <6 x 2>, and <2 x 7>. Fully parenthesize the given matrices so that the number of scalar multiplications required to compute their product is minimum. What is the value of the optimum number of scalar multiplications to compute the product of the given chain of matrices?",
+     "tag_score": 0.35,
+     "auto_tag": true
+    },
+    {
+     "q": "B17b",
+     "marks": 5,
+     "topics": [
+      "BACKTRACKING_N_QUEENS_SUM_OF_SUBSETS_HAM"
+     ],
+     "text": "Define the control abstraction for Backtracking.",
+     "tag_score": 0.549,
+     "auto_tag": true
+    },
+    {
+     "q": "B18a",
+     "marks": 8,
+     "topics": [
+      "FLOYD_WARSHALL_ALL_PAIRS_SHORTEST_PATH"
+     ],
+     "text": "Consider the weighted directed graph given in the following figure. Construct the weight adjacency matrix of the given graph. Apply the Floyd-Warshall algorithm to construct the matrix D^2 that represents the shortest path distances between all vertices i and j (1 <= i <= 5 and 1 <= j <= 5) through intermediate vertices 1 and 2. [Figure: vertices 1..5. Edges: 1->2 3, 1->3 8, 1->5 -4, 2->4 1, 2->5 7, 3->2 4, 4->1 2, 4->3 -5, 5->4 6.]",
+     "hand_tag": true
+    },
+    {
+     "q": "B18b",
+     "marks": 6,
+     "topics": [
+      "M3_N_QUEENS"
+     ],
+     "text": "Define the n-queens problem. Draw the state space diagram of the 4-queens problem by applying the backtrack method.",
+     "tag_score": 0.475,
+     "auto_tag": true
+    },
+    {
+     "q": "B19a",
+     "marks": 5,
+     "topics": [
+      "M4_NP_COMPLETENESS_CLIQUE_VERTEX_COVER"
+     ],
+     "text": "Let G = (V, E) be a graph with vertex set V and edge set E. Prove that the decision version of the Clique problem in G belongs to the complexity class NP.",
+     "hand_tag": true
+    },
+    {
+     "q": "B19b",
+     "marks": 9,
+     "topics": [
+      "M4_RANDOMIZED_QUICK_SORT"
+     ],
+     "text": "Give the randomized version of Quick Sort and prove that the expected number of comparisons performed by this algorithm is O(n log2 n).",
+     "tag_score": 0.264,
+     "auto_tag": true
+    },
+    {
+     "q": "B20a",
+     "marks": 8,
+     "topics": [
+      "M4_NP_COMPLETENESS_CLIQUE_VERTEX_COVER"
+     ],
+     "text": "Let G = (V, E) be a graph with vertex set V and edge set E. What is meant by a vertex cover of G? Also prove that the decision version of the vertex cover problem is NP-Hard.",
+     "hand_tag": true
+    },
+    {
+     "q": "B20b",
+     "marks": 6,
+     "topics": [
+      "APPROXIMATION_ALGORITHMS_VERTEX_COVER_TR"
+     ],
+     "text": "Define Bin Packing problem. Give the First Fit heuristic approximation for this problem. What is the approximation ratio of this heuristic?",
+     "tag_score": 0.575,
+     "auto_tag": true
+    }
+   ],
+   "auto": false,
+   "scheme": "2019",
+   "extract_status": "ok"
+  },
+  {
+   "id": "JAN24_CST306",
+   "label": "Jan 2024 CST306",
+   "type": "supplementary",
+   "course": "CST306",
+   "source": "pyq/KTUNOTES_LIVE_CST306_ALGORITHM_ANALYSIS_AND_DESIGN_JAN_2024_REGULAR.pdf",
+   "questions": [
+    {
+     "q": "A1",
+     "marks": 3,
+     "topics": [
+      "M1_CHARACTERISTICS"
+     ],
+     "text": "What are the characteristics of a good algorithm?",
+     "tag_score": 0.146,
+     "auto_tag": true
+    },
+    {
+     "q": "A2",
+     "marks": 3,
+     "topics": [
+      "SOLVING_RECURRENCES_MASTER_THEOREM_RECUR"
+     ],
+     "text": "Solve T(n) = 4T(n/2) + n^3 using master method.",
+     "tag_score": 0.137,
+     "auto_tag": true
+    },
+    {
+     "q": "A3",
+     "marks": 3,
+     "topics": [
+      "GRAPH_TRAVERSALS_DFS_BFS_EDGE_CLASSIFICA",
+      "GRAPH_TRAVERSALS_DFS_BFS_EDGE_CLASSIFICA_PROBLEM"
+     ],
+     "text": "Can we use DFS to detect cycles in a graph? Justify your answer.",
+     "tag_score": 0.193,
+     "auto_tag": true
+    },
+    {
+     "q": "A4",
+     "marks": 3,
+     "topics": [
+      "AVL_PROPERTY"
+     ],
+     "text": "Define AVL tree. What is the advantage of AVL tree? Give an example.",
+     "tag_score": 0.211,
+     "auto_tag": true
+    },
+    {
+     "q": "A5",
+     "marks": 3,
+     "topics": [
+      "M2_STRASSEN_MATRIX_MULTIPLICATION"
+     ],
+     "text": "Strassen's multiplication method is used to multiply two n x n matrices when n is a power of 2. How can it be modified when n is not a power of 2?",
+     "tag_score": 0.291,
+     "auto_tag": true
+    },
+    {
+     "q": "A6",
+     "marks": 3,
+     "topics": [
+      "MINIMUM_SPANNING_TREES_KRUSKAL_S_PRIM_S_"
+     ],
+     "text": "Define spanning tree of a graph. Write the total number of spanning trees possible for a complete graph with 4 vertices.",
+     "hand_tag": true
+    },
+    {
+     "q": "A7",
+     "marks": 3,
+     "topics": [
+      "DYNAMIC_PROGRAMMING_MATRIX_CHAIN_MULTIPL"
+     ],
+     "text": "Write a recurrence to represent the number of ways to parenthesize a chain of n matrices.",
+     "hand_tag": true
+    },
+    {
+     "q": "A8",
+     "marks": 3,
+     "topics": [
+      "BRANCH_AND_BOUND_TRAVELING_SALESPERSON_P"
+     ],
+     "text": "Define Travelling Salesman problem.",
+     "tag_score": 0.156,
+     "auto_tag": true
+    },
+    {
+     "q": "A9",
+     "marks": 3,
+     "topics": [
+      "M4_TRACTABLE_INTRACTABLE"
+     ],
+     "text": "What do you mean by tractable problem? Give an example.",
+     "tag_score": 0.17,
+     "auto_tag": true
+    },
+    {
+     "q": "A10",
+     "marks": 3,
+     "topics": [
+      "OFF_SYLLABUS"
+     ],
+     "text": "Define graph colouring problem.",
+     "hand_tag": true
+    },
+    {
+     "q": "B11a",
+     "marks": 6,
+     "topics": [
+      "M1_ITERATION_METHOD"
+     ],
+     "text": "Solve the following recurrence using iteration method. T(n) = 2T(n/2) + n",
+     "tag_score": 0.467,
+     "auto_tag": true
+    },
+    {
+     "q": "B11b",
+     "marks": 8,
+     "topics": [
+      "ASYMPTOTIC_NOTATIONS_BIG_O_BIG_OMEGA_BIG"
+     ],
+     "text": "Define the asymptotic notations: Big Oh, Big Omega, Theta and little omega.",
+     "tag_score": 0.25,
+     "auto_tag": true
+    },
+    {
+     "q": "B12a",
+     "marks": 7,
+     "topics": [
+      "ANALYSIS_OF_NON_RECURSIVE_RECURSIVE_ALGO"
+     ],
+     "text": "Illustrate best case, average case and worst-case complexity with insertion sort algorithm.",
+     "tag_score": 0.319,
+     "auto_tag": true
+    },
+    {
+     "q": "B12b",
+     "marks": 7,
+     "topics": [
+      "SOLVING_RECURRENCES_MASTER_THEOREM_RECUR"
+     ],
+     "text": "Solve the following recurrence using recursion tree method. T(n) = T(n/3) + T(2n/3) + cn",
+     "hand_tag": true
+    },
+    {
+     "q": "B13a",
+     "marks": 7,
+     "topics": [
+      "M2_DISJOINT_SET_OPERATIONS",
+      "M2_UNION_AND_FIND_ALGORITHMS"
+     ],
+     "text": "Explain the different operations possible on disjoint sets. Implement UNION using linked list representation of disjoint sets.",
+     "tag_score": 0.595,
+     "auto_tag": true
+    },
+    {
+     "q": "B13b",
+     "marks": 7,
+     "topics": [
+      "GRAPH_TRAVERSALS_DFS_BFS_EDGE_CLASSIFICA_TRAVERS"
+     ],
+     "text": "Give Breadth First Search algorithm for graph traversal. Perform its complexity analysis.",
+     "tag_score": 0.635,
+     "auto_tag": true
+    },
+    {
+     "q": "B14a",
+     "marks": 7,
+     "topics": [
+      "CONNECTED_COMPONENTS_STRONGLY_CONNECTED_"
+     ],
+     "text": "Write an algorithm to find strongly connected components of a graph. Illustrate with an example.",
+     "tag_score": 0.68,
+     "auto_tag": true
+    },
+    {
+     "q": "B14b",
+     "marks": 7,
+     "topics": [
+      "GRAPH_TRAVERSALS_DFS_BFS_EDGE_CLASSIFICA",
+      "GRAPH_TRAVERSALS_DFS_BFS_EDGE_CLASSIFICA_TRAVERS"
+     ],
+     "text": "Give Depth First Search algorithm for graph traversal. How are the edges of a graph classified based on DFS?",
+     "tag_score": 0.437,
+     "auto_tag": true
+    },
+    {
+     "q": "B15a",
+     "marks": 7,
+     "topics": [
+      "GREEDY_STRATEGY_APPLICATIONS_FRACTIONAL_"
+     ],
+     "text": "Write the control abstraction for Greedy design technique. Give a greedy algorithm for the fractional knapsack problem.",
+     "tag_score": 0.552,
+     "auto_tag": true
+    },
+    {
+     "q": "B15b",
+     "marks": 7,
+     "topics": [
+      "DIVIDE_AND_CONQUER_QUICK_SORT_MERGE_SORT"
+     ],
+     "text": "Illustrate the divide and conquer approach by applying 2-way merge sort to the input array [15,12,14,17,11,13,12,16]. Write the recurrence for merge sort and give the complexity.",
+     "tag_score": 0.411,
+     "auto_tag": true
+    },
+    {
+     "q": "B16a",
+     "marks": 8,
+     "topics": [
+      "GREEDY_STRATEGY_APPLICATIONS_FRACTIONAL_"
+     ],
+     "text": "Find an optimal solution to the fractional knapsack instance n=5, m=60, (p1,p2,...,p5) = (30,20,100,90,160) and (w1,w2,...,w5) = (5,10,20,30,40), where m is the knapsack capacity, pi is the profit of the ith item and wi is the weight of the ith item.",
+     "tag_score": 0.276,
+     "auto_tag": true
+    },
+    {
+     "q": "B16b",
+     "marks": 6,
+     "topics": [
+      "SHORTEST_PATH_ALGORITHMS_DIJKSTRA_BELLMA"
+     ],
+     "text": "Write Dijkstra's algorithm for single source shortest path. Perform its complexity analysis.",
+     "tag_score": 0.3,
+     "auto_tag": true
+    },
+    {
+     "q": "B17a",
+     "marks": 8,
+     "topics": [
+      "DYNAMIC_PROGRAMMING_MATRIX_CHAIN_MULTIPL_SEQUENC"
+     ],
+     "text": "Find an optimal parenthesization of a matrix-chain product whose sequence of dimensions is 4x10, 10x3, 3x12, 12x20, 20x7 using dynamic programming.",
+     "tag_score": 0.423,
+     "auto_tag": true
+    },
+    {
+     "q": "B17b",
+     "marks": 6,
+     "topics": [
+      "BRANCH_AND_BOUND_TRAVELING_SALESPERSON_P",
+      "M4_BRANCH_AND_BOUND_CONTROL_ABSTRACTION"
+     ],
+     "text": "Explain how the Travelling Salesman Problem can be solved using Branch and Bound method.",
+     "tag_score": 0.304,
+     "auto_tag": true
+    },
+    {
+     "q": "B18a",
+     "marks": 6,
+     "topics": [
+      "M3_N_QUEENS"
+     ],
+     "text": "Explain backtracking technique. How can the 4-queens problem be solved using backtracking?",
+     "tag_score": 0.389,
+     "auto_tag": true
+    },
+    {
+     "q": "B18b",
+     "marks": 8,
+     "topics": [
+      "FLOYD_WARSHALL_ALL_PAIRS_SHORTEST_PATH"
+     ],
+     "text": "Explain Floyd-Warshall Algorithm. Using the algorithm find all pairs shortest paths in the following graph. [Figure: directed weighted graph on vertices 1..5. Edges: 1->2 3, 1->3 8, 1->5 -4, 2->4 1, 2->5 7, 3->2 4, 4->1 2, 4->3 -5, 5->4 6.]",
+     "tag_score": 0.527,
+     "auto_tag": true
+    },
+    {
+     "q": "B19a",
+     "marks": 7,
+     "topics": [
+      "M4_DEFINITIONS_OF_MONTE_CARLO_AND_LAS_VE"
+     ],
+     "text": "Discuss the advantages of randomized algorithms over deterministic algorithms. Discuss Las Vegas and Monte Carlo algorithms with a suitable example.",
+     "tag_score": 0.236,
+     "auto_tag": true
+    },
+    {
+     "q": "B19b",
+     "marks": 7,
+     "topics": [
+      "M4_RANDOMIZED_QUICK_SORT"
+     ],
+     "text": "Give a randomized version of quicksort algorithm and perform its expected running time analysis.",
+     "hand_tag": true
+    },
+    {
+     "q": "B20a",
+     "marks": 7,
+     "topics": [
+      "APPROXIMATION_ALGORITHMS_VERTEX_COVER_TR"
+     ],
+     "text": "Define bin packing problem. Discuss the first fit strategy for solving it. State the approximation ratio of the algorithm.",
+     "tag_score": 0.598,
+     "auto_tag": true
+    },
+    {
+     "q": "B20b",
+     "marks": 7,
+     "topics": [
+      "M4_NP_COMPLETENESS_CLIQUE_VERTEX_COVER"
+     ],
+     "text": "Prove that the vertex cover problem is NP-complete.",
+     "tag_score": 0.508,
+     "auto_tag": true
+    }
+   ],
+   "auto": false,
+   "scheme": "2019",
+   "extract_status": "ok"
+  },
+  {
+   "id": "MAY24_CST306",
+   "label": "May 2024 CST306",
+   "type": "regular",
+   "course": "CST306",
+   "source": "pyq/KTUNOTES_LIVE_CST306_ALGORITHM_ANALYSIS_AND_DESIGN_MAY_2024_REGULAR.pdf",
+   "questions": [
+    {
+     "q": "A1",
+     "marks": 3,
+     "topics": [],
+     "text": "Explain the best case and worst case of a search operation in a binary search tree."
+    },
+    {
+     "q": "A2",
+     "marks": 3,
+     "topics": [],
+     "text": "Is n2 e o(nz)? (Little o). Justiff your answer."
+    },
+    {
+     "q": "A3",
+     "marks": 3,
+     "topics": [],
+     "text": "Explain about any two cases of rotations in an AVL-Tree with proper example."
+    },
+    {
+     "q": "A4",
+     "marks": 3,
+     "topics": [],
+     "text": "Obtain the topological sort order ofthe given graph G=(V,E)"
+    },
+    {
+     "q": "A5",
+     "marks": 3,
+     "topics": [],
+     "text": "Give the control abstraction of divide and conquer algorithm design strategy."
+    },
+    {
+     "q": "A6",
+     "marks": 3,
+     "topics": [],
+     "text": "Consider an instance of fractional knapsack problem rvith 3 objects and capaciq'' 20Kg. The profit and weight vectors corresponding to the 3 objects respectively are ( 10, 15, 20) and (8, 10, 20). Compute an optimal solution to this instance of fractional knapsack problem. What will be the profit earned corresponding to this solution?"
+    },
+    {
+     "q": "A7",
+     "marks": 3,
+     "topics": [],
+     "text": "J+ What are the main steps involved in solving a computational problem using the algorithm design strategy Dynamic Programming."
+    },
+    {
+     "q": "A8",
+     "marks": 3,
+     "topics": [],
+     "text": "List any three diffenences between Backtracking and Branch and Bound strategies."
+    },
+    {
+     "q": "A9",
+     "marks": 3,
+     "topics": [],
+     "text": "Let G = (V, E) be a graph with vertex set V and edge set E. Define the optiinization and decision versions of CLIQUE problem in G."
+    },
+    {
+     "q": "A10",
+     "marks": 3,
+     "topics": [],
+     "text": "Compare Las Vegas Algorithm and Monte Carlo algorithms."
+    },
+    {
+     "q": "B11a",
+     "marks": 7,
+     "topics": [],
+     "text": "Illushate the best case, wSrst case and average case of linear search algorithm with proper examples."
+    },
+    {
+     "q": "B11b",
+     "marks": 7,
+     "topics": [],
+     "text": "Solve the following recurrence using recursion tree method. T(n)= 2T(n/2) + |"
+    },
+    {
+     "q": "B12a",
+     "marks": 8,
+     "topics": [],
+     "text": "Solve the following recurrence using substitution method. r(n) = zt + cnz"
+    },
+    {
+     "q": "B12b",
+     "marks": 6,
+     "topics": [],
+     "text": "b; Solve the following recurrences using Master's theorem. Dr(n) =zr(i)+r iD r(n) = zr (*) + ttn"
+    },
+    {
+     "q": "B13a",
+     "marks": 7,
+     "topics": [],
+     "text": "Create an AVL tree by inserting the values from l to 8 in increasing order."
+    },
+    {
+     "q": "B13b",
+     "marks": 7,
+     "topics": [],
+     "text": "Give an algorithm for computing connected components in a graph using Disjoint Set data structur€ operations. Explain the working of this algorithm on thc graph given below. oRr 14 a) Give an appropriate algorithm for Oefr First Search in a given connected (e) graph. Derive the time complexity of the algorithm with proper justification. b) What are strongly connected components of a directed graph? Explain with an (s) example. 1200csT!to6052302"
+    },
+    {
+     "q": "B15a",
+     "marks": 6,
+     "topics": [],
+     "text": "Apply Dijkstar's algorithm on the given graph to find the shortest path to all destinations starting from verQx with label I"
+    },
+    {
+     "q": "B15b",
+     "marks": 8,
+     "topics": [],
+     "text": "Write Kruskal's algorithm to find the minimum cost spanning tree ofa given weighted connected graph. What is the time complexity of the algorithm? Justifr your answer."
+    },
+    {
+     "q": "B16a",
+     "marks": 9,
+     "topics": [],
+     "text": "Formally state the fractional knapsack problem. Give an algorithm for computing an optimal solution to this problem using greedy strategy. What is its tirne complexity? Justify your answer."
+    },
+    {
+     "q": "B16b",
+     "marks": 5,
+     "topics": [],
+     "text": "Give the control abstraction of greedy algorithm design strategy. Module W"
+    },
+    {
+     "q": "B17a",
+     "marks": 9,
+     "topics": [],
+     "text": "Given a chain of 4 matrices < Al, A2, A3, A4 > with dimensions <5 x 4>, <4 x 6>, <6 x 2>, and 4 x 7>. Fully parenthesisze the given matrices so that the numbcr of scalar multiplications required to compute their product is minimum. What is the value of optimum number of scalr multiplicationsto compute the product ofthe given chain of matrices?"
+    },
+    {
+     "q": "B17b",
+     "marks": 5,
+     "topics": [],
+     "text": ",b) Define the control abstraction for Backtracking oR<"
+    },
+    {
+     "q": "B18a",
+     "marks": 8,
+     "topics": [],
+     "text": "Consider the weighted directed graph given in the following Figure. 12(xrcST3060.52302 Construct the weight adjacency matrix of the given graph. Apply the Floyd- Warshall algorithm to construct the matrix Dzthat represents the shortest paths distance between all vertices i and j (l <= i <: 5 and I <= j <= 5) through intermediate vertices I and?."
+    },
+    {
+     "q": "B18b",
+     "marks": 6,
+     "topics": [],
+     "text": "Define n{ueens problan. Draw the state space diagram of 4nueens problem by applying backtrack method."
+    },
+    {
+     "q": "B19a",
+     "marks": 5,
+     "topics": [],
+     "text": "Let G : (V, E) be a graph with vertex set V and edge set E. Prove that the decision version of Clique problem in G belongs to the complexity class NP."
+    },
+    {
+     "q": "B19b",
+     "marks": 9,
+     "topics": [],
+     "text": "Give the randomized version ofQuick Sort and prove that the expected number of comparisons performed by this algorithm is O(nlog2n)"
+    },
+    {
+     "q": "B20a",
+     "marks": 8,
+     "topics": [],
+     "text": "Let G = (V, E) be a graph with vertex set V and edge set E. What is meant by a vertex cover of G? Also prove that the decision version of vertex cover problem is NP-Hard."
+    },
+    {
+     "q": "B20b",
+     "marks": 6,
+     "topics": [],
+     "text": "Define Bin Packing problem. Give the First Fit heuristc approximation for this problem. What is the approximation ratio ofthis heuristic? rl+!t*"
+    }
+   ],
+   "auto": true,
+   "scheme": "2019",
+   "extract_status": "review: Part B has 9 questions, expected 10 ([11, 12, 13, 15, 16, 17, 18, 19, 20])",
+   "duplicate_of": "Y24_CST306"
+  },
+  {
+   "id": "Y25_CST306",
+   "label": "2025 CST306",
+   "type": "regular",
+   "course": "CST306",
+   "source": "pyq/KTUNOTES_LIVE_CST306_ALGORITHM_ANALYSIS_AND_DESIGN_2025_REGULAR.pdf",
+   "questions": [
+    {
+     "q": "A1",
+     "marks": 3,
+     "topics": [
+      "SOLVING_RECURRENCES_MASTER_THEOREM_RECUR"
+     ],
+     "text": "Give the recurrence equation for the binary search algorithm. Solve the equation using the Master's theorem.",
+     "hand_tag": true
+    },
+    {
+     "q": "A2",
+     "marks": 3,
+     "topics": [
+      "ASYMPTOTIC_NOTATIONS_BIG_O_BIG_OMEGA_BIG"
+     ],
+     "text": "Is 2^(n+1) in O(2^n)? Justify your answer.",
+     "hand_tag": true
+    },
+    {
+     "q": "A3",
+     "marks": 3,
+     "topics": [
+      "CONNECTED_COMPONENTS_STRONGLY_CONNECTED_"
+     ],
+     "text": "Define strongly connected component of a directed graph. Give one example.",
+     "tag_score": 0.639,
+     "auto_tag": true
+    },
+    {
+     "q": "A4",
+     "marks": 3,
+     "topics": [
+      "M2_UNION_AND_FIND_ALGORITHMS",
+      "M2_DISJOINT_SET_OPERATIONS"
+     ],
+     "text": "Draw the linked list representation of UNION(2,6) of disjoint sets S1 = {1,2,3,4} and S2 = {8,12,6} where the function UNION(x,y) performs the union of sets containing elements x and y.",
+     "tag_score": 0.678,
+     "auto_tag": true
+    },
+    {
+     "q": "A5",
+     "marks": 3,
+     "topics": [
+      "M2_STRASSEN_MATRIX_MULTIPLICATION"
+     ],
+     "text": "Compare the time complexities of Strassen's matrix multiplication with ordinary matrix multiplication. Which algorithm run faster?",
+     "tag_score": 0.409,
+     "auto_tag": true
+    },
+    {
+     "q": "A6",
+     "marks": 3,
+     "topics": [
+      "GREEDY_STRATEGY_APPLICATIONS_FRACTIONAL_"
+     ],
+     "text": "Give the control abstraction of greedy algorithm design strategy.",
+     "tag_score": 0.429,
+     "auto_tag": true
+    },
+    {
+     "q": "A7",
+     "marks": 3,
+     "topics": [
+      "DYNAMIC_PROGRAMMING_MATRIX_CHAIN_MULTIPL_DYNAMIC"
+     ],
+     "text": "Explain the desirable characteristics of problems that can be solved using dynamic programming.",
+     "tag_score": 0.371,
+     "auto_tag": true
+    },
+    {
+     "q": "A8",
+     "marks": 3,
+     "topics": [
+      "DYNAMIC_PROGRAMMING_MATRIX_CHAIN_MULTIPL"
+     ],
+     "text": "Give the recursive definition for the minimum cost of parenthesizing a matrix chain product A_i A_(i+1) .. A_j.",
+     "hand_tag": true
+    },
+    {
+     "q": "A9",
+     "marks": 3,
+     "topics": [
+      "COMPLEXITY_THEORY_P_NP_NP_COMPLETE_REDUC"
+     ],
+     "text": "Define the complexity classes P, NP and NP-Hard.",
+     "tag_score": 0.499,
+     "auto_tag": true
+    },
+    {
+     "q": "A10",
+     "marks": 3,
+     "topics": [
+      "M4_DEFINITIONS_OF_MONTE_CARLO_AND_LAS_VE"
+     ],
+     "text": "Compare Las Vegas and Monte Carlo algorithms for randomized algorithms.",
+     "tag_score": 0.276,
+     "auto_tag": true
+    },
+    {
+     "q": "B11a",
+     "marks": 6,
+     "topics": [
+      "ASYMPTOTIC_NOTATIONS_BIG_O_BIG_OMEGA_BIG"
+     ],
+     "text": "Give the mathematical definition of any three asymptotic notations.",
+     "tag_score": 0.328,
+     "auto_tag": true
+    },
+    {
+     "q": "B11b",
+     "marks": 8,
+     "topics": [
+      "SOLVING_RECURRENCES_MASTER_THEOREM_RECUR"
+     ],
+     "text": "Find the time complexity of given recurrence using recursion tree method. T(n) = 3T(n/4) + cn^2 when n > 1 and T(n) = 0 otherwise.",
+     "hand_tag": true
+    },
+    {
+     "q": "B12a",
+     "marks": 8,
+     "topics": [
+      "SOLVING_RECURRENCES_MASTER_THEOREM_RECUR"
+     ],
+     "text": "Solve the recurrence equation using Master's theorem. (i) T(n) = 3T(n/2) + n^2; (ii) T(n) = T(2n/3) + 1",
+     "hand_tag": true
+    },
+    {
+     "q": "B12b",
+     "marks": 6,
+     "topics": [
+      "SOLVING_RECURRENCES_MASTER_THEOREM_RECUR"
+     ],
+     "text": "Solve the recurrence equation by substitution method. T(n) = 2T(floor(n/2)) + n",
+     "hand_tag": true
+    },
+    {
+     "q": "B13a",
+     "marks": 7,
+     "topics": [
+      "GRAPH_TRAVERSALS_DFS_BFS_EDGE_CLASSIFICA_TRAVERS"
+     ],
+     "text": "Give Breadth First Search (BFS) algorithm for graph traversal. Perform its time complexity analysis.",
+     "tag_score": 0.701,
+     "auto_tag": true
+    },
+    {
+     "q": "B13b",
+     "marks": 7,
+     "topics": [
+      "GRAPH_TRAVERSALS_DFS_BFS_EDGE_CLASSIFICA"
+     ],
+     "text": "Perform Depth First Search (DFS) traversal on the above graph starting from node A. Where multiple node choices may be available for next travel, choose the next node in alphabetical order. Classify the edges of the graph into different category. [Directed graph on nodes A-I; edges approximately: A->B, A->D, A->E, D->C, C->B, G->C, G->B or G->F, B->F, F->I, I->H, D->H, E->H. Some edge directions/endpoints are not fully legible; the print puts the figure below the question.]",
+     "tag_score": 0.302,
+     "auto_tag": true
+    },
+    {
+     "q": "B14a",
+     "marks": 9,
+     "topics": [
+      "AVL_PROPERTY"
+     ],
+     "text": "Construct AVL tree with following nodes. 50, 20, 60, 10, 8, 15, 32, 46, 11, 48. Explain 4 cases of AVL Tree rotations?",
+     "tag_score": 0.429,
+     "auto_tag": true
+    },
+    {
+     "q": "B14b",
+     "marks": 5,
+     "topics": [
+      "TOPOLOGICAL_SORTING_DFS_FINISH_TIMES_KAH"
+     ],
+     "text": "Give any topological ordering of the given graph? [Directed graph on nodes A-F. Edges: A->B, B->C, B->E, C->D, D->E, D->F.]",
+     "tag_score": 0.359,
+     "auto_tag": true
+    },
+    {
+     "q": "B15a",
+     "marks": 7,
+     "topics": [
+      "MINIMUM_SPANNING_TREES_KRUSKAL_S_PRIM_S_"
+     ],
+     "text": "Let G=(V,E) be a graph with vertex set V and edge set E. Each edge in E is associated with a nonnegative weight. Give the Kruskal's greedy algorithm for computing a minimum spanning tree of G. What is its time complexity? Justify your answer.",
+     "tag_score": 0.344,
+     "auto_tag": true
+    },
+    {
+     "q": "B15b",
+     "marks": 7,
+     "topics": [
+      "GREEDY_STRATEGY_APPLICATIONS_FRACTIONAL_"
+     ],
+     "text": "Find an optimal solution to the fractional knapsack problem for an instance with number of items 7, Capacity of the sack W=15, profit associated with the items (p1..p7) = (10, 5, 15, 7, 6, 18, 3) and weight associated with each item (w1..w7) = (2, 3, 5, 7, 1, 4, 1).",
+     "tag_score": 0.257,
+     "auto_tag": true
+    },
+    {
+     "q": "B16a",
+     "marks": 7,
+     "topics": [
+      "SHORTEST_PATH_ALGORITHMS_DIJKSTRA_BELLMA"
+     ],
+     "text": "Let G=(V,E) be a directed graph with vertex set V and edge set E. Each edge is associated with non-negative weight. Give Dijkstra's algorithm to find a shortest path from a given vertex in V to all other vertices. What is its time complexity? Justify your answer.",
+     "tag_score": 0.403,
+     "auto_tag": true
+    },
+    {
+     "q": "B16b",
+     "marks": 7,
+     "topics": [
+      "DIVIDE_AND_CONQUER_QUICK_SORT_MERGE_SORT"
+     ],
+     "text": "Give the Divide and Conquer algorithm for 2-way merge sort and calculate its time complexity.",
+     "tag_score": 0.392,
+     "auto_tag": true
+    },
+    {
+     "q": "B17a",
+     "marks": 9,
+     "topics": [
+      "DYNAMIC_PROGRAMMING_MATRIX_CHAIN_MULTIPL_REQUIRE"
+     ],
+     "text": "Given a chain of 4 matrices <A1, A2, A3, A4> with dimensions <5x6>, <6x4>, <4x8>, and <8x10>. Fully parenthesisize the given matrices so that the number of scalar multiplications required to compute their product is minimum. What is the value of optimum number of scalar multiplications?",
+     "tag_score": 0.331,
+     "auto_tag": true
+    },
+    {
+     "q": "B17b",
+     "marks": 5,
+     "topics": [
+      "FLOYD_WARSHALL_ALL_PAIRS_SHORTEST_PATH"
+     ],
+     "text": "Let G=(V,E) be a directed graph with vertex set V and edge set E. Each directed edge in E is associated with real valued weights. Let W be the weight adjacency matrix of the given graph G. Give the Floyd-Warshall algorithm for computing all pair shortest paths in G and analyse its time complexity.",
+     "hand_tag": true
+    },
+    {
+     "q": "B18a",
+     "marks": 8,
+     "topics": [
+      "BRANCH_AND_BOUND_TRAVELING_SALESPERSON_P"
+     ],
+     "text": "Find the minimum TSP tour for the given graph. [Complete undirected graph K4 on nodes 1-4. Edge weights: 1-2 = 10, 1-3 = 15, 1-4 = 20, 2-3 = 35, 2-4 = 25, 3-4 = 30. Figure is on the next page.]",
+     "hand_tag": true
+    },
+    {
+     "q": "B18b",
+     "marks": 6,
+     "topics": [
+      "BACKTRACKING_N_QUEENS_SUM_OF_SUBSETS_HAM"
+     ],
+     "text": "Discuss the control abstraction used in backtracking design technique. Draw the state space tree for 4-queens problem.",
+     "tag_score": 0.432,
+     "auto_tag": true
+    },
+    {
+     "q": "B19a",
+     "marks": 9,
+     "topics": [
+      "M4_NP_COMPLETENESS_CLIQUE_VERTEX_COVER"
+     ],
+     "text": "Let G=(V,E) be graph with vertex set V and edge set E. Prove that the CLIQUE problem, ie., whether there exist a clique of size k in G, is NP-complete.",
+     "tag_score": 0.485,
+     "auto_tag": true
+    },
+    {
+     "q": "B19b",
+     "marks": 5,
+     "topics": [
+      "APPROXIMATION_ALGORITHMS_VERTEX_COVER_TR"
+     ],
+     "text": "What is meant by approximation ratio of an approximation algorithm? Define the notions of polynomial time approximation scheme and fully polynomial time approximation scheme.",
+     "tag_score": 0.425,
+     "auto_tag": true
+    },
+    {
+     "q": "B20a",
+     "marks": 9,
+     "topics": [
+      "M4_RANDOMIZED_QUICK_SORT"
+     ],
+     "text": "Give the randomized version of quicksort algorithm and perform its expected running time analysis.",
+     "hand_tag": true
+    },
+    {
+     "q": "B20b",
+     "marks": 5,
+     "topics": [
+      "APPROXIMATION_ALGORITHMS_VERTEX_COVER_TR"
+     ],
+     "text": "Define the Bin Packing problem and explain about the First Fit strategy for solving it.",
+     "hand_tag": true
+    }
+   ],
+   "auto": false,
+   "scheme": "2019",
+   "extract_status": "ok"
+  },
+  {
+   "id": "APR25_CST306",
+   "label": "Apr 2025 CST306",
+   "type": "regular",
+   "course": "CST306",
+   "source": "pyq/KTUNOTES_LIVE_CST306_ALGORITHM_ANALYSIS_AND_DESIGN_APR_2025_REGULAR.pdf",
+   "questions": [
+    {
+     "q": "A1",
+     "marks": 3,
+     "topics": [],
+     "text": "Give the recurrence equation for the binary search algorithm. Solve the equation using the Master's theorem. |s 2(n+1) € a(27`) ? Justify your answer. Define strongly connected component of a directed graph. Give one example. Draw the linked list representation of UNION(2,6) of disjoint sets Si = {1,2,3,4}and S2 = {8,12,6}where the funtion UNION(x,y) performs the union of sets containing elements x and y. Compare the time complexities of Strassen's matrix multiplication with ordinary matrix multiplication. Which algorithm run faster? Give the control abstraction of greedy algorithm design strategy. Explain the desirable characteristics of problems that can be solved using dynamic programming"
+    },
+    {
+     "q": "A2",
+     "marks": 3,
+     "topics": [],
+     "text": "Give the recursive definition for the minimum cost of parenthesizing a matrix chain product 4.A(i+1). . 4/.. Define the complexity classes P, NP and NP-Hard. Compare Las Vegas and Monte Carlo algorithms for randomized algorithms."
+    },
+    {
+     "q": "B12a",
+     "marks": 8,
+     "topics": [],
+     "text": "Solvethe recurrence equationusing Master'stheorem. (i) I(n)=3T(:)+n2 (ii, I(„,=T(¥)+1"
+    },
+    {
+     "q": "B12b",
+     "marks": 6,
+     "topics": [],
+     "text": "Solve the recurrence equation by substi"
+    },
+    {
+     "q": "B13a",
+     "marks": 7,
+     "topics": [],
+     "text": "Give Breadth First Search (BFS) algorithm for graph traversal. Perform its time complexity analysis."
+    },
+    {
+     "q": "B13b",
+     "marks": 7,
+     "topics": [],
+     "text": "Perforin Depth First search (DFS) traversal on the above graph starting from node A. Where multiple node choices may be available for next travel, choose the next node in alphabetical order. Classify the edges of the graph into different category."
+    },
+    {
+     "q": "B14a",
+     "marks": 9,
+     "topics": [],
+     "text": "ConstructAVLtreewithfollowingnodes. 50,20,60,10, 8,15,32,46,1l,48 Explain 4 cases of AVL Tree rotations? -:--_i, -::`±::::- :i-ij !±i iif::- Give any topological ordering of the given graph?"
+    },
+    {
+     "q": "B15a",
+     "marks": 7,
+     "topics": [],
+     "text": "Let G=(V,E) beagraphwithvertexset vandedge setE. Each edge in E is associated with a normegative weight. Give the K al's gredy algorithm for computing a minimum spanning tree of G. What is its plexity? Justify your answer."
+    },
+    {
+     "q": "B15b",
+     "marks": 7,
+     "topics": [],
+     "text": "Find an optimal solution to the fraction problem for an instance with number of items 7, Capacity of the sack W=15, profit associated with the items (pl, p2, p3, p4, p5, p6, p7)= (10, 5,15, 7, 6,18, 3) and weight associated with each item (wl, w2, w3, w4, w5, w6,w7)= (2, 3, 5, 7,1, 4,1)."
+    },
+    {
+     "q": "B16a",
+     "marks": 7,
+     "topics": [],
+     "text": "Let G= (V, E) be a directed graph with vertex set v and edge set E. Each edge is associated with non-negative weight. Give Dijkstra's algorithm to find a shortest path from a given vertex in V to all other vertices. What is its time complexity? Justify your answer."
+    },
+    {
+     "q": "B16b",
+     "marks": 7,
+     "topics": [],
+     "text": "Give the Divide and conquer algorithm for 2-way merge sort and calculate its time complexity."
+    },
+    {
+     "q": "B17a",
+     "marks": 9,
+     "topics": [],
+     "text": "Givenachainof4matrices<Al, A2, A3, A4>withdimensions <5x6>,<6x4>, <4 x 8>, and <8 x 10>. Fully parenthesisze the given matrices so that the number of scalar multiplications required to compute their product is minimum. What is the value of optimum number of scalr multiplications?"
+    },
+    {
+     "q": "B17b",
+     "marks": 5,
+     "topics": [],
+     "text": "Let G= (V, E) be a directed graph with vertex set v and edge set E. Each directed edge in E is associated with real valued weights® Let W be the wieight adjacency matrix of the given graph G. Give the Floyd-Warshall algorithm for computing all pair shortest paths in G and analyse its time complexity."
+    },
+    {
+     "q": "B18a",
+     "marks": 8,
+     "topics": [],
+     "text": "FindtheminimumTSptourforthegivengraph"
+    },
+    {
+     "q": "B18b",
+     "marks": 6,
+     "topics": [],
+     "text": "Discuss the control abstraction used in backtracking design technique. Draw the state space tree for 4-queens problem"
+    },
+    {
+     "q": "B19a",
+     "marks": 9,
+     "topics": [],
+     "text": "LetG=(V,E)begraphwithvertexsetvandedge . Prove that the CLIQUE problem, ie., whether there exist a clique of size k in G, is NP-complete."
+    },
+    {
+     "q": "B19b",
+     "marks": 5,
+     "topics": [],
+     "text": "What is meant by approximation ratio of an approximation algorithm? Define the notions of polynomial time approximation scheme and fully polynomial time approximation scheme."
+    },
+    {
+     "q": "B20a",
+     "marks": 9,
+     "topics": [],
+     "text": "Give the randomized version ofquicksolt algorithm and perform its expected running time analysis."
+    },
+    {
+     "q": "B20b",
+     "marks": 5,
+     "topics": [],
+     "text": "Define the Bin Packing problem and explain about the First Fit strategy for solving it."
+    }
+   ],
+   "auto": true,
+   "scheme": "?",
+   "extract_status": "review: Part A has 2 items with marks [3, 3]",
+   "duplicate_of": "Y25_CST306"
+  },
+  {
+   "id": "DEC25_CST306",
+   "label": "Dec 2025 CST306",
+   "type": "supplementary",
+   "course": "CST306",
+   "source": "pyq/KTUNOTES_LIVE_CST306_ALGORITHM_ANALYSIS_AND_DESIGN_DEC_2025_REGULAR.pdf",
+   "questions": [
+    {
+     "q": "A1",
+     "marks": 3,
+     "topics": [
+      "ASYMPTOTIC_NOTATIONS_BIG_O_BIG_OMEGA_BIG"
+     ],
+     "text": "Let f(n) = 3n^2 + 4n + 3. Prove that this is of the order of Omega(n^2).",
+     "hand_tag": true
+    },
+    {
+     "q": "A2",
+     "marks": 3,
+     "topics": [
+      "SOLVING_RECURRENCES_MASTER_THEOREM_RECUR"
+     ],
+     "text": "Explain master's theorem. Solve the following recurrence relation using master's theorem. T(n) = 3T(n/2) + n^2",
+     "hand_tag": true
+    },
+    {
+     "q": "A3",
+     "marks": 3,
+     "topics": [
+      "M2_UNION_AND_FIND_ALGORITHMS"
+     ],
+     "text": "Explain union and find operations in disjoint set data structures.",
+     "tag_score": 0.483,
+     "auto_tag": true
+    },
+    {
+     "q": "A4",
+     "marks": 3,
+     "topics": [
+      "CONNECTED_COMPONENTS_STRONGLY_CONNECTED_"
+     ],
+     "text": "What is strongly connected components in a graph. Find the SCC of given graph. [directed graph, 5 vertices 0-4: edges between 0-1, 0-2, 1-2, 0-3, 3-4; arrow directions not legible in scan]",
+     "tag_score": 0.42,
+     "auto_tag": true
+    },
+    {
+     "q": "A5",
+     "marks": 3,
+     "topics": [
+      "DIVIDE_AND_CONQUER_QUICK_SORT_MERGE_SORT"
+     ],
+     "text": "Give the control abstraction of Divide and Conquer strategy.",
+     "tag_score": 0.428,
+     "auto_tag": true
+    },
+    {
+     "q": "A6",
+     "marks": 3,
+     "topics": [
+      "MINIMUM_SPANNING_TREES_KRUSKAL_S_PRIM_S_"
+     ],
+     "text": "Explain Kruskal's algorithm for finding MST. State the complexity of algorithm.",
+     "hand_tag": true
+    },
+    {
+     "q": "A7",
+     "marks": 3,
+     "topics": [
+      "BACKTRACKING_N_QUEENS_SUM_OF_SUBSETS_HAM",
+      "M4_BRANCH_AND_BOUND_CONTROL_ABSTRACTION"
+     ],
+     "text": "Compare backtracking with branch and bound technique.",
+     "hand_tag": true
+    },
+    {
+     "q": "A8",
+     "marks": 3,
+     "topics": [
+      "DYNAMIC_PROGRAMMING_MATRIX_CHAIN_MULTIPL_DYNAMIC",
+      "DYNAMIC_PROGRAMMING_MATRIX_CHAIN_MULTIPL_SEQUENC"
+     ],
+     "text": "Explain matrix chain multiplication problem.",
+     "tag_score": 0.533,
+     "auto_tag": true
+    },
+    {
+     "q": "A9",
+     "marks": 3,
+     "topics": [
+      "M4_NP_COMPLETENESS_CLIQUE_VERTEX_COVER"
+     ],
+     "text": "Explain Vertex Cover problem using an example.",
+     "tag_score": 0.444,
+     "auto_tag": true
+    },
+    {
+     "q": "A10",
+     "marks": 3,
+     "topics": [
+      "OFF_SYLLABUS"
+     ],
+     "text": "Define Graph colouring problem.",
+     "hand_tag": true
+    },
+    {
+     "q": "B11a",
+     "marks": 8,
+     "topics": [
+      "SOLVING_RECURRENCES_MASTER_THEOREM_RECUR"
+     ],
+     "text": "Solve the recurrence relations using recursion tree method. (a) T(n) = 2T(n/2) + c (b) T(n) = 8T(n/2) + n^2, T(1) = 1",
+     "hand_tag": true
+    },
+    {
+     "q": "B11b",
+     "marks": 6,
+     "topics": [
+      "ASYMPTOTIC_NOTATIONS_BIG_O_BIG_OMEGA_BIG"
+     ],
+     "text": "Explain different asymptotic notations used in algorithm complexity calculation in detail.",
+     "tag_score": 0.235,
+     "auto_tag": true
+    },
+    {
+     "q": "B12a",
+     "marks": 8,
+     "topics": [
+      "ANALYSIS_OF_NON_RECURSIVE_RECURSIVE_ALGO"
+     ],
+     "text": "(i) Analyze the best case, average case and worst case time complexity of binary search algorithm. (5) (ii) Arrange the following functions in increasing order of asymptotic complexity: 10, sqrt(n), n, log2(n), 100/n (3)",
+     "tag_score": 0.306,
+     "auto_tag": true
+    },
+    {
+     "q": "B12b",
+     "marks": 6,
+     "topics": [
+      "ANALYSIS_OF_NON_RECURSIVE_RECURSIVE_ALGO"
+     ],
+     "text": "Find the time complexity of the following codes. (i) int fun(int n){ int i,j; for(i=1;i<=n;i++){ for(j=1;j<n;j+=i){ printf(\"%d%d\", i, j); } } } (ii) sum=0; for(i=1;i<=n;i*=2) for(j=1;j<=n;j++) sum++;",
+     "tag_score": 0.28,
+     "auto_tag": true
+    },
+    {
+     "q": "B13a",
+     "marks": 9,
+     "topics": [
+      "AVL_PROPERTY"
+     ],
+     "text": "What are AVL Trees? Explain different types of rotations performed in AVL Trees. Construct AVL tree for the given sequence of numbers 35, 50, 40, 25, 30, 60, 78, 20, 28",
+     "tag_score": 0.307,
+     "auto_tag": true
+    },
+    {
+     "q": "B13b",
+     "marks": 5,
+     "topics": [
+      "GRAPH_TRAVERSALS_DFS_BFS_EDGE_CLASSIFICA_TRAVERS"
+     ],
+     "text": "Explain the algorithm for DFS Traversal. Find its time complexity.",
+     "tag_score": 0.54,
+     "auto_tag": true
+    },
+    {
+     "q": "B14a",
+     "marks": 7,
+     "topics": [
+      "GRAPH_TRAVERSALS_DFS_BFS_EDGE_CLASSIFICA_TRAVERS",
+      "GRAPH_TRAVERSALS_DFS_BFS_EDGE_CLASSIFICA_PROBLEM"
+     ],
+     "text": "Give BFS algorithm for graph traversal and perform its complexity analysis.",
+     "tag_score": 0.607,
+     "auto_tag": true
+    },
+    {
+     "q": "B14b",
+     "marks": 7,
+     "topics": [
+      "TOPOLOGICAL_SORTING_DFS_FINISH_TIMES_KAH"
+     ],
+     "text": "Write an algorithm to find the topological ordering of graph. Find the topological ordering of the given graph. [directed graph: 1->2, 1->3, 2->4, 2->5, 3->4, 4->5]",
+     "tag_score": 0.62,
+     "auto_tag": true
+    },
+    {
+     "q": "B15a",
+     "marks": 6,
+     "topics": [
+      "DIVIDE_AND_CONQUER_QUICK_SORT_MERGE_SORT"
+     ],
+     "text": "Explain 2 way merge sort algorithm using divide and conquer strategy with an example.",
+     "tag_score": 0.435,
+     "auto_tag": true
+    },
+    {
+     "q": "B15b",
+     "marks": 8,
+     "topics": [
+      "GREEDY_STRATEGY_APPLICATIONS_FRACTIONAL_"
+     ],
+     "text": "Formally state the fractional knapsack problem. Give an algorithm for computing an optimal solution to this problem using greedy strategy. What is its time complexity? Justify your answer.",
+     "tag_score": 0.484,
+     "auto_tag": true
+    },
+    {
+     "q": "B16a",
+     "marks": 7,
+     "topics": [
+      "MINIMUM_SPANNING_TREES_KRUSKAL_S_PRIM_S_"
+     ],
+     "text": "Write Kruskal's algorithm. Apply Kruskal's algorithm for finding minimum cost spanning tree. [undirected graph: 5-4 9, 5-1 4, 4-1 1, 4-3 5, 4-2 3, 1-2 2, 3-2 3, 3-6 8, 2-6 7]",
+     "tag_score": 0.424,
+     "auto_tag": true
+    },
+    {
+     "q": "B16b",
+     "marks": 7,
+     "topics": [
+      "SHORTEST_PATH_ALGORITHMS_DIJKSTRA_BELLMA"
+     ],
+     "text": "Using Dijkstra's Algorithm, find the shortest distance from source vertex 'S' to remaining vertices in the following graph. Also write the order of visit. [directed graph: S->a 1, S->b 5, a->b 2, a->c 2, a->d 1, b->d 2, c->d 3, c->e 1, d->e 2]",
+     "tag_score": 0.217,
+     "auto_tag": true
+    },
+    {
+     "q": "B17a",
+     "marks": 7,
+     "topics": [
+      "FLOYD_WARSHALL_ALL_PAIRS_SHORTEST_PATH"
+     ],
+     "text": "Using Floyd Warshall Algorithm, find the shortest path distance between every pair of vertices. [directed graph 4 vertices: 1->2 8, 1->4 1, 4->2 2, 2->3 1, 4->3 9, 3->1 4; direction of edge 4-3 and of the 4-weight edge inferred from scan]",
+     "hand_tag": true
+    },
+    {
+     "q": "B17b",
+     "marks": 7,
+     "topics": [
+      "DYNAMIC_PROGRAMMING_MATRIX_CHAIN_MULTIPL"
+     ],
+     "text": "We are given the sequence {5,6,4,2,3}. The matrices have size 5x6, 6x4, 4x2, 2x3. Compute M[1,4] using matrix chain multiplication algorithm. Also write the optimal parenthesis.",
+     "hand_tag": true
+    },
+    {
+     "q": "B18a",
+     "marks": 8,
+     "topics": [
+      "BRANCH_AND_BOUND_TRAVELING_SALESPERSON_P",
+      "M4_BRANCH_AND_BOUND_CONTROL_ABSTRACTION"
+     ],
+     "text": "Define Travelling Salesman Problem. Solve the following instance of TSP using branch and bound technique. [undirected graph 4 vertices: 1-2 10, 1-3 15, 1-4 20, 2-4 25, 3-4 30, 2-3 35]",
+     "tag_score": 0.263,
+     "auto_tag": true
+    },
+    {
+     "q": "B18b",
+     "marks": 6,
+     "topics": [
+      "M3_N_QUEENS"
+     ],
+     "text": "Explain 4 queen problem. Draw the state space tree for 4 queen problem.",
+     "tag_score": 0.432,
+     "auto_tag": true
+    },
+    {
+     "q": "B19a",
+     "marks": 7,
+     "topics": [
+      "APPROXIMATION_ALGORITHMS_VERTEX_COVER_TR"
+     ],
+     "text": "State bin packing problem? Explain the first fit decreasing strategy.",
+     "hand_tag": true
+    },
+    {
+     "q": "B19b",
+     "marks": 7,
+     "topics": [
+      "M4_DEFINITIONS_OF_MONTE_CARLO_AND_LAS_VE"
+     ],
+     "text": "Explain the need for randomized algorithms. Differentiate Las Vegas and Monte Carlo algorithms.",
+     "tag_score": 0.269,
+     "auto_tag": true
+    },
+    {
+     "q": "B20a",
+     "marks": 7,
+     "topics": [
+      "M4_NP_COMPLETENESS_CLIQUE_VERTEX_COVER"
+     ],
+     "text": "Prove that clique problem is NP Complete.",
+     "tag_score": 0.427,
+     "auto_tag": true
+    },
+    {
+     "q": "B20b",
+     "marks": 7,
+     "topics": [
+      "M4_RANDOMIZED_QUICK_SORT"
+     ],
+     "text": "Explain randomized quick sort with the help of suitable examples.",
+     "tag_score": 0.234,
+     "auto_tag": true
+    }
+   ],
+   "auto": false,
+   "extract_status": "ok",
+   "scheme": "2019"
+  },
+  {
+   "id": "APR26_CST306",
+   "label": "Apr 2026 CST306",
+   "type": "regular",
+   "course": "CST306",
+   "source": "pyq/KTUNOTES_LIVE_CST306_ALGORITHM_ANALYSIS_AND_DESIGN_APR_2026_REGULAR.pdf",
+   "questions": [
+    {
+     "q": "A1",
+     "marks": 3,
+     "topics": [
+      "M1_CHARACTERISTICS"
+     ],
+     "text": "What are the characteristics of a good algorithm?",
+     "tag_score": 0.146,
+     "auto_tag": true
+    },
+    {
+     "q": "A2",
+     "marks": 3,
+     "topics": [
+      "SOLVING_RECURRENCES_MASTER_THEOREM_RECUR"
+     ],
+     "text": "Solve T(n) = sqrt(2) T(n/2) + log n using master method.",
+     "tag_score": 0.212,
+     "auto_tag": true
+    },
+    {
+     "q": "A3",
+     "marks": 3,
+     "topics": [
+      "GRAPH_TRAVERSALS_DFS_BFS_EDGE_CLASSIFICA_TRAVERS"
+     ],
+     "text": "Give the algorithm for BFS traversal and its complexity.",
+     "tag_score": 0.603,
+     "auto_tag": true
+    },
+    {
+     "q": "A4",
+     "marks": 3,
+     "topics": [
+      "AVL_PROPERTY"
+     ],
+     "text": "With an example explain and define Balancing Factor in an AVL tree.",
+     "tag_score": 0.162,
+     "auto_tag": true
+    },
+    {
+     "q": "A5",
+     "marks": 3,
+     "topics": [
+      "MINIMUM_SPANNING_TREES_KRUSKAL_S_PRIM_S_"
+     ],
+     "text": "Write the total number of spanning trees possible for a complete graph with 6 vertices.",
+     "hand_tag": true
+    },
+    {
+     "q": "A6",
+     "marks": 3,
+     "topics": [
+      "GREEDY_STRATEGY_APPLICATIONS_FRACTIONAL_"
+     ],
+     "text": "Give the algorithm for Greedy Knapsack problem.",
+     "tag_score": 0.482,
+     "auto_tag": true
+    },
+    {
+     "q": "A7",
+     "marks": 3,
+     "topics": [
+      "DYNAMIC_PROGRAMMING_MATRIX_CHAIN_MULTIPL_DYNAMIC"
+     ],
+     "text": "What are the main characteristics involved in solving a computational problem using the algorithm design strategy Dynamic Programming?",
+     "tag_score": 0.31,
+     "auto_tag": true
+    },
+    {
+     "q": "A8",
+     "marks": 3,
+     "topics": [
+      "BACKTRACKING_N_QUEENS_SUM_OF_SUBSETS_HAM"
+     ],
+     "text": "Discuss the types of constraints in Backtracking.",
+     "tag_score": 0.35,
+     "auto_tag": true
+    },
+    {
+     "q": "A9",
+     "marks": 3,
+     "topics": [
+      "M4_NP_COMPLETENESS_CLIQUE_VERTEX_COVER"
+     ],
+     "text": "Write the verifier algorithm for the CLIQUE problem.",
+     "tag_score": 0.399,
+     "auto_tag": true
+    },
+    {
+     "q": "A10",
+     "marks": 3,
+     "topics": [
+      "COMPLEXITY_THEORY_P_NP_NP_COMPLETE_REDUC"
+     ],
+     "text": "Why is polynomial-time reduction important in proving NP-completeness?",
+     "tag_score": 0.172,
+     "auto_tag": true
+    },
+    {
+     "q": "B11a",
+     "marks": 7,
+     "topics": [
+      "ANALYSIS_OF_NON_RECURSIVE_RECURSIVE_ALGO"
+     ],
+     "text": "Illustrate best case, average case and worst case complexity of Insertion sort algorithm.",
+     "tag_score": 0.339,
+     "auto_tag": true
+    },
+    {
+     "q": "B11b",
+     "marks": 7,
+     "topics": [
+      "M1_ITERATION_METHOD"
+     ],
+     "text": "Solve the following recurrence relation using Iteration method. i. T(n) = 1 + T(n-1) ii. T(n) = 3T(n/3) + n, T(1) = 1",
+     "tag_score": 0.34,
+     "auto_tag": true
+    },
+    {
+     "q": "B12a",
+     "marks": 7,
+     "topics": [
+      "SOLVING_RECURRENCES_MASTER_THEOREM_RECUR"
+     ],
+     "text": "Recurrence equations can be solved by using Substitution method. Illustrate the steps used in Substitution method using following equations T(n) = 2T(n/2) + n, T(1) = 1",
+     "hand_tag": true
+    },
+    {
+     "q": "B12b",
+     "marks": 7,
+     "topics": [
+      "SOLVING_RECURRENCES_MASTER_THEOREM_RECUR"
+     ],
+     "text": "Solve the following recurrence using recursion tree method. T(n) = T(n/3) + T(2n/3) + cn",
+     "hand_tag": true
+    },
+    {
+     "q": "B13a",
+     "marks": 8,
+     "topics": [
+      "AVL_PROPERTY"
+     ],
+     "text": "Construct AVL tree with following nodes. 50,20,60,10,8,15,32,46,11,48. Explain 4 cases of AVL Tree rotations?",
+     "tag_score": 0.429,
+     "auto_tag": true
+    },
+    {
+     "q": "B13b",
+     "marks": 6,
+     "topics": [
+      "TOPOLOGICAL_SORTING_DFS_FINISH_TIMES_KAH"
+     ],
+     "text": "Find any 3 different topological orderings possible for the given graph. [directed graph: 1->2, 1->3, 2->5, 2->4, 3->4, 3->6, 4->5, 4->6]",
+     "tag_score": 0.421,
+     "auto_tag": true
+    },
+    {
+     "q": "B14a",
+     "marks": 7,
+     "topics": [
+      "M2_DISJOINT_SET_OPERATIONS"
+     ],
+     "text": "Explain the different operations possible on disjoint sets using linked list representation of disjoint sets.",
+     "tag_score": 0.629,
+     "auto_tag": true
+    },
+    {
+     "q": "B14b",
+     "marks": 7,
+     "topics": [
+      "GRAPH_TRAVERSALS_DFS_BFS_EDGE_CLASSIFICA"
+     ],
+     "text": "Perform Depth First search (DFS) traversal on the above graph starting from node A. Where multiple node choices may be available for next travel, choose the next node in alphabetical order. Classify the edges of the graph into different category. [directed graph on A-I, printed below the question; edges as read, some directions uncertain: A->B, A->D, A->E, D->C, C->B, B->F, F->G, G->C, G->I, D->H, E->H, G->H; note the text says 'above graph' but the figure is directly below]",
+     "tag_score": 0.292,
+     "auto_tag": true
+    },
+    {
+     "q": "B15a",
+     "marks": 7,
+     "topics": [
+      "DIVIDE_AND_CONQUER_QUICK_SORT_MERGE_SORT",
+      "ANALYSIS_OF_NON_RECURSIVE_RECURSIVE_ALGO"
+     ],
+     "text": "Explain 2-way merge sort algorithm with an example and derive its time complexity.",
+     "tag_score": 0.228,
+     "auto_tag": true
+    },
+    {
+     "q": "B15b",
+     "marks": 7,
+     "topics": [
+      "GREEDY_STRATEGY_APPLICATIONS_FRACTIONAL_"
+     ],
+     "text": "Find the optimal solution for the following Fractional Knapsack problem. Given the number of items(n) = 7, capacity of sack(m) = 15, W = {1, 3, 5, 4, 1, 3, 2} and P = {10, 15, 7, 8, 9, 4, 3}",
+     "tag_score": 0.404,
+     "auto_tag": true
+    },
+    {
+     "q": "B16a",
+     "marks": 7,
+     "topics": [
+      "MINIMUM_SPANNING_TREES_KRUSKAL_S_PRIM_S_"
+     ],
+     "text": "Apply Kruskal's algorithm for finding minimum cost spanning tree. [undirected graph vertices 0-6: 0-1 2, 0-5 3, 1-2 11, 1-6 12, 2-6 1, 2-3 9, 3-6 4, 3-4 6, 4-6 13, 4-5 5, 5-6 7]",
+     "tag_score": 0.427,
+     "auto_tag": true
+    },
+    {
+     "q": "B16b",
+     "marks": 7,
+     "topics": [
+      "M2_STRASSEN_MATRIX_MULTIPLICATION"
+     ],
+     "text": "Discuss about Strassen's Matrix Multiplication Algorithm to multiply two matrices.",
+     "tag_score": 0.456,
+     "auto_tag": true
+    },
+    {
+     "q": "B17a",
+     "marks": 7,
+     "topics": [
+      "FLOYD_WARSHALL_ALL_PAIRS_SHORTEST_PATH"
+     ],
+     "text": "Write Floyd Warshall's algorithm for finding all pairs shortest path algorithm.",
+     "tag_score": 0.307,
+     "auto_tag": true
+    },
+    {
+     "q": "B17b",
+     "marks": 7,
+     "topics": [
+      "DYNAMIC_PROGRAMMING_MATRIX_CHAIN_MULTIPL_REQUIRE"
+     ],
+     "text": "Given a chain of 4 matrices <A1, A2, A3, A4> with dimensions <5X4>, <4X6>, <6X2> and <2X7>. Fully parenthesise the given matrices so that the number of scalar multiplications required to compute their product is minimum. What is the value of optimum number of scalar multiplications to compute the product of the given chain of matrices?",
+     "tag_score": 0.329,
+     "auto_tag": true
+    },
+    {
+     "q": "B18a",
+     "marks": 7,
+     "topics": [
+      "BRANCH_AND_BOUND_TRAVELING_SALESPERSON_P",
+      "M4_BRANCH_AND_BOUND_CONTROL_ABSTRACTION"
+     ],
+     "text": "Define TSP problem. Apply branch and bound algorithm for solving TSP. [undirected graph: A-B 10, A-C 50, A-D 45, B-C 25, B-D 25, C-D 40]",
+     "tag_score": 0.172,
+     "auto_tag": true
+    },
+    {
+     "q": "B18b",
+     "marks": 7,
+     "topics": [
+      "M3_N_QUEENS"
+     ],
+     "text": "Explain backtracking technique. How 4-queens problem can be solved using backtracking?",
+     "tag_score": 0.389,
+     "auto_tag": true
+    },
+    {
+     "q": "B19a",
+     "marks": 7,
+     "topics": [
+      "APPROXIMATION_ALGORITHMS_VERTEX_COVER_TR"
+     ],
+     "text": "Apply different Next Fit and First Fit Bin packing approximation algorithms on the following items: Bin capacity=10. Assuming the sizes of the items be {5, 7, 5, 2, 4, 2, 5, 1, 6}.",
+     "tag_score": 0.463,
+     "auto_tag": true
+    },
+    {
+     "q": "B19b",
+     "marks": 7,
+     "topics": [
+      "M4_NP_COMPLETENESS_CLIQUE_VERTEX_COVER"
+     ],
+     "text": "Prove that vertex cover problem is NP Complete.",
+     "tag_score": 0.415,
+     "auto_tag": true
+    },
+    {
+     "q": "B20a",
+     "marks": 7,
+     "topics": [
+      "M4_DEFINITIONS_OF_MONTE_CARLO_AND_LAS_VE"
+     ],
+     "text": "Compare deterministic and randomized algorithms.",
+     "hand_tag": true
+    },
+    {
+     "q": "B20b",
+     "marks": 7,
+     "topics": [
+      "OFF_SYLLABUS"
+     ],
+     "text": "Explain the greedy approximation algorithm for vertex coloring with time complexity.",
+     "hand_tag": true
+    }
+   ],
+   "auto": false,
+   "extract_status": "ok",
+   "scheme": "2019"
+  },
+  {
+   "id": "MODEL_PCCST502",
+   "label": "Model paper",
+   "type": "regular",
+   "course": "PCCST502",
+   "model": true,
+   "source": "model/PCCST502_model.pdf",
+   "questions": [
+    {
+     "q": "A1",
+     "marks": 3,
+     "topics": [
+      "ANALYSIS_OF_NON_RECURSIVE_RECURSIVE_ALGO"
+     ],
+     "text": "Explain the best case and worst case of a search operation in a binary search tree.",
+     "hand_tag": true
+    },
+    {
+     "q": "A2",
+     "marks": 3,
+     "topics": [
+      "ANALYSIS_OF_NON_RECURSIVE_RECURSIVE_ALGO"
+     ],
+     "text": "Find the time complexity of the following code. int fun(int n){ int i, j; for(i=0; i<n; i++){ for(j=0; j<i; j*2){ printf(\"%d%d\",i,j); } } } [printed as 'j*2' in the inner loop update, as shown; also labelled '(i)' with no (ii)]",
+     "tag_score": 0.277,
+     "auto_tag": true
+    },
+    {
+     "q": "A3",
+     "marks": 3,
+     "topics": [
+      "SHORTEST_PATH_ALGORITHMS_DIJKSTRA_BELLMA"
+     ],
+     "text": "For the given graph find the shortest path from the source 5 to all other nodes. [Directed weighted graph on nodes 1-5. Edges: 2->1 (3), 1->3 (6), 1->4 (3), 4->2 (1), 3->4 (1), 4->3 (2), 5->2 (4), 5->4 (2).]",
+     "hand_tag": true
+    },
+    {
+     "q": "A4",
+     "marks": 3,
+     "topics": [
+      "M2_DISJOINT_SET_OPERATIONS"
+     ],
+     "text": "Explain disjoint sets and illustrate the array representation of Disjoint set.",
+     "tag_score": 0.718,
+     "auto_tag": true
+    },
+    {
+     "q": "A5",
+     "marks": 3,
+     "topics": [
+      "DIVIDE_AND_CONQUER_QUICK_SORT_MERGE_SORT"
+     ],
+     "text": "Apply the 2-way Merge Sort algorithm to the array [27, 18, 35, 12, 9, 24, 31, 15]. Show the major division and merging steps. Also write the recurrence relation and time complexity of Merge Sort.",
+     "hand_tag": true
+    },
+    {
+     "q": "A6",
+     "marks": 3,
+     "topics": [
+      "M3_N_QUEENS"
+     ],
+     "text": "How 4-queens problem can be solved using backtracking?",
+     "tag_score": 0.423,
+     "auto_tag": true
+    },
+    {
+     "q": "A7",
+     "marks": 3,
+     "topics": [
+      "COMPLEXITY_THEORY_P_NP_NP_COMPLETE_REDUC"
+     ],
+     "text": "Explain P, NP and NP Hard Problems with examples.",
+     "tag_score": 0.449,
+     "auto_tag": true
+    },
+    {
+     "q": "A8",
+     "marks": 3,
+     "topics": [
+      "M4_DEFINITIONS_OF_MONTE_CARLO_AND_LAS_VE"
+     ],
+     "text": "Explain the need for randomized algorithms. Differentiate Las Vegas and Monte Carlo algorithms.",
+     "tag_score": 0.269,
+     "auto_tag": true
+    },
+    {
+     "q": "B9a",
+     "marks": 4,
+     "topics": [
+      "ASYMPTOTIC_NOTATIONS_BIG_O_BIG_OMEGA_BIG"
+     ],
+     "text": "Explain with examples different notations used in the asymptotic analysis.",
+     "tag_score": 0.344,
+     "auto_tag": true
+    },
+    {
+     "q": "B9b",
+     "marks": 5,
+     "topics": [
+      "SOLVING_RECURRENCES_MASTER_THEOREM_RECUR"
+     ],
+     "text": "State and Explain master theorem. Using master's theorem find the complexity of given functions: (i) T(n) = 2T(n/4) + n log n; (ii) T(n) = 6T(n/8) + n^2",
+     "tag_score": 0.244,
+     "auto_tag": true
+    },
+    {
+     "q": "B10a",
+     "marks": 4,
+     "topics": [
+      "SOLVING_RECURRENCES_MASTER_THEOREM_RECUR"
+     ],
+     "text": "Solve the following recurrence using recursion tree method: (i) T(n) = 3T(n/4) + cn^2; (ii) T(n) = T(n/2) + T(n/4) + n^2",
+     "hand_tag": true
+    },
+    {
+     "q": "B10b",
+     "marks": 5,
+     "topics": [
+      "AVL_PROPERTY"
+     ],
+     "text": "Construct an AVL tree with the following data: 45,17, 42, 79, 55, 93, 89, 43, 84, 92, 80, 82. Also delete the elements 45, 79 and 17. Explain each step.",
+     "tag_score": 0.166,
+     "auto_tag": true
+    },
+    {
+     "q": "B11a",
+     "marks": 3,
+     "topics": [
+      "DIVIDE_AND_CONQUER_QUICK_SORT_MERGE_SORT"
+     ],
+     "text": "Give the control abstraction of divide and conquer algorithm design strategy.",
+     "tag_score": 0.397,
+     "auto_tag": true
+    },
+    {
+     "q": "B11b",
+     "marks": 3,
+     "topics": [
+      "TOPOLOGICAL_SORTING_DFS_FINISH_TIMES_KAH"
+     ],
+     "text": "Obtain the topological sort order of the given graph G=(V,E). [Directed graph on nodes A-E. Edges: B->E, B->C, E->A, A->C, A->D, C->D.]",
+     "tag_score": 0.418,
+     "auto_tag": true
+    },
+    {
+     "q": "B11c",
+     "marks": 3,
+     "topics": [
+      "GRAPH_TRAVERSALS_DFS_BFS_EDGE_CLASSIFICA_TRAVERS",
+      "GRAPH_TRAVERSALS_DFS_BFS_EDGE_CLASSIFICA_PROBLEM"
+     ],
+     "text": "With an example explain the difference between DFS and BFS graph traversal.",
+     "tag_score": 0.55,
+     "auto_tag": true
+    },
+    {
+     "q": "B12a",
+     "marks": 4,
+     "topics": [
+      "CONNECTED_COMPONENTS_STRONGLY_CONNECTED_"
+     ],
+     "text": "Give an algorithm for computing connected components in a graph using Disjoint Set data structure operations. Explain the working of this algorithm on the graph given below. [Undirected graph, two components: {a,b,c,d} with edges a-b, a-c, b-c, b-d; and {e,f,g} with edges e-f, e-g.]",
+     "hand_tag": true
+    },
+    {
+     "q": "B12b",
+     "marks": 3,
+     "topics": [
+      "M2_STRASSEN_MATRIX_MULTIPLICATION"
+     ],
+     "text": "Apply Strassen's matrix multiplication algorithm to multiply the following matrices. A = [[1,5],[4,3]], B = [[6,1],[2,9]]. Compare its complexity with the conventional matrix multiplication algorithm.",
+     "tag_score": 0.548,
+     "auto_tag": true
+    },
+    {
+     "q": "B12c",
+     "marks": 2,
+     "topics": [
+      "M2_UNION_AND_FIND_ALGORITHMS"
+     ],
+     "text": "Describe the basic operations performed on disjoint sets. Explain the implementation of the UNION operation using linked-list representation with a suitable example.",
+     "tag_score": 0.501,
+     "auto_tag": true
+    },
+    {
+     "q": "B13a",
+     "marks": 3,
+     "topics": [
+      "GREEDY_STRATEGY_APPLICATIONS_FRACTIONAL_"
+     ],
+     "text": "Formally state the fractional knapsack problem. Give an algorithm for computing an optimal solution to this problem using greedy strategy. What is its time complexity? Justify your answer.",
+     "tag_score": 0.484,
+     "auto_tag": true
+    },
+    {
+     "q": "B13b",
+     "marks": 6,
+     "topics": [
+      "DYNAMIC_PROGRAMMING_MATRIX_CHAIN_MULTIPL_SEQUENC"
+     ],
+     "text": "Find an optimal paranthesization of a matrix-chain product whose sequence of dimensions is 4x10,10x3,3x12,12x20,20x7 using dynamic programming. [Typo in print: 'paranthesization'; dimensions as printed.]",
+     "tag_score": 0.388,
+     "auto_tag": true
+    },
+    {
+     "q": "B14a",
+     "marks": 5,
+     "topics": [
+      "FLOYD_WARSHALL_ALL_PAIRS_SHORTEST_PATH"
+     ],
+     "text": "Using Floyd Warshall Algorithm, find the shortest path distance between every pair of vertices. [Directed weighted graph on nodes 1-5. Edges: 1->2 (3), 2->1 (2), 1->3 (6), 1->4 (3), 2->4 (1), 5->2 (4), 4->5 (4), 5->4 (2), 3->4 (1), 4->3 (2). Mark blank in print '()'; 5 assumed.]",
+     "hand_tag": true
+    },
+    {
+     "q": "B14b",
+     "marks": 4,
+     "topics": [
+      "MINIMUM_SPANNING_TREES_KRUSKAL_S_PRIM_S_"
+     ],
+     "text": "Write Kruskal's algorithm to find the minimum cost spanning tree of a given weighted connected graph. What is the time complexity of the algorithm? Justify your answer. [Mark blank in print '()'; 4 assumed so Q14 totals 9.]",
+     "tag_score": 0.33,
+     "auto_tag": true
+    },
+    {
+     "q": "B15a",
+     "marks": 5,
+     "topics": [
+      "BRANCH_AND_BOUND_TRAVELING_SALESPERSON_P",
+      "M4_BRANCH_AND_BOUND_CONTROL_ABSTRACTION"
+     ],
+     "text": "Explain Branch and Bound method for solving Travelling Salesman Problem.",
+     "tag_score": 0.338,
+     "auto_tag": true
+    },
+    {
+     "q": "B15b",
+     "marks": 4,
+     "topics": [
+      "M4_NP_COMPLETENESS_CLIQUE_VERTEX_COVER"
+     ],
+     "text": "Let G=(V,E) be an undirected graph. Define the Vertex Cover problem. Prove that the decision version of the Vertex Cover problem is NP-Hard using a suitable polynomial-time reduction.",
+     "tag_score": 0.445,
+     "auto_tag": true
+    },
+    {
+     "q": "B16a",
+     "marks": 4,
+     "topics": [
+      "M4_RANDOMIZED_QUICK_SORT"
+     ],
+     "text": "Explain with algorithm the randomized version of quick sort also performs its complexity analysis.",
+     "tag_score": 0.289,
+     "auto_tag": true
+    },
+    {
+     "q": "B16b",
+     "marks": 5,
+     "topics": [
+      "M4_NP_COMPLETENESS_CLIQUE_VERTEX_COVER"
+     ],
+     "text": "Prove that the Clique problem is NP-Complete.",
+     "tag_score": 0.535,
+     "auto_tag": true
+    }
+   ],
+   "auto": false,
+   "extract_status": "ok",
+   "scheme": "2024"
+  }
+ ]
+}

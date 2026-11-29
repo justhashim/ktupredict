@@ -4,6 +4,7 @@ from __future__ import annotations
 import math
 import re
 
+from .archive import archive_block, real_paper, real_text_problems
 from .garble import build_vocab
 from .gate import GateResult, gate
 from .headline import Headline, headline, modules_of
@@ -64,15 +65,26 @@ def _headline_dict(h: Headline | None) -> dict | None:
 
 
 def build_course(ci: CourseInput, catalogue_entry: dict | None,
-                 override: dict | None = None) -> tuple[dict, GateResult]:
+                 override: dict | None = None, archive: dict | None = None) -> tuple[dict, GateResult]:
+    """`archive` ({"exam": ..., "actual": tagged real paper}) turns this into an archive course: `ci` is then the
+    snapshot, the forecast gate does not apply, and the text checks still do (including on the real paper)."""
     res = ci.results
-    h = headline(ci)
-    result = gate(ci, h, (override or {}).get("waive", ()))
-    if result.released_under_bar is not None:
-        result.released_under_bar["reason"] = (override or {}).get("reason", "")
     vocab = build_vocab(ci)
+    if archive is None:
+        h = headline(ci)
+        result = gate(ci, h, (override or {}).get("waive", ()))
+        if result.released_under_bar is not None:
+            result.released_under_bar["reason"] = (override or {}).get("reason", "")
+    else:
+        h = None
+        result = GateResult(True, [], archive=True)
+        for problem in real_text_problems(archive["actual"], vocab):
+            result.reasons.append(problem)
+        result.passed = not result.reasons
     set1, why = build_set1(ci, vocab)
-    if set1 is None:
+    if set1 is None and archive is not None:
+        pass  # a past forecast whose old wordings are garbled keeps its topics and score; no paper is shown
+    elif set1 is None:
         extra = f" ({len(why) - 1} more)" if len(why) > 1 else ""
         result.reasons.append(f"Set 1 cannot be filled with clean text: {why[0]}{extra}")
         result.passed = False
@@ -82,6 +94,14 @@ def build_course(ci: CourseInput, catalogue_entry: dict | None,
     urls, files = notes_urls(ci.materials), notes_files(ci.materials)
     n_topics = len(res["topics"])
     n_papers = len(res.get("papers", []))  # same population as `asked`: the model paper counts
+    arch = None
+    marks: dict[str, int] = {}
+    if archive is not None:
+        total = ci.subject["pattern"]["part_a"] * ci.subject["pattern"]["part_a_marks"] + modules_of(ci) * ci.subject["pattern"]["part_b_marks"]
+        arch, marks, _ = archive_block(ci, archive["actual"], archive["exam"], total)
+        names = {t["key"]: t["name"] for t in res["topics"]}
+        arch["real_paper"] = real_paper(archive["actual"], ranks, names)
+        arch["came"] = sum(1 for t in res["topics"] if marks.get(t["key"]))
     topics = []
     for t in res["topics"]:
         meta = ci.topics.get(t["key"], {})
@@ -90,6 +110,7 @@ def build_course(ci: CourseInput, catalogue_entry: dict | None,
             "tier": tier_for(t["rank"], n_topics), "asked": t["asked"], "papers": n_papers,
             "notes": [{"module": l.module, "pages": l.pages, "url": l.url, "file": l.file}
                       for l in notes_links(meta, urls, files)],
+            **({"came": marks.get(t["key"], 0) > 0, "marks": marks.get(t["key"], 0)} if arch else {}),
         })
 
     pat = ci.subject["pattern"]
@@ -103,7 +124,7 @@ def build_course(ci: CourseInput, catalogue_entry: dict | None,
         "branches": list(entry.get("branches", [])),
         "semester": entry.get("semester") or ci.subject.get("semester"),
         "scheme": _scheme(ci),
-        "status": "live" if result.passed else "preview",
+        "status": "archive" if archive is not None and result.passed else "live" if result.passed else "preview",
         "generated": res.get("generated"),
         "skill_version": res.get("skill_version"),
         "pattern": {"part_a": pat["part_a"], "part_a_marks": pat["part_a_marks"],
@@ -123,6 +144,14 @@ def build_course(ci: CourseInput, catalogue_entry: dict | None,
         "pdf": {"set1": f"/pdf/{code}-set1.pdf" if set1 else None,
                 "set2": f"/pdf/{code}-set2.pdf" if set2 else None},
     }
+    if arch is not None:
+        course["archive"] = arch
+        came_ranks = {t["rank"] for t in topics if t["came"]}
+        for ps in (course["predicted"], course["backup"]):
+            if ps is None:
+                continue
+            for q in [*ps["A"], *[q for b in ps["B"] for o in b["options"] for q in o]]:
+                q["topic_came"] = q["topic_rank"] in came_ranks
     if result.passed and result.released_under_bar is not None:
         course["released_under_bar"] = dict(result.released_under_bar)
     if not result.passed:
