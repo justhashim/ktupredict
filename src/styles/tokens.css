@@ -153,22 +153,26 @@ body::after {
 :root { --chai: #c2410c; --chai-fg: #ffffff; --chai-text: #9a3412; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --chai: #fb8a4c; --chai-fg: #1a0d05; --chai-text: #ffb38a; } }
 :root[data-theme="dark"] { --chai: #fb8a4c; --chai-fg: #1a0d05; --chai-text: #ffb38a; }
-/* lit sections: the hero's treatment, quieter. A grid that fades out from the section's centre, and a soft blurred glow placed off to one side. */
-.lit { position: relative; isolation: isolate; }
-.lit::before, .lit::after { content: ""; position: absolute; z-index: -1; pointer-events: none; top: -40px; bottom: -40px; left: 50%; width: 100vw; transform: translateX(-50%); }
-.lit::before {
-  background-image: linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-  background-size: 40px 40px; background-position: -1px -1px;
-  -webkit-mask-image: radial-gradient(60% 75% at var(--lit-x, 50%) 50%, #000 15%, transparent 80%);
-  mask-image: radial-gradient(60% 75% at var(--lit-x, 50%) 50%, #000 15%, transparent 80%);
-}
-.lit::after { background: radial-gradient(34% 65% at var(--lit-x, 50%) 50%, var(--lit-glow), transparent 72%), radial-gradient(28% 55% at var(--lit-x2, 80%) 60%, var(--lit-glow2), transparent 72%); filter: blur(28px); }
-.lit-ready { --lit-x: 22%; --lit-x2: 70%; --lit-glow: var(--glow-b); --lit-glow2: var(--glow-a); }
-/* panels inside lit sections and the hero let a little of the glow through, so they are not flat black slabs */
-.lit .ready, .lit .btile, .lit .opt, .hero .excerpt, .hero .proof { background: color-mix(in srgb, var(--surface) 72%, transparent); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .lit .ready, :root:not([data-theme="light"]) .lit .btile, :root:not([data-theme="light"]) .lit .opt, :root:not([data-theme="light"]) .hero .excerpt, :root:not([data-theme="light"]) .hero .proof { background: color-mix(in srgb, #161616 62%, transparent); } }
-:root[data-theme="dark"] .lit .ready, :root[data-theme="dark"] .lit .btile, :root[data-theme="dark"] .lit .opt, :root[data-theme="dark"] .hero .excerpt, :root[data-theme="dark"] .hero .proof { background: color-mix(in srgb, #161616 62%, transparent); }
-.lit-browse { --lit-x: 78%; --lit-x2: 25%; --lit-glow: var(--glow-c); --lit-glow2: var(--glow-b); }
+/* Ready now: a dot pattern behind the list, fading out top and bottom */
+.dots { position: relative; isolation: isolate; }
+.dots::before { content: ""; position: absolute; z-index: -1; pointer-events: none; inset: -40px 0; left: 50%; width: 100vw; transform: translateX(-50%);
+  background-image: radial-gradient(circle, var(--dot-c) 1px, transparent 1.4px); background-size: 18px 18px;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 25%, #000 75%, transparent); mask-image: linear-gradient(to bottom, transparent, #000 25%, #000 75%, transparent); }
+:root { --dot-c: rgb(0 0 0 / 0.14); --spot-c: rgb(0 0 0 / 0.35); --spot-fill: rgb(0 0 0 / 0.035); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --dot-c: rgb(255 255 255 / 0.13); --spot-c: rgb(255 255 255 / 0.45); --spot-fill: rgb(255 255 255 / 0.05); } }
+:root[data-theme="dark"] { --dot-c: rgb(255 255 255 / 0.13); --spot-c: rgb(255 255 255 / 0.45); --spot-fill: rgb(255 255 255 / 0.05); }
+/* Browse by branch: a thin beam of light as the section divider */
+.beam { position: relative; padding-top: var(--s7); }
+.beam::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--line) 15%, var(--fg) 50%, var(--line) 85%, transparent); opacity: 0.6; }
+/* cursor spotlight: the panel's border lights up near the pointer, with a faint fill. Hover devices only; JS sets --mx/--my. */
+.spot { position: relative; }
+.spot::before, .spot::after { content: ""; position: absolute; inset: -1px; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity 300ms var(--ease); }
+.spot::after { padding: 1px; background: radial-gradient(220px circle at var(--mx, 50%) var(--my, 50%), var(--cat, var(--spot-c)), transparent 70%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+.spot::before { background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--cat, var(--fg)) 10%, transparent), transparent 70%); }
+@media (hover: hover) { .spot:hover::before, .spot:hover::after { opacity: 1; } }
+.btile > * { position: relative; z-index: 1; }
+
 /* status chips */
 .chip-s { display: inline-flex; align-items: center; gap: 7px; font: 600 var(--fs-xs)/1.5 var(--font); color: var(--muted); white-space: nowrap; }
 .chip-s::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--dot, var(--muted)); }
