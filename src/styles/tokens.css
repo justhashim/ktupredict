@@ -51,6 +51,88 @@
   color-scheme: dark;
 }
 
+/* A broad palette in three layers (primitive -> semantic -> category).
+   Primitives: seven hues, each as a text tone and a soft fill tone, all AA as text on their fill and on the page.
+   Semantic: blue = primary action, green = success, amber = caution, red = danger, violet = past result.
+   Category: each module and each branch keeps one hue everywhere, so a colour means the same thing on every page.
+   Neutrals stay the 60%; colour is spent on meaning, never decoration. */
+:root {
+  --c-blue: #1f4fc9;   --c-blue-bg: #e8f0ff;
+  --c-teal: #0b7268;   --c-teal-bg: #e3f5f2;
+  --c-violet: #5a37c8; --c-violet-bg: #f0ebff;
+  --c-amber: #9a5a00;  --c-amber-bg: #fff3dc;
+  --c-rose: #b02a55;   --c-rose-bg: #fdebf0;
+  --c-green: #17783c;  --c-green-bg: #e6f5ea;
+  --c-red: #b8302a;    --c-red-bg: #fdf0ef;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --c-blue: #8fb3ff; --c-blue-bg: #18284a; --c-teal: #5fd4c4; --c-teal-bg: #11302e; --c-violet: #b9a2ff; --c-violet-bg: #251d45;
+    --c-amber: #ffc35c; --c-amber-bg: #33260f; --c-rose: #ff8fb0; --c-rose-bg: #3a1725; --c-green: #6fd896; --c-green-bg: #11301d; --c-red: #ff8a80; --c-red-bg: #3a1a1a;
+  }
+}
+:root[data-theme="dark"] {
+  --c-blue: #8fb3ff; --c-blue-bg: #18284a; --c-teal: #5fd4c4; --c-teal-bg: #11302e; --c-violet: #b9a2ff; --c-violet-bg: #251d45;
+  --c-amber: #ffc35c; --c-amber-bg: #33260f; --c-rose: #ff8fb0; --c-rose-bg: #3a1725; --c-green: #6fd896; --c-green-bg: #11301d; --c-red: #ff8a80; --c-red-bg: #3a1a1a;
+}
+:root {
+  /* semantic */
+  --success: var(--c-green); --success-bg: var(--c-green-bg);
+  --caution: var(--c-amber); --caution-bg: var(--c-amber-bg);
+  --danger: var(--c-red); --danger-bg: var(--c-red-bg);
+  --past: var(--c-violet); --past-bg: var(--c-violet-bg);
+  --warn: var(--danger); --warn-bg: var(--danger-bg); --warn-text: var(--danger); --red: var(--danger); --red-soft: var(--danger-bg);
+}
+/* category: modules */
+[data-module="1"] { --cat: var(--c-blue); --cat-bg: var(--c-blue-bg); }
+[data-module="2"] { --cat: var(--c-teal); --cat-bg: var(--c-teal-bg); }
+[data-module="3"] { --cat: var(--c-violet); --cat-bg: var(--c-violet-bg); }
+[data-module="4"] { --cat: var(--c-amber); --cat-bg: var(--c-amber-bg); }
+[data-module="5"] { --cat: var(--c-rose); --cat-bg: var(--c-rose-bg); }
+/* category: branches */
+[data-b="cse"] { --cat: var(--c-blue); --cat-bg: var(--c-blue-bg); }
+[data-b="ece"] { --cat: var(--c-violet); --cat-bg: var(--c-violet-bg); }
+[data-b="eee"] { --cat: var(--c-amber); --cat-bg: var(--c-amber-bg); }
+[data-b="me"] { --cat: var(--c-teal); --cat-bg: var(--c-teal-bg); }
+[data-b="ce"] { --cat: var(--c-green); --cat-bg: var(--c-green-bg); }
+/* the module filter takes each module's colour when pressed */
+.seg button[data-filter="1"] { --cat: var(--c-blue); } .seg button[data-filter="2"] { --cat: var(--c-teal); }
+.seg button[data-filter="3"] { --cat: var(--c-violet); } .seg button[data-filter="4"] { --cat: var(--c-amber); } .seg button[data-filter="5"] { --cat: var(--c-rose); }
+/* colour bands: a full-width coloured strip behind a block, without causing horizontal scroll */
+.band { position: relative; isolation: isolate; }
+.band::before { content: ""; position: absolute; z-index: -1; top: calc(-1 * var(--band-pad, 48px)); bottom: calc(-1 * var(--band-pad, 48px)); left: 50%; width: 100vw; transform: translateX(-50%); background: var(--band-bg); }
+html, body { overflow-x: clip; }
+/* a faint graph-paper grid behind every page, fading out toward the bottom of the screen */
+:root { --grid-line: rgb(36 86 214 / 0.07); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --grid-line: rgb(143 179 255 / 0.06); } }
+:root[data-theme="dark"] { --grid-line: rgb(143 179 255 / 0.06); }
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background-image: linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 32px 32px; background-position: -1px -1px;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgb(0 0 0 / 0.35) 70%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, rgb(0 0 0 / 0.35) 70%, transparent 100%);
+}
+body { isolation: isolate; }
+/* the hero band carries its own brighter grid */
+.hero.band::before {
+  background-image: linear-gradient(rgb(255 255 255 / 0.07) 1px, transparent 1px), linear-gradient(90deg, rgb(255 255 255 / 0.07) 1px, transparent 1px), linear-gradient(var(--hero-bg), var(--hero-bg));
+  background-size: 32px 32px, 32px 32px, auto; background-position: -1px -1px, -1px -1px, 0 0;
+}
+:root { --hero-bg: #1c3f9e; --hero-fg: #ffffff; --hero-muted: #c9d8ff; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --hero-bg: #13265a; --hero-fg: #ffffff; --hero-muted: #b3c6f2; } }
+:root[data-theme="dark"] { --hero-bg: #13265a; --hero-fg: #ffffff; --hero-muted: #b3c6f2; }
+/* chai: the only warm, saturated colour on a cool blue page, so the eye finds it without being pushed (isolation effect) */
+:root { --chai: #c2410c; --chai-fg: #ffffff; --chai-bg: #fff4ea; --chai-text: #9a3412; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --chai: #fb8a4c; --chai-fg: #1a0d05; --chai-bg: #2e1a10; --chai-text: #ffb38a; } }
+:root[data-theme="dark"] { --chai: #fb8a4c; --chai-fg: #1a0d05; --chai-bg: #2e1a10; --chai-text: #ffb38a; }
+/* status chips */
+.chip-s { display: inline-block; font: 700 var(--fs-xs)/1.5 var(--font); padding: 1px 9px; border-radius: var(--r-pill); white-space: nowrap; }
+.chip-s.ok { color: var(--success); background: var(--success-bg); }
+.chip-s.early { color: var(--caution); background: var(--caution-bg); }
+.chip-s.past { color: var(--past); background: var(--past-bg); }
+.chip-s.none { color: var(--muted); background: var(--surface-2); }
+
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: 16px; }
 body { margin: 0; background: var(--bg); color: var(--fg); overflow-wrap: anywhere; font: 400 var(--fs-base)/1.6 var(--font); font-variation-settings: "wdth" 100; font-variant-numeric: tabular-nums; min-height: 100vh; }
@@ -91,7 +173,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 .site-header nav { display: flex; gap: var(--s5); font-size: 1rem; }
 .site-header nav a { color: var(--muted); min-height: 44px; display: inline-flex; align-items: center; font-weight: 600; text-decoration: none; }
 .site-header nav a:hover { color: var(--fg); }
-.site-header nav .support-link { color: var(--blue); }
+.site-header nav .support-link { color: var(--chai-text); }
 .search-trigger { display: inline-flex; align-items: center; gap: var(--s3); min-height: 44px; padding: 0 var(--s2) 0 var(--s3); border: 1px solid var(--line); border-radius: var(--r-ctl); background: var(--bg); color: var(--muted); font: 500 0.95rem var(--font); text-decoration: none; cursor: pointer; transition: border-color var(--t-fast), color var(--t-fast); }
 .search-trigger:hover { text-decoration: none; border-color: var(--blue); color: var(--fg); }
 .search-trigger kbd, .kbd { font: 600 var(--fs-xs)/1 var(--font); padding: 4px 6px; border: 1px solid var(--line); border-radius: 4px; color: var(--muted); background: var(--surface); }

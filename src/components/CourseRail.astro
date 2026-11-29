@@ -38,7 +38,7 @@ const sheets = [
   {sheets.length > 0 && (
     <div class="sheets r-sheets">
       {sheets.map((s) => (
-        <a class="sheet" href={s.href} download>
+        <a class="sheet" href={s.href} download data-set={s.n}>
           <span class="s-title">Set {s.n}</span>
           <span class="s-desc">{s.desc}</span>
           <span class="s-get">Download Set {s.n} (PDF){archive && `, ${asOf}`}</span>
@@ -70,19 +70,25 @@ const sheets = [
   .seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; width: 100%; padding: 4px; gap: 2px; background: var(--surface-2); border-radius: var(--r-pill); }
   .seg button { font: 600 0.95rem var(--body); border: 0; background: transparent; color: var(--muted); padding: 0 var(--s2); min-height: 44px; cursor: pointer; text-align: center; border-radius: var(--r-pill); transition: background-color var(--t-mid) var(--ease), color var(--t-mid) var(--ease), box-shadow var(--t-mid) var(--ease), transform var(--t-fast) var(--ease); }
   .seg button:hover { color: var(--fg); }
-  .seg button[aria-pressed="true"] { background: var(--surface); color: var(--blue); box-shadow: 0 0 0 1px var(--line); }
+  .seg button[aria-pressed="true"] { background: var(--surface); color: var(--cat, var(--blue)); box-shadow: 0 0 0 1px var(--line), inset 0 -2px 0 var(--cat, var(--blue)); }
   .sheets { display: grid; gap: var(--s3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
   .sheet {
     position: relative; overflow: hidden; display: grid; gap: var(--s2); align-content: start; padding: var(--s5) var(--s4) var(--s4);
     background: var(--surface); color: var(--fg); border: 1px solid var(--line); border-radius: var(--r-sheet); text-decoration: none;;
     transition: transform var(--t-mid) var(--ease), box-shadow var(--t-mid) var(--ease), border-color var(--t-mid) var(--ease);
   }
-  .sheet:hover { transform: translateY(-3px);; border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); }
+
   .sheet .s-title { font: 700 var(--fs-lg)/1 var(--display); letter-spacing: -0.02em; }
   .sheet .s-desc { font-size: var(--fs-xs); color: var(--muted); line-height: 1.45; }
   .sheet .s-get { margin-top: var(--s2); justify-self: stretch; justify-content: center; background: var(--accent); color: var(--accent-fg); font-weight: 600; font-size: 0.9rem; padding: 0 var(--s4); border-radius: var(--r-ctl); min-height: 44px; display: inline-flex; align-items: center; transition: filter var(--t-fast); }
   .sheet:hover .s-get { filter: brightness(1.08); }
   .sheet:active { transform: scale(0.99); }
+  .sheet[data-set="1"] { --sh: var(--c-blue); --sh-bg: var(--c-blue-bg); }
+  .sheet[data-set="2"] { --sh: var(--c-teal); --sh-bg: var(--c-teal-bg); }
+  .sheet { background: var(--sh-bg); border-color: transparent; }
+  .sheet .s-title { color: var(--sh); }
+  .sheet .s-get { background: var(--sh); color: var(--surface); }
+  .sheet:hover { border-color: var(--sh); }
   .links { display: grid; gap: 0; padding: var(--s2) var(--s4); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-sheet); }
   .links a { color: var(--fg); min-height: 44px; display: flex; align-items: center; justify-content: space-between; text-decoration: none; font-weight: 500; }
   .links a + a { border-top: 1px solid var(--line); }

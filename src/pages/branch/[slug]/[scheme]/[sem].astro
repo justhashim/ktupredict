@@ -26,7 +26,7 @@ const statusOf = (code: string) => {
 };
 ---
 <Base title={`${b.short} S${n}, ${sc.label}: KTU courses | KTUPredict`} description={`KTU ${b.name} semester ${n} courses (${sc.label}), with exam forecasts where they are ready.`}>
-  <div class="wrap">
+  <div class="wrap" data-b={b.slug}>
     <header class="shead">
       <Crumbs items={[{ href: '/', label: 'Home' }, { href: `/branch/${b.slug}/`, label: b.short }, { href: `/branch/${b.slug}/${sc.id}/`, label: sc.label }, { label: `Semester ${n}` }]} />
       <div class="title">
@@ -43,7 +43,7 @@ const statusOf = (code: string) => {
             <a href={`/${e.code}/`} class:list={['crow', { ready: st }]}>
               <span class="code">{e.code}</span>
               <span class="name">{e.name}</span>
-              {st ? <span class="st">{st}</span> : <span class="st none">Not ready yet</span>}
+              {st ? <span class={`st chip-s ${st === 'Exam over' ? 'past' : st === 'Released early' ? 'early' : 'ok'}`}>{st}</span> : <span class="st chip-s none">Not ready yet</span>}
             </a>
           </li>
         );
@@ -54,14 +54,12 @@ const statusOf = (code: string) => {
 <style>
   .shead { display: grid; gap: var(--s3); }
   .title { display: flex; gap: var(--s3); align-items: center; }
-  .icon { flex: none; display: grid; place-items: center; width: 56px; height: 56px; background: var(--blue-100); color: var(--blue); border-radius: var(--r-sheet); }
+  .icon { flex: none; display: grid; place-items: center; width: 56px; height: 56px; background: var(--cat-bg); color: var(--cat); border-radius: var(--r-sheet); }
   .clist { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
   .clist li { border-bottom: 1px solid var(--rule); }
   .crow { display: grid; grid-template-columns: 8rem minmax(0, 1fr) auto; gap: var(--s1) var(--s4); align-items: center; padding: var(--s4) var(--s2); min-height: 60px; text-decoration: none; color: var(--ink); transition: background-color var(--t-mid); }
   .crow:hover { background: var(--surface); }
   .code { font: 700 1rem/1.2 var(--font); color: var(--blue); }
   .name { font-weight: 600; color: var(--toner); }
-  .st { font: 700 0.75rem/1 var(--font); color: var(--blue); background: var(--blue-100); padding: 5px 8px; border-radius: var(--r-pill); white-space: nowrap; }
-  .st.none { background: var(--surface-2); color: var(--muted); }
   @media (max-width: 559px) { .crow { grid-template-columns: minmax(0, 1fr); } .st { justify-self: start; } }
 </style>
