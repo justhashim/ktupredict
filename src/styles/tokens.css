@@ -162,8 +162,12 @@ body::after {
   -webkit-mask-image: radial-gradient(60% 75% at var(--lit-x, 50%) 50%, #000 15%, transparent 80%);
   mask-image: radial-gradient(60% 75% at var(--lit-x, 50%) 50%, #000 15%, transparent 80%);
 }
-.lit::after { background: radial-gradient(30% 55% at var(--lit-x, 50%) 50%, var(--lit-glow), transparent 72%), radial-gradient(22% 40% at var(--lit-x2, 80%) 70%, var(--lit-glow2), transparent 72%); filter: blur(28px); }
+.lit::after { background: radial-gradient(34% 65% at var(--lit-x, 50%) 50%, var(--lit-glow), transparent 72%), radial-gradient(28% 55% at var(--lit-x2, 80%) 60%, var(--lit-glow2), transparent 72%); filter: blur(28px); }
 .lit-ready { --lit-x: 22%; --lit-x2: 70%; --lit-glow: var(--glow-b); --lit-glow2: var(--glow-a); }
+/* panels inside lit sections and the hero let a little of the glow through, so they are not flat black slabs */
+.lit .ready, .lit .btile, .lit .opt, .hero .excerpt, .hero .proof { background: color-mix(in srgb, var(--surface) 72%, transparent); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .lit .ready, :root:not([data-theme="light"]) .lit .btile, :root:not([data-theme="light"]) .lit .opt, :root:not([data-theme="light"]) .hero .excerpt, :root:not([data-theme="light"]) .hero .proof { background: color-mix(in srgb, #161616 62%, transparent); } }
+:root[data-theme="dark"] .lit .ready, :root[data-theme="dark"] .lit .btile, :root[data-theme="dark"] .lit .opt, :root[data-theme="dark"] .hero .excerpt, :root[data-theme="dark"] .hero .proof { background: color-mix(in srgb, #161616 62%, transparent); }
 .lit-browse { --lit-x: 78%; --lit-x2: 25%; --lit-glow: var(--glow-c); --lit-glow2: var(--glow-b); }
 /* status chips */
 .chip-s { display: inline-flex; align-items: center; gap: 7px; font: 600 var(--fs-xs)/1.5 var(--font); color: var(--muted); white-space: nowrap; }
