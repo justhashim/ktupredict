@@ -53,6 +53,10 @@ test('with JavaScript off every topic shows and no dead controls', async () => {
   await page.goto(`${base}/PCCST502/`);
   assert.equal(await page.locator('li.topic:visible').count(), daa.topics.length);
   assert.equal(await page.locator('[data-filters]').isVisible(), false);
+  assert.equal(await page.locator('[data-sorts]').isVisible(), false);
+  const sd = page.locator('details.short').first();
+  await sd.locator('summary').click();
+  assert.equal(await sd.evaluate((e) => (e as HTMLDetailsElement).open), true);
   assert.equal(await page.locator('.rail .share').isVisible(), true);
   // a past-questions row opens with no JavaScript
   const d = page.locator('details.past').first();
@@ -156,15 +160,65 @@ test('rank numbers never wrap and rows stay compact at 1280px', async () => {
   await page.close();
 });
 
-test('rail filter is one horizontal row of equal 44px buttons; on mobile it sits above the list and the sheets below it', async () => {
+test('topic controls are equal 44px buttons; on mobile downloads sit before the list and the share links after it', async () => {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
   await page.goto(`${base}/PCCST503/`);
-  const bs = await page.locator('.seg button').evaluateAll((els) => els.map((e) => { const r = e.getBoundingClientRect(); return [Math.round(r.top), Math.round(r.width), Math.round(r.height)]; }));
-  assert.ok(bs.every((b) => b[0] === bs[0][0] && b[2] >= 44), JSON.stringify(bs));
-  assert.ok(bs.every((b) => Math.abs(b[1] - bs[0][1]) <= 1));
+  for (const sel of ['[data-filters] button', '[data-sorts] button']) {
+    const bs = await page.locator(sel).evaluateAll((els) => els.map((e) => { const r = e.getBoundingClientRect(); return [Math.round(r.top), Math.round(r.width), Math.round(r.height)]; }));
+    assert.ok(bs.every((b) => b[0] === bs[0][0] && b[2] >= 44), JSON.stringify(bs));
+    assert.ok(bs.every((b) => Math.abs(b[1] - bs[0][1]) <= 1));
+  }
   await page.setViewportSize({ width: 375, height: 812 });
-  const y = await page.evaluate(() => ['.seg', '#topics', '.sheets', '.links'].map((s) => document.querySelector(s)!.getBoundingClientRect().top + scrollY));
+  const y = await page.evaluate(() => ['.sheets', '.tools', '.board', '.links'].map((s) => document.querySelector(s)!.getBoundingClientRect().top + scrollY));
   assert.ok(y[0] < y[1] && y[1] < y[2] && y[2] < y[3], String(y));
+  const w = await page.evaluate(() => [document.documentElement.scrollWidth, innerWidth]);
+  assert.ok(w[0] <= w[1], String(w));
+  await page.close();
+});
+
+test('controls wrap cleanly at 360px with no horizontal scroll', async () => {
+  const page = await browser.newPage({ viewport: { width: 360, height: 800 } });
+  await page.goto(`${base}/PCCST503/`);
+  const over = await page.locator('.tools button').evaluateAll((els) => els.filter((e) => e.getBoundingClientRect().right > innerWidth).length);
+  assert.equal(over, 0);
+  await page.close();
+});
+
+test('sort by marks reorders rows, composes with the module filter, and back to rank restores the order', async () => {
+  const page = await browser.newPage();
+  await page.goto(`${base}/PCCST502/`);
+  const ranks = () => page.locator('li.topic:visible').evaluateAll((els) => els.map((e) => Number((e as HTMLElement).dataset.rank)));
+  const marks = () => page.locator('li.topic:visible').evaluateAll((els) => els.map((e) => Number((e as HTMLElement).dataset.marks)));
+  const before = await ranks();
+  assert.deepEqual(before, [...before].sort((a, b) => a - b));
+  await page.locator('button[data-sort="marks"]').click();
+  const m = await marks();
+  assert.deepEqual(m, [...m].sort((a, b) => b - a));
+  assert.notDeepEqual(await ranks(), before);
+  await page.locator('button[data-filter="2"]').click();
+  const mods = await page.locator('li.topic:visible').evaluateAll((els) => els.map((e) => (e as HTMLElement).dataset.module));
+  assert.ok(mods.length > 0 && mods.every((x) => x === '2'));
+  const m2 = await marks();
+  assert.deepEqual(m2, [...m2].sort((a, b) => b - a));
+  assert.ok(await page.locator('li.topic .mk:visible').count() > 0);
+  await page.locator('button[data-filter="all"]').click();
+  await page.locator('button[data-sort="rank"]').click();
+  assert.deepEqual(await ranks(), before);
+  assert.equal(await page.locator('li.topic .mk:visible').count(), 0);
+  await page.close();
+});
+
+test('short note opens by keyboard, survives sorting, and shows the notes link', async () => {
+  const page = await browser.newPage();
+  await page.goto(`${base}/PCCST502/`);
+  const d = page.locator('li.topic[data-rank="1"] details.short');
+  assert.equal(await d.evaluate((e) => (e as HTMLDetailsElement).open), false);
+  await d.locator('summary').focus();
+  await page.keyboard.press('Enter');
+  assert.equal(await d.evaluate((e) => (e as HTMLDetailsElement).open), true);
+  assert.ok(await d.locator('li').first().isVisible());
+  await page.locator('button[data-sort="marks"]').click();
+  assert.equal(await d.evaluate((e) => (e as HTMLDetailsElement).open), true);
   await page.close();
 });
 

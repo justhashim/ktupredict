@@ -52,6 +52,12 @@
           "url": null,
           "file": "M1 DAA PCCST502 KTUNOTES.LIVE .pdf"
         }
+      ],
+      "marks": 29,
+      "short": [
+        "Divide the input, solve the parts, combine the results.",
+        "Write the recurrence, then solve it with the master theorem.",
+        "Know the three master theorem cases by heart."
       ]
     },
     {
@@ -68,7 +74,8 @@
           "url": null,
           "file": "M3 DAA PCCST502 KTUNOTES.LIVE.pdf"
         }
-      ]
+      ],
+      "marks": 31
     },
     {
       "rank": 3,
@@ -84,7 +91,8 @@
           "url": null,
           "file": "M4 DAA PCCST502 KTUNOTES.LIVE.pdf"
         }
-      ]
+      ],
+      "marks": 33
     },
     {
       "rank": 4,
@@ -100,6 +108,10 @@
           "url": "https://drive.google.com/file/d/1KFG-kXaxXvJYJ0vgzvVAal3wOGJRZ2gu/view",
           "file": "M2 DAA PCCST502 KTUNOTES.LIVE .pdf"
         }
+      ],
+      "marks": 27,
+      "short": [
+        "Greedy choice property and optimal substructure."
       ]
     },
     {
@@ -134,7 +146,8 @@
           "url": null,
           "file": "M1 DAA PCCST502 KTUNOTES.LIVE .pdf"
         }
-      ]
+      ],
+      "marks": 26
     },
     {
       "rank": 6,
@@ -156,7 +169,8 @@
           "url": null,
           "file": "M3 DAA PCCST502 KTUNOTES.LIVE.pdf"
         }
-      ]
+      ],
+      "marks": 31
     },
     {
       "rank": 7,
@@ -172,7 +186,8 @@
           "url": null,
           "file": "M4 DAA PCCST502 KTUNOTES.LIVE.pdf"
         }
-      ]
+      ],
+      "marks": 30
     },
     {
       "rank": 8,
@@ -181,7 +196,8 @@
       "tier": "must",
       "asked": 8,
       "papers": 8,
-      "notes": []
+      "notes": [],
+      "marks": 24
     },
     {
       "rank": 9,
@@ -197,7 +213,8 @@
           "url": null,
           "file": "M1 DAA PCCST502 KTUNOTES.LIVE .pdf"
         }
-      ]
+      ],
+      "marks": 29
     },
     {
       "rank": 10,
@@ -213,7 +230,8 @@
           "url": null,
           "file": "M3 DAA PCCST502 KTUNOTES.LIVE.pdf"
         }
-      ]
+      ],
+      "marks": 31
     },
     {
       "rank": 11,
@@ -229,7 +247,8 @@
           "url": null,
           "file": "M4 DAA PCCST502 KTUNOTES.LIVE.pdf"
         }
-      ]
+      ],
+      "marks": 30
     },
     {
       "rank": 12,
@@ -245,7 +264,8 @@
           "url": "https://drive.google.com/file/d/1KFG-kXaxXvJYJ0vgzvVAal3wOGJRZ2gu/view",
           "file": "M2 DAA PCCST502 KTUNOTES.LIVE .pdf"
         }
-      ]
+      ],
+      "marks": 15
     },
     {
       "rank": 13,
@@ -261,7 +281,8 @@
           "url": null,
           "file": "M1 DAA PCCST502 KTUNOTES.LIVE .pdf"
         }
-      ]
+      ],
+      "marks": 26
     },
     {
       "rank": 14,
@@ -277,7 +298,8 @@
           "url": null,
           "file": "M4 DAA PCCST502 KTUNOTES.LIVE.pdf"
         }
-      ]
+      ],
+      "marks": 31
     },
     {
       "rank": 15,
@@ -293,7 +315,8 @@
           "url": null,
           "file": "M3 DAA PCCST502 KTUNOTES.LIVE.pdf"
         }
-      ]
+      ],
+      "marks": 30
     },
     {
       "rank": 16,
@@ -302,7 +325,8 @@
       "tier": "high",
       "asked": 4,
       "papers": 8,
-      "notes": []
+      "notes": [],
+      "marks": 12
     },
     {
       "rank": 17,
@@ -318,7 +342,8 @@
           "url": null,
           "file": "M4 DAA PCCST502 KTUNOTES.LIVE.pdf"
         }
-      ]
+      ],
+      "marks": 26
     },
     {
       "rank": 18,
@@ -334,7 +359,8 @@
           "url": null,
           "file": "M3 DAA PCCST502 KTUNOTES.LIVE.pdf"
         }
-      ]
+      ],
+      "marks": 25
     },
     {
       "rank": 19,
@@ -350,7 +376,8 @@
           "url": null,
           "file": "M1 DAA PCCST502 KTUNOTES.LIVE .pdf"
         }
-      ]
+      ],
+      "marks": 12
     },
     {
       "rank": 20,
@@ -359,7 +386,8 @@
       "tier": "high",
       "asked": 1,
       "papers": 8,
-      "notes": []
+      "notes": [],
+      "marks": 3
     },
     {
       "rank": 21,
@@ -368,7 +396,8 @@
       "tier": "high",
       "asked": 4,
       "papers": 8,
-      "notes": []
+      "notes": [],
+      "marks": 14
     },
     {
       "rank": 22,
@@ -384,7 +413,8 @@
           "url": null,
           "file": "M3 DAA PCCST502 KTUNOTES.LIVE.pdf"
         }
-      ]
+      ],
+      "marks": 28
     },
     {
       "rank": 23,
@@ -400,7 +430,8 @@
           "url": null,
           "file": "M1 DAA PCCST502 KTUNOTES.LIVE .pdf"
         }
-      ]
+      ],
+      "marks": 12
     },
     {
       "rank": 24,
@@ -409,7 +440,8 @@
       "tier": "high",
       "asked": 0,
       "papers": 8,
-      "notes": []
+      "notes": [],
+      "marks": 0
     },
     {
       "rank": 25,
@@ -425,7 +457,8 @@
           "url": "https://drive.google.com/file/d/1KFG-kXaxXvJYJ0vgzvVAal3wOGJRZ2gu/view",
           "file": "M2 DAA PCCST502 KTUNOTES.LIVE .pdf"
         }
-      ]
+      ],
+      "marks": 20
     },
     {
       "rank": 26,
@@ -434,7 +467,8 @@
       "tier": "high",
       "asked": 3,
       "papers": 8,
-      "notes": []
+      "notes": [],
+      "marks": 13
     },
     {
       "rank": 27,
@@ -450,7 +484,8 @@
           "url": null,
           "file": "M4 DAA PCCST502 KTUNOTES.LIVE.pdf"
         }
-      ]
+      ],
+      "marks": 21
     },
     {
       "rank": 28,
@@ -472,7 +507,8 @@
           "url": null,
           "file": "M1 DAA PCCST502 KTUNOTES.LIVE .pdf"
         }
-      ]
+      ],
+      "marks": 0
     },
     {
       "rank": 29,
@@ -488,7 +524,8 @@
           "url": "https://drive.google.com/file/d/1KFG-kXaxXvJYJ0vgzvVAal3wOGJRZ2gu/view",
           "file": "M2 DAA PCCST502 KTUNOTES.LIVE .pdf"
         }
-      ]
+      ],
+      "marks": 26
     },
     {
       "rank": 30,
@@ -497,7 +534,8 @@
       "tier": "quick",
       "asked": 6,
       "papers": 8,
-      "notes": []
+      "notes": [],
+      "marks": 22
     },
     {
       "rank": 31,
@@ -513,7 +551,8 @@
           "url": null,
           "file": "M4 DAA PCCST502 KTUNOTES.LIVE.pdf"
         }
-      ]
+      ],
+      "marks": 9
     },
     {
       "rank": 32,
@@ -529,7 +568,8 @@
           "url": "https://drive.google.com/file/d/1KFG-kXaxXvJYJ0vgzvVAal3wOGJRZ2gu/view",
           "file": "M2 DAA PCCST502 KTUNOTES.LIVE .pdf"
         }
-      ]
+      ],
+      "marks": 15
     },
     {
       "rank": 33,
@@ -545,7 +585,8 @@
           "url": null,
           "file": "M3 DAA PCCST502 KTUNOTES.LIVE.pdf"
         }
-      ]
+      ],
+      "marks": 14
     },
     {
       "rank": 34,
@@ -561,7 +602,8 @@
           "url": null,
           "file": "M3 DAA PCCST502 KTUNOTES.LIVE.pdf"
         }
-      ]
+      ],
+      "marks": 25
     },
     {
       "rank": 35,
@@ -577,7 +619,8 @@
           "url": "https://drive.google.com/file/d/1KFG-kXaxXvJYJ0vgzvVAal3wOGJRZ2gu/view",
           "file": "M2 DAA PCCST502 KTUNOTES.LIVE .pdf"
         }
-      ]
+      ],
+      "marks": 24
     },
     {
       "rank": 36,
@@ -593,7 +636,8 @@
           "url": "https://drive.google.com/file/d/1KFG-kXaxXvJYJ0vgzvVAal3wOGJRZ2gu/view",
           "file": "M2 DAA PCCST502 KTUNOTES.LIVE .pdf"
         }
-      ]
+      ],
+      "marks": 18
     },
     {
       "rank": 37,
@@ -615,7 +659,8 @@
           "url": null,
           "file": "M3 DAA PCCST502 KTUNOTES.LIVE.pdf"
         }
-      ]
+      ],
+      "marks": 8
     },
     {
       "rank": 38,
@@ -631,7 +676,8 @@
           "url": "https://drive.google.com/file/d/1KFG-kXaxXvJYJ0vgzvVAal3wOGJRZ2gu/view",
           "file": "M2 DAA PCCST502 KTUNOTES.LIVE .pdf"
         }
-      ]
+      ],
+      "marks": 7
     },
     {
       "rank": 39,
@@ -647,7 +693,8 @@
           "url": "https://drive.google.com/file/d/1KFG-kXaxXvJYJ0vgzvVAal3wOGJRZ2gu/view",
           "file": "M2 DAA PCCST502 KTUNOTES.LIVE .pdf"
         }
-      ]
+      ],
+      "marks": 6
     }
   ],
   "predicted": {

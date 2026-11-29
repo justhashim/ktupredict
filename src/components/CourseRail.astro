@@ -19,20 +19,10 @@ const sheets = [
 ].filter(Boolean) as { href: string; n: number; desc: string }[];
 ---
 <aside class="rail" aria-label="Study tools" data-share-title={shareName} data-share-url={pageUrl} data-share-text={shareName}>
-  <noscript><style>[data-js] {display: none !important;}</style></noscript>
   {archive && (
     <div class="progress r-progress">
       <svg class="ring" width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r={R} class="track" /><circle cx="28" cy="28" r={R} class="fill" stroke-dasharray={CIRC} stroke-dashoffset={CIRC * (1 - came / Math.max(total, 1))} transform="rotate(-90 28 28)" /></svg>
       <p class="ptext"><strong>{came} of {total}</strong> forecast topics came</p>
-    </div>
-  )}
-  {!archive && (
-    <div class="filter r-filter" data-js data-filters>
-      <p class="flabel" id="filter-h">Show module</p>
-      <div class="seg" role="group" aria-labelledby="filter-h">
-        <button type="button" data-filter="all" aria-pressed="true">All</button>
-        {Array.from({ length: c.pattern.modules }, (_, i) => i + 1).map((m) => <button type="button" data-filter={String(m)} aria-pressed="false">M{m}</button>)}
-      </div>
     </div>
   )}
   {sheets.length > 0 && (
@@ -62,15 +52,6 @@ const sheets = [
   .ptext strong { color: var(--fg); font: 700 var(--fs-md)/1.1 var(--display); display: block; }
   .ring .track { fill: none; stroke: var(--surface-2); stroke-width: 6; }
   .ring .fill { fill: none; stroke: var(--blue); stroke-width: 6; stroke-linecap: round; }
-  [data-js] { visibility: hidden; }
-  :global([data-js][data-ready]) { visibility: visible; }
-  .filter { display: grid; gap: var(--s2); }
-  .flabel { margin: 0; font: 500 var(--fs-xs)/1.4 var(--body); color: var(--muted); }
-  /* segmented control: a sliding light surface on a sunken track */
-  .seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; width: 100%; padding: 4px; gap: 2px; background: var(--surface-2); border-radius: var(--r-pill); }
-  .seg button { font: 600 0.95rem var(--body); border: 0; background: transparent; color: var(--muted); padding: 0 var(--s2); min-height: 44px; cursor: pointer; text-align: center; border-radius: var(--r-pill); transition: background-color var(--t-mid) var(--ease), color var(--t-mid) var(--ease), box-shadow var(--t-mid) var(--ease), transform var(--t-fast) var(--ease); }
-  .seg button:hover { color: var(--fg); }
-  .seg button[aria-pressed="true"] { background: var(--surface); color: var(--fg); box-shadow: 0 0 0 1px var(--line), inset 0 -2px 0 var(--cat, var(--fg)); }
   .sheets { display: grid; gap: var(--s3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
   .sheet {
     position: relative; overflow: hidden; display: grid; gap: var(--s2); align-content: start; padding: var(--s5) var(--s4) var(--s4);
@@ -93,12 +74,14 @@ const sheets = [
   .links a:hover::after { transform: translateX(3px) rotate(45deg); border-color: var(--accent); }
   .links a:hover { color: var(--accent); }
   @media (min-width: 1024px) { .sheets { grid-template-columns: 1fr; } }
-  /* below 1024px the rail dissolves so each piece takes its place in the page order: filter above the list, downloads below it */
+  /* below 1024px the rail dissolves: downloads sit right under the headline (two compact buttons), share links after the content */
   @media (max-width: 1023px) {
     .rail { display: contents; }
     .r-progress { order: 1; }
-    .r-filter { order: 1; position: sticky; top: 0; z-index: 5; background: var(--bg); padding: var(--s2) 0; margin: calc(-1 * var(--s2)) 0; }
-    .r-sheets { order: 3; }
+    .r-sheets { order: 1; grid-template-columns: 1fr 1fr; gap: var(--s2); }
+    .sheet { padding: var(--s3); gap: var(--s2); }
+    .sheet .s-desc { display: none; }
+    .sheet .s-get { margin-top: 0; padding: 0 var(--s2); }
     .r-support { display: none; }
     .r-links { order: 5; }
   }

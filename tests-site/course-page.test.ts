@@ -229,3 +229,57 @@ test('a course with no core branch gets no data-b (neutral), one with a core bra
   assert.doesNotMatch(header('PCEOT501'), /data-b=/);
   assert.match(header('PCCST502'), /data-b="cse"/);
 });
+
+test('module filter and order controls sit inside the topics section, before the list, and not in the rail', () => {
+  const a = daaHtmlSection();
+  const iTools = a.indexOf('data-tools'), iBoard = a.indexOf('class="board"');
+  assert.ok(iTools > 0 && iBoard > iTools, 'controls before list');
+  assert.ok(a.indexOf('id="topics-h"') < iTools);
+  assert.match(a, /By module[\s\S]*data-filter="all"[\s\S]*data-filter="4"/);
+  assert.match(a, /data-sort="rank"[^>]*aria-pressed="true"[\s\S]*By rank[\s\S]*data-sort="marks"[\s\S]*By marks/);
+  const rail = html.slice(html.indexOf('<aside class="rail"'), html.indexOf('</aside>'));
+  assert.ok(!/data-filter|data-sort|Show module/.test(rail));
+});
+
+function daaHtmlSection(): string {
+  const a = html.indexOf('<section id="topics"');
+  return html.slice(a, html.indexOf('</section>', a));
+}
+
+test('rows carry marks and rank order is the document order (no JavaScript needed)', () => {
+  const sec = daaHtmlSection();
+  const ranks = [...sec.matchAll(/data-rank="(\d+)"/g)].map((m) => Number(m[1]));
+  assert.deepEqual(ranks, [...ranks].sort((x, y) => x - y));
+  assert.equal([...sec.matchAll(/data-marks="\d+"/g)].length, daa.topics.length);
+});
+
+test('every row shows a tier pill', () => {
+  const sec = daaHtmlSection();
+  assert.equal([...sec.matchAll(/class="tier (must|high|quick)"/g)].length, daa.topics.length);
+});
+
+test('short note: collapsed details with points and a notes link, only where the topic has short notes', () => {
+  const sec = daaHtmlSection();
+  const withShort = daa.topics.filter((t: any) => t.short);
+  assert.ok(withShort.length >= 2);
+  assert.equal([...sec.matchAll(/<details class="short"/g)].length, withShort.length);
+  assert.ok(!/<details class="short"[^>]*open/.test(sec));
+  const first = sec.slice(sec.indexOf('<details class="short"'), sec.indexOf('</details>', sec.indexOf('<details class="short"')));
+  assert.match(first, /<summary>Short note<\/summary>/);
+  for (const p of withShort[0].short) assert.ok(first.includes(p));
+  assert.match(textOf(first), /For detail: Notes pages \d+–\d+/);
+  const linked = sec.slice(sec.indexOf('<details class="short"', sec.indexOf('<details class="short"') + 10));
+  assert.match(linked, /<p class="more">For detail: <a href="https:\/\/drive\.google\.com\/[^"]+"[^>]*>(Module 2 notes|Notes) pages 15–17/);
+});
+
+test('short note text is escaped, never markup', () => {
+  const h = readPage('XSS999');
+  assert.ok(!/<img src=x/.test(h));
+  assert.ok(h.includes('&lt;img src=x onerror=alert(1)&gt;'));
+  assert.ok(!/<script>alert\(2\)/.test(h));
+});
+
+test('print pages are unchanged by short notes', () => {
+  const h = readPage('print/PCCST502/set1');
+  assert.ok(!/Short note/.test(h));
+});

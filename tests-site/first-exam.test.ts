@@ -30,7 +30,7 @@ test('the badge reads at a glance and opens a short explanation', () => {
   assert.ok(textOf(box).startsWith('First exam: no past papers yet'), box.slice(0, 300));
   const why = textOf(box);
   assert.ok(why.includes(`${f.old_code} was not used: only ${Math.round(f.overlap * 100)}% of its questions fit this syllabus.`));
-  assert.ok(why.includes(`Set 1 and Set 2 cover ${f.covered} of ${f.of} topics.`));
+  assert.ok(why.includes(`Set 1 and Set 2 cover ${f.covered} of ${f.of} ${f.groups ? 'topic groups' : 'topics'}.`));
   assert.ok(!html.includes('data-first-exam'), 'no separate notice block');
 });
 

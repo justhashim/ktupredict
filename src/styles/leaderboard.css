@@ -12,11 +12,14 @@
 .topic .meta a:hover { text-decoration: underline; }
 .topic .meta .mod { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; color: var(--fg); }
 .topic .meta .mod::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--cat); }
-.topic .meta .tier { font-weight: 600; color: var(--fg); }
-.topic .meta .tier.must { color: var(--fg); border: 1px solid var(--line); background: var(--surface); border-radius: var(--r-pill); padding: 1px 8px; font-weight: 650; }
-.topic .meta .tier.quick { font-weight: 500; color: var(--muted); }
-.js .topic .meta .tier.must { opacity: 0; }
-.js .topic .meta .tier.must.in { animation: land var(--t-slow) var(--ease) forwards; animation-delay: calc(var(--i, 0) * 60ms); }
+/* tier: one pill shape on every row; weight of fill = urgency (solid, outlined, plain), all AA in both themes */
+.topic .meta .tier { font-weight: 650; padding: 1px 8px; border-radius: var(--r-pill); border: 1px solid var(--fg); white-space: nowrap; }
+.topic .meta .tier.must { background: var(--fg); color: var(--bg); }
+.topic .meta .tier.high { background: transparent; color: var(--fg); }
+.topic .meta .tier.quick { border-color: var(--line); color: var(--muted); font-weight: 600; }
+.topic .meta .mk { display: none; font-weight: 600; color: var(--fg); font-variant-numeric: tabular-nums; }
+#topics[data-sort="marks"] .topic .meta .mk { display: inline; }
+.topic .meta .nonotes { color: var(--muted); }
 .topic .chip { font: 700 var(--fs-xs)/1.5 var(--font); padding: 1px 8px; border-radius: var(--r-pill); white-space: nowrap; }
 .topic .chip.came { color: var(--success); background: var(--success-bg); }
 .topic .chip.no { color: var(--muted); background: var(--surface-2); font-weight: 500; }
@@ -45,7 +48,27 @@
 .topic .past .ph { font-size: var(--fs-xs); color: var(--muted); font-weight: 600; }
 .topic .past .pt { font-size: var(--fs-base); line-height: 1.6; color: var(--fg); }
 
-/* Reduced motion: the tags must stay visible. This loads after the .js opacity rule, so it wins on order. */
-@media (prefers-reduced-motion: reduce) {
-  .js .topic .meta .tier.must { opacity: 1; transform: none; }
-}
+
+/* controls above the list: one wrapping row of segmented controls (hidden until the script is ready) */
+.tools { display: flex; flex-wrap: wrap; gap: var(--s3) var(--s5); align-items: end; margin: 0 0 var(--s2); }
+.tools[data-js] { visibility: hidden; }
+.tools[data-js][data-ready] { visibility: visible; }
+.tgroup { display: grid; gap: var(--s1); }
+.tlabel { margin: 0; font: 500 var(--fs-xs)/1.4 var(--body); color: var(--muted); }
+.seg { display: inline-grid; grid-auto-flow: column; grid-auto-columns: minmax(44px, 1fr); padding: 3px; gap: 2px; background: var(--surface-2); border-radius: var(--r-ctl); }
+.seg button { font: 600 0.9rem var(--body); border: 0; background: transparent; color: var(--muted); padding: 0 var(--s3); min-height: 44px; cursor: pointer; white-space: nowrap; border-radius: calc(var(--r-ctl) - 2px); transition: background-color var(--t-mid) var(--ease), color var(--t-mid) var(--ease); }
+.seg button:hover { color: var(--fg); }
+.seg button[aria-pressed="true"] { background: var(--surface); color: var(--fg); box-shadow: 0 0 0 1px var(--line), inset 0 -2px 0 var(--cat, var(--fg)); }
+
+/* short note: a quiet disclosure with a few points and the pages to read for detail */
+.topic .short { margin-top: 2px; }
+.topic .short summary { cursor: pointer; list-style: none; font-size: var(--fs-xs); font-weight: 650; color: var(--blue); position: relative; display: inline-flex; gap: 6px; align-items: center; padding: 2px 0; }
+.topic .short summary:hover { text-decoration: underline; }
+.topic .short summary::-webkit-details-marker { display: none; }
+.topic .short summary::before { content: ""; width: 6px; height: 6px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(-45deg); transition: transform var(--t-mid) var(--ease); }
+.topic .short[open] summary::before { transform: rotate(45deg); }
+.topic .short summary::after { content: ""; position: absolute; inset: -10px -8px; }
+.topic .short .sbody { margin: 10px 0 4px; padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-sheet); display: grid; gap: 10px; max-width: 68ch; }
+.topic .short ul { margin: 0; padding-left: 1.1rem; display: grid; gap: 6px; font-size: var(--fs-base); line-height: 1.55; }
+.topic .short .more { margin: 0; font-size: var(--fs-xs); color: var(--muted); }
+.topic .short .more a { color: var(--blue); }
