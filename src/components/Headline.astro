@@ -22,20 +22,23 @@ const pct = (x: number) => `${Math.round(x)}%`;
   )}
 </div>
 <style>
-  .headline { display: grid; gap: var(--s3); }
+  .headline { display: grid; gap: var(--s4); }
   .headline p { margin: 0; }
-  .main { display: grid; gap: var(--s2); max-width: none; }
+  .main { display: grid; gap: var(--s1); max-width: none; }
   .main span { display: block; }
-  .l1 { font: 400 var(--fs-md)/1.2 var(--body); color: var(--muted); }
-  .l2 { font: 700 var(--fs-2xl)/1.1 var(--display); letter-spacing: -0.01em; }
-  .l2 .key { font-size: var(--fs-2xl); font-weight: 700; background: var(--hl); color: var(--on-hl); border-radius: 3px; padding: 0 0.1em; white-space: nowrap; }
-  .l2 .on { display: inline-block; vertical-align: baseline; margin-left: 0.3em; white-space: nowrap; font: 600 var(--fs-lg)/1.2 var(--display); }
-  @media (min-width: 1024px) { .l2, .l2 .key { font-size: var(--fs-3xl); } }
-  .l3 { font: 400 var(--fs-base)/1.4 var(--body); color: var(--muted); }
+  .l1 { font: 500 var(--fs-md)/1.3 var(--body); color: var(--muted); }
+  .l2 { font: 700 var(--fs-3xl)/1.02 var(--display); letter-spacing: -0.02em; }
+  .l2 .key { font-weight: 700; white-space: nowrap; background: linear-gradient(90deg, var(--amber), var(--amber-2)) no-repeat 0 94% / 100% 0.14em; padding-bottom: 0.04em; }
+  .js .l2 .key { background-size: 0 0.14em; animation: underline 900ms var(--ease) 500ms forwards; }
+  @keyframes underline { to { background-size: 100% 0.14em; } }
+  .l2 .on { display: inline-block; margin-left: 0.3em; white-space: nowrap; font: 600 var(--fs-lg)/1.2 var(--display); letter-spacing: -0.015em; color: var(--muted); }
+  @media (min-width: 1024px) { .l2 { font-size: var(--fs-4xl); } }
+  .l3 { font: 500 var(--fs-base)/1.4 var(--body); color: var(--muted); }
   .holdout, .bar, .caveat { max-width: 68ch; }
-  .holdout { font-size: var(--fs-base); color: var(--fg); }
-  /* the two warnings: margin red, loud, never collapsed */
-  .bar, .caveat { padding: var(--s3) var(--s4) var(--s3) var(--s4); border-left: 6px solid var(--margin); background: var(--margin-bg); color: var(--fg); font-size: var(--fs-base); border-radius: 0 var(--r-ctl) var(--r-ctl) 0; }
-  .bar strong { color: var(--margin-text); font-weight: 700; }
-  .caveat { font-weight: 700; }
+  .holdout { font-size: var(--fs-base); color: var(--muted); }
+  /* the two warnings: loud, never collapsed */
+  .bar, .caveat { padding: var(--s4) var(--s5); border: 1px solid var(--warn-line); background: var(--warn-bg); color: var(--fg); font-size: var(--fs-base); border-radius: var(--r-sheet); position: relative; padding-left: calc(var(--s5) + 14px); }
+  .bar::before, .caveat::before { content: ""; position: absolute; left: var(--s4); top: var(--s4); bottom: var(--s4); width: 4px; border-radius: 4px; background: var(--warn); }
+  .bar strong { color: var(--warn-text); font-weight: 700; }
+  .caveat { font-weight: 600; }
 </style>

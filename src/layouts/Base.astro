@@ -22,6 +22,7 @@ const ogImage = new URL('/og.png', Astro.site).href;
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <script is:inline>document.documentElement.classList.add("js")</script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
@@ -40,8 +41,8 @@ const ogImage = new URL('/og.png', Astro.site).href;
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
-    <meta name="theme-color" content="#F8FAFF" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0E1538" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#F5F6FB" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0B0F24" media="(prefers-color-scheme: dark)" />
     <link rel="preload" href={bodyFont} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -55,5 +56,8 @@ const ogImage = new URL('/og.png', Astro.site).href;
     <main id="main"><slot /></main>
     <Footer />
     <SearchPalette />
+    <script>
+      import '../scripts/reveal.ts';
+    </script>
   </body>
 </html>
