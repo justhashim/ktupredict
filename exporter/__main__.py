@@ -13,15 +13,20 @@ def main(argv: list[str] | None = None) -> int:
     ex.add_argument("--study", required=True, type=Path)
     ex.add_argument("--out", type=Path, default=Path("courses"))
     ex.add_argument("--catalogue", type=Path, default=Path("data/catalogue.json"))
+    ex.add_argument("--overrides", type=Path, default=None, help="owner overrides file (default: exporter/data/overrides.json)")
     ex.add_argument("--preview", action="store_true", help="also write failing courses, to courses-preview/")
     cat = sub.add_parser("catalogue", help="snapshot the ktunotes course list for the core branches")
     cat.add_argument("--skill", type=Path, default=Path.home() / ".claude/skills/ktu-exam-predictor")
     cat.add_argument("--out", type=Path, default=Path("data/catalogue.json"))
     args = ap.parse_args(argv)
     if args.cmd == "export":
-        from .export import report, run_export
+        from .export import DEFAULT_OVERRIDES, OverrideError, report, run_export
 
-        results = run_export(args.study, args.out, args.catalogue, args.preview)
+        try:
+            results = run_export(args.study, args.out, args.catalogue, args.preview, args.overrides or DEFAULT_OVERRIDES)
+        except OverrideError as e:
+            print(f"error: {e}", file=sys.stderr)
+            return 1
         print("\n".join(report(results)))
         return 0
     from .catalogue import run_catalogue

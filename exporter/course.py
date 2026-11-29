@@ -63,10 +63,13 @@ def _headline_dict(h: Headline | None) -> dict | None:
                 "gain_pp": ho.gain_pp, "optimistic": ho.optimistic}}
 
 
-def build_course(ci: CourseInput, catalogue_entry: dict | None) -> tuple[dict, GateResult]:
+def build_course(ci: CourseInput, catalogue_entry: dict | None,
+                 override: dict | None = None) -> tuple[dict, GateResult]:
     res = ci.results
     h = headline(ci)
-    result = gate(ci, h)
+    result = gate(ci, h, (override or {}).get("waive", ()))
+    if result.released_under_bar is not None:
+        result.released_under_bar["reason"] = (override or {}).get("reason", "")
     vocab = build_vocab(ci)
     set1, why = build_set1(ci, vocab)
     if set1 is None:
@@ -120,6 +123,8 @@ def build_course(ci: CourseInput, catalogue_entry: dict | None) -> tuple[dict, G
         "pdf": {"set1": f"/pdf/{code}-set1.pdf" if set1 else None,
                 "set2": f"/pdf/{code}-set2.pdf" if set2 else None},
     }
+    if result.passed and result.released_under_bar is not None:
+        course["released_under_bar"] = dict(result.released_under_bar)
     if not result.passed:
         course["preview_reasons"] = list(result.reasons)
     return course, result

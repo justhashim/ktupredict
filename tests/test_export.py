@@ -44,7 +44,7 @@ class ExportTests(unittest.TestCase):
         import exporter.export as ex
         real = ex.build_course
 
-        def boom(ci, entry):
+        def boom(ci, entry, *a):
             if ci.code == "PCEOT501":
                 raise RuntimeError("kaboom")
             return real(ci, entry)
