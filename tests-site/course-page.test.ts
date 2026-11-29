@@ -108,7 +108,7 @@ test('notes with an allowed url are links', () => {
 test('only allowed hrefs in main', () => {
   const ok = (u: string) => {
     const x = new URL(u);
-    return x.protocol === 'https:' && (x.hostname === 'drive.google.com' || x.hostname === 'ktunotes.in' || x.hostname === 'ktunotes.live' || x.hostname.endsWith('.ktunotes.live') || x.hostname === 'docs.google.com' || (x.hostname === 'wa.me' && x.pathname === '/'));
+    return x.protocol === 'https:' && (x.hostname === 'drive.google.com' || x.hostname === 'ktunotes.in' || x.hostname === 'ktunotes.live' || x.hostname.endsWith('.ktunotes.live') || x.hostname === 'docs.google.com' || (x.hostname === 'wa.me' && x.pathname === '/') || x.href === 'https://www.buymeachai.in/hashimmohamed');
   };
   for (const page of [html, xss]) {
     for (const m of main(page).matchAll(/href="(https?:[^"]+)"/g)) assert.ok(ok(m[1].replace(/&amp;/g, '&')), m[1]);

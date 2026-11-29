@@ -1,5 +1,6 @@
 ---
 import Logo from './Logo.astro';
+import { SUPPORT } from '../site.config.ts';
 ---
 <header class="site-header">
   <div class="in">
@@ -10,6 +11,7 @@ import Logo from './Logo.astro';
     </a>
     <nav aria-label="Main">
       <a href="/about/">About</a>
+      <a href={SUPPORT.url} rel="noopener noreferrer" target="_blank" class="support-link">Support</a>
     </nav>
   </div>
 </header>
