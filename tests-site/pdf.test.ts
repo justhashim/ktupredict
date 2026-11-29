@@ -41,7 +41,7 @@ test('every live course has its PDFs on disk, labelled, with the footer', () => 
         ? (set === 'set1' ? 'Set 1: official model paper questions' : 'Set 2')
         : set === 'set1' ? 'Set 1: built from the most repeated past questions' : 'Set 2: built from the next most repeated past questions';
       assert.ok(t.includes(`KTUPredict practice paper, ${which}. Not an official KTU paper.`), `${file} label`);
-      assert.ok(t.includes(`ktupredict.vercel.app/${c.code} · topics and notes pages for every question`), `${file} footer`);
+      assert.ok(t.includes(`ktupredict.live/${c.code} · topics and notes pages for every question`), `${file} footer`);
       assert.match(t, /Not affiliated with APJ Abdul Kalam Technological University/);
       assert.match(t, /PART A/i);
       assert.match(t, /PART B/i);
@@ -59,7 +59,7 @@ test('footer on every page', () => {
       const file = path.join('public', rel);
       for (let p = 1; p <= pages(file); p++) {
         const t = pdfText(file, ['-f', String(p), '-l', String(p)]);
-        assert.ok(t.includes(`ktupredict.vercel.app/${c.code}`), `${file} page ${p}`);
+        assert.ok(t.includes(`ktupredict.live/${c.code}`), `${file} page ${p}`);
         assert.ok(t.includes('Not affiliated with APJ Abdul Kalam Technological University'), `${file} page ${p} disclaimer`);
       }
     }

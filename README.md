@@ -1,6 +1,6 @@
 # <img src="public/apple-touch-icon.png" alt="" width="36" height="36"> KTUPredict
 
-I built [KTUPredict](https://ktupredict.vercel.app) to answer a question before a KTU exam: what should I study first?
+I built [KTUPredict](https://ktupredict.live) to answer a question before a KTU exam: what should I study first?
 
 Search for a course code or browse by branch and semester. If a forecast is ready, you'll see the topics I'd start with, the notes pages to read, and practice papers when available. If the course isn't ready yet, you can request it from its page.
 
@@ -48,7 +48,7 @@ Run `python3 -m exporter catalogue` to refresh [`data/catalogue.json`](data/cata
 
 ## How forecasts work
 
-The predictor gathers past papers and module notes, maps questions to syllabus topics, and ranks the topics. The Python exporter checks those results and writes [course JSON](courses/). Astro turns the JSON into the course pages. The [About page](https://ktupredict.vercel.app/about/) explains the numbers students see.
+The predictor gathers past papers and module notes, maps questions to syllabus topics, and ranks the topics. The Python exporter checks those results and writes [course JSON](courses/). Astro turns the JSON into the course pages. The [About page](https://ktupredict.live/about/) explains the numbers students see.
 
 The headline estimates how many marks the top topics covered in rolling tests on past papers. It uses the smallest tested study share that reached 75% of marks, up to 60% of the syllabus. If no share reached 75%, it uses the 60% result. When we have a newer paper that was kept out of the ranking, the page shows that result separately.
 
