@@ -1,0 +1,8 @@
+/pdf/*
+  X-Robots-Tag: noindex
+
+/print/*
+  X-Robots-Tag: noindex
+
+https://:worker.:account.workers.dev/*
+  X-Robots-Tag: noindex

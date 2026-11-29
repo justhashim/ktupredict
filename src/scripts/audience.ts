@@ -10,7 +10,7 @@ export function measure() {
     /(^|\.)(google\.[a-z.]+|bing\.com|duckduckgo\.com)$/.test(referrer) ? 'search' : 'other';
   const send = (event: string, value = 1) => {
     void fetch('/api/measure', {
-      method: 'POST', credentials: 'omit', referrerPolicy: 'no-referrer', keepalive: true,
+      method: 'POST', credentials: 'omit', referrerPolicy: 'origin', keepalive: true,
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ page: page.startsWith('branch/') ? 'branch' : page || 'home', device, event, value }),
     }).catch(() => {});

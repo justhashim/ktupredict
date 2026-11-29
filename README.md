@@ -5,7 +5,7 @@
 # KTUPredict
 
 [![tests](https://github.com/justhashim/ktupredict/actions/workflows/tests.yml/badge.svg)](https://github.com/justhashim/ktupredict/actions/workflows/tests.yml)
-[![Live site](https://img.shields.io/badge/live-ktupredict.live-111?style=flat-square)](https://ktupredict.live)
+[![Live site](https://img.shields.io/badge/live-ktupredict.live-111?style=flat-square)](https://www.ktupredict.live)
 ![Node.js](https://img.shields.io/badge/Node.js-%3E%3D22.22-3c873a?style=flat-square)
 
 [Run locally](#run-locally) · [Publish a course](#publish-a-course) · [How forecasts work](#how-forecasts-work)
@@ -14,7 +14,7 @@
 
 </div>
 
-I built [KTUPredict](https://ktupredict.live) to answer a question before a KTU exam: what should I study first?
+I built [KTUPredict](https://www.ktupredict.live) to answer a question before a KTU exam: what should I study first?
 
 Search for a course code or browse by branch and semester. If a forecast is ready, you'll see the topics I'd start with, the notes pages to read, and practice papers when available. If the course isn't ready yet, you can request it from its page.
 
@@ -23,7 +23,7 @@ Search for a course code or browse by branch and semester. If a forecast is read
 
 ## Run locally
 
-The site already has [course JSON](courses/) checked in, so you can start it without the predictor or a Vercel project.
+The site already has [course JSON](courses/) checked in, so you can start it without the predictor or a Cloudflare account.
 
 > [!IMPORTANT]
 > Use Node.js 22.22 or later and the pnpm version pinned in [`package.json`](package.json).
@@ -60,15 +60,31 @@ The site tests build [fixture pages](site-fixtures/) before running. The exporte
    > To see why a skipped course didn't pass, add `--preview` to the export command and start Astro with `COURSES_DIR=courses-preview pnpm run dev`.
 
 3. Run `pnpm run pdf` to regenerate the practice papers in `public/pdf/`. Install Playwright's Chromium first if you haven't already. The script removes PDFs no longer listed in the course data.
-4. Run both test suites, then open a pull request with the course JSON, PDFs, and any catalogue changes. GitHub Actions runs the suites on the PR, Vercel builds a preview, and `main` deploys after the merge.
+4. Run both test suites, then open a pull request with the course JSON, PDFs, and any catalogue changes. GitHub Actions runs the suites on the PR.
 
 Check the Google Form responses to see which courses people are asking for. The form is configured in [`src/site.config.ts`](src/site.config.ts).
 
 Run `python3 -m exporter catalogue` to refresh [`data/catalogue.json`](data/catalogue.json) from ktunotes. It keeps CSE, ECE, EEE, Mechanical, and Civil. If the predictor skill lives somewhere else, pass its directory with `--skill`.
 
+## Deploy to Cloudflare
+
+[`wrangler.jsonc`](wrangler.jsonc) builds the static Astro site, serves `dist/` as Workers Static Assets, and routes `/api/measure` to the Worker. Each asset, including each PDF, must be at most 25 MiB.
+
+```sh
+pnpm exec wrangler login
+pnpm exec wrangler deploy
+pnpm exec wrangler secret put UPSTASH_REDIS_REST_URL
+pnpm exec wrangler secret put UPSTASH_REDIS_REST_TOKEN
+PUBLIC_AUDIENCE_METRICS=1 PUBLIC_CLOUDFLARE_ANALYTICS_TOKEN=your-site-token pnpm exec wrangler deploy
+```
+
+Use the existing Upstash REST URL and write token (formerly `KV_REST_API_URL` and `KV_REST_API_TOKEN` on Vercel) to keep the daily counters. The report's `AUDIENCE_READ_TOKEN` stays local. Set up [Cloudflare Web Analytics](https://developers.cloudflare.com/web-analytics/get-started/) for `www.ktupredict.live` in manual snippet mode, then use its public site token in the build. Manual mode lets the site respect Do Not Track and Global Privacy Control. For automatic deployments, connect `main` in Workers Builds, use `pnpm exec wrangler deploy` as the deploy command, and set the same public build variables there.
+
+Before cutover, use the `workers.dev` URL to verify the pages, PDF downloads, sitemap, and `X-Robots-Tag: noindex`. To cut over, activate the `ktupredict.live` Cloudflare zone with the existing DNS records, attach `www.ktupredict.live` as the Worker's Custom Domain, and set an apex-to-`www` permanent redirect preserving the path and query string. Test HTTPS and both hostnames before detaching Vercel. After cutover, check the `www` sitemap in Google Search Console and inspect a published course URL.
+
 ## How forecasts work
 
-The predictor gathers past papers and module notes, maps questions to syllabus topics, and ranks the topics. The Python exporter checks those results and writes [course JSON](courses/). Astro turns the JSON into the course pages. The [About page](https://ktupredict.live/about/) explains the numbers students see.
+The predictor gathers past papers and module notes, maps questions to syllabus topics, and ranks the topics. The Python exporter checks those results and writes [course JSON](courses/). Astro turns the JSON into the course pages. The [About page](https://www.ktupredict.live/about/) explains the numbers students see.
 
 The headline estimates how many marks the top topics covered in rolling tests on past papers. It uses the smallest tested study share that reached 75% of marks, up to 60% of the syllabus. If no share reached 75%, it uses the 60% result. When we have a newer paper that was kept out of the ranking, the page shows that result separately.
 
@@ -108,5 +124,5 @@ Set 1 regroups questions from the model paper. Set 2 comes from `practice.json`,
 | [`exporter/`](exporter/) | Python checks and export from predictor files to course JSON. |
 | [`courses/`](courses/) and [`data/`](data/) | Published course data and the course catalogue. |
 | [`scripts/pdf.mjs`](scripts/pdf.mjs) | Practice PDF generation. |
-| [`api/measure.js`](api/measure.js) and [`private/`](private/) | Audience analytics: one counter function and a local-only report (`pnpm run analytics`). |
+| [`worker/index.js`](worker/index.js) and [`private/`](private/) | Audience analytics: one counter endpoint and a local-only report (`pnpm run analytics`). |
 | [`tests/`](tests/) and [`tests-site/`](tests-site/) | Exporter and site tests. |

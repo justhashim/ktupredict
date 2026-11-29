@@ -16,7 +16,7 @@ const MAIN = new Set(['/', '/about/']);
 
 export default defineConfig({
   devToolbar: { enabled: false },
-  site: 'https://ktupredict.live',
+  site: 'https://www.ktupredict.live',
   integrations: [sitemap({
     filter: (page) => {
       const p = new URL(page).pathname;
