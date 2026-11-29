@@ -18,7 +18,7 @@ const sems = SEMESTERS.map((s) => {
 }).filter((s) => s.count > 0);
 ---
 <Base title={`${b.name}, ${sc.label}: KTU courses by semester | KTUPredict`} description={`Every KTU ${b.name} ${sc.label} course by semester, with exam forecasts where they are ready.`}>
-  <div class="wrap">
+  <div class="wrap" data-b={b.slug}>
     <header class="bhead">
       <Crumbs items={[{ href: '/', label: 'Home' }, { href: `/branch/${b.slug}/`, label: b.short }, { label: sc.label }]} />
       <div class="title">
@@ -45,7 +45,7 @@ const sems = SEMESTERS.map((s) => {
 <style>
   .bhead { display: grid; gap: var(--s4); }
   .title { display: flex; gap: var(--s4); align-items: center; }
-  .icon { flex: none; display: grid; place-items: center; width: 84px; height: 84px; background: var(--blue-100); color: var(--blue); border-radius: var(--r-sheet); }
+  .icon { flex: none; display: grid; place-items: center; width: 84px; height: 84px; background: var(--cat-bg); color: var(--cat); border-radius: var(--r-sheet); }
   .title h1 { margin-bottom: var(--s1); }
   .semgrid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: var(--s3); }
   .semgrid li { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-sheet); transition: border-color var(--t-mid); }

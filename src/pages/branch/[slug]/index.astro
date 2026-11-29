@@ -13,14 +13,14 @@ const cat = getCatalogue().filter((e) => e.branches.includes(b.name));
 const options = SCHEMES.map((s) => ({ ...s, count: cat.filter((e) => e.scheme === s.id).length })).filter((s) => s.count > 0);
 ---
 <Base title={`${b.name}: pick your scheme | KTUPredict`} description={`KTU ${b.name} courses for the 2024 and 2019 schemes.`}>
-  <div class="wrap">
+  <div class="wrap" data-b={b.slug}>
     <header class="bhead">
       <Crumbs items={[{ href: '/', label: 'Home' }, { label: b.short }]} />
       <div class="title">
         <span class="icon"><BranchIcon icon={b.icon} size={56} /></span>
         <div>
           <h1>{b.name}</h1>
-          <p class="sub">Which scheme are you on? Courses and papers differ between the two.</p>
+          <p class="sub">Which scheme are you on?</p>
         </div>
       </div>
     </header>
@@ -30,7 +30,6 @@ const options = SCHEMES.map((s) => ({ ...s, count: cat.filter((e) => e.scheme ==
           <a class="scheme" href={`/branch/${b.slug}/${s.id}/`} data-scheme={s.id}>
             <span class="yr">{s.id}</span>
             <span class="lbl">{s.label}</span>
-            <span class="who">{s.who}</span>
             <span class="cnt">{s.count} courses</span>
           </a>
         </li>
@@ -44,7 +43,7 @@ const options = SCHEMES.map((s) => ({ ...s, count: cat.filter((e) => e.scheme ==
 <style>
   .bhead { display: grid; gap: var(--s4); }
   .title { display: flex; gap: var(--s4); align-items: center; }
-  .icon { flex: none; display: grid; place-items: center; width: 84px; height: 84px; background: var(--blue-100); color: var(--blue); border-radius: var(--r-sheet); }
+  .icon { flex: none; display: grid; place-items: center; width: 84px; height: 84px; background: var(--cat-bg); color: var(--cat); border-radius: var(--r-sheet); }
   .title h1 { margin-bottom: var(--s1); }
   .schemes { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: var(--s3); max-width: 760px; }
   .scheme { display: grid; gap: 2px; padding: var(--s5); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-sheet); color: var(--fg); text-decoration: none; position: relative; transition: border-color var(--t-mid); }
@@ -53,7 +52,6 @@ const options = SCHEMES.map((s) => ({ ...s, count: cat.filter((e) => e.scheme ==
   .scheme:hover::after { transform: translateX(3px) rotate(45deg); border-color: var(--blue); }
   .yr { font: 750 var(--fs-3xl)/1 var(--font); font-variation-settings: "wdth" 82; color: var(--blue); margin-bottom: var(--s2); }
   .lbl { font-weight: 700; }
-  .who { color: var(--muted); font-size: var(--fs-xs); }
   .cnt { margin-top: var(--s3); font-size: var(--fs-xs); font-weight: 700; color: var(--blue); }
   :global(.scheme[data-last]) { border-color: var(--blue); }
 </style>

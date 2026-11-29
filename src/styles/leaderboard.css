@@ -10,17 +10,18 @@
 .topic .meta { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; font-size: var(--fs-xs); line-height: 1.4; color: var(--muted); max-width: none; }
 .topic .meta a { color: var(--blue); text-decoration: none; }
 .topic .meta a:hover { text-decoration: underline; }
+.topic .meta .mod { font-weight: 700; color: var(--cat); background: var(--cat-bg); padding: 2px 8px; border-radius: var(--r-pill); }
 .topic .meta .tier { font-weight: 600; color: var(--fg); }
-.topic .meta .tier.must { color: var(--blue); background: var(--blue-100); border-radius: var(--r-pill); padding: 2px 8px; font-weight: 700; }
+.topic .meta .tier.must { color: var(--accent-fg); background: var(--blue); border-radius: var(--r-pill); padding: 2px 8px; font-weight: 700; }
 .topic .meta .tier.quick { font-weight: 500; color: var(--muted); }
 .js .topic .meta .tier.must { opacity: 0; }
 .js .topic .meta .tier.must.in { animation: land var(--t-slow) var(--ease) forwards; animation-delay: calc(var(--i, 0) * 60ms); }
 .topic .chip { font: 700 var(--fs-xs)/1.5 var(--font); padding: 1px 8px; border-radius: var(--r-pill); white-space: nowrap; }
-.topic .chip.came { color: var(--accent-fg); background: var(--blue); }
+.topic .chip.came { color: var(--success); background: var(--success-bg); }
 .topic .chip.no { color: var(--muted); background: var(--surface-2); font-weight: 500; }
 
 .topic .wbar { display: block; height: 4px; width: 100%; max-width: 200px; border-radius: 2px; background: var(--track); overflow: hidden; margin-top: 4px; }
-.topic .wbar::after { content: ""; display: block; height: 100%; width: calc(var(--weight) * 100%); background: var(--bar); border-radius: 2px; }
+.topic .wbar::after { content: ""; display: block; height: 100%; width: calc(var(--weight) * 100%); background: var(--cat, var(--bar)); border-radius: 2px; }
 
 .topic.after .rank { color: var(--muted); }
 .topic.after .tname { font-weight: 550; }
@@ -42,9 +43,3 @@
 .topic .past ol li + li { border-top: 1px solid var(--line); padding-top: 14px; }
 .topic .past .ph { font-size: var(--fs-xs); color: var(--muted); font-weight: 600; }
 .topic .past .pt { font-size: var(--fs-base); line-height: 1.6; color: var(--fg); }
-@media (min-width: 640px) {
-  .topic .body { position: relative; }
-  .topic:has(.past) .tname { padding-right: 10rem; }
-  .topic .past summary { position: absolute; top: 0; right: 0; }
-  .topic .past[open] ol { margin-top: 6px; }
-}
