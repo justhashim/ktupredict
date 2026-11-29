@@ -3353,9 +3353,9 @@
      "topic": "GRAPH_TRAVERSALS_DFS_BFS_EDGE_CLASSIFICA_CATEGOR",
      "p": 0.00040521177517906996,
      "q_p": null,
-     "sessions": ["Jan 2024 CST306"],
-     "latest": "Write the Depth First Search algorithm and state its time complexity.",
-     "new": false,
+     "sessions": [],
+     "latest": "Explain: Graph Traversals: BFS and DFS and Their Analysis: category, starting, order",
+     "new": true,
      "checked": true
     }
    ],
@@ -3405,9 +3405,9 @@
       "topic": "GRAPH_TRAVERSALS_DFS_BFS_EDGE_CLASSIFICA_VERTEX",
       "p": 0.02556167238192271,
       "q_p": null,
-      "sessions": ["Jan 2024 CST306"],
-      "latest": "Explain how breadth first search finds the shortest path in an unweighted graph.",
-      "new": false,
+      "sessions": [],
+      "latest": "Explain: Graph Traversals: BFS and DFS and Their Analysis: vertex, set, let",
+      "new": true,
       "checked": true
      }
     ]

@@ -101,6 +101,28 @@ class PaperTests(unittest.TestCase):
         self.assertIsNone(build_set2(PCEOT, V_PCEOT, s1))
 
     def test_unfillable_slot(self):
+        """No topic in the module has a clean past wording: only then is Set 1 unfillable."""
+        res = copy.deepcopy(CN.results)
+        key = res["paper"]["2"]["A"][0]["topic"]
+        m2 = {t["key"] for t in res["topics"] if t["module"] == 2}
+        for f in res["questions"]:
+            if f["topic"] in m2:
+                f["wordings"] = [GARBLED]
+                f["latest"] = GARBLED
+                f["checked"] = False
+        for items in [res["paper"]["2"]["A"], *res["paper"]["2"]["B"]]:
+            for item in items:
+                item["latest"] = GARBLED
+        papers = copy.deepcopy(CN.papers)
+        for p in papers:
+            for q in p["questions"]:
+                q["topics"] = [t for t in q.get("topics", []) if t not in m2]
+        ci = dataclasses.replace(CN, results=res, papers=papers)
+        s1, why = build_set1(ci, V_CN)
+        self.assertIsNone(s1)
+        self.assertIn(f"Part A slot 3 ({key}): no clean wording", why)
+
+    def test_unfillable_slot_one_topic_takes_next_in_module(self):
         res = copy.deepcopy(CN.results)
         item = res["paper"]["2"]["A"][0]
         key = item["topic"]
@@ -114,10 +136,9 @@ class PaperTests(unittest.TestCase):
             for q in p["questions"]:
                 if key in q.get("topics", []):
                     q["topics"] = []
-        ci = dataclasses.replace(CN, results=res, papers=papers)
-        s1, why = build_set1(ci, V_CN)
-        self.assertIsNone(s1)
-        self.assertEqual(why, [f"Part A slot 3 ({key}): no clean wording"])
+        s1, why = build_set1(dataclasses.replace(CN, results=res, papers=papers), V_CN)
+        self.assertEqual(why, [])
+        self.assertNotIn(key, topics_of(s1))
 
     def test_older_clean_wording_used(self):
         res = copy.deepcopy(CN.results)
@@ -176,11 +197,47 @@ class PaperTests(unittest.TestCase):
         self.assertEqual(why, [])
         self.assertFalse(any(q["text"].startswith("Explain: ") for q in all_questions(s1)))
 
-    def test_made_up_explain_question_without_fallback_is_unfillable(self):
+    def test_made_up_explain_question_without_fallback_takes_next_topic_in_module(self):
         ci, key = self._daa_with_made_up(strip_fallbacks=True)
         s1, why = build_set1(ci, V_DAA)
+        self.assertEqual(why, [])
+        self.assertNotIn(key, topics_of(s1))
+        self.assertIn(key, {t["key"] for t in ci.results["topics"]})  # still in the study list
+
+    def test_daa_set1_skips_topics_with_no_real_past_question(self):
+        # The raw DAA fixture has two made-up 'Explain:' slots in module 2 (CATEGOR and VERTEX).
+        s1, why = build_set1(DAA, V_DAA)
+        self.assertEqual(why, [])
+        used = topics_of(s1)
+        skipped = {"GRAPH_TRAVERSALS_DFS_BFS_EDGE_CLASSIFICA_CATEGOR", "GRAPH_TRAVERSALS_DFS_BFS_EDGE_CLASSIFICA_VERTEX"}
+        self.assertFalse(used & skipped)
+        self.assertFalse(any(q["text"].startswith("Explain: ") for q in all_questions(s1)))
+        mod = {t["key"]: t["module"] for t in DAA.results["topics"]}
+        reserved = {i["topic"] for i in DAA.results["paper"]["2"]["A"]} | {
+            i["topic"] for o in DAA.results["paper"]["2"]["B"] for i in o}
+        new = [q for q in all_questions(s1) if q["topic"] not in {
+            i["topic"] for m in DAA.results["paper"].values() for i in m["A"]} | {
+            i["topic"] for m in DAA.results["paper"].values() for o in m["B"] for i in o}]
+        self.assertEqual(len(new), 2)
+        self.assertTrue(all(mod[q["topic"]] == 2 and q["topic"] not in reserved for q in new))
+        self.assertEqual(len({q["topic"] for q in all_questions(s1)}), len(all_questions(s1)))
+        self.assertEqual(len({q["text"] for q in all_questions(s1)}), len(all_questions(s1)))
+
+    def test_set1_unfillable_only_when_no_topic_in_module_can_fill(self):
+        res = copy.deepcopy(DAA.results)
+        mod = {t["key"]: t["module"] for t in res["topics"]}
+        m2 = {k for k, m in mod.items() if m == 2}
+        for f in res["questions"]:
+            if f["topic"] in m2:
+                f["wordings"] = []
+                f["latest"] = "Explain: " + f["topic"]
+        papers = copy.deepcopy(DAA.papers)
+        for p in papers:
+            for q in p["questions"]:
+                q["topics"] = [t for t in q.get("topics", []) if t not in m2]
+        s1, why = build_set1(dataclasses.replace(DAA, results=res, papers=papers), V_DAA)
         self.assertIsNone(s1)
-        self.assertEqual(why, [f"Part A slot 3 ({key}): no clean wording"])
+        self.assertTrue(all("no clean wording" in w for w in why))
 
     def test_new_flag_or_empty_sessions_is_not_clean(self):
         for patch in ({"new": True}, {"sessions": []}):

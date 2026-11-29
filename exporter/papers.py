@@ -89,39 +89,82 @@ def _b_label(base: int, idx: int, part: int, parts: int) -> str:
     return f"{n}{chr(ord('a') + part)}" if parts > 1 else str(n)
 
 
+def _seen_in(ci: CourseInput, text: str) -> list[str]:
+    key = _norm(text)
+    return [str(p.get("label")) for p in ci.papers if _usable_paper(p)
+            and any(_norm(q.get("text") or "") == key for q in p.get("questions", []))]
+
+
+def _substitute(ci: CourseInput, vocab, module: int, skipped: str, part: str, reserved: set[str],
+                texts: set[str], parts: dict[str, set[str]]) -> dict | None:
+    """Next-ranked topic of the module with a real, clean past wording (the skipped topic stays in the study list)."""
+    ranked = sorted((t for t in ci.results["topics"] if t.get("module") == module), key=lambda t: t["rank"])
+    skipped_rank = next((t["rank"] for t in ranked if t["key"] == skipped), 0)
+    ranked = [t for t in ranked if t["rank"] > skipped_rank] + [t for t in ranked if t["rank"] < skipped_rank]
+    for t in ranked:
+        if t["key"] in reserved:
+            continue
+        found = [w for w in _fallback_wordings(ci, t["key"])
+                 if not MADE_UP.match(w) and _clean_text(w, vocab) and _norm(w) not in texts]
+        if not found:
+            continue
+        text = strip_notes(next((w for w in found if part in parts.get(_norm(w), set())), found[0]))
+        return {"topic": t["key"], "text": text, "sessions": _seen_in(ci, text)}
+    return None
+
+
 def build_set1(ci: CourseInput, vocab) -> tuple[PaperSet | None, list[str]]:
     pat = ci.subject["pattern"]
     index = _part_b_marks_index(ci)
+    parts = _parts_index(ci)
     reasons: list[str] = []
     a: list[Question] = []
     b: list[dict] = []
     b_base = _b_numbers(ci)
     opt_idx = 0
+    used: set[str] = set()
+    texts: set[str] = set()
     for m in _modules(ci):
         mod = ci.results["paper"][str(m)]
+        reserved = used | {i["topic"] for i in mod.get("A", [])} | {i["topic"] for o in mod.get("B", []) for i in o}
+
+        def pick(item: dict, part: str):
+            """(topic, text, seen) for a slot, or None: skip a topic with no real wording, take the module's next."""
+            text = _clean_wording(ci, vocab, item)
+            if text is not None:
+                reserved.add(item["topic"])
+                texts.add(_norm(text))
+                return item["topic"], text, list(item.get("sessions", []))
+            sub = _substitute(ci, vocab, m, item["topic"], part, reserved, texts, parts)
+            if sub is None:
+                return None
+            reserved.add(sub["topic"])
+            texts.add(_norm(sub["text"]))
+            return sub["topic"], sub["text"], sub["sessions"]
+
         for item in mod.get("A", []):
             n = len(a) + 1
-            text = _clean_wording(ci, vocab, item)
-            if text is None:
+            got = pick(item, "A")
+            if got is None:
                 reasons.append(f"Part A slot {n} ({item['topic']}): no clean wording")
-                text = ""
-            a.append({"n": str(n), "text": text, "marks": pat["part_a_marks"], "topic": item["topic"],
-                      "seen": list(item.get("sessions", []))})
+                got = (item["topic"], "", [])
+            a.append({"n": str(n), "text": got[1], "marks": pat["part_a_marks"], "topic": got[0], "seen": got[2]})
         options = []
         for option in mod.get("B", []):
-            texts = []
+            picks = []
             for item in option:
-                t = _clean_wording(ci, vocab, item)
-                if t is None:
+                got = pick(item, "B")
+                if got is None:
                     reasons.append(f"Part B question {_b_label(b_base, opt_idx, 0, 1)} ({item['topic']}): no clean wording")
-                texts.append(t or "")
-            marks = _option_marks(texts, pat["part_b_marks"], index)
-            parts = [
-                {"n": _b_label(b_base, opt_idx, i, len(option)), "text": texts[i], "marks": marks[i],
-                 "topic": option[i]["topic"], "seen": list(option[i].get("sessions", []))}
+                    got = (item["topic"], "", [])
+                picks.append(got)
+            marks = _option_marks([g[1] for g in picks], pat["part_b_marks"], index)
+            parts_out = [
+                {"n": _b_label(b_base, opt_idx, i, len(option)), "text": picks[i][1], "marks": marks[i],
+                 "topic": picks[i][0], "seen": picks[i][2]}
                 for i in range(len(option))
             ]
-            options.append(parts)
+            options.append(parts_out)
             opt_idx += 1
         b.append({"module": m, "options": options})
     if reasons:
