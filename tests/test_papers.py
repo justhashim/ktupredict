@@ -320,6 +320,98 @@ class PaperTests(unittest.TestCase):
         vc = [q for q in all_questions(s2) if "vertex cover" in q["text"].lower() and "NP" in q["text"]]
         self.assertLessEqual(len(vc), 1, [q["text"] for q in vc])
 
+    def _module2_only(self, keep):
+        """CN with every module 2 topic outside `keep` stripped of wordings (like a course with one model paper)."""
+        res = copy.deepcopy(CN.results)
+        m2 = {t["key"] for t in res["topics"] if t["module"] == 2}
+        drop = m2 - set(keep)
+        for f in res["questions"]:
+            if f["topic"] in drop:
+                f["wordings"] = []
+                f["latest"] = GARBLED
+                f["checked"] = False
+        for items in [res["paper"]["2"]["A"], *res["paper"]["2"]["B"]]:
+            for item in items:
+                if item["topic"] in drop:
+                    item["latest"] = GARBLED
+        papers = copy.deepcopy(CN.papers)
+        for p in papers:
+            for q in p["questions"]:
+                q["topics"] = [t for t in q.get("topics", []) if t not in drop]
+        return res, papers
+
+    def test_reserved_topics_not_reused_from_past_papers(self):
+        res, papers = self._module2_only({"TCP", "LS", "DV"})
+        papers = [{**p, "model": False} for p in papers]
+        s1, why = build_set1(dataclasses.replace(CN, results=res, papers=papers), V_CN)
+        self.assertIsNone(s1)
+        self.assertTrue(why and all("no clean wording" in w for w in why))
+
+    def test_reserved_topics_reused_with_new_wording_when_module_has_no_free_topic(self):
+        res, papers = self._module2_only({"TCP", "LS", "DV"})
+        papers = [{**p, "model": True} for p in papers]  # their wordings count as official model-paper text
+        ci = dataclasses.replace(CN, results=res, papers=papers)
+        s1, why = build_set1(ci, V_CN)
+        self.assertEqual(why, [])
+        m2 = [q for q in all_questions({"A": s1["A"][2:4], "B": [s1["B"][1]]})]
+        self.assertEqual(len(m2), 6)
+        self.assertLessEqual({q["topic"] for q in m2}, {"TCP", "LS", "DV"})
+        self.assertTrue(all(q["text"] and is_clean(q["text"], V_CN) for q in m2))
+        # never the same text twice in one paper
+        norm = [" ".join(q["text"].split()) for q in all_questions(s1)]
+        self.assertEqual(len(set(norm)), len(norm))
+
+    def test_repeated_slot_wording_is_swapped_when_module_has_another(self):
+        res = copy.deepcopy(CN.results)
+        a = res["paper"]["2"]["A"]
+        s0, _ = build_set1(CN, V_CN)
+        a[1]["latest"] = s0["A"][2]["text"]  # module 2's second Part A slot now repeats its first
+        a[1]["sessions"] = ["x"]
+        s1, why = build_set1(dataclasses.replace(CN, results=res), V_CN)
+        self.assertEqual(why, [])
+        norm = [" ".join(q["text"].split()) for q in all_questions(s1)]
+        self.assertEqual(len(set(norm)), len(norm))
+
+    def test_reuse_never_passes_with_a_repeated_question(self):
+        for keep in ({"DV"}, {"LS"}, {"ARQ"}, {"TCP", "DV"}, {"LS", "DV"}):
+            res, papers = self._module2_only(keep)
+            papers = [{**p, "model": True} for p in papers]
+            s1, _ = build_set1(dataclasses.replace(CN, results=res, papers=papers), V_CN)
+            if s1 is None:
+                continue
+            norm = [" ".join(q["text"].split()) for q in all_questions(s1)]
+            self.assertEqual(len(set(norm)), len(norm), keep)
+
+    def test_second_pass_cannot_repeat_text(self):
+        res, papers = self._module2_only({"TCP"})
+        seen_tcp = False
+        for f in res["questions"]:
+            if f["topic"] == "TCP":
+                f["wordings"] = [] if seen_tcp else f["wordings"][:1]
+                seen_tcp = True
+        for p in papers:
+            for q in p["questions"]:
+                q["topics"] = []
+        s1, why = build_set1(dataclasses.replace(CN, results=res, papers=papers), V_CN)
+        self.assertIsNone(s1)
+        self.assertTrue(why and all("no clean wording" in w for w in why))
+
+    def test_empty_part_b_option_skipped_and_numbering_consecutive(self):
+        res = copy.deepcopy(CN.results)
+        res["paper"]["2"]["B"].insert(0, [])
+        ci = dataclasses.replace(CN, results=res)
+        s1, why = build_set1(ci, V_CN)
+        self.assertEqual(why, [])
+        self.assertEqual(len(s1["B"][1]["options"]), 2)
+        base = build_set1(CN, V_CN)[0]
+        self.assertEqual(s1, base)
+        res["paper"]["2"]["B"] = [[]]
+        s1, why = build_set1(dataclasses.replace(CN, results=res), V_CN)
+        self.assertEqual(why, [])
+        self.assertEqual(s1["B"][1]["options"], [])
+        self.assertEqual([q["n"] for q in s1["B"][2]["options"][0]], ["11a", "11b"])
+        self.assertIsNotNone(build_set2(dataclasses.replace(CN, results=res), V_CN, s1))
+
     def test_split_marks(self):
         self.assertEqual(split_marks(9, 2), [5, 4])
         self.assertEqual(split_marks(14, 2), [7, 7])

@@ -159,7 +159,7 @@ class ExportTests(unittest.TestCase):
         for f in res["questions"]:
             if f["topic"] == item["topic"]:
                 f["checked"] = False
-        papers = copy.deepcopy(ci.papers)
+        papers = [p for p in copy.deepcopy(ci.papers) if not p.get("model")]  # no model-paper wordings to reuse
         for p in papers:
             for q in p["questions"]:
                 if item["topic"] in q.get("topics", []):
