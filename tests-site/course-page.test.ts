@@ -18,7 +18,7 @@ test('title and headline', () => {
   assert.match(html, /<title>PCCST502 Design and Analysis of Algorithms: important topics and predicted paper \| KTUPredict<\/title>/);
   assert.match(html, /<link rel="canonical" href="https:\/\/ktupredict\.vercel\.app\/PCCST502\/"/);
   const h = daa.headline;
-  assert.ok(text.includes(`Study these ${h.n} topics → about ${h.score}/60 on past papers (random picks: ${h.random}/60)`), text.slice(0, 600));
+  assert.ok(text.includes(`Study the top ${h.n} topics about ${h.score}/60 on past papers Random picks: ${h.random}/60`), text.slice(0, 600));
   assert.ok(!/on the model paper|on the last paper/.test(text));
 });
 
@@ -40,13 +40,13 @@ test('even-with-random caveat only when the holdout gain is below 5 points', () 
 test('no holdout line without a holdout', () => {
   const t = textOf(main(xss));
   assert.ok(!/newest paper/.test(t));
-  assert.match(t, /on past papers \(random picks/);
+  assert.match(t, /on past papers Random picks/);
 });
 
 test('headline never says last paper', () => {
   for (const code of ['PCEOT501', 'BTK101']) {
     const t = textOf(main(readPage(code)));
-    assert.match(t, /Study these \d+ topics → about \d+\/60 on past papers \(random picks: \d+\/60\)/);
+    assert.match(t, /Study the top \d+ topics about \d+\/60 on past papers Random picks: \d+\/60/);
     assert.ok(!/on the last paper/.test(t));
   }
   assert.ok(!/href="\/pdf\/BTK101/.test(readPage('BTK101')));
@@ -95,7 +95,7 @@ test('topic rows', () => {
 
 test('notes without url show pages, never an empty href', () => {
   const t = textOf(main(html));
-  assert.ok(t.includes('Module 1 notes · pages 42–52'));
+  assert.ok(t.includes('Notes p. 42–52'));
   assert.ok(!/href=""/.test(html));
   assert.ok(!/href="null"/.test(html));
   assert.ok(!/href="undefined"/.test(html));
@@ -108,11 +108,22 @@ test('notes with an allowed url are links', () => {
 test('only allowed hrefs in main', () => {
   const ok = (u: string) => {
     const x = new URL(u);
-    return x.protocol === 'https:' && (x.hostname === 'drive.google.com' || x.hostname === 'ktunotes.in' || x.hostname === 'ktunotes.live' || x.hostname.endsWith('.ktunotes.live') || x.hostname === 'docs.google.com');
+    return x.protocol === 'https:' && (x.hostname === 'drive.google.com' || x.hostname === 'ktunotes.in' || x.hostname === 'ktunotes.live' || x.hostname.endsWith('.ktunotes.live') || x.hostname === 'docs.google.com' || (x.hostname === 'wa.me' && x.pathname === '/'));
   };
   for (const page of [html, xss]) {
-    for (const m of main(page).matchAll(/href="(https?:[^"]+)"/g)) assert.ok(ok(m[1]), m[1]);
+    for (const m of main(page).matchAll(/href="(https?:[^"]+)"/g)) assert.ok(ok(m[1].replace(/&amp;/g, '&')), m[1]);
   }
+});
+
+test('the only wa.me link is the rail share link: https, root path, one encoded text parameter naming this page', () => {
+  for (const [page, code] of [[html, 'PCCST502'], [xss, 'XSS999']] as const) {
+    const links = [...main(page).matchAll(/href="(https?:\/\/wa\.me[^"]*)"/g)].map((m) => m[1].replace(/&amp;/g, '&'));
+    assert.equal(links.length, 1);
+    const u = new URL(links[0]);
+    assert.deepEqual([u.protocol, u.hostname, u.pathname, [...u.searchParams.keys()]], ['https:', 'wa.me', '/', ['text']]);
+    assert.ok(u.searchParams.get('text')!.endsWith(`exam forecast: https://ktupredict.vercel.app/${code}/`), u.search);
+  }
+  assert.match(textOf(main(html)), /Share with your class/);
 });
 
 test('xss text is escaped', () => {
@@ -174,9 +185,31 @@ test('below-the-bar notice shows for an overridden course only, under the headli
   const t = textOf(h);
   const notice = 'Below our usual bar: on past papers this ranking beat random picks by about 8 points; we normally require 10. It was released early for the 1 Dec exam. Use it as a rough priority and cover every module.';
   assert.ok(t.includes(notice), t.slice(0, 900));
-  assert.ok(t.indexOf(notice) > t.indexOf('on past papers (random picks'));
+  assert.ok(t.indexOf(notice) > t.indexOf('Random picks:'));
   assert.ok(t.indexOf(notice) < t.indexOf('newest paper, not used to rank'));
   assert.ok(t.includes('On the Nov 2026 (newest paper, not used to rank)'));
   assert.ok(t.includes('about even with random picks. Cover every module.'));
   for (const c of ['PCCST502', 'PCEOT501', 'BTK101']) assert.doesNotMatch(textOf(main(readPage(c))), /Below our usual bar/);
+  // the badge must not claim a pass right above the warning
+  assert.ok(t.includes('Released early, below our usual bar'));
+  assert.doesNotMatch(t, /Passed quality check/);
+});
+
+test('page layout: rail after the headline, in one column order; cut line; no checkboxes; no third-party scripts', () => {
+  const h = readPage('PCCST503');
+  assert.ok(h.indexOf('class="rail"') > h.indexOf('Random picks:'));
+  assert.ok(h.indexOf('class="rail"') < h.indexOf('id="topics"'));
+  const hl = loadFixture('PCCST503').headline;
+  assert.ok(textOf(main(h)).includes(`Your ${hl.n} topics end here: about ${hl.score}/60 on past papers`));
+  assert.ok(!/done-box|type="checkbox"/.test(h));
+  assert.ok(!/localStorage/.test(h));
+  assert.ok(!/<script[^>]+src="https?:/.test(h));
+  assert.match(h, /rel="preload"[^>]+as="font"/);
+  const t = textOf(main(readPage('PCCST503')));
+  assert.match(t, /Request another course/);
+  assert.match(t, /Topic \d+/);
+  const rows = readPage('PCCST503').match(/<li[^>]*class="topic[^"]*"[^>]*>/g) ?? [];
+  assert.equal(rows.filter((r) => /\bafter\b/.test(r)).length, rows.length - loadFixture('PCCST503').headline.n);
+  // expandable past questions use <details> so they work without JavaScript
+  assert.match(h, /<details class="past"[\s\S]*?2 past questions/);
 });

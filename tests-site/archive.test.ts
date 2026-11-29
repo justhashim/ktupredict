@@ -18,7 +18,8 @@ test('archive page leads with the score in the big headline', () => {
   assert.match(html, /<strong class="key"[^>]*>\d+\/60<\/strong>/);
   assert.ok(text.includes('This forecast was rebuilt without the real paper by the automatic pipeline, then scored against it. It is a past result, not a promise.'));
   assert.ok(!text.includes('Passed quality check'));
-  assert.ok(!/Study these \d+ topics/.test(text));
+  assert.ok(!/Study the top \d+ topics/.test(text));
+  assert.match(html, /<p class="badge"[^>]*>Exam over<\/p>/);
 });
 
 test('score curve table lists forecast and random at each share', () => {
@@ -28,15 +29,15 @@ test('score curve table lists forecast and random at each share', () => {
 });
 
 test('topic rows say came with marks, or did not come; came gets the highlighter', () => {
-  const rows = html.match(/<li class="topic"[\s\S]*?<\/li>/g) ?? [];
+  const rows = html.match(/<li class="topic[ "][\s\S]*?<\/li>/g) ?? [];
   assert.equal(rows.length, arc.topics.length);
   arc.topics.forEach((tp: any, i: number) => {
     const r = textOf(rows[i]);
     if (tp.came) {
-      assert.ok(r.includes(`came, ${tp.marks} marks`), r);
+      assert.ok(r.includes(`Came: ${tp.marks} marks`), r);
       assert.match(rows[i], /class="[^"]*\bcame\b/);
     } else {
-      assert.ok(r.includes("didn't come"), r);
+      assert.ok(r.includes("Didn't come"), r);
       assert.ok(!/class="[^"]*\bcame\b/.test(rows[i]));
     }
   });
@@ -73,16 +74,17 @@ test('the real paper is listed with the forecast topic and its rank', () => {
   assert.match(sec, /forecast topic \d+/);
 });
 
-test('home has a How we did line linking to the archive page', () => {
+test('home has a How we did line linking to the archive page, and the archive is in Ready now with its score', () => {
   const h = readPage('');
   const t = textOf(main(h));
   assert.ok(t.includes('How we did'));
-  const sec = h.slice(h.indexOf('id="how-we-did"'), h.indexOf('id="browse"'));
+  const sec = h.slice(h.indexOf('id="how-we-did"'), h.indexOf('id="ready"'));
   assert.ok(sec.includes('href="/ARC502/"'));
-  assert.ok(textOf(sec).includes(`top ${a.n} topics covered ${a.score}/60 of the ${a.exam} paper (random picks: ${a.random}/60)`), textOf(sec));
-  // an archive is not "ready now"
-  const ready = h.slice(h.indexOf('id="ready"'), h.indexOf('id="how-we-did"'));
-  assert.ok(!ready.includes('/ARC502/'));
+  assert.ok(textOf(sec).includes(`the top ${a.n} topics covered ${a.score}/60 of the real paper (random picks: ${a.random}/60). See how`), textOf(sec));
+  const ready = h.slice(h.indexOf('id="ready"'), h.indexOf('id="browse"'));
+  assert.ok(ready.includes('/ARC502/'));
+  assert.ok(textOf(ready).includes(`Exam over: ${a.score}/60`), textOf(ready));
+  assert.ok(textOf(ready).includes('Forecast'));
 });
 
 test('archive pages are in the sitemap, not-ready pages are not', () => {

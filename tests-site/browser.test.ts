@@ -50,34 +50,6 @@ test('hostile text never runs script', async () => {
   await page.close();
 });
 
-test('checkboxes toggle when localStorage throws', async () => {
-  const ctx = await browser.newContext();
-  await ctx.addInitScript(() => {
-    Object.defineProperty(window, 'localStorage', { get() { throw new DOMException('denied', 'SecurityError'); } });
-  });
-  const page = await ctx.newPage();
-  const errors: string[] = [];
-  page.on('pageerror', (e) => errors.push(String(e)));
-  await page.goto(`${base}/PCCST502/`);
-  const rows = await page.locator('li.topic').count();
-  assert.equal(rows, daa.topics.length);
-  await page.locator('#t1 input.done-box').check();
-  assert.equal(await page.locator('#t1').getAttribute('class').then((c) => /is-done/.test(c ?? '')), true);
-  assert.equal((await page.locator('[data-progress]').textContent())?.trim(), `1 / ${rows} done`);
-  assert.deepEqual(errors, []);
-  await ctx.close();
-});
-
-test('done ticks persist across reloads when storage works', async () => {
-  const ctx = await browser.newContext();
-  const page = await ctx.newPage();
-  await page.goto(`${base}/PCCST502/`);
-  await page.locator('#t2 input.done-box').check();
-  await page.reload();
-  assert.equal(await page.locator('#t2 input.done-box').isChecked(), true);
-  await ctx.close();
-});
-
 test('module filter hides other modules', async () => {
   const page = await browser.newPage();
   await page.goto(`${base}/PCCST502/`);
@@ -95,6 +67,10 @@ test('with JavaScript off every topic shows and no dead controls', async () => {
   await page.goto(`${base}/PCCST502/`);
   assert.equal(await page.locator('li.topic:visible').count(), daa.topics.length);
   assert.equal(await page.locator('[data-filters]').isVisible(), false);
+  assert.equal(await page.locator('.rail .share').isVisible(), true);
+  // a past-questions row opens with no JavaScript
+  const d = page.locator('details.past').first();
+  if (await d.count()) { await d.locator('summary').click(); assert.equal(await d.evaluate((e) => (e as HTMLDetailsElement).open), true); }
   await ctx.close();
 });
 
@@ -104,5 +80,75 @@ test('search finds a course by old code', async () => {
   await page.locator('#search').fill('cst306');
   await page.locator('.search .results a').first().waitFor();
   assert.match((await page.locator('.search .results a').first().getAttribute('href')) ?? '', /^\/PCCST502\/$/);
+  await page.close();
+});
+
+test('palette: Ctrl+K opens, groups, arrows move, Escape closes and returns focus; empty state; slash opens', async () => {
+  const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  await page.goto(`${base}/PCCST503/`);
+  await page.keyboard.press('Control+k');
+  const dlg = page.locator('dialog#palette');
+  await dlg.waitFor({ state: 'visible' });
+  await page.locator('#palette-input').fill('comp');
+  await page.locator('.p-row').first().waitFor();
+  assert.ok((await page.locator('.p-grp').allTextContents()).includes('All courses'));
+  await page.locator('#palette-input').fill('');
+  await page.waitForFunction(() => document.querySelector('.p-grp')?.textContent === 'Ready now');
+  const first = await page.locator('.p-row.active').getAttribute('id');
+  await page.keyboard.press('ArrowDown');
+  assert.notEqual(await page.locator('.p-row.active').getAttribute('id'), first);
+  await page.keyboard.press('Tab');
+  assert.equal(await page.evaluate(() => document.activeElement?.id), 'palette-input');
+  await page.locator('#palette-input').fill('xyz');
+  assert.equal((await page.locator('.p-empty').textContent())?.trim(), "No course matches 'xyz'. Try the course code, like PCCST503.");
+  await page.keyboard.press('Escape');
+  assert.equal(await dlg.isVisible(), false);
+  await page.waitForFunction(() => (document.activeElement as HTMLElement | null)?.hasAttribute('data-search-open'));
+  await page.keyboard.press('/');
+  await dlg.waitFor({ state: 'visible' });
+  await page.locator('#palette-input').fill('pccst503');
+  await page.locator('.p-row').first().waitFor();
+  await page.keyboard.press('Enter');
+  await page.waitForURL(/\/PCCST503\/$/);
+  await page.close();
+});
+
+test('with JavaScript off the header search is a link to the home search', async () => {
+  const ctx = await browser.newContext({ javaScriptEnabled: false });
+  const page = await ctx.newPage();
+  await page.goto(`${base}/PCCST503/`);
+  assert.equal(await page.locator('a[data-search-open]').getAttribute('href'), '/#search');
+  await ctx.close();
+});
+
+test('palette still opens when localStorage throws (nothing here uses storage)', async () => {
+  const ctx = await browser.newContext();
+  await ctx.addInitScript(() => { Object.defineProperty(window, 'localStorage', { get() { throw new DOMException('denied', 'SecurityError'); } }); });
+  const page = await ctx.newPage();
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(String(e)));
+  await page.goto(`${base}/PCCST503/`);
+  await page.keyboard.press('Control+k');
+  await page.locator('dialog#palette').waitFor({ state: 'visible' });
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+test('375px: no horizontal scroll with the palette open, and 24px-or-more tap targets in the rail', async () => {
+  const page = await browser.newPage({ viewport: { width: 375, height: 812 } });
+  await page.goto(`${base}/PCCST503/`);
+  for (const b of await page.locator('.seg button').all()) assert.ok(((await b.boundingBox())?.height ?? 0) >= 44);
+  await page.locator('a[data-search-open]').click();
+  await page.locator('dialog#palette').waitFor({ state: 'visible' });
+  const w = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
+  assert.ok(w[0] <= w[1]);
+  await page.close();
+});
+
+test('rank numbers never wrap and rows stay compact at 1280px', async () => {
+  const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  await page.goto(`${base}/PCCST503/`);
+  const ranks = await page.locator('.topic .rank').evaluateAll((els) => els.map((e) => e.getBoundingClientRect().height));
+  assert.ok(ranks.every((h) => h < 40), String(ranks));
   await page.close();
 });
