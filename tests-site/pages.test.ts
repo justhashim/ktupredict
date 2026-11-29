@@ -27,7 +27,7 @@ test('home browse: one tile per core branch, each opening its branch page', () =
   const slugs = { 'Computer Science and Engineering': 'cse', 'Electronics and Communication Engineering': 'ece', 'Electrical and Electronics Engineering': 'eee', 'Mechanical Engineering': 'me', 'Civil Engineering': 'ce' };
   for (const [b, slug] of Object.entries(slugs)) {
     assert.ok(t.includes(b), b);
-    assert.match(html, new RegExp(`<a class="btile" href="/branch/${slug}/(2024|2019)/" data-branch="${b}"`));
+    assert.match(html, new RegExp(`<a class="btile spot" data-spot href="/branch/${slug}/(2024|2019)/" data-branch="${b}"`));
     assert.ok(pageExists(`branch/${slug}`), slug);
   }
   assert.ok(t.includes('Which scheme are you on?'));
@@ -173,7 +173,7 @@ test('home scheme grids: each has a heading, each radio has a non-empty grid, an
   for (const id of radios) {
     assert.match(html, new RegExp(`<h3[^>]*id="th-${id}"[^>]*>${id} scheme</h3>`));
     const ul = html.match(new RegExp(`<ul[^>]*data-tiles="${id}"[^>]*>([\\s\\S]*?)</ul>`));
-    assert.ok(ul && /class="btile"/.test(ul[1]), `grid ${id} has tiles`);
+    assert.ok(ul && /class="btile[ "]/.test(ul[1]), `grid ${id} has tiles`);
   }
   assert.equal((html.match(/data-tiles="/g) ?? []).length, radios.length);
   // the :has() hiding sits inside @supports, so browsers without it show both grids under their headings
