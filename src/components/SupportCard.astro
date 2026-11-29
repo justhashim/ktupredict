@@ -1,7 +1,7 @@
 ---
 // "Buy me a chai", shown only after the student has got something: next to the downloads,
 // at the end of the study list, and on a finished exam's result. Never a popup, never before the content.
-// The copy is plain: who made it, that it is free, what a chai keeps going. No guilt, no fake counts.
+// The copy is plain: made by students for students, that it is free, what a chai keeps going. No guilt, no fake counts.
 import { SUPPORT } from '../site.config.ts';
 interface Props { variant?: 'rail' | 'end' | 'result'; course?: string }
 const { variant = 'end', course } = Astro.props;
@@ -13,7 +13,7 @@ const lead = {
 ---
 <aside class:list={['support', variant]} aria-label="Support KTUPredict">
   <p class="lead">{lead}</p>
-  <p class="why">KTUPredict is free, with no ads and no sign-up. {SUPPORT.name}, a KTU student, builds and runs it. A chai keeps new courses coming before your exams.</p>
+  <p class="why">KTUPredict is free, with no ads and no sign-up. Made by students, for students. A chai keeps new courses coming before your exams.</p>
   <a class="chai" href={SUPPORT.url} rel="noopener noreferrer" target="_blank">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9Z" /><path d="M16 11h1.5a2.5 2.5 0 0 1 0 5H16" /><path class="steam" d="M8 3.5c0 1 1 1.2 1 2.2M12 3.5c0 1 1 1.2 1 2.2" /></svg>
     Buy me a chai<span class="sr-only"> (opens in a new tab)</span>
