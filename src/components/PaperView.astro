@@ -1,7 +1,7 @@
 ---
 import type { PaperSet, PaperQuestion } from '../lib/courses.ts';
-interface Props { set: PaperSet; partAMarks: number; partBMarks: number }
-const { set, partAMarks, partBMarks } = Astro.props;
+interface Props { set: PaperSet; partAMarks: number; partBMarks: number; archive?: boolean }
+const { set, partAMarks, partBMarks, archive = false } = Astro.props;
 const marks = (q: PaperQuestion) => `${q.marks} mark${q.marks === 1 ? '' : 's'}`;
 ---
 <div class="paper">
@@ -12,7 +12,7 @@ const marks = (q: PaperQuestion) => `${q.marks} mark${q.marks === 1 ? '' : 's'}`
         <span class="qn">{q.n}</span>
         <div>
           <p class="qt">{q.text}</p>
-          <p class="qm"><span class="mk">{marks(q)}</span>{q.seen.length > 0 && <span>asked {q.seen.join(', ')}</span>}{q.topic_rank != null && <a href={`#t${q.topic_rank}`}>topic {q.topic_rank} and notes</a>}</p>
+          <p class="qm"><span class="mk">{marks(q)}</span>{q.seen.length > 0 && <span>asked {q.seen.join(', ')}</span>}{q.topic_rank != null && <a href={`#t${q.topic_rank}`}>topic {q.topic_rank} and notes</a>}{archive && <span class:list={['res', { hit: q.topic_came }]}>{q.topic_came ? 'topic came' : 'topic did not come'}</span>}</p>
         </div>
       </li>
     ))}
@@ -30,7 +30,7 @@ const marks = (q: PaperQuestion) => `${q.marks} mark${q.marks === 1 ? '' : 's'}`
                 <span class="qn">{q.n}</span>
                 <div>
                   <p class="qt">{q.text}</p>
-                  <p class="qm"><span class="mk">{marks(q)}</span>{q.seen.length > 0 && <span>asked {q.seen.join(', ')}</span>}{q.topic_rank != null && <a href={`#t${q.topic_rank}`}>topic {q.topic_rank} and notes</a>}</p>
+                  <p class="qm"><span class="mk">{marks(q)}</span>{q.seen.length > 0 && <span>asked {q.seen.join(', ')}</span>}{q.topic_rank != null && <a href={`#t${q.topic_rank}`}>topic {q.topic_rank} and notes</a>}{archive && <span class:list={['res', { hit: q.topic_came }]}>{q.topic_came ? 'topic came' : 'topic did not come'}</span>}</p>
                 </div>
               </li>
             ))}
@@ -52,6 +52,8 @@ const marks = (q: PaperQuestion) => `${q.marks} mark${q.marks === 1 ? '' : 's'}`
   .qt { margin: 0; }
   .qm { margin: 4px 0 0; font-size: var(--fs-s); color: var(--sheet-muted); display: flex; flex-wrap: wrap; gap: 2px 16px; }
   .qm .mk { font-weight: 700; color: var(--sheet-fg); }
+  .qm .res { font-weight: 700; }
+  .qm .res.hit { color: var(--on-hl); background-image: linear-gradient(var(--hl), var(--hl)); background-size: 100% 100%; padding: 0 0.25em; border-radius: 2px; }
   .group { display: grid; gap: 4px; }
   .glabel { margin: 8px 0 0; font-weight: 700; }
   .or { margin: 0; padding: 6px 0; text-align: center; font: 700 var(--fs-s) var(--body); color: var(--sheet-muted); border-bottom: 1px solid var(--sheet-line); }

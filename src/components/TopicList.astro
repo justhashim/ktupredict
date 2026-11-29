@@ -1,28 +1,32 @@
 ---
 import type { Topic } from '../lib/courses.ts';
 import { isAllowedUrl, pagesText, TIER_LABEL } from '../lib/links.ts';
-interface Props { topics: Topic[]; code: string; modules: number }
-const { topics, code, modules } = Astro.props;
+interface Props { topics: Topic[]; code: string; modules: number; archive?: boolean }
+const { topics, code, modules, archive = false } = Astro.props;
 ---
 <section id="topics" class="topics" data-course={code} aria-labelledby="topics-h">
   <h2 id="topics-h">Topics, ranked</h2>
-  <p class="sub">Study from the top. Tick a topic when you are done; ticks stay in this browser only.</p>
-  <div class="controls" data-filters hidden>
+  {archive
+    ? <p class="sub">The forecast's topics in ranked order, each marked with whether it came in the real paper.</p>
+    : <p class="sub">Study from the top. Tick a topic when you are done; ticks stay in this browser only.</p>}
+  {!archive && <div class="controls" data-filters hidden>
     <div class="seg" role="group" aria-label="Filter by module">
       <button type="button" data-filter="all" aria-pressed="true">All</button>
       {Array.from({ length: modules }, (_, i) => i + 1).map((m) => <button type="button" data-filter={String(m)} aria-pressed="false">M{m}</button>)}
     </div>
     <span class="progress" data-progress hidden aria-live="polite"></span>
-  </div>
+  </div>}
   <ol class="list">
     {topics.map((t) => (
       <li class="topic" id={`t${t.rank}`} data-module={t.module} data-rank={t.rank} value={t.rank}>
         <span class="rank">{t.rank}</span>
         <div class="main">
-          <p class="tname"><span class="tn">{t.name}</span></p>
+          <p class="tname"><span class:list={['tn', { came: archive && t.came }]}>{t.name}</span></p>
           <p class="meta">
             <span class="mod">Module {t.module}</span>
-            <span class={`tier ${t.tier}`}>{TIER_LABEL[t.tier]}</span>
+            {archive
+              ? <span class:list={['result', { hit: t.came }]}>{t.came ? `came, ${t.marks} marks` : "didn't come"}</span>
+              : <span class={`tier ${t.tier}`}>{TIER_LABEL[t.tier]}</span>}
             <span class="asked">asked in {t.asked} of {t.papers} papers</span>
           </p>
           {t.notes.length === 0 ? (
@@ -41,14 +45,14 @@ const { topics, code, modules } = Astro.props;
             ))
           )}
         </div>
-        <label class="done"><input type="checkbox" class="done-box" data-rank={t.rank} /> <span>studied</span></label>
+        {!archive && <label class="done"><input type="checkbox" class="done-box" data-rank={t.rank} /> <span>studied</span></label>}
       </li>
     ))}
   </ol>
 </section>
-<script>
+{!archive && <script>
   import '../scripts/topics.ts';
-</script>
+</script>}
 <style>
   .topics { display: grid; gap: 14px; }
   .controls { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; position: sticky; top: 0; background: var(--bg); padding: 10px 0; z-index: 5; border-bottom: 2px solid var(--fg); }
@@ -68,6 +72,9 @@ const { topics, code, modules } = Astro.props;
   .meta { margin: 0; display: flex; gap: 4px 16px; flex-wrap: wrap; align-items: baseline; font-size: var(--fs-s); color: var(--muted); }
   .tier { font-weight: 700; color: var(--fg); }
   .tier.quick { font-weight: 400; color: var(--muted); }
+  .result { font-weight: 700; color: var(--muted); }
+  .result.hit { color: var(--fg); }
+  .tn.came { background-image: linear-gradient(var(--hl), var(--hl)); background-size: 100% 100%; color: var(--on-hl); }
   .notes { margin: 0; font-size: var(--fs-s); }
   .file { color: var(--muted); }
   .done { grid-column: 2; display: inline-flex; gap: 10px; align-items: center; font-size: var(--fs-s); color: var(--muted); padding: 0 0 12px 14px; border-left: 2px solid var(--margin); min-height: 44px; cursor: pointer; }

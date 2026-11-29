@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Headline from '../components/Headline.astro';
+import ArchiveScore from '../components/ArchiveScore.astro';
 import PaperView from '../components/PaperView.astro';
 import TopicList from '../components/TopicList.astro';
 import Confidence from '../components/Confidence.astro';
@@ -20,8 +21,13 @@ interface Props { course: Course | null; entry: CatalogueEntry | null }
 const { course, entry } = Astro.props;
 const code = (course ?? entry)!.code;
 const name = (course ?? entry)!.name;
-const title = `${code} ${name}: important topics and predicted paper | KTUPredict`;
-const description = course
+const archive = course?.status === 'archive' ? course : null;
+const title = archive
+  ? `${code} ${name}: exam over, how the forecast did | KTUPredict`
+  : `${code} ${name}: important topics and predicted paper | KTUPredict`;
+const description = archive
+  ? `${name} (${code}): the forecast scored against the real ${archive.archive!.exam} paper. A past result, not a promise.`
+  : course
   ? `${name} (${code}): ranked topics, notes pages and ${course.backup ? 'two predicted papers' : 'a predicted paper'} for the KTU exam.`
   : `${name} (${code}): not ready yet. Request it and the most-requested KTU courses get forecast next.`;
 ---
@@ -34,11 +40,14 @@ const description = course
           <h1>{course.name}</h1>
           {course.branches.length > 0 && <p class="sub">{course.branches.join(', ')}</p>}
           {course.old_codes.length > 0 && <p class="sub">Earlier codes: {course.old_codes.join(', ')}</p>}
-          {course.status === 'live'
+          {course.status === 'archive'
+            ? <p class="badge">Archive: a past result</p>
+            : course.status === 'live'
             ? <p class="badge">Passed quality check</p>
             : <p class="preview">PREVIEW: failed gate because {(course.preview_reasons ?? []).join('; ')}</p>}
         </header>
-        {course.headline && <Headline h={course.headline} bar={course.released_under_bar} />}
+        {archive?.archive && <ArchiveScore a={archive.archive} />}
+        {!archive && course.headline && <Headline h={course.headline} bar={course.released_under_bar} />}
         {(course.pdf.set1 || course.pdf.set2) && (
           <div class="sheets">
             {course.pdf.set1 && (
@@ -47,7 +56,7 @@ const description = course
                 <span class="s-title"><span class="hl">Set 1</span></span>
                 <span class="s-desc">The most repeated past questions, laid out like the real exam.</span>
                 <span class="s-lines" aria-hidden="true"></span>
-                <span class="s-get">Download Set 1 (PDF)</span>
+                <span class="s-get">Download Set 1 (PDF){archive && ', as predicted'}</span>
               </a>
             )}
             {course.pdf.set2 && (
@@ -56,34 +65,53 @@ const description = course
                 <span class="s-title"><span class="hl">Set 2</span></span>
                 <span class="s-desc">The next most repeated questions, in case Set 1 misses.</span>
                 <span class="s-lines" aria-hidden="true"></span>
-                <span class="s-get">Download Set 2 (PDF)</span>
+                <span class="s-get">Download Set 2 (PDF){archive && ', as predicted'}</span>
               </a>
             )}
           </div>
         )}
-        <section id="plan" aria-labelledby="plan-h">
+        {!archive && <section id="plan" aria-labelledby="plan-h">
           <h2 id="plan-h">What to do tonight</h2>
           <p>Pick one Part B question in each module and get solid on it: that covers {course.pattern.modules * course.pattern.part_b_marks} marks. Then learn the Part A definitions and comparisons, which are short and worth {course.pattern.part_a_marks} marks each. Use the notes pages next to each question.</p>
           {course.module_notes.length > 0 && (
             <ul class="mnotes">{course.module_notes.map((m) => <li><strong>Module {m.module}:</strong> {m.text}</li>)}</ul>
           )}
-        </section>
-        <TopicList topics={course.topics} code={course.code} modules={course.pattern.modules} />
+        </section>}
+        <TopicList topics={course.topics} code={course.code} modules={course.pattern.modules} archive={!!archive} />
         {course.predicted && (
           <section id="predicted" aria-labelledby="pred-h">
-            <h2 id="pred-h">Predicted paper (Set 1)</h2>
+            <h2 id="pred-h">{archive ? 'Predicted paper (Set 1), as predicted' : 'Predicted paper (Set 1)'}</h2>
             <p class="sub">KTUPredict practice paper, Set 1: built from the most repeated past questions. Not an official KTU paper. Laid out like the real exam: Part A is {course.pattern.part_a} questions of {course.pattern.part_a_marks} marks (answer all); Part B has two {course.pattern.part_b_marks}-mark questions per module (answer one from each module).</p>
-            <PaperView set={course.predicted} partAMarks={course.pattern.part_a_marks} partBMarks={course.pattern.part_b_marks} />
+            <PaperView set={course.predicted} partAMarks={course.pattern.part_a_marks} partBMarks={course.pattern.part_b_marks} archive={!!archive} />
           </section>
         )}
         {course.backup && (
           <section id="backup" aria-labelledby="back-h">
             <h2 id="back-h">Backup paper (Set 2)</h2>
             <p class="sub">KTUPredict practice paper, Set 2: built from the next most repeated past questions. Not an official KTU paper. If a predicted question does not come, these are other often-asked questions.</p>
-            <PaperView set={course.backup} partAMarks={course.pattern.part_a_marks} partBMarks={course.pattern.part_b_marks} />
+            <PaperView set={course.backup} partAMarks={course.pattern.part_a_marks} partBMarks={course.pattern.part_b_marks} archive={!!archive} />
           </section>
         )}
-        <Confidence c={course} />
+        {archive?.archive && (
+          <section id="real-paper" aria-labelledby="real-h">
+            <h2 id="real-h">The real paper ({archive.archive.exam})</h2>
+            <p class="sub">Each question with the topic the forecast had for it. Marks are as printed; in Part B a student answers one question from each pair.</p>
+            <ol class="real">
+              {archive.archive.real_paper.map((q) => (
+                <li class="rq">
+                  <span class="qn">{q.n}</span>
+                  <div>
+                    <p class="qt">{q.text}</p>
+                    <p class="qm"><span class="mk">{q.marks} mark{q.marks === 1 ? '' : 's'}</span>{q.topic_rank != null
+                      ? <a href={`#t${q.topic_rank}`}>forecast topic {q.topic_rank}: {q.topic}</a>
+                      : <span>not in the forecast</span>}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </section>
+        )}
+        {!archive && <Confidence c={course} />}
       </>
     ) : (
       <header class="top">
@@ -98,6 +126,14 @@ const description = course
   </div>
 </Base>
 <style>
+  .real { list-style: none; margin: 0; padding: 0; display: grid; background: var(--sheet); color: var(--sheet-fg); border: 1px solid var(--sheet-line); border-left: 2px solid var(--margin); border-radius: 3px; padding: 8px 18px 8px 20px; }
+  .rq { display: grid; grid-template-columns: 3.2rem 1fr; gap: 8px; padding: 12px 0; border-bottom: 1px solid var(--sheet-line); }
+  .rq:last-child { border-bottom: 0; }
+  .rq .qn { font: 700 1.1rem/1.5 var(--display); text-align: right; }
+  .rq .qt { margin: 0; }
+  .rq .qm { margin: 4px 0 0; font-size: var(--fs-s); color: var(--sheet-muted); display: flex; flex-wrap: wrap; gap: 2px 16px; }
+  .rq .mk { font-weight: 700; color: var(--sheet-fg); }
+  .rq a { color: var(--sheet-fg); }
   .top { display: grid; gap: 10px; justify-items: start; }
   .crumb { margin: 0; display: flex; gap: 16px; align-items: baseline; font: 700 var(--fs-l)/1.2 var(--display); }
   .crumb .sem { font: 400 var(--fs-m) var(--body); color: var(--muted); }
