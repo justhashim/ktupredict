@@ -1,12 +1,15 @@
 ---
 import type { Headline } from '../lib/courses.ts';
-interface Props { h: Headline }
-const { h } = Astro.props;
+interface Props { h: Headline; bar?: { gain: number; needed: number; reason: string } }
+const { h, bar } = Astro.props;
 const ho = h.holdout;
 const pct = (x: number) => `${Math.round(x)}%`;
 ---
 <div class="headline">
   <p class="main">Study these <strong>{h.n}</strong> topics → about <strong>{h.score}/{h.total}</strong> on past papers (random picks: {h.random}/{h.total})</p>
+  {bar && (
+    <p class="bar" role="note"><strong>Below our usual bar:</strong> on past papers this ranking beat random picks by about {Math.round(bar.gain)} points; we normally require {Math.round(bar.needed)}. It was released early for the 1 Dec exam. Use it as a rough priority and cover every module.</p>
+  )}
   {ho && (
     <p class="holdout">On the {ho.paper ?? 'newest paper'} (newest paper, not used to rank): {pct(ho.pct)} of marks vs {pct(ho.random_pct)} for random picks, at {ho.share}.{ho.optimistic && ' This is probably a little optimistic, because topics were edited after that paper was seen.'}</p>
   )}
@@ -19,5 +22,6 @@ const pct = (x: number) => `${Math.round(x)}%`;
   .headline p { margin: 0; }
   .main { font-size: 1.1rem; }
   .holdout { font-size: 0.95rem; }
+  .bar { font-size: 1rem; padding: 10px 12px; border-left: 4px solid currentColor; background: var(--bg, #fff); border-radius: 6px; }
   .caveat { font-size: 0.95rem; font-weight: 600; }
 </style>

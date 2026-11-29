@@ -168,3 +168,15 @@ function readCss(): string {
   const files = fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => f.endsWith('.css')).map((f) => fs.readFileSync(path.join(dir, f), 'utf8')) : [];
   return [...files, readPage('PCCST502')].join('\n');
 }
+
+test('below-the-bar notice shows for an overridden course only, under the headline', () => {
+  const h = main(readPage('PCCST503'));
+  const t = textOf(h);
+  const notice = 'Below our usual bar: on past papers this ranking beat random picks by about 8 points; we normally require 10. It was released early for the 1 Dec exam. Use it as a rough priority and cover every module.';
+  assert.ok(t.includes(notice), t.slice(0, 900));
+  assert.ok(t.indexOf(notice) > t.indexOf('on past papers (random picks'));
+  assert.ok(t.indexOf(notice) < t.indexOf('newest paper, not used to rank'));
+  assert.ok(t.includes('On the Nov 2026 (newest paper, not used to rank)'));
+  assert.ok(t.includes('about even with random picks. Cover every module.'));
+  for (const c of ['PCCST502', 'PCEOT501', 'BTK101']) assert.doesNotMatch(textOf(main(readPage(c))), /Below our usual bar/);
+});
