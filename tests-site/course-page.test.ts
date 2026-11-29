@@ -216,3 +216,10 @@ test('page layout: rail after the headline, in one column order; cut line; no ch
   assert.match(h, /<summary><span>1 past question<\/span>/);
   assert.equal((textOf(h).match(/others unreadable/g) ?? []).length, 1);
 });
+
+test('confidence section on an overridden course says it missed the bar', () => {
+  const line = 'This course did not meet that bar; see the notice at the top.';
+  const conf = (code: string) => { const h = readPage(code); return textOf(h.slice(h.indexOf('id="confidence"'))); };
+  assert.ok(conf('PCCST503').includes(line));
+  assert.ok(!conf('PCCST502').includes(line));
+});
