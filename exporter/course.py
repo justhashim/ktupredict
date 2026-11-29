@@ -244,6 +244,9 @@ def build_course(ci: CourseInput, catalogue_entry: dict | None,
                 continue
             for q in [*ps["A"], *[q for b in ps["B"] for o in b["options"] for q in o]]:
                 q["topic_came"] = q["topic_rank"] in came_ranks
+    keys = {t["key"] for t in res["topics"]}
+    result.warnings += [f"short_notes.json: dropped {d}" for d in ci.short_notes_dropped]
+    result.warnings += [f"short_notes.json: {k} is not a topic of this course (ignored)" for k in ci.short_notes if k not in keys]
     if first and result.passed:
         course["first_exam"] = {"reason": override["reason"], **fe_info, "covered": covered, "of": of,
                                 **({"groups": True} if has_families(ci) else {}),

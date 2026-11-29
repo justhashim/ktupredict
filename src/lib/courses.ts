@@ -5,7 +5,7 @@ export interface NotesRef { module: number; pages: string; url: string | null; f
 export interface Topic {
   rank: number; name: string; module: number; tier: 'must' | 'high' | 'quick';
   asked: number; papers: number; notes: NotesRef[];
-  /** marks the topic carried in past papers (first-exam courses: the model paper); on archive courses, marks in the real paper */
+  /** sort key only, never shown: past-paper marks summed over papers (the model paper counts double); first-exam courses use the model paper. On archive courses, marks in the real paper. */
   marks?: number;
   /** archive courses only: did this topic come in the real paper */
   came?: boolean;

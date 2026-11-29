@@ -58,6 +58,18 @@
         "Divide the input, solve the parts, combine the results.",
         "Write the recurrence, then solve it with the master theorem.",
         "Know the three master theorem cases by heart."
+      ],
+      "past": [
+        {
+          "session": "Dec 2022",
+          "marks": 9,
+          "text": "Solve the recurrence T(n) = 2T(n/2) + n using the master theorem."
+        },
+        {
+          "session": "Jun 2023",
+          "marks": 3,
+          "text": "State the master theorem."
+        }
       ]
     },
     {
@@ -147,7 +159,10 @@
           "file": "M1 DAA PCCST502 KTUNOTES.LIVE .pdf"
         }
       ],
-      "marks": 26
+      "marks": 26,
+      "short": [
+        "Single page and multi-range notes check the wording."
+      ]
     },
     {
       "rank": 6,
