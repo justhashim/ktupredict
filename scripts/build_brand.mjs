@@ -17,7 +17,7 @@ const rows = [
   ['4', 'Guided and unguided media', '#9a5a00', 0.78],
 ].map(([n, t, c, w]) => `<div class="r"><span class="n">${n}</span><div><div class="t">${t}</div><div class="b"><i style="width:${w * 100}%;background:${c}"></i></div></div></div>`).join('');
 
-const MARK = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#111a2e"/><rect x="7.5" y="8.5" width="17" height="3.6" rx="1.8" fill="#5b8cff"/><rect x="7.5" y="14.2" width="12.5" height="3.6" rx="1.8" fill="#ffffff"/><rect x="7.5" y="19.9" width="8" height="3.6" rx="1.8" fill="#ffffff" opacity="0.6"/></svg>`;
+const MARK = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#111a2e"/><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 8.5v15" stroke="#ffffff" stroke-width="3.4"/><path d="M11.5 17l9.5 6.5" stroke="#ffffff" stroke-width="3.4"/><path d="M11.5 16.2L21.5 9" stroke="#5b8cff" stroke-width="3.4"/><path d="M16.6 8.6l5.2-.1-.3 5.1" stroke="#5b8cff" stroke-width="3"/></g></svg>`;
 
 const og = `<!doctype html><meta charset="utf-8"><style>${face}
 *{box-sizing:border-box}

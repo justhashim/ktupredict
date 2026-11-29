@@ -1,5 +1,5 @@
 ---
-// The KTUPredict mark: a ranked list in three bars, longest first, the top one in blue (study this first).
+// The KTUPredict mark: a K (for KTU) whose upper arm is an upward arrow (predict).
 // The square takes the text colour, so it inverts cleanly in dark mode. The wordmark sits beside it in Archivo.
 interface Props { size?: number; wordmark?: boolean }
 const { size = 30, wordmark = true } = Astro.props;
@@ -7,9 +7,12 @@ const { size = 30, wordmark = true } = Astro.props;
 <span class="logo" aria-hidden="true">
   <svg class="mark" width={size} height={size} viewBox="0 0 32 32">
     <rect width="32" height="32" rx="8" fill="currentColor" />
-    <rect x="7.5" y="8.5" width="17" height="3.6" rx="1.8" fill="var(--logo-accent)" />
-    <rect x="7.5" y="14.2" width="12.5" height="3.6" rx="1.8" fill="var(--logo-bars)" />
-    <rect x="7.5" y="19.9" width="8" height="3.6" rx="1.8" fill="var(--logo-bars)" opacity="0.6" />
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M10.5 8.5v15" stroke="var(--logo-bars)" stroke-width="3.4" />
+      <path d="M11.5 17l9.5 6.5" stroke="var(--logo-bars)" stroke-width="3.4" />
+      <path d="M11.5 16.2L21.5 9" stroke="var(--logo-accent)" stroke-width="3.4" />
+      <path d="M16.6 8.6l5.2-.1-.3 5.1" stroke="var(--logo-accent)" stroke-width="3" />
+    </g>
   </svg>
   {wordmark && <span class="word">KTU<span class="p">Predict</span></span>}
 </span>
