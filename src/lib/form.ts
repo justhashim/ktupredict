@@ -1,4 +1,4 @@
-import { CORE_BRANCHES, FORM } from '../site.config.ts';
+import { FORM } from '../site.config.ts';
 
 export interface RequestTarget {
   code: string;
@@ -12,7 +12,7 @@ export function requestUrl(c: RequestTarget): string {
   p.set('usp', 'pp_url');
   const branch = c.branches[0];
   if (branch) {
-    if (CORE_BRANCHES.includes(branch)) {
+    if (FORM.branchOptions.some((option) => option === branch)) {
       p.set(FORM.branch, branch);
     } else {
       p.set(FORM.branch, '__other_option__');

@@ -31,6 +31,7 @@ const BRANCH_SHORT: Readonly<Record<string, string>> = {
   'Electrical and Electronics Engineering': 'EEE',
   'Mechanical Engineering': 'ME',
   'Civil Engineering': 'CE',
+  'Electrical and Computer Engineering': 'EL',
 };
 
 /** Append text to el, underlining the parts that match any query word. */

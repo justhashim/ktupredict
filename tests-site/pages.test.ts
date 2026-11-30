@@ -24,7 +24,7 @@ test('not-ready page', () => {
 test('home browse: one tile per core branch, each opening its branch page', () => {
   const html = readPage('');
   const t = textOf(main(html));
-  const slugs = { 'Computer Science and Engineering': 'cse', 'Electronics and Communication Engineering': 'ece', 'Electrical and Electronics Engineering': 'eee', 'Mechanical Engineering': 'me', 'Civil Engineering': 'ce' };
+  const slugs = { 'Computer Science and Engineering': 'cse', 'Electronics and Communication Engineering': 'ece', 'Electrical and Electronics Engineering': 'eee', 'Mechanical Engineering': 'me', 'Civil Engineering': 'ce', 'Electrical and Computer Engineering': 'el' };
   for (const [b, slug] of Object.entries(slugs)) {
     assert.ok(t.includes(b), b);
     assert.match(html, new RegExp(`<a class="btile spot" data-spot href="/branch/${slug}/(2024|2019)/" data-branch="${b}"`));
@@ -50,16 +50,23 @@ test('branch page asks the scheme; scheme page lists semesters; semester page li
   assert.ok(sem.includes('aria-label="Breadcrumb"'));
 });
 
-test('branch-less live course has a page, is searchable, is outside branch browsing', () => {
-  assert.ok(pageExists('PCEOT501'));
-  const e = idx.find((x: any) => x.code === 'PCEOT501');
-  assert.deepEqual([e.live, e.branches], [true, []]);
+test('EL S5 lists the live Microcontrollers forecast and the Power Systems request page', () => {
+  assert.ok(pageExists('branch/el/2024/s5'));
+  assert.ok(!pageExists('branch/el/2019'));
+  const sem = readPage('branch/el/2024/s5');
+  const row = (code: string) => sem.match(new RegExp(`<a href="/${code}/"[\\s\\S]*?</a>`))?.[0] ?? '';
+  assert.match(textOf(row('PCEOT501')), /Microcontrollers and Embedded Systems.*Forecast ready/);
+  assert.match(textOf(row('PCEOT503')), /Power Systems.*Not ready yet/);
   assert.ok(!readPage('branch/cse/2024/s5').includes('/PCEOT501/'));
-  const browse = readPage('').slice(readPage('').indexOf('id="browse"'));
-  assert.ok(!browse.includes('/PCEOT501/'));
-  const html = readPage('');
-  assert.ok(html.slice(0, html.indexOf('id="browse"')).includes('href="/PCEOT501/"'));
-  assert.ok(filterIndex(idx, 'pceot')[0].code === 'PCEOT501');
+  assert.deepEqual(filterIndex(idx, 'pceot').map(({ code, live, branches }) => [code, live, branches]), [
+    ['PCEOT501', true, ['Electrical and Computer Engineering']],
+    ['PCEOT503', false, ['Electrical and Computer Engineering']],
+  ]);
+  const notReady = readPage('PCEOT503');
+  assert.match(notReady, /href="\/study\/PCEOT503\/"[^>]*>Read the syllabus-led practice forecast/);
+  assert.match(notReady, /with no past-paper validation/);
+  assert.match(notReady, /<meta name="robots" content="noindex"/);
+  assert.ok(!readPage('PCEOT501').includes('/study/PCEOT503/'));
 });
 
 test('search index', () => {
@@ -92,6 +99,8 @@ test('sitemap lists main pages and live courses only', () => {
   assert.ok(xml.includes('https://www.ktupredict.live/about/'));
   // PCCST501 is a not-ready page in the fixtures: it exists but is not advertised
   assert.ok(!xml.includes('/PCCST501/'));
+  assert.ok(!xml.includes('/PCEOT503/'));
+  assert.ok(!xml.includes('/study/'));
   assert.ok(!xml.includes('/print/'));
   assert.ok(!xml.includes('/404'));
 });

@@ -64,7 +64,7 @@ The site tests build [fixture pages](site-fixtures/) before running. The exporte
 
 Check the Google Form responses to see which courses people are asking for. The form is configured in [`src/site.config.ts`](src/site.config.ts).
 
-Run `python3 -m exporter catalogue` to refresh [`data/catalogue.json`](data/catalogue.json) from ktunotes. It keeps CSE, ECE, EEE, Mechanical, and Civil. If the predictor skill lives somewhere else, pass its directory with `--skill`.
+Run `python3 -m exporter catalogue` to refresh [`data/catalogue.json`](data/catalogue.json). It keeps CSE, ECE, EEE, Mechanical, Civil, and Electrical and Computer Engineering (EL). The viewer doesn't yet list EL, so the exporter adds [verified EL courses](exporter/data/el_2024.json) from KTU's [2024 curriculum and semester syllabi](https://sac.ksucet.in/syllabus?dept=el), mirrored by KSU CET's Student Assist Cell. If the predictor skill lives somewhere else, pass its directory with `--skill`.
 
 ## Deploy to Cloudflare
 

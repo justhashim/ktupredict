@@ -72,6 +72,31 @@ test('search finds a course by old code', async () => {
   await page.close();
 });
 
+test('EL Power Systems is discoverable in search and branches and requests via Other', async () => {
+  const page = await browser.newPage({ viewport: { width: 375, height: 800 } });
+  await page.goto(`${base}/`);
+  await page.locator('#search').fill('PCEOT503');
+  const courseResult = page.getByRole('option').filter({ hasText: 'PCEOT503' });
+  await courseResult.waitFor();
+  assert.match(await courseResult.innerText(), /Power Systems/);
+  assert.match(await courseResult.innerText(), /Semester 5.*EL/);
+  assert.equal(await courseResult.getAttribute('href'), '/PCEOT503/');
+  await page.locator('#search').press('Escape');
+  await page.getByRole('link', { name: /Electrical and Computer Engineering/ }).click();
+  await page.getByRole('link', { name: /Semester 5/ }).click();
+  await page.getByRole('link', { name: /PCEOT503/ }).click();
+  assert.match(page.url(), /\/PCEOT503\/$/);
+  const form = new URL((await page.getByRole('link', { name: /Request this course/ }).getAttribute('href'))!);
+  assert.equal(form.searchParams.get('entry.1317500550'), '__other_option__');
+  assert.equal(form.searchParams.get('entry.1317500550.other_option_response'), 'Electrical and Computer Engineering');
+  await page.getByRole('link', { name: 'Read the syllabus-led practice forecast' }).click();
+  assert.match(page.url(), /\/study\/PCEOT503\/$/);
+  assert.ok(await page.getByRole('heading', { level: 1, name: /PCEOT503 Power Systems.*practice forecast/ }).isVisible());
+  const [scrollWidth, viewportWidth] = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
+  assert.ok(scrollWidth <= viewportWidth);
+  await page.close();
+});
+
 test('palette: Ctrl+K opens, groups, arrows move, Escape closes and returns focus; empty state; slash opens', async () => {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
   await page.goto(`${base}/PCCST503/`);

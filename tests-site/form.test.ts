@@ -17,6 +17,14 @@ test('non-core branch uses other option', () => {
   assert.equal(u.searchParams.get('entry.1317500550.other_option_response'), 'Information Technology');
 });
 
+test('EL is a site branch but uses the form’s Other option', () => {
+  const u = new URL(requestUrl({ code: 'PCEOT503', name: 'Power Systems', branches: ['Electrical and Computer Engineering'] }));
+  assert.equal(u.searchParams.get('entry.1317500550'), '__other_option__');
+  assert.equal(u.searchParams.get('entry.1317500550.other_option_response'), 'Electrical and Computer Engineering');
+  assert.equal(u.searchParams.get('entry.1849867850'), 'PCEOT503');
+  assert.equal(u.searchParams.get('entry.231251397'), 'Power Systems');
+});
+
 test('no branch leaves branch empty', () => {
   const u = new URL(requestUrl({ code: 'PCEOT501', name: 'Microcontrollers', branches: [] }));
   assert.equal(u.searchParams.has('entry.1317500550'), false);

@@ -118,9 +118,9 @@ class ExportTests(unittest.TestCase):
         self.assertIn("papers_used", c["confidence"])
         self.assertEqual(len(c["preview_reasons"]), 1)
 
-    def test_branchless_live_course(self):
+    def test_el_live_course_uses_catalogue_metadata(self):
         c = self.course("PCEOT501")
-        self.assertEqual(c["branches"], [])
+        self.assertEqual(c["branches"], ["Electrical and Computer Engineering"])
         self.assertEqual(c["semester"], "S5")
         self.assertIsNone(c["backup"])
         self.assertEqual(c["pdf"], {"set1": "/pdf/PCEOT501-set1.pdf", "set2": None})

@@ -1,17 +1,14 @@
-import { CORE_BRANCHES } from '../site.config.ts';
+/** Branch labels and slugs used in /branch/<slug>/ URLs. */
+export interface BranchInfo { readonly name: string; readonly slug: 'cse' | 'ece' | 'eee' | 'me' | 'ce' | 'el'; readonly short: string }
 
-/** The five core branches, with the short slug used in /branch/<slug>/ URLs and a short display name. */
-export interface BranchInfo { readonly name: string; readonly slug: string; readonly short: string; readonly icon: 'cse' | 'ece' | 'eee' | 'me' | 'ce' }
-
-const INFO: Readonly<Record<string, Omit<BranchInfo, 'name'>>> = {
-  'Computer Science and Engineering': { slug: 'cse', short: 'Computer Science', icon: 'cse' },
-  'Electronics and Communication Engineering': { slug: 'ece', short: 'Electronics & Communication', icon: 'ece' },
-  'Electrical and Electronics Engineering': { slug: 'eee', short: 'Electrical & Electronics', icon: 'eee' },
-  'Mechanical Engineering': { slug: 'me', short: 'Mechanical', icon: 'me' },
-  'Civil Engineering': { slug: 'ce', short: 'Civil', icon: 'ce' },
-};
-
-export const BRANCHES: readonly BranchInfo[] = CORE_BRANCHES.filter((n) => n in INFO).map((name) => ({ name, ...INFO[name] }));
+export const BRANCHES: readonly BranchInfo[] = [
+  { name: 'Computer Science and Engineering', slug: 'cse', short: 'Computer Science' },
+  { name: 'Electronics and Communication Engineering', slug: 'ece', short: 'Electronics & Communication' },
+  { name: 'Electrical and Electronics Engineering', slug: 'eee', short: 'Electrical & Electronics' },
+  { name: 'Mechanical Engineering', slug: 'me', short: 'Mechanical' },
+  { name: 'Civil Engineering', slug: 'ce', short: 'Civil' },
+  { name: 'Electrical and Computer Engineering', slug: 'el', short: 'Electrical & Computer' },
+];
 
 export const SEMESTERS: readonly string[] = ['S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7', 'S8'];
 

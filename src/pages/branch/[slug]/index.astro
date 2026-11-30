@@ -17,7 +17,7 @@ const options = SCHEMES.map((s) => ({ ...s, count: cat.filter((e) => e.scheme ==
     <header class="bhead">
       <Crumbs items={[{ href: '/', label: 'Home' }, { label: b.short }]} />
       <div class="title">
-        <span class="icon"><BranchIcon icon={b.icon} size={56} /></span>
+        <span class="icon"><BranchIcon icon={b.slug} size={56} /></span>
         <div>
           <h1>{b.name}</h1>
           <p class="sub">Which scheme are you on?</p>

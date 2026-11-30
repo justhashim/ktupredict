@@ -25,7 +25,7 @@ const sems = SEMESTERS.map((s) => {
     <header class="bhead">
       <Crumbs items={[{ href: '/', label: 'Home' }, { href: `/branch/${b.slug}/`, label: b.short }, { label: sc.label }]} />
       <div class="title">
-        <span class="icon"><BranchIcon icon={b.icon} size={56} /></span>
+        <span class="icon"><BranchIcon icon={b.slug} size={56} /></span>
         <div>
           <h1>{b.name}</h1>
           <p class="sub">{sc.label}: {entries.length} courses across {sems.length} semesters. Pick a semester. <a href={`/branch/${b.slug}/`}>Change scheme</a></p>

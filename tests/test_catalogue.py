@@ -1,13 +1,19 @@
+import json
+import sys
+import tempfile
 import unittest
+from pathlib import Path
+from unittest.mock import Mock, patch
 
-from exporter.catalogue import CORE_BRANCHES, filter_catalogue, normalise_branch, scheme_of
+from exporter.catalogue import CORE_BRANCHES, filter_catalogue, normalise_branch, run_catalogue, scheme_of
 
 
 class CatalogueTests(unittest.TestCase):
     def test_core_branches_exact(self):
         self.assertEqual(CORE_BRANCHES, (
             "Computer Science and Engineering", "Electronics and Communication Engineering",
-            "Electrical and Electronics Engineering", "Mechanical Engineering", "Civil Engineering"))
+            "Electrical and Electronics Engineering", "Mechanical Engineering", "Civil Engineering",
+            "Electrical and Computer Engineering"))
 
     def test_normalise_observed_spellings(self):
         # distinct `branch` values seen in the live ktunotes viewer bundle on 2026-11-29
@@ -18,6 +24,10 @@ class CatalogueTests(unittest.TestCase):
             self.assertEqual(normalise_branch(raw), want, raw)
         for raw in ("Computer Science and Engineering", "civil", " Mech "):
             self.assertIn(normalise_branch(raw), CORE_BRANCHES)
+
+    def test_el_branch_aliases(self):
+        for raw in (" el ", "EO", "Electrical and Computer Engineering"):
+            self.assertEqual(normalise_branch(raw), "Electrical and Computer Engineering")
 
     def test_non_core_is_none(self):
         for raw in ("IT", "AIDS", "CHEMICAL", "CSD", "AI", "", "Information Technology", None):
@@ -44,6 +54,22 @@ class CatalogueTests(unittest.TestCase):
             "Computer Science and Engineering", "Electronics and Communication Engineering"],
             "semester": "S1", "scheme": "2019"})
         self.assertEqual(out[2]["scheme"], "2024")
+
+    def test_refresh_supplements_missing_el_courses_and_merges_shared_courses(self):
+        viewer = Mock(return_value={"catalog": [
+            {"code": "UCEST105", "name": "Algorithmic Thinking with Python", "sem": "S1", "branch": "CSE"},
+        ]})
+        with tempfile.TemporaryDirectory() as tmp, patch.dict(sys.modules, {"fetch": Mock(viewer=viewer)}):
+            out = Path(tmp) / "catalogue.json"
+            self.assertEqual(run_catalogue(Path(tmp), out), 0)
+            entries = {e["code"]: e for e in json.loads(out.read_text(encoding="utf-8"))}
+        self.assertEqual(entries["PCEOT503"], {
+            "code": "PCEOT503", "name": "Power Systems", "semester": "S5", "scheme": "2024",
+            "branches": ["Electrical and Computer Engineering"],
+        })
+        self.assertEqual(entries["UCEST105"]["branches"], [
+            "Computer Science and Engineering", "Electrical and Computer Engineering",
+        ])
 
 
 if __name__ == "__main__":

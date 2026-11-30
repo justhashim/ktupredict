@@ -1,6 +1,8 @@
 ---
-// Line icons for the five branches, drawn on a 24px grid like a drafting symbol.
-interface Props { icon: 'cse' | 'ece' | 'eee' | 'me' | 'ce'; size?: number }
+import type { BranchInfo } from '../lib/branches.ts';
+
+// Branch line icons, drawn on a 24px grid like a drafting symbol.
+interface Props { icon: BranchInfo['slug']; size?: number }
 const { icon, size = 40 } = Astro.props;
 const teeth = Array.from({ length: 8 }, (_, i) => {
   const a = (i * Math.PI) / 4;
@@ -14,4 +16,5 @@ const teeth = Array.from({ length: 8 }, (_, i) => {
   {icon === 'eee' && <><circle cx="12" cy="12" r="9" /><path d="M13.2 5.5 8.8 12.8h4.4l-2.2 5.7" /></>}
   {icon === 'me' && <><circle cx="12" cy="12" r="6.5" /><circle cx="12" cy="12" r="2.5" /><path d={teeth} stroke-width="2.2" /></>}
   {icon === 'ce' && <><path d="M2 18h20M4 18v-6h16v6M4 12l4 6 4-6 4 6 4-6M3 21h18" /></>}
+  {icon === 'el' && <><rect x="6" y="6" width="12" height="12" rx="1" /><path d="M9 3v3m6-3v3M9 18v3m6-3v3M3 9h3m-3 6h3m12-6h3m-3 6h3m-8-6-2.5 3.5h2.5l-1.5 2.5" /></>}
 </svg>
