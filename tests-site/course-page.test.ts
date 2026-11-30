@@ -86,7 +86,7 @@ test('topic rows', () => {
   const rows = html.match(/<li[^>]*class="[^"]*\btopic\b[^"]*"[^>]*>/g) ?? [];
   assert.equal(rows.length, daa.topics.length);
   assert.ok(html.includes('id="t1"') && html.includes('data-module="1"'));
-  assert.match(text, /Must do/);
+  assert.match(text, /Study first/);
   assert.match(text, /Quick revise/);
   assert.match(text, /asked in \d+ of 8 papers/);
 });

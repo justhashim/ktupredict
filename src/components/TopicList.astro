@@ -10,12 +10,16 @@ const cutAt = cut && cut.n < topics.length ? cut.n : null;
 ---
 <section id="topics" class="topics" data-course={code} data-cut={cutAt ?? undefined} aria-labelledby="topics-h">
   <h2 id="topics-h">Topics, ranked</h2>
-  {archive
-    ? <p class="sub">The forecast's topics in ranked order, each marked with whether it came in the real paper.</p>
-    : firstExam || practiceForecast
-    ? <p class="sub">Start at the top for the highest-priority topics.</p>
-    : <p class="sub">Start at the top. The bar shows how often each topic appeared in past papers.</p>}
-  {topics.length === 0 && <p class="topic-empty">There are no ranked topics for this course yet.</p>}
+  {topics.length === 0 ? (
+    <p class="sub">There are no ranked topics for this course yet.</p>
+  ) : archive ? (
+    <p class="sub">The forecast's topics in ranked order, each marked with whether it came in the real paper.</p>
+  ) : (
+    <div class="start">
+      <p><strong>Start here:</strong> Revise the first topic, then explain it from memory.</p>
+      {!firstExam && !practiceForecast && <p class="frequency">The bar shows how often each topic appeared in past papers.</p>}
+    </div>
+  )}
   {showTools && (
     <div class="tools" data-js data-tools>
       <noscript><style>[data-tools] {display: none !important;}</style></noscript>
@@ -46,4 +50,8 @@ const cutAt = cut && cut.n < topics.length ? cut.n : null;
 <style>
   .topics { display: grid; gap: var(--s3); align-content: start; }
   .topics .sub { margin-bottom: var(--s2); }
+  .start { padding-inline-start: var(--s3); border-inline-start: 2px solid var(--accent-fill); }
+  .start p { margin: 0; }
+  .start strong { color: var(--accent); font-weight: 650; }
+  .start .frequency { color: var(--muted); font-size: .875rem; }
 </style>

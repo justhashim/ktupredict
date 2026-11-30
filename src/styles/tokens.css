@@ -1,19 +1,19 @@
 /* metric-matched stand-in while Geist loads, so the swap does not move the page */
 @font-face { font-family: "Geist Fallback"; src: local("Arial"), local("Liberation Sans"), local("Helvetica"); size-adjust: 104%; }
 
-/* Serenity blue (#B3CEE5, Canva) for highlights, with darker ink for text. */
+/* Neutral reading surfaces; Serenity blue (#B3CEE5, Canva) marks selections. */
 :root {
-  --bg: light-dark(#f2f7fb, #152232);
-  --surface: light-dark(#fbfdff, #1d2d40);
-  --surface-2: light-dark(#e8f0f7, #283a50);
-  --fg: light-dark(#1c2d40, #eef5fc);
-  --muted: light-dark(#4d6277, #bacbdb);
-  --line: light-dark(#cddbe9, #3f536a);
+  --bg: light-dark(#f7f8fa, #1a1d23);
+  --surface: light-dark(#fdfdfe, #22262e);
+  --surface-2: light-dark(#edf0f3, #2b303a);
+  --fg: light-dark(#202630, #eff1f4);
+  --muted: light-dark(#535f6e, #b9c1cc);
+  --line: light-dark(#d9dee5, #3d444f);
   --accent-fill: #b3cee5;
   --accent-fill-fg: #213e5a;
   --accent: light-dark(#2d587d, var(--accent-fill));
-  --accent-fg: light-dark(#fbfdff, var(--accent-fill-fg));
-  --accent-soft: light-dark(#e0edf8, #2c435b);
+  --accent-fg: light-dark(#fdfdfe, var(--accent-fill-fg));
+  --accent-soft: light-dark(#e8eff6, #2a3543);
   --ink: var(--fg); --rule: var(--line); --link: var(--accent); --focus: var(--accent);
   --blue: var(--accent);
   --success: light-dark(#365a77, #bdd3ec);

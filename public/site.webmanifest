@@ -4,8 +4,8 @@
   "description": "See what to study for your KTU exam: ranked topics, notes pages and predicted papers.",
   "start_url": "/",
   "display": "browser",
-  "theme_color": "#f2f7fb",
-  "background_color": "#f2f7fb",
+  "theme_color": "#f7f8fa",
+  "background_color": "#f7f8fa",
   "icons": [
     {
       "src": "/favicon.svg",
