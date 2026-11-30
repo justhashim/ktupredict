@@ -5,6 +5,7 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { pageExists, readPage, textOf } from './helpers.ts';
 import { getCourses } from '../src/lib/courses.ts';
+import { SUPPORT } from '../src/site.config.ts';
 
 const live = getCourses();
 const norm = (s: string) => s.replace(/\s+/g, ' ');
@@ -51,11 +52,13 @@ test('every live course has its PDFs on disk, labelled, with the footer', () => 
       assert.match(t, /PART B/i);
       assert.ok(!/answer key|worked answer/i.test(t));
       assert.ok(t.includes((set === 'set1' ? c.predicted : c.backup)!.A[0].text.slice(0, 20)));
+      assert.match(t, /Thank you for downloading!/);
+      assert.ok(execFileSync('pdfinfo', ['-url', file]).toString().includes(SUPPORT.url), `${file} clickable support link`);
     }
   }
 });
 
-test('footer on every page', () => {
+test('watermark and footer on every page', () => {
   for (const c of live) {
     for (const set of ['set1', 'set2'] as const) {
       const rel = c.pdf[set];
@@ -63,6 +66,8 @@ test('footer on every page', () => {
       const file = path.join('public', rel);
       for (let p = 1; p <= pages(file); p++) {
         const t = pdfText(file, ['-f', String(p), '-l', String(p)]);
+        const raw = execFileSync('pdftotext', ['-f', String(p), '-l', String(p), '-raw', file, '-']).toString();
+        assert.match(raw, /^ktupredict\.live$/m, `${file} page ${p} watermark`);
         assert.ok(t.includes(`ktupredict.live/${c.code}`), `${file} page ${p}`);
         assert.ok(t.includes('Not affiliated with APJ Abdul Kalam Technological University'), `${file} page ${p} disclaimer`);
       }
