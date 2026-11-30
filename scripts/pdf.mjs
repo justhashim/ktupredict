@@ -16,9 +16,7 @@ const requested = new Set(process.argv.slice(2).map((code) => code.toUpperCase()
 const live = getCourses().filter((c) => !requested.size || requested.has(c.code));
 
 const wanted = new Map();
-const NOT_AFFILIATED = 'Not affiliated with APJ Abdul Kalam Technological University';
-const footer = (code, practice) => `<div style="font:8px system-ui,sans-serif;color:#333;width:100%;padding:0 16mm;display:flex;justify-content:space-between;gap:12px"><span>ktupredict.live/${code} · ${practice ? 'topics and worked checks' : 'topics and notes pages for every question'}</span><span>${NOT_AFFILIATED}</span></div>`;
-for (const c of live) for (const set of ['set1', 'set2']) if (c.pdf?.[set] && /^[A-Za-z0-9]+$/.test(c.code)) wanted.set(`${c.code}-${set}.pdf`, { code: c.code, set, practice: !!c.practice_forecast });
+for (const c of live) for (const set of ['set1', 'set2']) if (c.pdf?.[set] && /^[A-Za-z0-9]+$/.test(c.code)) wanted.set(`${c.code}-${set}.pdf`, { code: c.code, set });
 
 fs.mkdirSync(outDir, { recursive: true });
 for (const f of requested.size ? [] : fs.readdirSync(outDir)) {
@@ -42,11 +40,10 @@ try {
   const browser = await chromium.launch();
   try {
     const page = await browser.newPage();
-    for (const [file, { code, set, practice }] of wanted) {
+    for (const [file, { code, set }] of wanted) {
       await page.goto(`${base}/print/${code}/${set}/`, { waitUntil: 'load' });
       const printed = await page.pdf({
         format: 'A4', printBackground: true, preferCSSPageSize: true,
-        displayHeaderFooter: true, headerTemplate: '<span></span>', footerTemplate: footer(code, practice),
       });
       const paper = await PDFDocument.load(printed, { updateMetadata: false });
       const [front] = await paper.copyPages(cover, [0]);

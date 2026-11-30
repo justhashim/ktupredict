@@ -1,7 +1,7 @@
 ---
-import { builtBeforeExam, getCourses } from '../../../lib/courses.ts';
+import Logo from '../../../components/Logo.astro';
+import { getCourses } from '../../../lib/courses.ts';
 import type { Course, PaperQuestion } from '../../../lib/courses.ts';
-import { SUPPORT } from '../../../site.config.ts';
 
 export function getStaticPaths() {
   return getCourses().flatMap((c) => [
@@ -13,20 +13,6 @@ export function getStaticPaths() {
 interface Props { course: Course; set: 'set1' | 'set2' }
 const { course, set } = Astro.props;
 const paper = (set === 'set1' ? course.predicted : course.backup)!;
-const label = course.practice_forecast
-  ? `KTUPredict syllabus-led practice paper, ${set === 'set1' ? 'Set 1' : 'Set 2'}. Not an official KTU paper.`
-  : course.first_exam
-  ? (set === 'set1'
-    ? 'KTUPredict practice paper, Set 1: official model paper questions. Not an official KTU paper.'
-    : 'KTUPredict practice paper, Set 2. Not an official KTU paper.')
-  : set === 'set1'
-  ? 'KTUPredict practice paper, Set 1: built from the most repeated past questions. Not an official KTU paper.'
-  : 'KTUPredict practice paper, Set 2: built from the next most repeated past questions. Not an official KTU paper.';
-const asPredicted = course.status !== 'archive' ? ''
-  : builtBeforeExam(course)
-  ? ` As predicted before the ${course.archive?.exam ?? ''} exam; that exam is over.`
-  : ` As rebuilt without the real ${course.archive?.exam ?? ''} paper; that exam is over.`;
-const aTotal = course.pattern.part_a * course.pattern.part_a_marks;
 ---
 <!doctype html>
 <html lang="en">
@@ -37,20 +23,14 @@ const aTotal = course.pattern.part_a * course.pattern.part_a_marks;
     <title>{course.code} practice paper, {set === 'set1' ? 'Set 1' : 'Set 2'}</title>
   </head>
   <body>
-    <div class="watermark" aria-hidden="true">ktupredict.live</div>
-    <p class="label">{label}{asPredicted}</p>
-    <h1>{course.code} {course.name}</h1>
-    <p class="max">
-      <span>Practice paper · maximum marks {course.pattern.total}</span>
-      <span>Thank you for downloading! · <a href={SUPPORT.url} rel="noopener noreferrer" target="_blank">Support KTUPredict<span class="sr-only"> (opens in a new tab)</span></a></span>
-    </p>
-    <h2>PART A <span class="rule">Answer all questions. Each carries {course.pattern.part_a_marks} marks. ({aTotal} marks)</span></h2>
+    <div class="watermark" aria-hidden="true"><Logo wordmark={false} /></div>
+    <h1>PART A <span class="rule">Answer all questions.</span></h1>
     <ol class="qs">
       {paper.A.map((q) => (
         <li><span class="n">{q.n}.</span><span class="t">{q.text}</span><span class="m">{q.marks}</span></li>
       ))}
     </ol>
-    <h2>PART B <span class="rule">Answer any one full question from each module. Each question carries {course.pattern.part_b_marks} marks.</span></h2>
+    <h2>PART B <span class="rule">Answer one full question from each module.</span></h2>
     {paper.B.map((blk) => (
       <section class="mod">
         <h3>Module {blk.module}</h3>
@@ -69,8 +49,7 @@ const aTotal = course.pattern.part_a * course.pattern.part_a_marks;
   </body>
 </html>
 <style is:global>
-  /* The footer (URL and disclaimer) is added on every page by scripts/pdf.mjs through Chromium's footer template. */
-  @page { size: A4; margin: 16mm 16mm 22mm; }
+  @page { size: A4; margin: 16mm; }
   html { color: #111; background: #fff; }
   body { font: 11pt/1.45 Georgia, "Times New Roman", serif; margin: 0; overflow-wrap: anywhere; }
   .watermark { display: none; }
@@ -82,19 +61,16 @@ const aTotal = course.pattern.part_a * course.pattern.part_a_marks;
       top: 50%;
       left: 50%;
       z-index: -1;
-      transform: translate(-50%, -50%) rotate(-32deg);
-      color: #dedede;
-      font: 700 48pt/1 system-ui, sans-serif;
-      white-space: nowrap;
+      width: 156mm;
+      height: 156mm;
+      transform: translate(-50%, -50%);
+      opacity: 0.085;
     }
+    .watermark span, .watermark svg { display: block; width: 100%; height: 100%; color: #000; }
   }
-  .label { font: 700 9.5pt/1.35 system-ui, sans-serif; border: 1px solid #444; padding: 6px 8px; margin: 0 0 10px; }
-  h1 { font: 700 15pt system-ui, sans-serif; margin: 0 0 2px; }
-  .max { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; margin: 0 0 12px; font: 10pt system-ui, sans-serif; color: #333; }
-  .max a { color: inherit; }
-  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  h2 { font: 700 11.5pt system-ui, sans-serif; margin: 14px 0 6px; border-bottom: 1px solid #888; padding-bottom: 3px; }
-  h2 .rule { font-weight: 400; font-size: 9.5pt; margin-left: 6px; }
+  h1, h2 { font: 700 11.5pt system-ui, sans-serif; margin: 14px 0 6px; border-bottom: 1px solid #888; padding-bottom: 3px; }
+  h1 { margin-top: 0; }
+  .rule { font-weight: 400; font-size: 9.5pt; margin-left: 6px; }
   h3 { font: 700 10pt system-ui, sans-serif; margin: 10px 0 4px; }
   .qs { list-style: none; margin: 0; padding: 0; }
   .qs li { display: grid; grid-template-columns: 2.6em 1fr 2.2em; gap: 6px; padding: 3px 0; break-inside: avoid; }

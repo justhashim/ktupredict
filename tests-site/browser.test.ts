@@ -95,7 +95,11 @@ test('EL Power Systems opens ranked topics, question practice and both papers on
     assert.ok(await page.getByRole('heading', { name: `Practice paper (Set ${number})` }).isVisible());
     assert.equal(await page.locator(`#${id} [data-part=A]`).count(), 8);
     assert.equal(await page.locator(`#${id} [data-module-group]`).count(), 4);
-    assert.equal(await page.getByRole('link', { name: `Download Set ${number} (PDF)` }).getAttribute('href'), `/pdf/PCEOT503-set${number}.pdf`);
+    const link = page.getByRole('link', { name: `Open Set ${number} (PDF) (opens in a new tab)` });
+    assert.equal(await link.getAttribute('href'), `/pdf/PCEOT503-set${number}.pdf`);
+    assert.equal(await link.getAttribute('target'), '_blank');
+    assert.equal(await link.getAttribute('rel'), 'noopener noreferrer');
+    assert.equal(await link.getAttribute('download'), null);
   }
   await page.getByRole('link', { name: 'Worked answers and study priorities' }).click();
   assert.match(page.url(), /\/study\/PCEOT503\/$/);
