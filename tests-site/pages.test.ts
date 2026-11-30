@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { main, pageExists, readPage, textOf, DIST } from './helpers.ts';
 import { requestUrl } from '../src/lib/form.ts';
-import { SUPPORT } from '../src/site.config.ts';
+import { AUTHOR, SUPPORT } from '../src/site.config.ts';
 import { filterIndex } from '../src/scripts/search.ts';
 
 const catalogue = JSON.parse(fs.readFileSync('site-fixtures/catalogue.json', 'utf8'));
@@ -248,4 +248,40 @@ test('support, header, request and rail links that open a new tab say so to scre
     assert.ok(links.length > 0, route);
     for (const a of links) assert.match(a, NOTICE, `${route}: ${a.slice(0, 120)}`);
   }
+});
+
+test('author SEO metadata, structured data, rel=me links and footer credit', () => {
+  const parseLd = (html: string) => {
+    const m = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+    assert.ok(m, 'missing JSON-LD');
+    return JSON.parse(m[1]);
+  };
+
+  for (const route of ['', 'about', 'PCCST502']) {
+    const html = readPage(route);
+    assert.ok(html.includes(`<meta name="author" content="${AUTHOR.fullName}"`), route);
+    assert.ok(html.includes('<link rel="author" href="https://www.ktupredict.live/about/#creator"'), route);
+    for (const p of AUTHOR.profiles) assert.ok(html.includes(`<link rel="me" href="${p.url}"`), `${route}: ${p.url}`);
+    assert.match(textOf(html), /Built by Hashim Mohamed \(Hashim Mohamed T A\)/);
+
+    const ld = parseLd(html);
+    const person = ld['@graph'].find((n: any) => n['@type'] === 'Person');
+    const site = ld['@graph'].find((n: any) => n['@type'] === 'WebSite');
+    assert.equal(person.name, AUTHOR.fullName);
+    assert.ok(person.alternateName.includes(AUTHOR.name));
+    assert.deepEqual(person.sameAs, AUTHOR.profiles.map((p) => p.url));
+    assert.equal(site.author['@id'], person['@id']);
+  }
+
+  const about = readPage('about');
+  assert.match(about, /<title>About KTUPredict by Hashim Mohamed \(Hashim Mohamed T A\)<\/title>/);
+  const aboutPage = parseLd(about)['@graph'].find((n: any) => n['@type'] === 'AboutPage');
+  assert.ok(aboutPage?.mainEntity?.['@id'] === 'https://www.ktupredict.live/about/#creator');
+  for (const p of AUTHOR.profiles) {
+    assert.match(main(about), new RegExp(`<a[^>]*href="${p.url.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"[^>]*rel="me noopener noreferrer"`));
+  }
+
+  // noindex pages omit JSON-LD
+  assert.doesNotMatch(readPage('PCCST501'), /application\/ld\+json/);
+  assert.doesNotMatch(fs.readFileSync(path.join(DIST, '404.html'), 'utf8'), /application\/ld\+json/);
 });

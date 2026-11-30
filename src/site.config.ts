@@ -1,5 +1,18 @@
 export const SITE = { url: 'https://www.ktupredict.live', name: 'KTUPredict' } as const;
 
+export const AUTHOR = {
+  name: 'Hashim Mohamed',
+  fullName: 'Hashim Mohamed T A',
+  url: 'https://hashimweb.netlify.app/',
+  profiles: [
+    { label: 'Portfolio', url: 'https://hashimweb.netlify.app/' },
+    { label: 'GitHub', url: 'https://github.com/justhashim' },
+    { label: 'LinkedIn', url: 'https://www.linkedin.com/in/hashimmohamedta/' },
+    { label: 'Medium', url: 'https://hashimmohamedta.medium.com/' },
+    { label: 'Instagram', url: 'https://www.instagram.com/ha._shim_/' },
+  ],
+} as const;
+
 export const FORM = {
   url: 'https://docs.google.com/forms/d/e/1FAIpQLSdny13r4zzwfQwvKS3qzbtRh9U3YioSrECGkmtzn5M3VX6BYw/viewform',
   branch: 'entry.1317500550',

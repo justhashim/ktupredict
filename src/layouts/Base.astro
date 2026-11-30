@@ -6,16 +6,56 @@ import '../styles/leaderboard.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import SearchPalette from '../components/SearchPalette.astro';
-import { SITE } from '../site.config.ts';
+import { AUTHOR, SITE } from '../site.config.ts';
 
-interface Props { title: string; description: string; noindex?: boolean }
-const { title: rawTitle, description: rawDescription, noindex = false } = Astro.props;
+interface Props { title: string; description: string; noindex?: boolean; pageType?: 'WebPage' | 'AboutPage' }
+const { title: rawTitle, description: rawDescription, noindex = false, pageType = 'WebPage' } = Astro.props;
 // Course text is untrusted: keep angle brackets out of attribute values too.
 const title = rawTitle.replace(/[<>]/g, '');
 const description = rawDescription.replace(/[<>]/g, '');
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL('/og.png', Astro.site).href;
 const analyticsToken = import.meta.env.PUBLIC_CLOUDFLARE_ANALYTICS_TOKEN;
+const creatorUrl = new URL('/about/#creator', Astro.site).href;
+const websiteId = new URL('/#website', Astro.site).href;
+const aboutUrl = new URL('/about/', Astro.site).href;
+const ldJson = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Person',
+      '@id': creatorUrl,
+      name: AUTHOR.fullName,
+      alternateName: [AUTHOR.name, 'Hashim'],
+      url: AUTHOR.url,
+      mainEntityOfPage: aboutUrl,
+      description: 'Creator of KTUPredict, an exam forecast and study priority tool for APJ Abdul Kalam Technological University (KTU) students.',
+      sameAs: AUTHOR.profiles.map((p) => p.url),
+    },
+    {
+      '@type': 'WebSite',
+      '@id': websiteId,
+      name: SITE.name,
+      alternateName: 'KTU Predict',
+      url: new URL('/', Astro.site).href,
+      description: 'Important topics, ranked syllabus priorities, notes links, and practice papers for KTU exams.',
+      author: { '@id': creatorUrl },
+      creator: { '@id': creatorUrl },
+      publisher: { '@id': creatorUrl },
+    },
+    {
+      '@type': pageType,
+      '@id': canonical.href,
+      url: canonical.href,
+      name: title,
+      description,
+      isPartOf: { '@id': websiteId },
+      author: { '@id': creatorUrl },
+      creator: { '@id': creatorUrl },
+      ...(pageType === 'AboutPage' ? { mainEntity: { '@id': creatorUrl }, about: { '@id': creatorUrl } } : {}),
+    },
+  ],
+}).replace(/</g, '\\u003c');
 ---
 <!doctype html>
 <html lang="en">
@@ -25,7 +65,10 @@ const analyticsToken = import.meta.env.PUBLIC_CLOUDFLARE_ANALYTICS_TOKEN;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="author" content={AUTHOR.fullName} />
     <link rel="canonical" href={canonical.href} />
+    <link rel="author" href={creatorUrl} />
+    {AUTHOR.profiles.map((p) => <link rel="me" href={p.url} />)}
     {noindex && <meta name="robots" content="noindex" />}
     <meta property="og:site_name" content="KTUPredict" />
     <meta property="og:type" content="website" />
@@ -99,6 +142,7 @@ const analyticsToken = import.meta.env.PUBLIC_CLOUDFLARE_ANALYTICS_TOKEN;
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
+    {!noindex && <script type="application/ld+json" set:html={ldJson} />}
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>

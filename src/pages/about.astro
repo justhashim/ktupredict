@@ -1,9 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
 import SupportCard from '../components/SupportCard.astro';
-import { NOT_AFFILIATED } from '../site.config.ts';
+import { AUTHOR, NOT_AFFILIATED } from '../site.config.ts';
 ---
-<Base title="About KTUPredict: how the forecasts are made" description="How KTUPredict builds exam forecasts from past KTU papers, what the headline score means, and the quality check a course must pass.">
+<Base
+  title={`About KTUPredict by ${AUTHOR.name} (${AUTHOR.fullName})`}
+  description={`How KTUPredict builds exam forecasts from past KTU papers, quality checks, and its creator ${AUTHOR.name} (${AUTHOR.fullName}).`}
+  pageType="AboutPage"
+>
   <div class="wrap prose">
     <h1>About KTUPredict</h1>
     <section>
@@ -26,6 +30,18 @@ import { NOT_AFFILIATED } from '../site.config.ts';
     <section>
       <h2>Credit and affiliation</h2>
       <p>{NOT_AFFILIATED}. Notes and past papers are hosted by <a href="https://ktunotes.live">ktunotes</a>; we only link to them. Thanks to them for making these available.</p>
+    </section>
+    <section id="creator">
+      <h2>Built by {AUTHOR.name}</h2>
+      <p>KTUPredict is built and maintained by <strong>{AUTHOR.name}</strong> ({AUTHOR.fullName}) to help KTU students figure out what to revise first before an exam.</p>
+      <p class="creator-links">
+        {AUTHOR.profiles.map((p, i) => (
+          <>
+            {i > 0 && ' · '}
+            <a href={p.url} rel="me noopener noreferrer" target="_blank">{p.label}<span class="sr-only"> (opens in a new tab)</span></a>
+          </>
+        ))}
+      </p>
     </section>
     {import.meta.env.PUBLIC_CLOUDFLARE_ANALYTICS_TOKEN && <section>
       <h2>Cloudflare Web Analytics</h2>
