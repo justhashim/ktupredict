@@ -56,12 +56,13 @@ const why = {
     padding: 0 var(--s4);
     border-radius: var(--r-ctl);
     border: 1px solid transparent;
-    background: var(--accent-fill);
-    color: var(--accent-fill-fg);
+    background: var(--chai);
+    color: var(--chai-fg);
     font-weight: 650;
-    transition: transform var(--t-fast) var(--ease), filter var(--t-fast);
+    box-shadow: 0 1px 3px rgb(0 0 0 / 0.14);
+    transition: transform var(--t-fast) var(--ease), background-color var(--t-fast);
   }
-  .chai:hover { filter: brightness(0.96); }
+  .chai:hover { background: var(--chai-hover); }
   .chai:active { transform: scale(0.97); }
   .reassure { font-size: var(--fs-xs); color: var(--muted); }
   @media (min-width: 720px) {

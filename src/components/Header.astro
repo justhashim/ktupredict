@@ -131,20 +131,21 @@ const themes = [
     min-height: 44px;
     padding: 0 var(--s3);
     border-radius: var(--r-ctl);
-    background: var(--accent-soft);
-    color: var(--fg);
+    background: var(--chai);
+    color: var(--chai-fg);
     font-size: .875rem;
-    font-weight: 600;
+    font-weight: 650;
     white-space: nowrap;
     text-decoration: none;
-    transition: background-color var(--t-fast), box-shadow var(--t-fast), transform var(--t-fast) var(--ease);
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.12);
+    transition: background-color var(--t-fast), transform var(--t-fast) var(--ease);
   }
   .support-link:hover {
-    box-shadow: inset 0 0 0 1px var(--accent);
+    background: var(--chai-hover);
   }
   .support-link:active { transform: scale(0.98); }
   .support-link :global(.chai-icon) {
-    color: var(--caution);
+    color: currentColor;
     flex: none;
   }
 

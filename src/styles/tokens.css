@@ -22,6 +22,9 @@
   --success: light-dark(#365a77, #bdd3ec);
   --success-bg: light-dark(#e5eef7, #242424);
   --caution: light-dark(#795417, #e7bf7e);
+  --chai: light-dark(#f6c445, #f0bc3d);
+  --chai-hover: light-dark(#eab42d, #f6cb5a);
+  --chai-fg: #1f1406;
   --past: var(--muted);
   --warn: light-dark(#953d30, #f2ad9e);
   --warn-bg: light-dark(#fbede7, #3d2a26);
