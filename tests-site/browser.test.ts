@@ -238,7 +238,7 @@ test('short note opens by keyboard, survives filtering, and shows the notes link
   await page.close();
 });
 
-test('with reduced motion the "Must do" tags are visible', async () => {
+test('with reduced motion the "Study first" labels are visible', async () => {
   const ctx = await browser.newContext({ reducedMotion: 'reduce' });
   const page = await ctx.newPage();
   await page.goto(`${base}/PCCST503/`);

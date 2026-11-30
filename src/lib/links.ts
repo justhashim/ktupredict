@@ -17,7 +17,7 @@ export function pagesText(pages: string): string {
   return b && b !== a ? `p. ${a}–${b}` : `p. ${a}`;
 }
 
-export const TIER_LABEL = { must: 'Must do', high: 'High', quick: 'Quick revise' } as const;
+export const TIER_LABEL = { must: 'Study first', high: 'High', quick: 'Quick revise' } as const;
 
 /** Share of past papers a topic appeared in, 0.08 to 1: the width of its highlighter swatch. */
 export function weightOf(asked: number, papers: number): number {
