@@ -203,8 +203,9 @@ const description = course && practice
   .top .sub { font-size: clamp(.9375rem, 1.5vw, 1.0625rem); }
   .jump { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s2); padding: var(--s2) 0; border-block: 1px solid var(--line); }
   .jump a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--s3); border-radius: var(--r-ctl); text-decoration: none; color: var(--muted); font: 600 .875rem var(--body); }
-  .jump a:first-child { color: var(--accent); background: var(--accent-soft); }
   .jump a:hover { background: var(--accent-soft); color: var(--accent); }
+  .jump a:first-child { color: var(--accent-fill-fg); background: var(--accent-fill); }
+  .jump a:first-child:hover { background: color-mix(in srgb, var(--accent-fill) 90%, var(--accent-fill-fg)); }
   @media (max-width: 599px) {
     .course-page { gap: var(--s4); }
     .jump { gap: 0; }
