@@ -1,0 +1,1930 @@
+{
+ "code": "PCECT503",
+ "name": "Control Systems",
+ "old_codes": [
+  "ECT307"
+ ],
+ "branches": [
+  "Electronics and Communication Engineering"
+ ],
+ "semester": "S5",
+ "scheme": "2024",
+ "status": "live",
+ "generated": "2026-12-01",
+ "skill_version": null,
+ "pattern": {
+  "part_a": 8,
+  "part_a_marks": 3,
+  "part_b_marks": 9,
+  "modules": 4,
+  "total": 60
+ },
+ "headline": {
+  "n": 11,
+  "of": 26,
+  "score": 45,
+  "random": 31,
+  "total": 60,
+  "basis": "backtest",
+  "share": "40%",
+  "holdout": {
+   "paper": "Model paper",
+   "share": "40%",
+   "pct": 75.0,
+   "random_pct": 51.59444444444444,
+   "gain_pp": 14.518055555555556,
+   "optimistic": false
+  }
+ },
+ "topics": [
+  {
+   "rank": 1,
+   "name": "Root Locus Construction, Properties & Angle/Magnitude Criteria",
+   "module": 3,
+   "tier": "must",
+   "asked": 6,
+   "papers": 6,
+   "notes": [
+    {
+     "module": 3,
+     "pages": "",
+     "url": "https://drive.google.com/file/d/1z1ZELcwbIgeu3IVCV5VWRHTZPl2cp6uB/view",
+     "file": null
+    }
+   ],
+   "marks": 117,
+   "past": [
+    {
+     "session": "Model paper",
+     "marks": 6,
+     "text": "A unity feedback control system has an open loop transfer function G(s) = K(s + 1.5) / (s(s + 1)(s + 5)). Sketch the root locus."
+    },
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "A unity feedback control system has an open loop transfer function G(s) = K / (s(s^2 + 4s + 13)). Find the angle of departure."
+    },
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "The open loop transfer function of a control system is given by G(s)H(s) = K(s + 1)^2 / (s + 2)^2. Show that root locus lies on a unit circle with root locus diagram."
+    },
+    {
+     "session": "Jun 2026",
+     "marks": 3,
+     "text": "Explain the effect of addition of zeros in a system to its root locus and system stability."
+    },
+    {
+     "session": "Jun 2026",
+     "marks": 9,
+     "text": "Sketch root locus for the given open loop transfer function G(s)H(s) = K / (s(s + 4)(s² + 4s + 20)). Find the value of K for marginal stability."
+    },
+    {
+     "session": "Jun 2026",
+     "marks": 9,
+     "text": "Sketch the root locus for the given open loop transfer function and find the value of K and ω for marginal stability where K > 0: G(s)H(s) = K / (s(s + 3)(s + 5))."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 9,
+     "text": "Sketch the root locus for the open-loop transfer function of a unity feedback control system given below and determine (i) the value of K for ζ = 0.5 (ii) the value of K for marginal stability: G(s) = K / (s(s + 1)(s + 3))."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 6,
+     "text": "Define root locus. Describe the procedure for plotting root locus."
+    },
+    {
+     "session": "May 2025",
+     "marks": 3,
+     "text": "What are the two criteria that any point on a root locus should satisfy?"
+    },
+    {
+     "session": "May 2025",
+     "marks": 14,
+     "text": "Sketch the locus of closed loop poles of a unity feedback control system whose open loop transfer function is given by G(s)H(s) = K / ((s + 1)(s + 3)(s + 5)(s + 7)). From the sketch find the limit of K for which the system is stable and also find the frequency at which system exhibits sustained oscillation."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 4,
+     "text": "Describe the procedure for plotting root locus plot."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 10,
+     "text": "Sketch the root locus of the system whose open loop transfer function is G(s) = K / (s(s + 2)(s + 4)). Find the value of K so that the damping ratio of the closed loop system is 0.5."
+    },
+    {
+     "session": "Jun 2024",
+     "marks": 3,
+     "text": "Define the angle and magnitude criteria on the open-loop transfer function of a system used for constructing root locus plot."
+    },
+    {
+     "session": "Jun 2024",
+     "marks": 10,
+     "text": "Sketch the root locus of the system whose open loop transfer function is G(s) = K / (s(s + 2)(s + 4)). Find the value of K so that the damping ratio of the closed loop system is 0.5."
+    },
+    {
+     "session": "Jun 2024",
+     "marks": 10,
+     "text": "Sketch the root locus for a unity feedback control system that has an open loop transfer function G(s) = K / (s(s² + 4s + 13))."
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "name": "Signal Flow Graphs & Mason's Gain Formula",
+   "module": 1,
+   "tier": "must",
+   "asked": 6,
+   "papers": 6,
+   "notes": [
+    {
+     "module": 1,
+     "pages": "",
+     "url": "https://drive.google.com/file/d/1j9qOqT6jrAVjq4yL5yfBWo-_XjN3d95J/view",
+     "file": null
+    }
+   ],
+   "marks": 68,
+   "past": [
+    {
+     "session": "Model paper",
+     "marks": 5,
+     "text": "Find the overall transfer function using Mason's gain formula. (Figure: Signal flow graph from R(s) to C with forward path 1, G_1, G_2, G_3, 1, parallel path G_4, and feedback loops -H_1, -H_2, -H_3, -H_4)"
+    },
+    {
+     "session": "Model paper",
+     "marks": 4,
+     "text": "Construct a Signal Flow Graph for a multi-loop system described by: y'' + y' + 2y = u' + 5u. Find the transfer function Y(s)/U(s) explicitly using Mason's Gain Formula."
+    },
+    {
+     "session": "Jun 2026",
+     "marks": 7,
+     "text": "Obtain overall transfer function for the given system using Mason's gain formula. (Figure: Two-branch signal flow graph from R to C with upper path G_1, G_2, G_3, G_4 (feedback loops H_2, H_3) and lower path G_5, G_6, G_7, G_8 (feedback loops H_6, H_7))"
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 3,
+     "text": "Draw the signal flow graph for the following algebraic equations: x_1 = a x_0 + e x_2 + f x_3, x_2 = b x_1 + h x_4, x_3 = c x_2 + g x_3, x_4 = d x_3."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 8,
+     "text": "State Mason's gain equation and obtain the transfer function of the given system using Mason's gain formula. (Figure: 8-node signal flow graph from node 1 to 7 with upper branch G_2, middle path G_1, G_3, lower path -G_4 and H_1, and feedback -H_2)"
+    },
+    {
+     "session": "May 2025",
+     "marks": 3,
+     "text": "Draw the signal flow graph based on the following expressions and find the overall transmittance relating x_5 and x_1: x_2 = a x_1 + c x_3; x_3 = b x_2 + e x_4; x_4 = d x_3; x_5 = f x_4 where x_1 is the input node and x_5 is the output node."
+    },
+    {
+     "session": "May 2025",
+     "marks": 14,
+     "text": "Use block reduction technique to reduce the block diagram to its canonical form and thereby find the overall transfer function. Verify the transfer function using Mason's gain formula. (Figure: Multi-loop block diagram with input R(s), output Y(s), forward blocks G_1, G_2, G_3, G_5, parallel feedforward G_4, and feedback blocks H_1, H_2, H_3)"
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 3,
+     "text": "Define the terms node, loop and forward path in the context of signal flow graph."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 7,
+     "text": "Draw the signal flow graph representation of the system given in question 12(a) and compute the transfer function using Mason's gain equation."
+    },
+    {
+     "session": "Jun 2024",
+     "marks": 3,
+     "text": "Draw the signal flow graph for the following set of algebraic equations: x_1 = a x_0 + b x_1 + c x_2, x_2 = d x_1 + e x_3."
+    },
+    {
+     "session": "Jun 2024",
+     "marks": 10,
+     "text": "Find the transfer function of the following block diagram using block diagram reduction technique. Verify the same using SFG and Mason's gain formula. (Figure: Block diagram with input R(s), output C(s), forward blocks G_1(s) and G_2(s), inner negative feedback H_2(s) around G_2(s), and outer negative feedback H_1(s) from output to input summer)"
+    },
+    {
+     "session": "Jun 2024",
+     "marks": 4,
+     "text": "Find the overall gain C(s)/R(s) for the signal flow graph shown in figure. (Figure: 7-node signal flow graph with forward path gains 1, G_1, G_2, G_3, G_4, 1 and feedback gains -H_2, -H_1, and -1)"
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "name": "Controllability & Observability (Kalman's Test)",
+   "module": 4,
+   "tier": "must",
+   "asked": 6,
+   "papers": 6,
+   "notes": [
+    {
+     "module": 4,
+     "pages": "",
+     "url": "https://drive.google.com/file/d/18LOd7MTrHlH4cZeMYtt6PSIZ3XlgiGKz/view",
+     "file": null
+    }
+   ],
+   "marks": 64,
+   "past": [
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "Check the system observability having the following coefficient matrix A = [[2,0,0], [0,2,0], [0,3,1]] and C = [1,1,0]."
+    },
+    {
+     "session": "Jun 2026",
+     "marks": 3,
+     "text": "Define the terms controllability and observability of a system."
+    },
+    {
+     "session": "Jun 2026",
+     "marks": 7,
+     "text": "Check the controllability and observability of the following system: Ẋ = [[0,1], [-2,-3]] X + [[0], [1]] U; Y = [10] X."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 6,
+     "text": "Analyze the controllability and observability of a system represented by the state space model: [[ẋ_1], [ẋ_2], [ẋ_3]] = [[0,0,1], [-2,-3,0], [0,2,-3]] [[x_1], [x_2], [x_3]] + [[0], [2], [0]] u, Y = [100] [[x_1], [x_2], [x_3]]."
+    },
+    {
+     "session": "May 2025",
+     "marks": 3,
+     "text": "Define the terms controllability and observability of a system."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 3,
+     "text": "Define controllability and observability."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 14,
+     "text": "Obtain the state equations for the system shown in figure. Determine whether the system is completely controllable and observable using Kalman's method. (Figure: Feedback block diagram with input U(s), forward blocks 2/(s + 3) giving X_2(s) and 2/(s(s + 1)) giving X_1(s), inner feedback s giving X_3(s), and outer unity negative feedback)"
+    },
+    {
+     "session": "Jun 2024",
+     "marks": 7,
+     "text": "A system is characterised by the transfer function Y(s)/U(s) = 2 / (s³ + 6s² + 11s + 6). Find the state and output equations in matrix form and also test the controllability and observability of the given system."
+    }
+   ]
+  },
+  {
+   "rank": 4,
+   "name": "Second-Order System Unit Step Response (Undamped, Underdamped, Critically Damped)",
+   "module": 2,
+   "tier": "must",
+   "asked": 5,
+   "papers": 6,
+   "notes": [
+    {
+     "module": 2,
+     "pages": "",
+     "url": "https://drive.google.com/file/d/1WoIPNeuNbAOl5nUaMcWX_QdGoPKl_gR9/view",
+     "file": null
+    }
+   ],
+   "marks": 53,
+   "past": [
+    {
+     "session": "Model paper",
+     "marks": 4,
+     "text": "Derive the time domain response of undamped second order system for a unit step input. Plot the response."
+    },
+    {
+     "session": "Jun 2026",
+     "marks": 3,
+     "text": "A unity feedback control system having the following forward path transfer function is fed by unit step function: G(s) = 144 / (s(s + 12)). Determine its 1) natural frequency and 2) damping ratio."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 3,
+     "text": "Sketch the time response of a second order system to unit step input for different values of ζ."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 8,
+     "text": "Derive the expression for time response of an underdamped second order system."
+    },
+    {
+     "session": "May 2025",
+     "marks": 8,
+     "text": "Derive an output expression for a second order system subjected to unit step signal to explain underdamped and critically damped output condition. Also sketch the response for each case."
+    },
+    {
+     "session": "May 2025",
+     "marks": 8,
+     "text": "Prove that resonance frequency of a typical second order system is a function of damping ratio ζ. Thereby show that resonance frequency occurs only when the value of ζ is less than 0.707."
+    },
+    {
+     "session": "Jun 2024",
+     "marks": 7,
+     "text": "For the system in the block diagram, G(s) = 81 / (s(s + 7.2)). Find the output of the system for unit step input. (Figure: Unity negative feedback system with forward block G(s), input R(s), output Y(s))"
+    }
+   ]
+  },
+  {
+   "rank": 5,
+   "name": "Bode Plot Construction & Stability Analysis",
+   "module": 3,
+   "tier": "must",
+   "asked": 6,
+   "papers": 6,
+   "notes": [
+    {
+     "module": 3,
+     "pages": "",
+     "url": "https://drive.google.com/file/d/1z1ZELcwbIgeu3IVCV5VWRHTZPl2cp6uB/view",
+     "file": null
+    }
+   ],
+   "marks": 74,
+   "past": [
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "Sketch the Bode plot for the system transfer function T(s) = 1 / (2s + 100)^2."
+    },
+    {
+     "session": "Model paper",
+     "marks": 6,
+     "text": "Determine the values of K in the transfer function G(s)H(s) = K / (s(s + 0.01)(1 + 0.05s)) such that (i) the gain margin is 20 dB and (ii) the phase margin is 30° using Bode plot."
+    },
+    {
+     "session": "Jun 2026",
+     "marks": 10,
+     "text": "A unity feedback control system with given G(s) = 40 / (s(s + 2)(s + 5)). Draw the Bode plot. Find the gain margin and phase margin. Also check for the stability."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 3,
+     "text": "Draw the Bode plot for transfer function G(s) = 1 + s T."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 10,
+     "text": "Sketch the Bode plot for the following transfer function and determine the system gain K if the gain crossover frequency of the system is 10 rad/sec: G(s) = K s² / ((1 + 0.2s)(1 + 0.02s))."
+    },
+    {
+     "session": "May 2025",
+     "marks": 14,
+     "text": "For unity feedback system the open loop transfer function is given by G(s) = 0.25(1 + 0.5s) / (s(1 + 2s)(1 + 4s)). Draw the asymptotic Bode plot and determine: i) The gain crossover frequency ii) Phase margin iii) Phase crossover frequency iv) Gain margin. Assess the stability of the system."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 9,
+     "text": "Construct the Bode plot for a unity feedback control system with G(s) = 10(s + 10) / (s(s + 2)(s + 5)) and analyze the stability of the system."
+    },
+    {
+     "session": "Jun 2024",
+     "marks": 10,
+     "text": "Sketch the Bode plot for the following open loop transfer function and determine the system gain K for a gain crossover frequency to be 5 rad/sec: G(s) = K s² / ((1 + 0.2s)(1 + 0.02s))."
+    }
+   ]
+  },
+  {
+   "rank": 6,
+   "name": "Time-Domain Specifications of Second-Order Underdamped Systems",
+   "module": 2,
+   "tier": "must",
+   "asked": 5,
+   "papers": 6,
+   "notes": [
+    {
+     "module": 2,
+     "pages": "",
+     "url": "https://drive.google.com/file/d/1WoIPNeuNbAOl5nUaMcWX_QdGoPKl_gR9/view",
+     "file": null
+    }
+   ],
+   "marks": 52.5,
+   "past": [
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "A unity feedback control system has an open loop transfer function G(s) = 10 / (s(s + 2)). Find the rise time, percentage overshoot, peak time and settling time for a step input of 12 units."
+    },
+    {
+     "session": "Jun 2026",
+     "marks": 8,
+     "text": "A feedback system is described by the transfer functions G(s) = 12 / (s² + 4s + 16) and H(s) = K s. The damping factor of the system is 0.8. Determine the value of K, maximum overshoot, peak time and settling time of the system."
+    },
+    {
+     "session": "May 2025",
+     "marks": 3,
+     "text": "Derive an expression for maximum overshoot of a second order system subjected to step input."
+    },
+    {
+     "session": "May 2025",
+     "marks": 6,
+     "text": "The forward path gain of a unity feedback control system is given by G(s) = 144 / (s(s + 12)). Find the natural frequency, frequency of damped oscillation, maximum overshoot, peak time, rise time and settling time (with 2% tolerance) for unit step response."
+    },
+    {
+     "session": "May 2025",
+     "marks": 6,
+     "text": "A second order system has a damping ratio of 0.5 and a settling time of 1 s. Find resonant frequency, peak resonance, cut-off frequency and bandwidth."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 5,
+     "text": "Derive the expressions for peak time and peak overshoot of an underdamped second order system."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 9,
+     "text": "A unit step input is applied to a unity feedback control system whose open loop transfer function is given by G(s) = K / (s(s T + 1)). Determine the value of K and T given that maximum overshoot M_p = 26% and resonant frequency ω_r = 8 rad/sec. Calculate the resonance peak M_r, gain crossover frequency and phase margin."
+    },
+    {
+     "session": "Jun 2024",
+     "marks": 3,
+     "text": "Calculate the rise time of a second order system having damping ratio 0.5 and natural frequency of oscillation 10 rad/sec."
+    },
+    {
+     "session": "Jun 2024",
+     "marks": 5,
+     "text": "Derive the expression for peak time of a second order underdamped system with negative feedback when subjected to unit step input."
+    },
+    {
+     "session": "Jun 2024",
+     "marks": 9,
+     "text": "Determine the unit step response c(t) for a positional control system with velocity feedback as shown in the figure. Given that ζ = 0.5. Also calculate the rise time, peak time, maximum overshoot and settling time. (Figure: Negative feedback system with forward block 16 / (s(s + 0.8)) and feedback block K s + 1)"
+    }
+   ]
+  },
+  {
+   "rank": 7,
+   "name": "Force-Voltage & Force-Current Analogies and Electrical Network Modelling",
+   "module": 1,
+   "tier": "must",
+   "asked": 5,
+   "papers": 6,
+   "notes": [
+    {
+     "module": 1,
+     "pages": "",
+     "url": "https://drive.google.com/file/d/1j9qOqT6jrAVjq4yL5yfBWo-_XjN3d95J/view",
+     "file": null
+    }
+   ],
+   "marks": 52,
+   "past": [
+    {
+     "session": "Model paper",
+     "marks": 5,
+     "text": "Draw the force voltage analogy of a mechanical system shown in figure. Derive the differential equations and find the transfer function V_2(s)/F_1(s) for a mechanical system where a force f_1(t) acts on mass M_1, which is coupled to a second mass M_2 through a shared spring K and a shared damper B in a non-rigid arrangement. Consider v_1 and v_2 are the displacements at M_1 and M_2 respectively. (Figure: Two masses M_1 and M_2 coupled via parallel K and B, with K_1, B_1, f_1(t) on M_1 and K_2, B_2, f_2(t) on M_2)"
+    },
+    {
+     "session": "Jun 2026",
+     "marks": 3,
+     "text": "Obtain the electrical equivalency showing circuit and expression corresponding to the given mechanical expression f = m a, where f is the force, m is the mass and a is the acceleration."
+    },
+    {
+     "session": "Jun 2026",
+     "marks": 7,
+     "text": "Obtain the differential equations governing the mechanical system shown below and draw the force-voltage electrical analogous circuit. (Figure: Two masses M_1 and M_2 coupled via K_12 and D_12; M_1 attached to wall via K_1 and D_1 with downward force f; M_2 attached to wall via K_2 and D_2; displacements x_1 and x_2)"
+    },
+    {
+     "session": "Jun 2026",
+     "marks": 7,
+     "text": "Obtain the differential equations governing the mechanical system shown below and draw the force-voltage electrical analogous circuit. (Figure: Mechanical damper B in parallel with spring K_2 between displacements x_1 and x_2, in series with spring K_1 connected to fixed ground)"
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 5,
+     "text": "Obtain the transfer function of a series RLC circuit."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 10,
+     "text": "Write the differential equations governing the mechanical system shown in figure. Draw the force-voltage and force-current electrical analogous circuits and verify by writing mesh and node equations. (Figure: Cart mass M_1 on rollers attached to fixed wall via parallel K_1 and B_1, carrying coupled masses M_2 and M_3 linked by K_23, B_23 and dampers B_2, B_3)"
+    },
+    {
+     "session": "Jun 2024",
+     "marks": 10,
+     "text": "Find the differential equation governing the mechanical system shown in figure. Obtain the corresponding Force-Voltage analogous circuit. (Figure: Three masses M_1, M_2, M_3 vertically coupled: M_1 attached to fixed support via K_1 and B_1 with force f_1(t), M_2 coupled via K_2 with force f_2(t), and M_3 coupled via parallel K_3 and B_3 with displacements x_1, x_2, x_3)"
+    }
+   ]
+  },
+  {
+   "rank": 8,
+   "name": "State Variable Representation of Electrical Networks",
+   "module": 4,
+   "tier": "must",
+   "asked": 6,
+   "papers": 6,
+   "notes": [
+    {
+     "module": 4,
+     "pages": "",
+     "url": "https://drive.google.com/file/d/18LOd7MTrHlH4cZeMYtt6PSIZ3XlgiGKz/view",
+     "file": null
+    }
+   ],
+   "marks": 51,
+   "past": [
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "Formulate the state equation and output equation for a basic electrical network consisting of an R-L-C series circuit where the input is voltage v(t) and the output is the voltage across the capacitor v_c(t)."
+    },
+    {
+     "session": "Model paper",
+     "marks": 4,
+     "text": "Obtain the state space representation of the electrical network shown in figure. Select suitable state variables and output variables. Also draw state space block diagram. (Figure: Electrical network with input voltage v_i(t), series capacitor C_1, shunt inductor L, series resistor R, and shunt capacitor C_2 with output voltage v_o(t))"
+    },
+    {
+     "session": "Jun 2026",
+     "marks": 6,
+     "text": "Obtain the state model for the electrical network shown. (Figure: Parallel RLC network driven by current source I sin(ωt) with resistor current i_R, capacitor current i_C, inductor current i_L, node voltage x, and output voltage y)"
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 10,
+     "text": "Obtain the state space model of the electrical network shown in figure. (Figure: Two-loop network with voltage source e_1, R_1, L_1 on right mesh (i_1), shared shunt capacitor C (voltage v_c) in center, and voltage source e_2, R_2, L_2 on left mesh (i_2))"
+    },
+    {
+     "session": "May 2025",
+     "marks": 6,
+     "text": "Obtain the state model of the network shown in physical variable form. (Figure: Two-section RLC ladder circuit with input voltage V_s(t), series R_1 and L_1, shunt capacitor C, series L_2, and load resistor R_2 with output voltage V_o(t))"
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 8,
+     "text": "Obtain the state space representation of the electrical system shown in figure. (Figure: Two-stage RC ladder circuit with input voltage v(t), series resistor R and shunt capacitor C at v_2(t), followed by series R and shunt C at v_1(t))"
+    },
+    {
+     "session": "Jun 2024",
+     "marks": 7,
+     "text": "Obtain the state model of the electrical network shown in the figure by choosing v_1(t) and v_2(t) as state variables. (Figure: Two-stage RC ladder circuit with input voltage v(t), series resistor R and shunt capacitor C at v_2(t), followed by series R and shunt C at v_1(t))"
+    }
+   ]
+  },
+  {
+   "rank": 9,
+   "name": "Lag and Lead Compensators (Need & Bode Plot Design Steps)",
+   "module": 3,
+   "tier": "must",
+   "asked": 6,
+   "papers": 6,
+   "notes": [
+    {
+     "module": 3,
+     "pages": "",
+     "url": "https://drive.google.com/file/d/1z1ZELcwbIgeu3IVCV5VWRHTZPl2cp6uB/view",
+     "file": null
+    }
+   ],
+   "marks": 62,
+   "past": [
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "What is the need for system compensation? List two differences between a lag compensator and a lead compensator."
+    },
+    {
+     "session": "Jun 2026",
+     "marks": 5,
+     "text": "Explain the design procedure of phase lag compensator using Bode plot method."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 3,
+     "text": "Write note on lag compensator."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 14,
+     "text": "Design a suitable lead compensator for a unity feedback system with G(s) = K / (s(s + 1)) so as to satisfy the following specifications: (i) The phase margin of the system ≥ 45°, (ii) Steady state error for unit ramp input ≤ 1/15, (iii) Gain crossover frequency of the system must be less than 7.5 rad/sec."
+    },
+    {
+     "session": "May 2025",
+     "marks": 3,
+     "text": "Obtain the transfer function of a simple phase lead network."
+    },
+    {
+     "session": "May 2025",
+     "marks": 6,
+     "text": "What are steps involved in the design procedure of phase lag compensator using Bode plots?"
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 3,
+     "text": "Sketch the frequency response of a lead compensator."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 5,
+     "text": "Narrate the procedure for designing a lag compensator."
+    },
+    {
+     "session": "Jun 2024",
+     "marks": 3,
+     "text": "Explain the need of compensators and list the different types of compensators."
+    },
+    {
+     "session": "Jun 2024",
+     "marks": 10,
+     "text": "Design a phase lag compensator for the unity feedback control system given by G(s) = K / (s(s + 4)(s + 80)). It is desired to have a phase margin to be at least 33° and the velocity error constant K_v = 30 per sec."
+    },
+    {
+     "session": "Jun 2024",
+     "marks": 4,
+     "text": "Explain the effect of introduction of a phase lead network to an existing system."
+    }
+   ]
+  },
+  {
+   "rank": 10,
+   "name": "State Transition Matrix & Solution of State Equations",
+   "module": 4,
+   "tier": "high",
+   "asked": 6,
+   "papers": 6,
+   "notes": [
+    {
+     "module": 4,
+     "pages": "",
+     "url": "https://drive.google.com/file/d/18LOd7MTrHlH4cZeMYtt6PSIZ3XlgiGKz/view",
+     "file": null
+    }
+   ],
+   "marks": 51,
+   "past": [
+    {
+     "session": "Model paper",
+     "marks": 5,
+     "text": "A system is represented by [ẋ_1,ẋ_2]^T = [[0,1], [-4,-5]][x_1,x_2]^T + [0,1]^T u with X(0) = [1,1]^T. Determine state transition matrix and find the solution of the state equation."
+    },
+    {
+     "session": "Jun 2026",
+     "marks": 3,
+     "text": "Define state transition matrix. Mention any four properties of it."
+    },
+    {
+     "session": "Jun 2026",
+     "marks": 7,
+     "text": "The state equation and initial condition vector of a linear time-invariant system are given below. Determine the solution of state equation: [[ẋ_1], [ẋ_2]] = [[1,0], [1,1]] [[x_1], [x_2]]; x_0 = [[1], [0]]."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 8,
+     "text": "List the properties of state transition matrix. Compute the state transition matrix when A = [[-1,1], [0,2]]."
+    },
+    {
+     "session": "May 2025",
+     "marks": 7,
+     "text": "A system matrix for a LTI system is A = [[0,2], [-3,-5]]. Determine the state transition matrix φ(t) and thereby prove that φ(0) = I."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 6,
+     "text": "Compute the state transition matrix for the system matrix A = [[0,1], [-2,-3]]."
+    },
+    {
+     "session": "Jun 2024",
+     "marks": 3,
+     "text": "List the properties of state transition matrix."
+    },
+    {
+     "session": "Jun 2024",
+     "marks": 7,
+     "text": "A linear time invariant system is described by the state equation Ẋ(t) = [[-1,2], [-1,-3]] X(t) + [[0], [1]] r(t). Find the state transition matrix. If the initial state vector is X(0) = [[1], [0]], obtain the zero input response."
+    }
+   ]
+  },
+  {
+   "rank": 11,
+   "name": "Steady-State Error Calculations (Step, Ramp & Parabolic Inputs)",
+   "module": 2,
+   "tier": "high",
+   "asked": 5,
+   "papers": 6,
+   "notes": [
+    {
+     "module": 2,
+     "pages": "",
+     "url": "https://drive.google.com/file/d/1WoIPNeuNbAOl5nUaMcWX_QdGoPKl_gR9/view",
+     "file": null
+    }
+   ],
+   "marks": 45.5,
+   "past": [
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "A unity feedback system is characterized by the open loop transfer function G(s) = 1 / (s(0.5s + 1)(0.2s + 1)). Determine the steady state error to unit step, unit ramp and unit parabolic inputs."
+    },
+    {
+     "session": "Jun 2026",
+     "marks": 6,
+     "text": "The open loop transfer function of a unity feedback system is given as G(s) = 100 / (s²(s + 4)(s² + 3s + 12)). Find the static error coefficients and steady state error of the system when subject to an input given by r(t) = 2 + 5t + 2t²."
+    },
+    {
+     "session": "Jun 2026",
+     "marks": 6,
+     "text": "Obtain the steady state error for a unit ramp input of the unity feedback systems with the following closed loop transfer function: C(s)/R(s) = ω_n² / (s² + 2ζω_n s + ω_n²)."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 3,
+     "text": "Derive the expression for steady state error of a closed loop control system."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 6,
+     "text": "A unity feedback system is characterized by an open loop transfer function G(s) = K / (s(s + 1)(0.1s + 1)) and r(t) = 10t. If K = 2, determine steady state error. Find the minimum value of K for e_ss(t) < 0.1 for a unit ramp input."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 3,
+     "text": "Obtain the expression for time response of a first order system for step input and compute the steady state error."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 3,
+     "text": "Compute the value of K for a unity feedback system with forward path transfer function G(s) = K(s + 5) / (s(s + 6)(s + 7)(s + 8)) such that there is 10% error in steady state."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 7,
+     "text": "Determine the open loop transfer function of a unity feedback system with closed loop transfer function C(s)/R(s) = (K s + q) / (s² + p s + q). Obtain the expression for position, velocity and acceleration error constants. Show that the steady state error with unit ramp input is (p - K) / q."
+    },
+    {
+     "session": "Jun 2024",
+     "marks": 7,
+     "text": "Evaluate the static error constants of a negative unity feedback system whose open loop transfer function is G(s) = 10 / (s(0.1s + 1)). Also find the steady state error when subjected to an input given by polynomial r(t) = a_0 + a_1 t + a_2 t²."
+    }
+   ]
+  },
+  {
+   "rank": 12,
+   "name": "Block Diagram Reduction Techniques",
+   "module": 1,
+   "tier": "high",
+   "asked": 6,
+   "papers": 6,
+   "notes": [
+    {
+     "module": 1,
+     "pages": "",
+     "url": "https://drive.google.com/file/d/1j9qOqT6jrAVjq4yL5yfBWo-_XjN3d95J/view",
+     "file": null
+    }
+   ],
+   "marks": 40,
+   "past": [
+    {
+     "session": "Model paper",
+     "marks": 4,
+     "text": "Use block diagram reduction rules to simplify the following diagram to find the overall transfer function C(s)/R(s). (Figure: Block diagram with input R(s), output C(s), forward blocks G_1, G_3, feedforward G_2 and G_4, feedback loops H_1, H_2, and outer unity negative feedback)"
+    },
+    {
+     "session": "Jun 2026",
+     "marks": 7,
+     "text": "Find the transfer function of the given system using block diagram reduction method. (Figure: Multi-loop block diagram with input R(s), output C(s), forward blocks G_1, G_2, G_3, feedforward H_1, feedback loops H_2, H_3, and outer unity negative feedback)"
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 6,
+     "text": "Compute C(s)/R(s) using block diagram reduction rules. (Figure: Multi-loop block diagram with input R(s), output C(s), forward blocks G_1, G_2, G_3, G_4, feedback blocks H_1, H_2, and outer unity negative feedback)"
+    },
+    {
+     "session": "May 2025",
+     "marks": 14,
+     "text": "Use block reduction technique to reduce the block diagram to its canonical form and thereby find the overall transfer function. Verify the transfer function using Mason's gain formula. (Figure: Multi-loop block diagram with input R(s), output Y(s), forward blocks G_1, G_2, G_3, G_5, parallel feedforward G_4, and feedback blocks H_1, H_2, H_3)"
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 7,
+     "text": "Obtain the transfer function of the system shown in figure using block diagram reduction rules. (Figure: Multi-loop block diagram with input R, output C, forward blocks G_1, G_2, G_3, feedforward G_4, feedback loops H_1, H_2, and outer unity negative feedback)"
+    },
+    {
+     "session": "Jun 2024",
+     "marks": 10,
+     "text": "Find the transfer function of the following block diagram using block diagram reduction technique. Verify the same using SFG and Mason's gain formula. (Figure: Block diagram with input R(s), output C(s), forward blocks G_1(s) and G_2(s), inner negative feedback H_2(s) around G_2(s), and outer negative feedback H_1(s) from output to input summer)"
+    }
+   ]
+  },
+  {
+   "rank": 13,
+   "name": "Nyquist Stability Criterion & Contour Mapping",
+   "module": 3,
+   "tier": "high",
+   "asked": 5,
+   "papers": 6,
+   "notes": [
+    {
+     "module": 3,
+     "pages": "",
+     "url": "https://drive.google.com/file/d/1z1ZELcwbIgeu3IVCV5VWRHTZPl2cp6uB/view",
+     "file": null
+    }
+   ],
+   "marks": 50,
+   "past": [
+    {
+     "session": "Jun 2026",
+     "marks": 3,
+     "text": "Starting with the principle of argument, explain Nyquist stability criterion."
+    },
+    {
+     "session": "Jun 2026",
+     "marks": 4,
+     "text": "Apply Nyquist stability criterion and find gain margin of the system with open loop transfer function given by G(s)H(s) = 10 / ((s + 1)(s + 2)(s + 3)). Also find the maximum value of K for which the system is just stable."
+    },
+    {
+     "session": "Jun 2026",
+     "marks": 9,
+     "text": "Draw Nyquist plot and hence determine the stability of closed loop system whose open loop transfer function is G(s)H(s) = (s + 2) / ((s + 1)(s - 1)). Also comment on the open loop stability."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 4,
+     "text": "State and explain Nyquist stability criteria."
+    },
+    {
+     "session": "May 2025",
+     "marks": 8,
+     "text": "Using Nyquist criterion investigate the closed loop stability of the system whose open loop transfer function is given by G(s)H(s) = K(s + 1) / ((s + 0.5)(s - 2)). Consider K to be 1.25 and 2.25 and compare the stability for each case."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 3,
+     "text": "State and explain Nyquist stability theorem."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 6,
+     "text": "Describe Nyquist contour. What are the general construction rules of the Nyquist path?"
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 8,
+     "text": "Determine the stability of a closed loop system having open loop transfer function G(s)H(s) = 1 / (s(1 + 2s)(1 + s)) using Nyquist plot."
+    },
+    {
+     "session": "Jun 2024",
+     "marks": 3,
+     "text": "Draw the s-plane contour used for mapping, for stability analysis, to the plane of open-loop transfer function G(s)H(s) = 2(s + 1) / (s(s - 1)). Explain the choice of the contour."
+    },
+    {
+     "session": "Jun 2024",
+     "marks": 4,
+     "text": "Explain Nyquist stability criterion."
+    }
+   ]
+  },
+  {
+   "rank": 14,
+   "name": "State Model & Block Diagram from Transfer Function",
+   "module": 4,
+   "tier": "high",
+   "asked": 4,
+   "papers": 6,
+   "notes": [
+    {
+     "module": 4,
+     "pages": "",
+     "url": "https://drive.google.com/file/d/18LOd7MTrHlH4cZeMYtt6PSIZ3XlgiGKz/view",
+     "file": null
+    }
+   ],
+   "marks": 31,
+   "past": [
+    {
+     "session": "Model paper",
+     "marks": 5,
+     "text": "The transfer function of a system is given by Y(s)/U(s) = (s^2 + s + 2) / (s^3 + 9s^2 + 26s + 1). Determine the state model and draw the block diagram."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 3,
+     "text": "Obtain the state space representation of the differential equation a x''(t) + b x'(t) + c x(t) = u(t)."
+    },
+    {
+     "session": "May 2025",
+     "marks": 8,
+     "text": "The transfer function of a dynamic system is Y(s)/R(s) = (3s² + s + 2) / (s³ + 7s² + 14s + 8). Find the state model of the system in canonical form."
+    },
+    {
+     "session": "Jun 2024",
+     "marks": 3,
+     "text": "Obtain the state model of the system whose transfer function is given by Y(s)/U(s) = 10 / (s³ + 4s² + 2s + 1)."
+    },
+    {
+     "session": "Jun 2024",
+     "marks": 7,
+     "text": "A system is described by the following transfer function G(s) = 20(10s + 1) / (s³ + 3s² + 2s + 1). Find the state and output equation of the system."
+    }
+   ]
+  },
+  {
+   "rank": 15,
+   "name": "Open-Loop vs Closed-Loop Control Systems & Basic Components",
+   "module": 1,
+   "tier": "high",
+   "asked": 6,
+   "papers": 6,
+   "notes": [
+    {
+     "module": 1,
+     "pages": "",
+     "url": "https://drive.google.com/file/d/1j9qOqT6jrAVjq4yL5yfBWo-_XjN3d95J/view",
+     "file": null
+    }
+   ],
+   "marks": 30,
+   "past": [
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "Differentiate between open-loop and closed-loop control systems with a suitable real-world example for each."
+    },
+    {
+     "session": "Jun 2026",
+     "marks": 3,
+     "text": "Compare the features of open loop and closed loop control systems. Give example."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 3,
+     "text": "Compare open loop and closed loop control systems."
+    },
+    {
+     "session": "May 2025",
+     "marks": 6,
+     "text": "Explain any 3 real time examples of a control system."
+    },
+    {
+     "session": "May 2025",
+     "marks": 6,
+     "text": "The open loop transfer function of a unity feedback system is given by G(s) = 8 / (s² + 2k s + k + 3). Find the value of k for which the system response is oscillatory assuming k to be a positive number. Also find the range of K for which the system is absolutely stable."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 3,
+     "text": "Describe the working of a closed loop control system with the help of a suitable block diagram."
+    },
+    {
+     "session": "Jun 2024",
+     "marks": 3,
+     "text": "Distinguish between open loop and closed loop system."
+    }
+   ]
+  },
+  {
+   "rank": 16,
+   "name": "System Type & Static Error Coefficients (Kp, Kv, Ka)",
+   "module": 2,
+   "tier": "high",
+   "asked": 2,
+   "papers": 6,
+   "notes": [
+    {
+     "module": 2,
+     "pages": "",
+     "url": "https://drive.google.com/file/d/1WoIPNeuNbAOl5nUaMcWX_QdGoPKl_gR9/view",
+     "file": null
+    }
+   ],
+   "marks": 11,
+   "past": [
+    {
+     "session": "Jun 2026",
+     "marks": 3,
+     "text": "Determine the transfer function and hence order of a system described by the following: i) it has two zeros at s = -2 and s = 1, ii) type number is 2, iii) it contains poles at s = -1 and s = ±2j."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 8,
+     "text": "Determine the actuating signal E_a(s) for the system shown in figure. Also find the position error constant for unit step input. (Figure: Input R(s) through gain block 20 into negative feedback loop with forward block 20 / (s(1 + 0.05s)) and feedback block (1 + 0.01s) / (1 + 0.05s))"
+    }
+   ]
+  },
+  {
+   "rank": 17,
+   "name": "Routh-Hurwitz Stability Criterion & Special Cases",
+   "module": 3,
+   "tier": "high",
+   "asked": 4,
+   "papers": 6,
+   "notes": [
+    {
+     "module": 3,
+     "pages": "",
+     "url": "https://drive.google.com/file/d/1z1ZELcwbIgeu3IVCV5VWRHTZPl2cp6uB/view",
+     "file": null
+    }
+   ],
+   "marks": 47,
+   "past": [
+    {
+     "session": "Model paper",
+     "marks": 5,
+     "text": "The open loop transfer function of a unity feedback control system is given by G(s) = K(s + 13) / (s(s + 3)(s + 7)). Determine the value of K for (i) stability and (ii) marginal stability. Also find the frequency of oscillations in case of marginal stability."
+    },
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "Consider the characteristic equation of a control system is s⁵ + 2s⁴ + 24s³ + 48s² - 50 = 0. a) Check the stability of the system. b) Find the number of poles on RHP, imaginary axis and LHP. c) Mark all the poles on the s-plane."
+    },
+    {
+     "session": "Jun 2026",
+     "marks": 3,
+     "text": "For the given characteristic equation, comment on the system stability and find the number of roots in right half of s-plane: F(s) = s⁵ + s⁴ + 10s³ + 72s² + 152s + 240 = 0."
+    },
+    {
+     "session": "Jun 2026",
+     "marks": 5,
+     "text": "A unity feedback system with forward transfer function is given by G(s) = K / (s(1 + 0.6s)(1 + 0.4s)). Using Routh-Hurwitz criteria, determine values of K for system stability. Also find the frequency of sustained oscillation in rad/sec."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 10,
+     "text": "Determine the stability of a system with characteristic polynomial s⁷ + 5s⁶ + 9s⁵ + 9s⁴ + 4s³ + 20s² + 36s + 36 = 0. Also find the location of the poles."
+    },
+    {
+     "session": "Jun 2024",
+     "marks": 3,
+     "text": "Distinguish between absolute stability and marginal stability? Indicate the pole locations in s-plane for absolute stability and marginal stability."
+    },
+    {
+     "session": "Jun 2024",
+     "marks": 4,
+     "text": "Apply Routh-Hurwitz criterion to the characteristic equation s⁵ + 2s⁴ + 2s³ + 4s² + 11s + 10 = 0 and investigate the stability of the system."
+    }
+   ]
+  },
+  {
+   "rank": 18,
+   "name": "Negative Feedback Sensitivity & Transfer Function / Impulse Response",
+   "module": 1,
+   "tier": "high",
+   "asked": 3,
+   "papers": 6,
+   "notes": [
+    {
+     "module": 1,
+     "pages": "",
+     "url": "https://drive.google.com/file/d/1j9qOqT6jrAVjq4yL5yfBWo-_XjN3d95J/view",
+     "file": null
+    }
+   ],
+   "marks": 17,
+   "past": [
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "Prove mathematically how a negative feedback loop changes the sensitivity of a system's overall transfer function with respect to variations in the forward path gain parameter G(s)."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 8,
+     "text": "Determine the value of K and a so that the system shown in figure oscillates at a frequency of 2 rad/sec. (Figure: Unity negative feedback system with forward block K(s + 1) / (s³ + a s² + 2s + 1))"
+    },
+    {
+     "session": "May 2025",
+     "marks": 3,
+     "text": "The impulse response of a system is given by g(t) = e^(-t)(1 - cos 2t). Determine the transfer function of the system."
+    }
+   ]
+  },
+  {
+   "rank": 19,
+   "name": "Transfer Function from State Equation",
+   "module": 4,
+   "tier": "quick",
+   "asked": 2,
+   "papers": 6,
+   "notes": [
+    {
+     "module": 4,
+     "pages": "",
+     "url": "https://drive.google.com/file/d/18LOd7MTrHlH4cZeMYtt6PSIZ3XlgiGKz/view",
+     "file": null
+    }
+   ],
+   "marks": 11,
+   "past": [
+    {
+     "session": "Jun 2026",
+     "marks": 8,
+     "text": "Determine the transfer function for the system described by the following state variable model: Ẋ = [[-2,1,0], [0,-3,1], [-3,-4,-5]] X + [[0], [0], [1]] U; Y = [0,1,0] X."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 3,
+     "text": "Derive the expression for transfer matrix from state space model."
+    }
+   ]
+  },
+  {
+   "rank": 20,
+   "name": "Time Response of First-Order Systems (Impulse, Step & Ramp)",
+   "module": 2,
+   "tier": "quick",
+   "asked": 2,
+   "papers": 6,
+   "notes": [
+    {
+     "module": 2,
+     "pages": "",
+     "url": "https://drive.google.com/file/d/1WoIPNeuNbAOl5nUaMcWX_QdGoPKl_gR9/view",
+     "file": null
+    }
+   ],
+   "marks": 4.5,
+   "past": [
+    {
+     "session": "Nov 2024",
+     "marks": 3,
+     "text": "Obtain the expression for time response of a first order system for step input and compute the steady state error."
+    },
+    {
+     "session": "Jun 2024",
+     "marks": 3,
+     "text": "Derive the expression for unit step response of a first order unity negative feedback system."
+    }
+   ]
+  },
+  {
+   "rank": 21,
+   "name": "P, PI & PID Controllers",
+   "module": 3,
+   "tier": "quick",
+   "asked": 5,
+   "papers": 6,
+   "notes": [
+    {
+     "module": 3,
+     "pages": "",
+     "url": "https://drive.google.com/file/d/1z1ZELcwbIgeu3IVCV5VWRHTZPl2cp6uB/view",
+     "file": null
+    }
+   ],
+   "marks": 30,
+   "past": [
+    {
+     "session": "Jun 2026",
+     "marks": 5,
+     "text": "With block schematic diagram, explain PI and PD controllers. Mention the advantages of PID controllers."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 3,
+     "text": "Compare PI, PD and PID controllers."
+    },
+    {
+     "session": "May 2025",
+     "marks": 3,
+     "text": "List any three effects of a derivative controller."
+    },
+    {
+     "session": "May 2025",
+     "marks": 8,
+     "text": "Compare P, PI, PID controllers."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 7,
+     "text": "Derive the expression for transfer function of PI and PD controllers and also compare their performance."
+    },
+    {
+     "session": "Jun 2024",
+     "marks": 4,
+     "text": "Compare P, PI and PID controllers."
+    }
+   ]
+  },
+  {
+   "rank": 22,
+   "name": "Mathematical Modelling of Mechanical Translational Systems",
+   "module": 1,
+   "tier": "quick",
+   "asked": 2,
+   "papers": 6,
+   "notes": [
+    {
+     "module": 1,
+     "pages": "",
+     "url": "https://drive.google.com/file/d/1j9qOqT6jrAVjq4yL5yfBWo-_XjN3d95J/view",
+     "file": null
+    }
+   ],
+   "marks": 12,
+   "past": [
+    {
+     "session": "May 2025",
+     "marks": 8,
+     "text": "For the mechanical system shown in the figure determine the transfer function Y_1(s)/F(s). (Figure: Two vertical masses M_2 and M_1; M_2 attached to fixed ceiling via B_2 and K_2, coupled to M_1 via B_1 and K_1 with downward force f(t) and displacements y_2(t) and y_1(t))"
+    },
+    {
+     "session": "Jun 2024",
+     "marks": 4,
+     "text": "For the mechanical system shown in figure, derive the transfer function X(s)/F(s). (Figure: Mass M connected to fixed support via parallel damper B and spring K, with applied downward force f(t) and displacement x, v)"
+    }
+   ]
+  },
+  {
+   "rank": 23,
+   "name": "State Variables, State Equations & State Space Fundamentals",
+   "module": 4,
+   "tier": "quick",
+   "asked": 3,
+   "papers": 6,
+   "notes": [
+    {
+     "module": 4,
+     "pages": "",
+     "url": "https://drive.google.com/file/d/18LOd7MTrHlH4cZeMYtt6PSIZ3XlgiGKz/view",
+     "file": null
+    }
+   ],
+   "marks": 10,
+   "past": [
+    {
+     "session": "Nov 2025",
+     "marks": 4,
+     "text": "Compare transfer function model and state space model of control systems."
+    },
+    {
+     "session": "May 2025",
+     "marks": 3,
+     "text": "Give any two advantages of state variable approach."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 3,
+     "text": "Compare transfer function model and state space model of control systems."
+    }
+   ]
+  },
+  {
+   "rank": 24,
+   "name": "Standard Test Signals & Transient vs Steady-State Response",
+   "module": 2,
+   "tier": "quick",
+   "asked": 1,
+   "papers": 6,
+   "notes": [
+    {
+     "module": 2,
+     "pages": "",
+     "url": "https://drive.google.com/file/d/1WoIPNeuNbAOl5nUaMcWX_QdGoPKl_gR9/view",
+     "file": null
+    }
+   ],
+   "marks": 3,
+   "past": [
+    {
+     "session": "May 2025",
+     "marks": 3,
+     "text": "What are test inputs? Explain with examples."
+    }
+   ]
+  },
+  {
+   "rank": 25,
+   "name": "Frequency-Domain Specifications & Relative Stability (Gain Margin & Phase Margin)",
+   "module": 3,
+   "tier": "quick",
+   "asked": 4,
+   "papers": 6,
+   "notes": [
+    {
+     "module": 3,
+     "pages": "",
+     "url": "https://drive.google.com/file/d/1z1ZELcwbIgeu3IVCV5VWRHTZPl2cp6uB/view",
+     "file": null
+    }
+   ],
+   "marks": 28.5,
+   "past": [
+    {
+     "session": "Jun 2026",
+     "marks": 3,
+     "text": "Define the terms phase margin and gain margin. Give the value of gain margin in dB for marginally stable system."
+    },
+    {
+     "session": "Jun 2026",
+     "marks": 4,
+     "text": "Apply Nyquist stability criterion and find gain margin of the system with open loop transfer function given by G(s)H(s) = 10 / ((s + 1)(s + 2)(s + 3)). Also find the maximum value of K for which the system is just stable."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 6,
+     "text": "Discuss the correlation between time domain and frequency domain response of control systems."
+    },
+    {
+     "session": "May 2025",
+     "marks": 3,
+     "text": "Explain phase margin and gain margin using suitable expression."
+    },
+    {
+     "session": "May 2025",
+     "marks": 6,
+     "text": "A second order system has a damping ratio of 0.5 and a settling time of 1 s. Find resonant frequency, peak resonance, cut-off frequency and bandwidth."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 3,
+     "text": "Define the terms gain margin and phase margin."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 4,
+     "text": "Discuss the effects of feedback on overall gain and bandwidth of a control system."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 9,
+     "text": "A unit step input is applied to a unity feedback control system whose open loop transfer function is given by G(s) = K / (s(s T + 1)). Determine the value of K and T given that maximum overshoot M_p = 26% and resonant frequency ω_r = 8 rad/sec. Calculate the resonance peak M_r, gain crossover frequency and phase margin."
+    }
+   ]
+  },
+  {
+   "rank": 26,
+   "name": "Concept of Stability: BIBO, Absolute & Relative Stability",
+   "module": 3,
+   "tier": "quick",
+   "asked": 3,
+   "papers": 6,
+   "notes": [
+    {
+     "module": 3,
+     "pages": "",
+     "url": "https://drive.google.com/file/d/1z1ZELcwbIgeu3IVCV5VWRHTZPl2cp6uB/view",
+     "file": null
+    }
+   ],
+   "marks": 18,
+   "past": [
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "Explain the concept of Bounded-Input Bounded-Output (BIBO) stability and relative stability of control systems."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 5,
+     "text": "Describe the terms absolute stability and relative stability."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 3,
+     "text": "Elaborate on absolute stability and relative stability of a system."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 4,
+     "text": "State and explain BIBO stability criteria."
+    }
+   ]
+  }
+ ],
+ "predicted": {
+  "A": [
+   {
+    "n": "1",
+    "text": "Differentiate between open-loop and closed-loop control systems with a suitable real-world example for each.",
+    "marks": 3,
+    "seen": [
+     "Nov 2025 ECT307",
+     "Jun 2026 ECT307",
+     "Model paper"
+    ],
+    "topic_rank": 15
+   },
+   {
+    "n": "2",
+    "text": "Prove mathematically how a negative feedback loop changes the sensitivity of a system's overall transfer function with respect to variations in the forward path gain parameter G(s).",
+    "marks": 3,
+    "seen": [
+     "Model paper"
+    ],
+    "topic_rank": 18
+   },
+   {
+    "n": "3",
+    "text": "Obtain the expression for time response of a first order system for step input and compute the steady state error.",
+    "marks": 3,
+    "seen": [
+     "Jun 2024 ECT307",
+     "Nov 2024 ECT307"
+    ],
+    "topic_rank": 20
+   },
+   {
+    "n": "4",
+    "text": "What are test inputs? Explain with examples.",
+    "marks": 3,
+    "seen": [
+     "May 2025 ECT307"
+    ],
+    "topic_rank": 24
+   },
+   {
+    "n": "5",
+    "text": "What is the need for system compensation? List two differences between a lag compensator and a lead compensator.",
+    "marks": 3,
+    "seen": [
+     "Model paper"
+    ],
+    "topic_rank": 9
+   },
+   {
+    "n": "6",
+    "text": "The open loop transfer function of a unity feedback system is given by G(s) = K / (s(s*T1 + 1)(s*T2 + 2)). Determine the value of K in terms of T1 and T2 for the system to be stable.",
+    "marks": 3,
+    "seen": [
+     "Model paper"
+    ],
+    "topic_rank": 17
+   },
+   {
+    "n": "7",
+    "text": "Compare transfer function model and state space model of control systems.",
+    "marks": 3,
+    "seen": [
+     "Nov 2024 ECT307",
+     "Nov 2025 ECT307"
+    ],
+    "topic_rank": 23
+   },
+   {
+    "n": "8",
+    "text": "Derive the expression for transfer matrix from state space model.",
+    "marks": 3,
+    "seen": [
+     "Nov 2025 ECT307"
+    ],
+    "topic_rank": 19
+   }
+  ],
+  "B": [
+   {
+    "module": 1,
+    "options": [
+     [
+      {
+       "n": "9a",
+       "text": "Use block diagram reduction rules to simplify the following diagram to find the overall transfer function C(s)/R(s). (Figure: Block diagram with input R(s), output C(s), forward blocks G_1, G_3, feedforward G_2 and G_4, feedback loops H_1, H_2, and outer unity negative feedback)",
+       "marks": 5,
+       "seen": [
+        "Jun 2024 ECT307",
+        "Nov 2024 ECT307",
+        "May 2025 ECT307",
+        "Nov 2025 ECT307",
+        "Jun 2026 ECT307",
+        "Model paper"
+       ],
+       "topic_rank": 2
+      },
+      {
+       "n": "9b",
+       "text": "Draw the force voltage analogy of a mechanical system shown in figure. Derive the differential equations and find the transfer function V_2(s)/F_1(s) for a mechanical system where a force f_1(t) acts on mass M_1, which is coupled to a second mass M_2 through a shared spring K and a shared damper B in a non-rigid arrangement. Consider v_1 and v_2 are the displacements at M_1 and M_2 respectively. (Figure: Two masses M_1 and M_2 coupled via parallel K and B, with K_1, B_1, f_1(t) on M_1 and K_2, B_2, f_2(t) on M_2)",
+       "marks": 4,
+       "seen": [
+        "Jun 2024 ECT307",
+        "Nov 2024 ECT307",
+        "Jun 2026 ECT307",
+        "Model paper"
+       ],
+       "topic_rank": 7
+      }
+     ],
+     [
+      {
+       "n": "10a",
+       "text": "Find the overall transfer function using Mason's gain formula. (Figure: Signal flow graph from R(s) to C with forward path 1, G_1, G_2, G_3, 1, parallel path G_4, and feedback loops -H_1, -H_2, -H_3, -H_4)",
+       "marks": 5,
+       "seen": [
+        "Model paper"
+       ],
+       "topic_rank": 2
+      },
+      {
+       "n": "10b",
+       "text": "For the mechanical system shown in figure, derive the transfer function X(s)/F(s). (Figure: Mass M connected to fixed support via parallel damper B and spring K, with applied downward force f(t) and displacement x, v)",
+       "marks": 4,
+       "seen": [
+        "Jun 2024 ECT307"
+       ],
+       "topic_rank": 22
+      }
+     ]
+    ]
+   },
+   {
+    "module": 2,
+    "options": [
+     [
+      {
+       "n": "11a",
+       "text": "Derive the time domain response of undamped second order system for a unit step input. Plot the response.",
+       "marks": 5,
+       "seen": [
+        "Nov 2025 ECT307",
+        "Model paper"
+       ],
+       "topic_rank": 4
+      },
+      {
+       "n": "11b",
+       "text": "A unity feedback control system has an open loop transfer function G(s) = 10 / (s(s + 2)). Find the rise time, percentage overshoot, peak time and settling time for a step input of 12 units.",
+       "marks": 4,
+       "seen": [
+        "May 2025 ECT307",
+        "Model paper"
+       ],
+       "topic_rank": 6
+      }
+     ],
+     [
+      {
+       "n": "12a",
+       "text": "A unity feedback system is characterized by the open loop transfer function G(s) = 1 / (s(0.5s + 1)(0.2s + 1)). Determine the steady state error to unit step, unit ramp and unit parabolic inputs.",
+       "marks": 5,
+       "seen": [
+        "Model paper"
+       ],
+       "topic_rank": 11
+      },
+      {
+       "n": "12b",
+       "text": "Determine the actuating signal E_a(s) for the system shown in figure. Also find the position error constant for unit step input. (Figure: Input R(s) through gain block 20 into negative feedback loop with forward block 20 / (s(1 + 0.05s)) and feedback block (1 + 0.01s) / (1 + 0.05s))",
+       "marks": 4,
+       "seen": [
+        "Nov 2025 ECT307"
+       ],
+       "topic_rank": 16
+      }
+     ]
+    ]
+   },
+   {
+    "module": 3,
+    "options": [
+     [
+      {
+       "n": "13a",
+       "text": "A unity feedback control system has an open loop transfer function G(s) = K(s + 1.5) / (s(s + 1)(s + 5)). Sketch the root locus.",
+       "marks": 5,
+       "seen": [
+        "Jun 2024 ECT307",
+        "May 2025 ECT307",
+        "Nov 2025 ECT307",
+        "Jun 2026 ECT307",
+        "Model paper"
+       ],
+       "topic_rank": 1
+      },
+      {
+       "n": "13b",
+       "text": "Sketch the Bode plot for the system transfer function T(s) = 1 / (2s + 100)^2.",
+       "marks": 4,
+       "seen": [
+        "Nov 2025 ECT307",
+        "Model paper"
+       ],
+       "topic_rank": 5
+      }
+     ],
+     [
+      {
+       "n": "14a",
+       "text": "Draw Nyquist plot and hence determine the stability of closed loop system whose open loop transfer function is G(s)H(s) = (s + 2) / ((s + 1)(s - 1)). Also comment on the open loop stability.",
+       "marks": 5,
+       "seen": [
+        "Nov 2024 ECT307",
+        "May 2025 ECT307",
+        "Jun 2026 ECT307"
+       ],
+       "topic_rank": 13
+      },
+      {
+       "n": "14b",
+       "text": "With block schematic diagram, explain PI and PD controllers. Mention the advantages of PID controllers.",
+       "marks": 4,
+       "seen": [
+        "Jun 2024 ECT307",
+        "May 2025 ECT307",
+        "Nov 2025 ECT307",
+        "Jun 2026 ECT307"
+       ],
+       "topic_rank": 21
+      }
+     ]
+    ]
+   },
+   {
+    "module": 4,
+    "options": [
+     [
+      {
+       "n": "15a",
+       "text": "Check the system observability having the following coefficient matrix A = [[2,0,0], [0,2,0], [0,3,1]] and C = [1,1,0].",
+       "marks": 5,
+       "seen": [
+        "May 2025 ECT307",
+        "Nov 2025 ECT307",
+        "Jun 2026 ECT307",
+        "Model paper"
+       ],
+       "topic_rank": 3
+      },
+      {
+       "n": "15b",
+       "text": "Obtain the state space representation of the electrical network shown in figure. Select suitable state variables and output variables. Also draw state space block diagram. (Figure: Electrical network with input voltage v_i(t), series capacitor C_1, shunt inductor L, series resistor R, and shunt capacitor C_2 with output voltage v_o(t))",
+       "marks": 4,
+       "seen": [
+        "Jun 2024 ECT307",
+        "Nov 2024 ECT307",
+        "May 2025 ECT307",
+        "Model paper"
+       ],
+       "topic_rank": 8
+      }
+     ],
+     [
+      {
+       "n": "16a",
+       "text": "A system is represented by [ẋ_1,ẋ_2]^T = [[0,1], [-4,-5]][x_1,x_2]^T + [0,1]^T u with X(0) = [1,1]^T. Determine state transition matrix and find the solution of the state equation.",
+       "marks": 5,
+       "seen": [
+        "Jun 2024 ECT307",
+        "Jun 2026 ECT307",
+        "Model paper"
+       ],
+       "topic_rank": 10
+      },
+      {
+       "n": "16b",
+       "text": "The transfer function of a system is given by Y(s)/U(s) = (s^2 + s + 2) / (s^3 + 9s^2 + 26s + 1). Determine the state model and draw the block diagram.",
+       "marks": 4,
+       "seen": [
+        "Model paper"
+       ],
+       "topic_rank": 14
+      }
+     ]
+    ]
+   }
+  ]
+ },
+ "backup": {
+  "A": [
+   {
+    "n": "1",
+    "text": "Draw the signal flow graph for the following algebraic equations: x_1 = a x_0 + e x_2 + f x_3, x_2 = b x_1 + h x_4, x_3 = c x_2 + g x_3, x_4 = d x_3.",
+    "marks": 3,
+    "seen": [
+     "Jun 2024 ECT307",
+     "May 2025 ECT307",
+     "Nov 2025 ECT307"
+    ],
+    "topic_rank": 2
+   },
+   {
+    "n": "2",
+    "text": "Distinguish between open loop and closed loop system.",
+    "marks": 3,
+    "seen": [
+     "Jun 2024 ECT307"
+    ],
+    "topic_rank": 15
+   },
+   {
+    "n": "3",
+    "text": "Derive an expression for maximum overshoot of a second order system subjected to step input.",
+    "marks": 3,
+    "seen": [
+     "Jun 2024 ECT307",
+     "May 2025 ECT307"
+    ],
+    "topic_rank": 6
+   },
+   {
+    "n": "4",
+    "text": "Determine the transfer function and hence order of a system described by the following: i) it has two zeros at s = -2 and s = 1, ii) type number is 2, iii) it contains poles at s = -1 and s = ±2j.",
+    "marks": 3,
+    "seen": [
+     "Jun 2026 ECT307"
+    ],
+    "topic_rank": 16
+   },
+   {
+    "n": "5",
+    "text": "Define the terms phase margin and gain margin. Give the value of gain margin in dB for marginally stable system.",
+    "marks": 3,
+    "seen": [
+     "Nov 2024 ECT307",
+     "May 2025 ECT307",
+     "Jun 2026 ECT307"
+    ],
+    "topic_rank": 25
+   },
+   {
+    "n": "6",
+    "text": "Explain the concept of Bounded-Input Bounded-Output (BIBO) stability and relative stability of control systems.",
+    "marks": 3,
+    "seen": [
+     "Model paper"
+    ],
+    "topic_rank": 26
+   },
+   {
+    "n": "7",
+    "text": "Define state transition matrix. Mention any four properties of it.",
+    "marks": 3,
+    "seen": [
+     "Jun 2024 ECT307",
+     "Nov 2024 ECT307",
+     "Nov 2025 ECT307",
+     "Jun 2026 ECT307"
+    ],
+    "topic_rank": 10
+   },
+   {
+    "n": "8",
+    "text": "Define the terms controllability and observability of a system.",
+    "marks": 3,
+    "seen": [
+     "Nov 2024 ECT307",
+     "May 2025 ECT307",
+     "Jun 2026 ECT307"
+    ],
+    "topic_rank": 3
+   }
+  ],
+  "B": [
+   {
+    "module": 1,
+    "options": [
+     [
+      {
+       "n": "9",
+       "text": "Obtain the transfer function of a series RLC circuit.",
+       "marks": 9,
+       "seen": [
+        "Nov 2025 ECT307"
+       ],
+       "topic_rank": 7
+      }
+     ],
+     [
+      {
+       "n": "10",
+       "text": "For the mechanical system shown in the figure determine the transfer function Y_1(s)/F(s). (Figure: Two vertical masses M_2 and M_1; M_2 attached to fixed ceiling via B_2 and K_2, coupled to M_1 via B_1 and K_1 with downward force f(t) and displacements y_2(t) and y_1(t))",
+       "marks": 9,
+       "seen": [
+        "May 2025 ECT307"
+       ],
+       "topic_rank": 22
+      }
+     ]
+    ]
+   },
+   {
+    "module": 2,
+    "options": [
+     [
+      {
+       "n": "11",
+       "text": "For the system in the block diagram, G(s) = 81 / (s(s + 7.2)). Find the output of the system for unit step input. (Figure: Unity negative feedback system with forward block G(s), input R(s), output Y(s))",
+       "marks": 9,
+       "seen": [
+        "Jun 2024 ECT307"
+       ],
+       "topic_rank": 4
+      }
+     ],
+     [
+      {
+       "n": "12",
+       "text": "Evaluate the static error constants of a negative unity feedback system whose open loop transfer function is G(s) = 10 / (s(0.1s + 1)). Also find the steady state error when subjected to an input given by polynomial r(t) = a_0 + a_1 t + a_2 t².",
+       "marks": 9,
+       "seen": [
+        "Jun 2024 ECT307"
+       ],
+       "topic_rank": 11
+      }
+     ]
+    ]
+   },
+   {
+    "module": 3,
+    "options": [
+     [
+      {
+       "n": "13",
+       "text": "Sketch root locus for the given open loop transfer function G(s)H(s) = K / (s(s + 4)(s² + 4s + 20)). Find the value of K for marginal stability.",
+       "marks": 9,
+       "seen": [
+        "Jun 2024 ECT307",
+        "Nov 2024 ECT307",
+        "Jun 2026 ECT307"
+       ],
+       "topic_rank": 1
+      }
+     ],
+     [
+      {
+       "n": "14",
+       "text": "Determine the values of K in the transfer function G(s)H(s) = K / (s(s + 0.01)(1 + 0.05s)) such that (i) the gain margin is 20 dB and (ii) the phase margin is 30° using Bode plot.",
+       "marks": 9,
+       "seen": [
+        "Model paper"
+       ],
+       "topic_rank": 5
+      }
+     ]
+    ]
+   },
+   {
+    "module": 4,
+    "options": [
+     [
+      {
+       "n": "15",
+       "text": "A system is described by the following transfer function G(s) = 20(10s + 1) / (s³ + 3s² + 2s + 1). Find the state and output equation of the system.",
+       "marks": 9,
+       "seen": [
+        "Jun 2024 ECT307"
+       ],
+       "topic_rank": 14
+      }
+     ],
+     [
+      {
+       "n": "16",
+       "text": "Determine the transfer function for the system described by the following state variable model: Ẋ = [[-2,1,0], [0,-3,1], [-3,-4,-5]] X + [[0], [0], [1]] U; Y = [0,1,0] X.",
+       "marks": 9,
+       "seen": [
+        "Jun 2026 ECT307"
+       ],
+       "topic_rank": 19
+      }
+     ]
+    ]
+   }
+  ]
+ },
+ "module_notes": [],
+ "confidence": {
+  "papers_used": [
+   "Jun 2024 ECT307",
+   "Nov 2024 ECT307",
+   "May 2025 ECT307",
+   "Nov 2025 ECT307",
+   "Jun 2026 ECT307",
+   "Model paper"
+  ],
+  "basis": "backtest",
+  "backtest": {
+   "20%": {
+    "mean": 0.5177777777777778,
+    "worst": 0.45,
+    "random": 0.30890555555555554
+   },
+   "30%": {
+    "mean": 0.6055555555555556,
+    "worst": 0.55,
+    "random": 0.44732222222222223
+   },
+   "40%": {
+    "mean": 0.75,
+    "worst": 0.74,
+    "random": 0.5239444444444444
+   },
+   "50%": {
+    "mean": 0.8033333333333333,
+    "worst": 0.75,
+    "random": 0.6444722222222222
+   },
+   "60%": {
+    "mean": 0.86,
+    "worst": 0.8,
+    "random": 0.7406944444444444
+   },
+   "70%": {
+    "mean": 0.8866666666666667,
+    "worst": 0.8,
+    "random": 0.8075888888888889
+   },
+   "80%": {
+    "mean": 0.8966666666666667,
+    "worst": 0.8,
+    "random": 0.8944888888888889
+   }
+  },
+  "counts": {
+   "papers": 6,
+   "questions": 170
+  }
+ },
+ "pdf": {
+  "set1": "/pdf/PCECT503-set1.pdf",
+  "set2": "/pdf/PCECT503-set2.pdf"
+ }
+}
