@@ -9,7 +9,7 @@ course: PCEOT503
 
 **KTU 2024 scheme · Electrical and Computer Engineering (EL) · S5 · 1 December 2026**
 
-**Evidence:** The [official PCEOT503 syllabus](https://syllabus.ktunotes.live/pceot503), the [SFI CET slides](https://asc.sficet.in/academics?dept=el&sem=s5&sub=PCEOT503) and both [CET SAC series tests](https://sac.ksucet.in/question-papers?dept=el&sem=5&subject=Power%20Systems): August 2026 (Modules 1–2) and October 2026 (Modules 3–4). Both papers were read from page images; the unrelated Power Electronics page at the end of Series 2 was excluded. No PCEOT503 university past paper or official model paper was found in the sources checked, so there is no backtested accuracy score. See the [Power Systems course page](/PCEOT503/) for topic-by-topic slide references and both sets.
+**Evidence:** The [official PCEOT503 syllabus](https://syllabus.ktunotes.live/pceot503), the [module slides (M1–M4)](https://asc.sficet.in/academics?dept=el&sem=s5&sub=PCEOT503) and both [CET SAC series tests](https://sac.ksucet.in/question-papers?dept=el&sem=5&subject=Power%20Systems): August 2026 (Modules 1–2) and October 2026 (Modules 3–4). Both papers were read from page images; the unrelated Power Electronics page at the end of Series 2 was excluded. No PCEOT503 university past paper or official model paper was found in the sources checked, so there is no backtested accuracy score. See the [Power Systems course page](/PCEOT503/) for topic-by-topic slide references and both sets.
 
 **Actual exam format:** 2½ hours, 60 marks. Answer all eight Part A questions (3 marks each); in Part B, answer one 9-mark option per module. Each module is worth 15 marks. The CET internal format was different.
 

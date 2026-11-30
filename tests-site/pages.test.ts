@@ -65,7 +65,7 @@ test('EL S5 lists Microcontrollers and the Power Systems practice forecast', () 
   const practice = readPage('PCEOT503');
   assert.match(practice, /href="\/study\/PCEOT503\/"[^>]*>Worked answers and study priorities/);
   assert.match(practice, /this forecast has no accuracy score/);
-  assert.match(practice, /asc\.sficet\.in\/academics/);
+  assert.match(practice, /asc\.sficet\.in\/academics[^"]*"[^>]*>Module slides \(M1–M4\)/);
   assert.doesNotMatch(practice, /Passed quality check|Not ready yet|asked in \d+ of \d+ papers/);
   assert.ok(!readPage('PCEOT501').includes('/study/PCEOT503/'));
 });
