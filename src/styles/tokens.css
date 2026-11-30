@@ -1,25 +1,27 @@
 /* metric-matched stand-in while Geist loads, so the swap does not move the page */
 @font-face { font-family: "Geist Fallback"; src: local("Arial"), local("Liberation Sans"), local("Helvetica"); size-adjust: 104%; }
 
-/* Paper and ink, with a red-pencil accent for selections and priority. */
+/* Cool blue-gray surfaces with a muted blue accent for selections and priority. */
 :root {
-  --bg: light-dark(#f7f5ef, #191816);
-  --surface: light-dark(#fffdf8, #22201d);
-  --surface-2: light-dark(#efece4, #2c2925);
-  --fg: light-dark(#26231f, #f1ece2);
-  --muted: light-dark(#625c53, #bfb6a8);
-  --line: light-dark(#dcd6ca, #413c34);
-  --accent: light-dark(#9a342e, #f2a298);
-  --accent-fg: light-dark(#fffdf8, #281714);
-  --accent-soft: light-dark(#f3e5df, #392823);
+  --bg: light-dark(#f2f5f9, #161e29);
+  --surface: light-dark(#fbfcfe, #1e2835);
+  --surface-2: light-dark(#e7edf4, #283549);
+  --fg: light-dark(#1c2a3a, #edf2f8);
+  --muted: light-dark(#4e6074, #b6c4d5);
+  --line: light-dark(#cdd8e5, #3d4e64);
+  --accent: light-dark(#315b82, #a8c8e8);
+  --accent-fg: light-dark(#fbfcfe, #162c43);
+  --accent-soft: light-dark(#deebf7, #2a4059);
   --ink: var(--fg); --rule: var(--line); --link: var(--accent); --focus: var(--accent);
   --blue: var(--accent);
-  --success: light-dark(#376245, #a5cea9);
-  --success-bg: light-dark(#e8eee5, #273429);
+  --success: light-dark(#365a77, #bdd3ec);
+  --success-bg: light-dark(#e5eef7, #283b52);
   --caution: light-dark(#795417, #e7bf7e);
   --past: var(--muted);
-  --warn: var(--accent); --warn-bg: var(--accent-soft); --warn-text: var(--accent);
-  --warn-line: color-mix(in srgb, var(--accent) 30%, var(--line));
+  --warn: light-dark(#953d30, #f2ad9e);
+  --warn-bg: light-dark(#fbede7, #3d2a26);
+  --warn-text: var(--warn);
+  --warn-line: color-mix(in srgb, var(--warn) 30%, var(--line));
   --sheet-fg: var(--fg); --sheet-muted: var(--muted); --sheet-line: var(--line);
   --track: var(--surface-2); --bar: var(--accent);
   --font: "Geist Variable", "Geist Fallback", system-ui, sans-serif;
