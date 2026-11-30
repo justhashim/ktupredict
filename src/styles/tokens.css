@@ -3,31 +3,31 @@
 
 /* Neutral reading surfaces; Serenity blue (#B3CEE5, Canva) marks selections. */
 :root {
-  --bg: light-dark(#f7f8fa, #000);
-  --surface: light-dark(#fdfdfe, #111);
-  --surface-2: light-dark(#edf0f3, #1c1c1c);
-  --fg: light-dark(#202630, #ededed);
-  --muted: light-dark(#535f6e, #bcbcbc);
-  --line: light-dark(#d9dee5, #3a3a3a);
+  --bg: light-dark(#f7f8fa, #0b0d11);
+  --surface: light-dark(#fdfdfe, #13161d);
+  --surface-2: light-dark(#edf0f3, #1b1f29);
+  --fg: light-dark(#202630, #eef1f6);
+  --muted: light-dark(#535f6e, #9ca6b8);
+  --line: light-dark(#d9dee5, #272c38);
   --accent-fill: #b3cee5;
-  --accent-fill-fg: #213e5a;
+  --accent-fill-fg: #16293d;
   --accent: light-dark(#2d587d, var(--accent-fill));
   --accent-fg: light-dark(#fdfdfe, var(--accent-fill-fg));
-  --accent-soft: light-dark(#e8eff6, #212121);
-  --accent-panel: light-dark(var(--accent-fill), #1a1a1a);
-  --accent-panel-fg: light-dark(var(--accent-fill-fg), var(--fg));
-  --accent-panel-edge: light-dark(transparent, var(--line));
+  --accent-soft: light-dark(#e8eff6, #1d2533);
+  --accent-panel: light-dark(var(--accent-fill), #161c26);
+  --accent-panel-fg: light-dark(var(--accent-fill-fg), #e2ebf5);
+  --accent-panel-edge: light-dark(transparent, #2c3547);
   --ink: var(--fg); --rule: var(--line); --link: var(--accent); --focus: var(--accent);
   --blue: var(--accent);
   --success: light-dark(#365a77, #bdd3ec);
-  --success-bg: light-dark(#e5eef7, #242424);
-  --caution: light-dark(#795417, #e7bf7e);
+  --success-bg: light-dark(#e5eef7, #1b2838);
+  --caution: light-dark(#795417, #eab96e);
   --chai: light-dark(#f6c445, #f0bc3d);
-  --chai-hover: light-dark(#eab42d, #f6cb5a);
+  --chai-hover: light-dark(#eab42d, #f7cb58);
   --chai-fg: #1f1406;
   --past: var(--muted);
-  --warn: light-dark(#953d30, #f2ad9e);
-  --warn-bg: light-dark(#fbede7, #3d2a26);
+  --warn: light-dark(#953d30, #f29d8d);
+  --warn-bg: light-dark(#fbede7, #2b1a19);
   --warn-text: var(--warn);
   --warn-line: color-mix(in srgb, var(--warn) 30%, var(--line));
   --sheet-fg: var(--fg); --sheet-muted: var(--muted); --sheet-line: var(--line);
@@ -47,7 +47,7 @@
   --fs-4xl: clamp(2.6rem, 2.1rem + 2.3vw, 3.815rem);
   --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px;
   --s7: clamp(36px, 28px + 2vw, 48px); --s8: clamp(44px, 32px + 3vw, 64px);
-  --elev-2: 0 12px 28px -14px rgb(0 0 0 / 0.24);
+  --elev-2: light-dark(0 12px 28px -14px rgb(0 0 0 / 0.24), 0 16px 36px -10px rgb(0 0 0 / 0.65));
   --r-ctl: 6px; --r-sheet: 8px; --r-pill: 4px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --t-fast: 120ms; --t-mid: 180ms;
@@ -57,7 +57,7 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) { color-scheme: dark; }
 }
-:root:is([data-theme="blue"], [data-theme="black"]) { color-scheme: dark; }
+:root:is([data-theme="blue"], [data-theme="dark"], [data-theme="black"]) { color-scheme: dark; }
 :root[data-theme="blue"] {
   --bg: #161c25;
   --surface: #202834;

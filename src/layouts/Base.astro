@@ -42,16 +42,17 @@ const analyticsToken = import.meta.env.PUBLIC_CLOUDFLARE_ANALYTICS_TOKEN;
     <meta name="twitter:image" content={ogImage} />
     <meta name="theme-color" content="#f7f8fa" media="not all" id="selected-theme-color" />
     <meta name="theme-color" content="#f7f8fa" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#0b0d11" media="(prefers-color-scheme: dark)" />
     <script is:inline>
       (() => {
         const key = 'ktupredict-theme';
-        const colors = { light: '#f7f8fa', blue: '#161c25', black: '#000000' };
+        const colors = { light: '#f7f8fa', dark: '#0b0d11', blue: '#161c25' };
         const themeColor = document.getElementById('selected-theme-color');
         const apply = (preference) => {
-          if (Object.hasOwn(colors, preference)) {
-            document.documentElement.dataset.theme = preference;
-            themeColor.content = colors[preference];
+          const next = preference === 'black' ? 'dark' : preference;
+          if (Object.hasOwn(colors, next)) {
+            document.documentElement.dataset.theme = next;
+            themeColor.content = colors[next];
             themeColor.removeAttribute('media');
           } else {
             delete document.documentElement.dataset.theme;

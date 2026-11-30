@@ -37,7 +37,7 @@ test('theme overrides the system setting and persists across pages', async () =>
       assert.equal(await picker.isVisible(), false);
     };
     const background = () => page.locator('body').evaluate((body) => getComputedStyle(body).backgroundColor);
-    assert.equal(await background(), 'rgb(0, 0, 0)');
+    assert.equal(await background(), 'rgb(11, 13, 17)');
 
     await trigger.press('Enter');
     await picker.getByRole('button', { name: 'System', pressed: true }).waitFor();
@@ -58,8 +58,8 @@ test('theme overrides the system setting and persists across pages', async () =>
     await page.keyboard.press('Escape');
 
     await page.emulateMedia({ colorScheme: 'light' });
-    await choose('Black');
-    assert.equal(await background(), 'rgb(0, 0, 0)');
+    await choose('Dark');
+    assert.equal(await background(), 'rgb(11, 13, 17)');
     await choose('System');
     await page.reload();
     assert.equal(await background(), 'rgb(247, 248, 250)');

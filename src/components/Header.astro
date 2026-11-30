@@ -4,7 +4,7 @@ import Logo from './Logo.astro';
 import { SUPPORT } from '../site.config.ts';
 const themes = [
   { value: 'light', label: 'Light' },
-  { value: 'black', label: 'Black' },
+  { value: 'dark', label: 'Dark' },
   { value: 'blue', label: 'Blue' },
   { value: 'system', label: 'System' },
 ];
@@ -230,8 +230,8 @@ const themes = [
   }
   .light { --swatch-bg: #f7f8fa; --swatch-foot: #b3cee5; }
   .blue { --swatch-bg: #161c25; --swatch-foot: #405772; }
-  .black { --swatch-bg: #000; --swatch-foot: #3a3a3a; }
-  .system { background: linear-gradient(90deg, #f7f8fa 50%, #000 50%); box-shadow: none; }
+  .dark { --swatch-bg: #0b0d11; --swatch-foot: #272c38; }
+  .system { background: linear-gradient(90deg, #f7f8fa 50%, #0b0d11 50%); box-shadow: none; }
 
   @media (max-width: 839px) {
     .search-trigger { min-width: 0; padding-inline: 12px; }
