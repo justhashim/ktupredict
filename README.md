@@ -19,7 +19,7 @@ I built [KTUPredict](https://www.ktupredict.live) to answer a question before a 
 Search for a course code or browse by branch and semester. If a forecast is ready, you'll see the topics I'd start with, the notes pages to read, and practice papers when available. If the course isn't ready yet, you can request it from its page.
 
 > [!NOTE]
-> The papers are for practice. They aren't official or leaked KTU papers, and the forecast can't tell you what will come. KTUPredict isn't affiliated with APJ Abdul Kalam Technological University. The notes and past papers come from [ktunotes](https://ktunotes.in).
+> The papers are for practice. They aren't official or leaked KTU papers, and the forecast can't tell you what will come. KTUPredict isn't affiliated with APJ Abdul Kalam Technological University. The notes and past papers come from [ktunotes](https://ktunotes.live).
 
 ## Run locally
 
