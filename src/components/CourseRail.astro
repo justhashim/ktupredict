@@ -28,10 +28,10 @@ const sheets = [
   {sheets.length > 0 && (
     <div class="sheets r-sheets">
       {sheets.map((s) => (
-        <a class="sheet" href={s.href} download data-set={s.n}>
+        <a class="sheet" href={s.href} target="_blank" rel="noopener noreferrer" data-set={s.n}>
           <span class="s-title">Set {s.n}</span>
           <span class="s-desc">{s.desc}</span>
-          <span class="s-get">Download Set {s.n} (PDF){archive && `, ${asOf}`}</span>
+          <span class="s-get">Open Set {s.n} (PDF){archive && `, ${asOf}`}<span class="sr-only"> (opens in a new tab)</span></span>
         </a>
       ))}
     </div>
@@ -74,7 +74,7 @@ const sheets = [
   .links a:hover::after { transform: translateX(3px) rotate(45deg); border-color: var(--accent); }
   .links a:hover { color: var(--accent); }
   @media (min-width: 1024px) { .sheets { grid-template-columns: 1fr; } }
-  /* below 1024px the rail dissolves: downloads sit right under the headline (two compact buttons), share links after the content */
+  /* below 1024px the rail dissolves: paper links sit right under the headline, share links after the content */
   @media (max-width: 1023px) {
     .rail { display: contents; }
     .r-progress { order: 1; }

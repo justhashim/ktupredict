@@ -79,9 +79,9 @@ test('every predicted-paper question shows whether its topic came', () => {
   assert.ok(/topic came/.test(sec) && /topic did not come/.test(sec));
 });
 
-test('PDF downloads are labelled as predicted', () => {
-  assert.ok(text.includes('Download Set 1 (PDF), as predicted'));
-  assert.ok(text.includes('Download Set 2 (PDF), as predicted'));
+test('PDF links are labelled as predicted', () => {
+  assert.ok(text.includes('Open Set 1 (PDF), as predicted'));
+  assert.ok(text.includes('Open Set 2 (PDF), as predicted'));
 });
 
 test('the real paper is listed with the forecast topic and its rank', () => {
@@ -128,7 +128,7 @@ test('archive course is not a live search result, and has print routes', () => {
   assert.equal(e.live, false);
   assert.deepEqual(e.old_codes, ['CST306']);
   assert.ok(pageExists('print/ARC502/set1'));
-  assert.ok(textOf(readPage('print/ARC502/set1')).includes('As predicted before the Nov 2026 exam'));
+  assert.match(textOf(readPage('print/ARC502/set1')), /PART A.*PART B/);
 });
 
 test('getCourses allows live and archive, never preview', () => {

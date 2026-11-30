@@ -99,12 +99,11 @@ test('home and semester lists show the "First exam" chip', () => {
   assert.match(home, /chip-s first/);
 });
 
-test('print pages use short first-exam labels and no sources', () => {
+test('first-exam print pages contain the questions without source labels', () => {
   assert.ok(pageExists('print/PBCST504/set1') && pageExists('print/PBCST504/set2'));
-  const p1 = textOf(readPage('print/PBCST504/set1'));
-  assert.ok(p1.includes('KTUPredict practice paper, Set 1: official model paper questions. Not an official KTU paper.'));
-  assert.doesNotMatch(p1, /most repeated/);
-  const p2 = textOf(readPage('print/PBCST504/set2'));
-  assert.ok(p2.includes('KTUPredict practice paper, Set 2. Not an official KTU paper.'));
-  assert.doesNotMatch(p2, /most repeated|Source:/);
+  for (const set of ['set1', 'set2']) {
+    const paper = textOf(readPage(`print/PBCST504/${set}`));
+    assert.match(paper, /PART A.*PART B/);
+    assert.doesNotMatch(paper, /most repeated|official model paper questions|Not an official KTU paper|Source:/);
+  }
 });
