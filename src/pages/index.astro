@@ -5,7 +5,7 @@ import TopicRow from '../components/TopicRow.astro';
 import { getArchiveCourses, getCatalogue, getLiveCourses } from '../lib/courses.ts';
 import BranchIcon from '../components/BranchIcon.astro';
 import { BRANCHES, SCHEMES } from '../lib/branches.ts';
-import { FORM } from '../site.config.ts';
+import { AUTHOR, FORM } from '../site.config.ts';
 
 const live = new Map(getLiveCourses().map((c) => [c.code, c]));
 const archived = getArchiveCourses();
@@ -33,7 +33,7 @@ const readsWell = (c: (typeof ready)[number]) => c.topics.slice(0, 5).length ===
 const sample = [...ready].filter(readsWell).sort((a, b) => b.topics.length - a.topics.length)[0] ?? null;
 const excerpt = sample ? sample.topics.slice(0, 5) : [];
 ---
-<Base title="KTUPredict: important topics and predicted papers for KTU exams" description="Find ranked topics, notes and practice papers for your KTU course.">
+<Base title="KTUPredict: important topics and predicted papers for KTU exams" description={`Find ranked topics, notes and practice papers for your KTU course. Built by ${AUTHOR.name} (${AUTHOR.fullName}).`}>
   <div class="wrap">
     <section class="hero" aria-labelledby="hero-h">
       <div class="hero-main">
