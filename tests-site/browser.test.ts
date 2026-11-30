@@ -25,6 +25,37 @@ test('no horizontal scroll at 375px, even with hostile long text', async () => {
   await page.close();
 });
 
+test('theme overrides the system setting and persists across pages', async () => {
+  const page = await browser.newPage({ colorScheme: 'dark', viewport: { width: 375, height: 800 } });
+  try {
+    await page.goto(`${base}/`);
+    const picker = page.getByRole('combobox', { name: 'Theme' });
+    const background = () => page.locator('body').evaluate((body) => getComputedStyle(body).backgroundColor);
+    assert.equal(await picker.inputValue(), 'system');
+    assert.equal(await background(), 'rgb(22, 28, 37)');
+
+    await picker.selectOption('light');
+    assert.equal(await background(), 'rgb(247, 248, 250)');
+    await picker.selectOption('black');
+    assert.equal(await background(), 'rgb(0, 0, 0)');
+
+    await page.goto(`${base}/PCCST502/`);
+    assert.equal(await picker.inputValue(), 'black');
+    assert.equal(await background(), 'rgb(0, 0, 0)');
+    assert.equal(await page.locator('#selected-theme-color').getAttribute('content'), '#000000');
+
+    await page.emulateMedia({ colorScheme: 'light' });
+    await picker.selectOption('blue');
+    assert.equal(await background(), 'rgb(22, 28, 37)');
+    await picker.selectOption('system');
+    await page.reload();
+    assert.equal(await picker.inputValue(), 'system');
+    assert.equal(await background(), 'rgb(247, 248, 250)');
+  } finally {
+    await page.close();
+  }
+});
+
 test('hostile text never runs script', async () => {
   const page = await browser.newPage();
   let dialog = false;
@@ -53,6 +84,7 @@ test('with JavaScript off every topic shows and no dead controls', async () => {
   await page.goto(`${base}/PCCST502/`);
   assert.equal(await page.locator('li.topic:visible').count(), daa.topics.length);
   assert.equal(await page.locator('[data-filters]').isVisible(), false);
+  assert.equal(await page.locator('#theme-picker').isVisible(), false);
   const sd = page.locator('details.short').first();
   await sd.locator('summary').click();
   assert.equal(await sd.evaluate((e) => (e as HTMLDetailsElement).open), true);

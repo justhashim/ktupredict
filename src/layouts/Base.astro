@@ -40,8 +40,42 @@ const analyticsToken = import.meta.env.PUBLIC_CLOUDFLARE_ANALYTICS_TOKEN;
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
+    <meta name="theme-color" content="#f7f8fa" media="not all" id="selected-theme-color" />
     <meta name="theme-color" content="#f7f8fa" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#161c25" media="(prefers-color-scheme: dark)" />
+    <script is:inline>
+      (() => {
+        const key = 'ktupredict-theme';
+        const colors = { light: '#f7f8fa', blue: '#161c25', black: '#000000' };
+        const themeColor = document.getElementById('selected-theme-color');
+        const apply = (preference) => {
+          if (Object.hasOwn(colors, preference)) {
+            document.documentElement.dataset.theme = preference;
+            themeColor.content = colors[preference];
+            themeColor.removeAttribute('media');
+          } else {
+            delete document.documentElement.dataset.theme;
+            themeColor.media = 'not all';
+          }
+        };
+
+        try { apply(localStorage.getItem(key)); } catch {}
+
+        document.addEventListener('DOMContentLoaded', () => {
+          const picker = document.querySelector('#theme-picker');
+          if (!picker) return;
+          picker.value = document.documentElement.dataset.theme ?? 'system';
+          picker.addEventListener('change', () => {
+            apply(picker.value);
+            try {
+              if (picker.value === 'system') localStorage.removeItem(key);
+              else localStorage.setItem(key, picker.value);
+            } catch {}
+          });
+          picker.closest('label').hidden = false;
+        });
+      })();
+    </script>
     <link rel="preload" href={bodyFont} as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
