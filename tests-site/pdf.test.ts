@@ -38,6 +38,8 @@ test('every live course has its question-only PDFs on disk', () => {
       }
       const file = path.join('public', rel);
       assert.ok(fs.existsSync(file), `${file} missing: run pnpm run pdf`);
+      const firstQuestionPage = pdfText(file, ['-f', '2', '-l', '2']);
+      assert.ok(firstQuestionPage.includes(`Course Code: ${c.code} Course Name: ${c.name} Max. Marks: ${c.pattern.total}`), `${file} course heading`);
       const t = pdfText(file, ['-f', '2']);
       assert.match(t, /PART A/i);
       assert.match(t, /PART B/i);

@@ -2,6 +2,7 @@
 import Logo from '../../../components/Logo.astro';
 import { getCourses } from '../../../lib/courses.ts';
 import type { Course, PaperQuestion } from '../../../lib/courses.ts';
+import examDurations from '../../../../data/exam-durations.json';
 
 export function getStaticPaths() {
   return getCourses().flatMap((c) => [
@@ -13,6 +14,9 @@ export function getStaticPaths() {
 interface Props { course: Course; set: 'set1' | 'set2' }
 const { course, set } = Astro.props;
 const paper = (set === 'set1' ? course.predicted : course.backup)!;
+const setName = set === 'set1' ? 'Set 1' : 'Set 2';
+const semester = course.semester?.match(/^S(\d+)$/)?.[1];
+const duration = (examDurations as Record<string, string | undefined>)[course.code];
 ---
 <!doctype html>
 <html lang="en">
@@ -20,38 +24,50 @@ const paper = (set === 'set1' ? course.predicted : course.backup)!;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
-    <title>{course.code} practice paper, {set === 'set1' ? 'Set 1' : 'Set 2'}</title>
+    <title>{course.code} · {course.name} — {setName}</title>
   </head>
   <body>
     <div class="watermark" aria-hidden="true"><Logo wordmark={false} /></div>
-    <h1>PART A <span class="rule">Answer all questions.</span></h1>
-    <ol class="qs">
-      {paper.A.map((q) => (
-        <li><span class="n">{q.n}.</span><span class="t">{q.text}</span><span class="m">{q.marks}</span></li>
-      ))}
-    </ol>
-    <h2>PART B <span class="rule">Answer one full question from each module.</span></h2>
-    {paper.B.map((blk) => (
-      <section class="mod">
-        <h3>Module {blk.module}</h3>
-        {blk.options.map((opt, i) => (
+    <table aria-label={`${course.code} practice questions, ${setName}`}>
+      <colgroup><col class="number" /><col /><col class="marks" /></colgroup>
+      <tbody>
+        <tr class="title"><td colspan="3"><h1>PRACTICE QUESTION PAPER — {setName.toUpperCase()}</h1></td></tr>
+        {semester && <tr class="semester"><td colspan="3">B.TECH SEMESTER {semester} · {course.scheme} SCHEME</td></tr>}
+        <tr class="identity"><td colspan="3"><strong>Course Code:</strong> {course.code}</td></tr>
+        <tr class="identity"><td colspan="3"><strong>Course Name:</strong> {course.name}</td></tr>
+        <tr><td colspan="3"><div class="exam"><span>Max. Marks: {course.pattern.total}</span>{duration && <span>Duration: {duration}</span>}</div></td></tr>
+      </tbody>
+      <tbody>
+        <tr class="part"><td colspan="3"><h2>PART A</h2></td></tr>
+        <tr class="instructions"><td colspan="2">Answer all questions. Each carries {course.pattern.part_a_marks} marks.</td><th scope="col">Marks</th></tr>
+        {paper.A.map((q) => (
+          <tr class="question"><th scope="row">{q.n}</th><td>{q.text}</td><td class="mark">({q.marks})</td></tr>
+        ))}
+      </tbody>
+      <tbody>
+        <tr class="part"><td colspan="3"><h2>PART B</h2></td></tr>
+        <tr class="instructions"><td colspan="3">Answer one full question from each module. Each carries {course.pattern.part_b_marks} marks.</td></tr>
+        {paper.B.map((blk) => (
           <>
-            {i > 0 && <p class="or">OR</p>}
-            <ol class="qs">
-              {opt.map((q: PaperQuestion) => (
-                <li><span class="n">{q.n}.</span><span class="t">{q.text}</span><span class="m">{q.marks}</span></li>
-              ))}
-            </ol>
+            <tr class="module"><td colspan="3"><h3>Module {blk.module}</h3></td></tr>
+            {blk.options.map((opt, i) => (
+              <>
+                {i > 0 && <tr class="or"><td colspan="3">OR</td></tr>}
+                {opt.map((q: PaperQuestion) => (
+                  <tr class="question"><th scope="row">{q.n}</th><td>{q.text}</td><td class="mark">({q.marks})</td></tr>
+                ))}
+              </>
+            ))}
           </>
         ))}
-      </section>
-    ))}
+      </tbody>
+    </table>
   </body>
 </html>
 <style is:global>
   @page { size: A4; margin: 16mm; }
   html { color: #111; background: #fff; }
-  body { font: 11pt/1.45 Georgia, "Times New Roman", serif; margin: 0; overflow-wrap: anywhere; }
+  body { font: 10.5pt/1.32 "Times New Roman", "Liberation Serif", serif; margin: 0; overflow-wrap: anywhere; }
   .watermark { display: none; }
   @media print {
     /* A fixed print element repeats on each page without affecting pagination. */
@@ -68,14 +84,21 @@ const paper = (set === 'set1' ? course.predicted : course.backup)!;
     }
     .watermark span, .watermark svg { display: block; width: 100%; height: 100%; color: #000; }
   }
-  h1, h2 { font: 700 11.5pt system-ui, sans-serif; margin: 14px 0 6px; border-bottom: 1px solid #888; padding-bottom: 3px; }
-  h1 { margin-top: 0; }
-  .rule { font-weight: 400; font-size: 9.5pt; margin-left: 6px; }
-  h3 { font: 700 10pt system-ui, sans-serif; margin: 10px 0 4px; }
-  .qs { list-style: none; margin: 0; padding: 0; }
-  .qs li { display: grid; grid-template-columns: 2.6em 1fr 2.2em; gap: 6px; padding: 3px 0; break-inside: avoid; }
-  .n { font-weight: 700; }
-  .m { text-align: right; font-weight: 700; }
-  .or { margin: 2px 0; text-align: center; font: 700 9pt system-ui, sans-serif; }
-  .mod { break-inside: auto; }
+  table { width: 100%; table-layout: fixed; border-collapse: collapse; }
+  .number { width: 2.7em; }
+  .marks { width: 4em; }
+  th, td { border: .65pt solid #222; padding: 3px 6px; vertical-align: top; }
+  h1, h2, h3 { margin: 0; }
+  h1 { font-size: 14pt; line-height: 1.3; }
+  h2, h3 { font-size: 11pt; }
+  .title td { padding: 8px 6px; }
+  .title, .semester, .identity, .part, .instructions, .module, .or, .mark { text-align: center; }
+  .semester, .or { font-weight: 700; }
+  .exam { display: flex; justify-content: space-between; gap: 12px; }
+  .part th, .part td { padding: 4px 6px; }
+  .instructions td { font-style: italic; }
+  .instructions th, .question th, .mark { white-space: nowrap; }
+  .module td { background: #ededed; }
+  .question { break-inside: avoid; }
+  .part, .instructions, .module, .or { break-after: avoid; }
 </style>
