@@ -5,9 +5,8 @@ import TopicRow from '../components/TopicRow.astro';
 import { getArchiveCourses, getCatalogue, getLiveCourses } from '../lib/courses.ts';
 import BranchIcon from '../components/BranchIcon.astro';
 import { BRANCHES, SCHEMES } from '../lib/branches.ts';
-import { FORM, SITE } from '../site.config.ts';
+import { FORM } from '../site.config.ts';
 
-const siteDomain = new URL(SITE.url).hostname.replace(/^www\./, '');
 const live = new Map(getLiveCourses().map((c) => [c.code, c]));
 const archived = getArchiveCourses();
 const catalogue = getCatalogue();
@@ -38,7 +37,7 @@ const excerpt = sample ? sample.topics.slice(0, 5) : [];
   <div class="wrap">
     <section class="hero" aria-labelledby="hero-h">
       <div class="hero-main">
-        <h1 id="hero-h">{siteDomain}</h1>
+        <h1 id="hero-h">KTU Predict</h1>
         <p class="lede">Study for your KTU exams with ranked topics, notes and practice papers.</p>
         <SearchBox picks={false} />
         {archived.length > 0 && (
