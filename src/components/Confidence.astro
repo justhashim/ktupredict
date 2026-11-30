@@ -9,6 +9,14 @@ const ho = c.headline?.holdout ?? null;
 <details id="confidence" class="conf">
   <summary>How sure are we?</summary>
   <div class="body">
+    {c.practice_forecast ? (
+      <>
+        <p>There are no same-course university past papers or an official model paper in the sources checked, so this forecast has no accuracy score.</p>
+        <ul>{c.practice_forecast.evidence.map((source) => <li><a href={source.url}>{source.label}</a></li>)}</ul>
+        <p class="sub">Use the two practice papers to prepare across all four modules.</p>
+      </>
+    ) : (
+    <>
     {c.first_exam && (
       <p>First exam: there is no past paper to test the ranking against, so there is no score.</p>
     )}
@@ -31,6 +39,8 @@ const ho = c.headline?.holdout ?? null;
     )}
     {!c.first_exam && <p>Built from {c.confidence.counts.papers} papers and {c.confidence.counts.questions} questions.</p>}
     <p class="sub">Generated {c.generated ?? 'unknown date'}. Forecasts are predictions: use them to decide what to read first, not what to skip.</p>
+    </>
+    )}
   </div>
 </details>
 <style>

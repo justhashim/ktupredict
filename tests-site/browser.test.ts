@@ -72,7 +72,7 @@ test('search finds a course by old code', async () => {
   await page.close();
 });
 
-test('EL Power Systems is discoverable in search and branches and requests via Other', async () => {
+test('EL Power Systems opens ranked topics, question practice and both papers on mobile', async () => {
   const page = await browser.newPage({ viewport: { width: 375, height: 800 } });
   await page.goto(`${base}/`);
   await page.locator('#search').fill('PCEOT503');
@@ -86,10 +86,18 @@ test('EL Power Systems is discoverable in search and branches and requests via O
   await page.getByRole('link', { name: /Semester 5/ }).click();
   await page.getByRole('link', { name: /PCEOT503/ }).click();
   assert.match(page.url(), /\/PCEOT503\/$/);
-  const form = new URL((await page.getByRole('link', { name: /Request this course/ }).getAttribute('href'))!);
-  assert.equal(form.searchParams.get('entry.1317500550'), '__other_option__');
-  assert.equal(form.searchParams.get('entry.1317500550.other_option_response'), 'Electrical and Computer Engineering');
-  await page.getByRole('link', { name: 'Read the syllabus-led practice forecast' }).click();
+  assert.ok(await page.getByRole('heading', { name: 'Topics, ranked' }).isVisible());
+  assert.equal(await page.locator('#topics details.past').count(), 16);
+  await page.locator('#t1 details.past summary').click();
+  assert.ok(await page.locator('#t1 details.past[open]').getByText(/Distinguish between a chronological load curve/).isVisible());
+  assert.match((await page.locator('#t1').getByRole('link', { name: /SFI CET/ }).first().getAttribute('href'))!, /drive\.google\.com/);
+  for (const [number, id] of [[1, 'predicted'], [2, 'backup']] as const) {
+    assert.ok(await page.getByRole('heading', { name: `Practice paper (Set ${number})` }).isVisible());
+    assert.equal(await page.locator(`#${id} [data-part=A]`).count(), 8);
+    assert.equal(await page.locator(`#${id} [data-module-group]`).count(), 4);
+    assert.equal(await page.getByRole('link', { name: `Download Set ${number} (PDF)` }).getAttribute('href'), `/pdf/PCEOT503-set${number}.pdf`);
+  }
+  await page.getByRole('link', { name: 'Worked answers and study priorities' }).click();
   assert.match(page.url(), /\/study\/PCEOT503\/$/);
   assert.ok(await page.getByRole('heading', { level: 1, name: /PCEOT503 Power Systems.*practice forecast/ }).isVisible());
   const [scrollWidth, viewportWidth] = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);

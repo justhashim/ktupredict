@@ -1,8 +1,8 @@
 ---
 import type { Topic } from '../lib/courses.ts';
 import TopicRow from './TopicRow.astro';
-interface Props { topics: Topic[]; code: string; archive?: boolean; exam?: string; cut?: { n: number; score: number; total: number } | null; firstExam?: boolean; modules?: number }
-const { topics, code, archive = false, exam = '', cut = null, firstExam = false, modules = 0 } = Astro.props;
+interface Props { topics: Topic[]; code: string; archive?: boolean; exam?: string; cut?: { n: number; score: number; total: number } | null; firstExam?: boolean; practiceForecast?: boolean; modules?: number }
+const { topics, code, archive = false, exam = '', cut = null, firstExam = false, practiceForecast = false, modules = 0 } = Astro.props;
 const showTools = !archive && modules > 1;
 const cutAt = cut && cut.n < topics.length ? cut.n : null;
 ---
@@ -10,7 +10,7 @@ const cutAt = cut && cut.n < topics.length ? cut.n : null;
   <h2 id="topics-h">Topics, ranked</h2>
   {archive
     ? <p class="sub">The forecast's topics in ranked order, each marked with whether it came in the real paper.</p>
-    : firstExam
+    : firstExam || practiceForecast
     ? <p class="sub">Study from the top.</p>
     : <p class="sub">Study from the top. The bar shows how often each topic was asked.</p>}
   {showTools && (
@@ -34,7 +34,7 @@ const cutAt = cut && cut.n < topics.length ? cut.n : null;
         {cutAt != null && i === cutAt && cut && (
           <li class="cut" data-cut-line value={t.rank}>Your {cut.n} topics end here: {archive ? `${cut.score}/${cut.total} of the real ${exam} paper` : `about ${cut.score}/${cut.total} on past papers`}</li>
         )}
-        <TopicRow t={t} archive={archive} firstExam={firstExam} after={cutAt != null && i >= cutAt} />
+        <TopicRow t={t} archive={archive} firstExam={firstExam} practiceForecast={practiceForecast} after={cutAt != null && i >= cutAt} />
       </>
     ))}
   </ol>

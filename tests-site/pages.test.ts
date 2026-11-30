@@ -50,22 +50,23 @@ test('branch page asks the scheme; scheme page lists semesters; semester page li
   assert.ok(sem.includes('aria-label="Breadcrumb"'));
 });
 
-test('EL S5 lists the live Microcontrollers forecast and the Power Systems request page', () => {
+test('EL S5 lists Microcontrollers and the Power Systems practice forecast', () => {
   assert.ok(pageExists('branch/el/2024/s5'));
   assert.ok(!pageExists('branch/el/2019'));
   const sem = readPage('branch/el/2024/s5');
   const row = (code: string) => sem.match(new RegExp(`<a href="/${code}/"[\\s\\S]*?</a>`))?.[0] ?? '';
   assert.match(textOf(row('PCEOT501')), /Microcontrollers and Embedded Systems.*Forecast ready/);
-  assert.match(textOf(row('PCEOT503')), /Power Systems.*Not ready yet/);
+  assert.match(textOf(row('PCEOT503')), /Power Systems.*Practice forecast/);
   assert.ok(!readPage('branch/cse/2024/s5').includes('/PCEOT501/'));
   assert.deepEqual(filterIndex(idx, 'pceot').map(({ code, live, branches }) => [code, live, branches]), [
     ['PCEOT501', true, ['Electrical and Computer Engineering']],
-    ['PCEOT503', false, ['Electrical and Computer Engineering']],
+    ['PCEOT503', true, ['Electrical and Computer Engineering']],
   ]);
-  const notReady = readPage('PCEOT503');
-  assert.match(notReady, /href="\/study\/PCEOT503\/"[^>]*>Read the syllabus-led practice forecast/);
-  assert.match(notReady, /with no past-paper validation/);
-  assert.match(notReady, /<meta name="robots" content="noindex"/);
+  const practice = readPage('PCEOT503');
+  assert.match(practice, /href="\/study\/PCEOT503\/"[^>]*>Worked answers and study priorities/);
+  assert.match(practice, /this forecast has no accuracy score/);
+  assert.match(practice, /asc\.sficet\.in\/academics/);
+  assert.doesNotMatch(practice, /Passed quality check|Not ready yet|asked in \d+ of \d+ papers/);
   assert.ok(!readPage('PCEOT501').includes('/study/PCEOT503/'));
 });
 
@@ -99,7 +100,7 @@ test('sitemap lists main pages and live courses only', () => {
   assert.ok(xml.includes('https://www.ktupredict.live/about/'));
   // PCCST501 is a not-ready page in the fixtures: it exists but is not advertised
   assert.ok(!xml.includes('/PCCST501/'));
-  assert.ok(!xml.includes('/PCEOT503/'));
+  assert.ok(xml.includes('https://www.ktupredict.live/PCEOT503/'));
   assert.ok(!xml.includes('/study/'));
   assert.ok(!xml.includes('/print/'));
   assert.ok(!xml.includes('/404'));

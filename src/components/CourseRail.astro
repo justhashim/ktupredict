@@ -14,8 +14,8 @@ const shareName = `${c.name} exam forecast`.replace(/[<>]/g, '');
 const shareText = `${shareName}: ${pageUrl}`;
 const waHref = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
 const sheets = [
-  c.pdf.set1 && { href: c.pdf.set1, n: 1, desc: c.first_exam ? 'Official model paper questions.' : 'The most repeated past questions, laid out like the exam.' },
-  c.pdf.set2 && { href: c.pdf.set2, n: 2, desc: c.first_exam ? 'More practice questions.' : 'The next most repeated questions, in case Set 1 misses.' },
+  c.pdf.set1 && { href: c.pdf.set1, n: 1, desc: c.practice_forecast ? 'Priority topics in the exam format.' : c.first_exam ? 'Official model paper questions.' : 'The most repeated past questions, laid out like the exam.' },
+  c.pdf.set2 && { href: c.pdf.set2, n: 2, desc: c.practice_forecast || c.first_exam ? 'More practice questions.' : 'The next most repeated questions, in case Set 1 misses.' },
 ].filter(Boolean) as { href: string; n: number; desc: string }[];
 ---
 <aside class="rail" aria-label="Study tools" data-share-title={shareName} data-share-url={pageUrl} data-share-text={shareName}>
