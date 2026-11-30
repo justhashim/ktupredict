@@ -16,6 +16,7 @@
   --accent-soft: light-dark(#e8eff6, #2a3a4d);
   --accent-panel: light-dark(var(--accent-fill), #273b51);
   --accent-panel-fg: light-dark(var(--accent-fill-fg), #dceaf6);
+  --accent-panel-edge: light-dark(transparent, #405772);
   --ink: var(--fg); --rule: var(--line); --link: var(--accent); --focus: var(--accent);
   --blue: var(--accent);
   --success: light-dark(#365a77, #bdd3ec);
@@ -51,9 +52,22 @@
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) { color-scheme: dark; }
+  :root:not([data-theme]) { color-scheme: dark; }
 }
-:root[data-theme="dark"] { color-scheme: dark; }
+:root:is([data-theme="blue"], [data-theme="black"]) { color-scheme: dark; }
+:root[data-theme="black"] {
+  --bg: #000;
+  --surface: #111;
+  --surface-2: #1c1c1c;
+  --fg: #ededed;
+  --muted: #bcbcbc;
+  --line: #3a3a3a;
+  --accent-soft: #212121;
+  --accent-panel: #1a1a1a;
+  --accent-panel-fg: var(--fg);
+  --accent-panel-edge: var(--line);
+  --success-bg: #242424;
+}
 
 /* status chips */
 .chip-s { display: inline-flex; align-items: center; gap: 7px; font: 600 var(--fs-xs)/1.5 var(--font); color: var(--muted); white-space: nowrap; }

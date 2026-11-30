@@ -200,7 +200,8 @@ test('PDF rail comes before topics in reading order; cut line; no checkboxes or 
   const hl = loadFixture('PCCST503').headline;
   assert.ok(textOf(main(h)).includes(`Your ${hl.n} topics end here: about ${hl.score}/60 on past papers`));
   assert.ok(!/done-box|type="checkbox"/.test(h));
-  assert.ok(!/localStorage/.test(h));
+  // The shared layout may save a theme; course content does not store study progress.
+  assert.ok(!/localStorage/.test(main(h)));
   assert.ok(!/<script[^>]+src="https?:/.test(h));
   assert.match(h, /rel="preload"[^>]+as="font"/);
   const t = textOf(main(readPage('PCCST503')));
