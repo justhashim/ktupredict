@@ -12,10 +12,8 @@
   import '../scripts/palette.ts';
 </script>
 <style is:global>
-  dialog.palette { width: min(640px, 100vw - 32px); max-width: none; margin: 15vh auto 0; padding: 0; border: 1px solid var(--line); border-radius: var(--r-sheet); background: var(--surface); color: var(--fg); box-shadow: 0 24px 60px -24px rgb(17 26 46 / 0.35); overflow: hidden; }
-  dialog.palette[open] { animation: pal-in 260ms var(--ease); }
-  dialog.palette::backdrop { background: rgb(17 26 46 / 0.4); }
-  @keyframes pal-in { from { opacity: 0; transform: translateY(8px) scale(0.97); } to { opacity: 1; transform: none; } }
+  dialog.palette { width: min(640px, 100vw - 32px); max-width: none; margin: 15vh auto 0; padding: 0; border: 1px solid var(--line); border-radius: var(--r-sheet); background: var(--surface); color: var(--fg); box-shadow: var(--elev-2); overflow: hidden; }
+  dialog.palette::backdrop { background: rgb(0 0 0 / 0.42); }
   .p-in { display: grid; }
   .p-in input { font: 400 var(--fs-md) var(--body); padding: var(--s4) var(--s5); border: 0; border-bottom: 1px solid var(--line); background: transparent; color: var(--fg); width: 100%; min-height: 56px; border-radius: 0; }
   .p-in input:focus-visible { outline-offset: -4px; }
@@ -24,7 +22,7 @@
   .p-grp { margin: var(--s3) var(--s3) var(--s1); font: 600 var(--fs-xs)/1.4 var(--body); color: var(--muted); }
   .p-grp:first-child { margin-top: var(--s1); }
   .p-row { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr) auto; gap: var(--s3); align-items: baseline; padding: var(--s3); min-height: 44px; border-radius: 12px; color: var(--fg); text-decoration: none; transition: background-color var(--t-fast) var(--ease); }
-  .p-row .c { font-weight: 600; }
+  .p-row .c { font-family: var(--mono); font-weight: 600; }
   .p-row .st { font-size: var(--fs-xs); color: var(--muted); }
   .p-row.active { background: var(--accent-soft); }
   .p-row.active .c { color: var(--accent); }

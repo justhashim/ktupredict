@@ -25,7 +25,7 @@ const sems = SEMESTERS.map((s) => {
     <header class="bhead">
       <Crumbs items={[{ href: '/', label: 'Home' }, { href: `/branch/${b.slug}/`, label: b.short }, { label: sc.label }]} />
       <div class="title">
-        <span class="icon"><BranchIcon icon={b.slug} size={56} /></span>
+        <span class="icon"><BranchIcon icon={b.slug} size={20} /></span>
         <div>
           <h1>{b.name}</h1>
           <p class="sub">{sc.label}: {entries.length} courses across {sems.length} semesters. Pick a semester. <a href={`/branch/${b.slug}/`}>Change scheme</a></p>
@@ -48,16 +48,16 @@ const sems = SEMESTERS.map((s) => {
 <style>
   .bhead { display: grid; gap: var(--s4); }
   .title { display: flex; gap: var(--s4); align-items: center; }
-  .icon { flex: none; display: grid; place-items: center; width: 84px; height: 84px; background: var(--cat-bg); color: var(--cat); border-radius: var(--r-sheet); }
+  .icon { flex: none; display: grid; place-items: center; width: 36px; height: 36px; color: var(--muted); align-self: start; }
   .title h1 { margin-bottom: var(--s1); }
   .semgrid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: var(--s3); }
   .semgrid li { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-sheet); transition: border-color var(--t-mid); }
   .semgrid li:hover { border-color: var(--blue); }
-  .semtile { display: grid; gap: 2px; padding: var(--s5) var(--s4); min-height: 128px; text-decoration: none; color: var(--ink); position: relative; transition: background-color var(--t-mid); }
+  .semtile { display: grid; gap: var(--s1); padding: var(--s4); min-height: 104px; color: var(--ink); position: relative; transition: background-color var(--t-fast); }
   .semtile { border-radius: var(--r-sheet); }
-  .semtile::after { content: ""; position: absolute; right: var(--s4); top: var(--s5); width: 9px; height: 9px; border-top: 2px solid var(--blue); border-right: 2px solid var(--blue); transform: rotate(45deg); transition: transform var(--t-mid); }
-  .semtile:hover::after { transform: translateX(3px) rotate(45deg); }
-  .num { font: 750 var(--fs-2xl)/1 var(--font); color: var(--blue); margin-bottom: var(--s2); }
+  .semtile:hover { background: var(--surface-2); }
+  .semtile::after { content: ""; position: absolute; right: var(--s4); top: var(--s5); width: 8px; height: 8px; border-top: 1.5px solid var(--muted); border-right: 1.5px solid var(--muted); transform: rotate(45deg); }
+  .num { font: 600 1.25rem/1.2 var(--mono); color: var(--fg); }
   .cnt { font-size: var(--fs-xs); color: var(--muted); }
-  .rdy { justify-self: start; margin-top: var(--s2); font: 700 0.75rem/1 var(--font); color: var(--blue); background: var(--blue-100); padding: 5px 8px; border-radius: var(--r-pill); }
+  .rdy { font: 600 var(--fs-xs)/1.4 var(--font); color: var(--success); }
 </style>

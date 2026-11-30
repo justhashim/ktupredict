@@ -1,27 +1,30 @@
 /* metric-matched stand-in while Geist loads, so the swap does not move the page */
 @font-face { font-family: "Geist Fallback"; src: local("Arial"), local("Liberation Sans"), local("Helvetica"); size-adjust: 104%; }
 
-/* Minimal, one blue.
-   60% neutral (page and surfaces), 30% blue-tinted ink (text, rules), 10% blue (actions, key numbers, top-topic tags).
-   Neutrals carry a little of the blue hue so the page reads as one family. Red is reserved for warnings.
-   Every text pair below is WCAG AA (4.5:1) or better in both themes. */
+/* Paper and ink, with a red-pencil accent for selections and priority. */
 :root {
-  /* black and white, Vercel-style: pure white or pure black pages, true greys, no tint. The 'blue' names now hold the ink. */
-  --blue-50: #fafafa; --blue-100: #f2f2f2; --blue-200: #e5e5e5; --blue-600: #000000; --blue-700: #000000;
-  --n-0: #ffffff; --n-50: #ffffff; --n-100: #f5f5f5; --n-200: #eaeaea; --n-500: #666666; --n-900: #0a0a0a;
-
-  --bg: var(--n-50); --surface: var(--n-0); --surface-2: var(--n-100);
-  --fg: var(--n-900); --toner: var(--n-900); --ink: var(--n-900); --muted: var(--n-500); --line: var(--n-200); --rule: var(--n-200); --blue: var(--blue-600); --accent: var(--blue); --accent-fg: #ffffff; --accent-soft: var(--blue-100); --link: var(--blue);
-  --red: #c2362f; --red-soft: #fdf2f1;
-  --focus: var(--blue);
-
-  /* names the components use */
-  --on-hl: #ffffff;
-  --warn: var(--red); --warn-bg: var(--red-soft); --warn-text: var(--red); --warn-line: rgb(194 54 47 / 0.35);
+  --bg: light-dark(#f7f5ef, #191816);
+  --surface: light-dark(#fffdf8, #22201d);
+  --surface-2: light-dark(#efece4, #2c2925);
+  --fg: light-dark(#26231f, #f1ece2);
+  --muted: light-dark(#625c53, #bfb6a8);
+  --line: light-dark(#dcd6ca, #413c34);
+  --accent: light-dark(#9a342e, #f2a298);
+  --accent-fg: light-dark(#fffdf8, #281714);
+  --accent-soft: light-dark(#f3e5df, #392823);
+  --ink: var(--fg); --rule: var(--line); --link: var(--accent); --focus: var(--accent);
+  --blue: var(--accent);
+  --success: light-dark(#376245, #a5cea9);
+  --success-bg: light-dark(#e8eee5, #273429);
+  --caution: light-dark(#795417, #e7bf7e);
+  --past: var(--muted);
+  --warn: var(--accent); --warn-bg: var(--accent-soft); --warn-text: var(--accent);
+  --warn-line: color-mix(in srgb, var(--accent) 30%, var(--line));
   --sheet-fg: var(--fg); --sheet-muted: var(--muted); --sheet-line: var(--line);
-  --track: var(--surface-2); --bar: var(--blue);
+  --track: var(--surface-2); --bar: var(--accent);
   --font: "Geist Variable", "Geist Fallback", system-ui, sans-serif;
   --display: var(--font); --body: var(--font);
+  --mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
   --gutter: clamp(16px, 4vw, 32px);
   /* fluid type: scales smoothly from a 360px phone to a 1280px desktop (ratio about 1.2 on phones, 1.25 on desktop) */
   --fs-xs: clamp(0.78rem, 0.76rem + 0.1vw, 0.8125rem);
@@ -34,145 +37,17 @@
   --fs-4xl: clamp(2.6rem, 2.1rem + 2.3vw, 3.815rem);
   --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px;
   --s7: clamp(36px, 28px + 2vw, 48px); --s8: clamp(44px, 32px + 3vw, 64px);
-  /* depth: two quiet elevations, used only on hover and on floating layers */
-  --elev-1: 0 1px 2px rgb(0 0 0 / 0.04), 0 4px 12px -6px rgb(0 0 0 / 0.08);
-  --elev-2: 0 2px 4px rgb(0 0 0 / 0.04), 0 12px 28px -14px rgb(0 0 0 / 0.16);
-  --r-ctl: 8px; --r-sheet: 12px; --r-pill: 6px;
+  --elev-2: 0 12px 28px -14px rgb(0 0 0 / 0.24);
+  --r-ctl: 6px; --r-sheet: 8px; --r-pill: 4px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --t-fast: 120ms; --t-mid: 180ms; --t-slow: 320ms;
+  --t-fast: 120ms; --t-mid: 180ms;
   --fs-m: var(--fs-base); --fs-l: var(--fs-md);
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --n-0: #0a0a0a; --n-50: #000000; --n-100: #111111; --n-200: #242424; --n-500: #a1a1a1; --n-900: #ededed;
-    --blue-50: #0a0a0a; --blue-600: #ffffff; --blue-700: #ffffff; --blue-100: #1a1a1a; --blue-200: #333333;
-    --accent-fg: #000000; --on-hl: #000000; --red: #ff8a80; --red-soft: #2a1a22; --warn-line: rgb(255 138 128 / 0.35);
-    --elev-1: 0 1px 2px rgb(0 0 0 / 0.3), 0 4px 12px -6px rgb(0 0 0 / 0.5); --elev-2: 0 2px 4px rgb(0 0 0 / 0.35), 0 16px 32px -16px rgb(0 0 0 / 0.7);
-    color-scheme: dark;
-  }
+  :root:not([data-theme="light"]) { color-scheme: dark; }
 }
-:root[data-theme="dark"] {
-  --n-0: #0a0a0a; --n-50: #000000; --n-100: #111111; --n-200: #242424; --n-500: #a1a1a1; --n-900: #ededed;
-  --blue-50: #0a0a0a; --blue-600: #ffffff; --blue-700: #ffffff; --blue-100: #1a1a1a; --blue-200: #333333;
-  --accent-fg: #000000; --on-hl: #000000; --red: #ff8a80; --red-soft: #2a1a22; --warn-line: rgb(255 138 128 / 0.35);
-  color-scheme: dark;
-}
-
-/* A broad palette in three layers (primitive -> semantic -> category).
-   Primitives: seven hues, each as a text tone and a soft fill tone, all AA as text on their fill and on the page.
-   Semantic: blue = primary action, green = success, amber = caution, red = danger, violet = past result.
-   Category: each module and each branch keeps one hue everywhere, so a colour means the same thing on every page.
-   Neutrals stay the 60%; colour is spent on meaning, never decoration. */
-:root {
-  --c-blue: #1f4fc9; --c-blue-bg: #e8f0ff;
-  --c-teal: #0b7268; --c-teal-bg: #e3f5f2;
-  --c-violet: #5a37c8; --c-violet-bg: #f0ebff;
-  --c-amber: #9a5a00; --c-amber-bg: #fff3dc;
-  --c-rose: #b02a55; --c-rose-bg: #fdebf0;
-  --c-green: #17783c; --c-green-bg: #e6f5ea;
-  --c-red: #b8302a; --c-red-bg: #fdf0ef;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --c-blue: #8fb3ff; --c-blue-bg: #18284a; --c-teal: #5fd4c4; --c-teal-bg: #11302e; --c-violet: #b9a2ff; --c-violet-bg: #251d45;
-    --c-amber: #ffc35c; --c-amber-bg: #33260f; --c-rose: #ff8fb0; --c-rose-bg: #3a1725; --c-green: #6fd896; --c-green-bg: #11301d; --c-red: #ff8a80; --c-red-bg: #3a1a1a;
-  }
-}
-:root[data-theme="dark"] {
-  --c-blue: #8fb3ff; --c-blue-bg: #18284a; --c-teal: #5fd4c4; --c-teal-bg: #11302e; --c-violet: #b9a2ff; --c-violet-bg: #251d45;
-  --c-amber: #ffc35c; --c-amber-bg: #33260f; --c-rose: #ff8fb0; --c-rose-bg: #3a1725; --c-green: #6fd896; --c-green-bg: #11301d; --c-red: #ff8a80; --c-red-bg: #3a1a1a;
-}
-:root {
-  /* semantic */
-  --success: var(--c-green); --success-bg: var(--c-green-bg);
-  --caution: var(--c-amber); --danger: var(--c-red); --danger-bg: var(--c-red-bg);
-  --past: var(--c-violet); --warn: var(--danger); --warn-bg: var(--danger-bg); --warn-text: var(--danger); --red: var(--danger); --red-soft: var(--danger-bg);
-}
-/* category: modules */
-[data-module="1"] { --cat: var(--c-blue); --cat-bg: var(--c-blue-bg); }
-[data-module="2"] { --cat: var(--c-teal); --cat-bg: var(--c-teal-bg); }
-[data-module="3"] { --cat: var(--c-violet); --cat-bg: var(--c-violet-bg); }
-[data-module="4"] { --cat: var(--c-amber); --cat-bg: var(--c-amber-bg); }
-[data-module="5"] { --cat: var(--c-rose); --cat-bg: var(--c-rose-bg); }
-/* category: branches */
-[data-b="cse"] { --cat: var(--c-blue); --cat-bg: var(--c-blue-bg); }
-[data-b="ece"] { --cat: var(--c-violet); --cat-bg: var(--c-violet-bg); }
-[data-b="eee"] { --cat: var(--c-amber); --cat-bg: var(--c-amber-bg); }
-[data-b="me"] { --cat: var(--c-teal); --cat-bg: var(--c-teal-bg); }
-[data-b="ce"] { --cat: var(--c-green); --cat-bg: var(--c-green-bg); }
-[data-b="el"] { --cat: var(--c-rose); --cat-bg: var(--c-rose-bg); }
-/* the module filter takes each module's colour when pressed */
-.seg button[data-filter="1"] { --cat: var(--c-blue); } .seg button[data-filter="2"] { --cat: var(--c-teal); }
-.seg button[data-filter="3"] { --cat: var(--c-violet); } .seg button[data-filter="4"] { --cat: var(--c-amber); } .seg button[data-filter="5"] { --cat: var(--c-rose); }
-/* colour bands: a full-width coloured strip behind a block, without causing horizontal scroll */
-.band { position: relative; isolation: isolate; }
-.band::before { content: ""; position: absolute; z-index: -1; top: calc(-1 * var(--band-pad, 48px)); bottom: calc(-1 * var(--band-pad, 48px)); left: 50%; width: 100vw; transform: translateX(-50%); background: var(--band-bg); }
-html, body { overflow-x: clip; }
-/* a faint graph-paper grid behind every page, fading out toward the bottom of the screen */
-:root { --grid-line: rgb(0 0 0 / 0.06); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --grid-line: rgb(255 255 255 / 0.07); } }
-:root[data-theme="dark"] { --grid-line: rgb(255 255 255 / 0.07); }
-body::before {
-  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
-  background-image: linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-  background-size: 40px 40px; background-position: -1px -1px;
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgb(0 0 0 / 0.6) 75%, rgb(0 0 0 / 0.25) 100%);
-  mask-image: linear-gradient(to bottom, #000 0%, rgb(0 0 0 / 0.6) 75%, rgb(0 0 0 / 0.25) 100%);
-}
-body { isolation: isolate; }
-/* grain: a faint noise layer over the whole page so flat areas never look dead */
-:root { --grain: 0.04; --glow-a: rgb(91 120 255 / 0.20); --glow-b: rgb(20 184 166 / 0.14); --glow-c: rgb(168 85 247 / 0.12); --edge-hi: rgb(255 255 255 / 0); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --grain: 0.06; --glow-a: rgb(91 120 255 / 0.30); --glow-b: rgb(20 184 166 / 0.18); --glow-c: rgb(168 85 247 / 0.20); --edge-hi: rgb(255 255 255 / 0.08); } }
-:root[data-theme="dark"] { --grain: 0.06; --glow-a: rgb(91 120 255 / 0.30); --glow-b: rgb(20 184 166 / 0.18); --glow-c: rgb(168 85 247 / 0.20); --edge-hi: rgb(255 255 255 / 0.08); }
-body::after {
-  content: ""; position: fixed; inset: 0; z-index: 100; pointer-events: none; opacity: var(--grain);
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
-}
-/* surfaces get a hairline highlight on their top edge in dark mode, so cards read as raised */
-.btile, .semgrid li, .scheme, .ccard, .sheet, .excerpt, .ready, .top, .support, .links, .conf, .paper, .real { box-shadow: inset 0 1px 0 var(--edge-hi); }
-/* the hero: a soft, faintly coloured spotlight behind the forecast preview, and a grid that fades out toward the edges */
-.hero.band::after {
-  content: ""; position: absolute; z-index: -1; inset: calc(-1 * var(--band-pad, 48px)) 0; left: 50%; width: 100vw; transform: translateX(-50%); pointer-events: none;
-  background:
-    radial-gradient(34% 50% at 70% 45%, var(--glow-a), transparent 72%),
-    radial-gradient(26% 40% at 90% 78%, var(--glow-b), transparent 72%),
-    radial-gradient(26% 38% at 55% 12%, var(--glow-c), transparent 72%);
-  filter: blur(24px);
-}
-.hero.band::before {
-  -webkit-mask-image: radial-gradient(85% 100% at 60% 40%, #000 30%, transparent 85%);
-  mask-image: radial-gradient(85% 100% at 60% 40%, #000 30%, transparent 85%);
-  background-image: linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px), radial-gradient(70% 90% at 75% 40%, var(--blue-50), transparent 70%), linear-gradient(var(--hero-bg), var(--hero-bg));
-  border-bottom: 1px solid var(--line);
-  background-size: 40px 40px, 40px 40px, auto, auto; background-position: -1px -1px, -1px -1px, 0 0, 0 0;
-}
-:root { --hero-bg: #ffffff; --hero-fg: var(--fg); --hero-muted: var(--muted); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --hero-bg: #000000; } }
-:root[data-theme="dark"] { --hero-bg: #000000; }
-/* chai: the only warm, saturated colour on a cool blue page, so the eye finds it without being pushed (isolation effect) */
-:root { --chai: #c2410c; --chai-fg: #ffffff; --chai-text: #9a3412; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --chai: #fb8a4c; --chai-fg: #1a0d05; --chai-text: #ffb38a; } }
-:root[data-theme="dark"] { --chai: #fb8a4c; --chai-fg: #1a0d05; --chai-text: #ffb38a; }
-/* Ready now: a dot pattern behind the list, fading out top and bottom */
-.dots { position: relative; isolation: isolate; }
-.dots::before { content: ""; position: absolute; z-index: -1; pointer-events: none; inset: -40px 0; left: 50%; width: 100vw; transform: translateX(-50%);
-  background-image: radial-gradient(circle, var(--dot-c) 1px, transparent 1.4px); background-size: 18px 18px;
-  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 25%, #000 75%, transparent); mask-image: linear-gradient(to bottom, transparent, #000 25%, #000 75%, transparent); }
-:root { --dot-c: rgb(0 0 0 / 0.14); --spot-c: rgb(0 0 0 / 0.35); --spot-fill: rgb(0 0 0 / 0.035); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --dot-c: rgb(255 255 255 / 0.13); --spot-c: rgb(255 255 255 / 0.45); --spot-fill: rgb(255 255 255 / 0.05); } }
-:root[data-theme="dark"] { --dot-c: rgb(255 255 255 / 0.13); --spot-c: rgb(255 255 255 / 0.45); --spot-fill: rgb(255 255 255 / 0.05); }
-/* Browse by branch: a thin beam of light as the section divider */
-.beam { position: relative; padding-top: var(--s7); }
-.beam::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--line) 15%, var(--fg) 50%, var(--line) 85%, transparent); opacity: 0.6; }
-/* cursor spotlight: the panel's border lights up near the pointer, with a faint fill. Hover devices only; JS sets --mx/--my. */
-.spot { position: relative; }
-.spot::before, .spot::after { content: ""; position: absolute; inset: -1px; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity 300ms var(--ease); }
-.spot::after { padding: 1px; background: radial-gradient(220px circle at var(--mx, 50%) var(--my, 50%), var(--cat, var(--spot-c)), transparent 70%);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
-.spot::before { background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--cat, var(--fg)) 10%, transparent), transparent 70%); }
-@media (hover: hover) { .spot:hover::before, .spot:hover::after { opacity: 1; } }
-.btile > * { position: relative; z-index: 1; }
+:root[data-theme="dark"] { color-scheme: dark; }
 
 /* status chips */
 .chip-s { display: inline-flex; align-items: center; gap: 7px; font: 600 var(--fs-xs)/1.5 var(--font); color: var(--muted); white-space: nowrap; }
@@ -182,14 +57,15 @@ body::after {
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: 16px; }
 body { margin: 0; background: var(--bg); color: var(--fg); overflow-wrap: anywhere; font: 400 var(--fs-base)/1.6 var(--font); font-variant-numeric: tabular-nums; min-height: 100vh; }
-h1, h2, h3 { font-family: var(--font); font-weight: 650; color: var(--fg); text-wrap: balance; margin: 0; line-height: 1.08; letter-spacing: -0.035em; }
+h1, h2, h3 { font-family: var(--font); font-weight: 600; color: var(--fg); text-wrap: balance; margin: 0; line-height: 1.12; letter-spacing: -0.025em; }
 h2 { font-size: var(--fs-xl); }
-h3 { font-size: var(--fs-md); font-weight: 700; }
+h3 { font-size: var(--fs-md); letter-spacing: 0; }
 h1 { font-size: var(--fs-3xl); }
 p { max-width: 68ch; }
-a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
-a:hover { text-decoration-thickness: 2px; }
-::selection { background: var(--blue-200); color: var(--fg); }
+a { color: var(--link); text-decoration: none; }
+p a, td a { font-weight: 600; }
+p a:hover, td a:hover { background: var(--accent-soft); }
+::selection { background: var(--accent-soft); color: var(--fg); }
 a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible, .sheet:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
 .skip { position: absolute; left: 8px; top: -60px; background: var(--blue); color: var(--accent-fg); padding: 8px 14px; z-index: 60; font-weight: 700; border-radius: var(--r-ctl); }
 .skip:focus { top: 8px; }
@@ -211,7 +87,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 .site-header nav { display: flex; gap: var(--s5); font-size: 1rem; }
 .site-header nav a { color: var(--muted); min-height: 44px; display: inline-flex; align-items: center; font-weight: 600; text-decoration: none; }
 .site-header nav a:hover { color: var(--fg); }
-.site-header nav .support-link { color: var(--chai-text); }
 .search-trigger { display: inline-flex; align-items: center; gap: var(--s3); min-height: 44px; padding: 0 var(--s2) 0 var(--s3); border: 1px solid var(--line); border-radius: var(--r-ctl); background: var(--bg); color: var(--muted); font: 500 0.95rem var(--font); text-decoration: none; cursor: pointer; transition: border-color var(--t-fast), color var(--t-fast); }
 .search-trigger:hover { text-decoration: none; border-color: var(--blue); color: var(--fg); }
 .search-trigger kbd { font: 600 var(--fs-xs)/1 var(--font); padding: 4px 6px; border: 1px solid var(--line); border-radius: 4px; color: var(--muted); background: var(--surface); }
@@ -229,16 +104,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 .site-footer p { margin: 0; }
 .site-footer a { color: var(--muted); }
 
-/* cards lift slightly under the pointer (hover-capable devices only) */
-@media (hover: hover) {
-  .btile, .semtile, .scheme, .ccard, .sheet, .ready a { transition: border-color var(--t-mid), box-shadow var(--t-slow) var(--ease), transform var(--t-slow) var(--ease); }
-  .btile:hover, .semgrid li:hover, .scheme:hover, .ccard:hover, .sheet:hover { box-shadow: var(--elev-2); transform: translateY(-2px); }
-}
-/* pages cross-fade into each other where the browser supports it; elsewhere they just load */
-@view-transition { navigation: auto; }
-::view-transition-old(root), ::view-transition-new(root) { animation-duration: 220ms; animation-timing-function: var(--ease); }
-
 @media (prefers-reduced-motion: reduce) {
-  @view-transition { navigation: none; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }

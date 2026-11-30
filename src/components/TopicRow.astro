@@ -1,8 +1,8 @@
 ---
 import type { Topic } from '../lib/courses.ts';
 import { isAllowedUrl, pagesText, TIER_LABEL, weightOf } from '../lib/links.ts';
-interface Props { t: Topic; archive?: boolean; after?: boolean; anchor?: boolean; index?: number | null; showPast?: boolean; firstExam?: boolean; practiceForecast?: boolean }
-const { t, archive = false, after = false, anchor = true, index = null, showPast = true, firstExam = false, practiceForecast = false } = Astro.props;
+interface Props { t: Topic; archive?: boolean; after?: boolean; anchor?: boolean; showPast?: boolean; firstExam?: boolean; practiceForecast?: boolean }
+const { t, archive = false, after = false, anchor = true, showPast = true, firstExam = false, practiceForecast = false } = Astro.props;
 const questions = showPast ? (practiceForecast ? t.practice_questions : t.past) ?? [] : [];
 const questionLabel = practiceForecast ? 'practice question' : 'past question';
 const links = t.notes.map((n) => {
@@ -36,7 +36,7 @@ const marks = (n: number) => `${n} mark${n === 1 ? '' : 's'}`;
         ))}</span>
       )}
     </p>
-    {!practiceForecast && <span class="wbar" aria-hidden="true" style={`--weight:${weightOf(t.asked, t.papers)}${index != null ? `;--i:${index}` : ''}`} data-swipe={index != null ? '' : undefined}></span>}
+    {!practiceForecast && <span class="wbar" aria-hidden="true" style={`--weight:${weightOf(t.asked, t.papers)}`}></span>}
     {(short.length > 0 || questions.length > 0) && <div class="topic-actions">
     {short.length > 0 && (
       <details class="short">

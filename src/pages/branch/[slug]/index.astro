@@ -17,7 +17,7 @@ const options = SCHEMES.map((s) => ({ ...s, count: cat.filter((e) => e.scheme ==
     <header class="bhead">
       <Crumbs items={[{ href: '/', label: 'Home' }, { label: b.short }]} />
       <div class="title">
-        <span class="icon"><BranchIcon icon={b.slug} size={56} /></span>
+        <span class="icon"><BranchIcon icon={b.slug} size={20} /></span>
         <div>
           <h1>{b.name}</h1>
           <p class="sub">Which scheme are you on?</p>
@@ -28,7 +28,6 @@ const options = SCHEMES.map((s) => ({ ...s, count: cat.filter((e) => e.scheme ==
       {options.map((s) => (
         <li>
           <a class="scheme" href={`/branch/${b.slug}/${s.id}/`} data-scheme={s.id}>
-            <span class="yr">{s.id}</span>
             <span class="lbl">{s.label}</span>
             <span class="cnt">{s.count} courses</span>
           </a>
@@ -43,15 +42,13 @@ const options = SCHEMES.map((s) => ({ ...s, count: cat.filter((e) => e.scheme ==
 <style>
   .bhead { display: grid; gap: var(--s4); }
   .title { display: flex; gap: var(--s4); align-items: center; }
-  .icon { flex: none; display: grid; place-items: center; width: 84px; height: 84px; background: var(--cat-bg); color: var(--cat); border-radius: var(--r-sheet); }
+  .icon { flex: none; display: grid; place-items: center; width: 36px; height: 36px; color: var(--muted); align-self: start; }
   .title h1 { margin-bottom: var(--s1); }
   .schemes { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: var(--s3); max-width: 760px; }
-  .scheme { display: grid; gap: 2px; padding: var(--s5); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-sheet); color: var(--fg); text-decoration: none; position: relative; transition: border-color var(--t-mid); }
-  .scheme:hover { border-color: var(--blue); }
-  .scheme::after { content: ""; position: absolute; right: var(--s5); top: var(--s5); width: 9px; height: 9px; border-top: 2px solid var(--muted); border-right: 2px solid var(--muted); transform: rotate(45deg); transition: transform var(--t-mid), border-color var(--t-mid); }
-  .scheme:hover::after { transform: translateX(3px) rotate(45deg); border-color: var(--blue); }
-  .yr { font: 750 var(--fs-3xl)/1 var(--font); color: var(--blue); margin-bottom: var(--s2); }
-  .lbl { font-weight: 700; }
-  .cnt { margin-top: var(--s3); font-size: var(--fs-xs); font-weight: 700; color: var(--blue); }
+  .scheme { display: grid; gap: var(--s1); padding: var(--s4); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-sheet); color: var(--fg); position: relative; transition: background-color var(--t-fast); }
+  .scheme:hover { background: var(--surface-2); }
+  .scheme::after { content: ""; position: absolute; right: var(--s4); top: var(--s5); width: 8px; height: 8px; border-top: 1.5px solid var(--muted); border-right: 1.5px solid var(--muted); transform: rotate(45deg); }
+  .lbl { font: 600 1rem/1.4 var(--mono); }
+  .cnt { font-size: var(--fs-xs); color: var(--muted); }
   :global(.scheme[data-last]) { border-color: var(--blue); }
 </style>

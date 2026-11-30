@@ -27,14 +27,14 @@ test('home browse: one tile per core branch, each opening its branch page', () =
   const slugs = { 'Computer Science and Engineering': 'cse', 'Electronics and Communication Engineering': 'ece', 'Electrical and Electronics Engineering': 'eee', 'Mechanical Engineering': 'me', 'Civil Engineering': 'ce', 'Electrical and Computer Engineering': 'el' };
   for (const [b, slug] of Object.entries(slugs)) {
     assert.ok(t.includes(b), b);
-    assert.match(html, new RegExp(`<a class="btile spot" data-spot href="/branch/${slug}/(2024|2019)/" data-branch="${b}"`));
+    assert.match(html, new RegExp(`<a class="btile" href="/branch/${slug}/(2024|2019)/" data-branch="${b}"`));
     assert.ok(pageExists(`branch/${slug}`), slug);
   }
   assert.ok(t.includes('Which scheme are you on?'));
   assert.ok(pageExists('branch/cse/2024') && pageExists('branch/ce/2019'));
   assert.ok(html.slice(html.indexOf('data-tiles="2024"'), html.indexOf('data-tiles="2019"')).includes('/branch/cse/2024/'));
   assert.match(html, /<input type="radio" name="scheme" value="2024"[^>]*checked/);
-  assert.match(t, /Study the topics most likely to come/);
+  assert.match(t, /Study for your KTU exams/);
   assert.ok(html.includes('id="search"'));
 });
 
@@ -117,8 +117,8 @@ test('every page has canonical, Open Graph, Twitter and theme-color metadata', (
     assert.ok(h.includes('<meta property="og:image" content="https://www.ktupredict.live/og.png"'));
     assert.ok(h.includes('<meta name="twitter:card" content="summary_large_image"'));
     assert.match(h, /<meta name="twitter:image" content="https:\/\/www\.ktupredict\.live\/og\.png"/);
-    assert.match(h, /<meta name="theme-color" content="#FFFFFF"[^>]*light/);
-    assert.match(h, /<meta name="theme-color" content="#000000"[^>]*dark/);
+    assert.match(h, /<meta name="theme-color" content="#f7f5ef"[^>]*light/);
+    assert.match(h, /<meta name="theme-color" content="#191816"[^>]*dark/);
     assert.ok(h.includes('href="/favicon.svg"') && h.includes('href="/apple-touch-icon.png"') && h.includes('href="/site.webmanifest"'));
   }
 });
@@ -138,8 +138,8 @@ test('brand files exist at the sizes promised', () => {
   assert.deepEqual(png('favicon-32.png'), [32, 32]);
   assert.deepEqual(png('apple-touch-icon.png'), [180, 180]);
   const m = JSON.parse(fs.readFileSync(path.join(DIST, 'site.webmanifest'), 'utf8'));
-  assert.equal(m.theme_color, '#000000');
-  assert.equal(m.background_color, '#FFFFFF');
+  assert.equal(m.theme_color, '#f7f5ef');
+  assert.equal(m.background_color, '#f7f5ef');
   assert.match(fs.readFileSync(path.join(DIST, 'robots.txt'), 'utf8'), /Sitemap: https:\/\/www\.ktupredict\.live\/sitemap-index\.xml/);
 });
 
