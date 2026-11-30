@@ -5,27 +5,5 @@ import { NOT_AFFILIATED } from '../site.config.ts';
   <div class="in">
     <p>{NOT_AFFILIATED}.</p>
     <p>Notes and past papers are linked from <a href="https://ktunotes.in">ktunotes</a>; thanks to them for hosting them. Forecasts are predictions, not promises.</p>
-    <label class="theme" hidden>
-      Theme
-      <select id="theme-picker">
-        <option value="system">System</option>
-        <option value="light">Light</option>
-        <option value="blue">Blue</option>
-        <option value="black">Black</option>
-      </select>
-    </label>
   </div>
 </footer>
-<style>
-  .theme:not([hidden]) { display: flex; align-items: center; gap: var(--s2); justify-self: start; }
-  .theme select {
-    min-height: 44px;
-    padding-inline: var(--s2);
-    border: 1px solid var(--line);
-    border-radius: var(--r-ctl);
-    background: var(--surface);
-    color: var(--fg);
-    font: 500 var(--fs-base) var(--font);
-  }
-  .theme select:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
-</style>
