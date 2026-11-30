@@ -37,7 +37,7 @@ test('home browse: one tile per core branch, each opening its branch page', () =
     assert.match(html, new RegExp(`<a class="btile" href="/branch/${slug}/(2024|2019)/" data-branch="${b}"`));
     assert.ok(pageExists(`branch/${slug}`), slug);
   }
-  assert.ok(t.includes('Which scheme are you on?'));
+  assert.ok(!t.includes('Which scheme are you on?'));
   assert.ok(pageExists('branch/cse/2024') && pageExists('branch/ce/2019'));
   assert.ok(html.slice(html.indexOf('data-tiles="2024"'), html.indexOf('data-tiles="2019"')).includes('/branch/cse/2024/'));
   assert.match(html, /<input type="radio" name="scheme" value="2024"[^>]*checked/);
