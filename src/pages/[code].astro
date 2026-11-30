@@ -139,7 +139,7 @@ const description = course && practice
           {!archive && <a href={FORM.url} rel="noopener noreferrer" target="_blank">Request another course<span class="sr-only"> (opens in a new tab)</span></a>}
         </nav>
         {archive?.archive && <SupportCard variant="result" />}
-        {!archive && <SupportCard variant="end" course={course.name} />}
+        {!archive && <SupportCard variant="end" course={course.name} papers={!course.first_exam && !practice ? course.confidence.counts.papers : 0} />}
         </div>
       </>
     ) : (

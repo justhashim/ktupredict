@@ -64,4 +64,10 @@ test('measurement preserves the Upstash daily hash, timing samples and expiratio
   assert.equal(field, 'PCCST503:narrow:paint_ms');
   assert.equal(value, 250);
   assert.equal(marker, 'sample');
+
+  const supportRes = await worker.fetch(
+    new Request(`${origin}/api/measure`, post(JSON.stringify({ page: 'PCCST503', device: 'narrow', event: 'support', value: 1 }))),
+    { ...env, UPSTASH_REDIS_REST_URL: 'https://redis.example', UPSTASH_REDIS_REST_TOKEN: 'test-token' },
+  );
+  assert.equal(supportRes.status, 204);
 });

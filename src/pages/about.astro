@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import SupportCard from '../components/SupportCard.astro';
 import { NOT_AFFILIATED } from '../site.config.ts';
 ---
 <Base title="About KTUPredict: how the forecasts are made" description="How KTUPredict builds exam forecasts from past KTU papers, what the headline score means, and the quality check a course must pass.">
@@ -34,6 +35,7 @@ import { NOT_AFFILIATED } from '../site.config.ts';
       <h2>How we measure site usage</h2>
       <p>We count page views, coarse screen sizes and traffic sources, scroll milestones, selected study-link clicks, and timing. These are stored as daily totals for 31 days. We don’t use analytics cookies, visitor IDs, search terms, or session recordings. The analytics script skips browsers reporting Global Privacy Control or Do Not Track.</p>
     </section>}
+    <SupportCard variant="about" />
   </div>
 </Base>
 <style>

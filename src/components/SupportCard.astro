@@ -1,34 +1,76 @@
 ---
+import ChaiIcon from './ChaiIcon.astro';
 import { SUPPORT } from '../site.config.ts';
-interface Props { variant?: 'end' | 'result'; course?: string }
-const { variant = 'end', course } = Astro.props;
+
+interface Props {
+  variant?: 'end' | 'result' | 'guide' | 'about';
+  course?: string;
+  papers?: number;
+}
+
+const { variant = 'end', course, papers = 0 } = Astro.props;
 const lead = {
-  end: course ? `Finished the ${course} list?` : 'Found this useful?',
-  result: 'Did this forecast help you?',
+  end: course ? `Saved you prep time on ${course}?` : 'Saved you prep time tonight?',
+  result: 'Did this forecast help on exam day?',
+  guide: 'Helped with tonight’s revision?',
+  about: 'Find KTUPredict useful?',
+}[variant];
+
+const effort = papers > 1 ? `digging through ${papers} past papers` : 'figuring out what to revise first';
+const why = {
+  end: `I built KTUPredict so you don’t spend the night ${effort} — free, no ads, no sign-up. If it saved you an hour, a cup of chai keeps new courses coming.`,
+  result: 'I built KTUPredict to keep exam prep focused — free, no ads, no sign-up. If the forecast helped you pass or save time, a cup of chai keeps new courses coming.',
+  guide: 'I put these worked checks together so you can revise faster — free, no ads, no sign-up. If this guide saved you time tonight, a cup of chai keeps more coming.',
+  about: 'I run KTUPredict without ads, paywalls, or accounts. If the forecasts saved you time before an exam, a cup of chai helps keep new courses coming.',
 }[variant];
 ---
 <aside class:list={['support', variant]} aria-label="Support KTUPredict">
   <p class="lead">{lead}</p>
-  <p class="why">KTUPredict is free, with no ads and no sign-up. Made by students, for students. A chai keeps new courses coming before your exams.</p>
-  <a class="chai" href={SUPPORT.url} rel="noopener noreferrer" target="_blank">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9Z" /><path d="M16 11h1.5a2.5 2.5 0 0 1 0 5H16" /><path class="steam" d="M8 3.5c0 1 1 1.2 1 2.2M12 3.5c0 1 1 1.2 1 2.2" /></svg>
-    Buy me a chai<span class="sr-only"> (opens in a new tab)</span>
-  </a>
+  <p class="why">{why}</p>
+  <div class="cta">
+    <a class="chai" href={SUPPORT.url} rel="noopener noreferrer" target="_blank">
+      <ChaiIcon size={18} />
+      Buy me a chai<span class="sr-only"> (opens in a new tab)</span>
+    </a>
+    <span class="reassure">Free forever · No sign-up needed</span>
+  </div>
 </aside>
 <style>
-  .support { display: grid; gap: var(--s2); padding: var(--s4); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-sheet); }
-
-  .lead { margin: 0; font: 700 var(--fs-base)/1.3 var(--font); }
-  .why { margin: 0; font-size: var(--fs-xs); line-height: 1.5; color: var(--muted); }
-  .chai { justify-self: start; display: inline-flex; align-items: center; gap: var(--s2); min-height: 44px; padding: 0 var(--s4); margin-top: var(--s1); border-radius: var(--r-ctl); border: 1px solid var(--line); color: var(--fg); font-weight: 600; transition: background-color var(--t-fast); }
-  .chai:hover { background: var(--surface-2); }
-  .end, .result { padding: var(--s5); gap: var(--s3); }
-  .end .lead, .result .lead { font-size: var(--fs-md); }
-  .end .why, .result .why { font-size: var(--fs-base); max-width: 60ch; }
+  .support {
+    display: grid;
+    gap: var(--s3);
+    padding: var(--s5);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-inline-start: 3px solid var(--caution);
+    border-radius: var(--r-sheet);
+  }
+  .lead { margin: 0; font: 700 var(--fs-md)/1.3 var(--font); color: var(--fg); }
+  .why { margin: 0; font-size: var(--fs-base); line-height: 1.55; color: var(--muted); max-width: 60ch; }
+  .cta { display: grid; justify-items: start; gap: var(--s1); margin-top: var(--s1); }
+  .chai {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s2);
+    min-height: 44px;
+    padding: 0 var(--s4);
+    border-radius: var(--r-ctl);
+    border: 1px solid transparent;
+    background: var(--accent-fill);
+    color: var(--accent-fill-fg);
+    font-weight: 650;
+    transition: transform var(--t-fast) var(--ease), filter var(--t-fast);
+  }
+  .chai:hover { filter: brightness(0.96); }
+  .chai:active { transform: scale(0.97); }
+  .reassure { font-size: var(--fs-xs); color: var(--muted); }
   @media (min-width: 720px) {
-    .end, .result { grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: var(--s5); }
-    .end .lead, .result .lead { grid-column: 1; }
-    .end .why, .result .why { grid-column: 1; }
-    .end .chai, .result .chai { grid-column: 2; grid-row: 1 / span 2; margin: 0; }
+    .end, .result, .guide, .about {
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      column-gap: var(--s5);
+    }
+    .support .lead, .support .why { grid-column: 1; }
+    .support .cta { grid-column: 2; grid-row: 1 / span 2; justify-items: end; margin: 0; }
   }
 </style>
