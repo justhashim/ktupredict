@@ -52,7 +52,7 @@ test('nothing on a first-exam page is called a prediction (title, meta, headings
   assert.ok(metas[1].includes('practice papers'));
   for (const m of metas) assert.doesNotMatch(m, /predicted/i, m);
   const heads = [...html.matchAll(/<h[1-3][^>]*>([\s\S]*?)<\/h[1-3]>/g)].map((m) => textOf(m[1]));
-  assert.ok(heads.includes('Practice papers'), heads.join('|'));
+  assert.ok(!heads.includes('Practice papers'), heads.join('|'));
   for (const h of heads) assert.doesNotMatch(h, /predicted/i, h);
   assert.doesNotMatch(t, /predicted/i);
   for (const page of ['print/PBCST504/set1', 'print/PBCST504/set2']) assert.doesNotMatch(textOf(readPage(page)), /predicted/i, page);
