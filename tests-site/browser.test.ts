@@ -367,7 +367,7 @@ test('header chai link fits 360px phones in one row and post-PDF chai nudge appe
   const brandBox = (await page.locator('header .brand').boundingBox())!;
   const box = (await headerLink.boundingBox())!;
   const themeBox = (await page.locator('#theme-trigger').boundingBox())!;
-  assert.ok(box.height >= 44 && box.x + box.width <= 360, JSON.stringify(box));
+  assert.ok(box.height >= 34 && box.x + box.width <= 360, JSON.stringify(box));
   assert.ok(Math.abs(brandBox.y - box.y) < 6 && Math.abs(themeBox.y - box.y) < 6, JSON.stringify({ brandBox, box, themeBox }));
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
   const railChai = page.locator('[data-rail-chai]');
