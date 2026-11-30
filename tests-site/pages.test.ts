@@ -24,9 +24,16 @@ test('not-ready page', () => {
 test('home browse: one tile per core branch, each opening its branch page', () => {
   const html = readPage('');
   const t = textOf(main(html));
-  const slugs = { 'Computer Science and Engineering': 'cse', 'Electronics and Communication Engineering': 'ece', 'Electrical and Electronics Engineering': 'eee', 'Mechanical Engineering': 'me', 'Civil Engineering': 'ce', 'Electrical and Computer Engineering': 'el' };
-  for (const [b, slug] of Object.entries(slugs)) {
-    assert.ok(t.includes(b), b);
+  const branches = [
+    ['Computer Science and Engineering', 'Computer Science', 'cse'],
+    ['Electronics and Communication Engineering', 'Electronics & Communication', 'ece'],
+    ['Electrical and Electronics Engineering', 'Electrical & Electronics', 'eee'],
+    ['Mechanical Engineering', 'Mechanical', 'me'],
+    ['Civil Engineering', 'Civil', 'ce'],
+    ['Electrical and Computer Engineering', 'Electrical & Computer', 'el'],
+  ] as const;
+  for (const [b, short, slug] of branches) {
+    assert.ok(t.includes(short), short);
     assert.match(html, new RegExp(`<a class="btile" href="/branch/${slug}/(2024|2019)/" data-branch="${b}"`));
     assert.ok(pageExists(`branch/${slug}`), slug);
   }
