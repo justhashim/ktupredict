@@ -224,6 +224,7 @@ test('every buymeachai.in link on every built page is the SUPPORT url, opens saf
   const home = readPage('');
   const header = home.slice(home.indexOf('<header'), home.indexOf('</header>'));
   assert.ok(header.includes(SUPPORT.url));
+  assert.match(textOf(header), /Buy me a chai/);
   assert.ok(readPage('about').includes('class="support about"'));
   assert.ok(readPage('study/PCEOT503').includes('class="support guide"'));
   assert.match(textOf(readPage('PCCST502')), /digging through \d+ past papers/);

@@ -1,4 +1,5 @@
 ---
+import ChaiIcon from './ChaiIcon.astro';
 import Logo from './Logo.astro';
 import { SUPPORT } from '../site.config.ts';
 const themes = [
@@ -10,22 +11,33 @@ const themes = [
 ---
 <header class="site-header">
   <div class="in">
-    <a class="brand" href="/" aria-label="KTUPredict home"><Logo /></a>
-    <a class="search-trigger" href="/#search" data-search-open aria-keyshortcuts="Control+K" aria-label="Search courses">
-      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="M11 11l4 4"/></svg>
-      <span class="long" aria-hidden="true">Search courses</span><span class="short" aria-hidden="true">Search</span><kbd aria-hidden="true">Ctrl K</kbd>
-    </a>
-    <nav aria-label="Main">
-      <a href="/about/">About</a>
-      <a href={SUPPORT.url} rel="noopener noreferrer" target="_blank" class="support-link">Support<span class="sr-only"> (opens in a new tab)</span></a>
-    </nav>
-    <button class="theme-trigger" id="theme-trigger" type="button" popovertarget="theme-picker" aria-label="Change theme" title="Change theme" hidden>
-      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-        <circle cx="8" cy="8" r="6" />
-        <path d="M8 2a6 6 0 0 1 0 12Z" fill="currentColor" stroke="none" />
-      </svg>
-      <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m3 4.5 3 3 3-3" /></svg>
-    </button>
+    <div class="nav-start">
+      <a class="brand" href="/" aria-label="KTUPredict home"><Logo /></a>
+      <nav aria-label="Main">
+        <a class="nav-link" href="/about/">About</a>
+      </nav>
+    </div>
+    <div class="nav-end">
+      <a class="search-trigger" href="/#search" data-search-open aria-keyshortcuts="Control+K" aria-label="Search courses">
+        <span class="search-lead">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="M11 11l4 4"/></svg>
+          <span class="long" aria-hidden="true">Search courses…</span>
+          <span class="short" aria-hidden="true">Search</span>
+        </span>
+        <kbd aria-hidden="true">Ctrl K</kbd>
+      </a>
+      <a href={SUPPORT.url} rel="noopener noreferrer" target="_blank" class="support-link">
+        <ChaiIcon size={15} />
+        <span>Buy me a chai</span>
+        <span class="sr-only"> (opens in a new tab)</span>
+      </a>
+      <button class="theme-trigger" id="theme-trigger" type="button" popovertarget="theme-picker" aria-label="Change theme" title="Change theme" hidden>
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <circle cx="8" cy="8" r="6" />
+          <path d="M8 2a6 6 0 0 1 0 12Z" fill="currentColor" stroke="none" />
+        </svg>
+      </button>
+    </div>
     <div class="theme-picker" id="theme-picker" popover hidden role="group" aria-labelledby="theme-heading">
       <p id="theme-heading">Appearance</p>
       {themes.map(({ value, label }, index) => (
@@ -39,26 +51,119 @@ const themes = [
   </div>
 </header>
 <style>
-  .theme-trigger:not([hidden]) {
+  .site-header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+  }
+  .in {
+    max-width: calc(1160px + 2 * var(--gutter));
+    margin: 0 auto;
+    padding: var(--s2) var(--gutter);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s3);
+  }
+  .nav-start, .nav-end {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+  }
+  .nav-start { gap: var(--s5); }
+  .nav-end { gap: var(--s2); flex: none; }
+  .brand {
     display: inline-flex;
     align-items: center;
-    justify-content: center;
-    gap: var(--s1);
-    flex: none;
-    width: 48px;
-    height: 44px;
+    min-height: 44px;
+    color: var(--fg);
+    text-decoration: none;
+  }
+  nav { display: flex; align-items: center; }
+  .nav-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--muted);
+    font-size: .9375rem;
+    font-weight: 550;
+    text-decoration: none;
+    transition: color var(--t-fast);
+  }
+  .nav-link:hover { color: var(--fg); }
+
+  .search-trigger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s3);
+    min-width: 224px;
+    min-height: 44px;
+    padding: 0 var(--s2) 0 var(--s3);
     border: 1px solid var(--line);
     border-radius: var(--r-ctl);
     background: var(--bg);
     color: var(--muted);
+    font: 500 .875rem var(--font);
+    text-decoration: none;
     cursor: pointer;
-    transition: border-color var(--t-fast), background-color var(--t-fast), color var(--t-fast);
+    transition: border-color var(--t-fast), color var(--t-fast), transform var(--t-fast) var(--ease);
+  }
+  .search-trigger:hover { border-color: var(--accent); color: var(--fg); }
+  .search-trigger:active { transform: scale(0.98); }
+  .search-lead { display: inline-flex; align-items: center; gap: var(--s2); }
+  .search-trigger .short { display: none; }
+  .search-trigger kbd {
+    font: 600 var(--fs-xs)/1 var(--font);
+    padding: 4px 6px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    color: var(--muted);
+    background: var(--surface);
+  }
+
+  .support-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 0 var(--s3);
+    border-radius: var(--r-ctl);
+    background: var(--accent-soft);
+    color: var(--fg);
+    font-size: .875rem;
+    font-weight: 600;
+    white-space: nowrap;
+    text-decoration: none;
+    transition: background-color var(--t-fast), box-shadow var(--t-fast), transform var(--t-fast) var(--ease);
+  }
+  .support-link:hover {
+    box-shadow: inset 0 0 0 1px var(--accent);
+  }
+  .support-link:active { transform: scale(0.98); }
+  .support-link :global(.chai-icon) {
+    color: var(--caution);
+    flex: none;
+  }
+
+  .theme-trigger:not([hidden]) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border: 1px solid transparent;
+    border-radius: var(--r-ctl);
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    transition: background-color var(--t-fast), color var(--t-fast);
   }
   .theme-trigger:is(:hover, :has(+ .theme-picker:popover-open)) {
     background: var(--surface-2);
-    border-color: var(--accent);
     color: var(--fg);
   }
+
   .theme-picker {
     position: absolute;
     inset: calc(var(--theme-trigger-bottom) + var(--s2)) max(var(--gutter), (100% - 1160px) / 2) auto auto;
@@ -110,19 +215,26 @@ const themes = [
   .black { --swatch-bg: #000; --swatch-foot: #3a3a3a; }
   .system { background: linear-gradient(90deg, #f7f8fa 50%, #000 50%); box-shadow: none; }
 
-  @media (max-width: 699px) {
-    .in:has(.theme-trigger:not([hidden])) .search-trigger { padding-inline: var(--s3); }
-    .in:has(.theme-trigger:not([hidden])) .search-trigger :is(.long, kbd) { display: none; }
+  @media (max-width: 839px) {
+    .search-trigger { min-width: 0; padding-inline: var(--s3); }
+    .search-trigger .long, .search-trigger kbd { display: none; }
+    .search-trigger .short { display: inline; }
   }
-  @media (max-width: 439px) {
-    .in:has(.theme-trigger:not([hidden])) { column-gap: var(--s2); }
+  @media (max-width: 599px) {
+    .nav-start { gap: var(--s3); }
+    .search-trigger { width: 40px; padding: 0; justify-content: center; }
+    .search-trigger .short { display: none; }
+  }
+  @media (max-width: 539px) {
+    nav { display: none; }
   }
   @media (max-width: 419px) {
-    .in:has(.theme-trigger:not([hidden])) {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      row-gap: var(--s1);
-    }
-    .in:has(.theme-trigger:not([hidden])) nav { justify-content: end; }
+    .in { gap: var(--s2); }
+    .nav-end { gap: var(--s1); }
+    .brand :global(.logo) { gap: 7px; }
+    .brand :global(.mark) { width: 19px; height: 19px; }
+    .brand :global(.word) { font-size: 1.05rem; }
+    .support-link { padding: 0 10px; gap: 5px; font-size: .8125rem; }
+    .search-trigger, .theme-trigger:not([hidden]) { width: 38px; }
   }
 </style>
