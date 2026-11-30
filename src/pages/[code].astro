@@ -26,6 +26,15 @@ const code = (course ?? entry)!.code;
 const name = (course ?? entry)!.name;
 const archive = course?.status === 'archive' ? course : null;
 const asOf = archive && builtBeforeExam(archive) ? 'as predicted' : 'as rebuilt without the real paper';
+const branch = BRANCHES.find((b) => (course ?? entry)!.branches.includes(b.name))?.slug;
+const jumps = [
+  { id: 'topics', label: 'Topics' },
+  !archive && { id: 'plan', label: 'Study plan' },
+  course?.predicted && { id: 'predicted', label: 'Set 1' },
+  course?.backup && { id: 'backup', label: 'Set 2' },
+  archive?.archive && { id: 'real-paper', label: 'Real paper' },
+  !archive && { id: 'confidence', label: 'Forecast details' },
+];
 const title = course?.first_exam
   ? `${code} ${name}: important topics and practice papers | KTUPredict`
   : archive
@@ -44,17 +53,17 @@ const description = course?.first_exam
     {course ? (
       <>
         <div class="c-top">
-        <header class="top" data-b={BRANCHES.find((b) => course.branches.includes(b.name))?.slug}>
+        <header class="top" data-b={branch}>
           <p class="crumb"><span class="code">{course.code}</span>{course.semester && <span class="sem">Semester {course.semester.replace('S', '')}</span>}</p>
           <h1>{course.name}</h1>
           {course.branches.length > 0 && <p class="sub">{course.branches.join(', ')}</p>}
           {course.old_codes.length > 0 && <p class="sub">Earlier codes: {course.old_codes.join(', ')}</p>}
           {course.status === 'archive'
-            ? <p class="badge">Exam over</p>
+            ? <p class="badge" data-status="past">Exam over</p>
             : course.first_exam
             ? (
               <details class="badge-why">
-                <summary class="badge first">First exam: no past papers yet<span class="why-hint" aria-hidden="true">?</span></summary>
+                <summary class="badge first">First exam: no past papers yet</summary>
                 <div class="why">
                   <p>This course has never been examined. Topics and papers come from the official syllabus, the model paper and the ktunotes notes, so there is no accuracy score.</p>
                   <p>{course.first_exam.old_code} was not used: only {pctOf(course.first_exam.overlap)} of its questions fit this syllabus.</p>
@@ -68,6 +77,9 @@ const description = course?.first_exam
             ? <p class="badge">Passed quality check</p>
             : <p class="preview">PREVIEW: failed gate because {(course.preview_reasons ?? []).join('; ')}</p>}
         </header>
+        <nav class="jump" aria-label="Jump to section">
+          {jumps.map((jump) => jump && <a href={`#${jump.id}`}>{jump.label}</a>)}
+        </nav>
         {archive?.archive && <ArchiveScore a={archive.archive} generated={archive.generated} />}
         {!archive && course.headline && <Headline h={course.headline} bar={course.released_under_bar} />}
         </div>
@@ -124,19 +136,19 @@ const description = course?.first_exam
         </div>
       </>
     ) : (
-      <header class="top">
+      <header class="top not-ready" data-b={branch}>
         <p class="crumb"><span class="code">{code}</span>{entry && <span class="sem">Semester {entry.semester.replace('S', '')}</span>}</p>
         <h1>{name}</h1>
         {entry && entry.branches.length > 0 && <p class="sub">{entry.branches.join(', ')}</p>}
         <p class="lede">We're not confident enough in this one yet.</p>
         <p class="sub">Forecasts only go live when they pass our automatic quality checks. Request it and the most-requested courses get run next.</p>
-        <p><RequestButton code={code} name={name} branches={entry?.branches ?? []} /></p>
+        <RequestButton code={code} name={name} branches={entry?.branches ?? []} />
       </header>
     )}
   </div>
 </Base>
 <style>
-  .course { gap: var(--s5); }
+  .course { gap: var(--s5); padding-top: var(--s5); }
   .c-top, .c-rest { display: grid; gap: var(--s5); align-content: start; min-width: 0; }
   .c-rest { gap: var(--s7); }
   .c-top { gap: var(--s4); }
@@ -144,11 +156,13 @@ const description = course?.first_exam
   .c-top { order: 0; }
   .c-rest { order: 2; }
   @media (min-width: 1024px) {
-    .course { grid-template-columns: minmax(0, 1fr) 320px; column-gap: var(--s7); row-gap: var(--s7); align-items: start; }
+    .course { grid-template-columns: minmax(0, 1fr) 320px; column-gap: var(--s7); row-gap: var(--s7); align-items: start; padding-top: var(--s7); }
     .c-top { grid-column: 1; grid-row: 1; }
     .c-rest { grid-column: 1; grid-row: 2; }
     .c-rail { display: block; grid-column: 2; grid-row: 1 / span 2; height: 0; min-height: 100%; align-self: stretch; }
-    .c-rail :global(.rail) { position: sticky; top: 24px; }
+  }
+  @media (min-width: 1024px) and (min-height: 740px) {
+    .c-rail :global(aside.rail) { position: sticky; top: 24px; }
   }
   .real { list-style: none; margin: 0; padding: var(--s2) var(--s5); display: grid; background: var(--surface); color: var(--fg); border: 1px solid var(--line); border-radius: var(--r-sheet); }
   .rq { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: var(--s2); padding: var(--s3) 0; border-bottom: 1px solid var(--sheet-line); }
@@ -158,21 +172,27 @@ const description = course?.first_exam
   .rq .qm { margin: var(--s1) 0 0; font-size: var(--fs-xs); color: var(--sheet-muted); display: flex; flex-wrap: wrap; gap: 0 12px; max-width: none; }
   .rq .mk { font-weight: 700; color: var(--sheet-fg); }
   .rq a { color: var(--sheet-fg); }
-  .top { display: grid; gap: var(--s2); justify-items: start; padding: var(--s4) var(--s5); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-sheet); }
+  .top { display: grid; gap: var(--s2); justify-items: start; padding: var(--s5); background: var(--surface); border: 1px solid var(--line); border-top: 2px solid var(--cat, var(--line)); border-radius: var(--r-sheet); }
+  .top.not-ready { max-width: 46rem; }
+  .not-ready :global(.btn) { margin-top: var(--s3); }
   .top .crumb { color: var(--fg); }
   .top .crumb .code::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--cat, var(--muted)); margin-right: 8px; vertical-align: 1px; }
   .crumb { margin: 0; display: flex; gap: var(--s3); align-items: center; font: 600 var(--fs-base)/1.2 var(--display); color: var(--accent); }
   .crumb .sem { font: 500 var(--fs-xs) var(--body); color: var(--muted); background: var(--surface-2); padding: 3px 10px; border-radius: var(--r-pill); }
-  .top h1 { max-width: 26ch; letter-spacing: -0.02em; font-size: var(--fs-2xl); line-height: 1.1; }
+  .top h1 { max-width: 26ch; letter-spacing: -0.035em; font-size: var(--fs-3xl); line-height: 1.1; }
+  .jump { display: flex; flex-wrap: wrap; gap: var(--s2); }
+  .jump a { display: inline-flex; align-items: center; min-height: 44px; padding: var(--s1) var(--s3); border-radius: var(--r-ctl); border: 1px solid var(--line); background: var(--surface); text-decoration: none; color: var(--fg); font: 600 var(--fs-xs) var(--body); transition: background-color var(--t-mid), border-color var(--t-mid); }
+  .jump a:hover { background: var(--surface-2); border-color: var(--muted); }
   .badge { margin: var(--s2) 0 0; font-weight: 600; padding: 3px 10px; background: var(--surface); border: 1px solid var(--line); color: var(--fg); border-radius: var(--r-pill); font-size: var(--fs-xs); display: inline-flex; align-items: center; gap: 6px; }
   .badge::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--success); }
+  .badge[data-status="past"]::before { background: var(--past); }
   .badge.early::before { background: var(--warn); }
   .badge.first::before { background: var(--blue); }
   .badge-why { margin: var(--s2) 0 0; }
-  .badge-why > summary { list-style: none; cursor: pointer; margin: 0; }
+  .badge-why > summary { list-style: none; cursor: pointer; margin: 0; min-height: 44px; padding: 0 var(--s3); }
   .badge-why > summary::-webkit-details-marker { display: none; }
-  .badge-why .why-hint { display: inline-grid; place-items: center; width: 15px; height: 15px; border-radius: 50%; border: 1px solid var(--line); font-size: 10px; color: var(--muted); }
-  .badge-why[open] .why-hint { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+  .badge-why > summary::after { content: ""; flex: 0 0 7px; height: 7px; margin: 0 var(--s1) 4px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+  .badge-why[open] > summary::after { margin-bottom: 0; transform: rotate(225deg); }
   .badge-why .why { margin-top: var(--s2); max-width: 60ch; padding: var(--s3) var(--s4); border: 1px solid var(--line); border-radius: var(--r-sheet); background: var(--surface); font-size: var(--fs-base); display: grid; gap: var(--s2); }
   .badge-why .why p { margin: 0; }
   .badge.early { background: var(--warn-bg); color: var(--warn-text); border: 1px solid var(--warn-line); }

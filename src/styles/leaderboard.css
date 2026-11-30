@@ -17,7 +17,18 @@
 .topic .meta .tier.must { background: var(--fg); color: var(--bg); }
 .topic .meta .tier.high { background: transparent; color: var(--fg); }
 .topic .meta .tier.quick { border-color: var(--line); color: var(--muted); font-weight: 600; }
-.topic .meta .nonotes { color: var(--muted); }
+.topics .topic .meta .notes a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0 var(--s2);
+  border-radius: var(--r-pill);
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+@media (hover: hover) {
+  .topics .topic .meta .notes a:hover { border-color: var(--muted); }
+}
 .topic .chip { font: 700 var(--fs-xs)/1.5 var(--font); padding: 1px 8px; border-radius: var(--r-pill); white-space: nowrap; }
 .topic .chip.came { color: var(--success); background: var(--success-bg); }
 .topic .chip.no { color: var(--muted); background: var(--surface-2); font-weight: 500; }
@@ -77,4 +88,8 @@
   .seg { grid-auto-columns: minmax(40px, 1fr); }
   .seg button { padding: 0 var(--s2); }
   .topic { scroll-margin-top: 64px; }
+}
+@media (max-width: 1023px), (pointer: coarse) {
+  .topics .topic .meta { row-gap: var(--s2); }
+  .topics .topic .meta .notes a { min-height: 44px; }
 }
