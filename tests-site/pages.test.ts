@@ -118,7 +118,7 @@ test('every page has canonical, Open Graph, Twitter and theme-color metadata', (
     assert.ok(h.includes('<meta name="twitter:card" content="summary_large_image"'));
     assert.match(h, /<meta name="twitter:image" content="https:\/\/www\.ktupredict\.live\/og\.png"/);
     assert.match(h, /<meta name="theme-color" content="#f7f8fa"[^>]*light/);
-    assert.match(h, /<meta name="theme-color" content="#161c25"[^>]*dark/);
+    assert.match(h, /<meta name="theme-color" content="#000000"[^>]*dark/);
     assert.ok(h.includes('href="/favicon.svg"') && h.includes('href="/apple-touch-icon.png"') && h.includes('href="/site.webmanifest"'));
   }
 });

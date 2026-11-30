@@ -37,7 +37,7 @@ test('theme overrides the system setting and persists across pages', async () =>
       assert.equal(await picker.isVisible(), false);
     };
     const background = () => page.locator('body').evaluate((body) => getComputedStyle(body).backgroundColor);
-    assert.equal(await background(), 'rgb(22, 28, 37)');
+    assert.equal(await background(), 'rgb(0, 0, 0)');
 
     await trigger.press('Enter');
     await picker.getByRole('button', { name: 'System', pressed: true }).waitFor();
@@ -47,19 +47,19 @@ test('theme overrides the system setting and persists across pages', async () =>
 
     await choose('Light');
     assert.equal(await background(), 'rgb(247, 248, 250)');
-    await choose('Black');
-    assert.equal(await background(), 'rgb(0, 0, 0)');
+    await choose('Blue');
+    assert.equal(await background(), 'rgb(22, 28, 37)');
 
     await page.goto(`${base}/PCCST502/`);
-    assert.equal(await background(), 'rgb(0, 0, 0)');
-    assert.equal(await page.locator('#selected-theme-color').getAttribute('content'), '#000000');
+    assert.equal(await background(), 'rgb(22, 28, 37)');
+    assert.equal(await page.locator('#selected-theme-color').getAttribute('content'), '#161c25');
     await trigger.click();
-    await picker.getByRole('button', { name: 'Black', pressed: true }).waitFor();
+    await picker.getByRole('button', { name: 'Blue', pressed: true }).waitFor();
     await page.keyboard.press('Escape');
 
     await page.emulateMedia({ colorScheme: 'light' });
-    await choose('Blue');
-    assert.equal(await background(), 'rgb(22, 28, 37)');
+    await choose('Black');
+    assert.equal(await background(), 'rgb(0, 0, 0)');
     await choose('System');
     await page.reload();
     assert.equal(await background(), 'rgb(247, 248, 250)');

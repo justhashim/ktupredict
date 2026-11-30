@@ -3,8 +3,8 @@ import Logo from './Logo.astro';
 import { SUPPORT } from '../site.config.ts';
 const themes = [
   { value: 'light', label: 'Light' },
-  { value: 'blue', label: 'Blue' },
   { value: 'black', label: 'Black' },
+  { value: 'blue', label: 'Blue' },
   { value: 'system', label: 'System' },
 ];
 ---
@@ -108,7 +108,7 @@ const themes = [
   .light { --swatch-bg: #f7f8fa; --swatch-foot: #b3cee5; }
   .blue { --swatch-bg: #161c25; --swatch-foot: #405772; }
   .black { --swatch-bg: #000; --swatch-foot: #3a3a3a; }
-  .system { background: linear-gradient(90deg, #f7f8fa 50%, #161c25 50%); box-shadow: none; }
+  .system { background: linear-gradient(90deg, #f7f8fa 50%, #000 50%); box-shadow: none; }
 
   @media (max-width: 699px) {
     .in:has(.theme-trigger:not([hidden])) .search-trigger { padding-inline: var(--s3); }
