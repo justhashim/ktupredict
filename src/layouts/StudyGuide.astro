@@ -1,6 +1,7 @@
 ---
 import '@fontsource-variable/archivo/wght.css';
 import Base from './Base.astro';
+import SupportCard from '../components/SupportCard.astro';
 import '../styles/course.css';
 
 const { frontmatter } = Astro.props;
@@ -9,6 +10,7 @@ const { frontmatter } = Astro.props;
   <article class="wrap course-page study-guide">
     {frontmatter.course && <a class="back" href={`/${frontmatter.course}/#plan`}>← Back to course</a>}
     <slot />
+    <SupportCard variant="guide" />
   </article>
 </Base>
 <style>

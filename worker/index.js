@@ -2,7 +2,7 @@ import { Redis } from '@upstash/redis/cloudflare';
 
 const mainPages = new Set(['home', 'branch', 'about']);
 const counts = new Set(['view_search', 'view_internal', 'view_other', 'view_direct',
-  'notes', 'pdf', 'request', 'search_result', 'scroll_50', 'scroll_90']);
+  'notes', 'pdf', 'request', 'support', 'search_result', 'scroll_50', 'scroll_90']);
 const durations = new Set(['paint_ms', 'first_action_ms', 'focus_seconds']);
 const increment = `
 redis.call('HINCRBY', KEYS[1], ARGV[1], ARGV[2])

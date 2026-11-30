@@ -124,6 +124,13 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 .site-footer p { margin: 0; }
 .site-footer a { color: var(--muted); }
 
+@media (prefers-reduced-motion: no-preference) {
+  a:is(:hover, :focus-visible) .chai-icon .steam { animation: chai-steam 1.2s var(--ease) infinite; }
+  @keyframes chai-steam {
+    0%, 100% { transform: translateY(0); opacity: 1; }
+    50% { transform: translateY(-1.5px); opacity: 0.55; }
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }

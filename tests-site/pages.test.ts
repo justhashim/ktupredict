@@ -224,6 +224,11 @@ test('every buymeachai.in link on every built page is the SUPPORT url, opens saf
   const home = readPage('');
   const header = home.slice(home.indexOf('<header'), home.indexOf('</header>'));
   assert.ok(header.includes(SUPPORT.url));
+  assert.ok(readPage('about').includes('class="support about"'));
+  assert.ok(readPage('study/PCEOT503').includes('class="support guide"'));
+  assert.match(textOf(readPage('PCCST502')), /digging through \d+ past papers/);
+  assert.doesNotMatch(textOf(readPage('PBCST504')), /digging through \d+ past papers/);
+  assert.doesNotMatch(textOf(readPage('PCEOT503')), /digging through \d+ past papers/);
 });
 
 test('support, header, request and rail links that open a new tab say so to screen readers', () => {
