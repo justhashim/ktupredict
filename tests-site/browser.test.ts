@@ -359,3 +359,25 @@ test('on phones the controls bar stays in view while the topic list scrolls', as
   assert.equal(over, 0);
   await page.close();
 });
+
+test('header chai link fits 360px phones in one row and post-PDF chai nudge appears only after a paper click', async () => {
+  const page = await browser.newPage({ viewport: { width: 360, height: 800 } });
+  await page.goto(`${base}/PCCST502/`);
+  const headerLink = page.locator('header .support-link');
+  const brandBox = (await page.locator('header .brand').boundingBox())!;
+  const box = (await headerLink.boundingBox())!;
+  const themeBox = (await page.locator('#theme-trigger').boundingBox())!;
+  assert.ok(box.height >= 44 && box.x + box.width <= 360, JSON.stringify(box));
+  assert.ok(Math.abs(brandBox.y - box.y) < 6 && Math.abs(themeBox.y - box.y) < 6, JSON.stringify({ brandBox, box, themeBox }));
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+  const railChai = page.locator('[data-rail-chai]');
+  assert.equal(await railChai.isVisible(), false);
+  await page.locator('#predicted').evaluate((el) => el.removeAttribute('target'));
+  await page.route('**/pdf/PCCST502-set1.pdf', (route) => route.abort());
+  await page.evaluate(() => document.querySelector<HTMLAnchorElement>('#predicted')!.addEventListener('click', (e) => e.preventDefault()));
+  await page.locator('#predicted').click();
+  assert.equal(await railChai.isVisible(), true);
+  const nudgeBox = (await railChai.locator('a').boundingBox())!;
+  assert.ok(nudgeBox.height >= 44, JSON.stringify(nudgeBox));
+  await page.close();
+});
