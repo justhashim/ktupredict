@@ -1,10 +1,12 @@
 ---
 import { getCourses } from '../lib/courses.ts';
 // Quick picks under the box: the courses that are ready now, so a student can tap instead of type.
-interface Props { id?: string; mode?: 'course' | 'request' }
-const { id = 'search', mode = 'course' } = Astro.props;
+// `picks={false}` hides them where the same list already appears on the page (the home hero).
+interface Props { id?: string; mode?: 'course' | 'request'; picks?: boolean }
+const { id = 'search', mode = 'course', picks = true } = Astro.props;
 const request = mode === 'request';
-const picks = request ? [] : getCourses().map((c) => ({ code: c.code, name: c.name }));
+const showPicks = picks && !request;
+const picksList = showPicks ? getCourses().map((c) => ({ code: c.code, name: c.name })) : [];
 ---
 <div class="search" data-search data-mode={mode}>
   <label for={id} class="lbl">{request ? 'Course to request' : 'Search by course code or name'}</label>
@@ -22,13 +24,13 @@ const picks = request ? [] : getCourses().map((c) => ({ code: c.code, name: c.na
     </div>
   </div>
   <p class="status sr-only" aria-live="polite"></p>
-  {picks.length > 0 && (
+  {picksList.length > 0 && (
     <div class="picks">
       <span class="pl">Ready now:</span>
-      {picks.map((p) => <a class="pick" href={`/${p.code}/`} title={p.name}>{p.code}</a>)}
+      {picksList.map((p) => <a class="pick" href={`/${p.code}/`} title={p.name}>{p.code}</a>)}
     </div>
   )}
-  {!request && <noscript><p class="sub">Search needs JavaScript. Use the ready courses above or browse by branch below.</p></noscript>}
+  {!request && <noscript><p class="sub">Search needs JavaScript. {showPicks ? 'Use the ready courses above or browse by branch below.' : 'Pick a course from Ready now below, or browse by branch.'}</p></noscript>}
 </div>
 <script>
   import '../scripts/search-ui.ts';
