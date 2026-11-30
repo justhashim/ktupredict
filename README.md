@@ -59,7 +59,7 @@ The site tests build [fixture pages](site-fixtures/) before running. The exporte
    > [!TIP]
    > To see why a skipped course didn't pass, add `--preview` to the export command and start Astro with `COURSES_DIR=courses-preview pnpm run dev`.
 
-3. Run `pnpm run pdf` to regenerate the practice papers in `public/pdf/`. Install Playwright's Chromium first if you haven't already. The script removes PDFs no longer listed in the course data.
+3. Run `pnpm run pdf` to regenerate the practice papers in `public/pdf/`. Install Playwright's Chromium first if you haven't already. The script prepends `data/pdf/KTUPredict-A4-Cover.pdf` to every paper and removes PDFs no longer listed in the course data.
 4. Run both test suites, then open a pull request with the course JSON, PDFs, and any catalogue changes. GitHub Actions runs the suites on the PR.
 
 Check the Google Form responses to see which courses people are asking for. The form is configured in [`src/site.config.ts`](src/site.config.ts).
