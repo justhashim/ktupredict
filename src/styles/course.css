@@ -26,6 +26,10 @@ main:has(> .course-page) {
 
 .course-page h2 { font-family: var(--display); font-weight: 740; }
 .course-page .topics, .course-page #papers, .course-page #plan { scroll-margin-block: var(--s2); }
+.course-page a, body:has(main > .course-page) .site-footer a { text-decoration: none; }
+.course-page :is(p, li) a, body:has(main > .course-page) .site-footer a { font-weight: 650; }
+.course-page :is(p, li) a:hover { background: var(--accent-soft); }
+.course-page .course-links a:hover { color: var(--fg); }
 
 .course-page .board {
   border: 1px solid var(--line);
@@ -67,13 +71,13 @@ main:has(> .course-page) {
   padding: 0;
   border: 0;
   background: transparent;
-  text-decoration: underline;
 }
 .course-page .topic .wbar { margin-top: 0; background: var(--surface-2); }
 .course-page .topic :is(.short, .past) { margin-top: 0; }
 .course-page .topic :is(.short, .past) summary { margin-left: 0; gap: var(--s2); padding-inline: var(--s2); background: var(--surface-2); border-radius: var(--r-ctl); }
 .course-page .topic :is(.short, .past) summary::before { flex: 0 0 6px; }
-.course-page .topic :is(.short, .past) summary:hover { background: var(--accent-soft); }
+.course-page .topic :is(.short, .past) summary:hover,
+.course-page .topics .topic .meta .notes a:hover { background: var(--accent-soft); text-decoration: none; }
 .course-page .topic :is(.sbody, .past ol) { margin: var(--s2) 0 0; background: var(--surface-2); border-color: transparent; }
 .course-page .cut { padding: var(--s3) var(--s4); background: var(--accent-soft); color: var(--accent); border-bottom-color: var(--cover-line); }
 

@@ -171,7 +171,7 @@ const description = course && practice
 <style>
   .course-page { gap: var(--s5); padding-top: var(--s3); }
   .courses-back { grid-column: 1 / -1; justify-self: start; display: inline-flex; gap: var(--s2); align-items: center; min-height: 44px; margin-bottom: calc(-1 * var(--s2)); font-weight: 650; font-size: .875rem; color: var(--muted); text-decoration: none; }
-  .courses-back:hover { text-decoration: underline; color: var(--accent); }
+  .courses-back:hover { color: var(--accent); }
   .c-top, .c-rest { display: grid; align-content: start; min-width: 0; }
   .c-rest { gap: var(--s7); }
   .c-top { gap: var(--s3); grid-column: 1 / -1; }
@@ -226,7 +226,7 @@ const description = course && practice
   .jump { display: flex; flex-wrap: wrap; gap: 0 var(--s2); padding: var(--s1) 0; border-bottom: 1px solid var(--line); }
   .jump a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--s3); border-radius: var(--r-ctl); text-decoration: none; color: var(--muted); font: 650 .875rem var(--body); }
   .jump a:first-child { color: var(--accent); background: var(--accent-soft); }
-  .jump a:hover { background: var(--accent-soft); color: var(--accent); text-decoration: underline; }
+  .jump a:hover { background: var(--accent-soft); color: var(--accent); }
   @media (max-width: 599px) {
     .course-page { gap: var(--s4); }
     .jump { gap: 0; }
@@ -250,6 +250,7 @@ const description = course && practice
   .study-plan { padding: var(--s5); border: 1px solid var(--cover-line); border-radius: var(--r-sheet); background: var(--accent-soft); }
   .study-plan p { margin: 0; }
   .guide-link { justify-self: start; display: inline-flex; gap: var(--s2); align-items: center; min-height: 44px; font-weight: 650; }
+  .guide-link:hover { color: var(--fg); }
   .course-links { display: flex; flex-wrap: wrap; column-gap: var(--s5); border-top: 1px solid var(--line); padding-top: var(--s2); }
   .course-links a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
   .mnotes { margin: 0; padding-left: 1.2rem; max-width: 66ch; }
