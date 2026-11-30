@@ -139,7 +139,7 @@ test('getCourses allows live and archive, never preview', () => {
   const before = process.env.COURSES_DIR;
   process.env.COURSES_DIR = dir;
   try {
-    assert.deepEqual(getCourses().map((c) => c.code), ['A1', 'L1']);
+    assert.deepEqual(getCourses().map((c) => c.code), ['A1', 'L1', 'PCEOT503']);
   } finally {
     if (before === undefined) delete process.env.COURSES_DIR; else process.env.COURSES_DIR = before;
     fs.rmSync(dir, { recursive: true, force: true });

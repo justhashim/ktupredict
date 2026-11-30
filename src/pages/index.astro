@@ -25,7 +25,7 @@ const short = (c: { code: string; name: string }) => {
   const w = c.name.split(/\s+/).filter((x) => x && !SKIP.has(x.toLowerCase()));
   return w.length >= 2 && w.length <= 6 ? w.map((x) => x[0]).join('').toUpperCase() : c.code;
 };
-const statusOf = (c: (typeof readyList)[number]) => c.status === 'archive' ? `Exam over: ${c.archive!.score}/${c.archive!.total}` : c.first_exam ? 'First exam' : c.released_under_bar ? 'Released early' : 'Forecast';
+const statusOf = (c: (typeof readyList)[number]) => c.status === 'archive' ? `Exam over: ${c.archive!.score}/${c.archive!.total}` : c.first_exam ? 'First exam' : c.practice_forecast ? 'Practice forecast' : c.released_under_bar ? 'Released early' : 'Forecast';
 // A real excerpt: the top of a live course whose top topics read as real topics, never keyword bags
 // ("Module 4: board, arduino, uno"). Prefer the course with the most ranked topics among those.
 const KEYWORD_BAG = /^Module \d+: \w+, \w+/;
@@ -73,7 +73,7 @@ const excerpt = sample ? sample.topics.slice(0, 5) : [];
         <h2 id="ready-h">Ready now</h2>
         <ul class="ready spot" data-spot>
           {readyList.map((c) => (
-            <li><a href={`/${c.code}/`}><span class="code">{c.code}</span><span class="cname">{c.name}</span><span class={`st chip-s ${c.status === 'archive' ? 'past' : c.first_exam ? 'first' : c.released_under_bar ? 'early' : 'ok'}`}>{statusOf(c)}</span></a></li>
+            <li><a href={`/${c.code}/`}><span class="code">{c.code}</span><span class="cname">{c.name}</span><span class={`st chip-s ${c.status === 'archive' ? 'past' : c.first_exam || c.practice_forecast ? 'first' : c.released_under_bar ? 'early' : 'ok'}`}>{statusOf(c)}</span></a></li>
           ))}
         </ul>
       </section>

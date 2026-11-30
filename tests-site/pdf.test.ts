@@ -4,8 +4,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { pageExists, readPage, textOf } from './helpers.ts';
+import { getCourses } from '../src/lib/courses.ts';
 
-const live = fs.readdirSync('courses').filter((f) => f.endsWith('.json')).map((f) => JSON.parse(fs.readFileSync(path.join('courses', f), 'utf8')));
+const live = getCourses();
 const norm = (s: string) => s.replace(/\s+/g, ' ');
 const pdfText = (file: string, extra: string[] = []) => norm(execFileSync('pdftotext', [...extra, file, '-']).toString());
 const pages = (file: string) => Number(/Pages:\s+(\d+)/.exec(execFileSync('pdfinfo', [file]).toString())![1]);
@@ -37,16 +38,19 @@ test('every live course has its PDFs on disk, labelled, with the footer', () => 
       const file = path.join('public', rel);
       assert.ok(fs.existsSync(file), `${file} missing: run pnpm run pdf`);
       const t = pdfText(file);
-      const which = c.first_exam
+      const label = c.practice_forecast ? 'KTUPredict syllabus-led practice paper' : 'KTUPredict practice paper';
+      const which = c.practice_forecast
+        ? (set === 'set1' ? 'Set 1' : 'Set 2')
+        : c.first_exam
         ? (set === 'set1' ? 'Set 1: official model paper questions' : 'Set 2')
         : set === 'set1' ? 'Set 1: built from the most repeated past questions' : 'Set 2: built from the next most repeated past questions';
-      assert.ok(t.includes(`KTUPredict practice paper, ${which}. Not an official KTU paper.`), `${file} label`);
-      assert.ok(t.includes(`ktupredict.live/${c.code} · topics and notes pages for every question`), `${file} footer`);
+      assert.ok(t.includes(`${label}, ${which}. Not an official KTU paper.`), `${file} label`);
+      assert.ok(t.includes(`ktupredict.live/${c.code} · ${c.practice_forecast ? 'topics and worked checks' : 'topics and notes pages for every question'}`), `${file} footer`);
       assert.match(t, /Not affiliated with APJ Abdul Kalam Technological University/);
       assert.match(t, /PART A/i);
       assert.match(t, /PART B/i);
       assert.ok(!/answer key|worked answer/i.test(t));
-      assert.ok(t.includes(c.predicted.A[0].text.slice(0, 20)) || set === 'set2');
+      assert.ok(t.includes((set === 'set1' ? c.predicted : c.backup)!.A[0].text.slice(0, 20)));
     }
   }
 });

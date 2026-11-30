@@ -12,7 +12,11 @@ test('getCourses never returns a preview course', () => {
   const before = process.env.COURSES_DIR;
   process.env.COURSES_DIR = dir;
   try {
-    assert.deepEqual(getCourses().map((c) => c.code), ['LIVE1']);
+    assert.deepEqual(getCourses().map((c) => c.code), ['LIVE1', 'PCEOT503']);
+    fs.writeFileSync(path.join(dir, 'PCEOT503.json'), JSON.stringify({ code: 'PCEOT503', status: 'preview' }));
+    assert.ok(getCourses().find((c) => c.code === 'PCEOT503')?.practice_forecast);
+    fs.writeFileSync(path.join(dir, 'PCEOT503.json'), JSON.stringify({ code: 'PCEOT503', status: 'archive' }));
+    assert.equal(getCourses().find((c) => c.code === 'PCEOT503')?.status, 'archive');
   } finally {
     if (before === undefined) delete process.env.COURSES_DIR; else process.env.COURSES_DIR = before;
     fs.rmSync(dir, { recursive: true, force: true });

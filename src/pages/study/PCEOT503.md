@@ -8,7 +8,7 @@ description: A 60-mark practice paper and study priorities for KTU EL S5, based 
 
 **KTU 2024 scheme · Electrical and Computer Engineering (EL) · S5 · 1 December 2026**
 
-**Evidence:** The [official PCEOT503 syllabus](https://syllabus.ktunotes.live/pceot503), cross-checked against the [CET SAC EL syllabus](https://sac.ksucet.in/syllabus?dept=el), and both [CET SAC series tests](https://sac.ksucet.in/question-papers?dept=el&sem=5&subject=Power%20Systems): August 2026 (Modules 1–2) and October 2026 (Modules 3–4). Both papers were read from page images; the unrelated Power Electronics page at the end of Series 2 was excluded. No PCEOT503 university past paper, official model paper or course notes were found in the sources checked. This is a syllabus-led practice forecast, with no backtested accuracy score.
+**Evidence:** The [official PCEOT503 syllabus](https://syllabus.ktunotes.live/pceot503), the [SFI CET slides](https://asc.sficet.in/academics?dept=el&sem=s5&sub=PCEOT503) and both [CET SAC series tests](https://sac.ksucet.in/question-papers?dept=el&sem=5&subject=Power%20Systems): August 2026 (Modules 1–2) and October 2026 (Modules 3–4). Both papers were read from page images; the unrelated Power Electronics page at the end of Series 2 was excluded. No PCEOT503 university past paper or official model paper was found in the sources checked, so there is no backtested accuracy score. See the [Power Systems course page](/PCEOT503/) for topic-by-topic slide references and both sets.
 
 **Actual exam format:** 2½ hours, 60 marks. Answer all eight Part A questions (3 marks each); in Part B, answer one 9-mark option per module. Each module is worth 15 marks. The CET internal format was different.
 
@@ -86,3 +86,11 @@ Across eight papers from each older course, EET301 closely matched **11 of 22** 
 - **Ferranti effect:** At no load, a nominal π load-end branch draws a capacitive current leading the receiving voltage by 90°. For a predominantly inductive line, the series reactance drop caused by this current points roughly opposite to the receiving voltage, so the sending voltage can be smaller. For a lossless three-phase line, SIL = V²(line-to-line) / √(L/C).
 - **Overcurrent relay:** For an induction-disc relay, draw the CT, shaded-pole electromagnet, aluminium disc, restraining spring, moving contact and trip circuit. For the microprocessor version: CT → filter → ADC → processor compares against pickup and applies delay → trip; show both reset and trip paths in the flowchart. A static relay performs comparison and timing with analogue circuits.
 - **Load flow:** Slack specifies |V| and angle; PV specifies P and |V|; PQ specifies P and Q. Start with a flat voltage guess for unknown quantities. Update PQ buses using Vᵢ = [(Pᵢ − jQᵢ)/Vᵢ* − Σⱼ≠ᵢYᵢⱼVⱼ] / Yᵢᵢ, with the latest available neighbour voltages and the previous iterate in the conjugate denominator. At a PV bus estimate Q, update the voltage, and restore the specified magnitude if Q is within limits. Repeat until voltage changes are below tolerance.
+
+## Set 2 numerical checks
+
+- **Q10(a):** Daily energy is **1,440 MWh** and average load is **60 MW**. Peak demand is 80 MW, so load factor is **0.75**; capacity factor is **0.60**. The duration curve orders 80, 60 and 40 MW, eight hours each.
+- **Q12(a):** From tower to line, disc voltages are in the ratio **1 : 1.10 : 1.31**. String efficiency is **86.77%**. For nominal T in Q12(b), A = D = 1 + ZY/2, B = Z(1 + ZY/4), and C = Y.
+- **Q13(a):** The positive- and negative-sequence networks connect at the fault and I₂ = −I₁, with I₀ = 0. The current in either faulted phase has magnitude √3/(0.25 + 0.20) ≈ **3.849 p.u.**
+- **Q15(a):** Y-bus diagonal entries are **−j10, −j14.5, −j5**. Off-diagonal entries are Y₁₂ = Y₂₁ = j10, Y₂₃ = Y₃₂ = j5, and Y₁₃ = Y₃₁ = 0.
+- **Q16(a):** δ₀ = sin⁻¹(0.4), and the postfault unstable angle is δᵤ = π − δ₀. Equating areas gives cos δ꜀ = cos δᵤ + 0.4(δᵤ − δ₀), with angles in radians. The critical clearing angle is **89.37°**.

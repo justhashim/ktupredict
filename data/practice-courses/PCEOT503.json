@@ -1,0 +1,858 @@
+{
+ "code": "PCEOT503",
+ "name": "Power Systems",
+ "old_codes": [],
+ "branches": [
+  "Electrical and Computer Engineering"
+ ],
+ "semester": "S5",
+ "scheme": "2024",
+ "status": "live",
+ "generated": "2026-11-30",
+ "skill_version": null,
+ "pattern": {
+  "part_a": 8,
+  "part_a_marks": 3,
+  "part_b_marks": 9,
+  "modules": 4,
+  "total": 60
+ },
+ "headline": null,
+ "topics": [
+  {
+   "rank": 1,
+   "name": "Load curves and plant factors",
+   "module": 1,
+   "tier": "must",
+   "asked": 0,
+   "papers": 0,
+   "notes": [
+    {
+     "module": 1,
+     "pages": "4-20",
+     "url": "https://drive.google.com/file/d/1eLALWNYFlrB8Tm3wKcTacZKcDKbkBofU/view",
+     "file": "SFI CET · M1 Part 2"
+    },
+    {
+     "module": 1,
+     "pages": "30-46",
+     "url": "https://drive.google.com/file/d/1eLALWNYFlrB8Tm3wKcTacZKcDKbkBofU/view",
+     "file": "SFI CET · M1 Part 2"
+    }
+   ],
+   "short": [
+    "Daily energy is the area under either load curve; average load is daily energy divided by 24 h.",
+    "Load factor uses peak demand. Capacity factor uses rated capacity and 24 h; plant use factor uses the running hours.",
+    "Diversity factor = sum of individual peaks ÷ coincident peak. For Set 1 Q9, average load is 75 MW and diversity factor is 1.167."
+   ]
+  },
+  {
+   "rank": 2,
+   "name": "Nominal π and T models; ABCD parameters",
+   "module": 2,
+   "tier": "must",
+   "asked": 0,
+   "papers": 0,
+   "notes": [
+    {
+     "module": 2,
+     "pages": "3-25",
+     "url": "https://drive.google.com/file/d/1mCfpv4melc4pZrZFFHbPbDZf5n51F4kG/view",
+     "file": "SFI CET · M2 Part 2"
+    }
+   ],
+   "short": [
+    "Nominal π: A = D = 1 + ZY/2, B = Z, C = Y(1 + ZY/4). Nominal T places Z/2 on each side of the central shunt.",
+    "In Vₛ = AVᵣ + BIᵣ use per-phase quantities. Set 1 Q12 gives approximately 114.84 kV line-to-line.",
+    "Know which line models include shunt capacitance and where the branches are placed."
+   ]
+  },
+  {
+   "rank": 3,
+   "name": "Per-unit quantities, sequence networks and shunt faults",
+   "module": 3,
+   "tier": "must",
+   "asked": 0,
+   "papers": 0,
+   "notes": [
+    {
+     "module": 3,
+     "pages": "2-10",
+     "url": "https://drive.google.com/file/d/1Bmakt2cTkCd1MdcvrPiNixAKGTeg47Uz/view",
+     "file": "SFI CET · M3 Part 1"
+    },
+    {
+     "module": 3,
+     "pages": "1-26",
+     "url": "https://drive.google.com/file/d/1jAxJSQfRNiyoRHaxciCVGA3AhiV0eQWh/view",
+     "file": "SFI CET · M3 Part 2"
+    },
+    {
+     "module": 3,
+     "pages": "4-34",
+     "url": "https://drive.google.com/file/d/1e3BwC8Wm47OMqbrmY-tTLTsaTIaleon-/view",
+     "file": "SFI CET · M3 Part 3"
+    }
+   ],
+   "short": [
+    "At the same voltage base, scale per-unit impedance by new MVA base ÷ old MVA base. If the voltage bases differ, also multiply by (old kV ÷ new kV)².",
+    "For a balanced three-phase fault use the positive-sequence network only. For a bolted line-to-ground fault the three sequence networks are in series and Iₐ = 3I₀.",
+    "Set 1 Q13 gives 9.30 kA; Q14 gives 19.68 kA. Also practise LL and double-line-to-ground sequence connections."
+   ]
+  },
+  {
+   "rank": 4,
+   "name": "Power-angle curve, swing equation and equal-area criterion",
+   "module": 4,
+   "tier": "must",
+   "asked": 0,
+   "papers": 0,
+   "notes": [
+    {
+     "module": 4,
+     "pages": "6-39",
+     "url": "https://drive.google.com/file/d/1J8I__dKBnln4fPXYyvgD-YRDfZQw219H/view",
+     "file": "SFI CET · M4 Part 1"
+    },
+    {
+     "module": 4,
+     "pages": "49-75",
+     "url": "https://drive.google.com/file/d/1J8I__dKBnln4fPXYyvgD-YRDfZQw219H/view",
+     "file": "SFI CET · M4 Part 1"
+    }
+   ],
+   "short": [
+    "For lossless transfer, Pₑ = (EV/X) sin δ and the steady-state limit is at δ = 90° for fixed E and V.",
+    "The swing equation links rotor acceleration to Pₘ − Pₑ. For critical first-swing stability the accelerating and decelerating areas are equal.",
+    "Set 1 Q16: the limiting step increase is about 313.89 MW when the power-angle curve is unchanged."
+   ]
+  },
+  {
+   "rank": 5,
+   "name": "Nuclear power generation",
+   "module": 1,
+   "tier": "must",
+   "asked": 0,
+   "papers": 0,
+   "notes": [
+    {
+     "module": 1,
+     "pages": "25-39",
+     "url": "https://drive.google.com/file/d/1TrcDcmU6kX9Cwnikn30nQviV8zV3UJv2/view",
+     "file": "SFI CET · M1 Part 1"
+    }
+   ],
+   "short": [
+    "For a pressurised-water reactor, draw the separate primary coolant and steam/water loops: reactor → steam generator → turbine → alternator.",
+    "Label the condenser and feedwater return. Explain waste handling and heat rejection."
+   ]
+  },
+  {
+   "rank": 6,
+   "name": "Transmission-line resistance, inductance and capacitance",
+   "module": 2,
+   "tier": "must",
+   "asked": 0,
+   "papers": 0,
+   "notes": [
+    {
+     "module": 2,
+     "pages": "11-15",
+     "url": "https://drive.google.com/file/d/11ESE4O4xSSKDmVBAX9ZBvoP2DESDvwRX/view",
+     "file": "SFI CET · M2 Part 1"
+    },
+    {
+     "module": 2,
+     "pages": "28-50",
+     "url": "https://drive.google.com/file/d/11ESE4O4xSSKDmVBAX9ZBvoP2DESDvwRX/view",
+     "file": "SFI CET · M2 Part 1"
+    },
+    {
+     "module": 2,
+     "pages": "83-105",
+     "url": "https://drive.google.com/file/d/11ESE4O4xSSKDmVBAX9ZBvoP2DESDvwRX/view",
+     "file": "SFI CET · M2 Part 1"
+    }
+   ],
+   "short": [
+    "For the transposed line use GMD for phase spacing. For a solid round conductor use 0.7788r for inductance and r for capacitance.",
+    "Set 1 Q11 gives about 1.383 mH/km and 0.00835 µF/km per phase.",
+    "For the double-circuit derivation treat the two conductors of each phase as a composite group with mutual and self GMD."
+   ]
+  },
+  {
+   "rank": 7,
+   "name": "Induction, static, microprocessor and numerical relays",
+   "module": 3,
+   "tier": "must",
+   "asked": 0,
+   "papers": 0,
+   "notes": [
+    {
+     "module": 3,
+     "pages": "38-74",
+     "url": "https://drive.google.com/file/d/1iQgCxTcMFaFCd71N2sjb81LDX30qP42L/view",
+     "file": "SFI CET · M3 Part 4"
+    }
+   ],
+   "short": [
+    "Induction-disc relay: CT, electromagnet, aluminium disc, spring, contacts and trip coil.",
+    "Microprocessor overcurrent relay: CT → filter → ADC → pickup and timing logic → trip. Include a reset path.",
+    "Static relays use analogue comparison; numerical relays work on sampled signals and can implement several functions."
+   ]
+  },
+  {
+   "rank": 8,
+   "name": "Y-bus, bus types and Gauss–Seidel",
+   "module": 4,
+   "tier": "must",
+   "asked": 0,
+   "papers": 0,
+   "notes": [
+    {
+     "module": 4,
+     "pages": "3-22",
+     "url": "https://drive.google.com/file/d/1FQWHKf4-Wekfn5oYEcEdA3596s56jAUT/view",
+     "file": "SFI CET · M4 Part 2"
+    }
+   ],
+   "short": [
+    "Yᵢᵢ = sum of connected branch and shunt admittances. Off-diagonal terms are the negatives of the mutual branch admittances.",
+    "Slack: |V| and angle. PV: P and |V|. PQ: P and Q.",
+    "Know how the iterative updates use the latest voltages and restore PV bus magnitude; full Gauss–Seidel numerical iterations are outside the syllabus."
+   ]
+  },
+  {
+   "rank": 9,
+   "name": "Battery, compressed-air and thermal energy storage",
+   "module": 1,
+   "tier": "high",
+   "asked": 0,
+   "papers": 0,
+   "notes": [
+    {
+     "module": 1,
+     "pages": "81-88",
+     "url": "https://drive.google.com/file/d/1TrcDcmU6kX9Cwnikn30nQviV8zV3UJv2/view",
+     "file": "SFI CET · M1 Part 1"
+    }
+   ],
+   "short": [
+    "For BESS, draw battery racks, bidirectional power converter and transformer/grid. A battery management system protects and monitors the cells.",
+    "Compare which form of energy is stored and how power is delivered back to the grid."
+   ]
+  },
+  {
+   "rank": 10,
+   "name": "Ferranti effect, SIL, skin effect and corona",
+   "module": 2,
+   "tier": "high",
+   "asked": 0,
+   "papers": 0,
+   "notes": [
+    {
+     "module": 2,
+     "pages": "26-58",
+     "url": "https://drive.google.com/file/d/1mCfpv4melc4pZrZFFHbPbDZf5n51F4kG/view",
+     "file": "SFI CET · M2 Part 2"
+    }
+   ],
+   "short": [
+    "At light load, shunt capacitive current increases the receiving-end voltage on a long AC line.",
+    "For a lossless three-phase line, SIL = V²(line-to-line) ÷ √(L/C).",
+    "Skin effect increases AC resistance. Corona is air ionisation near the conductor, with losses, noise and interference."
+   ]
+  },
+  {
+   "rank": 11,
+   "name": "Protection schemes and directional, distance and differential relays",
+   "module": 3,
+   "tier": "high",
+   "asked": 0,
+   "papers": 0,
+   "notes": [
+    {
+     "module": 3,
+     "pages": "6-14",
+     "url": "https://drive.google.com/file/d/1iQgCxTcMFaFCd71N2sjb81LDX30qP42L/view",
+     "file": "SFI CET · M3 Part 4"
+    },
+    {
+     "module": 3,
+     "pages": "21-36",
+     "url": "https://drive.google.com/file/d/1iQgCxTcMFaFCd71N2sjb81LDX30qP42L/view",
+     "file": "SFI CET · M3 Part 4"
+    }
+   ],
+   "short": [
+    "Primary protection acts first in its own zone; backup operates if the primary scheme fails.",
+    "Distance relays use apparent impedance V/I. Differential relays compare currents at the boundaries of a protected zone.",
+    "Directional relays use a polarising quantity to distinguish the fault direction."
+   ]
+  },
+  {
+   "rank": 12,
+   "name": "Stability types and methods to improve stability",
+   "module": 4,
+   "tier": "high",
+   "asked": 0,
+   "papers": 0,
+   "notes": [
+    {
+     "module": 4,
+     "pages": "2-5",
+     "url": "https://drive.google.com/file/d/1J8I__dKBnln4fPXYyvgD-YRDfZQw219H/view",
+     "file": "SFI CET · M4 Part 1"
+    },
+    {
+     "module": 4,
+     "pages": "78-79",
+     "url": "https://drive.google.com/file/d/1J8I__dKBnln4fPXYyvgD-YRDfZQw219H/view",
+     "file": "SFI CET · M4 Part 1"
+    }
+   ],
+   "short": [
+    "Distinguish small disturbances from a large fault or switching event; state the response being assessed.",
+    "Faster fault clearing helps transient stability. Reducing transfer reactance increases the steady-state transfer limit."
+   ]
+  },
+  {
+   "rank": 13,
+   "name": "Wind, solar generation and renewable policy",
+   "module": 1,
+   "tier": "quick",
+   "asked": 0,
+   "papers": 0,
+   "notes": [
+    {
+     "module": 1,
+     "pages": "53-79",
+     "url": "https://drive.google.com/file/d/1TrcDcmU6kX9Cwnikn30nQviV8zV3UJv2/view",
+     "file": "SFI CET · M1 Part 1"
+    }
+   ],
+   "short": [
+    "Wind: rotor → generator → converter → grid. Grid-connected PV: modules → MPPT/converter → inverter → grid.",
+    "Be able to explain feed-in tariffs, renewable purchase obligations and net metering, and compare the two systems’ site constraints."
+   ]
+  },
+  {
+   "rank": 14,
+   "name": "Insulator voltage distribution and string efficiency",
+   "module": 2,
+   "tier": "quick",
+   "asked": 0,
+   "papers": 0,
+   "notes": [
+    {
+     "module": 2,
+     "pages": "59-78",
+     "url": "https://drive.google.com/file/d/1mCfpv4melc4pZrZFFHbPbDZf5n51F4kG/view",
+     "file": "SFI CET · M2 Part 2"
+    }
+   ],
+   "short": [
+    "Shunt capacitance to the tower makes the line-end disc take the largest voltage.",
+    "String efficiency = string voltage ÷ (number of discs × maximum disc voltage). Capacitance grading or a guard ring can improve distribution."
+   ]
+  },
+  {
+   "rank": 15,
+   "name": "Circuit-breaker arc extinction; SF₆ and vacuum",
+   "module": 3,
+   "tier": "quick",
+   "asked": 0,
+   "papers": 0,
+   "notes": [],
+   "short": [
+    "For AC interruption the arc can clear at current zero if dielectric strength recovers faster than the recovery voltage rises.",
+    "Explain arc cooling/deionisation in an SF₆ breaker and rapid dielectric recovery in a vacuum interrupter."
+   ]
+  },
+  {
+   "rank": 16,
+   "name": "Hydro and thermal generation",
+   "module": 1,
+   "tier": "quick",
+   "asked": 0,
+   "papers": 0,
+   "notes": [
+    {
+     "module": 1,
+     "pages": "4-24",
+     "url": "https://drive.google.com/file/d/1TrcDcmU6kX9Cwnikn30nQviV8zV3UJv2/view",
+     "file": "SFI CET · M1 Part 1"
+    },
+    {
+     "module": 1,
+     "pages": "40-52",
+     "url": "https://drive.google.com/file/d/1TrcDcmU6kX9Cwnikn30nQviV8zV3UJv2/view",
+     "file": "SFI CET · M1 Part 1"
+    }
+   ],
+   "short": [
+    "Hydro: reservoir → penstock → turbine → alternator, with water returning via the tailrace.",
+    "Thermal steam plant: fuel and boiler → turbine → alternator; draw condenser and feedwater loop. Compare emissions, site constraints and output control."
+   ]
+  }
+ ],
+ "predicted": {
+  "A": [
+   {
+    "n": "1",
+    "text": "Distinguish between a chronological load curve and a load-duration curve. Explain how either curve gives the energy generated over a day.",
+    "marks": 3,
+    "topic_rank": 1,
+    "seen": []
+   },
+   {
+    "n": "2",
+    "text": "Explain three regulatory or policy mechanisms used to encourage renewable generation.",
+    "marks": 3,
+    "topic_rank": 13,
+    "seen": []
+   },
+   {
+    "n": "3",
+    "text": "Draw the nominal T and nominal π circuits of a medium transmission line. Show where the total series impedance and shunt admittance are placed.",
+    "marks": 3,
+    "topic_rank": 2,
+    "seen": []
+   },
+   {
+    "n": "4",
+    "text": "Explain the Ferranti effect and define surge impedance loading (SIL).",
+    "marks": 3,
+    "topic_rank": 10,
+    "seen": []
+   },
+   {
+    "n": "5",
+    "text": "Compare distance and differential protection. State the quantities each measures and give an application of each.",
+    "marks": 3,
+    "topic_rank": 11,
+    "seen": []
+   },
+   {
+    "n": "6",
+    "text": "Compare SF₆ and vacuum circuit breakers in terms of arc extinction and typical applications.",
+    "marks": 3,
+    "topic_rank": 15,
+    "seen": []
+   },
+   {
+    "n": "7",
+    "text": "For a three-bus network with series impedances Z₁₂ = j0.20, Z₁₃ = j0.25 and Z₂₃ = j0.50 p.u., form Y-bus. Neglect shunts.",
+    "marks": 3,
+    "topic_rank": 8,
+    "seen": []
+   },
+   {
+    "n": "8",
+    "text": "Tabulate the specified and unknown variables for slack, PV and PQ buses.",
+    "marks": 3,
+    "topic_rank": 8,
+    "seen": []
+   }
+  ],
+  "B": [
+   {
+    "module": 1,
+    "options": [
+     [
+      {
+       "n": "9a",
+       "text": "Three consumers have connected loads of 60, 50 and 40 MW and individual peak demands of 42, 35 and 28 MW. The coincident peak is 90 MW. A 120 MW station runs 20 h/day and generates 1,800 MWh/day. Calculate demand factor, diversity factor, daily average load, load factor, plant capacity factor and plant use factor.",
+       "marks": 6,
+       "topic_rank": 1,
+       "seen": []
+      },
+      {
+       "n": "9b",
+       "text": "Sketch a nuclear power station block diagram and explain how heat reaches the turbine.",
+       "marks": 3,
+       "topic_rank": 5,
+       "seen": []
+      }
+     ],
+     [
+      {
+       "n": "10a",
+       "text": "Draw a grid-connected wind power system and explain the function of its main blocks, one benefit and one limitation.",
+       "marks": 5,
+       "topic_rank": 13,
+       "seen": []
+      },
+      {
+       "n": "10b",
+       "text": "Explain a battery energy storage system with a block diagram and one grid application.",
+       "marks": 4,
+       "topic_rank": 9,
+       "seen": []
+      }
+     ]
+    ]
+   },
+   {
+    "module": 2,
+    "options": [
+     [
+      {
+       "n": "11a",
+       "text": "A transposed three-phase overhead line has phase spacings 3, 4 and 5 m and solid conductor diameter 1 cm. Find inductance and capacitance per phase per kilometre, neglecting earth effects. Explain why inductance uses a different effective conductor radius.",
+       "marks": 6,
+       "topic_rank": 6,
+       "seen": []
+      },
+      {
+       "n": "11b",
+       "text": "Define string efficiency and explain how grading improves it.",
+       "marks": 3,
+       "topic_rank": 14,
+       "seen": []
+      }
+     ],
+     [
+      {
+       "n": "12a",
+       "text": "Derive the nominal π ABCD constants. For a balanced line with Z = 15 + j30 Ω and total Y = j0.0004 S per phase, calculate the sending-end line voltage when it delivers 20 MVA at 110 kV and 0.8 lagging power factor.",
+       "marks": 6,
+       "topic_rank": 2,
+       "seen": []
+      },
+      {
+       "n": "12b",
+       "text": "Explain why the receiving-end voltage can exceed the sending-end voltage under light load, using a phasor diagram.",
+       "marks": 3,
+       "topic_rank": 10,
+       "seen": []
+      }
+     ]
+    ]
+   },
+   {
+    "module": 3,
+    "options": [
+     [
+      {
+       "n": "13a",
+       "text": "A 40 MVA, 13.8 kV generator has X₁ = 0.18 p.u. on its own base. Convert it to an 80 MVA, 13.8 kV base and calculate the RMS current for a bolted three-phase terminal fault at 1.0 p.u. prefault voltage. Neglect resistance.",
+       "marks": 5,
+       "topic_rank": 3,
+       "seen": []
+      },
+      {
+       "n": "13b",
+       "text": "Draw and explain an induction-disc overcurrent relay.",
+       "marks": 4,
+       "topic_rank": 7,
+       "seen": []
+      }
+     ],
+     [
+      {
+       "n": "14a",
+       "text": "A 50 MVA, 11 kV generator has X₁ = 0.20, X₂ = 0.15 and X₀ = 0.05 p.u. on its own base. For a bolted single-line-to-ground terminal fault, convert to a 100 MVA, 11 kV base and calculate the fault current. Assume a solidly grounded neutral, 1.0 p.u. prefault voltage and negligible resistance.",
+       "marks": 5,
+       "topic_rank": 3,
+       "seen": []
+      },
+      {
+       "n": "14b",
+       "text": "Draw the block diagram and flowchart of a microprocessor-based overcurrent relay. Compare its operating principle with that of a static relay.",
+       "marks": 4,
+       "topic_rank": 7,
+       "seen": []
+      }
+     ]
+    ]
+   },
+   {
+    "module": 4,
+    "options": [
+     [
+      {
+       "n": "15a",
+       "text": "Derive the swing equation in per unit from the accelerating power of a synchronous generator. Label the accelerating and decelerating areas on a power-angle plot and state the equal-area criterion.",
+       "marks": 5,
+       "topic_rank": 4,
+       "seen": []
+      },
+      {
+       "n": "15b",
+       "text": "For E = 1.1 p.u., V = 1.0 p.u., and lossless transfer reactance X = 0.5 p.u., find the maximum transferable power, the operating angle at P = 1.1 p.u. on the stable branch, and the power margin to the steady-state limit.",
+       "marks": 4,
+       "topic_rank": 4,
+       "seen": []
+      }
+     ],
+     [
+      {
+       "n": "16a",
+       "text": "A generator connected to an infinite bus has Pₑ = 500 sin δ MW and initially operates at δ = 8°. A sudden permanent increase in mechanical input leaves the power-angle curve unchanged. Use the equal-area criterion to set up the equation for the limiting mechanical input and estimate the maximum allowable increase.",
+       "marks": 5,
+       "topic_rank": 4,
+       "seen": []
+      },
+      {
+       "n": "16b",
+       "text": "Outline the Gauss–Seidel load-flow procedure, including the PQ-bus voltage update and what changes at a PV bus. No numerical iteration is required.",
+       "marks": 4,
+       "topic_rank": 8,
+       "seen": []
+      }
+     ]
+    ]
+   }
+  ]
+ },
+ "backup": {
+  "A": [
+   {
+    "n": "1",
+    "text": "Compare battery, compressed-air and thermal energy storage by the form of stored energy and one application of each.",
+    "marks": 3,
+    "topic_rank": 9,
+    "seen": []
+   },
+   {
+    "n": "2",
+    "text": "State three factors to consider when selecting a site for a hydroelectric power station.",
+    "marks": 3,
+    "topic_rank": 16,
+    "seen": []
+   },
+   {
+    "n": "3",
+    "text": "Explain skin effect and state two consequences of corona on an overhead transmission line.",
+    "marks": 3,
+    "topic_rank": 10,
+    "seen": []
+   },
+   {
+    "n": "4",
+    "text": "Define GMD and GMR. Explain their roles in calculating the inductance of a three-phase line.",
+    "marks": 3,
+    "topic_rank": 6,
+    "seen": []
+   },
+   {
+    "n": "5",
+    "text": "Distinguish between primary and backup protection. Why is the backup relay time-coordinated with primary protection?",
+    "marks": 3,
+    "topic_rank": 11,
+    "seen": []
+   },
+   {
+    "n": "6",
+    "text": "Draw the positive-, negative- and zero-sequence network connections for a bolted line-to-line fault. State the relation between the sequence currents.",
+    "marks": 3,
+    "topic_rank": 3,
+    "seen": []
+   },
+   {
+    "n": "7",
+    "text": "Distinguish between steady-state, dynamic and transient stability, giving an example of the disturbance in each case.",
+    "marks": 3,
+    "topic_rank": 12,
+    "seen": []
+   },
+   {
+    "n": "8",
+    "text": "Explain how reactive power and voltage magnitude are handled at a PV bus in the Gauss–Seidel method.",
+    "marks": 3,
+    "topic_rank": 8,
+    "seen": []
+   }
+  ],
+  "B": [
+   {
+    "module": 1,
+    "options": [
+     [
+      {
+       "n": "9a",
+       "text": "Draw and explain a steam thermal power station from boiler to generator, including the condenser and feedwater circuit.",
+       "marks": 5,
+       "topic_rank": 16,
+       "seen": []
+      },
+      {
+       "n": "9b",
+       "text": "Draw a grid-connected solar PV system, label the MPPT and inverter, and state one environmental advantage and one limitation.",
+       "marks": 4,
+       "topic_rank": 13,
+       "seen": []
+      }
+     ],
+     [
+      {
+       "n": "10a",
+       "text": "A 100 MW station serves 40 MW from 00:00 to 08:00, 80 MW from 08:00 to 16:00, and 60 MW from 16:00 to 24:00. Draw the daily load and load-duration curves and calculate daily energy, average load, load factor and capacity factor.",
+       "marks": 6,
+       "topic_rank": 1,
+       "seen": []
+      },
+      {
+       "n": "10b",
+       "text": "Explain how thermal energy storage can shift the electrical demand for cooling or heating.",
+       "marks": 3,
+       "topic_rank": 9,
+       "seen": []
+      }
+     ]
+    ]
+   },
+   {
+    "module": 2,
+    "options": [
+     [
+      {
+       "n": "11a",
+       "text": "Derive the expression for inductance per phase of a fully transposed three-phase double-circuit line using self and mutual GMD. Show how each pair of same-phase conductors enters the calculation.",
+       "marks": 6,
+       "topic_rank": 6,
+       "seen": []
+      },
+      {
+       "n": "11b",
+       "text": "Define surge impedance loading and explain the reactive-power balance at that loading for a lossless line.",
+       "marks": 3,
+       "topic_rank": 10,
+       "seen": []
+      }
+     ],
+     [
+      {
+       "n": "12a",
+       "text": "A three-disc insulator string has equal unit capacitances and shunt capacitance to the tower equal to 0.1 times the unit capacitance at each junction. Find the voltage ratio across the discs and string efficiency.",
+       "marks": 5,
+       "topic_rank": 14,
+       "seen": []
+      },
+      {
+       "n": "12b",
+       "text": "Derive the ABCD parameters of a nominal T line in terms of its total series impedance Z and shunt admittance Y.",
+       "marks": 4,
+       "topic_rank": 2,
+       "seen": []
+      }
+     ]
+    ]
+   },
+   {
+    "module": 3,
+    "options": [
+     [
+      {
+       "n": "13a",
+       "text": "A generator has sequence reactances X₁ = 0.25, X₂ = 0.20 and X₀ = 0.10 per unit on a common base. A bolted line-to-line terminal fault occurs with prefault voltage 1.0 per unit. Neglect resistance. Draw the connected sequence networks and calculate the magnitude of the current in a faulted line.",
+       "marks": 6,
+       "topic_rank": 3,
+       "seen": []
+      },
+      {
+       "n": "13b",
+       "text": "Explain with a sketch how a directional overcurrent relay distinguishes forward from reverse faults.",
+       "marks": 3,
+       "topic_rank": 11,
+       "seen": []
+      }
+     ],
+     [
+      {
+       "n": "14a",
+       "text": "Explain the arc phenomenon and the conditions for successful arc extinction in an AC circuit breaker. Use diagrams to compare interruption in SF₆ and vacuum.",
+       "marks": 5,
+       "topic_rank": 15,
+       "seen": []
+      },
+      {
+       "n": "14b",
+       "text": "Draw the functional block diagram of a static instantaneous overcurrent relay and explain the pickup and trip stages.",
+       "marks": 4,
+       "topic_rank": 7,
+       "seen": []
+      }
+     ]
+    ]
+   },
+   {
+    "module": 4,
+    "options": [
+     [
+      {
+       "n": "15a",
+       "text": "Form Y-bus for a three-bus network with Z₁₂ = j0.10 and Z₂₃ = j0.20 per unit, no line between 1 and 3, and a shunt admittance j0.50 per unit at bus 2. Then write the PQ-bus Gauss–Seidel update; do not iterate numerically.",
+       "marks": 5,
+       "topic_rank": 8,
+       "seen": []
+      },
+      {
+       "n": "15b",
+       "text": "Explain how faster fault clearing and a reduction in transfer reactance can improve transient stability.",
+       "marks": 4,
+       "topic_rank": 12,
+       "seen": []
+      }
+     ],
+     [
+      {
+       "n": "16a",
+       "text": "A generator delivers constant mechanical input Pₘ = 0.8 per unit. Its prefault and postfault power-angle curve is Pₑ = 2 sin δ per unit. During a fault Pₑ = 0. Sketch the power-angle curves, mark both equal areas, and calculate the critical clearing angle. Use the stable prefault operating angle.",
+       "marks": 6,
+       "topic_rank": 4,
+       "seen": []
+      },
+      {
+       "n": "16b",
+       "text": "Explain how series compensation and increased excitation affect the steady-state transfer limit in the simple lossless model.",
+       "marks": 3,
+       "topic_rank": 12,
+       "seen": []
+      }
+     ]
+    ]
+   }
+  ]
+ },
+ "module_notes": [],
+ "confidence": {
+  "papers_used": [],
+  "basis": null,
+  "backtest": {},
+  "counts": {
+   "papers": 0,
+   "questions": 0
+  }
+ },
+ "pdf": {
+  "set1": "/pdf/PCEOT503-set1.pdf",
+  "set2": "/pdf/PCEOT503-set2.pdf"
+ },
+ "practice_forecast": {
+  "guide": "/study/PCEOT503/",
+  "evidence": [
+   {
+    "label": "Official PCEOT503 syllabus",
+    "url": "https://syllabus.ktunotes.live/pceot503"
+   },
+   {
+    "label": "SFI CET Academic Support Cell slides (Modules 1–4)",
+    "url": "https://asc.sficet.in/academics?dept=el&sem=s5&sub=PCEOT503"
+   },
+   {
+    "label": "CET internal papers (August and October 2026)",
+    "url": "https://sac.ksucet.in/question-papers?dept=el&sem=5&subject=Power%20Systems"
+   },
+   {
+    "label": "EET301 Power Systems I: December 2023",
+    "url": "https://drive.google.com/open?id=1BfIB6qDR4F5X8UJN5ZIhcVe-nbAVKKRe"
+   },
+   {
+    "label": "EET304 Power Systems II: April 2026",
+    "url": "https://drive.google.com/open?id=13Ck5UNVcTX-c0C9bVE6m0HVPgM-vfldg"
+   }
+  ]
+ }
+}

@@ -11,6 +11,7 @@ export interface Topic {
   came?: boolean;
   /** every past question tagged to this topic, newest first */
   past?: { session: string; marks: number; text: string }[];
+  practice_questions?: { session: string; marks: number; text: string }[];
   /** tagged past questions, readable or not; present only when more than `past` shows */
   past_total?: number;
   /** untrusted short-note points, shown as escaped text (1 to 8 strings) */
@@ -64,6 +65,7 @@ export interface Course {
   };
   pdf: { set1: string | null; set2: string | null };
   first_exam?: FirstExam;
+  practice_forecast?: { evidence: { label: string; url: string }[]; guide: string };
   released_under_bar?: { gain: number; needed: number; reason: string };
   preview_reasons?: string[];
   archive?: Archive;
@@ -76,10 +78,25 @@ const catalogueFile = () => process.env.CATALOGUE ?? 'data/catalogue.json';
 /** Courses with a page: live forecasts and archived past results. Never a preview course. */
 export function getCourses(): Course[] {
   const dir = path.resolve(coursesDir());
-  if (!fs.existsSync(dir)) return [];
-  return fs.readdirSync(dir).filter((f) => f.endsWith('.json')).sort()
-    .map((f) => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')) as Course)
-    .filter((c) => c.status === 'live' || c.status === 'archive');
+  const courses = new Map<string, Course>();
+  // Curated practice courses are independent of the exporter, which replaces courses/ on each run.
+  for (const folder of [path.resolve('data/practice-courses'), dir]) {
+    if (!fs.existsSync(folder)) continue;
+    for (const file of fs.readdirSync(folder).filter((f) => f.endsWith('.json'))) {
+      const course = JSON.parse(fs.readFileSync(path.join(folder, file), 'utf8')) as Course;
+      if (course.practice_forecast) {
+        for (const [i, paper] of [course.predicted, course.backup].entries()) {
+          if (!paper) continue;
+          for (const q of [...paper.A, ...paper.B.flatMap((block) => block.options.flat())]) {
+            const topic = course.topics.find((t) => t.rank === q.topic_rank);
+            if (topic) (topic.practice_questions ??= []).push({ session: `Set ${i + 1} · Q${q.n}`, marks: q.marks, text: q.text });
+          }
+        }
+      }
+      if (course.status === 'live' || course.status === 'archive') courses.set(course.code, course);
+    }
+  }
+  return [...courses.values()].sort((a, b) => a.code.localeCompare(b.code));
 }
 
 /** Current forecasts only (what is "ready now"). */

@@ -25,6 +25,8 @@ const { course, entry } = Astro.props;
 const code = (course ?? entry)!.code;
 const name = (course ?? entry)!.name;
 const archive = course?.status === 'archive' ? course : null;
+const practice = course?.practice_forecast;
+const practicePapers = !!(course?.first_exam || practice);
 const asOf = archive && builtBeforeExam(archive) ? 'as predicted' : 'as rebuilt without the real paper';
 const branches = (entry ?? course)!.branches;
 const branch = BRANCHES.find((b) => branches.includes(b.name))?.slug;
@@ -36,12 +38,14 @@ const jumps = [
   archive?.archive && { id: 'real-paper', label: 'Real paper' },
   !archive && { id: 'confidence', label: 'Forecast details' },
 ];
-const title = course?.first_exam
+const title = practicePapers
   ? `${code} ${name}: important topics and practice papers | KTUPredict`
   : archive
   ? `${code} ${name}: exam over, how the forecast did | KTUPredict`
   : `${code} ${name}: important topics and predicted paper | KTUPredict`;
-const description = course?.first_exam
+const description = course && practice
+  ? `${name} (${code}): ranked topics, questions by topic, and two ${course.pattern.total}-mark practice papers based on the syllabus and CET internals.`
+  : course?.first_exam
   ? `${name} (${code}): ranked topics, notes pages and ${course.backup ? 'two practice papers' : 'a practice paper'} for the first KTU exam. No past paper exists yet.`
   : archive
   ? `${name} (${code}): the forecast scored against the real ${archive.archive!.exam} paper. A past result, not a promise.`
@@ -61,6 +65,8 @@ const description = course?.first_exam
           {course.old_codes.length > 0 && <p class="sub">Earlier codes: {course.old_codes.join(', ')}</p>}
           {course.status === 'archive'
             ? <p class="badge" data-status="past">Exam over</p>
+            : practice
+            ? <p class="badge first">Syllabus-led practice forecast</p>
             : course.first_exam
             ? (
               <details class="badge-why">
@@ -86,32 +92,36 @@ const description = course?.first_exam
         </div>
         <div class="c-rail"><CourseRail c={course} archive={!!archive} asOf={asOf} /></div>
         <div class="c-rest">
-        <TopicList topics={course.topics} code={course.code} archive={!!archive} exam={archive?.archive?.exam} firstExam={!!course.first_exam} modules={course.pattern.modules} cut={archive?.archive ? { n: archive.archive.n, score: archive.archive.score, total: archive.archive.total } : course.headline ? { n: course.headline.n, score: course.headline.score, total: course.headline.total } : null} />
+        <TopicList topics={course.topics} code={course.code} archive={!!archive} exam={archive?.archive?.exam} firstExam={!!course.first_exam} practiceForecast={!!practice} modules={course.pattern.modules} cut={archive?.archive ? { n: archive.archive.n, score: archive.archive.score, total: archive.archive.total } : course.headline ? { n: course.headline.n, score: course.headline.score, total: course.headline.total } : null} />
         {archive?.archive && <SupportCard variant="result" />}
         {!archive && <SupportCard variant="end" course={course.name} />}
         {!archive && <section id="plan" aria-labelledby="plan-h">
           <h2 id="plan-h">What to do tonight</h2>
-          <p>Pick one Part B question in each module and get solid on it: that covers {course.pattern.modules * course.pattern.part_b_marks} marks. Then learn the Part A definitions and comparisons, which are short and worth {course.pattern.part_a_marks} marks each. Use the notes pages next to each question.</p>
+          {practice
+            ? <p>Practise one full Part B answer per module, then cover the short questions from all four modules. <a href={practice.guide}>Worked answers and study priorities</a></p>
+            : <p>Pick one Part B question in each module and get solid on it: that covers {course.pattern.modules * course.pattern.part_b_marks} marks. Then learn the Part A definitions and comparisons, which are short and worth {course.pattern.part_a_marks} marks each. Use the notes pages next to each question.</p>}
           {course.module_notes.length > 0 && (
             <ul class="mnotes">{course.module_notes.map((m) => <li><strong>Module {m.module}:</strong> {m.text}</li>)}</ul>
           )}
         </section>}
         {course.predicted && (
           <section id="predicted" aria-labelledby="pred-h">
-            <h2 id="pred-h">{course.first_exam ? 'Practice paper (Set 1)' : archive ? `Predicted paper (Set 1), ${asOf}` : 'Predicted paper (Set 1)'}</h2>
-            {course.first_exam
+            <h2 id="pred-h">{practicePapers ? 'Practice paper (Set 1)' : archive ? `Predicted paper (Set 1), ${asOf}` : 'Predicted paper (Set 1)'}</h2>
+            {practice
+              ? <p class="sub">{course.pattern.total} marks. Based on the syllabus, CET internals and matching older EEE questions. Answer all of Part A and one Part B option per module.</p>
+              : course.first_exam
               ? <p class="sub">Model paper questions, regrouped{course.first_exam.model_left_out > 0 ? `; ${course.first_exam.model_left_out} left out` : ''}. Not an official KTU paper.</p>
               : <p class="sub">KTUPredict practice paper, Set 1: built from the most repeated past questions. Not an official KTU paper. Laid out like the real exam: Part A is {course.pattern.part_a} questions of {course.pattern.part_a_marks} marks (answer all); Part B has two {course.pattern.part_b_marks}-mark questions per module (answer one from each module).</p>}
-            <PaperView set={course.predicted} partAMarks={course.pattern.part_a_marks} partBMarks={course.pattern.part_b_marks} archive={!!archive} firstExam={!!course.first_exam} />
+            <PaperView set={course.predicted} partAMarks={course.pattern.part_a_marks} partBMarks={course.pattern.part_b_marks} archive={!!archive} firstExam={practicePapers} />
           </section>
         )}
         {course.backup && (
           <section id="backup" aria-labelledby="back-h">
-            <h2 id="back-h">{course.first_exam ? 'Practice paper (Set 2)' : 'Backup paper (Set 2)'}</h2>
-            {course.first_exam
+            <h2 id="back-h">{practicePapers ? 'Practice paper (Set 2)' : 'Backup paper (Set 2)'}</h2>
+            {practicePapers
               ? <p class="sub">More practice questions, not past papers. Not an official KTU paper.</p>
               : <p class="sub">KTUPredict practice paper, Set 2: built from the next most repeated past questions. Not an official KTU paper. If a predicted question does not come, these are other often-asked questions.</p>}
-            <PaperView set={course.backup} partAMarks={course.pattern.part_a_marks} partBMarks={course.pattern.part_b_marks} archive={!!archive} firstExam={!!course.first_exam} />
+            <PaperView set={course.backup} partAMarks={course.pattern.part_a_marks} partBMarks={course.pattern.part_b_marks} archive={!!archive} firstExam={practicePapers} />
           </section>
         )}
         {archive?.archive && (
@@ -143,12 +153,6 @@ const description = course?.first_exam
         {branches.length > 0 && <p class="sub">{branches.join(', ')}</p>}
         <p class="lede">We're not confident enough in this one yet.</p>
         <p class="sub">Forecasts only go live when they pass our automatic quality checks. Request it and the most-requested courses get run next.</p>
-        {code === 'PCEOT503' && (
-          <div class="practice">
-            <a href="/study/PCEOT503/">Read the syllabus-led practice forecast</a>
-            <p class="sub">A study guide based on the syllabus, with no past-paper validation.</p>
-          </div>
-        )}
         <RequestButton code={code} name={name} branches={branches} />
       </header>
     )}
@@ -181,8 +185,6 @@ const description = course?.first_exam
   .rq a { color: var(--sheet-fg); }
   .top { display: grid; gap: var(--s2); justify-items: start; padding: var(--s5); background: var(--surface); border: 1px solid var(--line); border-top: 2px solid var(--cat, var(--line)); border-radius: var(--r-sheet); }
   .top.not-ready { max-width: 46rem; }
-  .practice { padding: var(--s2) 0; }
-  .practice a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
   .not-ready :global(.btn) { margin-top: var(--s3); }
   .top .crumb { color: var(--fg); }
   .top .crumb .code::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--cat, var(--muted)); margin-right: 8px; vertical-align: 1px; }

@@ -12,7 +12,9 @@ export function getStaticPaths() {
 interface Props { course: Course; set: 'set1' | 'set2' }
 const { course, set } = Astro.props;
 const paper = (set === 'set1' ? course.predicted : course.backup)!;
-const label = course.first_exam
+const label = course.practice_forecast
+  ? `KTUPredict syllabus-led practice paper, ${set === 'set1' ? 'Set 1' : 'Set 2'}. Not an official KTU paper.`
+  : course.first_exam
   ? (set === 'set1'
     ? 'KTUPredict practice paper, Set 1: official model paper questions. Not an official KTU paper.'
     : 'KTUPredict practice paper, Set 2. Not an official KTU paper.')
