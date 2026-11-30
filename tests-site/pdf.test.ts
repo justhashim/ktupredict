@@ -11,6 +11,7 @@ const live = getCourses();
 const norm = (s: string) => s.replace(/\s+/g, ' ');
 const pdfText = (file: string, extra: string[] = []) => norm(execFileSync('pdftotext', [...extra, file, '-']).toString());
 const pages = (file: string) => Number(/Pages:\s+(\d+)/.exec(execFileSync('pdfinfo', [file]).toString())![1]);
+const firstPageImage = (file: string) => execFileSync('pdftoppm', ['-f', '1', '-l', '1', '-r', '35', '-singlefile', '-png', file]);
 
 test('print routes exist for each set, with no site chrome, and are noindex', () => {
   assert.ok(pageExists('print/PCCST502/set1'));
@@ -58,13 +59,19 @@ test('every live course has its PDFs on disk, labelled, with the footer', () => 
   }
 });
 
-test('watermark and footer on every page', () => {
+test('every PDF starts with the supplied cover and keeps the watermark and footer on the paper pages', () => {
+  const cover = firstPageImage('data/pdf/KTUPredict-A4-Cover.pdf');
   for (const c of live) {
     for (const set of ['set1', 'set2'] as const) {
       const rel = c.pdf[set];
       if (!rel) continue;
       const file = path.join('public', rel);
-      for (let p = 1; p <= pages(file); p++) {
+      assert.ok(firstPageImage(file).equals(cover), `${file} first page matches the supplied cover`);
+      assert.match(pdfText(file, ['-f', '2', '-l', '2']), /PART A/);
+      const links = execFileSync('pdfinfo', ['-url', file]).toString();
+      assert.match(links, /^\s*1\s+Annotation\s+https:\/\/ktupredict\.live\/$/m, `${file} cover link`);
+      assert.ok(links.split('\n').some((line) => norm(line.trim()) === `2 Annotation ${SUPPORT.url}`), `${file} paper support link`);
+      for (let p = 2; p <= pages(file); p++) {
         const t = pdfText(file, ['-f', String(p), '-l', String(p)]);
         const raw = execFileSync('pdftotext', ['-f', String(p), '-l', String(p), '-raw', file, '-']).toString();
         assert.match(raw, /^ktupredict\.live$/m, `${file} page ${p} watermark`);

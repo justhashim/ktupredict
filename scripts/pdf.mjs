@@ -1,13 +1,17 @@
-// Prints Set 1 / Set 2 for every live course into public/pdf/ with headless Chromium.
+// Prints each practice paper and prepends the KTUPredict cover.
 // First run needs: pnpm exec playwright install chromium
 import { build, preview } from 'astro';
 import fs from 'node:fs';
 import net from 'node:net';
 import path from 'node:path';
+import { PDFDocument } from 'pdf-lib';
 import { chromium } from 'playwright';
 import { getCourses } from '../src/lib/courses.ts';
 
 const outDir = 'public/pdf';
+const coverFile = 'data/pdf/KTUPredict-A4-Cover.pdf';
+const cover = await PDFDocument.load(fs.readFileSync(coverFile), { updateMetadata: false });
+if (cover.getPageCount() !== 1) throw new Error(`${coverFile} must contain one cover page`);
 const requested = new Set(process.argv.slice(2).map((code) => code.toUpperCase()));
 const live = getCourses().filter((c) => !requested.size || requested.has(c.code));
 
@@ -40,10 +44,14 @@ try {
     const page = await browser.newPage();
     for (const [file, { code, set, practice }] of wanted) {
       await page.goto(`${base}/print/${code}/${set}/`, { waitUntil: 'load' });
-      await page.pdf({
-        path: path.join(outDir, file), format: 'A4', printBackground: true, preferCSSPageSize: true,
+      const printed = await page.pdf({
+        format: 'A4', printBackground: true, preferCSSPageSize: true,
         displayHeaderFooter: true, headerTemplate: '<span></span>', footerTemplate: footer(code, practice),
       });
+      const paper = await PDFDocument.load(printed, { updateMetadata: false });
+      const [front] = await paper.copyPages(cover, [0]);
+      paper.insertPage(0, front);
+      fs.writeFileSync(path.join(outDir, file), await paper.save({ updateFieldAppearances: false }));
       console.log(`wrote ${outDir}/${file}`);
     }
   } finally {
