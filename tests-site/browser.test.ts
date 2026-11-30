@@ -126,7 +126,7 @@ test('EL Power Systems opens ranked topics, question practice and both papers on
   assert.match(await courseResult.innerText(), /Semester 5.*EL/);
   assert.equal(await courseResult.getAttribute('href'), '/PCEOT503/');
   await page.locator('#search').press('Escape');
-  await page.getByRole('link', { name: /Electrical and Computer Engineering/ }).click();
+  await page.getByRole('link', { name: /Electrical & Computer/ }).click();
   await page.getByRole('link', { name: /Semester 5/ }).click();
   await page.getByRole('link', { name: /PCEOT503/ }).click();
   assert.match(page.url(), /\/PCEOT503\/$/);
@@ -379,5 +379,26 @@ test('header chai link fits 360px phones in one row and post-PDF chai nudge appe
   assert.equal(await railChai.isVisible(), true);
   const nudgeBox = (await railChai.locator('a').boundingBox())!;
   assert.ok(nudgeBox.height >= 44, JSON.stringify(nudgeBox));
+  await page.close();
+});
+
+test('browse by branch shows 3 equal-sized boxes per row on desktop', async () => {
+  const page = await browser.newPage({ viewport: { width: 1024, height: 900 } });
+  await page.goto(`${base}/`);
+  await page.locator('label.opt:has(#sc-2019)').click();
+  const boxes = await page.locator('.tiles-2019 .btile').evaluateAll((els) =>
+    els.map((e) => {
+      const r = e.getBoundingClientRect();
+      return { x: Math.round(r.x), y: Math.round(r.y), w: Math.round(r.width), h: Math.round(r.height) };
+    }),
+  );
+  assert.equal(boxes.length, 4);
+  const rows = new Set(boxes.map((b) => b.y));
+  assert.equal(rows.size, 2, JSON.stringify(boxes));
+  assert.equal(boxes.filter((b) => b.y === boxes[0].y).length, 3, JSON.stringify(boxes));
+  for (const b of boxes) {
+    assert.ok(Math.abs(b.w - boxes[0].w) <= 1, JSON.stringify(boxes));
+    assert.ok(Math.abs(b.h - boxes[0].h) <= 1, JSON.stringify(boxes));
+  }
   await page.close();
 });
