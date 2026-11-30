@@ -1,6 +1,7 @@
 ---
 import { builtBeforeExam, getCourses } from '../../../lib/courses.ts';
 import type { Course, PaperQuestion } from '../../../lib/courses.ts';
+import { SUPPORT } from '../../../site.config.ts';
 
 export function getStaticPaths() {
   return getCourses().flatMap((c) => [
@@ -36,9 +37,13 @@ const aTotal = course.pattern.part_a * course.pattern.part_a_marks;
     <title>{course.code} practice paper, {set === 'set1' ? 'Set 1' : 'Set 2'}</title>
   </head>
   <body>
+    <div class="watermark" aria-hidden="true">ktupredict.live</div>
     <p class="label">{label}{asPredicted}</p>
     <h1>{course.code} {course.name}</h1>
-    <p class="max">Practice paper · maximum marks {course.pattern.total}</p>
+    <p class="max">
+      <span>Practice paper · maximum marks {course.pattern.total}</span>
+      <span>Thank you for downloading! · <a href={SUPPORT.url}>Support KTUPredict</a></span>
+    </p>
     <h2>PART A <span class="rule">Answer all questions. Each carries {course.pattern.part_a_marks} marks. ({aTotal} marks)</span></h2>
     <ol class="qs">
       {paper.A.map((q) => (
@@ -68,9 +73,25 @@ const aTotal = course.pattern.part_a * course.pattern.part_a_marks;
   @page { size: A4; margin: 16mm 16mm 22mm; }
   html { color: #111; background: #fff; }
   body { font: 11pt/1.45 Georgia, "Times New Roman", serif; margin: 0; overflow-wrap: anywhere; }
+  .watermark { display: none; }
+  @media print {
+    /* A fixed print element repeats on each page without affecting pagination. */
+    .watermark {
+      display: block;
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      z-index: -1;
+      transform: translate(-50%, -50%) rotate(-32deg);
+      color: #dedede;
+      font: 700 48pt/1 system-ui, sans-serif;
+      white-space: nowrap;
+    }
+  }
   .label { font: 700 9.5pt/1.35 system-ui, sans-serif; border: 1px solid #444; padding: 6px 8px; margin: 0 0 10px; }
   h1 { font: 700 15pt system-ui, sans-serif; margin: 0 0 2px; }
-  .max { margin: 0 0 12px; font: 10pt system-ui, sans-serif; color: #333; }
+  .max { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; margin: 0 0 12px; font: 10pt system-ui, sans-serif; color: #333; }
+  .max a { color: inherit; }
   h2 { font: 700 11.5pt system-ui, sans-serif; margin: 14px 0 6px; border-bottom: 1px solid #888; padding-bottom: 3px; }
   h2 .rule { font-weight: 400; font-size: 9.5pt; margin-left: 6px; }
   h3 { font: 700 10pt system-ui, sans-serif; margin: 10px 0 4px; }
