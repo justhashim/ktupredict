@@ -52,7 +52,13 @@ const cutAt = cut && cut.n < topics.length ? cut.n : null;
 <style>
   .topics { display: grid; gap: var(--s3); align-content: start; }
   .topics .sub { margin-bottom: var(--s2); }
-  .start { padding: var(--s3) var(--s4); border-inline-start: 3px solid currentColor; border-radius: 4px; background: var(--accent-fill); color: var(--accent-fill-fg); }
+  .start {
+    padding: var(--s3) var(--s4);
+    border-inline-start: 3px solid light-dark(var(--accent-fill-fg), var(--accent-fill));
+    border-radius: 4px;
+    background: var(--accent-panel);
+    color: var(--accent-panel-fg);
+  }
   .start p { margin: 0; }
   .frequency { margin: 0; color: var(--muted); font-size: .875rem; }
 </style>
