@@ -1,10 +1,11 @@
 ---
 layout: ../../layouts/StudyGuide.astro
-title: PCEOT503 Power Systems practice forecast
-description: A 60-mark practice paper and study priorities for KTU EL S5, based on the syllabus and two CET internal tests.
+title: PCEOT503 Power Systems study guide
+description: Study priorities and answer checks for KTU EL S5, based on the syllabus and two CET internal tests.
+course: PCEOT503
 ---
 
-# PCEOT503 Power Systems — practice forecast
+# PCEOT503 Power Systems study guide
 
 **KTU 2024 scheme · Electrical and Computer Engineering (EL) · S5 · 1 December 2026**
 
@@ -21,48 +22,13 @@ description: A 60-mark practice paper and study priorities for KTU EL S5, based 
 | **3 · Faults and protection** | Per-unit base conversion, three-phase and single-line-to-ground faults; pair these with relay block diagrams. Series 2 put a fault numerical and a relay question in **both** long choices. | LL and DLG sequence connections, primary vs backup, directional/distance/differential relays, SF₆/vacuum breakers and arc extinction. |
 | **4 · Load flow and stability** | Power-angle curve, swing equation and equal-area criterion. Stability took both Series 2 long choices. Also build a Y-bus and write the Gauss–Seidel update steps. | Bus types and specified/unknown quantities, steady-state vs dynamic vs transient stability, improving stability limits. The syllabus excludes Gauss–Seidel iteration numericals; it does include the admittance matrix. |
 
-If time is short, do Questions **9, 12, 14 and 16** as full answers first. Then do the eight short questions and work through the alternate long options. Practise drawing the diagrams from memory.
+If time is short, do Questions **9, 12, 14 and 16** from [practice set 1](/PCEOT503/#predicted) as full answers first. Then do the eight short questions and work through the alternate long options. Practise drawing the diagrams from memory.
 
 **Cross-checks from EEE:** The [PCEET501 model](https://drive.google.com/file/d/14Xlxkz0l21pUx3zSjYj5PVxA8pU0Nf7J/view) supports double-circuit line parameters, insulator string voltage division and relay diagrams. The [December 2023 EET301 paper](https://drive.google.com/open?id=1BfIB6qDR4F5X8UJN5ZIhcVe-nbAVKKRe) pairs a nuclear plant diagram with load factors. The [April 2026 EET304 paper](https://drive.google.com/open?id=13Ck5UNVcTX-c0C9bVE6m0HVPgM-vfldg) asks L–G faults, Y-bus, Gauss–Seidel, the swing equation and a sudden-input equal-area problem. These are overlapping questions from other courses; study them only where they fit the EL syllabus.
 
 Across eight papers from each older course, EET301 closely matched **11 of 22** CET question units, mainly in generation, transmission and switchgear. EET304 closely matched **5 of 22**, in faults, load flow and stability. Together they gave **16 close matches and 5 partial matches**. This comparison counts question types across both CET internals, including both choices; it does not estimate marks or university exam accuracy. The one unmatched unit was renewable-energy regulations.
 
-## Predicted practice paper
-
-### Part A — answer all (8 × 3)
-
-1. Distinguish between a chronological load curve and a load-duration curve. Explain how either curve gives the energy generated over a day.
-2. Explain three regulatory or policy mechanisms used to encourage renewable generation.
-3. Draw the nominal T and nominal π circuits of a medium transmission line. Show where the total series impedance and shunt admittance are placed.
-4. Explain the Ferranti effect and define surge impedance loading (SIL).
-5. Compare distance and differential protection. State the quantities each measures and give an application of each.
-6. Compare SF₆ and vacuum circuit breakers in terms of arc extinction and typical applications.
-7. For a three-bus network with series impedances Z₁₂ = j0.20, Z₁₃ = j0.25 and Z₂₃ = j0.50 p.u., form Y-bus. Neglect shunts.
-8. Tabulate the specified and unknown variables for slack, PV and PQ buses.
-
-### Part B — answer one option per module (4 × 9)
-
-**Module 1**
-
-9. **(6)** Three consumers have connected loads of 60, 50 and 40 MW and individual peak demands of 42, 35 and 28 MW. The coincident peak is 90 MW. A 120 MW station runs 20 h/day and generates 1,800 MWh/day. Calculate demand factor, diversity factor, daily average load, load factor, plant capacity factor and plant use factor. **(3)** Sketch a nuclear power station block diagram and explain how heat reaches the turbine.
-10. **(5)** Draw a grid-connected wind power system and explain the function of its main blocks, one benefit and one limitation. **(4)** Explain a battery energy storage system with a block diagram and one grid application.
-
-**Module 2**
-
-11. **(6)** A transposed three-phase overhead line has phase spacings 3, 4 and 5 m and solid conductor diameter 1 cm. Find inductance and capacitance per phase per kilometre, neglecting earth effects. Explain why inductance uses a different effective conductor radius. **(3)** Define string efficiency and explain how grading improves it.
-12. **(6)** Derive the nominal π ABCD constants. For a balanced line with Z = 15 + j30 Ω and total Y = j0.0004 S per phase, calculate the sending-end line voltage when it delivers 20 MVA at 110 kV and 0.8 lagging power factor. **(3)** Explain why the receiving-end voltage can exceed the sending-end voltage under light load, using a phasor diagram.
-
-**Module 3**
-
-13. **(5)** A 40 MVA, 13.8 kV generator has X₁ = 0.18 p.u. on its own base. Convert it to an 80 MVA, 13.8 kV base and calculate the RMS current for a bolted three-phase terminal fault at 1.0 p.u. prefault voltage. Neglect resistance. **(4)** Draw and explain an induction-disc overcurrent relay.
-14. **(5)** A 50 MVA, 11 kV generator has X₁ = 0.20, X₂ = 0.15 and X₀ = 0.05 p.u. on its own base. For a bolted single-line-to-ground terminal fault, convert to a 100 MVA, 11 kV base and calculate the fault current. Assume a solidly grounded neutral, 1.0 p.u. prefault voltage and negligible resistance. **(4)** Draw the block diagram and flowchart of a microprocessor-based overcurrent relay. Compare its operating principle with that of a static relay.
-
-**Module 4**
-
-15. **(5)** Derive the swing equation in per unit from the accelerating power of a synchronous generator. Label the accelerating and decelerating areas on a power-angle plot and state the equal-area criterion. **(4)** For E = 1.1 p.u., V = 1.0 p.u., and lossless transfer reactance X = 0.5 p.u., find the maximum transferable power, the operating angle at P = 1.1 p.u. on the stable branch, and the power margin to the steady-state limit.
-16. **(5)** A generator connected to an infinite bus has Pₑ = 500 sin δ MW and initially operates at δ = 8°. A sudden permanent increase in mechanical input leaves the power-angle curve unchanged. Use the equal-area criterion to set up the equation for the limiting mechanical input and estimate the maximum allowable increase. **(4)** Outline the Gauss–Seidel load-flow procedure, including the PQ-bus voltage update and what changes at a PV bus. No numerical iteration is required.
-
-## Checks for the numericals
+## Set 1 numerical checks
 
 - **7 · Y-bus:** take reciprocals of branch impedances first. The diagonal is the sum of incident admittances; off-diagonals are their negatives. Diagonal: −j9, −j7, −j6. Off-diagonals: Y₁₂ = j5, Y₁₃ = j4, Y₂₃ = j2, and their symmetric counterparts.
 - **9 · Load factors:** total connected load = 150 MW. Demand factor = 90/150 = **0.60**; diversity = 105/90 = **1.167**; daily average = 1,800/24 = **75 MW**; load factor = 75/90 = **0.833**; capacity factor = 1,800/(120 × 24) = **0.625**; use factor = 1,800/(120 × 20) = **0.75**.

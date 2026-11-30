@@ -24,12 +24,11 @@ test('archive page leads with the score in the big headline', () => {
 
 test('cut line on an archive page speaks of the real paper, not past papers', () => {
   assert.ok(text.includes(`Your ${a.n} topics end here: ${a.score}/60 of the real Nov 2026 paper`), text.slice(0, 200));
-  assert.ok(!/end here: [^]*?on past papers/.test(textOf(html.slice(html.indexOf('id="topics"'), html.indexOf('id="predicted"')))));
+  assert.ok(!/end here: [^]*?on past papers/.test(textOf(html.slice(html.indexOf('id="topics"'), html.indexOf('id="real-paper"')))));
 });
 
 test('archive that would fail the live rules says so, and shows no tier pills', () => {
   assert.ok(text.includes('This run would not have passed our live quality check (30% of questions flagged as garbled (max 20%); its practice paper could not be filled with clean question wordings). It is shown as a record, not as a forecast to study from.'), text.slice(0, 900));
-  assert.ok(!/Must do|Quick revise/.test(textOf(html.slice(html.indexOf('id="topics"'), html.indexOf('id="predicted"')))));
   assert.ok(!/class="tier /.test(html));
   const live = readPage('PCCST502');
   assert.ok(/class="tier must"/.test(live));
@@ -63,7 +62,7 @@ test('topic rows say came with marks, or did not come; came gets the highlighter
 });
 
 test('no studied ticks, no request button, no filter bar', () => {
-  const topics = textOf(html.slice(html.indexOf('id="topics"'), html.indexOf('id="predicted"')));
+  const topics = textOf(html.slice(html.indexOf('id="topics"'), html.indexOf('id="real-paper"')));
   assert.ok(!/studied|Tick a topic|done/.test(topics), topics.slice(0, 300));
   assert.ok(!/done-box/.test(html));
   assert.ok(!html.includes('docs.google.com/forms'));
@@ -71,17 +70,11 @@ test('no studied ticks, no request button, no filter bar', () => {
   assert.ok(!/Tick a topic/.test(text));
 });
 
-test('every predicted-paper question shows whether its topic came', () => {
-  const sec = html.slice(html.indexOf('id="predicted"'), html.indexOf('id="backup"'));
-  const qs = sec.match(/<li class="q"[\s\S]*?<\/li>/g) ?? [];
-  assert.ok(qs.length > 0);
-  for (const q of qs) assert.match(textOf(q), /topic came|topic did not come/);
-  assert.ok(/topic came/.test(sec) && /topic did not come/.test(sec));
-});
-
-test('PDF links are labelled as predicted', () => {
-  assert.ok(text.includes('Open Set 1 (PDF), as predicted'));
-  assert.ok(text.includes('Open Set 2 (PDF), as predicted'));
+test('archive PDFs keep the original set links and explain when they were built', () => {
+  assert.match(html, /<a id="predicted"[^>]*href="\/pdf\/ARC502-set1\.pdf"/);
+  assert.match(html, /<a id="backup"[^>]*href="\/pdf\/ARC502-set2\.pdf"/);
+  assert.match(text, /Forecast papers, as predicted\./);
+  assert.doesNotMatch(html, /data-part=|data-module-group=/);
 });
 
 test('the real paper is listed with the forecast topic and its rank', () => {

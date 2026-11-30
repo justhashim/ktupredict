@@ -14,7 +14,7 @@ const unescape = (s: string) => s.replace(/&amp;/g, '&').replace(/&#39;/g, "'").
 test('not-ready page', () => {
   const entry = catalogue.find((e: any) => e.code === 'PCCST501');
   const html = readPage('PCCST501');
-  assert.ok(textOf(main(html)).includes("We're not confident enough in this one yet"));
+  assert.ok(textOf(main(html)).includes('Forecast not available yet'));
   const href = [...html.matchAll(/<a [^>]*href="([^"]+)"/g)].map((m) => unescape(m[1])).find((h) => h.startsWith('https://docs.google.com/forms'));
   assert.equal(href, requestUrl(entry));
   assert.match(html, /<meta name="robots" content="noindex"/);

@@ -1,16 +1,20 @@
 ---
+import '@fontsource-variable/archivo/wght.css';
 import Base from './Base.astro';
+import '../styles/course.css';
 
 const { frontmatter } = Astro.props;
 ---
 <Base title={`${frontmatter.title} | KTUPredict`} description={frontmatter.description} noindex>
-  <article class="wrap study-guide">
+  <article class="wrap course-page study-guide">
+    {frontmatter.course && <a class="back" href={`/${frontmatter.course}/#plan`}>← Back to course</a>}
     <slot />
   </article>
 </Base>
 <style>
   .study-guide { max-width: 56rem; min-width: 0; gap: var(--s4); overflow-wrap: anywhere; }
-  .study-guide :global(h1) { font-size: var(--fs-xl); }
+  .back { display: inline-flex; min-height: 44px; align-items: center; justify-self: start; font-weight: 650; }
+  .study-guide :global(h1) { font: 760 var(--fs-3xl)/1.05 var(--display); }
   .study-guide :global(h2) { font-size: var(--fs-l); padding-top: var(--s4); border-top: 1px solid var(--line); }
   .study-guide :global(p) { margin: 0; }
   .study-guide :global(ul), .study-guide :global(ol) { margin: 0; padding-inline-start: var(--s5); }

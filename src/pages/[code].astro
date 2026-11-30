@@ -1,14 +1,16 @@
 ---
+import '@fontsource-variable/archivo/wght.css';
 import Base from '../layouts/Base.astro';
 import Headline from '../components/Headline.astro';
 import ArchiveScore from '../components/ArchiveScore.astro';
-import PaperView from '../components/PaperView.astro';
 import TopicList from '../components/TopicList.astro';
 import Confidence from '../components/Confidence.astro';
 import CourseRail from '../components/CourseRail.astro';
 import RequestButton from '../components/RequestButton.astro';
 import SupportCard from '../components/SupportCard.astro';
+import { FORM } from '../site.config.ts';
 import { BRANCHES } from '../lib/branches.ts';
+import '../styles/course.css';
 import { builtBeforeExam, getCatalogue, getCourses, pctOf } from '../lib/courses.ts';
 import type { Course, CatalogueEntry } from '../lib/courses.ts';
 
@@ -28,13 +30,17 @@ const archive = course?.status === 'archive' ? course : null;
 const practice = course?.practice_forecast;
 const practicePapers = !!(course?.first_exam || practice);
 const asOf = archive && builtBeforeExam(archive) ? 'as predicted' : 'as rebuilt without the real paper';
+const hasPapers = !!(course?.pdf.set1 || course?.pdf.set2);
 const branches = (entry ?? course)!.branches;
 const branch = BRANCHES.find((b) => branches.includes(b.name))?.slug;
+const shareName = `${name} exam forecast`.replace(/[<>]/g, '');
+const pageUrl = new URL(`/${code}/`, Astro.site).href;
+const waHref = `https://wa.me/?text=${encodeURIComponent(`${shareName}: ${pageUrl}`)}`;
 const jumps = [
-  { id: 'topics', label: 'Topics' },
+  archive?.archive && { id: 'how-we-did', label: 'Exam results' },
+  { id: 'topics', label: 'Ranked topics' },
   !archive && { id: 'plan', label: 'Study plan' },
-  course?.predicted && { id: 'predicted', label: 'Set 1' },
-  course?.backup && { id: 'backup', label: 'Set 2' },
+  hasPapers && { id: 'papers', label: 'Practice papers' },
   archive?.archive && { id: 'real-paper', label: 'Real paper' },
   !archive && { id: 'confidence', label: 'Forecast details' },
 ];
@@ -54,11 +60,17 @@ const description = course && practice
   : `${name} (${code}): not ready yet. Request it and the most-requested KTU courses get forecast next.`;
 ---
 <Base title={title} description={description} noindex={!course}>
-  <div class:list={['wrap', { course: !!course }]}>
+  <div class:list={['wrap', 'course-page', { course: !!course }]}>
+    <a class="courses-back" href="/#search">
+      <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M13 8H3m4-4L3 8l4 4"/></svg>
+      All courses
+    </a>
     {course ? (
       <>
         <div class="c-top">
         <header class="top" data-b={branch}>
+          <div class="cover-art" aria-hidden="true"></div>
+          <div class="cover-copy">
           <p class="crumb"><span class="code">{course.code}</span>{course.semester && <span class="sem">Semester {course.semester.replace('S', '')}</span>}</p>
           <h1>{course.name}</h1>
           {branches.length > 0 && <p class="sub">{branches.join(', ')}</p>}
@@ -83,47 +95,27 @@ const description = course && practice
             : course.status === 'live'
             ? <p class="badge">Passed quality check</p>
             : <p class="preview">PREVIEW: failed gate because {(course.preview_reasons ?? []).join('; ')}</p>}
+          </div>
         </header>
         <nav class="jump" aria-label="Jump to section">
           {jumps.map((jump) => jump && <a href={`#${jump.id}`}>{jump.label}</a>)}
         </nav>
+        </div>
+        {hasPapers && <div class="c-rail"><CourseRail c={course} archive={!!archive} asOf={asOf} /></div>}
+        <div class="c-rest">
         {archive?.archive && <ArchiveScore a={archive.archive} generated={archive.generated} />}
         {!archive && course.headline && <Headline h={course.headline} bar={course.released_under_bar} />}
-        </div>
-        <div class="c-rail"><CourseRail c={course} archive={!!archive} asOf={asOf} /></div>
-        <div class="c-rest">
         <TopicList topics={course.topics} code={course.code} archive={!!archive} exam={archive?.archive?.exam} firstExam={!!course.first_exam} practiceForecast={!!practice} modules={course.pattern.modules} cut={archive?.archive ? { n: archive.archive.n, score: archive.archive.score, total: archive.archive.total } : course.headline ? { n: course.headline.n, score: course.headline.score, total: course.headline.total } : null} />
-        {archive?.archive && <SupportCard variant="result" />}
-        {!archive && <SupportCard variant="end" course={course.name} />}
-        {!archive && <section id="plan" aria-labelledby="plan-h">
-          <h2 id="plan-h">What to do tonight</h2>
+        {!archive && <section id="plan" class="study-plan" aria-labelledby="plan-h">
+          <h2 id="plan-h">Study plan</h2>
           {practice
-            ? <p>Practise one full Part B answer per module, then cover the short questions from all four modules. <a href={practice.guide}>Worked answers and study priorities</a></p>
+            ? <p>Practise one full Part B answer per module, then cover the short questions from all four modules.</p>
             : <p>Pick one Part B question in each module and get solid on it: that covers {course.pattern.modules * course.pattern.part_b_marks} marks. Then learn the Part A definitions and comparisons, which are short and worth {course.pattern.part_a_marks} marks each. Use the notes pages next to each question.</p>}
+          {practice && <a class="guide-link" href={practice.guide}>Worked answers and study priorities <span aria-hidden="true">→</span></a>}
           {course.module_notes.length > 0 && (
             <ul class="mnotes">{course.module_notes.map((m) => <li><strong>Module {m.module}:</strong> {m.text}</li>)}</ul>
           )}
         </section>}
-        {course.predicted && (
-          <section id="predicted" aria-labelledby="pred-h">
-            <h2 id="pred-h">{practicePapers ? 'Practice paper (Set 1)' : archive ? `Predicted paper (Set 1), ${asOf}` : 'Predicted paper (Set 1)'}</h2>
-            {practice
-              ? <p class="sub">{course.pattern.total} marks. Based on the syllabus, CET internals and matching older EEE questions. Answer all of Part A and one Part B option per module.</p>
-              : course.first_exam
-              ? <p class="sub">Model paper questions, regrouped{course.first_exam.model_left_out > 0 ? `; ${course.first_exam.model_left_out} left out` : ''}. Not an official KTU paper.</p>
-              : <p class="sub">KTUPredict practice paper, Set 1: built from the most repeated past questions. Not an official KTU paper. Laid out like the real exam: Part A is {course.pattern.part_a} questions of {course.pattern.part_a_marks} marks (answer all); Part B has two {course.pattern.part_b_marks}-mark questions per module (answer one from each module).</p>}
-            <PaperView set={course.predicted} partAMarks={course.pattern.part_a_marks} partBMarks={course.pattern.part_b_marks} archive={!!archive} firstExam={practicePapers} />
-          </section>
-        )}
-        {course.backup && (
-          <section id="backup" aria-labelledby="back-h">
-            <h2 id="back-h">{practicePapers ? 'Practice paper (Set 2)' : 'Backup paper (Set 2)'}</h2>
-            {practicePapers
-              ? <p class="sub">More practice questions, not past papers. Not an official KTU paper.</p>
-              : <p class="sub">KTUPredict practice paper, Set 2: built from the next most repeated past questions. Not an official KTU paper. If a predicted question does not come, these are other often-asked questions.</p>}
-            <PaperView set={course.backup} partAMarks={course.pattern.part_a_marks} partBMarks={course.pattern.part_b_marks} archive={!!archive} firstExam={practicePapers} />
-          </section>
-        )}
         {archive?.archive && (
           <section id="real-paper" aria-labelledby="real-h">
             <h2 id="real-h">The real paper ({archive.archive.exam})</h2>
@@ -144,6 +136,12 @@ const description = course && practice
           </section>
         )}
         {!archive && <Confidence c={course} />}
+        <nav class="course-links" aria-label="Course actions">
+          <a class="share" href={waHref} rel="noopener noreferrer" target="_blank" data-share data-share-title={shareName} data-share-url={pageUrl}>Share with your class<span class="sr-only"> (opens in a new tab)</span></a>
+          {!archive && <a href={FORM.url} rel="noopener noreferrer" target="_blank">Request another course<span class="sr-only"> (opens in a new tab)</span></a>}
+        </nav>
+        {archive?.archive && <SupportCard variant="result" />}
+        {!archive && <SupportCard variant="end" course={course.name} />}
         </div>
       </>
     ) : (
@@ -151,26 +149,38 @@ const description = course && practice
         <p class="crumb"><span class="code">{code}</span>{entry && <span class="sem">Semester {entry.semester.replace('S', '')}</span>}</p>
         <h1>{name}</h1>
         {branches.length > 0 && <p class="sub">{branches.join(', ')}</p>}
-        <p class="lede">We're not confident enough in this one yet.</p>
-        <p class="sub">Forecasts only go live when they pass our automatic quality checks. Request it and the most-requested courses get run next.</p>
+        <p class="lede">Forecast not available yet</p>
+        <p class="sub">Request this course to help us decide what to publish next.</p>
         <RequestButton code={code} name={name} branches={branches} />
       </header>
     )}
   </div>
 </Base>
+<script>
+  import '../scripts/share.ts';
+
+  const details = document.querySelector<HTMLDetailsElement>('#confidence');
+  if (details) {
+    const reveal = () => {
+      if (location.hash === '#confidence') details.open = true;
+    };
+    document.querySelector('.jump [href="#confidence"]')?.addEventListener('click', () => { details.open = true; });
+    window.addEventListener('hashchange', reveal);
+    reveal();
+  }
+</script>
 <style>
-  .course { gap: var(--s5); padding-top: var(--s5); }
-  .c-top, .c-rest { display: grid; gap: var(--s5); align-content: start; min-width: 0; }
+  .course-page { gap: var(--s5); padding-top: var(--s3); }
+  .courses-back { grid-column: 1 / -1; justify-self: start; display: inline-flex; gap: var(--s2); align-items: center; min-height: 44px; margin-bottom: calc(-1 * var(--s2)); font-weight: 650; font-size: .875rem; color: var(--muted); text-decoration: none; }
+  .courses-back:hover { text-decoration: underline; color: var(--accent); }
+  .c-top, .c-rest { display: grid; align-content: start; min-width: 0; }
   .c-rest { gap: var(--s7); }
-  .c-top { gap: var(--s4); }
-  .c-rail { min-width: 0; display: contents; }
-  .c-top { order: 0; }
-  .c-rest { order: 2; }
+  .c-top { gap: var(--s3); grid-column: 1 / -1; }
+  .c-rail { min-width: 0; }
   @media (min-width: 1024px) {
-    .course { grid-template-columns: minmax(0, 1fr) 320px; column-gap: var(--s7); row-gap: var(--s7); align-items: start; padding-top: var(--s7); }
-    .c-top { grid-column: 1; grid-row: 1; }
-    .c-rest { grid-column: 1; grid-row: 2; }
-    .c-rail { display: block; grid-column: 2; grid-row: 1 / span 2; height: 0; min-height: 100%; align-self: stretch; }
+    .course { grid-template-columns: minmax(0, 1fr) minmax(17rem, 19.5rem); column-gap: var(--s7); align-items: start; }
+    .c-rest { grid-column: 1; grid-row: 3; }
+    .c-rail { grid-column: 2; grid-row: 3; align-self: stretch; }
   }
   @media (min-width: 1024px) and (min-height: 740px) {
     .c-rail :global(aside.rail) { position: sticky; top: 24px; }
@@ -183,17 +193,46 @@ const description = course && practice
   .rq .qm { margin: var(--s1) 0 0; font-size: var(--fs-xs); color: var(--sheet-muted); display: flex; flex-wrap: wrap; gap: 0 12px; max-width: none; }
   .rq .mk { font-weight: 700; color: var(--sheet-fg); }
   .rq a { color: var(--sheet-fg); }
-  .top { display: grid; gap: var(--s2); justify-items: start; padding: var(--s5); background: var(--surface); border: 1px solid var(--line); border-top: 2px solid var(--cat, var(--line)); border-radius: var(--r-sheet); }
+  .top { position: relative; isolation: isolate; display: grid; gap: var(--s2); justify-items: start; padding: clamp(1.25rem, 3.75vw, 3rem) clamp(1.25rem, 4.5vw, 3.75rem); background: var(--accent-soft); border: 1px solid var(--cover-line); border-radius: 1rem; }
+  .cover-copy { display: grid; gap: var(--s2); justify-items: start; min-width: 0; width: 100%; }
+  .cover-art { position: absolute; z-index: -1; inset: 0 0 0 auto; width: 40%; border-radius: inherit; overflow: hidden; color: var(--accent); pointer-events: none; display: none; }
+  .cover-art::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle, currentColor 1px, transparent 1.4px) 0 0 / 18px 18px; opacity: .22; mask-image: linear-gradient(to right, transparent, black 40%); }
+  .cover-art::after {
+    content: "";
+    position: absolute;
+    width: 76%;
+    aspect-ratio: 1;
+    top: 50%;
+    left: 55%;
+    transform: translate(-50%, -50%);
+    background:
+      linear-gradient(currentColor, currentColor) center / 1px 90% no-repeat,
+      linear-gradient(currentColor, currentColor) center / 90% 1px no-repeat,
+      repeating-radial-gradient(circle, transparent 0 10%, currentColor 10.3% 10.6%, transparent 11% 14%);
+    mask-image: radial-gradient(circle, black 61%, transparent 70%);
+    opacity: .35;
+  }
+  @media (min-width: 768px) {
+    .cover-art { display: block; }
+    .cover-copy { width: 65%; }
+  }
   .top.not-ready { max-width: 46rem; }
   .not-ready :global(.btn) { margin-top: var(--s3); }
   .top .crumb { color: var(--fg); }
-  .top .crumb .code::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--cat, var(--muted)); margin-right: 8px; vertical-align: 1px; }
-  .crumb { margin: 0; display: flex; gap: var(--s3); align-items: center; font: 600 var(--fs-base)/1.2 var(--display); color: var(--accent); }
-  .crumb .sem { font: 500 var(--fs-xs) var(--body); color: var(--muted); background: var(--surface-2); padding: 3px 10px; border-radius: var(--r-pill); }
-  .top h1 { max-width: 26ch; letter-spacing: -0.035em; font-size: var(--fs-3xl); line-height: 1.1; }
-  .jump { display: flex; flex-wrap: wrap; gap: var(--s2); }
-  .jump a { display: inline-flex; align-items: center; min-height: 44px; padding: var(--s1) var(--s3); border-radius: var(--r-ctl); border: 1px solid var(--line); background: var(--surface); text-decoration: none; color: var(--fg); font: 600 var(--fs-xs) var(--body); transition: background-color var(--t-mid), border-color var(--t-mid); }
-  .jump a:hover { background: var(--surface-2); border-color: var(--muted); }
+  .crumb { margin: 0; display: flex; flex-wrap: wrap; gap: var(--s2) var(--s3); align-items: center; font: 700 .875rem/1.4 var(--body); }
+  .crumb .code { color: var(--accent); letter-spacing: .05em; }
+  .crumb .sem { font-weight: 550; color: var(--muted); border-inline-start: 1px solid var(--cover-line); padding-inline-start: var(--s3); }
+  .top h1 { margin-block: var(--s2) var(--s1); font-family: var(--display); font-weight: 760; letter-spacing: -.047em; font-size: clamp(2.3rem, 5vw, 4.25rem); line-height: 1.02; text-wrap: pretty; }
+  .top .sub { font-size: clamp(.9375rem, 1.5vw, 1.0625rem); }
+  .jump { display: flex; flex-wrap: wrap; gap: 0 var(--s2); padding: var(--s1) 0; border-bottom: 1px solid var(--line); }
+  .jump a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--s3); border-radius: var(--r-ctl); text-decoration: none; color: var(--muted); font: 650 .875rem var(--body); }
+  .jump a:first-child { color: var(--accent); background: var(--accent-soft); }
+  .jump a:hover { background: var(--accent-soft); color: var(--accent); text-decoration: underline; }
+  @media (max-width: 599px) {
+    .course-page { gap: var(--s4); }
+    .jump { gap: 0; }
+    .jump a { padding-inline: 9px; }
+  }
   .badge { margin: var(--s2) 0 0; font-weight: 600; padding: 3px 10px; background: var(--surface); border: 1px solid var(--line); color: var(--fg); border-radius: var(--r-pill); font-size: var(--fs-xs); display: inline-flex; align-items: center; gap: 6px; }
   .badge::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--success); }
   .badge[data-status="past"]::before { background: var(--past); }
@@ -209,5 +248,10 @@ const description = course && practice
   .badge.early { background: var(--warn-bg); color: var(--warn-text); border: 1px solid var(--warn-line); }
   .preview { margin: var(--s2) 0 0; padding: var(--s4) var(--s5); border: 1px solid var(--warn-line); background: var(--warn-bg); font-weight: 600; border-radius: var(--r-sheet); }
   section { display: grid; gap: var(--s3); align-content: start; }
+  .study-plan { padding: var(--s5); border: 1px solid var(--cover-line); border-radius: var(--r-sheet); background: var(--accent-soft); }
+  .study-plan p { margin: 0; }
+  .guide-link { justify-self: start; display: inline-flex; gap: var(--s2); align-items: center; min-height: 44px; font-weight: 650; }
+  .course-links { display: flex; flex-wrap: wrap; column-gap: var(--s5); border-top: 1px solid var(--line); padding-top: var(--s2); }
+  .course-links a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
   .mnotes { margin: 0; padding-left: 1.2rem; max-width: 66ch; }
 </style>
