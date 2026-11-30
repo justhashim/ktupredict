@@ -62,17 +62,34 @@ const analyticsToken = import.meta.env.PUBLIC_CLOUDFLARE_ANALYTICS_TOKEN;
         try { apply(localStorage.getItem(key)); } catch {}
 
         document.addEventListener('DOMContentLoaded', () => {
-          const picker = document.querySelector('#theme-picker');
-          if (!picker) return;
-          picker.value = document.documentElement.dataset.theme ?? 'system';
-          picker.addEventListener('change', () => {
-            apply(picker.value);
-            try {
-              if (picker.value === 'system') localStorage.removeItem(key);
-              else localStorage.setItem(key, picker.value);
-            } catch {}
+          const trigger = document.getElementById('theme-trigger');
+          const picker = document.getElementById('theme-picker');
+          if (!trigger || !picker?.hidePopover) return;
+          const options = picker.querySelectorAll('button');
+          const markSelected = () => {
+            const active = document.documentElement.dataset.theme ?? 'system';
+            for (const option of options) option.setAttribute('aria-pressed', String(option.value === active));
+          };
+          markSelected();
+          picker.addEventListener('beforetoggle', (event) => {
+            if (event.newState !== 'open') return;
+            const bottom = trigger.getBoundingClientRect().bottom + window.scrollY;
+            picker.style.setProperty('--theme-trigger-bottom', `${bottom}px`);
           });
-          picker.closest('label').hidden = false;
+          for (const option of options) {
+            option.addEventListener('click', () => {
+              apply(option.value);
+              markSelected();
+              try {
+                if (option.value === 'system') localStorage.removeItem(key);
+                else localStorage.setItem(key, option.value);
+              } catch {}
+              picker.hidePopover();
+              trigger.focus();
+            });
+          }
+          picker.hidden = false;
+          trigger.hidden = false;
         });
       })();
     </script>
