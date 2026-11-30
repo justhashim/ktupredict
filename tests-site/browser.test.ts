@@ -134,7 +134,7 @@ test('EL Power Systems opens ranked topics, question practice and both papers on
   assert.equal(await page.locator('#topics details.past').count(), 16);
   await page.locator('#t1 details.past summary').click();
   assert.ok(await page.locator('#t1 details.past[open]').getByText(/Distinguish between a chronological load curve/).isVisible());
-  assert.match((await page.locator('#t1').getByRole('link', { name: /SFI CET/ }).first().getAttribute('href'))!, /drive\.google\.com/);
+  assert.match((await page.locator('#t1').getByRole('link', { name: /^M1 p\. 4–20/ }).getAttribute('href'))!, /drive\.google\.com/);
   const jump = page.getByRole('navigation', { name: 'Jump to section' });
   assert.equal(await jump.getByRole('link', { name: 'Practice papers' }).count(), 0);
   assert.equal(await page.locator('[data-part], [data-module-group]').count(), 0);
