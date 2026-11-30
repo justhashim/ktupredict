@@ -108,6 +108,24 @@
   "scheme": "2024"
  },
  {
+  "code": "PCEOT501",
+  "name": "Microcontrollers and Embedded Systems",
+  "branches": [
+   "Electrical and Computer Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2024"
+ },
+ {
+  "code": "PCEOT503",
+  "name": "Power Systems",
+  "branches": [
+   "Electrical and Computer Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2024"
+ },
+ {
   "code": "ITT201",
   "name": "Non core branch course",
   "branches": [

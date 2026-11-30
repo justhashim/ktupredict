@@ -1,0 +1,22 @@
+---
+import Base from './Base.astro';
+
+const { frontmatter } = Astro.props;
+---
+<Base title={`${frontmatter.title} | KTUPredict`} description={frontmatter.description} noindex>
+  <article class="wrap study-guide">
+    <slot />
+  </article>
+</Base>
+<style>
+  .study-guide { max-width: 56rem; min-width: 0; gap: var(--s4); overflow-wrap: anywhere; }
+  .study-guide :global(h1) { font-size: var(--fs-xl); }
+  .study-guide :global(h2) { font-size: var(--fs-l); padding-top: var(--s4); border-top: 1px solid var(--line); }
+  .study-guide :global(p) { margin: 0; }
+  .study-guide :global(ul), .study-guide :global(ol) { margin: 0; padding-inline-start: var(--s5); }
+  .study-guide :global(li + li) { margin-top: var(--s2); }
+  .study-guide :global(blockquote) { margin: 0; padding: var(--s3) var(--s4); border-left: 3px solid var(--c-rose); background: var(--surface); }
+  .study-guide :global(table) { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; }
+  .study-guide :global(th), .study-guide :global(td) { padding: var(--s2) var(--s3); border: 1px solid var(--line); vertical-align: top; }
+  .study-guide :global(th) { background: var(--surface-2); }
+</style>

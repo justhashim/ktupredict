@@ -1,4 +1,4 @@
-"""Snapshot of the ktunotes course list for the core branches (the only part that touches the network)."""
+"""Snapshot course listings from ktunotes and the KTU EL curriculum."""
 from __future__ import annotations
 
 import json
@@ -6,17 +6,20 @@ import re
 import sys
 from pathlib import Path
 
+EL = "Electrical and Computer Engineering"
 CORE_BRANCHES = (
     "Computer Science and Engineering",
     "Electronics and Communication Engineering",
     "Electrical and Electronics Engineering",
     "Mechanical Engineering",
     "Civil Engineering",
+    EL,
 )
 _SHORT = {"CSE": CORE_BRANCHES[0], "ECE": CORE_BRANCHES[1], "EEE": CORE_BRANCHES[2],
-          "MECH": CORE_BRANCHES[3], "CIVIL": CORE_BRANCHES[4]}
+          "MECH": CORE_BRANCHES[3], "CIVIL": CORE_BRANCHES[4], "EL": EL, "EO": EL}
 _BY_NAME = {b.lower(): b for b in CORE_BRANCHES}
 _2024 = re.compile(r"^[A-Z]{4,6}\d{3}$")
+_EL_2024 = Path(__file__).with_name("data") / "el_2024.json"
 
 
 def normalise_branch(raw: str) -> str | None:
@@ -55,10 +58,15 @@ def run_catalogue(skill: Path, out: Path) -> int:
         raw = fetch.viewer()["catalog"]
     finally:
         sys.path.remove(scripts)
-    entries = filter_catalogue(raw)
-    if not entries:
+    if not any(normalise_branch(e.get("branch", "")) for e in raw):
         print("catalogue came back empty; not writing", file=sys.stderr)
         return 1
+    # ktunotes doesn't list EL yet. KTU's curriculum takes precedence for
+    # verified metadata, and shared courses keep their viewer branch memberships.
+    curriculum = json.loads(_EL_2024.read_text(encoding="utf-8"))
+    el = [{"code": code, "name": name, "sem": sem, "branch": EL}
+          for sem, courses in curriculum.items() for code, name in courses.items()]
+    entries = filter_catalogue(el + raw)
     out = Path(out)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(entries, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")

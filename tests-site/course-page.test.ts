@@ -224,9 +224,11 @@ test('confidence section on an overridden course says it missed the bar', () => 
   assert.ok(!conf('PCCST502').includes(line));
 });
 
-test('a course with no core branch gets no data-b (neutral), one with a core branch gets its own', () => {
+test('course header uses the catalogue branch even for an older export', () => {
   const header = (route: string) => readPage(route).match(/<header class="top"[^>]*>/)![0];
-  assert.doesNotMatch(header('PCEOT501'), /data-b=/);
+  assert.doesNotMatch(header('BTK101'), /data-b=/);
+  assert.match(header('PCEOT501'), /data-b="el"/);
+  assert.match(textOf(main(readPage('PCEOT501'))), /Electrical and Computer Engineering/);
   assert.match(header('PCCST502'), /data-b="cse"/);
 });
 

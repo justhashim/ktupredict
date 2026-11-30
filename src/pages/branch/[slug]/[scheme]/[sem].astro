@@ -30,7 +30,7 @@ const statusOf = (code: string) => {
     <header class="shead">
       <Crumbs items={[{ href: '/', label: 'Home' }, { href: `/branch/${b.slug}/`, label: b.short }, { href: `/branch/${b.slug}/${sc.id}/`, label: sc.label }, { label: `Semester ${n}` }]} />
       <div class="title">
-        <span class="icon"><BranchIcon icon={b.icon} size={36} /></span>
+        <span class="icon"><BranchIcon icon={b.slug} size={36} /></span>
         <h1>{b.short}, semester {n}</h1>
       </div>
       <p class="sub">{sc.label}, {entries.length} courses. Courses with a forecast are listed first; the rest can be requested from their page.</p>

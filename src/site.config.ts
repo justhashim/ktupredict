@@ -5,15 +5,14 @@ export const FORM = {
   branch: 'entry.1317500550',
   code: 'entry.1849867850',
   name: 'entry.231251397',
+  branchOptions: [
+    'Computer Science and Engineering',
+    'Electronics and Communication Engineering',
+    'Electrical and Electronics Engineering',
+    'Mechanical Engineering',
+    'Civil Engineering',
+  ],
 } as const;
-
-export const CORE_BRANCHES: readonly string[] = [
-  'Computer Science and Engineering',
-  'Electronics and Communication Engineering',
-  'Electrical and Electronics Engineering',
-  'Mechanical Engineering',
-  'Civil Engineering',
-];
 
 export const NOT_AFFILIATED = 'Not affiliated with APJ Abdul Kalam Technological University';
 

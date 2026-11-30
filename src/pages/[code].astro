@@ -26,7 +26,8 @@ const code = (course ?? entry)!.code;
 const name = (course ?? entry)!.name;
 const archive = course?.status === 'archive' ? course : null;
 const asOf = archive && builtBeforeExam(archive) ? 'as predicted' : 'as rebuilt without the real paper';
-const branch = BRANCHES.find((b) => (course ?? entry)!.branches.includes(b.name))?.slug;
+const branches = (entry ?? course)!.branches;
+const branch = BRANCHES.find((b) => branches.includes(b.name))?.slug;
 const jumps = [
   { id: 'topics', label: 'Topics' },
   !archive && { id: 'plan', label: 'Study plan' },
@@ -56,7 +57,7 @@ const description = course?.first_exam
         <header class="top" data-b={branch}>
           <p class="crumb"><span class="code">{course.code}</span>{course.semester && <span class="sem">Semester {course.semester.replace('S', '')}</span>}</p>
           <h1>{course.name}</h1>
-          {course.branches.length > 0 && <p class="sub">{course.branches.join(', ')}</p>}
+          {branches.length > 0 && <p class="sub">{branches.join(', ')}</p>}
           {course.old_codes.length > 0 && <p class="sub">Earlier codes: {course.old_codes.join(', ')}</p>}
           {course.status === 'archive'
             ? <p class="badge" data-status="past">Exam over</p>
@@ -139,10 +140,16 @@ const description = course?.first_exam
       <header class="top not-ready" data-b={branch}>
         <p class="crumb"><span class="code">{code}</span>{entry && <span class="sem">Semester {entry.semester.replace('S', '')}</span>}</p>
         <h1>{name}</h1>
-        {entry && entry.branches.length > 0 && <p class="sub">{entry.branches.join(', ')}</p>}
+        {branches.length > 0 && <p class="sub">{branches.join(', ')}</p>}
         <p class="lede">We're not confident enough in this one yet.</p>
         <p class="sub">Forecasts only go live when they pass our automatic quality checks. Request it and the most-requested courses get run next.</p>
-        <RequestButton code={code} name={name} branches={entry?.branches ?? []} />
+        {code === 'PCEOT503' && (
+          <div class="practice">
+            <a href="/study/PCEOT503/">Read the syllabus-led practice forecast</a>
+            <p class="sub">A study guide based on the syllabus, with no past-paper validation.</p>
+          </div>
+        )}
+        <RequestButton code={code} name={name} branches={branches} />
       </header>
     )}
   </div>
@@ -174,6 +181,8 @@ const description = course?.first_exam
   .rq a { color: var(--sheet-fg); }
   .top { display: grid; gap: var(--s2); justify-items: start; padding: var(--s5); background: var(--surface); border: 1px solid var(--line); border-top: 2px solid var(--cat, var(--line)); border-radius: var(--r-sheet); }
   .top.not-ready { max-width: 46rem; }
+  .practice { padding: var(--s2) 0; }
+  .practice a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
   .not-ready :global(.btn) { margin-top: var(--s3); }
   .top .crumb { color: var(--fg); }
   .top .crumb .code::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--cat, var(--muted)); margin-right: 8px; vertical-align: 1px; }

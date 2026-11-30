@@ -97,7 +97,7 @@ const excerpt = sample ? sample.topics.slice(0, 5) : [];
             <li>
               <a class="btile spot" data-spot href={`/branch/${b.slug}/${sc.id}/`} data-branch={b.name} data-scheme={sc.id} data-b={b.slug}>
                 <span class="chev" aria-hidden="true"></span>
-                <span class="bi"><BranchIcon icon={b.icon} size={32} /></span>
+                <span class="bi"><BranchIcon icon={b.slug} size={32} /></span>
                 <span class="bn">{b.name}</span>
                 <span class="bc">{b.count} courses{b.ready > 0 && <span class="br">{b.ready} ready</span>}</span>
               </a>

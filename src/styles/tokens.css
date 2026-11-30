@@ -101,6 +101,7 @@
 [data-b="eee"] { --cat: var(--c-amber); --cat-bg: var(--c-amber-bg); }
 [data-b="me"] { --cat: var(--c-teal); --cat-bg: var(--c-teal-bg); }
 [data-b="ce"] { --cat: var(--c-green); --cat-bg: var(--c-green-bg); }
+[data-b="el"] { --cat: var(--c-rose); --cat-bg: var(--c-rose-bg); }
 /* the module filter takes each module's colour when pressed */
 .seg button[data-filter="1"] { --cat: var(--c-blue); } .seg button[data-filter="2"] { --cat: var(--c-teal); }
 .seg button[data-filter="3"] { --cat: var(--c-violet); } .seg button[data-filter="4"] { --cat: var(--c-amber); } .seg button[data-filter="5"] { --cat: var(--c-rose); }

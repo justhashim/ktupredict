@@ -1,0 +1,95 @@
+{
+ "S1": {
+  "GBPHT121": "Physics for Electrical Science",
+  "GMEST103": "Engineering Graphics and Computer Aided Drawing",
+  "GXESL106": "Basic Electrical and Electronics Engineering Workshop",
+  "GXEST104": "Introduction to Electrical and Electronics Engineering",
+  "GYMAT101": "Mathematics for Electrical Science and Physical Science - 1",
+  "UCEST105": "Algorithmic Thinking with Python",
+  "UCHUT128": "Life Skills and Professional Communication",
+  "UCHWT127": "Health and Wellness"
+ },
+ "S2": {
+  "GXCYT122": "Chemistry for Information Science and Electrical Science",
+  "GXESL208": "IT Workshop",
+  "GXEST203": "Foundations of Computing: From Hardware Essentials to Web Design",
+  "GXEST204": "Programming in C",
+  "GYMAT201": "Mathematics for Electrical Science and Physical Science - 2",
+  "PCEOT205": "Analog Electronic Circuits",
+  "UCEST206": "Engineering Entrepreneurship and IPR"
+ },
+ "S3": {
+  "GNEST305": "Introduction to Artificial Intelligence and Data Science",
+  "GYMAT301": "Mathematics for Electrical Science and Physical Science - 3",
+  "PBEOT304": "Digital Electronics and Logic System Design",
+  "PCEET302": "Circuits & Networks",
+  "PCEOL307": "Analog and Digital Electronics Lab",
+  "PCEOL308": "Data Structures Lab",
+  "PCEOT303": "Data Structures and Algorithms",
+  "UCHUT346": "Engineering Economics",
+  "UCHUT347": "Engineering Ethics and Sustainable Development"
+ },
+ "S4": {
+  "GBMAT401": "Mathematics for Electrical Science - 4",
+  "PBEOT404": "Object Oriented Programming Using Java",
+  "PCEOL407": "Electrical Machines Lab",
+  "PCEOL408": "Object Oriented Programming (JAVA) Lab",
+  "PCEOT402": "Electrical Machines",
+  "PCEOT403": "Computer Organization and Architecture",
+  "PEEET411": "Electronic Instrumentation",
+  "PEEET412": "Renewable Energy Sources",
+  "PEEET413": "Mathematics for Machine Learning",
+  "PEEET414": "Theory of Computation",
+  "PEEET417": "Solid State Devices",
+  "PEEOT411": "Electrical Measurement and Measuring Instruments"
+ },
+ "S5": {
+  "PBEOT504": "Database Management System",
+  "PCEOL507": "Power Electronics Lab",
+  "PCEOL508": "Microcontroller and Embedded Systems Lab",
+  "PCEOT501": "Microcontrollers and Embedded Systems",
+  "PCEOT502": "Power Electronics",
+  "PCEOT503": "Power Systems",
+  "PEEET521": "Energy Storage Systems",
+  "PEEET522": "Electric Vehicles",
+  "PEEET523": "Digital System Design",
+  "PEEET524": "Software Engineering",
+  "PEEOT521": "Modern Operating Systems",
+  "PEEOT522": "Introduction to Signals and Systems"
+ },
+ "S6": {
+  "GYEST605": "Design Thinking and Product Development",
+  "PBEOT604": "Machine Learning",
+  "PCEOL607": "Electrical Simulation Lab",
+  "PCEOT601": "Linear Control Systems",
+  "PCEOT602": "Computer Communication and Network Security",
+  "PEEET631": "Digital Protection of Power Systems",
+  "PEEET633": "High Voltage Engineering",
+  "PEEET634": "Internet of Things",
+  "PEEET636": "Digital Signal Processing",
+  "PEEET637": "Cloud Computing",
+  "PEEET638": "Optimization Techniques",
+  "PEEOT631": "R-Programming"
+ },
+ "S7": {
+  "PEEET741": "Power System Operation and Control",
+  "PEEET742": "Energy Management and Auditing",
+  "PEEET743": "Special Electrical Machines",
+  "PEEET744": "Discrete Time Control Systems",
+  "PEEET746": "Digital Image Processing",
+  "PEEET751": "Power Quality",
+  "PEEET752": "Nonlinear Systems and Control",
+  "PEEET753": "Deep Learning",
+  "PEEET754": "Computer Vision",
+  "PEEOT741": "Fundamentals of Cyber Security",
+  "PEEOT751": "Compiler Design",
+  "PEEOT752": "Electrical System Design"
+ },
+ "S8": {
+  "PEEET861": "Smart Grid Technologies",
+  "PEEET862": "HVDC and FACTS",
+  "PEEET863": "Mechatronic Systems",
+  "PEEET864": "Electronic Communication",
+  "UEHUT803": "Organizational Behavior and Business Communication"
+ }
+}

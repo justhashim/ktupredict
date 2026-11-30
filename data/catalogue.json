@@ -1335,7 +1335,8 @@
   "code": "GBMAT401",
   "name": "Mathematics for Electrical Science - 4",
   "branches": [
-   "Electronics and Communication Engineering"
+   "Electronics and Communication Engineering",
+   "Electrical and Computer Engineering"
   ],
   "semester": "S4",
   "scheme": "2024"
@@ -1344,7 +1345,8 @@
   "code": "GBPHT121",
   "name": "Physics for Electrical Science",
   "branches": [
-   "Electronics and Communication Engineering"
+   "Electronics and Communication Engineering",
+   "Electrical and Computer Engineering"
   ],
   "semester": "S1",
   "scheme": "2024"
@@ -1389,7 +1391,8 @@
   "code": "GMEST103",
   "name": "Engineering Graphics and Computer Aided Drawing",
   "branches": [
-   "Computer Science and Engineering"
+   "Computer Science and Engineering",
+   "Electrical and Computer Engineering"
   ],
   "semester": "S1",
   "scheme": "2024"
@@ -1398,7 +1401,8 @@
   "code": "GNEST305",
   "name": "Introduction to Artificial Intelligence and Data Science",
   "branches": [
-   "Electronics and Communication Engineering"
+   "Electronics and Communication Engineering",
+   "Electrical and Computer Engineering"
   ],
   "semester": "S3",
   "scheme": "2024"
@@ -1407,16 +1411,27 @@
   "code": "GXCYT122",
   "name": "Chemistry for Information Science and Electrical Science",
   "branches": [
-   "Computer Science and Engineering"
+   "Computer Science and Engineering",
+   "Electrical and Computer Engineering"
   ],
   "semester": "S2",
+  "scheme": "2024"
+ },
+ {
+  "code": "GXESL106",
+  "name": "Basic Electrical and Electronics Engineering Workshop",
+  "branches": [
+   "Electrical and Computer Engineering"
+  ],
+  "semester": "S1",
   "scheme": "2024"
  },
  {
   "code": "GXESL208",
   "name": "IT Workshop",
   "branches": [
-   "Electronics and Communication Engineering"
+   "Electronics and Communication Engineering",
+   "Electrical and Computer Engineering"
   ],
   "semester": "S2",
   "scheme": "2024"
@@ -1425,7 +1440,8 @@
   "code": "GXEST104",
   "name": "Introduction to Electrical and Electronics Engineering",
   "branches": [
-   "Computer Science and Engineering"
+   "Computer Science and Engineering",
+   "Electrical and Computer Engineering"
   ],
   "semester": "S1",
   "scheme": "2024"
@@ -1434,7 +1450,8 @@
   "code": "GXEST203",
   "name": "Foundations of Computing: From Hardware Essentials to Web Design",
   "branches": [
-   "Computer Science and Engineering"
+   "Computer Science and Engineering",
+   "Electrical and Computer Engineering"
   ],
   "semester": "S2",
   "scheme": "2024"
@@ -1443,16 +1460,27 @@
   "code": "GXEST204",
   "name": "Programming in C",
   "branches": [
-   "Computer Science and Engineering"
+   "Computer Science and Engineering",
+   "Electrical and Computer Engineering"
   ],
   "semester": "S2",
+  "scheme": "2024"
+ },
+ {
+  "code": "GYEST605",
+  "name": "Design Thinking and Product Development",
+  "branches": [
+   "Electrical and Computer Engineering"
+  ],
+  "semester": "S6",
   "scheme": "2024"
  },
  {
   "code": "GYMAT101",
   "name": "Mathematics for Electrical Science and Physical Science - 1",
   "branches": [
-   "Electronics and Communication Engineering"
+   "Electronics and Communication Engineering",
+   "Electrical and Computer Engineering"
   ],
   "semester": "S1",
   "scheme": "2024"
@@ -1461,7 +1489,8 @@
   "code": "GYMAT201",
   "name": "Mathematics for Electrical Science and Physical Science - 2",
   "branches": [
-   "Electronics and Communication Engineering"
+   "Electronics and Communication Engineering",
+   "Electrical and Computer Engineering"
   ],
   "semester": "S2",
   "scheme": "2024"
@@ -1470,7 +1499,8 @@
   "code": "GYMAT301",
   "name": "Mathematics for Electrical Science and Physical Science - 3",
   "branches": [
-   "Electronics and Communication Engineering"
+   "Electronics and Communication Engineering",
+   "Electrical and Computer Engineering"
   ],
   "semester": "S3",
   "scheme": "2024"
@@ -2088,6 +2118,42 @@
   "scheme": "2024"
  },
  {
+  "code": "PBEOT304",
+  "name": "Digital Electronics and Logic System Design",
+  "branches": [
+   "Electrical and Computer Engineering"
+  ],
+  "semester": "S3",
+  "scheme": "2024"
+ },
+ {
+  "code": "PBEOT404",
+  "name": "Object Oriented Programming Using Java",
+  "branches": [
+   "Electrical and Computer Engineering"
+  ],
+  "semester": "S4",
+  "scheme": "2024"
+ },
+ {
+  "code": "PBEOT504",
+  "name": "Database Management System",
+  "branches": [
+   "Electrical and Computer Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2024"
+ },
+ {
+  "code": "PBEOT604",
+  "name": "Machine Learning",
+  "branches": [
+   "Electrical and Computer Engineering"
+  ],
+  "semester": "S6",
+  "scheme": "2024"
+ },
+ {
   "code": "PBMET304",
   "name": "Manufacturing Processes",
   "branches": [
@@ -2550,7 +2616,8 @@
   "code": "PCEET302",
   "name": "Circuits & Networks",
   "branches": [
-   "Electrical and Electronics Engineering"
+   "Electrical and Electronics Engineering",
+   "Electrical and Computer Engineering"
   ],
   "semester": "S3",
   "scheme": "2024"
@@ -2607,6 +2674,150 @@
    "Electrical and Electronics Engineering"
   ],
   "semester": "S5",
+  "scheme": "2024"
+ },
+ {
+  "code": "PCEOL307",
+  "name": "Analog and Digital Electronics Lab",
+  "branches": [
+   "Electrical and Computer Engineering"
+  ],
+  "semester": "S3",
+  "scheme": "2024"
+ },
+ {
+  "code": "PCEOL308",
+  "name": "Data Structures Lab",
+  "branches": [
+   "Electrical and Computer Engineering"
+  ],
+  "semester": "S3",
+  "scheme": "2024"
+ },
+ {
+  "code": "PCEOL407",
+  "name": "Electrical Machines Lab",
+  "branches": [
+   "Electrical and Computer Engineering"
+  ],
+  "semester": "S4",
+  "scheme": "2024"
+ },
+ {
+  "code": "PCEOL408",
+  "name": "Object Oriented Programming (JAVA) Lab",
+  "branches": [
+   "Electrical and Computer Engineering"
+  ],
+  "semester": "S4",
+  "scheme": "2024"
+ },
+ {
+  "code": "PCEOL507",
+  "name": "Power Electronics Lab",
+  "branches": [
+   "Electrical and Computer Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2024"
+ },
+ {
+  "code": "PCEOL508",
+  "name": "Microcontroller and Embedded Systems Lab",
+  "branches": [
+   "Electrical and Computer Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2024"
+ },
+ {
+  "code": "PCEOL607",
+  "name": "Electrical Simulation Lab",
+  "branches": [
+   "Electrical and Computer Engineering"
+  ],
+  "semester": "S6",
+  "scheme": "2024"
+ },
+ {
+  "code": "PCEOT205",
+  "name": "Analog Electronic Circuits",
+  "branches": [
+   "Electrical and Computer Engineering"
+  ],
+  "semester": "S2",
+  "scheme": "2024"
+ },
+ {
+  "code": "PCEOT303",
+  "name": "Data Structures and Algorithms",
+  "branches": [
+   "Electrical and Computer Engineering"
+  ],
+  "semester": "S3",
+  "scheme": "2024"
+ },
+ {
+  "code": "PCEOT402",
+  "name": "Electrical Machines",
+  "branches": [
+   "Electrical and Computer Engineering"
+  ],
+  "semester": "S4",
+  "scheme": "2024"
+ },
+ {
+  "code": "PCEOT403",
+  "name": "Computer Organization and Architecture",
+  "branches": [
+   "Electrical and Computer Engineering"
+  ],
+  "semester": "S4",
+  "scheme": "2024"
+ },
+ {
+  "code": "PCEOT501",
+  "name": "Microcontrollers and Embedded Systems",
+  "branches": [
+   "Electrical and Computer Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2024"
+ },
+ {
+  "code": "PCEOT502",
+  "name": "Power Electronics",
+  "branches": [
+   "Electrical and Computer Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2024"
+ },
+ {
+  "code": "PCEOT503",
+  "name": "Power Systems",
+  "branches": [
+   "Electrical and Computer Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2024"
+ },
+ {
+  "code": "PCEOT601",
+  "name": "Linear Control Systems",
+  "branches": [
+   "Electrical and Computer Engineering"
+  ],
+  "semester": "S6",
+  "scheme": "2024"
+ },
+ {
+  "code": "PCEOT602",
+  "name": "Computer Communication and Network Security",
+  "branches": [
+   "Electrical and Computer Engineering"
+  ],
+  "semester": "S6",
   "scheme": "2024"
  },
  {
@@ -3180,7 +3391,8 @@
   "code": "PEEET411",
   "name": "Electronic Instrumentation",
   "branches": [
-   "Electrical and Electronics Engineering"
+   "Electrical and Electronics Engineering",
+   "Electrical and Computer Engineering"
   ],
   "semester": "S4",
   "scheme": "2024"
@@ -3189,7 +3401,8 @@
   "code": "PEEET412",
   "name": "Renewable Energy Sources",
   "branches": [
-   "Electrical and Electronics Engineering"
+   "Electrical and Electronics Engineering",
+   "Electrical and Computer Engineering"
   ],
   "semester": "S4",
   "scheme": "2024"
@@ -3198,7 +3411,8 @@
   "code": "PEEET413",
   "name": "Mathematics for Machine Learning",
   "branches": [
-   "Electrical and Electronics Engineering"
+   "Electrical and Electronics Engineering",
+   "Electrical and Computer Engineering"
   ],
   "semester": "S4",
   "scheme": "2024"
@@ -3207,9 +3421,10 @@
   "code": "PEEET414",
   "name": "Theory of Computation",
   "branches": [
-   "Computer Science and Engineering"
+   "Computer Science and Engineering",
+   "Electrical and Computer Engineering"
   ],
-  "semester": "S3",
+  "semester": "S4",
   "scheme": "2024"
  },
  {
@@ -3223,9 +3438,10 @@
  },
  {
   "code": "PEEET417",
-  "name": "Analog Integrated Circuits",
+  "name": "Solid State Devices",
   "branches": [
-   "Electrical and Electronics Engineering"
+   "Electrical and Electronics Engineering",
+   "Electrical and Computer Engineering"
   ],
   "semester": "S4",
   "scheme": "2024"
@@ -3252,7 +3468,8 @@
   "code": "PEEET521",
   "name": "Energy Storage Systems",
   "branches": [
-   "Electrical and Electronics Engineering"
+   "Electrical and Electronics Engineering",
+   "Electrical and Computer Engineering"
   ],
   "semester": "S5",
   "scheme": "2024"
@@ -3261,7 +3478,8 @@
   "code": "PEEET522",
   "name": "Electric Vehicles",
   "branches": [
-   "Electrical and Electronics Engineering"
+   "Electrical and Electronics Engineering",
+   "Electrical and Computer Engineering"
   ],
   "semester": "S5",
   "scheme": "2024"
@@ -3270,7 +3488,8 @@
   "code": "PEEET523",
   "name": "Digital System Design",
   "branches": [
-   "Electrical and Electronics Engineering"
+   "Electrical and Electronics Engineering",
+   "Electrical and Computer Engineering"
   ],
   "semester": "S5",
   "scheme": "2024"
@@ -3279,7 +3498,8 @@
   "code": "PEEET524",
   "name": "Software Engineering",
   "branches": [
-   "Electrical and Electronics Engineering"
+   "Electrical and Electronics Engineering",
+   "Electrical and Computer Engineering"
   ],
   "semester": "S5",
   "scheme": "2024"
@@ -3309,6 +3529,240 @@
    "Electrical and Electronics Engineering"
   ],
   "semester": "S5",
+  "scheme": "2024"
+ },
+ {
+  "code": "PEEET631",
+  "name": "Digital Protection of Power Systems",
+  "branches": [
+   "Electrical and Computer Engineering"
+  ],
+  "semester": "S6",
+  "scheme": "2024"
+ },
+ {
+  "code": "PEEET633",
+  "name": "High Voltage Engineering",
+  "branches": [
+   "Electrical and Computer Engineering"
+  ],
+  "semester": "S6",
+  "scheme": "2024"
+ },
+ {
+  "code": "PEEET634",
+  "name": "Internet of Things",
+  "branches": [
+   "Electrical and Computer Engineering"
+  ],
+  "semester": "S6",
+  "scheme": "2024"
+ },
+ {
+  "code": "PEEET636",
+  "name": "Digital Signal Processing",
+  "branches": [
+   "Electrical and Computer Engineering"
+  ],
+  "semester": "S6",
+  "scheme": "2024"
+ },
+ {
+  "code": "PEEET637",
+  "name": "Cloud Computing",
+  "branches": [
+   "Electrical and Computer Engineering"
+  ],
+  "semester": "S6",
+  "scheme": "2024"
+ },
+ {
+  "code": "PEEET638",
+  "name": "Optimization Techniques",
+  "branches": [
+   "Electrical and Computer Engineering"
+  ],
+  "semester": "S6",
+  "scheme": "2024"
+ },
+ {
+  "code": "PEEET741",
+  "name": "Power System Operation and Control",
+  "branches": [
+   "Electrical and Computer Engineering"
+  ],
+  "semester": "S7",
+  "scheme": "2024"
+ },
+ {
+  "code": "PEEET742",
+  "name": "Energy Management and Auditing",
+  "branches": [
+   "Electrical and Computer Engineering"
+  ],
+  "semester": "S7",
+  "scheme": "2024"
+ },
+ {
+  "code": "PEEET743",
+  "name": "Special Electrical Machines",
+  "branches": [
+   "Electrical and Computer Engineering"
+  ],
+  "semester": "S7",
+  "scheme": "2024"
+ },
+ {
+  "code": "PEEET744",
+  "name": "Discrete Time Control Systems",
+  "branches": [
+   "Electrical and Computer Engineering"
+  ],
+  "semester": "S7",
+  "scheme": "2024"
+ },
+ {
+  "code": "PEEET746",
+  "name": "Digital Image Processing",
+  "branches": [
+   "Electrical and Computer Engineering"
+  ],
+  "semester": "S7",
+  "scheme": "2024"
+ },
+ {
+  "code": "PEEET751",
+  "name": "Power Quality",
+  "branches": [
+   "Electrical and Computer Engineering"
+  ],
+  "semester": "S7",
+  "scheme": "2024"
+ },
+ {
+  "code": "PEEET752",
+  "name": "Nonlinear Systems and Control",
+  "branches": [
+   "Electrical and Computer Engineering"
+  ],
+  "semester": "S7",
+  "scheme": "2024"
+ },
+ {
+  "code": "PEEET753",
+  "name": "Deep Learning",
+  "branches": [
+   "Electrical and Computer Engineering"
+  ],
+  "semester": "S7",
+  "scheme": "2024"
+ },
+ {
+  "code": "PEEET754",
+  "name": "Computer Vision",
+  "branches": [
+   "Electrical and Computer Engineering"
+  ],
+  "semester": "S7",
+  "scheme": "2024"
+ },
+ {
+  "code": "PEEET861",
+  "name": "Smart Grid Technologies",
+  "branches": [
+   "Electrical and Computer Engineering"
+  ],
+  "semester": "S8",
+  "scheme": "2024"
+ },
+ {
+  "code": "PEEET862",
+  "name": "HVDC and FACTS",
+  "branches": [
+   "Electrical and Computer Engineering"
+  ],
+  "semester": "S8",
+  "scheme": "2024"
+ },
+ {
+  "code": "PEEET863",
+  "name": "Mechatronic Systems",
+  "branches": [
+   "Electrical and Computer Engineering"
+  ],
+  "semester": "S8",
+  "scheme": "2024"
+ },
+ {
+  "code": "PEEET864",
+  "name": "Electronic Communication",
+  "branches": [
+   "Electrical and Computer Engineering"
+  ],
+  "semester": "S8",
+  "scheme": "2024"
+ },
+ {
+  "code": "PEEOT411",
+  "name": "Electrical Measurement and Measuring Instruments",
+  "branches": [
+   "Electrical and Computer Engineering"
+  ],
+  "semester": "S4",
+  "scheme": "2024"
+ },
+ {
+  "code": "PEEOT521",
+  "name": "Modern Operating Systems",
+  "branches": [
+   "Electrical and Computer Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2024"
+ },
+ {
+  "code": "PEEOT522",
+  "name": "Introduction to Signals and Systems",
+  "branches": [
+   "Electrical and Computer Engineering"
+  ],
+  "semester": "S5",
+  "scheme": "2024"
+ },
+ {
+  "code": "PEEOT631",
+  "name": "R-Programming",
+  "branches": [
+   "Electrical and Computer Engineering"
+  ],
+  "semester": "S6",
+  "scheme": "2024"
+ },
+ {
+  "code": "PEEOT741",
+  "name": "Fundamentals of Cyber Security",
+  "branches": [
+   "Electrical and Computer Engineering"
+  ],
+  "semester": "S7",
+  "scheme": "2024"
+ },
+ {
+  "code": "PEEOT751",
+  "name": "Compiler Design",
+  "branches": [
+   "Electrical and Computer Engineering"
+  ],
+  "semester": "S7",
+  "scheme": "2024"
+ },
+ {
+  "code": "PEEOT752",
+  "name": "Electrical System Design",
+  "branches": [
+   "Electrical and Computer Engineering"
+  ],
+  "semester": "S7",
   "scheme": "2024"
  },
  {
@@ -3486,7 +3940,8 @@
   "code": "UCEST105",
   "name": "Algorithmic Thinking with Python",
   "branches": [
-   "Electronics and Communication Engineering"
+   "Electronics and Communication Engineering",
+   "Electrical and Computer Engineering"
   ],
   "semester": "S1",
   "scheme": "2024"
@@ -3495,7 +3950,8 @@
   "code": "UCEST206",
   "name": "Engineering Entrepreneurship and IPR",
   "branches": [
-   "Computer Science and Engineering"
+   "Computer Science and Engineering",
+   "Electrical and Computer Engineering"
   ],
   "semester": "S2",
   "scheme": "2024"
@@ -3504,7 +3960,8 @@
   "code": "UCHUT128",
   "name": "Life Skills and Professional Communication",
   "branches": [
-   "Electronics and Communication Engineering"
+   "Electronics and Communication Engineering",
+   "Electrical and Computer Engineering"
   ],
   "semester": "S1",
   "scheme": "2024"
@@ -3513,7 +3970,8 @@
   "code": "UCHUT346",
   "name": "Engineering Economics",
   "branches": [
-   "Electronics and Communication Engineering"
+   "Electronics and Communication Engineering",
+   "Electrical and Computer Engineering"
   ],
   "semester": "S3",
   "scheme": "2024"
@@ -3522,7 +3980,8 @@
   "code": "UCHUT347",
   "name": "Engineering Ethics and Sustainable Development",
   "branches": [
-   "Electrical and Electronics Engineering"
+   "Electrical and Electronics Engineering",
+   "Electrical and Computer Engineering"
   ],
   "semester": "S3",
   "scheme": "2024"
@@ -3531,9 +3990,19 @@
   "code": "UCHWT127",
   "name": "Health and Wellness",
   "branches": [
-   "Computer Science and Engineering"
+   "Computer Science and Engineering",
+   "Electrical and Computer Engineering"
   ],
   "semester": "S1",
+  "scheme": "2024"
+ },
+ {
+  "code": "UEHUT803",
+  "name": "Organizational Behavior and Business Communication",
+  "branches": [
+   "Electrical and Computer Engineering"
+  ],
+  "semester": "S8",
   "scheme": "2024"
  }
 ]
