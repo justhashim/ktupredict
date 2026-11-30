@@ -50,14 +50,16 @@ const excerpt = sample ? sample.topics.slice(0, 5) : [];
       </div>
       {sample && excerpt.length > 0 && (
         <aside class="excerpt" aria-labelledby="ex-h">
-          <p class="preview-code">{sample.code}</p>
-          <h2 id="ex-h">
-            <a href={`/${sample.code}/`}>
-              {sample.name}
-              <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8h10m-4-4 4 4-4 4"/></svg>
-            </a>
-          </h2>
-          <p class="sub">Sample forecast · First {excerpt.length} topics</p>
+          <div class="excerpt-head">
+            <p class="preview-code">{sample.code}</p>
+            <h2 id="ex-h">
+              <a href={`/${sample.code}/`}>
+                {sample.name}
+                <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8h10m-4-4 4 4-4 4"/></svg>
+              </a>
+            </h2>
+            <p class="sub">Sample forecast · First {excerpt.length} topics</p>
+          </div>
           <ol class="board">
             {excerpt.map((t) => <TopicRow t={t} anchor={false} showPast={false} />)}
           </ol>
@@ -138,21 +140,31 @@ const excerpt = sample ? sample.topics.slice(0, 5) : [];
     .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: var(--s8); align-items: center; }
   }
   .excerpt {
-    background: var(--surface); border: 1px solid var(--line); border-top: 2px solid var(--accent-fill); border-radius: var(--r-sheet);
-    padding: var(--s5); display: grid; gap: var(--s2);
+    --paper-padding: var(--s5);
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-sheet);
   }
+  .excerpt-head { display: grid; gap: var(--s1); padding: var(--s5) var(--paper-padding) var(--s4); background: var(--accent-soft); border-block-end: 1px solid var(--line); border-radius: var(--r-ctl) var(--r-ctl) 0 0; }
   .preview-code { margin: 0; color: var(--accent); font: 600 var(--fs-xs)/1.4 var(--mono); }
   .excerpt h2 { font-size: var(--fs-lg); }
-  .excerpt h2 a { display: inline-block; min-height: 44px; color: var(--fg); }
-  .excerpt h2 svg { margin-inline-start: var(--s1); vertical-align: middle; color: var(--accent); }
+  .excerpt h2 a { display: flex; width: fit-content; align-items: center; gap: var(--s2); min-height: 44px; color: var(--fg); }
+  .excerpt h2 svg { flex: none; color: var(--accent); }
   .excerpt h2 a:hover { color: var(--accent); }
   .excerpt .sub { font-size: .875rem; }
-  .excerpt :global(.board) { position: relative; margin-top: var(--s2); }
+  .excerpt :global(.board) { position: relative; margin: 0 var(--paper-padding); border-top: 0; }
   .excerpt :global(.board)::before { content: ""; position: absolute; inset: 0 auto 0 var(--s5); border-inline-start: 1px solid var(--line); pointer-events: none; }
   .excerpt :global(.topic) { grid-template-columns: 36px minmax(0, 1fr); padding: var(--s3) 0; }
-  .excerpt :global(.topic:last-child) { padding-bottom: 0; border-bottom: 0; }
+  .excerpt :global(.topic:first-child .rank) { font-size: 1.125rem; }
+  .excerpt :global(.topic:first-child .tname) { font-size: var(--fs-md); }
+  .excerpt :global(.topic:last-child) { border-bottom: 0; }
   .excerpt :global(.wbar), .excerpt :global(.file) { display: none; }
-  @media (max-width: 479px) { .excerpt { padding: var(--s4); } }
+  @media (max-width: 479px) { .excerpt { --paper-padding: var(--s4); } }
+  @media (prefers-reduced-motion: no-preference) {
+    .excerpt { animation: paper-in 240ms var(--ease) both; }
+    @keyframes paper-in {
+      from { opacity: .72; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  }
   .proofs { display: grid; gap: var(--s2); padding-top: var(--s3); border-top: 1px solid var(--line); }
   .proof { margin: 0; font-size: .875rem; max-width: 50ch; color: var(--muted); }
   .proof :global(.hl) { color: var(--accent); font-weight: 600; }
