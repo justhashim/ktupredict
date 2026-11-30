@@ -26,17 +26,18 @@ const marks = (n: number) => `${n} mark${n === 1 ? '' : 's'}`;
       {links.length === 0 ? (
         !practiceForecast && <span class="nonotes">Not in the notes</span>
       ) : (
-        links.map(({ n, label }) => (
+        <span class="notes-list">{links.map(({ n, label }) => (
           <span class="notes">
             {isAllowedUrl(n.url)
               ? <a href={n.url} rel="noopener noreferrer" target="_blank">{label}<span class="sr-only"> (opens in a new tab)</span></a>
               : <>{label}</>}
             {!isAllowedUrl(n.url) && n.file && <span class="file"> ({n.file})</span>}
           </span>
-        ))
+        ))}</span>
       )}
     </p>
     {!practiceForecast && <span class="wbar" aria-hidden="true" style={`--weight:${weightOf(t.asked, t.papers)}${index != null ? `;--i:${index}` : ''}`} data-swipe={index != null ? '' : undefined}></span>}
+    {(short.length > 0 || questions.length > 0) && <div class="topic-actions">
     {short.length > 0 && (
       <details class="short">
         <summary>Short note</summary>
@@ -62,5 +63,6 @@ const marks = (n: number) => `${n} mark${n === 1 ? '' : 's'}`;
         </ol>
       </details>
     )}
+    </div>}
   </div>
 </li>

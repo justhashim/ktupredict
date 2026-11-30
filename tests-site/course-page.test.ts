@@ -59,19 +59,17 @@ test('header and badge', () => {
   assert.match(text, /Earlier codes: CST306, CS302/);
 });
 
-test('predicted paper layout', () => {
-  const s = section(html, 'predicted', 'backup');
-  assert.equal((s.match(/data-part="A"/g) ?? []).length, 8);
-  assert.equal((s.match(/data-module-group="/g) ?? []).length, 4);
-  assert.ok((textOf(s).match(/answer one/gi) ?? []).length >= 4);
-  const qs = daa.predicted.A.length + daa.predicted.B.flatMap((b: any) => b.options.flat()).length;
-  assert.equal((s.match(/href="#t\d+"/g) ?? []).length, qs);
-  assert.match(text, /Not an official KTU paper/);
+test('practice papers are PDF links, not duplicated on the course page', () => {
+  const s = section(html, 'papers', 'topics');
+  assert.match(s, /<a id="predicted"[^>]*href="\/pdf\/PCCST502-set1\.pdf"/);
+  assert.match(s, /<a id="backup"[^>]*href="\/pdf\/PCCST502-set2\.pdf"/);
+  assert.doesNotMatch(html, /data-part=|data-module-group=/);
+  assert.match(textOf(s), /Exam-format practice\. Unofficial\./);
 });
 
 test('backup paper present with set 2 and absent without', () => {
   assert.ok(html.includes('id="backup"'));
-  assert.match(text, /other often-asked questions/);
+  assert.match(text, /More practice questions/);
   assert.doesNotMatch(text, /most likely one of these/);
   const p = readPage('PCEOT501');
   assert.ok(!p.includes('id="backup"'));
@@ -115,7 +113,7 @@ test('only allowed hrefs in main', () => {
   }
 });
 
-test('the only wa.me link is the rail share link: https, root path, one encoded text parameter naming this page', () => {
+test('the only wa.me link is the course share link: https, root path, one encoded text parameter naming this page', () => {
   for (const [page, code] of [[html, 'PCCST502'], [xss, 'XSS999']] as const) {
     const links = [...main(page).matchAll(/href="(https?:\/\/wa\.me[^"]*)"/g)].map((m) => m[1].replace(/&amp;/g, '&'));
     assert.equal(links.length, 1);
@@ -195,9 +193,9 @@ test('below-the-bar notice shows for an overridden course only, under the headli
   assert.doesNotMatch(t, /Passed quality check/);
 });
 
-test('page layout: rail after the headline, in one column order; cut line; no checkboxes; no third-party scripts', () => {
+test('PDF rail comes before topics in reading order; cut line; no checkboxes or third-party scripts', () => {
   const h = readPage('PCCST503');
-  assert.ok(h.indexOf('class="rail"') > h.indexOf('Random picks:'));
+  assert.ok(h.indexOf('class="rail"') > h.indexOf('class="jump"'));
   assert.ok(h.indexOf('class="rail"') < h.indexOf('id="topics"'));
   const hl = loadFixture('PCCST503').headline;
   assert.ok(textOf(main(h)).includes(`Your ${hl.n} topics end here: about ${hl.score}/60 on past papers`));
@@ -207,7 +205,6 @@ test('page layout: rail after the headline, in one column order; cut line; no ch
   assert.match(h, /rel="preload"[^>]+as="font"/);
   const t = textOf(main(readPage('PCCST503')));
   assert.match(t, /Request another course/);
-  assert.match(t, /Topic \d+/);
   const rows = readPage('PCCST503').match(/<li[^>]*class="topic[^"]*"[^>]*>/g) ?? [];
   assert.equal(rows.filter((r) => /\bafter\b/.test(r)).length, rows.length - loadFixture('PCCST503').headline.n);
   // expandable past questions use <details> so they work without JavaScript

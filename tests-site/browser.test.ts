@@ -56,7 +56,7 @@ test('with JavaScript off every topic shows and no dead controls', async () => {
   const sd = page.locator('details.short').first();
   await sd.locator('summary').click();
   assert.equal(await sd.evaluate((e) => (e as HTMLDetailsElement).open), true);
-  assert.equal(await page.locator('.rail .share').isVisible(), true);
+  assert.equal(await page.locator('.course-links .share').isVisible(), true);
   // a past-questions row opens with no JavaScript
   const d = page.locator('details.past').first();
   if (await d.count()) { await d.locator('summary').click(); assert.equal(await d.evaluate((e) => (e as HTMLDetailsElement).open), true); }
@@ -91,19 +91,23 @@ test('EL Power Systems opens ranked topics, question practice and both papers on
   await page.locator('#t1 details.past summary').click();
   assert.ok(await page.locator('#t1 details.past[open]').getByText(/Distinguish between a chronological load curve/).isVisible());
   assert.match((await page.locator('#t1').getByRole('link', { name: /SFI CET/ }).first().getAttribute('href'))!, /drive\.google\.com/);
+  await page.getByRole('navigation', { name: 'Jump to section' }).getByRole('link', { name: 'Practice papers' }).click();
+  assert.match(page.url(), /#papers$/);
+  assert.equal(await page.locator('[data-part], [data-module-group]').count(), 0);
   for (const [number, id] of [[1, 'predicted'], [2, 'backup']] as const) {
-    assert.ok(await page.getByRole('heading', { name: `Practice paper (Set ${number})` }).isVisible());
-    assert.equal(await page.locator(`#${id} [data-part=A]`).count(), 8);
-    assert.equal(await page.locator(`#${id} [data-module-group]`).count(), 4);
-    const link = page.getByRole('link', { name: `Open Set ${number} (PDF) (opens in a new tab)` });
+    const link = page.getByRole('link', { name: `Set ${number} PDF (opens in a new tab)` });
+    assert.equal(await link.getAttribute('id'), id);
     assert.equal(await link.getAttribute('href'), `/pdf/PCEOT503-set${number}.pdf`);
     assert.equal(await link.getAttribute('target'), '_blank');
     assert.equal(await link.getAttribute('rel'), 'noopener noreferrer');
     assert.equal(await link.getAttribute('download'), null);
   }
+  await page.getByRole('navigation', { name: 'Jump to section' }).getByRole('link', { name: 'Forecast details' }).click();
+  assert.equal(await page.locator('#confidence').getAttribute('open'), '');
   await page.getByRole('link', { name: 'Worked answers and study priorities' }).click();
   assert.match(page.url(), /\/study\/PCEOT503\/$/);
-  assert.ok(await page.getByRole('heading', { level: 1, name: /PCEOT503 Power Systems.*practice forecast/ }).isVisible());
+  assert.ok(await page.getByRole('heading', { level: 1, name: 'PCEOT503 Power Systems study guide' }).isVisible());
+  assert.equal(await page.getByRole('link', { name: /Back to course/ }).getAttribute('href'), '/PCEOT503/#plan');
   const [scrollWidth, viewportWidth] = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
   assert.ok(scrollWidth <= viewportWidth);
   await page.close();
@@ -205,7 +209,7 @@ test('topic controls are equal 44px buttons; on mobile downloads sit before the 
     assert.ok(bs.every((b) => Math.abs(b[1] - bs[0][1]) <= 1));
   }
   await page.setViewportSize({ width: 375, height: 812 });
-  const y = await page.evaluate(() => ['.sheets', '.tools', '.board', '.links'].map((s) => document.querySelector(s)!.getBoundingClientRect().top + scrollY));
+  const y = await page.evaluate(() => ['.sheets', '.tools', '.board', '.course-links'].map((s) => document.querySelector(s)!.getBoundingClientRect().top + scrollY));
   assert.ok(y[0] < y[1] && y[1] < y[2] && y[2] < y[3], String(y));
   const w = await page.evaluate(() => [document.documentElement.scrollWidth, innerWidth]);
   assert.ok(w[0] <= w[1], String(w));
@@ -271,14 +275,16 @@ test('breadcrumb links are 44px tall', async () => {
   await page.close();
 });
 
-test('chai: mobile shows only the end card, desktop also shows the rail card', async () => {
+test('the support card stays after study content on mobile and desktop', async () => {
   const page = await browser.newPage({ viewport: { width: 375, height: 812 } });
   await page.goto(`${base}/PCCST503/`);
   const visible = async () => page.locator('.support').evaluateAll((els) => els.filter((e) => e.getClientRects().length > 0).map((e) => e.className));
   assert.equal((await visible()).length, 1, 'mobile');
   assert.ok((await page.locator('.support.end').isVisible()));
   await page.setViewportSize({ width: 1280, height: 900 });
-  assert.equal((await visible()).length, 2, 'desktop');
+  assert.equal((await visible()).length, 1, 'desktop');
+  const contentOrder = await page.locator('.support.end').evaluate((e) => e.getBoundingClientRect().top > document.querySelector('#plan')!.getBoundingClientRect().bottom);
+  assert.ok(contentOrder);
   await page.close();
 });
 

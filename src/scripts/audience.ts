@@ -73,7 +73,7 @@ export function measure() {
     if (!link) return;
     if (link.href.split('?')[0] === FORM.url) once('request');
     else if (link.matches('.topic a')) once('notes');
-    else if (link.matches('.sheet[data-set]')) once('pdf');
+    else if (link.matches('.paper-link[data-set]')) once('pdf');
     else if (link.matches('[role=option]') && link.origin === location.origin) once('search_result');
   }, true);
 }

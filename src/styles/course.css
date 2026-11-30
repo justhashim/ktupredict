@@ -1,0 +1,102 @@
+.course-page {
+  --fg: light-dark(#211a33, #f2eefb);
+  --muted: light-dark(#625a72, #bcb3cd);
+  --line: light-dark(#e2ddec, #372f47);
+  --surface: light-dark(#fcfbff, #1e1829);
+  --surface-2: light-dark(#f3f0fa, #282034);
+  --bg: light-dark(#f8f6fc, #16111e);
+  --accent: light-dark(#5635ad, #cebaff);
+  --accent-soft: light-dark(#eee8fc, #2b2041);
+  --accent-fg: light-dark(#fff, #201532);
+  --cover-line: light-dark(#dcd0f3, #463361);
+  --blue: var(--accent);
+  --link: var(--accent);
+  --focus: var(--accent);
+  --sheet-fg: var(--fg);
+  --sheet-muted: var(--muted);
+  --sheet-line: var(--line);
+  --display: "Archivo Variable", var(--font);
+  color: var(--fg);
+}
+
+main:has(> .course-page) {
+  background: light-dark(#f8f6fc, #16111e);
+  min-height: 70vh;
+}
+
+.course-page h2 { font-family: var(--display); font-weight: 740; }
+.course-page .topics, .course-page #papers, .course-page #plan { scroll-margin-block: var(--s2); }
+
+.course-page .board {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: var(--r-sheet);
+}
+.course-page .topic {
+  grid-template-columns: 36px minmax(0, 1fr);
+  column-gap: var(--s3);
+  padding: var(--s4) clamp(.75rem, 2vw, 1.5rem);
+}
+.course-page .topic:last-child { border-bottom: 0; }
+.course-page .topic:target {
+  background: var(--accent-soft);
+  box-shadow: inset 3px 0 var(--accent);
+}
+.course-page .rank {
+  display: grid;
+  place-items: center;
+  border-radius: 7px;
+  min-height: 34px;
+  background: var(--surface-2);
+  color: var(--accent);
+  font: 700 .875rem/1 var(--body);
+}
+.course-page .topic .body { gap: var(--s2); }
+.course-page .topic .tname { font-size: 1.0625rem; font-weight: 680; }
+.course-page .topic .tn { text-wrap: pretty; }
+.course-page .topic .meta { gap: 4px var(--s3); }
+.course-page .topic .meta .tier { border-color: transparent; }
+.course-page .topic .meta .tier.must { background: var(--accent-soft); color: var(--accent); }
+.course-page .topic .meta .tier.high { background: var(--surface-2); }
+.course-page .topic .meta .tier.quick { border-color: var(--line); }
+.course-page .topic .meta .mod::before { background: var(--cat, var(--accent)); }
+.course-page .topic .meta .notes-list { display: flex; flex: 1 0 100%; flex-wrap: wrap; gap: 0 var(--s3); }
+.course-page .topics .topic .meta .notes a {
+  display: inline-flex;
+  min-height: 32px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-decoration: underline;
+}
+.course-page .topic .wbar { margin-top: 0; background: var(--surface-2); }
+.course-page .topic :is(.short, .past) { margin-top: 0; }
+.course-page .topic :is(.short, .past) summary { margin-left: 0; gap: var(--s2); padding-inline: var(--s2); background: var(--surface-2); border-radius: var(--r-ctl); }
+.course-page .topic :is(.short, .past) summary::before { flex: 0 0 6px; }
+.course-page .topic :is(.short, .past) summary:hover { background: var(--accent-soft); }
+.course-page .topic :is(.sbody, .past ol) { margin: var(--s2) 0 0; background: var(--surface-2); border-color: transparent; }
+.course-page .cut { padding: var(--s3) var(--s4); background: var(--accent-soft); color: var(--accent); border-bottom-color: var(--cover-line); }
+
+.course-page .tools { margin: 0; min-width: 0; }
+.course-page .tgroup { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s3); }
+.course-page .seg { background: var(--surface-2); }
+.course-page .seg button { min-width: 0; padding: 0 4px; }
+.course-page .seg button[aria-pressed="true"] {
+  color: var(--accent-fg);
+  background: var(--accent);
+  box-shadow: none;
+}
+.course-page .topic-empty { margin: 0; color: var(--muted); }
+
+@media (min-width: 640px) {
+  .course-page .topic-actions { display: flex; flex-wrap: wrap; gap: var(--s2); }
+  .course-page .topic-actions:has(details[open]) { display: grid; }
+}
+@media (max-width: 639px) {
+  .course-page .topic-actions { display: grid; gap: var(--s1); }
+  .course-page .topics .topic .meta .notes a { min-height: 44px; }
+}
+@media (max-width: 1023px) {
+  .course-page .tools { border-bottom: 0; }
+  .course-page .topic :is(a, summary) { scroll-margin-top: 64px; }
+}

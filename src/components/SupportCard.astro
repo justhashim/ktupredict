@@ -1,12 +1,8 @@
 ---
-// "Buy me a chai", shown only after the student has got something: next to the downloads,
-// at the end of the study list, and on a finished exam's result. Never a popup, never before the content.
-// The copy is plain: made by students for students, that it is free, what a chai keeps going. No guilt, no fake counts.
 import { SUPPORT } from '../site.config.ts';
-interface Props { variant?: 'rail' | 'end' | 'result'; course?: string }
+interface Props { variant?: 'end' | 'result'; course?: string }
 const { variant = 'end', course } = Astro.props;
 const lead = {
-  rail: 'Got your papers?',
   end: course ? `Finished the ${course} list?` : 'Found this useful?',
   result: 'Did this forecast help you?',
 }[variant];
