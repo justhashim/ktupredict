@@ -29,5 +29,4 @@ export const FORM = {
 
 export const NOT_AFFILIATED = 'Not affiliated with APJ Abdul Kalam Technological University';
 
-/** The owner's tip jar. One fixed URL; it is the only buymeachai.in link on the site. */
-export const SUPPORT = { url: 'https://www.buymeachai.in/hashimmohamed' } as const;
+export const SUPPORT = { url: '/support/', upiId: 'hashimmohammed212-1@oksbi' } as const;

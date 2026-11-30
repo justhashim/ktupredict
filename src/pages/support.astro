@@ -1,0 +1,215 @@
+---
+import { renderSVG } from 'uqr';
+import ChaiIcon from '../components/ChaiIcon.astro';
+import Base from '../layouts/Base.astro';
+import { AUTHOR, SUPPORT } from '../site.config.ts';
+
+const defaultNote = 'KTUPredict chaya';
+const tips = [
+  { label: 'Chaya', amount: 20 },
+  { label: 'Shake', amount: 60 },
+  { label: 'Biriyani', amount: 100 },
+  { label: 'Mandhi', amount: 250 },
+];
+const paymentUrl = `upi://pay?pa=${encodeURIComponent(SUPPORT.upiId)}&pn=${encodeURIComponent(AUTHOR.name)}&tn=${encodeURIComponent(defaultNote)}&cu=INR`;
+const qr = `data:image/svg+xml,${encodeURIComponent(renderSVG(paymentUrl, { border: 4, ecc: 'M' }))}`;
+---
+<Base title="Buy me a chaya | KTUPredict" description="Support KTUPredict with an optional tip via UPI." noindex>
+  <div class="wrap support-page">
+    <header>
+      <span class="chai-mark"><ChaiIcon size={28} /></span>
+      <h1>Buy me a chaya</h1>
+      <p class="lede">If KTUPredict saved you time before an exam, a chaya helps me keep new forecasts coming.</p>
+    </header>
+
+    <section class="payment" aria-labelledby="pay-heading">
+      <div class="payment-details">
+        <h2 id="pay-heading">Send a tip via UPI</h2>
+        <p>Send an optional tip to {AUTHOR.name}.</p>
+        <div id="tip-options" hidden>
+          <fieldset>
+            <legend>Suggested amounts</legend>
+            <div class="amount-options">
+              {tips.map(({ label, amount }) => (
+                <label>
+                  <input class="sr-only" type="radio" name="tip-amount" value={amount.toFixed(2)} />
+                  <span class="amount-option"><span>{label}</span> <span>₹{amount}</span></span>
+                </label>
+              ))}
+              <label class="any-amount">
+                <input class="sr-only" type="radio" name="tip-amount" value="" checked />
+                <span class="amount-option">Any amount</span>
+              </label>
+            </div>
+          </fieldset>
+          <div class="note-field">
+            <label for="tip-note">Payment note <span>(optional)</span></label>
+            <input id="tip-note" type="text" value={defaultNote} maxlength="50" autocomplete="off" />
+          </div>
+        </div>
+        <div class="mobile-payment">
+          <a id="pay-link" class="btn pay" href={paymentUrl}>Open UPI app</a>
+          <p id="ios-payment-note" hidden>Requires Google Pay on iPhone or iPad.</p>
+        </div>
+        <div class="desktop-payment">
+          <div class="upi">
+            <p><strong>UPI ID</strong><br /><code id="support-upi-id">{SUPPORT.upiId}</code></p>
+            <button id="copy-upi" type="button" hidden>Copy UPI ID</button>
+          </div>
+          <p id="copy-status" class="copy-status" role="status"></p>
+        </div>
+      </div>
+      <figure class="desktop-payment">
+        <img id="pay-qr" src={qr} alt="UPI payment QR code" width="176" height="176" />
+        <figcaption>Scan with any UPI app</figcaption>
+      </figure>
+    </section>
+
+    <a class="back" href="/">Back to forecasts</a>
+  </div>
+</Base>
+
+<script>
+  import { renderSVG } from 'uqr';
+
+  const options = document.getElementById('tip-options');
+  const note = document.querySelector<HTMLInputElement>('#tip-note');
+  const payLink = document.querySelector<HTMLAnchorElement>('#pay-link');
+  const qr = document.querySelector<HTMLImageElement>('#pay-qr');
+  if (options && note && payLink && qr) {
+    const payment = new URL(payLink.href);
+    const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent)
+      || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    if (isIOS) {
+      document.getElementById('ios-payment-note')?.removeAttribute('hidden');
+      payLink.setAttribute('aria-describedby', 'ios-payment-note');
+    }
+    const updatePayment = () => {
+      const amount = options.querySelector<HTMLInputElement>('input[name="tip-amount"]:checked')?.value;
+      const message = note.value.trim();
+      if (amount) payment.searchParams.set('am', amount);
+      else payment.searchParams.delete('am');
+      if (message) payment.searchParams.set('tn', message);
+      else payment.searchParams.delete('tn');
+      const url = payment.href.replaceAll('+', '%20');
+      const appUrl = isIOS ? `gpay://${url.replace('upi://', 'upi/')}` : url;
+      if (appUrl === payLink.href) return;
+      payLink.href = appUrl;
+      qr.src = `data:image/svg+xml,${encodeURIComponent(renderSVG(url, { border: 4, ecc: 'M' }))}`;
+    };
+    options.addEventListener('input', updatePayment);
+    updatePayment();
+    options.hidden = false;
+  }
+
+  const copy = document.querySelector<HTMLButtonElement>('#copy-upi');
+  const upiId = document.getElementById('support-upi-id')?.textContent;
+  const status = document.getElementById('copy-status');
+
+  if (copy && upiId && status && navigator.clipboard) {
+    copy.hidden = false;
+    copy.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(upiId);
+        status.textContent = 'UPI ID copied.';
+      } catch {
+        status.textContent = 'Couldn’t copy. Select and copy the UPI ID above.';
+      }
+    });
+  }
+</script>
+
+<style>
+  .support-page { max-width: 48rem; gap: var(--s5); }
+  .chai-mark {
+    display: inline-grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    margin-bottom: var(--s4);
+    border-radius: var(--r-sheet);
+    background: var(--chai);
+    color: var(--chai-fg);
+  }
+  .payment {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    gap: var(--s5);
+    padding: var(--s5);
+    border: 1px solid var(--line);
+    border-radius: var(--r-sheet);
+    background: var(--surface);
+  }
+  h2 { font-size: var(--fs-lg); }
+  .payment-details > p { margin: var(--s2) 0 0; color: var(--muted); }
+  fieldset { min-width: 0; margin: var(--s4) 0 0; padding: 0; border: 0; }
+  legend { margin-bottom: var(--s2); padding: 0; font-size: var(--fs-xs); font-weight: 650; }
+  .amount-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s2); }
+  .amount-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s2);
+    min-height: 44px;
+    padding: 0 var(--s3);
+    border: 1px solid var(--line);
+    border-radius: var(--r-ctl);
+    font-size: var(--fs-xs);
+    font-weight: 650;
+    cursor: pointer;
+  }
+  .any-amount { grid-column: 1 / -1; justify-self: start; }
+  .amount-options label:hover .amount-option { background: var(--surface-2); }
+  .amount-options input:checked + .amount-option { border-color: var(--accent); background: var(--accent-soft); }
+  .amount-options input:focus-visible + .amount-option { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .note-field { display: grid; gap: var(--s2); margin-top: var(--s4); }
+  .note-field label { font-size: var(--fs-xs); font-weight: 650; }
+  .note-field label span { color: var(--muted); font-weight: 400; }
+  .note-field input {
+    width: 100%;
+    min-height: 44px;
+    padding: 0 var(--s3);
+    border: 1px solid var(--line);
+    border-radius: var(--r-ctl);
+    background: var(--bg);
+    color: var(--fg);
+    font: inherit;
+  }
+  .pay { margin-top: var(--s4); background: var(--chai); color: var(--chai-fg); }
+  .pay:hover { background: var(--chai-hover); }
+  .mobile-payment { display: none; }
+  .mobile-payment p, .copy-status { margin: var(--s2) 0 0; color: var(--muted); font-size: var(--fs-xs); }
+  .upi {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s2) var(--s4);
+    margin-top: var(--s5);
+    padding-top: var(--s3);
+    border-top: 1px solid var(--line);
+  }
+  .upi p, figure { margin: 0; }
+  code { font: var(--fs-xs) var(--mono); user-select: all; }
+  .upi button {
+    min-height: 44px;
+    padding: 0 var(--s3);
+    border: 1px solid var(--line);
+    border-radius: var(--r-ctl);
+    background: var(--surface);
+    color: var(--fg);
+    font: 600 var(--fs-xs) var(--font);
+    cursor: pointer;
+  }
+  .upi button:hover { background: var(--surface-2); }
+  .copy-status:empty { margin: 0; }
+  figure { max-width: 100%; text-align: center; }
+  figure img { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+  figcaption { margin-top: var(--s2); color: var(--muted); font-size: var(--fs-xs); }
+  .back { justify-self: start; min-height: 44px; display: flex; align-items: center; text-decoration: underline; }
+  @media (max-width: 559px), (pointer: coarse) {
+    .mobile-payment { display: block; }
+    .desktop-payment { display: none; }
+    .payment { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

@@ -18,19 +18,19 @@ const lead = {
 
 const effort = papers > 1 ? `digging through ${papers} past papers` : 'figuring out what to revise first';
 const why = {
-  end: `I built KTUPredict so you don’t spend the night ${effort} — free, no ads, no sign-up. If it saved you an hour, a cup of chai keeps new courses coming.`,
-  result: 'I built KTUPredict to keep exam prep focused — free, no ads, no sign-up. If the forecast helped you pass or save time, a cup of chai keeps new courses coming.',
-  guide: 'I put these worked checks together so you can revise faster — free, no ads, no sign-up. If this guide saved you time tonight, a cup of chai keeps more coming.',
-  about: 'I run KTUPredict without ads, paywalls, or accounts. If the forecasts saved you time before an exam, a cup of chai helps keep new courses coming.',
+  end: `I built KTUPredict so you don’t spend the night ${effort} — free, no ads, no sign-up. If it saved you an hour, a cup of chaya keeps new courses coming.`,
+  result: 'I built KTUPredict to keep exam prep focused — free, no ads, no sign-up. If the forecast helped you pass or save time, a cup of chaya keeps new courses coming.',
+  guide: 'I put these worked checks together so you can revise faster — free, no ads, no sign-up. If this guide saved you time tonight, a cup of chaya keeps more coming.',
+  about: 'I run KTUPredict without ads, paywalls, or accounts. If the forecasts saved you time before an exam, a cup of chaya helps keep new courses coming.',
 }[variant];
 ---
 <aside class:list={['support', variant]} aria-label="Support KTUPredict">
   <p class="lead">{lead}</p>
   <p class="why">{why}</p>
   <div class="cta">
-    <a class="chai" href={SUPPORT.url} rel="noopener noreferrer" target="_blank">
+    <a class="chai" href={SUPPORT.url}>
       <ChaiIcon size={18} />
-      Buy me a chai<span class="sr-only"> (opens in a new tab)</span>
+      Buy me a chaya
     </a>
     <span class="reassure">Free forever · No sign-up needed</span>
   </div>

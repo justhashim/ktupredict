@@ -214,24 +214,22 @@ test('breadcrumb separator is silent to screen readers', () => {
   assert.match(readPage('branch/cse/2024/s5'), /content:\s*"\/"\s*\/\s*""/);
 });
 
-test('every buymeachai.in link on every built page is the SUPPORT url, opens safely, and the header carries one', () => {
+test('chai links point to the local UPI support page and stay in the same tab', () => {
   const walk = (d: string): string[] => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(path.join(d, e.name)) : e.name.endsWith('.html') ? [path.join(d, e.name)] : []);
   let seen = 0;
   for (const f of walk(DIST)) {
     const h = fs.readFileSync(f, 'utf8');
-    for (const [tag] of h.matchAll(/<a\b[^>]*buymeachai\.in[^>]*>/g)) {
+    assert.doesNotMatch(h, /buymeachai\.in/, f);
+    for (const [tag] of h.matchAll(/<a\b[^>]*href="\/support\/"[^>]*>/g)) {
       seen++;
-      assert.ok(tag.includes(`href="${SUPPORT.url}"`), `${f}: ${tag}`);
-      assert.ok(/rel="noopener noreferrer"/.test(tag), `${f}: rel`);
-      assert.ok(/target="_blank"/.test(tag), `${f}: target`);
+      assert.doesNotMatch(tag, /\btarget=/, `${f}: ${tag}`);
     }
-    assert.ok(!/buymeachai\.in/.test(h.replace(/<a\b[^>]*buymeachai\.in[^>]*>/g, '')), `${f}: buymeachai outside an anchor href`);
   }
   assert.ok(seen > 5);
   const home = readPage('');
   const header = home.slice(home.indexOf('<header'), home.indexOf('</header>'));
   assert.ok(header.includes(SUPPORT.url));
-  assert.match(textOf(header), /Buy me a chai/);
+  assert.match(textOf(header), /Buy me a chaya/);
   assert.ok(readPage('about').includes('class="support about"'));
   assert.ok(readPage('study/PCEOT503').includes('class="support guide"'));
   assert.match(textOf(readPage('PCCST502')), /digging through \d+ past papers/);
@@ -239,12 +237,12 @@ test('every buymeachai.in link on every built page is the SUPPORT url, opens saf
   assert.doesNotMatch(textOf(readPage('PCEOT503')), /digging through \d+ past papers/);
 });
 
-test('support, header, request and rail links that open a new tab say so to screen readers', () => {
+test('request and share links that open a new tab say so to screen readers', () => {
   const NOTICE = /<span class="sr-only"[^>]*> \(opens in a new tab\)<\/span>/;
-  for (const route of ['', 'PCCST503', 'ARC502', 'PCCST501']) {
+  for (const route of ['PCCST503', 'PCCST501']) {
     const h = readPage(route);
     const links = [...h.matchAll(/<a\b[^>]*target="_blank"[^>]*>[\s\S]*?<\/a>/g)].map((m) => m[0])
-      .filter((a) => /buymeachai\.in|forms\/d\/e|wa\.me/.test(a));
+      .filter((a) => /forms\/d\/e|wa\.me/.test(a));
     assert.ok(links.length > 0, route);
     for (const a of links) assert.match(a, NOTICE, `${route}: ${a.slice(0, 120)}`);
   }

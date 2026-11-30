@@ -26,10 +26,9 @@ const themes = [
         </span>
         <kbd aria-hidden="true">Ctrl K</kbd>
       </a>
-      <a href={SUPPORT.url} rel="noopener noreferrer" target="_blank" class="support-link">
+      <a href={SUPPORT.url} class="support-link" aria-current={Astro.url.pathname === SUPPORT.url ? 'page' : undefined}>
         <ChaiIcon size={14} />
-        <span>Buy me a chai</span>
-        <span class="sr-only"> (opens in a new tab)</span>
+        <span>Buy me a chaya</span>
       </a>
       <button class="theme-trigger" id="theme-trigger" type="button" popovertarget="theme-picker" aria-label="Change theme" title="Change theme" hidden>
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

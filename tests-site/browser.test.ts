@@ -1,8 +1,9 @@
 import test, { after, before } from 'node:test';
 import assert from 'node:assert/strict';
 import type http from 'node:http';
-import { chromium, type Browser } from 'playwright';
+import { chromium, devices, type Browser } from 'playwright';
 import { loadFixture, serveDist } from './helpers.ts';
+import { SUPPORT } from '../src/site.config.ts';
 
 let server: http.Server;
 let base = '';
@@ -379,7 +380,73 @@ test('header chai link fits 360px phones in one row and post-PDF chai nudge appe
   assert.equal(await railChai.isVisible(), true);
   const nudgeBox = (await railChai.locator('a').boundingBox())!;
   assert.ok(nudgeBox.height >= 44, JSON.stringify(nudgeBox));
+  await railChai.getByRole('link', { name: 'Buy me a chaya' }).click();
+  assert.equal(new URL(page.url()).pathname, SUPPORT.url);
+  const payment = new URL((await page.getByRole('link', { name: 'Open UPI app' }).getAttribute('href'))!);
+  assert.equal(payment.protocol, 'upi:');
+  assert.equal(payment.hostname, 'pay');
+  assert.equal(payment.searchParams.get('pa'), SUPPORT.upiId);
+  assert.equal(payment.searchParams.get('cu'), 'INR');
+  assert.equal(payment.searchParams.has('am'), false);
+  const qr = page.locator('#pay-qr');
+  assert.equal(await qr.isVisible(), false);
+  assert.equal(await page.locator('#copy-upi').isVisible(), false);
+  const originalQr = await qr.getAttribute('src');
+  const payLink = page.getByRole('link', { name: 'Open UPI app' });
+  for (const amount of [20, 60, 100, 250]) {
+    await page.getByText(`₹${amount}`, { exact: true }).click();
+    const preset = new URL((await payLink.getAttribute('href'))!);
+    assert.equal(preset.searchParams.get('am'), amount.toFixed(2));
+    assert.equal(preset.searchParams.get('pa'), SUPPORT.upiId);
+    assert.notEqual(await qr.getAttribute('src'), originalQr);
+  }
+  await page.getByText('Any amount', { exact: true }).click();
+  assert.equal(await payLink.getAttribute('href'), payment.href);
+  assert.equal(await qr.getAttribute('src'), originalQr);
+
+  const note = page.getByRole('textbox', { name: 'Payment note (optional)' });
+  assert.equal(await note.inputValue(), 'KTUPredict chaya');
+  await page.getByText('₹60', { exact: true }).click();
+  const presetQr = await qr.getAttribute('src');
+  const message = 'Thanks for the notes & papers! ☕';
+  await note.fill(message);
+  const withNote = new URL((await payLink.getAttribute('href'))!);
+  assert.equal(withNote.searchParams.get('tn'), message);
+  assert.equal(withNote.searchParams.get('am'), '60.00');
+  assert.notEqual(await qr.getAttribute('src'), presetQr);
+  await note.clear();
+  assert.equal(new URL((await payLink.getAttribute('href'))!).searchParams.has('tn'), false);
+
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+  await page.setViewportSize({ width: 1024, height: 800 });
+  assert.equal(await payLink.isVisible(), false);
+  await qr.waitFor({ state: 'visible' });
+  assert.equal(await qr.evaluate((img: HTMLImageElement) => img.naturalWidth > 0), true);
+  await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.getByRole('button', { name: 'Copy UPI ID' }).click();
+  await page.getByRole('status').getByText('UPI ID copied.').waitFor();
+  assert.equal(await page.evaluate(() => navigator.clipboard.readText()), SUPPORT.upiId);
   await page.close();
+});
+
+test('iPhone uses the Google Pay iOS link with the selected amount and note', async () => {
+  const page = await browser.newPage(devices['iPhone 13']);
+  try {
+    await page.goto(`${base}${SUPPORT.url}`);
+    const pay = page.getByRole('link', { name: 'Open UPI app' });
+    await page.getByText('₹250', { exact: true }).click();
+    await page.getByLabel('Payment note (optional)').fill('Thanks!');
+    const url = new URL((await pay.getAttribute('href'))!);
+    assert.equal(`${url.protocol}//${url.hostname}${url.pathname}`, 'gpay://upi/pay');
+    assert.equal(url.searchParams.get('pa'), SUPPORT.upiId);
+    assert.equal(url.searchParams.get('am'), '250.00');
+    assert.equal(url.searchParams.get('tn'), 'Thanks!');
+    assert.equal(await page.getByText('Requires Google Pay on iPhone or iPad.').isVisible(), true);
+    assert.equal(await page.locator('#pay-qr').isVisible(), false);
+    assert.equal(await page.locator('#copy-upi').isVisible(), false);
+  } finally {
+    await page.close();
+  }
 });
 
 test('browse by branch shows 3 equal-sized boxes per row on desktop', async () => {

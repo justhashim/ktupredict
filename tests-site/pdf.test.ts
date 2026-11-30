@@ -5,7 +5,7 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { pageExists, readPage, textOf } from './helpers.ts';
 import { getCourses } from '../src/lib/courses.ts';
-import { SUPPORT } from '../src/site.config.ts';
+import { SITE, SUPPORT } from '../src/site.config.ts';
 
 const live = getCourses();
 const norm = (s: string) => s.replace(/\s+/g, ' ');
@@ -56,6 +56,8 @@ test('every PDF keeps both supplied covers and has a faint logo on every questio
   const backPage = 'data/pdf/KTUPredict-A4-Back-Page.pdf';
   const backImage = pageImage(backPage, 1);
   const backLinks = annotationLinks(backPage).map((link) => link.url).sort();
+  const supportUrl = new URL(SUPPORT.url, SITE.url).href;
+  assert.ok(backLinks.includes(supportUrl), 'back page support link');
   for (const c of live) {
     for (const set of ['set1', 'set2'] as const) {
       const rel = c.pdf[set];
@@ -68,7 +70,7 @@ test('every PDF keeps both supplied covers and has a faint logo on every questio
       const links = annotationLinks(file);
       const frontLinks = links.filter((link) => link.page === 1).map((link) => link.url);
       assert.ok(frontLinks.includes('https://ktupredict.live/'), `${file} cover link`);
-      assert.ok(frontLinks.includes(SUPPORT.url), `${file} cover support link`);
+      assert.ok(frontLinks.includes(supportUrl), `${file} cover support link`);
       assert.deepEqual(links.filter((link) => link.page === last).map((link) => link.url).sort(), backLinks, `${file} back page links`);
       assert.ok(!links.some((link) => link.page > 1 && link.page < last), `${file} question pages have no links`);
       for (let p = 2; p < last; p++) {
