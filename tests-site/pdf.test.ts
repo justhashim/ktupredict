@@ -11,7 +11,9 @@ const live = getCourses();
 const norm = (s: string) => s.replace(/\s+/g, ' ');
 const pdfText = (file: string, extra: string[] = []) => norm(execFileSync('pdftotext', [...extra, file, '-']).toString());
 const pages = (file: string) => Number(/Pages:\s+(\d+)/.exec(execFileSync('pdfinfo', [file]).toString())![1]);
-const firstPageImage = (file: string) => execFileSync('pdftoppm', ['-f', '1', '-l', '1', '-r', '35', '-singlefile', '-png', file]);
+const pageImage = (file: string, page: number) => execFileSync('pdftoppm', ['-f', String(page), '-l', String(page), '-r', '35', '-singlefile', '-png', file]);
+const annotationLinks = (file: string) => [...execFileSync('pdfinfo', ['-url', file]).toString().matchAll(/^\s*(\d+)\s+Annotation\s+(\S+)\s*$/gm)]
+  .map(([, page, url]) => ({ page: Number(page), url }));
 const extraText = /Thank you for downloading|Support KTUPredict|not affiliated|not an official KTU paper|most repeated past questions|answer key|worked answer|ktupredict\.live/i;
 
 test('print routes exist for each set, with no site chrome, and are noindex', () => {
@@ -40,7 +42,7 @@ test('every live course has its question-only PDFs on disk', () => {
       assert.ok(fs.existsSync(file), `${file} missing: run pnpm run pdf`);
       const firstQuestionPage = pdfText(file, ['-f', '2', '-l', '2']);
       assert.ok(firstQuestionPage.includes(`Course Code: ${c.code} Course Name: ${c.name} Max. Marks: ${c.pattern.total}`), `${file} course heading`);
-      const t = pdfText(file, ['-f', '2']);
+      const t = pdfText(file, ['-f', '2', '-l', String(pages(file) - 1)]);
       assert.match(t, /PART A/i);
       assert.match(t, /PART B/i);
       assert.doesNotMatch(t, extraText);
@@ -49,20 +51,27 @@ test('every live course has its question-only PDFs on disk', () => {
   }
 });
 
-test('every PDF keeps the supplied cover and has a faint logo on every question page', () => {
-  const cover = firstPageImage('data/pdf/KTUPredict-A4-Cover.pdf');
+test('every PDF keeps both supplied covers and has a faint logo on every question page', () => {
+  const cover = pageImage('data/pdf/KTUPredict-A4-Cover.pdf', 1);
+  const backPage = 'data/pdf/KTUPredict-A4-Back-Page.pdf';
+  const backImage = pageImage(backPage, 1);
+  const backLinks = annotationLinks(backPage).map((link) => link.url).sort();
   for (const c of live) {
     for (const set of ['set1', 'set2'] as const) {
       const rel = c.pdf[set];
       if (!rel) continue;
       const file = path.join('public', rel);
-      assert.ok(firstPageImage(file).equals(cover), `${file} first page matches the supplied cover`);
+      const last = pages(file);
+      assert.ok(pageImage(file, 1).equals(cover), `${file} first page matches the supplied cover`);
+      assert.ok(pageImage(file, last).equals(backImage), `${file} last page matches the supplied back page`);
       assert.match(pdfText(file, ['-f', '2', '-l', '2']), /PART A/);
-      const links = execFileSync('pdfinfo', ['-url', file]).toString();
-      assert.match(links, /^\s*1\s+Annotation\s+https:\/\/ktupredict\.live\/$/m, `${file} cover link`);
-      assert.ok(links.split('\n').some((line) => norm(line.trim()) === `1 Annotation ${SUPPORT.url}`), `${file} cover support link`);
-      assert.doesNotMatch(links, /^\s*(?:[2-9]|\d{2,})\s+Annotation/m, `${file} question pages have no links`);
-      for (let p = 2; p <= pages(file); p++) {
+      const links = annotationLinks(file);
+      const frontLinks = links.filter((link) => link.page === 1).map((link) => link.url);
+      assert.ok(frontLinks.includes('https://ktupredict.live/'), `${file} cover link`);
+      assert.ok(frontLinks.includes(SUPPORT.url), `${file} cover support link`);
+      assert.deepEqual(links.filter((link) => link.page === last).map((link) => link.url).sort(), backLinks, `${file} back page links`);
+      assert.ok(!links.some((link) => link.page > 1 && link.page < last), `${file} question pages have no links`);
+      for (let p = 2; p < last; p++) {
         const image = execFileSync('pdftoppm', ['-gray', '-singlefile', '-r', '36', '-f', String(p), '-l', String(p), file]);
         const pgmHeader = /^P5\n\d+ \d+\n255\n/.exec(image.toString('latin1', 0, 30));
         assert.ok(pgmHeader, `${file} page ${p} grayscale render`);
