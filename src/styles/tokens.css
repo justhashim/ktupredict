@@ -3,17 +3,19 @@
 
 /* Neutral reading surfaces; Serenity blue (#B3CEE5, Canva) marks selections. */
 :root {
-  --bg: light-dark(#f7f8fa, #1a1d23);
-  --surface: light-dark(#fdfdfe, #22262e);
-  --surface-2: light-dark(#edf0f3, #2b303a);
-  --fg: light-dark(#202630, #eff1f4);
-  --muted: light-dark(#535f6e, #b9c1cc);
-  --line: light-dark(#d9dee5, #3d444f);
+  --bg: light-dark(#f7f8fa, #161c25);
+  --surface: light-dark(#fdfdfe, #202834);
+  --surface-2: light-dark(#edf0f3, #293441);
+  --fg: light-dark(#202630, #e9eef5);
+  --muted: light-dark(#535f6e, #b4c1d0);
+  --line: light-dark(#d9dee5, #3b4858);
   --accent-fill: #b3cee5;
   --accent-fill-fg: #213e5a;
   --accent: light-dark(#2d587d, var(--accent-fill));
   --accent-fg: light-dark(#fdfdfe, var(--accent-fill-fg));
-  --accent-soft: light-dark(#e8eff6, #2a3543);
+  --accent-soft: light-dark(#e8eff6, #2a3a4d);
+  --accent-panel: light-dark(var(--accent-fill), #273b51);
+  --accent-panel-fg: light-dark(var(--accent-fill-fg), #dceaf6);
   --ink: var(--fg); --rule: var(--line); --link: var(--accent); --focus: var(--accent);
   --blue: var(--accent);
   --success: light-dark(#365a77, #bdd3ec);

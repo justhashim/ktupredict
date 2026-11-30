@@ -150,8 +150,9 @@ const excerpt = sample ? sample.topics.slice(0, 5) : [];
     --paper-padding: clamp(12px, 3vw, 28px);
     min-width: 0;
     padding: var(--paper-padding);
-    background: var(--accent-fill);
-    color: var(--accent-fill-fg);
+    background: var(--accent-panel);
+    color: var(--accent-panel-fg);
+    box-shadow: inset 0 0 0 1px light-dark(transparent, #405772);
     border-radius: var(--r-sheet);
   }
   .excerpt-caption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s1) var(--s3); margin: 0 0 var(--s3); font: 600 var(--fs-xs)/1.5 var(--mono); }
@@ -161,7 +162,7 @@ const excerpt = sample ? sample.topics.slice(0, 5) : [];
     color: var(--fg);
     border: 1px solid var(--line);
     border-radius: var(--r-ctl);
-    box-shadow: 0 4px 0 rgb(33 62 90 / .24);
+    box-shadow: 0 4px 0 light-dark(rgb(33 62 90 / .24), transparent);
   }
   .excerpt-head { display: grid; gap: var(--s1); padding-block: var(--s4) var(--s3); }
   .preview-code { margin: 0; color: var(--muted); font: 600 var(--fs-xs)/1.4 var(--mono); }
