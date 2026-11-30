@@ -42,7 +42,7 @@ const aTotal = course.pattern.part_a * course.pattern.part_a_marks;
     <h1>{course.code} {course.name}</h1>
     <p class="max">
       <span>Practice paper · maximum marks {course.pattern.total}</span>
-      <span>Thank you for downloading! · <a href={SUPPORT.url}>Support KTUPredict</a></span>
+      <span>Thank you for downloading! · <a href={SUPPORT.url} rel="noopener noreferrer" target="_blank">Support KTUPredict<span class="sr-only"> (opens in a new tab)</span></a></span>
     </p>
     <h2>PART A <span class="rule">Answer all questions. Each carries {course.pattern.part_a_marks} marks. ({aTotal} marks)</span></h2>
     <ol class="qs">
@@ -92,6 +92,7 @@ const aTotal = course.pattern.part_a * course.pattern.part_a_marks;
   h1 { font: 700 15pt system-ui, sans-serif; margin: 0 0 2px; }
   .max { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; margin: 0 0 12px; font: 10pt system-ui, sans-serif; color: #333; }
   .max a { color: inherit; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   h2 { font: 700 11.5pt system-ui, sans-serif; margin: 14px 0 6px; border-bottom: 1px solid #888; padding-bottom: 3px; }
   h2 .rule { font-weight: 400; font-size: 9.5pt; margin-left: 6px; }
   h3 { font: 700 10pt system-ui, sans-serif; margin: 10px 0 4px; }
