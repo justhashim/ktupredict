@@ -3,24 +3,24 @@
 
 /* Neutral reading surfaces; Serenity blue (#B3CEE5, Canva) marks selections. */
 :root {
-  --bg: light-dark(#f7f8fa, #161c25);
-  --surface: light-dark(#fdfdfe, #202834);
-  --surface-2: light-dark(#edf0f3, #293441);
-  --fg: light-dark(#202630, #e9eef5);
-  --muted: light-dark(#535f6e, #b4c1d0);
-  --line: light-dark(#d9dee5, #3b4858);
+  --bg: light-dark(#f7f8fa, #000);
+  --surface: light-dark(#fdfdfe, #111);
+  --surface-2: light-dark(#edf0f3, #1c1c1c);
+  --fg: light-dark(#202630, #ededed);
+  --muted: light-dark(#535f6e, #bcbcbc);
+  --line: light-dark(#d9dee5, #3a3a3a);
   --accent-fill: #b3cee5;
   --accent-fill-fg: #213e5a;
   --accent: light-dark(#2d587d, var(--accent-fill));
   --accent-fg: light-dark(#fdfdfe, var(--accent-fill-fg));
-  --accent-soft: light-dark(#e8eff6, #2a3a4d);
-  --accent-panel: light-dark(var(--accent-fill), #273b51);
-  --accent-panel-fg: light-dark(var(--accent-fill-fg), #dceaf6);
-  --accent-panel-edge: light-dark(transparent, #405772);
+  --accent-soft: light-dark(#e8eff6, #212121);
+  --accent-panel: light-dark(var(--accent-fill), #1a1a1a);
+  --accent-panel-fg: light-dark(var(--accent-fill-fg), var(--fg));
+  --accent-panel-edge: light-dark(transparent, var(--line));
   --ink: var(--fg); --rule: var(--line); --link: var(--accent); --focus: var(--accent);
   --blue: var(--accent);
   --success: light-dark(#365a77, #bdd3ec);
-  --success-bg: light-dark(#e5eef7, #283b52);
+  --success-bg: light-dark(#e5eef7, #242424);
   --caution: light-dark(#795417, #e7bf7e);
   --past: var(--muted);
   --warn: light-dark(#953d30, #f2ad9e);
@@ -55,18 +55,18 @@
   :root:not([data-theme]) { color-scheme: dark; }
 }
 :root:is([data-theme="blue"], [data-theme="black"]) { color-scheme: dark; }
-:root[data-theme="black"] {
-  --bg: #000;
-  --surface: #111;
-  --surface-2: #1c1c1c;
-  --fg: #ededed;
-  --muted: #bcbcbc;
-  --line: #3a3a3a;
-  --accent-soft: #212121;
-  --accent-panel: #1a1a1a;
-  --accent-panel-fg: var(--fg);
-  --accent-panel-edge: var(--line);
-  --success-bg: #242424;
+:root[data-theme="blue"] {
+  --bg: #161c25;
+  --surface: #202834;
+  --surface-2: #293441;
+  --fg: #e9eef5;
+  --muted: #b4c1d0;
+  --line: #3b4858;
+  --accent-soft: #2a3a4d;
+  --accent-panel: #273b51;
+  --accent-panel-fg: #dceaf6;
+  --accent-panel-edge: #405772;
+  --success-bg: #283b52;
 }
 
 /* status chips */
