@@ -65,6 +65,20 @@ export function trackPostHogEvents(): void {
     }
   }, true);
 
+  window.addEventListener('ktu:topic-filter', (event: Event) => {
+    const module = (event as CustomEvent<{ module?: unknown }>).detail?.module;
+    if (module === 'all' || (typeof module === 'string' && /^\d+$/.test(module))) {
+      capture('topic_filter_selected', { course, module, path });
+    }
+  });
+
+  window.addEventListener('ktu:theme-change', (event: Event) => {
+    const theme = (event as CustomEvent<{ theme?: unknown }>).detail?.theme;
+    if (theme === 'system' || theme === 'light' || theme === 'dark' || theme === 'blue') {
+      capture('theme_changed', { theme, path });
+    }
+  });
+
   let lastQuery = '';
   window.addEventListener('ktu:search', (event: Event) => {
     const detail = (event as CustomEvent<{ query?: string; hits?: number }>).detail;
@@ -74,6 +88,7 @@ export function trackPostHogEvents(): void {
     lastQuery = query;
     capture('search_performed', {
       query,
+      query_length: query.length,
       hits,
       zero_results: hits === 0,
       path,
