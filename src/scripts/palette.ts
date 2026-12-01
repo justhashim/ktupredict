@@ -17,6 +17,15 @@ const load = (): Promise<void> => {
 
 if (dlg && input && list && typeof dlg.showModal === 'function') {
   let active = -1;
+  let searchTimer: number | undefined;
+  const emitSearch = (query: string, hitsCount: number): void => {
+    window.clearTimeout(searchTimer);
+    const trimmed = query.trim();
+    if (trimmed.length < 2) return;
+    searchTimer = window.setTimeout(() => {
+      window.dispatchEvent(new CustomEvent('ktu:search', { detail: { query: trimmed, hits: hitsCount } }));
+    }, 700);
+  };
   const rows = (): HTMLAnchorElement[] => [...list.querySelectorAll<HTMLAnchorElement>('a.p-row')];
 
   const setActive = (i: number): void => {
@@ -53,6 +62,7 @@ if (dlg && input && list && typeof dlg.showModal === 'function') {
       return;
     }
     const { ready, rest } = groupHits(index, q);
+    emitSearch(q, ready.length + rest.length);
     if (ready.length + rest.length === 0) {
       const p = document.createElement('p');
       p.className = 'p-empty';

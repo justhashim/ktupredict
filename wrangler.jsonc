@@ -12,10 +12,11 @@
     "binding": "ASSETS",
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page",
-    "run_worker_first": ["/api/measure", "/api/measure/"]
+    "run_worker_first": ["/api/measure", "/api/measure/", "/ph/*"]
   },
   "vars": {
-    "AUDIENCE_ORIGIN": "https://www.ktupredict.live"
+    "AUDIENCE_ORIGIN": "https://www.ktupredict.live",
+    "POSTHOG_REGION": "eu"
   },
   "observability": {
     "enabled": false,
