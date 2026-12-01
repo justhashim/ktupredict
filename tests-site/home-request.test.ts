@@ -178,6 +178,7 @@ test('no horizontal scroll at 360px: picker rows, hero rows and the no-match sta
   await page.locator('#search-list a.req').waitFor();
   w = await noScroll(page);
   assert.ok(w[0] <= w[1], `no match: scrollWidth ${w[0]} > ${w[1]}`);
+  await page.locator('#search').press('Escape');
   await page.locator('.reqstrip summary').click();
   await page.locator('#request-search').fill('a');
   await page.locator('#request-search-list a').first().waitFor();

@@ -1,38 +1,21 @@
 ---
 import Base from '../layouts/Base.astro';
-import ExamResultsSummary from '../components/ExamResultsSummary.astro';
 import SearchBox from '../components/SearchBox.astro';
-import TopicRow from '../components/TopicRow.astro';
 import { getArchiveCourses, getCatalogue, getLiveCourses } from '../lib/courses.ts';
 import BranchIcon from '../components/BranchIcon.astro';
 import { BRANCHES, SCHEMES } from '../lib/branches.ts';
 import { FORM } from '../site.config.ts';
 
-const live = new Map(getLiveCourses().map((c) => [c.code, c]));
-const archived = getArchiveCourses();
+const readyList = [...getLiveCourses(), ...getArchiveCourses()];
 const catalogue = getCatalogue();
-const readyCodes = new Set([...getLiveCourses(), ...archived].map((c) => c.code));
+const readyCodes = new Set(readyList.map((c) => c.code));
 const tilesFor = (scheme: string) => BRANCHES.map((b) => {
   const entries = catalogue.filter((e) => e.branches.includes(b.name) && e.scheme === scheme);
   return { ...b, count: entries.length, ready: entries.filter((e) => readyCodes.has(e.code)).length };
 }).filter((t) => t.count > 0);
 // A scheme with no tiles gets no radio and no grid
 const schemes = SCHEMES.map((sc) => ({ ...sc, tiles: tilesFor(sc.id) })).filter((sc) => sc.tiles.length > 0);
-const ready = [...live.values()];
-const readyList = [...ready, ...archived];
-const SKIP = new Set(['and', 'of', 'to', 'the', 'in', 'for', '&']);
-// "Design and Analysis of Algorithms" -> "DAA"; a one-word name keeps its course code
-const short = (c: { code: string; name: string }) => {
-  const w = c.name.split(/\s+/).filter((x) => x && !SKIP.has(x.toLowerCase()));
-  return w.length >= 2 && w.length <= 6 ? w.map((x) => x[0]).join('').toUpperCase() : c.code;
-};
-const statusOf = (c: (typeof readyList)[number]) => c.status === 'archive' ? `Exam over: ${c.archive!.score}/${c.archive!.total}` : c.first_exam ? 'First exam' : c.practice_forecast ? 'Practice forecast' : c.released_under_bar ? 'Released early' : 'Forecast';
-// A real excerpt: the top of a live course whose top topics read as real topics, never keyword bags
-// ("Module 4: board, arduino, uno"). Prefer the course with the most ranked topics among those.
-const KEYWORD_BAG = /^Module \d+: \w+, \w+/;
-const readsWell = (c: (typeof ready)[number]) => c.topics.slice(0, 5).length === 5 && c.topics.slice(0, 5).every((t) => !KEYWORD_BAG.test(t.name));
-const sample = [...ready].filter(readsWell).sort((a, b) => b.topics.length - a.topics.length)[0] ?? null;
-const excerpt = sample ? sample.topics.slice(0, 5) : [];
+const statusOf = (c: (typeof readyList)[number]) => c.status === 'archive' ? 'Exam over' : c.first_exam ? 'First exam' : c.practice_forecast ? 'Practice forecast' : c.released_under_bar ? 'Released early' : 'Forecast';
 ---
 <Base title="KTU Important Topics & Predicted Question Papers | KTUPredict" description="Find important topics, predicted question papers and notes for your KTU B.Tech exams. Search by course code or browse the 2024 and 2019 schemes by branch.">
   <div class="wrap">
@@ -45,39 +28,6 @@ const excerpt = sample ? sample.topics.slice(0, 5) : [];
         <SearchBox picks={false} />
       </div>
     </section>
-    <div class="forecast-evidence">
-      <div class="exam-results">
-        <ExamResultsSummary compact />
-        {archived.length > 0 && (
-          <div id="how-we-did" class="proofs">
-            {archived.map((c) => (
-              <p class="proof">{short(c)} · {c.archive!.exam}: Top {c.archive!.n} topics covered <span class="hl">{c.archive!.score}/{c.archive!.total}</span> on the exam (random picks: {c.archive!.random}/{c.archive!.total}). <a href={`/${c.code}/`}>See {short(c)} exam results</a></p>
-            ))}
-          </div>
-        )}
-      </div>
-      {sample && excerpt.length > 0 && (
-        <aside class="excerpt" aria-labelledby="ex-h">
-          <p class="excerpt-caption"><span>Sample forecast</span><span>First {excerpt.length} topics</span></p>
-          <div class="excerpt-sheet">
-            <div class="excerpt-head">
-              <p class="preview-code">{sample.code}</p>
-              <h2 id="ex-h">
-                <a href={`/${sample.code}/`}>{sample.name}</a>
-              </h2>
-            </div>
-            <ol class="board">
-              {excerpt.map((t) => (
-                <TopicRow t={t} anchor={false} showPast={false} firstExam={sample.first_exam} practiceForecast={sample.practice_forecast} />
-              ))}
-            </ol>
-            <a class="forecast-link" href={`/${sample.code}/`}>
-              See the {sample.name} forecast <span aria-hidden="true">→</span>
-            </a>
-          </div>
-        </aside>
-      )}
-    </div>
     <div class="reqstrip" id="request">
       <details>
         <summary>Can't find your course? <span class="rq">Request it</span></summary>
@@ -149,48 +99,9 @@ const excerpt = sample ? sample.topics.slice(0, 5) : [];
   .hero h1 { font-size: clamp(2.25rem, 1.55rem + 2.65vw, 4rem); line-height: 1.06; font-weight: 600; letter-spacing: -.04em; text-wrap: balance; }
   .hero .lede { margin: 0; max-width: 60ch; }
   .hero-search { width: min(100%, 36rem); }
-  .forecast-evidence, .exam-results { display: grid; gap: 24px; align-content: start; }
-  @media (min-width: 900px) {
-    .forecast-evidence:has(.excerpt) { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 40px; align-items: start; }
-  }
   @media (max-width: 599px) {
     .hero { gap: 20px; padding-block: 16px 12px; }
   }
-  .excerpt {
-    --paper-padding: 16px;
-    min-width: 0;
-  }
-  @media (min-width: 900px) { .excerpt { --paper-padding: 24px; } }
-  .excerpt-caption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; margin: 0 0 8px; color: var(--muted); font: 500 var(--fs-xs)/1.5 var(--mono); }
-  .excerpt-sheet {
-    padding-inline: var(--paper-padding);
-    background: var(--surface);
-    color: var(--fg);
-    border: 1px solid var(--line);
-    border-radius: var(--r-sheet);
-  }
-  .excerpt-head { display: grid; gap: 4px; padding-block: 16px 8px; }
-  .preview-code { margin: 0; color: var(--muted); font: 500 var(--fs-xs)/1.4 var(--mono); }
-  .excerpt h2 { font-size: var(--fs-xl); font-weight: 600; }
-  .excerpt h2 a { display: inline-flex; align-items: center; min-height: 44px; color: var(--fg); }
-  .excerpt h2 a:hover { color: var(--accent); }
-  .excerpt :global(.board) { border-top: 0; }
-  .excerpt :global(.topic) { grid-template-columns: 32px minmax(0, 1fr); gap: var(--s3); padding: var(--s2) 0; }
-  .excerpt :global(.topic .rank) { align-self: stretch; border-inline-end: 1px solid var(--line); }
-  .excerpt :global(.topic:first-child) { background: var(--accent-soft); border-radius: 4px; border-bottom: 0; padding: var(--s3) var(--s2); margin: 0 calc(-1 * var(--s2)) var(--s1); }
-  .excerpt :global(.topic:first-child .rank) { border-color: var(--accent); font-size: 1.125rem; }
-  .excerpt :global(.topic:first-child .tname) { font-size: var(--fs-md); }
-  .excerpt :global(.wbar), .excerpt :global(.file) { display: none; }
-  .forecast-link { display: flex; align-items: center; justify-content: space-between; min-height: 48px; gap: var(--s2); font-weight: 600; }
-  .forecast-link:hover { color: var(--fg); }
-  @media (prefers-reduced-motion: no-preference) {
-    .forecast-link span { transition: transform var(--t-fast) var(--ease); }
-    .forecast-link:is(:hover, :focus-visible) span { transform: translateX(4px); }
-  }
-  .proofs { display: grid; gap: var(--s2); padding-top: var(--s3); border-top: 1px solid var(--line); }
-  .proof { margin: 0; font-size: .875rem; max-width: 50ch; color: var(--muted); }
-  .proof :global(.hl) { color: var(--accent); font-weight: 600; }
-  .proof a { font-weight: 600; white-space: nowrap; }
   /* compact request entry: one line closed; sits above the later sections so its dropdown is not painted under them */
   .reqstrip { position: relative; z-index: 4; }
   .reqstrip summary { display: flex; flex-wrap: wrap; gap: 0 var(--s2); align-items: center; min-height: 44px; cursor: pointer; color: var(--muted); list-style: none; border-radius: var(--r-ctl); }

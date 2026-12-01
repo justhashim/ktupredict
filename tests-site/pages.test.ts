@@ -44,7 +44,8 @@ test('home browse: one tile per core branch, each opening its branch page', () =
   assert.match(html, /<h1 id="hero-h"[^>]*>Important topics for KTU exams<\/h1>/);
   const hero = html.match(/<section class="hero"[\s\S]*?<\/section>/)?.[0] ?? '';
   assert.match(hero, /id="search"/);
-  assert.doesNotMatch(hero, /<a\b|exam-proof|excerpt|request-search/);
+  assert.doesNotMatch(hero, /<a\b|request-search/);
+  assert.doesNotMatch(html, /Sample forecast|exam-proof|\/PCCST503\/results\//);
 });
 
 test('branch page asks the scheme; scheme page lists semesters; semester page lists that scheme only', () => {
