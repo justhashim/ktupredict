@@ -1,7 +1,7 @@
 ---
 import ChaiIcon from './ChaiIcon.astro';
 import Logo from './Logo.astro';
-import { SUPPORT } from '../site.config.ts';
+import { RESULTS_URL, SUPPORT } from '../site.config.ts';
 const themes = [
   { value: 'light', label: 'Light' },
   { value: 'dark', label: 'Dark' },
@@ -12,10 +12,14 @@ const themes = [
 <header class="site-header">
   <div class="in">
     <div class="nav-start">
-      <a class="brand" href="/" aria-label="KTUPredict home"><Logo /></a>
-      <nav aria-label="Main">
-        <a class="nav-link" href="/about/">About</a>
+      <button class="nav-trigger" type="button" popovertarget="site-menu" aria-label="Menu">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
+      </button>
+      <nav class="site-menu" id="site-menu" popover aria-label="Main">
+        <a href={RESULTS_URL} aria-current={Astro.url.pathname === RESULTS_URL ? 'page' : undefined}>Forecast results</a>
+        <a href="/about/" aria-current={Astro.url.pathname === '/about/' ? 'page' : undefined}>About KTUPredict</a>
       </nav>
+      <a class="brand" href="/" aria-label="KTUPredict home"><Logo /></a>
     </div>
     <div class="nav-end">
       <a class="search-trigger" href="/#search" data-search-open aria-keyshortcuts="Control+K" aria-label="Search courses">
@@ -26,7 +30,7 @@ const themes = [
         </span>
         <kbd aria-hidden="true">Ctrl K</kbd>
       </a>
-      <a href={SUPPORT.url} class="support-link" aria-current={Astro.url.pathname === SUPPORT.url ? 'page' : undefined}>
+      <a href={SUPPORT.url} class="support-link" aria-label="Buy me a chaya" aria-current={Astro.url.pathname === SUPPORT.url ? 'page' : undefined}>
         <ChaiIcon size={14} />
         <span>Buy me a chaya</span>
       </a>
@@ -71,7 +75,7 @@ const themes = [
     align-items: center;
     min-width: 0;
   }
-  .nav-start { gap: var(--s4); }
+  .nav-start { gap: var(--s2); }
   .nav-end { gap: var(--s2); flex: none; }
   .brand {
     display: inline-flex;
@@ -82,21 +86,47 @@ const themes = [
   }
   .brand :global(.mark) { width: 20px; height: 20px; }
   .brand :global(.word) { font-size: 1.0625rem; }
-  nav { display: flex; align-items: center; }
-  .nav-link {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    height: 36px;
-    padding: 0 var(--s2);
+  .nav-trigger {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid transparent;
     border-radius: var(--r-ctl);
+    background: transparent;
     color: var(--muted);
-    font-size: .875rem;
+    cursor: pointer;
+  }
+  .nav-trigger:hover, .nav-start:has(.site-menu:popover-open) .nav-trigger {
+    background: var(--surface-2);
+    color: var(--fg);
+  }
+  .site-menu {
+    position: absolute;
+    inset: 64px auto auto max(var(--gutter), (100% - 1160px) / 2);
+    width: min(14rem, calc(100vw - 2 * var(--gutter)));
+    margin: 0;
+    padding: var(--s2);
+    border: 1px solid var(--line);
+    border-radius: var(--r-sheet);
+    background: var(--surface);
+    color: var(--fg);
+    box-shadow: var(--elev-2);
+  }
+  .site-menu:popover-open { display: grid; }
+  .site-menu a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: var(--s3);
+    border-radius: var(--r-ctl);
+    color: var(--fg);
     font-weight: 550;
     text-decoration: none;
-    transition: color var(--t-fast), background-color var(--t-fast);
   }
-  .nav-link:hover { color: var(--fg); background: var(--surface-2); }
+  .site-menu a:is(:hover, [aria-current="page"]) { background: var(--surface-2); }
 
   .search-trigger {
     position: relative;
@@ -175,7 +205,7 @@ const themes = [
     background: var(--surface-2);
     color: var(--fg);
   }
-  :is(.nav-link, .search-trigger, .support-link, .theme-trigger)::after {
+  :is(.search-trigger, .support-link, .theme-trigger)::after {
     content: "";
     position: absolute;
     inset: -4px 0;
@@ -238,12 +268,8 @@ const themes = [
     .search-trigger .short { display: inline; }
   }
   @media (max-width: 599px) {
-    .nav-start { gap: var(--s3); }
     .search-trigger { width: 36px; padding: 0; justify-content: center; }
     .search-trigger .short { display: none; }
-  }
-  @media (max-width: 539px) {
-    nav { display: none; }
   }
   @media (max-width: 419px) {
     .in { gap: var(--s2); }
@@ -251,8 +277,8 @@ const themes = [
     .brand :global(.logo) { gap: 7px; }
     .brand :global(.mark) { width: 18px; height: 18px; }
     .brand :global(.word) { font-size: 1rem; }
-    .support-link { padding: 0 11px; gap: 5px; font-size: .8125rem; }
     .search-trigger, .theme-trigger:not([hidden]) { width: 34px; height: 34px; }
-    .support-link { height: 34px; }
+    .support-link { width: 36px; height: 34px; justify-content: center; padding: 0; }
+    .support-link > span { display: none; }
   }
 </style>
