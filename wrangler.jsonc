@@ -16,7 +16,8 @@
   },
   "vars": {
     "AUDIENCE_ORIGIN": "https://www.ktupredict.live",
-    "POSTHOG_REGION": "eu"
+    "POSTHOG_REGION": "eu",
+    "PUBLIC_POSTHOG_KEY": "phc_Ac86wQmvodv9FwUBn6TzX5SeYaZtMsASMk5HiNBBMG6p"
   },
   "observability": {
     "enabled": false,
