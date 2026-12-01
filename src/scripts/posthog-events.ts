@@ -2,11 +2,21 @@ import { FORM, SUPPORT } from '../site.config.ts';
 
 type PostHogLike = {
   capture?: (event: string, properties?: Record<string, unknown>) => void;
+  logger?: {
+    info: (message: string, attributes?: Record<string, unknown>) => void;
+  };
 };
 
+function posthog(): PostHogLike | undefined {
+  return (window as Window & { posthog?: PostHogLike }).posthog;
+}
+
 function capture(event: string, properties?: Record<string, unknown>): void {
-  const ph = (window as Window & { posthog?: PostHogLike }).posthog;
-  ph?.capture?.(event, properties);
+  posthog()?.capture?.(event, properties);
+}
+
+function log(message: string, attributes?: Record<string, unknown>): void {
+  posthog()?.logger?.info(message, attributes);
 }
 
 function currentCourse(): string {
@@ -15,7 +25,7 @@ function currentCourse(): string {
   const parts = trimmed.split('/');
   if (parts[0] === 'study' && parts[1]) return parts[1];
   if (parts[0] === 'print' && parts[1]) return parts[1];
-  return /^[A-Z0-9]{2,16}$/.test(parts[0]) ? parts[0] : parts[0];
+  return parts[0];
 }
 
 export function trackPostHogEvents(): void {
@@ -65,6 +75,22 @@ export function trackPostHogEvents(): void {
     }
   }, true);
 
+  window.addEventListener('ktu:topic-filter', (event: Event) => {
+    const module = (event as CustomEvent<{ module?: unknown }>).detail?.module;
+    if (module === 'all' || (typeof module === 'string' && /^\d+$/.test(module))) {
+      capture('topic_filter_selected', { course, module, path });
+      log('topic filter applied', { course, module, path });
+    }
+  });
+
+  window.addEventListener('ktu:theme-change', (event: Event) => {
+    const theme = (event as CustomEvent<{ theme?: unknown }>).detail?.theme;
+    if (theme === 'system' || theme === 'light' || theme === 'dark' || theme === 'blue') {
+      capture('theme_changed', { theme, path });
+      log('theme preference applied', { theme, path });
+    }
+  });
+
   let lastQuery = '';
   window.addEventListener('ktu:search', (event: Event) => {
     const detail = (event as CustomEvent<{ query?: string; hits?: number }>).detail;
@@ -72,11 +98,13 @@ export function trackPostHogEvents(): void {
     const hits = typeof detail?.hits === 'number' && Number.isSafeInteger(detail.hits) ? detail.hits : -1;
     if (query.length < 2 || query === lastQuery) return;
     lastQuery = query;
-    capture('search_performed', {
-      query,
+    const searchAttributes = {
+      query_length: query.length,
       hits,
       zero_results: hits === 0,
       path,
-    });
+    };
+    capture('search_performed', searchAttributes);
+    log('search completed', searchAttributes);
   });
 }
