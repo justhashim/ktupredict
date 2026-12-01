@@ -1,14 +1,15 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import { getCourses } from './src/lib/courses.ts';
+import { resultsPath } from './src/lib/pccst503-results.ts';
 
-// The sitemap lists the main pages, the branch pages (only those with courses are built) and live and archive courses: not print routes, not not-ready course pages.
+// Include public forecast results as well as main, branch, and live or archived course pages.
 const liveCodes = new Set(getCourses().map((c) => c.code));
-const MAIN = new Set(['/', '/about/']);
+const MAIN = new Set(['/', '/about/', resultsPath]);
 
 export default defineConfig({
   devToolbar: { enabled: false },
-  site: 'https://www.ktupredict.live',
+  site: 'https://ktupredict.live',
   integrations: [sitemap({
     filter: (page) => {
       const p = new URL(page).pathname;

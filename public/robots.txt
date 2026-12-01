@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.ktupredict.live/sitemap-index.xml
+User-agent: OAI-SearchBot
+Allow: /
+
+Sitemap: https://ktupredict.live/sitemap-index.xml

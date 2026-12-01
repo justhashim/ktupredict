@@ -22,6 +22,26 @@ test('Machine Learning forecast links to the exam results with all three publish
   assert.match(results, /href="\/PCCST503\/"[^>]*>.*Back to the forecast/);
   const text = textOf(results);
   assert.match(text, /Important topics only 45 \/60 75%/);
-  assert.match(text, /Both predicted sets only 29 \/60 48%/);
+  assert.match(text, /Both predicted sets only 29 \/60 48\.3%/);
   assert.match(text, /Topics \+ predicted sets 48 \/60 80%/);
+});
+
+test('exam coverage is visible without JavaScript and reflected in the results metadata', () => {
+  for (const route of ['', 'PCCST503']) {
+    const html = readPage(route);
+    const text = textOf(html);
+    assert.match(text, /Top 12 topics only 45\/60 \(75%\)/);
+    assert.match(text, /Both predicted sets only 29\/60 \(48\.3%\)/);
+    assert.match(text, /Topics \+ predicted sets 48\/60 \(80%\)/);
+    assert.match(html, /href="\/PCCST503\/results\/"[^>]*>See the scoring breakdown/);
+  }
+  const html = readPage('PCCST503/results');
+  assert.doesNotMatch(html, /content="noindex"/);
+  const description = html.match(/<meta name="description" content="([^"]+)"/)?.[1];
+  assert.match(description ?? '', /45\/60 \(75%\).*29\/60 \(48\.3%\).*48\/60 \(80%\)/);
+  const structured = [...html.matchAll(/<script type="application\/ld\+json">([^<]+)<\/script>/g)]
+    .map((match) => JSON.parse(match[1]));
+  const article = structured.find((item) => item['@type'] === 'Article');
+  assert.equal(article?.description, description);
+  assert.equal(article?.mainEntityOfPage['@id'], 'https://ktupredict.live/PCCST503/results/');
 });

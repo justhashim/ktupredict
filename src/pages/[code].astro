@@ -1,6 +1,7 @@
 ---
 import '@fontsource-variable/archivo/wght.css';
 import Base from '../layouts/Base.astro';
+import ExamResultsSummary from '../components/ExamResultsSummary.astro';
 import Headline from '../components/Headline.astro';
 import ArchiveScore from '../components/ArchiveScore.astro';
 import TopicList from '../components/TopicList.astro';
@@ -12,7 +13,7 @@ import { FORM } from '../site.config.ts';
 import { BRANCHES } from '../lib/branches.ts';
 import '../styles/course.css';
 import { builtBeforeExam, getCatalogue, getCourses, pctOf } from '../lib/courses.ts';
-import { resultsPath as mlResultsPath } from '../lib/pccst503-results.ts';
+import { maxMarks as mlMaxMarks, results as mlResults, resultsPath as mlResultsPath } from '../lib/pccst503-results.ts';
 import type { Course, CatalogueEntry } from '../lib/courses.ts';
 
 export function getStaticPaths() {
@@ -27,6 +28,8 @@ interface Props { course: Course | null; entry: CatalogueEntry | null }
 const { course, entry } = Astro.props;
 const code = (course ?? entry)!.code;
 const name = (course ?? entry)!.name;
+const hasMlResults = code === 'PCCST503';
+const mlCombined = mlResults.find((result) => result.key === 'combined')!;
 const archive = course?.status === 'archive' ? course : null;
 const practice = course?.practice_forecast;
 const practicePapers = !!(course?.first_exam || practice);
@@ -49,7 +52,9 @@ const title = practicePapers
   : archive
   ? `${code} ${name}: exam over, how the forecast did | KTUPredict`
   : `${code} ${name}: important topics and predicted paper | KTUPredict`;
-const description = course && practice
+const description = course && hasMlResults
+  ? `${name} (${code}): ranked topics and two predicted papers. Together they covered ${mlCombined.total}/${mlMaxMarks} marks (${mlCombined.percent}%) on the November 2026 KTU exam.`
+  : course && practice
   ? `${name} (${code}): ranked topics, questions by topic, and two ${course.pattern.total}-mark practice papers based on the syllabus and CET internals.`
   : course?.first_exam
   ? `${name} (${code}): ranked topics, notes pages and ${course.backup ? 'two practice papers' : 'a practice paper'} for the first KTU exam. No past paper exists yet.`
@@ -97,9 +102,10 @@ const description = course && practice
           </div>
         </header>
         <nav class="jump" aria-label="Jump to section">
-          {code === 'PCCST503' && <a class="exam-results-link" href={mlResultsPath}>Nov 2026 exam results <span aria-hidden="true">↗</span></a>}
+          {hasMlResults && <a class="exam-results-link" href={mlResultsPath}>Nov 2026 exam results <span aria-hidden="true">↗</span></a>}
           {jumps.map((jump) => jump && <a href={`#${jump.id}`}>{jump.label}</a>)}
         </nav>
+        {hasMlResults && <ExamResultsSummary />}
         </div>
         {hasPapers && <div class="c-rail"><CourseRail c={course} archive={!!archive} asOf={asOf} /></div>}
         <div class="c-rest">
