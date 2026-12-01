@@ -1,0 +1,132 @@
+---
+import '@fontsource-variable/archivo/wght.css';
+import Base from '../../layouts/Base.astro';
+import { coverage, forecastCommit, methods, paperLinks, questions, score, topicCut } from '../../lib/pccst503-results.ts';
+
+const results = methods.map((method) => ({ ...method, ...score(method.key) }));
+const [topics, sets, combined] = results;
+const sections = [
+  { label: 'Part A', max: 24, marks: results.map((result) => result.compulsory) },
+  ...combined.modules.map((_, index) => ({
+    label: `Part B · Module ${index + 1}`, max: 9, marks: results.map((result) => result.modules[index]),
+  })),
+];
+---
+<Base title="PCCST503 Machine Learning: November 2026 exam results | KTUPredict"
+  description="Question-by-question coverage of the actual KTU Machine Learning exam by the ranked topics, both predicted sets, and the two sources combined.">
+  <article class="wrap results">
+    <header>
+      <a class="back" href="/PCCST503/"><span aria-hidden="true">←</span> Back to the forecast</a>
+      <p class="context">PCCST503 · November 2026 · 2024 Scheme</p>
+      <h1>How the Machine Learning forecast scored</h1>
+      <p class="intro">We checked all {questions.length} questions and sub-questions on the actual KTU paper, including both Part B options in every module.</p>
+    </header>
+
+    <section aria-labelledby="coverage-heading">
+      <h2 id="coverage-heading">Marks covered out of 60</h2>
+      <div class="scores">
+        {results.map((result) => (
+          <div class:list={['score', { combined: result.key === 'combined' }]}>
+            <h3>{result.label}</h3>
+            <p class="figure"><strong>{result.total}<span>/60</span></strong><span>{Math.round(result.total / 60 * 100)}%</span></p>
+            <meter min="0" max="60" value={result.total} aria-label={`${result.label}: marks covered`}>{result.total} out of 60</meter>
+            <p class="detail">{result.detail}</p>
+          </div>
+        ))}
+      </div>
+      <p class="takeaway">Adding the predicted sets to the ranked topics picked up <strong>{combined.total - topics.total} more marks</strong>, all from the single-layer perceptron question (Q6). The sets alone covered {sets.total} marks; the top {topicCut} topics covered {topics.total}.</p>
+    </section>
+
+    <section aria-labelledby="sections-heading">
+      <h2 id="sections-heading">Where the marks came from</h2>
+      <table aria-labelledby="sections-heading">
+        <thead><tr><th scope="col">Exam section</th>{methods.map((method) => <th scope="col">{method.short}</th>)}</tr></thead>
+        <tbody>
+          {sections.map((section) => (
+            <tr><th scope="row">{section.label}</th>{section.marks.map((marks) => <td>{marks}<span>/{section.max}</span></td>)}</tr>
+          ))}
+        </tbody>
+      </table>
+    </section>
+
+    <section aria-labelledby="method-heading" class="method">
+      <h2 id="method-heading">How we scored it</h2>
+      <p><strong>Full</strong> gets the entire printed mark value when the source covers the requested explanation or worked method. A new dataset or wording can still be a full match. <strong>Related</strong> means some relevant material was present, but a required step or concept was missing; it gets zero. <strong>Miss</strong> means no qualifying match in that source.</p>
+      <p>Part A counts all eight compulsory questions (24 marks). For Part B, we add the covered sub-question marks within each option and take the better option in each module (up to 36 marks). The combined score joins the sources question by question before picking the better options. The result is coverage estimated from the published material, with no credit for partial answers.</p>
+      <p>Sources: the <a href="/PCCST503/#topics">ranked list</a>, <a href={paperLinks[0]}>Set 1 PDF</a>, <a href={paperLinks[1]}>Set 2 PDF</a> and the five-page university paper (02PCCST503112602). We used the <a href={`https://github.com/justhashim/ktupredict/commit/${forecastCommit}`}>original forecast release</a> as the baseline.</p>
+    </section>
+
+    <section aria-labelledby="questions-heading">
+      <h2 id="questions-heading">Question-by-question review</h2>
+      <p class="intro">Question summaries follow the order of the actual exam. Topic numbers are ranks from the original forecast.</p>
+      <ol class="questions">
+        {questions.map((question) => (
+          <li>
+            <h3><span class="number">Q{question.id}</span> <span>{question.prompt}</span><span class="marks">{question.marks} marks</span></h3>
+            <dl>
+              {methods.map((method) => {
+                const status = coverage(question, method.key);
+                return (
+                  <div>
+                    <dt>{method.short}</dt>
+                    <dd data-status={status}>
+                      <strong>{status}</strong>
+                      {method.key === 'topics' && question.topic && <a href={`/PCCST503/#t${question.topic.refs.slice(1)}`}> Topic {question.topic.refs}</a>}
+                      {method.key === 'sets' && question.sets && <span> · {question.sets.refs}</span>}
+                    </dd>
+                  </div>
+                );
+              })}
+            </dl>
+            <p>{question.evidence}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+  </article>
+</Base>
+
+<style>
+  .results { display: grid; gap: var(--s7); max-width: 64rem; padding-block: var(--s3) var(--s8); }
+  header, section { display: grid; gap: var(--s3); }
+  h1, h2, h3, p { margin: 0; }
+  h1 { max-width: 20ch; font: 650 clamp(2rem, 5vw, 3.75rem)/1.06 var(--display); letter-spacing: -.035em; }
+  h2 { font: 650 clamp(1.3rem, 3vw, 1.65rem)/1.2 var(--display); }
+  .back { display: inline-flex; gap: var(--s2); align-items: center; min-height: 44px; justify-self: start; }
+  .context, .number { font: 650 .875rem/1.5 var(--mono); }
+  .context, .intro, .detail, .marks, li p, dt { color: var(--muted); }
+  .scores { display: grid; gap: var(--s3); grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .score { display: grid; align-content: start; gap: var(--s2); padding: var(--s4); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-sheet); }
+  .score.combined { border-color: var(--accent); }
+  .score h3 { font-size: 1rem; }
+  .figure { display: flex; gap: var(--s2); justify-content: space-between; align-items: baseline; font-variant-numeric: tabular-nums; }
+  .figure strong { font: 700 2.25rem/1.15 var(--display); }
+  .figure strong span { font-size: 1rem; color: var(--muted); }
+  meter { inline-size: 100%; block-size: .65rem; accent-color: var(--accent); }
+  meter::-webkit-meter-bar { background: var(--surface-2); border: 0; }
+  meter::-webkit-meter-optimum-value { background: var(--accent); border-radius: 4px; }
+  meter::-moz-meter-bar { background: var(--accent); border-radius: 4px; }
+  .detail, .takeaway, td span, .marks, li p, dl { font-size: .875rem; }
+  table { width: 100%; border-collapse: collapse; background: var(--surface); font-variant-numeric: tabular-nums; }
+  th, td { padding: var(--s3) var(--s2); border-bottom: 1px solid var(--line); text-align: center; }
+  th:first-child { text-align: left; }
+  thead th, tbody th { font-size: .875rem; }
+  td:last-child { font-weight: 750; }
+  td span { color: var(--muted); }
+  .method { max-width: 75ch; }
+  .questions { list-style: none; display: grid; margin: 0; padding: 0; }
+  .questions li { padding: var(--s4) 0; border-top: 1px solid var(--line); }
+  .questions h3 { display: grid; grid-template-columns: 3rem minmax(0, 1fr) auto; gap: var(--s2); font-size: 1rem; }
+  .marks { white-space: nowrap; font-weight: 500; }
+  dl { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s5); margin: var(--s2) 0; }
+  dl div { display: flex; flex-wrap: wrap; gap: 0 .375rem; }
+  dd { margin: 0; }
+  dd[data-status="Full"] strong { color: var(--accent); }
+  dd[data-status="Miss"] strong { color: var(--muted); }
+  @media (max-width: 650px) {
+    .scores { grid-template-columns: 1fr; }
+    .questions h3 { grid-template-columns: 2.4rem minmax(0, 1fr); }
+    .marks { grid-column: 2; }
+    dl { gap: var(--s1) var(--s3); }
+  }
+</style>

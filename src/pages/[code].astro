@@ -12,6 +12,7 @@ import { FORM } from '../site.config.ts';
 import { BRANCHES } from '../lib/branches.ts';
 import '../styles/course.css';
 import { builtBeforeExam, getCatalogue, getCourses, pctOf } from '../lib/courses.ts';
+import { resultsPath as mlResultsPath } from '../lib/pccst503-results.ts';
 import type { Course, CatalogueEntry } from '../lib/courses.ts';
 
 export function getStaticPaths() {
@@ -96,6 +97,7 @@ const description = course && practice
           </div>
         </header>
         <nav class="jump" aria-label="Jump to section">
+          {code === 'PCCST503' && <a class="exam-results-link" href={mlResultsPath}>Nov 2026 exam results <span aria-hidden="true">↗</span></a>}
           {jumps.map((jump) => jump && <a href={`#${jump.id}`}>{jump.label}</a>)}
         </nav>
         </div>
@@ -205,6 +207,8 @@ const description = course && practice
   .jump a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--s3); border-radius: var(--r-ctl); text-decoration: none; color: var(--muted); font: 600 .875rem var(--body); }
   .jump a:first-child { color: var(--fg); }
   .jump a:hover { background: var(--surface-2); color: var(--fg); }
+  .jump a.exam-results-link { gap: var(--s2); background: var(--surface-2); color: var(--accent); }
+  .jump a.exam-results-link:hover { color: var(--fg); }
   @media (max-width: 599px) {
     .course-page { gap: var(--s4); }
     .jump { gap: 0; }
