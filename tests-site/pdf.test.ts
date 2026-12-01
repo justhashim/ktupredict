@@ -5,7 +5,7 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { pageExists, readPage, textOf } from './helpers.ts';
 import { getCourses } from '../src/lib/courses.ts';
-import { SITE, SUPPORT } from '../src/site.config.ts';
+import { SUPPORT } from '../src/site.config.ts';
 
 const live = getCourses();
 const norm = (s: string) => s.replace(/\s+/g, ' ');
@@ -58,9 +58,10 @@ test('every PDF keeps both supplied covers and has a faint logo on every questio
   const backPage = 'data/pdf/KTUPredict-A4-Back-Page.pdf';
   const backImage = pageImage(backPage, 1);
   const backLinks = annotationLinks(backPage).map((link) => link.url).sort();
+  const supportUrl = new URL(SUPPORT.url, 'https://ktupredict.live').href;
   assert.ok(coverLinks.includes('https://ktupredict.live/'), 'front cover homepage link');
-  assert.ok(coverLinks.includes(new URL(SUPPORT.url, 'https://ktupredict.live').href), 'front cover support link');
-  assert.ok(backLinks.includes(new URL(SUPPORT.url, SITE.url).href), 'back page support link');
+  assert.ok(coverLinks.includes(supportUrl), 'front cover support link');
+  assert.ok(backLinks.includes(supportUrl), 'back page support link');
   for (const c of live) {
     for (const set of ['set1', 'set2'] as const) {
       const rel = c.pdf[set];
