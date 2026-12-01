@@ -85,18 +85,12 @@ test('the real paper is listed with the forecast topic and its rank', () => {
   assert.match(sec, /forecast topic \d+/);
 });
 
-test('homepage shows the archive result below the hero and in Ready now', () => {
+test('homepage links to the archived course without showing its results', () => {
   const h = readPage('');
-  const evidence = h.slice(h.indexOf('class="forecast-evidence'), h.indexOf('id="ready"'));
-  assert.ok(evidence.includes('href="/ARC502/"'));
-  const proofs = [...evidence.matchAll(/<p class="proof"[^>]*>(.*?)<\/p>/gs)];
-  assert.equal(proofs.length, 1);
-  assert.ok(textOf(proofs[0][1]).includes(`· ${a.exam}: Top ${a.n} topics covered ${a.score}/60 on the exam (random picks: ${a.random}/60).`));
-  assert.match(textOf(proofs[0][1]), /See \w+ exam results$/);
-  assert.ok(h.indexOf('class="proofs') < h.indexOf('class="excerpt'));
+  assert.doesNotMatch(h, /id="how-we-did"|class="proofs/);
   const ready = h.slice(h.indexOf('id="ready"'), h.indexOf('id="browse"'));
-  assert.ok(ready.includes('/ARC502/'));
-  assert.ok(textOf(ready).includes(`Exam over: ${a.score}/60`), textOf(ready));
+  const row = ready.match(/<a href="\/ARC502\/"[^>]*>.*?<\/a>/s)?.[0] ?? '';
+  assert.match(textOf(row), /Exam over$/);
   assert.ok(textOf(ready).includes('Forecast'));
 });
 

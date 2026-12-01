@@ -1,10 +1,7 @@
 ---
 import { examName, maxMarks, results, resultsPath, topicCut } from '../lib/pccst503-results.ts';
-
-interface Props { compact?: boolean }
-const { compact = false } = Astro.props;
 ---
-<section class:list={['exam-proof', { compact }]} aria-labelledby="exam-proof-title">
+<section class="exam-proof" aria-labelledby="exam-proof-title">
   <h2 id="exam-proof-title">How our forecast did on the actual exam</h2>
   <p class="exam">{examName}</p>
   <dl>
@@ -15,8 +12,8 @@ const { compact = false } = Astro.props;
       </div>
     ))}
   </dl>
-  <p class="note">{compact ? 'Only full matches earned marks.' : 'Marks covered on this exam, based on full matches to the published forecast.'}</p>
-  <a href={resultsPath}>{compact ? 'See the Machine Learning scoring breakdown' : 'See the scoring breakdown'} <span aria-hidden="true">→</span></a>
+  <p class="note">Marks covered on this exam, based on full matches to the published forecast.</p>
+  <a href={resultsPath}>See the scoring breakdown <span aria-hidden="true">→</span></a>
 </section>
 
 <style>
@@ -39,18 +36,4 @@ const { compact = false } = Astro.props;
   dt { font-size: .875rem; }
   dd { font-variant-numeric: tabular-nums; }
   a { display: inline-flex; gap: var(--s2); align-items: center; min-height: 44px; justify-self: start; font-weight: 650; }
-  .compact {
-    gap: 4px;
-    padding: 12px 0 0;
-    border: 0;
-    border-top: 1px solid var(--line);
-    border-radius: 0;
-    background: transparent;
-  }
-  .compact h2 { font-size: 1rem; font-weight: 600; }
-  .compact p, .compact a { font-size: .875rem; }
-  .compact dl { display: grid; gap: 0; margin-block: 4px; }
-  .compact dl div { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 8px; }
-  .compact dd { white-space: nowrap; font-size: .875rem; }
-  .compact dd strong, .compact a { font-weight: 600; }
 </style>

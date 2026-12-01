@@ -26,15 +26,13 @@ test('Machine Learning forecast links to the exam results with all three publish
   assert.match(text, /Topics \+ predicted sets 48 \/60 80%/);
 });
 
-test('exam coverage is visible without JavaScript and reflected in the results metadata', () => {
-  for (const route of ['', 'PCCST503']) {
-    const html = readPage(route);
-    const text = textOf(html);
-    assert.match(text, /Top 12 topics only 45\/60 \(75%\)/);
-    assert.match(text, /Both predicted sets only 29\/60 \(48\.3%\)/);
-    assert.match(text, /Topics \+ predicted sets 48\/60 \(80%\)/);
-    assert.match(html, /href="\/PCCST503\/results\/"[^>]*>See the (?:Machine Learning )?scoring breakdown/);
-  }
+test('exam coverage is visible on the forecast and reflected in the results metadata', () => {
+  const forecast = readPage('PCCST503');
+  const text = textOf(forecast);
+  assert.match(text, /Top 12 topics only 45\/60 \(75%\)/);
+  assert.match(text, /Both predicted sets only 29\/60 \(48\.3%\)/);
+  assert.match(text, /Topics \+ predicted sets 48\/60 \(80%\)/);
+  assert.match(forecast, /href="\/PCCST503\/results\/"[^>]*>See the scoring breakdown/);
   const html = readPage('PCCST503/results');
   assert.doesNotMatch(html, /content="noindex"/);
   const description = html.match(/<meta name="description" content="([^"]+)"/)?.[1];
