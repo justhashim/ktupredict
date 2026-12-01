@@ -144,6 +144,14 @@ document.querySelectorAll<HTMLElement>('[data-search]').forEach((box) => {
   let active = -1;
   // true while the list holds only the "request what you typed" row: Enter must not open the form from there
   let noMatch = false;
+  let searchTimer: number | undefined;
+  const emitSearch = (query: string, hitsCount: number): void => {
+    window.clearTimeout(searchTimer);
+    if (query.length < 2) return;
+    searchTimer = window.setTimeout(() => {
+      window.dispatchEvent(new CustomEvent('ktu:search', { detail: { query, hits: hitsCount } }));
+    }, 700);
+  };
   const oid = (k: number | string): string => `${input.id}-opt-${k}`;
   const options = (): HTMLAnchorElement[] => Array.from(list.querySelectorAll<HTMLAnchorElement>('.opt, .req'));
 
@@ -177,6 +185,7 @@ document.querySelectorAll<HTMLElement>('[data-search]').forEach((box) => {
       return;
     }
     const hits = filterIndex(index, q);
+    emitSearch(q, hits.length);
     if (hits.length === 0) {
       const li = document.createElement('li');
       li.className = 'empty';

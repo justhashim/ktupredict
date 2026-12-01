@@ -48,11 +48,50 @@ async function measure(request, url, env) {
   } catch { return reply(503); }
 }
 
+async function proxyPostHog(request, url, env) {
+  if (!['GET', 'POST', 'HEAD', 'OPTIONS'].includes(request.method)) {
+    return new Response(null, { status: 405, headers: { Allow: 'GET, POST, HEAD, OPTIONS', 'X-Robots-Tag': 'noindex' } });
+  }
+  const region = (env.POSTHOG_REGION || env.PUBLIC_POSTHOG_REGION) === 'us' ? 'us' : 'eu';
+  const suffix = url.pathname.slice(3) || '/';
+  const targetHost = suffix.startsWith('/static/') ? `${region}-assets.i.posthog.com` : `${region}.i.posthog.com`;
+  const targetUrl = `https://${targetHost}${suffix}${url.search}`;
+
+  const headers = new Headers(request.headers);
+  headers.delete('host');
+  headers.delete('cookie');
+  const clientIp = request.headers.get('CF-Connecting-IP');
+  if (clientIp && !headers.has('X-Forwarded-For')) {
+    headers.set('X-Forwarded-For', clientIp);
+  }
+
+  try {
+    const upstream = await fetch(targetUrl, {
+      method: request.method,
+      headers,
+      body: request.method === 'GET' || request.method === 'HEAD' ? undefined : request.body,
+      redirect: 'follow',
+    });
+    const resHeaders = new Headers(upstream.headers);
+    resHeaders.set('X-Robots-Tag', 'noindex');
+    return new Response(upstream.body, {
+      status: upstream.status,
+      statusText: upstream.statusText,
+      headers: resHeaders,
+    });
+  } catch {
+    return new Response(null, { status: 502, headers: { 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' } });
+  }
+}
+
 export default {
   fetch(request, env) {
     const url = new URL(request.url);
     if (url.pathname === '/api/measure' || url.pathname === '/api/measure/') {
       return measure(request, url, env);
+    }
+    if (url.pathname === '/ph' || url.pathname.startsWith('/ph/')) {
+      return proxyPostHog(request, url, env);
     }
     return env.ASSETS.fetch(request);
   },

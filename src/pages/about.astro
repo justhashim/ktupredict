@@ -47,6 +47,10 @@ import { AUTHOR, NOT_AFFILIATED } from '../site.config.ts';
       <h2>Cloudflare Web Analytics</h2>
       <p>We use <a href="https://developers.cloudflare.com/web-analytics/about/">Cloudflare Web Analytics</a> for aggregate traffic, page views, and site performance. Its beacon strips query strings and fragments from reported URLs. We skip it when your browser signals Global Privacy Control or Do Not Track.</p>
     </section>}
+    {import.meta.env.PUBLIC_POSTHOG_KEY && <section>
+      <h2>PostHog Analytics</h2>
+      <p>We use <a href="https://posthog.com">PostHog</a> to see aggregate traffic, popular courses, search queries, and study-link clicks. It skips browsers reporting Global Privacy Control or Do Not Track.</p>
+    </section>}
     {import.meta.env.PUBLIC_AUDIENCE_METRICS === '1' && <section>
       <h2>How we measure site usage</h2>
       <p>We count page views, coarse screen sizes and traffic sources, scroll milestones, selected study-link clicks, and timing. These are stored as daily totals for 31 days. We don’t use analytics cookies, visitor IDs, search terms, or session recordings. The analytics script skips browsers reporting Global Privacy Control or Do Not Track.</p>

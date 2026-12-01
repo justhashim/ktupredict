@@ -71,3 +71,36 @@ test('measurement preserves the Upstash daily hash, timing samples and expiratio
   );
   assert.equal(supportRes.status, 204);
 });
+
+test('PostHog reverse proxy routes static assets and ingest calls while stripping cookies', async (t) => {
+  const calls: { url: string; method: string; headers: Headers }[] = [];
+  t.mock.method(globalThis, 'fetch', async (url: unknown, init?: RequestInit) => {
+    calls.push({ url: String(url), method: init?.method || 'GET', headers: new Headers(init?.headers) });
+    return new Response('ok', { status: 200, headers: { 'Content-Type': 'application/javascript' } });
+  });
+
+  const badMethod = await worker.fetch(new Request(`${origin}/ph/e/`, { method: 'DELETE' }), env);
+  assert.equal(badMethod.status, 405);
+  assert.equal(badMethod.headers.get('X-Robots-Tag'), 'noindex');
+
+  const assetRes = await worker.fetch(
+    new Request(`${origin}/ph/static/array.js?v=1`, { headers: { Cookie: 'secret=1' } }),
+    env,
+  );
+  assert.equal(assetRes.status, 200);
+  assert.equal(assetRes.headers.get('X-Robots-Tag'), 'noindex');
+  assert.equal(calls[0].url, 'https://eu-assets.i.posthog.com/static/array.js?v=1');
+  assert.equal(calls[0].headers.get('cookie'), null);
+
+  const ingestRes = await worker.fetch(
+    new Request(`${origin}/ph/e/?ip=1`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'CF-Connecting-IP': '203.0.113.10' },
+      body: '{"event":"$pageview"}',
+    }),
+    { ...env, POSTHOG_REGION: 'us' },
+  );
+  assert.equal(ingestRes.status, 200);
+  assert.equal(calls[1].url, 'https://us.i.posthog.com/e/?ip=1');
+  assert.equal(calls[1].headers.get('x-forwarded-for'), '203.0.113.10');
+});
