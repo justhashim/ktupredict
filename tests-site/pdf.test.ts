@@ -52,12 +52,15 @@ test('every live course has its question-only PDFs on disk', () => {
 });
 
 test('every PDF keeps both supplied covers and has a faint logo on every question page', () => {
-  const cover = pageImage('data/pdf/KTUPredict-A4-Cover.pdf', 1);
+  const frontPage = 'data/pdf/KTUPredict-A4-Cover.pdf';
+  const cover = pageImage(frontPage, 1);
+  const coverLinks = annotationLinks(frontPage).map((link) => link.url).sort();
   const backPage = 'data/pdf/KTUPredict-A4-Back-Page.pdf';
   const backImage = pageImage(backPage, 1);
   const backLinks = annotationLinks(backPage).map((link) => link.url).sort();
-  const supportUrl = new URL(SUPPORT.url, SITE.url).href;
-  assert.ok(backLinks.includes(supportUrl), 'back page support link');
+  assert.ok(coverLinks.includes('https://ktupredict.live/'), 'front cover homepage link');
+  assert.ok(coverLinks.includes(new URL(SUPPORT.url, 'https://ktupredict.live').href), 'front cover support link');
+  assert.ok(backLinks.includes(new URL(SUPPORT.url, SITE.url).href), 'back page support link');
   for (const c of live) {
     for (const set of ['set1', 'set2'] as const) {
       const rel = c.pdf[set];
@@ -68,9 +71,7 @@ test('every PDF keeps both supplied covers and has a faint logo on every questio
       assert.ok(pageImage(file, last).equals(backImage), `${file} last page matches the supplied back page`);
       assert.match(pdfText(file, ['-f', '2', '-l', '2']), /PART A/);
       const links = annotationLinks(file);
-      const frontLinks = links.filter((link) => link.page === 1).map((link) => link.url);
-      assert.ok(frontLinks.includes('https://ktupredict.live/'), `${file} cover link`);
-      assert.ok(frontLinks.includes(supportUrl), `${file} cover support link`);
+      assert.deepEqual(links.filter((link) => link.page === 1).map((link) => link.url).sort(), coverLinks, `${file} cover links`);
       assert.deepEqual(links.filter((link) => link.page === last).map((link) => link.url).sort(), backLinks, `${file} back page links`);
       assert.ok(!links.some((link) => link.page > 1 && link.page < last), `${file} question pages have no links`);
       for (let p = 2; p < last; p++) {
