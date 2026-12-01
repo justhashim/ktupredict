@@ -3,6 +3,21 @@ import assert from 'node:assert/strict';
 import { coverage, questions, score } from '../src/lib/pccst503-results.ts';
 import { readPage, textOf } from './helpers.ts';
 
+test('the site menu links to all published forecast results and separates evidence types', () => {
+  const home = readPage('');
+  assert.match(home, /popovertarget="site-menu"[^>]*aria-label="Menu"/);
+  assert.match(home, /<a href="\/results\/"[^>]*>Forecast results<\/a>/);
+  const html = readPage('results');
+  const text = textOf(html);
+  assert.match(html, /href="\/results\/" aria-current="page"[^>]*>Forecast results/);
+  assert.match(text, /Actual exam reviews.*PCCST503.*45\/60.*29\/60.*48\/60/);
+  assert.match(html, /href="\/ARC502\/#how-we-did"/);
+  assert.match(text, /Past-paper tests.*PCCST502.*Top \d+ topics on past papers/);
+  assert.match(text, /Forecasts without a score.*PBCST504.*First-exam forecast.*PCEOT503.*Syllabus-led practice forecast/);
+  assert.doesNotMatch(text, /PCCST501/);
+  assert.doesNotMatch(html, /<script>alert\(1\)<\/script>/);
+});
+
 test('PCCST503 coverage counts Part B alternatives once and combines sources per sub-question', () => {
   assert.equal(questions.length, 24);
   assert.equal(new Set(questions.map((question) => question.id)).size, 24);

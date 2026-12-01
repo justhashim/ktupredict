@@ -108,6 +108,7 @@ test('sitemap lists main pages, public exam results, and published courses', () 
   assert.ok(xml.includes('https://ktupredict.live/PCEOT501/'));
   assert.ok(xml.includes('<loc>https://ktupredict.live/</loc>'));
   assert.ok(xml.includes('https://ktupredict.live/about/'));
+  assert.ok(xml.includes('<loc>https://ktupredict.live/results/</loc>'));
   assert.ok(xml.includes('<loc>https://ktupredict.live/PCCST503/results/</loc>'));
   // PCCST501 is a not-ready page in the fixtures: it exists but is not advertised
   assert.ok(!xml.includes('/PCCST501/'));

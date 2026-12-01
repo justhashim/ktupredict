@@ -1,0 +1,120 @@
+---
+import Base from '../layouts/Base.astro';
+import { builtBeforeExam, getCourses } from '../lib/courses.ts';
+import { examName, maxMarks, results, resultsPath, topicCut } from '../lib/pccst503-results.ts';
+
+const courses = getCourses();
+const ml = courses.find((course) => course.code === 'PCCST503');
+const archived = courses.filter((course) => course.code !== ml?.code && course.archive);
+const reviewedCodes = new Set([ml?.code, ...archived.map((course) => course.code)]);
+const tested = courses.filter((course) => !reviewedCodes.has(course.code) && course.headline);
+const unscored = courses.filter((course) => !reviewedCodes.has(course.code) && !course.headline);
+---
+<Base title="KTU Forecast Results by Subject | KTUPredict" description="See KTUPredict’s actual exam coverage, past-paper tests and unscored practice forecasts by KTU subject.">
+  <div class="wrap results-page">
+    <header class="intro">
+      <h1>Forecast results</h1>
+      <p>See what KTUPredict measured for each published KTU subject. Marks shown here are question coverage, not student grades.</p>
+    </header>
+
+    {(ml || archived.length > 0) && (
+      <section aria-labelledby="exam-results">
+        <h2 id="exam-results">Actual exam reviews</h2>
+        <ul class="entries">
+          {ml && (
+            <li class="entry">
+              <span class="code">{ml.code}</span>
+              <h3><a href={resultsPath}>{ml.name}</a></h3>
+              <p>{examName} · Question-by-question review</p>
+              <dl class="measures">
+                {results.map((result) => (
+                  <div>
+                    <dt>{result.key === 'topics' ? `Top ${topicCut} topics only` : result.label}</dt>
+                    <dd><strong>{result.total}/{maxMarks}</strong> ({result.percent}%)</dd>
+                  </div>
+                ))}
+              </dl>
+            </li>
+          )}
+          {archived.map((course) => {
+            const archive = course.archive!;
+            return (
+              <li class="entry">
+                <span class="code">{course.code}</span>
+                <h3><a href={`/${course.code}/#how-we-did`}>{course.name}</a></h3>
+                <p>{archive.exam} KTU exam · {builtBeforeExam(course) ? 'Pre-exam forecast' : 'Forecast rebuilt without the exam paper'}</p>
+                <dl class="measures">
+                  <div><dt>Top {archive.n} topics</dt><dd><strong>{archive.score}/{archive.total}</strong></dd></div>
+                  <div><dt>Random topics</dt><dd>{archive.random}/{archive.total}</dd></div>
+                </dl>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+    )}
+
+    {tested.length > 0 && (
+      <section aria-labelledby="past-paper-tests">
+        <h2 id="past-paper-tests">Past-paper tests</h2>
+        <p>These are averages from earlier papers. If a paper was kept aside for a separate check, its score is shown on its own line.</p>
+        <ul class="entries">
+          {tested.map((course) => {
+            const { n, score, total, random, holdout } = course.headline!;
+            return (
+              <li class="entry">
+                <span class="code">{course.code}</span>
+                <h3><a href={`/${course.code}/#confidence`}>{course.name}</a></h3>
+                <dl class="measures">
+                  <div><dt>Top {n} topics on past papers</dt><dd><strong>{score}/{total}</strong></dd></div>
+                  <div><dt>Random topics on past papers</dt><dd>{random}/{total}</dd></div>
+                  {holdout?.paper && holdout.pct != null && (
+                    <div><dt>Separate check: {holdout.paper}</dt><dd>{Math.round(holdout.pct)}%</dd></div>
+                  )}
+                </dl>
+                {holdout?.optimistic && <p>Topics were edited after the separate paper was seen, so that result may be optimistic.</p>}
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+    )}
+
+    {unscored.length > 0 && (
+      <section aria-labelledby="unscored">
+        <h2 id="unscored">Forecasts without a score</h2>
+        <ul class="entries">
+          {unscored.map((course) => (
+            <li class="entry">
+              <span class="code">{course.code}</span>
+              <h3><a href={`/${course.code}/#confidence`}>{course.name}</a></h3>
+              <p>{course.first_exam ? 'First-exam forecast. No published accuracy score.' :
+                course.practice_forecast ? 'Syllabus-led practice forecast. No published accuracy score.' :
+                'No published accuracy score yet.'}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+    {courses.length === 0 && <p>No forecasts have been published yet.</p>}
+  </div>
+</Base>
+
+<style>
+  .results-page { max-width: 58rem; }
+  .intro, section { display: grid; gap: var(--s3); }
+  h1, h2, h3, p, dl, dd { margin: 0; }
+  h1 { font-size: var(--fs-3xl); font-weight: 600; }
+  h2 { font-size: var(--fs-xl); font-weight: 600; }
+  h3 { font-size: var(--fs-md); font-weight: 600; }
+  h3 a { display: inline-flex; align-items: center; min-height: 44px; }
+  p { color: var(--muted); }
+  .entries { display: grid; margin: 0; padding: 0; list-style: none; border-block-start: 1px solid var(--line); }
+  .entry { display: grid; gap: var(--s1); padding-block: var(--s4); border-block-end: 1px solid var(--line); }
+  .code { color: var(--muted); font: 500 .875rem/1.4 var(--mono); }
+  .entry h3 { margin-block: -4px; }
+  .measures { display: grid; margin-block-start: var(--s2); max-width: 36rem; font-variant-numeric: tabular-nums; }
+  .measures div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s2); padding-block: var(--s1); }
+  dd { white-space: nowrap; }
+  strong { font-weight: 600; }
+</style>
