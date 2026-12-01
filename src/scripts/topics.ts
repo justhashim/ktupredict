@@ -24,6 +24,7 @@ if (root && bar && filters) {
       filters.style.setProperty('--filter-index', String(index));
       apply();
       say();
+      window.dispatchEvent(new CustomEvent('ktu:topic-filter', { detail: { module: mod } }));
     });
   });
   bar.setAttribute('data-ready', '');

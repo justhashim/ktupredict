@@ -132,6 +132,7 @@ const ldJson = JSON.stringify({
                 if (option.value === 'system') localStorage.removeItem(key);
                 else localStorage.setItem(key, option.value);
               } catch {}
+              window.dispatchEvent(new CustomEvent('ktu:theme-change', { detail: { theme: option.value } }));
               picker.hidePopover();
               trigger.focus();
             });
