@@ -37,15 +37,16 @@ const excerpt = sample ? sample.topics.slice(0, 5) : [];
 <Base title="KTU Important Topics & Predicted Question Papers | KTUPredict" description="Find important topics, predicted question papers and notes for your KTU B.Tech exams. Search by course code or browse the 2024 and 2019 schemes by branch.">
   <div class="wrap">
     <section class="hero" aria-labelledby="hero-h">
-      <div class="hero-main">
-        <div class="hero-copy">
-          <h1 id="hero-h">Important topics for KTU exams</h1>
-          <p class="lede">Find predicted question papers, ranked topics and notes for your B.Tech course.</p>
-        </div>
-        <div class="hero-search">
-          <SearchBox picks={false} />
-          <a class="browse-link" href="#browse">Browse KTU courses by branch <span aria-hidden="true">↓</span></a>
-        </div>
+      <div class="hero-copy">
+        <h1 id="hero-h">Important topics for KTU exams</h1>
+        <p class="lede">Find predicted question papers, ranked topics and notes for your B.Tech course.</p>
+      </div>
+      <div class="hero-search">
+        <SearchBox picks={false} />
+      </div>
+    </section>
+    <div class="forecast-evidence">
+      <div class="exam-results">
         <ExamResultsSummary compact />
         {archived.length > 0 && (
           <div id="how-we-did" class="proofs">
@@ -76,7 +77,7 @@ const excerpt = sample ? sample.topics.slice(0, 5) : [];
           </div>
         </aside>
       )}
-    </section>
+    </div>
     <div class="reqstrip" id="request">
       <details>
         <summary>Can't find your course? <span class="rq">Request it</span></summary>
@@ -143,19 +144,17 @@ const excerpt = sample ? sample.topics.slice(0, 5) : [];
 <style>
   section { display: grid; gap: var(--s4); align-content: start; }
   /* above the later sections, so the search dropdown is never painted under them */
-  .hero { position: relative; z-index: 5; gap: 32px; padding-block-start: 16px; }
-  .hero-main { display: grid; gap: 20px; align-content: start; }
-  .hero-copy, .hero-search { display: grid; gap: 8px; }
-  .hero h1 { max-width: 18ch; font-size: clamp(2.25rem, 1.55rem + 2.65vw, 4rem); line-height: 1.06; font-weight: 600; letter-spacing: -.04em; text-wrap: balance; }
-  .hero-main .lede { margin: 0; max-width: 40ch; }
-  .browse-link { display: inline-flex; align-items: center; gap: var(--s2); justify-self: start; min-height: 44px; font-weight: 600; }
-  .browse-link:hover { color: var(--fg); }
+  .hero { position: relative; z-index: 5; justify-items: center; gap: 24px; padding-block: 40px 32px; }
+  .hero-copy { display: grid; justify-items: center; gap: 12px; text-align: center; }
+  .hero h1 { font-size: clamp(2.25rem, 1.55rem + 2.65vw, 4rem); line-height: 1.06; font-weight: 600; letter-spacing: -.04em; text-wrap: balance; }
+  .hero .lede { margin: 0; max-width: 60ch; }
+  .hero-search { width: min(100%, 36rem); }
+  .forecast-evidence, .exam-results { display: grid; gap: 24px; align-content: start; }
   @media (min-width: 900px) {
-    .hero:has(.excerpt) { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 40px; align-items: center; }
+    .forecast-evidence:has(.excerpt) { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 40px; align-items: start; }
   }
   @media (max-width: 599px) {
-    .hero { gap: 24px; padding-block-start: 8px; }
-    .hero-main { gap: 16px; }
+    .hero { gap: 20px; padding-block: 16px 12px; }
   }
   .excerpt {
     --paper-padding: 16px;
