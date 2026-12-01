@@ -213,6 +213,35 @@ test('with JavaScript off the header search is a link to the home search', async
   await ctx.close();
 });
 
+test('forecast results are visible on desktop and first in the keyboard-accessible mobile menu', async () => {
+  const page = await browser.newPage({ viewport: { width: 320, height: 800 }, javaScriptEnabled: false });
+  await page.goto(`${base}/`);
+  const menu = page.getByRole('button', { name: 'Menu', exact: true });
+  const results = page.getByRole('link', { name: 'Results', exact: true });
+  assert.equal(await results.isVisible(), false);
+  const target = (await menu.boundingBox())!;
+  assert.ok(target.width >= 44 && target.height >= 44);
+
+  await menu.focus();
+  await page.keyboard.press('Enter');
+  await page.keyboard.press('Tab');
+  assert.equal(await results.evaluate((el) => el === document.activeElement), true);
+  await page.keyboard.press('Escape');
+  assert.equal(await results.isVisible(), false);
+  assert.equal(await menu.evaluate((el) => el === document.activeElement), true);
+
+  await menu.click();
+  assert.equal(await results.isVisible(), true);
+  await page.locator('#ready-h').click();
+  assert.equal(await results.isVisible(), false);
+
+  await page.setViewportSize({ width: 1280, height: 900 });
+  assert.equal(await menu.isVisible(), false);
+  await results.click();
+  await page.waitForURL('**/results/');
+  await page.close();
+});
+
 test('palette still opens when localStorage throws (only the scheme picker uses storage, and it guards every access)', async () => {
   const ctx = await browser.newContext();
   await ctx.addInitScript(() => { Object.defineProperty(window, 'localStorage', { get() { throw new DOMException('denied', 'SecurityError'); } }); });
