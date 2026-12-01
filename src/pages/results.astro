@@ -13,13 +13,13 @@ const unscored = courses.filter((course) => !reviewedCodes.has(course.code) && !
 <Base title="KTU Forecast Results by Subject | KTUPredict" description="See KTUPredict’s actual exam coverage, past-paper tests and unscored practice forecasts by KTU subject.">
   <div class="wrap results-page">
     <header class="intro">
-      <h1>Forecast results</h1>
-      <p>See what KTUPredict measured for each published KTU subject. Marks shown here are question coverage, not student grades.</p>
+      <h1>Results</h1>
+      <p>See how KTUPredict’s forecasts performed by KTU subject. Marks show how much of the paper the forecast covered.</p>
     </header>
 
     {(ml || archived.length > 0) && (
       <section aria-labelledby="exam-results">
-        <h2 id="exam-results">Actual exam reviews</h2>
+        <h2 id="exam-results">Exam reviews</h2>
         <ul class="entries">
           {ml && (
             <li class="entry">
@@ -82,7 +82,7 @@ const unscored = courses.filter((course) => !reviewedCodes.has(course.code) && !
 
     {unscored.length > 0 && (
       <section aria-labelledby="unscored">
-        <h2 id="unscored">Forecasts without a score</h2>
+        <h2 id="unscored">Unscored forecasts</h2>
         <ul class="entries">
           {unscored.map((course) => (
             <li class="entry">

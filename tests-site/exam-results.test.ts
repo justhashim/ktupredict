@@ -5,15 +5,15 @@ import { readPage, textOf } from './helpers.ts';
 
 test('the site menu links to all published forecast results and separates evidence types', () => {
   const home = readPage('');
-  assert.match(home, /popovertarget="site-menu"[^>]*aria-label="Menu"/);
-  assert.match(home, /<a href="\/results\/"[^>]*>Forecast results<\/a>/);
+  assert.match(home, /popovertarget="site-menu"[^>]*>[\s\S]*?<span[^>]*>Menu<\/span><\/button>/);
+  assert.match(home, /<a href="\/results\/"[^>]*>Results<\/a>/);
   const html = readPage('results');
   const text = textOf(html);
-  assert.match(html, /href="\/results\/" aria-current="page"[^>]*>Forecast results/);
-  assert.match(text, /Actual exam reviews.*PCCST503.*45\/60.*29\/60.*48\/60/);
+  assert.match(html, /href="\/results\/" aria-current="page"[^>]*>Results/);
+  assert.match(text, /Exam reviews.*PCCST503.*45\/60.*29\/60.*48\/60/);
   assert.match(html, /href="\/ARC502\/#how-we-did"/);
   assert.match(text, /Past-paper tests.*PCCST502.*Top \d+ topics on past papers/);
-  assert.match(text, /Forecasts without a score.*PBCST504.*First-exam forecast.*PCEOT503.*Syllabus-led practice forecast/);
+  assert.match(text, /Unscored forecasts.*PBCST504.*First-exam forecast.*PCEOT503.*Syllabus-led practice forecast/);
   assert.doesNotMatch(text, /PCCST501/);
   assert.doesNotMatch(html, /<script>alert\(1\)<\/script>/);
 });
