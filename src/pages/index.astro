@@ -6,7 +6,7 @@ import TopicRow from '../components/TopicRow.astro';
 import { getArchiveCourses, getCatalogue, getLiveCourses } from '../lib/courses.ts';
 import BranchIcon from '../components/BranchIcon.astro';
 import { BRANCHES, SCHEMES } from '../lib/branches.ts';
-import { AUTHOR, FORM } from '../site.config.ts';
+import { FORM } from '../site.config.ts';
 
 const live = new Map(getLiveCourses().map((c) => [c.code, c]));
 const archived = getArchiveCourses();
@@ -34,19 +34,23 @@ const readsWell = (c: (typeof ready)[number]) => c.topics.slice(0, 5).length ===
 const sample = [...ready].filter(readsWell).sort((a, b) => b.topics.length - a.topics.length)[0] ?? null;
 const excerpt = sample ? sample.topics.slice(0, 5) : [];
 ---
-<Base title="KTUPredict: important topics and predicted papers for KTU exams" description={`Find ranked topics, notes and practice papers for your KTU course. Built by ${AUTHOR.name} (${AUTHOR.fullName}).`}>
+<Base title="KTU Important Topics & Predicted Question Papers | KTUPredict" description="Find important topics, predicted question papers and notes for your KTU B.Tech exams. Search by course code or browse the 2024 and 2019 schemes by branch.">
   <div class="wrap">
     <section class="hero" aria-labelledby="hero-h">
       <div class="hero-main">
-        <h1 id="hero-h">KTU Predict</h1>
-        <p class="lede">Know what to revise first. Find ranked topics, notes and practice papers for your KTU course.</p>
-        <SearchBox picks={false} />
-        <a class="browse-link" href="#browse">Browse by branch <span aria-hidden="true">↓</span></a>
-        <ExamResultsSummary />
+        <div class="hero-copy">
+          <h1 id="hero-h">Important topics for KTU exams</h1>
+          <p class="lede">Find predicted question papers, ranked topics and notes for your B.Tech course.</p>
+        </div>
+        <div class="hero-search">
+          <SearchBox picks={false} />
+          <a class="browse-link" href="#browse">Browse KTU courses by branch <span aria-hidden="true">↓</span></a>
+        </div>
+        <ExamResultsSummary compact />
         {archived.length > 0 && (
           <div id="how-we-did" class="proofs">
             {archived.map((c) => (
-              <p class="proof">How we did: {short(c)}, {c.archive!.exam}, the top {c.archive!.n} topics covered <span class="hl">{c.archive!.score}/{c.archive!.total}</span> of the real paper (random picks: {c.archive!.random}/{c.archive!.total}). <a href={`/${c.code}/`}>See how</a></p>
+              <p class="proof">{short(c)} · {c.archive!.exam}: Top {c.archive!.n} topics covered <span class="hl">{c.archive!.score}/{c.archive!.total}</span> on the exam (random picks: {c.archive!.random}/{c.archive!.total}). <a href={`/${c.code}/`}>See {short(c)} exam results</a></p>
             ))}
           </div>
         )}
@@ -67,7 +71,7 @@ const excerpt = sample ? sample.topics.slice(0, 5) : [];
               ))}
             </ol>
             <a class="forecast-link" href={`/${sample.code}/`}>
-              Open full forecast <span aria-hidden="true">→</span>
+              See the {sample.name} forecast <span aria-hidden="true">→</span>
             </a>
           </div>
         </aside>
@@ -139,36 +143,36 @@ const excerpt = sample ? sample.topics.slice(0, 5) : [];
 <style>
   section { display: grid; gap: var(--s4); align-content: start; }
   /* above the later sections, so the search dropdown is never painted under them */
-  .hero { position: relative; z-index: 5; gap: var(--s6); padding-block-start: var(--s3); }
-  .hero-main { display: grid; gap: var(--s4); align-content: start; }
-  .hero h1 { font-size: clamp(2.75rem, 1.5rem + 5vw, 5.5rem); line-height: 1; letter-spacing: -.055em; text-wrap: initial; }
-  .hero-main .lede { margin: 0 0 var(--s2); }
+  .hero { position: relative; z-index: 5; gap: 32px; padding-block-start: 16px; }
+  .hero-main { display: grid; gap: 20px; align-content: start; }
+  .hero-copy, .hero-search { display: grid; gap: 8px; }
+  .hero h1 { max-width: 18ch; font-size: clamp(2.25rem, 1.55rem + 2.65vw, 4rem); line-height: 1.06; font-weight: 600; letter-spacing: -.04em; text-wrap: balance; }
+  .hero-main .lede { margin: 0; max-width: 40ch; }
   .browse-link { display: inline-flex; align-items: center; gap: var(--s2); justify-self: start; min-height: 44px; font-weight: 600; }
   .browse-link:hover { color: var(--fg); }
   @media (min-width: 900px) {
-    .hero:has(.excerpt) { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: var(--s6); align-items: center; }
+    .hero:has(.excerpt) { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 40px; align-items: center; }
+  }
+  @media (max-width: 599px) {
+    .hero { gap: 24px; padding-block-start: 8px; }
+    .hero-main { gap: 16px; }
   }
   .excerpt {
-    --paper-padding: clamp(12px, 3vw, 28px);
+    --paper-padding: 16px;
     min-width: 0;
-    padding: var(--paper-padding);
-    background: var(--accent-panel);
-    color: var(--accent-panel-fg);
-    box-shadow: inset 0 0 0 1px var(--accent-panel-edge);
-    border-radius: var(--r-sheet);
   }
-  .excerpt-caption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s1) var(--s3); margin: 0 0 var(--s3); font: 600 var(--fs-xs)/1.5 var(--mono); }
+  @media (min-width: 900px) { .excerpt { --paper-padding: 24px; } }
+  .excerpt-caption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; margin: 0 0 8px; color: var(--muted); font: 500 var(--fs-xs)/1.5 var(--mono); }
   .excerpt-sheet {
     padding-inline: var(--paper-padding);
     background: var(--surface);
     color: var(--fg);
     border: 1px solid var(--line);
-    border-radius: var(--r-ctl);
-    box-shadow: 0 4px 0 light-dark(rgb(33 62 90 / .24), transparent);
+    border-radius: var(--r-sheet);
   }
-  .excerpt-head { display: grid; gap: var(--s1); padding-block: var(--s4) var(--s3); }
-  .preview-code { margin: 0; color: var(--muted); font: 600 var(--fs-xs)/1.4 var(--mono); }
-  .excerpt h2 { font-size: var(--fs-xl); }
+  .excerpt-head { display: grid; gap: 4px; padding-block: 16px 8px; }
+  .preview-code { margin: 0; color: var(--muted); font: 500 var(--fs-xs)/1.4 var(--mono); }
+  .excerpt h2 { font-size: var(--fs-xl); font-weight: 600; }
   .excerpt h2 a { display: inline-flex; align-items: center; min-height: 44px; color: var(--fg); }
   .excerpt h2 a:hover { color: var(--accent); }
   .excerpt :global(.board) { border-top: 0; }
@@ -181,13 +185,8 @@ const excerpt = sample ? sample.topics.slice(0, 5) : [];
   .forecast-link { display: flex; align-items: center; justify-content: space-between; min-height: 48px; gap: var(--s2); font-weight: 600; }
   .forecast-link:hover { color: var(--fg); }
   @media (prefers-reduced-motion: no-preference) {
-    .excerpt-sheet { animation: paper-in 280ms var(--ease) both; }
     .forecast-link span { transition: transform var(--t-fast) var(--ease); }
     .forecast-link:is(:hover, :focus-visible) span { transform: translateX(4px); }
-    @keyframes paper-in {
-      from { opacity: .72; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
   }
   .proofs { display: grid; gap: var(--s2); padding-top: var(--s3); border-top: 1px solid var(--line); }
   .proof { margin: 0; font-size: .875rem; max-width: 50ch; color: var(--muted); }

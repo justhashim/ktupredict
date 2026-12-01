@@ -33,7 +33,7 @@ test('exam coverage is visible without JavaScript and reflected in the results m
     assert.match(text, /Top 12 topics only 45\/60 \(75%\)/);
     assert.match(text, /Both predicted sets only 29\/60 \(48\.3%\)/);
     assert.match(text, /Topics \+ predicted sets 48\/60 \(80%\)/);
-    assert.match(html, /href="\/PCCST503\/results\/"[^>]*>See the scoring breakdown/);
+    assert.match(html, /href="\/PCCST503\/results\/"[^>]*>See the (?:Machine Learning )?scoring breakdown/);
   }
   const html = readPage('PCCST503/results');
   assert.doesNotMatch(html, /content="noindex"/);

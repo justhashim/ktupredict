@@ -89,8 +89,10 @@ test('home hero carries one Proof line linking to the archive page, and the arch
   const h = readPage('');
   const hero = h.slice(0, h.indexOf('id="ready"'));
   assert.ok(hero.includes('href="/ARC502/"'));
-  assert.ok(textOf(hero).includes(`How we did: ARC502, ${a.exam}, the top ${a.n} topics covered ${a.score}/60 of the real paper (random picks: ${a.random}/60). See how`) || /How we did: \w+, Nov 2026, the top \d+ topics covered/.test(textOf(hero)), textOf(hero).slice(0, 900));
-  assert.equal(textOf(main(h)).split('How we did').length - 1, 1);
+  const proofs = [...hero.matchAll(/<p class="proof"[^>]*>(.*?)<\/p>/gs)];
+  assert.equal(proofs.length, 1);
+  assert.ok(textOf(proofs[0][1]).includes(`· ${a.exam}: Top ${a.n} topics covered ${a.score}/60 on the exam (random picks: ${a.random}/60).`));
+  assert.match(textOf(proofs[0][1]), /See \w+ exam results$/);
   assert.ok(h.indexOf('class="proofs') < h.indexOf('class="excerpt'));
   const ready = h.slice(h.indexOf('id="ready"'), h.indexOf('id="browse"'));
   assert.ok(ready.includes('/ARC502/'));
