@@ -99,31 +99,32 @@ test('filterIndex', () => {
   assert.equal(filterIndex(many, 'same').length, 20);
 });
 
-test('sitemap lists main pages and live courses only', () => {
+test('sitemap lists main pages, public exam results, and published courses', () => {
   const xml = fs.readFileSync(path.join(DIST, 'sitemap-0.xml'), 'utf8');
-  assert.ok(xml.includes('https://www.ktupredict.live/PCCST502/'));
-  assert.ok(xml.includes('https://www.ktupredict.live/PCEOT501/'));
-  assert.ok(xml.includes('<loc>https://www.ktupredict.live/</loc>'));
-  assert.ok(xml.includes('https://www.ktupredict.live/about/'));
+  assert.ok(xml.includes('https://ktupredict.live/PCCST502/'));
+  assert.ok(xml.includes('https://ktupredict.live/PCEOT501/'));
+  assert.ok(xml.includes('<loc>https://ktupredict.live/</loc>'));
+  assert.ok(xml.includes('https://ktupredict.live/about/'));
+  assert.ok(xml.includes('<loc>https://ktupredict.live/PCCST503/results/</loc>'));
   // PCCST501 is a not-ready page in the fixtures: it exists but is not advertised
   assert.ok(!xml.includes('/PCCST501/'));
-  assert.ok(xml.includes('https://www.ktupredict.live/PCEOT503/'));
+  assert.ok(xml.includes('https://ktupredict.live/PCEOT503/'));
   assert.ok(!xml.includes('/study/'));
   assert.ok(!xml.includes('/print/'));
   assert.ok(!xml.includes('/404'));
 });
 
 test('every page has canonical, Open Graph, Twitter and theme-color metadata', () => {
-  for (const r of ['', 'about', 'PCCST502', 'PCCST501']) {
+  for (const r of ['', 'about', 'PCCST502', 'PCCST501', 'PCCST503/results']) {
     const h = readPage(r);
-    const url = `https://www.ktupredict.live/${r ? r + '/' : ''}`;
+    const url = `https://ktupredict.live/${r ? r + '/' : ''}`;
     assert.ok(h.includes(`<link rel="canonical" href="${url}"`), r);
     assert.ok(h.includes(`<meta property="og:url" content="${url}"`), r);
     assert.match(h, /<meta property="og:title" content="[^"]+"/);
     assert.match(h, /<meta property="og:description" content="[^"]+"/);
-    assert.ok(h.includes('<meta property="og:image" content="https://www.ktupredict.live/og.png"'));
+    assert.ok(h.includes('<meta property="og:image" content="https://ktupredict.live/og.png"'));
     assert.ok(h.includes('<meta name="twitter:card" content="summary_large_image"'));
-    assert.match(h, /<meta name="twitter:image" content="https:\/\/www\.ktupredict\.live\/og\.png"/);
+    assert.match(h, /<meta name="twitter:image" content="https:\/\/ktupredict\.live\/og\.png"/);
     assert.match(h, /<meta name="theme-color" content="#f7f8fa"[^>]*light/);
     assert.match(h, /<meta name="theme-color" content="#0b0d11"[^>]*dark/);
     assert.ok(h.includes('href="/favicon.svg"') && h.includes('href="/apple-touch-icon.png"') && h.includes('href="/site.webmanifest"'));
@@ -147,7 +148,9 @@ test('brand files exist at the sizes promised', () => {
   const m = JSON.parse(fs.readFileSync(path.join(DIST, 'site.webmanifest'), 'utf8'));
   assert.equal(m.theme_color, '#f7f8fa');
   assert.equal(m.background_color, '#f7f8fa');
-  assert.match(fs.readFileSync(path.join(DIST, 'robots.txt'), 'utf8'), /Sitemap: https:\/\/www\.ktupredict\.live\/sitemap-index\.xml/);
+  const robots = fs.readFileSync(path.join(DIST, 'robots.txt'), 'utf8');
+  assert.match(robots, /User-agent: OAI-SearchBot\nAllow: \//);
+  assert.match(robots, /Sitemap: https:\/\/ktupredict\.live\/sitemap-index\.xml/);
 });
 
 test('about page', () => {
@@ -258,7 +261,7 @@ test('author SEO metadata, structured data, rel=me links and footer credit', () 
   for (const route of ['', 'about', 'PCCST502']) {
     const html = readPage(route);
     assert.ok(html.includes(`<meta name="author" content="${AUTHOR.fullName}"`), route);
-    assert.ok(html.includes('<link rel="author" href="https://www.ktupredict.live/about/#creator"'), route);
+    assert.ok(html.includes('<link rel="author" href="https://ktupredict.live/about/#creator"'), route);
     for (const p of AUTHOR.profiles) assert.ok(html.includes(`<link rel="me" href="${p.url}"`), `${route}: ${p.url}`);
     assert.match(textOf(html), /Built by Hashim Mohamed \(Hashim Mohamed T A\)/);
 
@@ -274,7 +277,7 @@ test('author SEO metadata, structured data, rel=me links and footer credit', () 
   const about = readPage('about');
   assert.match(about, /<title>About KTUPredict by Hashim Mohamed \(Hashim Mohamed T A\)<\/title>/);
   const aboutPage = parseLd(about)['@graph'].find((n: any) => n['@type'] === 'AboutPage');
-  assert.ok(aboutPage?.mainEntity?.['@id'] === 'https://www.ktupredict.live/about/#creator');
+  assert.ok(aboutPage?.mainEntity?.['@id'] === 'https://ktupredict.live/about/#creator');
   for (const p of AUTHOR.profiles) {
     assert.match(main(about), new RegExp(`<a[^>]*href="${p.url.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"[^>]*rel="me noopener noreferrer"`));
   }

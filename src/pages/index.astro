@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import ExamResultsSummary from '../components/ExamResultsSummary.astro';
 import SearchBox from '../components/SearchBox.astro';
 import TopicRow from '../components/TopicRow.astro';
 import { getArchiveCourses, getCatalogue, getLiveCourses } from '../lib/courses.ts';
@@ -41,6 +42,7 @@ const excerpt = sample ? sample.topics.slice(0, 5) : [];
         <p class="lede">Know what to revise first. Find ranked topics, notes and practice papers for your KTU course.</p>
         <SearchBox picks={false} />
         <a class="browse-link" href="#browse">Browse by branch <span aria-hidden="true">↓</span></a>
+        <ExamResultsSummary />
         {archived.length > 0 && (
           <div id="how-we-did" class="proofs">
             {archived.map((c) => (

@@ -1,10 +1,25 @@
 ---
 import '@fontsource-variable/archivo/wght.css';
 import Base from '../../layouts/Base.astro';
-import { coverage, forecastCommit, methods, paperLinks, questions, score, topicCut } from '../../lib/pccst503-results.ts';
+import { SITE } from '../../site.config.ts';
+import { coverage, examName, forecastCommit, maxMarks, methods, paperLinks, questions, results, resultsDescription, resultsPath, topicCut } from '../../lib/pccst503-results.ts';
 
-const results = methods.map((method) => ({ ...method, ...score(method.key) }));
 const [topics, sets, combined] = results;
+const headline = 'PCCST503 Machine Learning forecast accuracy: November 2026 KTU exam';
+const published = '2026-12-02';
+const url = new URL(resultsPath, Astro.site).href;
+const authorUrl = new URL('/about/', Astro.site).href;
+const article = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  '@id': `${url}#review`,
+  mainEntityOfPage: { '@id': url },
+  headline,
+  description: resultsDescription,
+  datePublished: published,
+  author: { '@type': 'Organization', name: SITE.name, url: authorUrl },
+  about: { '@type': 'Thing', name: examName },
+}).replace(/</g, '\\u003c');
 const sections = [
   { label: 'Part A', max: 24, marks: results.map((result) => result.compulsory) },
   ...combined.modules.map((_, index) => ({
@@ -12,29 +27,30 @@ const sections = [
   })),
 ];
 ---
-<Base title="PCCST503 Machine Learning: November 2026 exam results | KTUPredict"
-  description="Question-by-question coverage of the actual KTU Machine Learning exam by the ranked topics, both predicted sets, and the two sources combined.">
+<Base title={`${headline} | KTUPredict`} description={resultsDescription}>
+  <script slot="head" type="application/ld+json" is:inline set:html={article} />
   <article class="wrap results">
     <header>
       <a class="back" href="/PCCST503/"><span aria-hidden="true">←</span> Back to the forecast</a>
       <p class="context">PCCST503 · November 2026 · 2024 Scheme</p>
-      <h1>How the Machine Learning forecast scored</h1>
-      <p class="intro">We checked all {questions.length} questions and sub-questions on the actual KTU paper, including both Part B options in every module.</p>
+      <h1>{headline}</h1>
+      <p class="intro">On the actual {examName}, KTUPredict’s top {topicCut} topics covered <strong>{topics.total}/{maxMarks} ({topics.percent}%)</strong> of the marks. The two predicted papers alone covered <strong>{sets.total}/{maxMarks} ({sets.percent}%)</strong>. Together, they covered <strong>{combined.total}/{maxMarks} ({combined.percent}%)</strong>.</p>
+      <p class="byline">Reviewed by <a href="/about/">{SITE.name}</a> · Published <time datetime={published}>2 December 2026</time></p>
     </header>
 
     <section aria-labelledby="coverage-heading">
-      <h2 id="coverage-heading">Marks covered out of 60</h2>
+      <h2 id="coverage-heading">Marks covered out of {maxMarks}</h2>
       <div class="scores">
         {results.map((result) => (
           <div class:list={['score', { combined: result.key === 'combined' }]}>
             <h3>{result.label}</h3>
-            <p class="figure"><strong>{result.total}<span>/60</span></strong><span>{Math.round(result.total / 60 * 100)}%</span></p>
-            <meter min="0" max="60" value={result.total} aria-label={`${result.label}: marks covered`}>{result.total} out of 60</meter>
+            <p class="figure"><strong>{result.total}<span>/{maxMarks}</span></strong><span>{result.percent}%</span></p>
+            <meter min="0" max={maxMarks} value={result.total} aria-label={`${result.label}: marks covered`}>{result.total} out of {maxMarks}</meter>
             <p class="detail">{result.detail}</p>
           </div>
         ))}
       </div>
-      <p class="takeaway">Adding the predicted sets to the ranked topics picked up <strong>{combined.total - topics.total} more marks</strong>, all from the single-layer perceptron question (Q6). The sets alone covered {sets.total} marks; the top {topicCut} topics covered {topics.total}.</p>
+      <p class="takeaway">Adding the predicted sets to the ranked topics picked up <strong>{combined.total - topics.total} more marks</strong>, all from the single-layer perceptron question (Q6).</p>
     </section>
 
     <section aria-labelledby="sections-heading">
@@ -58,7 +74,7 @@ const sections = [
 
     <section aria-labelledby="questions-heading">
       <h2 id="questions-heading">Question-by-question review</h2>
-      <p class="intro">Question summaries follow the order of the actual exam. Topic numbers are ranks from the original forecast.</p>
+      <p class="intro">All {questions.length} questions and sub-questions are listed in exam order, including both Part B options in each module. Topic numbers are ranks from the original forecast.</p>
       <ol class="questions">
         {questions.map((question) => (
           <li>
@@ -90,11 +106,12 @@ const sections = [
   .results { display: grid; gap: var(--s7); max-width: 64rem; padding-block: var(--s3) var(--s8); }
   header, section { display: grid; gap: var(--s3); }
   h1, h2, h3, p { margin: 0; }
-  h1 { max-width: 20ch; font: 650 clamp(2rem, 5vw, 3.75rem)/1.06 var(--display); letter-spacing: -.035em; }
+  h1 { max-width: 29ch; font: 650 clamp(2rem, 5vw, 3.75rem)/1.06 var(--display); letter-spacing: -.035em; text-wrap: balance; }
   h2 { font: 650 clamp(1.3rem, 3vw, 1.65rem)/1.2 var(--display); }
   .back { display: inline-flex; gap: var(--s2); align-items: center; min-height: 44px; justify-self: start; }
   .context, .number { font: 650 .875rem/1.5 var(--mono); }
   .context, .intro, .detail, .marks, li p, dt { color: var(--muted); }
+  .byline { color: var(--muted); font-size: .875rem; }
   .scores { display: grid; gap: var(--s3); grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .score { display: grid; align-content: start; gap: var(--s2); padding: var(--s4); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-sheet); }
   .score.combined { border-color: var(--accent); }

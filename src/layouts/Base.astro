@@ -148,6 +148,7 @@ const ldJson = JSON.stringify({
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     {!noindex && <script type="application/ld+json" set:html={ldJson} />}
+    <slot name="head" />
     {posthogKey && <PostHog apiKey={posthogKey} region={posthogRegion} apiHost={posthogHost} />}
   </head>
   <body>

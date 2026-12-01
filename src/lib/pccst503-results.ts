@@ -2,6 +2,8 @@
 export const forecastCommit = '4c70126';
 export const topicCut = 12;
 export const resultsPath = '/PCCST503/results/';
+export const examName = 'November 2026 KTU Machine Learning exam (PCCST503)';
+export const maxMarks = 60;
 export const paperLinks = ['/pdf/PCCST503-set1.pdf', '/pdf/PCCST503-set2.pdf'];
 
 type Match = { refs: string; related?: true };
@@ -70,3 +72,10 @@ export function score(method: Method) {
   const modules = partB.map((options) => Math.max(...options.map(fullMarks)));
   return { compulsory, modules, total: compulsory + modules.reduce((sum, marks) => sum + marks, 0) };
 }
+
+export const results = methods.map((method) => {
+  const marks = score(method.key);
+  return { ...method, ...marks, percent: Number((marks.total / maxMarks * 100).toFixed(1)) };
+});
+const [topics, sets, combined] = results;
+export const resultsDescription = `${examName} coverage: top ${topicCut} topics ${topics.total}/${maxMarks} (${topics.percent}%), both predicted papers ${sets.total}/${maxMarks} (${sets.percent}%), combined ${combined.total}/${maxMarks} (${combined.percent}%).`;
