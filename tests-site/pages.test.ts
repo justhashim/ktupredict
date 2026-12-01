@@ -42,7 +42,9 @@ test('home browse: one tile per core branch, each opening its branch page', () =
   assert.ok(html.slice(html.indexOf('data-tiles="2024"'), html.indexOf('data-tiles="2019"')).includes('/branch/cse/2024/'));
   assert.match(html, /<input type="radio" name="scheme" value="2024"[^>]*checked/);
   assert.match(html, /<h1 id="hero-h"[^>]*>Important topics for KTU exams<\/h1>/);
-  assert.ok(html.includes('id="search"'));
+  const hero = html.match(/<section class="hero"[\s\S]*?<\/section>/)?.[0] ?? '';
+  assert.match(hero, /id="search"/);
+  assert.doesNotMatch(hero, /<a\b|exam-proof|excerpt|request-search/);
 });
 
 test('branch page asks the scheme; scheme page lists semesters; semester page lists that scheme only', () => {

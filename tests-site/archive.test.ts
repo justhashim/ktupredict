@@ -85,11 +85,11 @@ test('the real paper is listed with the forecast topic and its rank', () => {
   assert.match(sec, /forecast topic \d+/);
 });
 
-test('home hero carries one Proof line linking to the archive page, and the archive is in Ready now with its score', () => {
+test('homepage shows the archive result below the hero and in Ready now', () => {
   const h = readPage('');
-  const hero = h.slice(0, h.indexOf('id="ready"'));
-  assert.ok(hero.includes('href="/ARC502/"'));
-  const proofs = [...hero.matchAll(/<p class="proof"[^>]*>(.*?)<\/p>/gs)];
+  const evidence = h.slice(h.indexOf('class="forecast-evidence'), h.indexOf('id="ready"'));
+  assert.ok(evidence.includes('href="/ARC502/"'));
+  const proofs = [...evidence.matchAll(/<p class="proof"[^>]*>(.*?)<\/p>/gs)];
   assert.equal(proofs.length, 1);
   assert.ok(textOf(proofs[0][1]).includes(`· ${a.exam}: Top ${a.n} topics covered ${a.score}/60 on the exam (random picks: ${a.random}/60).`));
   assert.match(textOf(proofs[0][1]), /See \w+ exam results$/);
