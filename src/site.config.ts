@@ -31,3 +31,8 @@ export const FORM = {
 export const NOT_AFFILIATED = 'Not affiliated with APJ Abdul Kalam Technological University';
 
 export const SUPPORT = { url: '/support/', upiId: 'hashimmohammed212-1@oksbi' } as const;
+
+/** Google AdSense publisher ID (public). Override with PUBLIC_ADSENSE_CLIENT; set it to `off` to disable ads. */
+export const ADSENSE_CLIENT = 'ca-pub-1144336391214857';
+
+export const CONTACT_EMAIL = 'hashimmohammed212@gmail.com';
