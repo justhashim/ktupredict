@@ -42,7 +42,14 @@ def load_overrides(path: Path | None) -> dict[str, dict]:
             raise OverrideError(f"override for {code}: 'first_exam' must be true or false")
         if first and not (isinstance(o.get("reason"), str) and o["reason"].strip()):
             raise OverrideError(f"override for {code}: 'first_exam' needs a non-empty 'reason'")
-        waive = o.get("waive", [] if first else None)
+        young = o.get("young_course", False)
+        if not isinstance(young, bool):
+            raise OverrideError(f"override for {code}: 'young_course' must be true or false")
+        if young and first:
+            raise OverrideError(f"override for {code}: 'young_course' and 'first_exam' cannot both be set")
+        if young and not (isinstance(o.get("reason"), str) and o["reason"].strip()):
+            raise OverrideError(f"override for {code}: 'young_course' needs a non-empty 'reason'")
+        waive = o.get("waive", [] if (first or young) else None)
         if not isinstance(waive, list):
             raise OverrideError(f"override for {code}: 'waive' must be a list")
         for key in waive:
@@ -150,6 +157,8 @@ def report(results: list[tuple[str, GateResult]]) -> list[str]:
             return f"ARCHIVE {c}"
         if r.released_under_bar:
             return f"LIVE* {c} (override: {r.released_under_bar['reason']})"
+        if r.young_course:
+            return f"LIVE* {c} (young course: {r.young_course['reason']})"
         return f"LIVE {c}"
 
     out: list[str] = []

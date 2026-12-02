@@ -111,6 +111,15 @@ Set 1 regroups questions from the model paper. Set 2 comes from `practice.json`,
 
 </details>
 
+<details>
+<summary>Courses with one to three past papers</summary>
+
+A course examined only once to three times can't meet the four-paper rule or produce a rolling test. To opt it in, add `"young_course": true` and a `"reason"` to its override. `young_gate` in [`exporter/gate.py`](exporter/gate.py) then replaces the paper count and the 10-point margin with two checks: at least one usable past paper, and an official model paper with questions. The newest-paper check, the garbling rule, the blocking warnings and Set 1 still apply.
+
+The page shows a "New course" badge with the reason and leaves out the forecast score. Remove the override once the course has four usable papers; the exporter refuses it from then on.
+
+</details>
+
 ### Notes and topic data
 
 - `short_notes.json` is optional. Use `{"notes":{"TOPIC_KEY":{"points":["One short point."]}}}`. Each topic can have 1 to 8 plain-text points, each at most 300 characters after whitespace is collapsed. Unknown topic keys and invalid entries get a warning. Notes appear in a collapsed section on the course page and stay out of the print pages.
