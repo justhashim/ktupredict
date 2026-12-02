@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import worker, { pickTrending, TRENDING_QUERY } from '../worker/index.js';
 
 const origin = 'https://www.ktupredict.live';
@@ -94,4 +95,10 @@ test('trending fails closed with an empty, uncached list', async (t) => {
   const down = await worker.fetch(new Request(`${origin}/api/trending`), posthogEnv);
   assert.equal(down.status, 503);
   assert.deepEqual(await down.json(), { courses: [] });
+});
+
+test('wrangler.jsonc carries the PostHog project ID, so a deploy cannot drop it', () => {
+  // wrangler deploy replaces dashboard variables with this list; without the ID /api/trending answers 503.
+  const config = JSON.parse(fs.readFileSync('wrangler.jsonc', 'utf8').replace(/^\s*\/\/.*$/gm, ''));
+  assert.match(String(config.vars?.POSTHOG_PROJECT_ID ?? ''), /^\d+$/);
 });
