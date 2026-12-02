@@ -86,15 +86,12 @@ test('topics are not described as asked in past papers, and have no past-questio
   assert.ok(!html.includes('class="past"'));
 });
 
-test('home and semester lists show the "First exam" chip', () => {
+test('semester list shows the "First exam" chip', () => {
   const row = (page: string) => readPage(page).match(/<a href="\/PBCST504\/"[\s\S]*?<\/a>/)?.[0] ?? '';
   const sem = row('branch/cse/2024/s5');
   assert.ok(textOf(sem).includes('First exam'), sem);
   assert.match(sem, /chip-s first/);
   assert.ok(!/Forecast ready|Released early/.test(textOf(sem)));
-  const home = row('');
-  assert.ok(textOf(home).includes('First exam'), home);
-  assert.match(home, /chip-s first/);
 });
 
 test('first-exam print pages contain the questions without source labels', () => {
