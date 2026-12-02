@@ -13,6 +13,6 @@
   "waive": [
    "rule2_backtest"
   ],
-  "reason": "Built from verified CSE/IT S4 DBMS predecessor/sibling papers (CST204, ITT206, PCCST402) and CET SAC internals with off-syllabus topics filtered; released early for the Dec 2026 EL S5 exam despite a narrow backtest margin."
+  "reason": "This course has no old KTU question papers of its own yet, so this guide uses matching CSE DBMS papers and college internal exams."
  }
 }
