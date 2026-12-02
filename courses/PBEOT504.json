@@ -1,0 +1,2277 @@
+{
+ "code": "PBEOT504",
+ "name": "Database Management System",
+ "old_codes": [
+  "PCCST402",
+  "CST204",
+  "ITT206"
+ ],
+ "branches": [
+  "Electrical and Computer Engineering"
+ ],
+ "semester": "S5",
+ "scheme": "2024",
+ "status": "live",
+ "generated": "2026-12-02",
+ "skill_version": null,
+ "pattern": {
+  "part_a": 8,
+  "part_a_marks": 2,
+  "part_b_marks": 6,
+  "modules": 4,
+  "total": 40
+ },
+ "headline": {
+  "n": 14,
+  "of": 24,
+  "score": 31,
+  "random": 30,
+  "total": 40,
+  "basis": "backtest",
+  "share": "60%",
+  "holdout": null
+ },
+ "topics": [
+  {
+   "rank": 1,
+   "name": "SQL queries (joins, nested/correlated/recursive queries, aggregation, grouping & embedded SQL)",
+   "module": 2,
+   "tier": "must",
+   "asked": 10,
+   "papers": 10,
+   "notes": [
+    {
+     "module": 2,
+     "pages": "29-37",
+     "url": "https://drive.google.com/file/d/1_Qd34jxf3jhhKnNIBfOEE1Tcg-hWIXgd/view",
+     "file": null
+    },
+    {
+     "module": 2,
+     "pages": "45-47",
+     "url": "https://drive.google.com/file/d/1_Qd34jxf3jhhKnNIBfOEE1Tcg-hWIXgd/view",
+     "file": null
+    }
+   ],
+   "marks": 141.5,
+   "past": [
+    {
+     "session": "May 2026",
+     "marks": 3,
+     "text": "Explain correlated nested queries in SQL."
+    },
+    {
+     "session": "May 2026",
+     "marks": 8,
+     "text": "Write SQL queries on COMPANY schema (EMPLOYEE, DEPARTMENT, DEPT_LOCATIONS, PROJECT, WORKS_ON): (i) born during 1950s, (ii) dept 5 salary 50,000-60,000, (iii) name/address of Technical dept employees, (iv) total hours worked by each employee across all projects."
+    },
+    {
+     "session": "May 2026",
+     "marks": 6,
+     "text": "Explain aggregate functions in SQL with example queries."
+    },
+    {
+     "session": "Jan 2026",
+     "marks": 3,
+     "text": "Explain the difference between theta join and natural join with an example."
+    },
+    {
+     "session": "Jan 2026",
+     "marks": 6,
+     "text": "Explain outer join with suitable example."
+    },
+    {
+     "session": "Jan 2026",
+     "marks": 6,
+     "text": "Explain correlated and non-correlated queries."
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 8,
+     "text": "For employee(ID, person_name, street, city), works(ID, company_name, salary), company(company_name, city), manages(ID, manager_id), write SQL queries for: (i) name starts with 'C', (ii) managers of each company, (iii) First Bank Corporation employees earning > 50000, (iv) companies with higher avg salary than First Bank Corporation."
+    },
+    {
+     "session": "Jun 2024",
+     "marks": 6,
+     "text": "Explain the left outer join, right outer join and full outer join operations with suitable examples."
+    },
+    {
+     "session": "Jun 2024",
+     "marks": 6,
+     "text": "Describe any three aggregate functions in SQL with example."
+    },
+    {
+     "session": "Jun 2024",
+     "marks": 8,
+     "text": "On Employee(Employee-Id, Employee-Name, Salary, Department-No) and Department(Department-No, Department-Name), write SQL queries for: (i) employee names and department names, (ii) department names and average salary, (iii) employees earning > department average salary, (iv) departments with > 4 employees earning > 50000."
+    },
+    {
+     "session": "Jun 2023",
+     "marks": 3,
+     "text": "What is the difference between the WHERE and HAVING clause? Illustrate with an example."
+    },
+    {
+     "session": "Jun 2023",
+     "marks": 10,
+     "text": "On COMPANY schema (EMPLOYEE, DEPARTMENT, DEPT_LOCATIONS, PROJECT, WORKS_ON), write SQL queries: Research dept employees, employee + supervisor name, all dept-5 projects (division/NOT EXISTS), Smith worker/manager projects, project 1/2/3 workers."
+    },
+    {
+     "session": "Jun 2022",
+     "marks": 3,
+     "text": "Differentiate between theta join and natural join operations."
+    },
+    {
+     "session": "Jun 2022",
+     "marks": 8,
+     "text": "For employee(ID, person_name, street, city), works(ID, company_name, salary), company(company_name, city), manages(ID, manager_id), write SQL queries for: (i) name starts with 'C', (ii) managers of each company, (iii) employees at 'First Bank Corporation' earning > 50000, (iv) companies with average salary higher than 'First Bank Corporation'."
+    },
+    {
+     "session": "Jun 2022",
+     "marks": 6,
+     "text": "Differentiate correlated and non-correlated nested queries with suitable examples"
+    },
+    {
+     "session": "Jul 2021",
+     "marks": 3,
+     "text": "Write SQL queries for: (i) Add a column 'designation' to table Employee and later drop the column. (ii) Find sum, maximum, minimum, and average salary of all employees."
+    },
+    {
+     "session": "Jul 2021",
+     "marks": 3,
+     "text": "What are the different types of SQL Join?"
+    },
+    {
+     "session": "Jul 2021",
+     "marks": 6,
+     "text": "Explain the left outer join, right outer join, full outer join operations with examples"
+    },
+    {
+     "session": "Jul 2021",
+     "marks": 5,
+     "text": "Write short notes on Nested queries"
+    }
+   ],
+   "past_total": 23,
+   "practice_questions": [
+    {
+     "session": "PBEOT504 First Internal Exam (Aug 2026, CET)",
+     "marks": 7,
+     "text": "Create tables Student(StudentID, Name, DeptID, CGPA) and Department(DeptID, DeptName) and write SQL to: (1) Insert 5 records, (2) Display all, (3) CGPA > 8, (4) Dept-wise avg CGPA, (5) Highest CGPA, (6) Update a student's CGPA, (7) Delete students with CGPA < 6."
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "name": "ER diagram construction for mini-world systems",
+   "module": 1,
+   "tier": "must",
+   "asked": 10,
+   "papers": 10,
+   "notes": [
+    {
+     "module": 1,
+     "pages": "28-31",
+     "url": "https://drive.google.com/file/d/1FlODuzWkYpE-nC3vkbBVqTrXilQUNxZ7/view",
+     "file": null
+    }
+   ],
+   "marks": 99.5,
+   "past": [
+    {
+     "session": "May 2026",
+     "marks": 14,
+     "text": "Design an ER diagram for soccer teams, players, matches (host/guest, goals, cards), and three referees (1 main, 2 assistant), indicating participation and cardinality ratios."
+    },
+    {
+     "session": "Apr 2026",
+     "marks": 9,
+     "text": "Construct an ER diagram for a Library Management System (members, librarians, books, book copies, issues, reservations, fines), clearly indicating all cardinality ratio constraints and participation constraints."
+    },
+    {
+     "session": "Jan 2026",
+     "marks": 8,
+     "text": "Draw an ER diagram for a MOVIE database (movies, genres, production companies, actors, directors, quotes, roles)."
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 10,
+     "text": "Draw the ER model of a company (employees on projects controlled by department, supervisor relationship, dependents, department manager)."
+    },
+    {
+     "session": "Jun 2024",
+     "marks": 7,
+     "text": "Represent a Library Management Software using an ER diagram."
+    },
+    {
+     "session": "Jun 2024",
+     "marks": 7,
+     "text": "Represent an Online Shopping Portal using an ER diagram."
+    },
+    {
+     "session": "Jan 2024",
+     "marks": 14,
+     "text": "Design an ER diagram for a typical college library database and then map it into a relational database schema. List your assumptions and indicate the cardinality mappings."
+    },
+    {
+     "session": "Jun 2023",
+     "marks": 14,
+     "text": "Draw an ER diagram for a real-estate application (homes, owners, agents, commission/selling price, offices, buyers), specifying key attributes and (min, max) constraints on each relationship type."
+    },
+    {
+     "session": "Jun 2022",
+     "marks": 7,
+     "text": "Draw an ER diagram for Manufacturers(Name unique, address, phone), Products(model number unique within manufacturer, type), Customers(SSN, unique email, address), and Orders(unique order number, date, products with quantity)."
+    },
+    {
+     "session": "Jul 2021",
+     "marks": 6,
+     "text": "Design an E-R diagram for keeping track of the scoring statistics of a favourite sports team storing matches played, scores, players, and derived player statistics."
+    },
+    {
+     "session": "Jul 2021",
+     "marks": 7,
+     "text": "Illustrate an E-R diagram for a University database scheduling classrooms for final exams (course, weak section, room, exam)."
+    },
+    {
+     "session": "Jul 2021",
+     "marks": 7,
+     "text": "Draw an ER diagram using min-max notation for a company with salespersons, managers, customers, orders, items, assembled parts, and suppliers. Identify and list entities, suitable attributes, primary keys, and relationships."
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "name": "Serial/concurrent schedules, conflict serializability, recoverable & cascadeless schedules",
+   "module": 4,
+   "tier": "must",
+   "asked": 9,
+   "papers": 10,
+   "notes": [
+    {
+     "module": 3,
+     "pages": "14-19",
+     "url": "https://drive.google.com/file/d/1csK55HBYhhHdv5AVCunhpcrB-Zt1Vn5f/view",
+     "file": null
+    }
+   ],
+   "marks": 83,
+   "past": [
+    {
+     "session": "Apr 2026",
+     "marks": 5,
+     "text": "Describe conflict serializability. Construct precedence graph for Schedule S: R1(X), R2(X), W1(X), W2(X), R2(Y), W2(Y), R1(Y), W1(Y) and determine whether S is conflict serializable."
+    },
+    {
+     "session": "Jan 2026",
+     "marks": 6,
+     "text": "Determine if schedules S1: r1(X),r2(Z),r1(Z),r3(X),r3(Y),w1(X),w3(Y),r2(X),w2(Z),w1(Y) and S2: r3(X),r2(X),w3(X),r1(X),w1(X) are serializable."
+    },
+    {
+     "session": "Jan 2026",
+     "marks": 4,
+     "text": "Determine if schedule r1(X),r2(Z),r1(Z),r3(X),r3(Y),w1(X),c1,w3(Y),c3,r2(Y),w2(Z),w2(Y),c2 is recoverable and cascadeless. Justify."
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 10,
+     "text": "Differentiate serial and concurrent schedules. Elaborate conflict serializability with suitable example."
+    },
+    {
+     "session": "Jun 2024",
+     "marks": 4,
+     "text": "Determine if the schedule r1(X), r2(Z), r1(Z), r3(X), r3(Y), w1(X), c1, w3(Y), c3, r2(Y), w2(Z), w2(Y), c2 is recoverable and cascadeless. Justify."
+    },
+    {
+     "session": "Jun 2024",
+     "marks": 4,
+     "text": "Check whether the schedule r1(X), r2(Z), r1(Z), r3(X), r3(Y), w1(X), w3(Y), r2(Y), w2(Z), w2(Y) is conflict serializable or not and find an equivalent serial schedule if possible."
+    },
+    {
+     "session": "Jan 2024",
+     "marks": 4,
+     "text": "What is a serial schedule? Why are serial schedules unacceptable in practice?"
+    },
+    {
+     "session": "Jan 2024",
+     "marks": 10,
+     "text": "What is a conflict serializable schedule? Give precedence-graph algorithm and test (i) r2(X);w2(X);r1(X);w1(X);r1(Y);w1(Y) (ii) r1(X);r2(X);w1(X);r1(Y);w2(X);w1(Y)."
+    },
+    {
+     "session": "Jun 2023",
+     "marks": 8,
+     "text": "What is a schedule? Define the concepts of recoverable, cascadeless and strict schedules, and compare them in terms of their recoverability."
+    },
+    {
+     "session": "Jun 2023",
+     "marks": 6,
+     "text": "Check conflict serializability and equivalent serial schedules for (a) r1(X);r3(X);w1(X);r2(X);w3(X) (b) r1(X);r3(X);w3(X);w1(X);r2(X) (c) r3(X);r2(X);w3(X);r1(X);w1(X)."
+    },
+    {
+     "session": "Jun 2022",
+     "marks": 6,
+     "text": "Check whether the schedules S1: R1(X),R2(X),R1(Y),R2(Y),R3(Y),W1(X),W2(Y) and S2: R1(X),R2(X),R2(Y),W2(Y),R1(Y),W1(X) are conflict serializable or not."
+    },
+    {
+     "session": "Jul 2021",
+     "marks": 10,
+     "text": "Differentiate serial and concurrent schedules. Elaborate conflict serializability with suitable example."
+    }
+   ]
+  },
+  {
+   "rank": 4,
+   "name": "Database anomalies, functional dependencies and Armstrong's axioms",
+   "module": 3,
+   "tier": "must",
+   "asked": 9,
+   "papers": 10,
+   "notes": [
+    {
+     "module": 3,
+     "pages": "2-7",
+     "url": "https://drive.google.com/file/d/1csK55HBYhhHdv5AVCunhpcrB-Zt1Vn5f/view",
+     "file": null
+    }
+   ],
+   "marks": 75,
+   "past": [
+    {
+     "session": "May 2026",
+     "marks": 6,
+     "text": "What are the different anomalies that can occur in a poorly designed database?"
+    },
+    {
+     "session": "Jan 2026",
+     "marks": 3,
+     "text": "Identify which functional dependencies (XY->Z, YZ->X, XZ->Y) hold in the given table R(X,Y,Z) and justify."
+    },
+    {
+     "session": "Jan 2026",
+     "marks": 3,
+     "text": "Explain the need of normalization in database design."
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 3,
+     "text": "Define functional dependency and explain with example."
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 3,
+     "text": "What are Armstrong's axioms?"
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 7,
+     "text": "What are different anomalies in designing a database? Explain each with examples."
+    },
+    {
+     "session": "Jun 2024",
+     "marks": 3,
+     "text": "State the Armstrong's axioms of FD."
+    },
+    {
+     "session": "Jun 2024",
+     "marks": 3,
+     "text": "State insertion anomaly with suitable example."
+    },
+    {
+     "session": "Jan 2024",
+     "marks": 3,
+     "text": "Define the term Functional Dependency. Give an example."
+    },
+    {
+     "session": "Jun 2023",
+     "marks": 3,
+     "text": "Define the term functional dependency. Why are some functional dependencies called trivial?"
+    },
+    {
+     "session": "Jun 2023",
+     "marks": 3,
+     "text": "List Armstrong Axiom rules"
+    },
+    {
+     "session": "Jun 2022",
+     "marks": 6,
+     "text": "Write briefly on the different types of anomalies in designing a database."
+    },
+    {
+     "session": "Jul 2021",
+     "marks": 3,
+     "text": "Why are some functional dependencies called trivial?"
+    },
+    {
+     "session": "Jul 2021",
+     "marks": 6,
+     "text": "Give a set of functional dependencies for relation schema R(A,B,C,D) with primary key AB under which R is in 1NF but not in 2NF."
+    },
+    {
+     "session": "Jul 2021",
+     "marks": 9,
+     "text": "With examples, describe the insertion, updation and deletion anomalies in relational database design."
+    },
+    {
+     "session": "Jul 2021",
+     "marks": 3,
+     "text": "Illustrate different anomalies in designing a database"
+    },
+    {
+     "session": "Jul 2021",
+     "marks": 10,
+     "text": "(i) What are Armstrong's axioms? (ii) Write an algorithm to compute the attribute closure of a set of attributes (X) under a set of functional dependencies (F). (iii) Explain three uses of attribute closure algorithm."
+    }
+   ],
+   "past_total": 18,
+   "practice_questions": [
+    {
+     "session": "PCCST402 Model Paper (2024 scheme CSE S4 sibling, aligned items)",
+     "marks": 3,
+     "text": "Explain functional dependency with an example. How do functional dependencies help in identifying redundancy and guiding normalization?"
+    }
+   ]
+  },
+  {
+   "rank": 5,
+   "name": "Data models, schemas/instances, three-schema architecture and database languages",
+   "module": 1,
+   "tier": "must",
+   "asked": 10,
+   "papers": 10,
+   "notes": [
+    {
+     "module": 1,
+     "pages": "6-17",
+     "url": "https://drive.google.com/file/d/1FlODuzWkYpE-nC3vkbBVqTrXilQUNxZ7/view",
+     "file": null
+    }
+   ],
+   "marks": 93.5,
+   "past": [
+    {
+     "session": "May 2026",
+     "marks": 3,
+     "text": "Differentiate schema and instance."
+    },
+    {
+     "session": "May 2026",
+     "marks": 8,
+     "text": "Explain DBMS three schema architecture with a neat diagram."
+    },
+    {
+     "session": "May 2026",
+     "marks": 6,
+     "text": "Explain different data models with examples."
+    },
+    {
+     "session": "Apr 2026",
+     "marks": 5,
+     "text": "Explain the concept of data models and discuss the main categories of data models."
+    },
+    {
+     "session": "Apr 2026",
+     "marks": 4,
+     "text": "What are the different types of database languages? Explain DDL and DCL with examples."
+    },
+    {
+     "session": "Jan 2026",
+     "marks": 3,
+     "text": "Differentiate database schema and instance with suitable example."
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 7,
+     "text": "With the help of a neat diagram explain the three schema architecture of DBMS"
+    },
+    {
+     "session": "Jun 2024",
+     "marks": 3,
+     "text": "Distinguish between schema and instance."
+    },
+    {
+     "session": "Jun 2024",
+     "marks": 7,
+     "text": "Explain the concept of three schema architecture with the help of a neat labelled diagram."
+    },
+    {
+     "session": "Jan 2024",
+     "marks": 3,
+     "text": "Explain the three categories of Data Models."
+    },
+    {
+     "session": "Jun 2023",
+     "marks": 6,
+     "text": "What is the difference between logical data independence and physical data independence? Which one is harder to achieve? Why?"
+    },
+    {
+     "session": "Jun 2022",
+     "marks": 3,
+     "text": "Draw neat labelled diagram of three schema architecture and briefly describe each level"
+    },
+    {
+     "session": "Jun 2022",
+     "marks": 7,
+     "text": "Differentiate between two-tier and three-tier client-server database architecture with the help of neat labelled diagrams."
+    },
+    {
+     "session": "Jul 2021",
+     "marks": 8,
+     "text": "Illustrate three schema architecture and explain how it helps to achieve data independence."
+    },
+    {
+     "session": "Jul 2021",
+     "marks": 7,
+     "text": "Explain three schema architecture with figure"
+    },
+    {
+     "session": "Jul 2021",
+     "marks": 7,
+     "text": "Illustrate Database architecture with a neat diagram"
+    }
+   ]
+  },
+  {
+   "rank": 6,
+   "name": "Transaction model, states, ACID properties, system log and concurrency problems",
+   "module": 4,
+   "tier": "must",
+   "asked": 10,
+   "papers": 10,
+   "notes": [
+    {
+     "module": 3,
+     "pages": "10-13",
+     "url": "https://drive.google.com/file/d/1csK55HBYhhHdv5AVCunhpcrB-Zt1Vn5f/view",
+     "file": null
+    }
+   ],
+   "marks": 80,
+   "past": [
+    {
+     "session": "May 2026",
+     "marks": 3,
+     "text": "Explain ACID properties of transactions."
+    },
+    {
+     "session": "May 2026",
+     "marks": 8,
+     "text": "Describe the different states of a transaction with the help of a neat sketch."
+    },
+    {
+     "session": "Apr 2026",
+     "marks": 3,
+     "text": "Illustrate the concept of a transaction with a suitable example."
+    },
+    {
+     "session": "Apr 2026",
+     "marks": 4,
+     "text": "Illustrate the major problems in transaction processing, namely lost update, dirty read, non-repeatable read, and inconsistent analysis, with suitable examples."
+    },
+    {
+     "session": "Jan 2026",
+     "marks": 3,
+     "text": "Explain the desirable properties of transaction."
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 3,
+     "text": "List and explain the desirable properties of a transaction"
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 4,
+     "text": "Explain briefly the ACID properties of a transaction."
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 7,
+     "text": "What are dirty-read and lost-update problems? Explain with the help of examples."
+    },
+    {
+     "session": "Jun 2024",
+     "marks": 3,
+     "text": "Explain the different properties of a transaction."
+    },
+    {
+     "session": "Jun 2024",
+     "marks": 7,
+     "text": "Describe the different states of a transaction with the help of a neat sketch."
+    },
+    {
+     "session": "Jan 2024",
+     "marks": 3,
+     "text": "Give six types of failures in a transaction processing system that necessitate Recovery procedures."
+    },
+    {
+     "session": "Jun 2023",
+     "marks": 3,
+     "text": "List the ACID properties of transactions."
+    },
+    {
+     "session": "Jun 2022",
+     "marks": 8,
+     "text": "Explain briefly the ACID properties of a transaction."
+    },
+    {
+     "session": "Jul 2021",
+     "marks": 3,
+     "text": "List the different types of transaction failures for which recovery is required."
+    },
+    {
+     "session": "Jul 2021",
+     "marks": 10,
+     "text": "Consider a database transaction to transfer 'x' dollars from Account A to Account B. Illustrate the need to ensure all ACID properties in a transaction with this example."
+    },
+    {
+     "session": "Jul 2021",
+     "marks": 4,
+     "text": "Why recovery is needed in transaction processing?"
+    },
+    {
+     "session": "Jul 2021",
+     "marks": 4,
+     "text": "What are the desirable properties of transactions? Explain"
+    }
+   ],
+   "practice_questions": [
+    {
+     "session": "PBEOT504 Second Internal Exam (Oct 2026, CET)",
+     "marks": 7,
+     "text": "Explain the transaction model and the different states of a transaction with a state diagram."
+    }
+   ]
+  },
+  {
+   "rank": 7,
+   "name": "SQL data types, DDL and basic DML (CREATE, ALTER, DROP, INSERT, UPDATE, DELETE)",
+   "module": 2,
+   "tier": "must",
+   "asked": 9,
+   "papers": 10,
+   "notes": [
+    {
+     "module": 2,
+     "pages": "3-4",
+     "url": "https://drive.google.com/file/d/1CgV0vzDu2GqEAm4-xSj8Pt-zXRwy2peE/view",
+     "file": null
+    },
+    {
+     "module": 2,
+     "pages": "9-10",
+     "url": "https://drive.google.com/file/d/1CgV0vzDu2GqEAm4-xSj8Pt-zXRwy2peE/view",
+     "file": null
+    }
+   ],
+   "marks": 75.5,
+   "past": [
+    {
+     "session": "May 2026",
+     "marks": 3,
+     "text": "Explain the scenarios where ALTER and UPDATE commands are used in relational databases."
+    },
+    {
+     "session": "May 2026",
+     "marks": 4,
+     "text": "Explain the syntax of SQL commands with examples: (i) INSERT (ii) ALTER."
+    },
+    {
+     "session": "Apr 2026",
+     "marks": 3,
+     "text": "Differentiate between DROP, DELETE, and TRUNCATE statements with examples."
+    },
+    {
+     "session": "Apr 2026",
+     "marks": 4,
+     "text": "Illustrate how the ALTER TABLE command is used in SQL to add, drop, and modify columns, and to drop a constraint, with clear syntax and examples."
+    },
+    {
+     "session": "Jan 2026",
+     "marks": 6,
+     "text": "Differentiate alter, update and drop, delete statements in SQL."
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 4,
+     "text": "Differentiate between the SQL statements: (i) DROP and DELETE (ii) ALTER and UPDATE"
+    },
+    {
+     "session": "Jan 2024",
+     "marks": 3,
+     "text": "Differentiate between DELETE and DROP commands in SQL. Illustrate their usage."
+    },
+    {
+     "session": "Jan 2024",
+     "marks": 4,
+     "text": "Illustrate the usage of the SQL commands - ALTER, INSERT, DELETE and UPDATE"
+    },
+    {
+     "session": "Jun 2023",
+     "marks": 10,
+     "text": "For STUDENT(rollNo, name, degree, year, sex, deptNo, advisor), DEPARTMENT(deptId, name, hod, phone), PROFESSOR(empId, name, sex, startYear, deptNo, phone): (i) CREATE TABLE with PK/FK, (ii) ALTER to add address, (iii) DELETE CS department & explain referential integrity effect."
+    },
+    {
+     "session": "Jun 2022",
+     "marks": 6,
+     "text": "Differentiate between SQL statements: (i) DROP and DELETE (ii) ALTER and UPDATE"
+    },
+    {
+     "session": "Jun 2022",
+     "marks": 6,
+     "text": "Illustrate any three ways of using INSERT statement in SQL."
+    },
+    {
+     "session": "Jul 2021",
+     "marks": 3,
+     "text": "Write SQL queries for: (i) Add a column 'designation' to table Employee and later drop the column. (ii) Find sum, maximum, minimum, and average salary of all employees."
+    },
+    {
+     "session": "Jul 2021",
+     "marks": 5,
+     "text": "List the basic data types available for defining attributes in SQL?"
+    }
+   ],
+   "past_total": 15
+  },
+  {
+   "rank": 8,
+   "name": "Lossless join and dependency preserving decomposition (algorithms & testing)",
+   "module": 3,
+   "tier": "must",
+   "asked": 9,
+   "papers": 10,
+   "notes": [],
+   "marks": 70,
+   "past": [
+    {
+     "session": "May 2026",
+     "marks": 4,
+     "text": "What is the lossless join property of decomposition? Why is it important?"
+    },
+    {
+     "session": "Jan 2026",
+     "marks": 8,
+     "text": "Consider relation schema R(A,B,C,D,E,F,G,H) with FDs AB->CE, C->DE, F->GH, E->F. Determine whether decomposition into R1(A,B), R2(B,C,D), R3(D,E,F), R4(C,G,H) is lossless or lossy. Write complete steps."
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 6,
+     "text": "What is the dependency preservation property for decomposition? Why is it important?"
+    },
+    {
+     "session": "Jun 2024",
+     "marks": 8,
+     "text": "Let R=(A,B,C,D,E) decomposed into R1(A,D), R2(A,B), R3(B,E), R4(C,D,E), R5(A,E) with FDs A->C, B->C, C->D, A->D, DE->C, CE->A. Check whether decomposition is lossless or not."
+    },
+    {
+     "session": "Jan 2024",
+     "marks": 6,
+     "text": "Give an algorithm each for checking Lossless Join and Dependency Preserving Properties"
+    },
+    {
+     "session": "Jan 2024",
+     "marks": 8,
+     "text": "Decompose R=(A,B,C,D,E) into (A,B,C) and (A,D,E). Show that this decomposition is lossless under F={A->BC, CD->E, B->D, E->A}."
+    },
+    {
+     "session": "Jun 2023",
+     "marks": 6,
+     "text": "Consider relation R(X,Y,Z,W,P) decomposed into R1(X,Y,Z) and R2(Z,W,P). Determine whether R1 and R2 are Lossless or Lossy?"
+    },
+    {
+     "session": "Jun 2022",
+     "marks": 6,
+     "text": "Consider schema R(A,B,C,D) with FDs A->B, B->C, C->D, D->B. Determine whether decomposition into R1(A,B), R2(B,C), R3(B,D) is lossless or lossy. Write complete steps."
+    },
+    {
+     "session": "Jun 2022",
+     "marks": 8,
+     "text": "What is dependency preservation property for decomposition? Why is it important?"
+    },
+    {
+     "session": "Jul 2021",
+     "marks": 5,
+     "text": "With example, explain lossless decomposition."
+    },
+    {
+     "session": "Jul 2021",
+     "marks": 5,
+     "text": "What is the lossless join property of decomposition? Why is it important?"
+    }
+   ]
+  },
+  {
+   "rank": 9,
+   "name": "DBMS characteristics, structured/semi-structured/unstructured data and database users",
+   "module": 1,
+   "tier": "high",
+   "asked": 10,
+   "papers": 10,
+   "notes": [
+    {
+     "module": 1,
+     "pages": "2-5",
+     "url": "https://drive.google.com/file/d/1FlODuzWkYpE-nC3vkbBVqTrXilQUNxZ7/view",
+     "file": null
+    },
+    {
+     "module": 1,
+     "pages": "4-6",
+     "url": "https://drive.google.com/file/d/1xzJD0MjELh0aGPkox1_03Yviq2i51cZ9/view",
+     "file": null
+    }
+   ],
+   "marks": 85.5,
+   "past": [
+    {
+     "session": "May 2026",
+     "marks": 3,
+     "text": "Explain the advantages of database management systems over file systems."
+    },
+    {
+     "session": "Apr 2026",
+     "marks": 3,
+     "text": "Explain the Database Management Systems approach and list its advantages over the file processing system."
+    },
+    {
+     "session": "Jan 2026",
+     "marks": 8,
+     "text": "Explain the advantage of using DBMS Approach."
+    },
+    {
+     "session": "Jan 2026",
+     "marks": 6,
+     "text": "Explain how database management systems are classified."
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 3,
+     "text": "What are the major differences between structured, unstructured and semi-structured data?"
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 4,
+     "text": "List different database users and explain each with examples."
+    },
+    {
+     "session": "Jun 2024",
+     "marks": 3,
+     "text": "List out any three database users and their functionalities."
+    },
+    {
+     "session": "Jun 2024",
+     "marks": 7,
+     "text": "Explain the seven drawbacks of file processing system, compared to database approach."
+    },
+    {
+     "session": "Jan 2024",
+     "marks": 3,
+     "text": "Differentiate between Structured, Semi-structured, and Unstructured data. Give an example each."
+    },
+    {
+     "session": "Jan 2024",
+     "marks": 7,
+     "text": "Explain the main four characteristics of the Database Approach that distinguish it from the traditional file-processing approach"
+    },
+    {
+     "session": "Jan 2024",
+     "marks": 7,
+     "text": "Categorize the different types of people who work in a database system environment."
+    },
+    {
+     "session": "Jun 2023",
+     "marks": 3,
+     "text": "List any SIX major advantages of using a DBMS"
+    },
+    {
+     "session": "Jun 2022",
+     "marks": 3,
+     "text": "List any three characteristics of database system"
+    },
+    {
+     "session": "Jun 2022",
+     "marks": 6,
+     "text": "Write briefly about any three types of database end users"
+    },
+    {
+     "session": "Jul 2021",
+     "marks": 3,
+     "text": "List the important functions of a Database Administrator."
+    },
+    {
+     "session": "Jul 2021",
+     "marks": 7,
+     "text": "Discuss the different types of user-friendly DBMS interfaces and the types of users who typically use each."
+    },
+    {
+     "session": "Jul 2021",
+     "marks": 3,
+     "text": "List any three categories of database users, highlighting any one important characteristic of each category."
+    },
+    {
+     "session": "Jul 2021",
+     "marks": 3,
+     "text": "What are the major difference between structured, unstructured and semi structured data."
+    },
+    {
+     "session": "Jul 2021",
+     "marks": 7,
+     "text": "Explain the characteristics of Database system"
+    }
+   ],
+   "practice_questions": [
+    {
+     "session": "PBEOT504 First Internal Exam (Aug 2026, CET)",
+     "marks": 7,
+     "text": "Differentiate various database users and their responsibilities."
+    }
+   ]
+  },
+  {
+   "rank": 10,
+   "name": "Locking and Two-Phase Locking (2PL) protocol and its variations",
+   "module": 4,
+   "tier": "high",
+   "asked": 9,
+   "papers": 10,
+   "notes": [
+    {
+     "module": 3,
+     "pages": "20-23",
+     "url": "https://drive.google.com/file/d/1csK55HBYhhHdv5AVCunhpcrB-Zt1Vn5f/view",
+     "file": null
+    }
+   ],
+   "marks": 75,
+   "past": [
+    {
+     "session": "May 2026",
+     "marks": 8,
+     "text": "What is two phase locking protocol? Explain its types."
+    },
+    {
+     "session": "Jan 2026",
+     "marks": 8,
+     "text": "Explain the different variation of two phase locking method."
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 7,
+     "text": "What is the two-phase locking (2PL) protocol? How does it guarantee serializability? How strict 2PL differs from basic 2PL?"
+    },
+    {
+     "session": "Jun 2024",
+     "marks": 3,
+     "text": "Summarize the purpose of using a lock compatibility matrix."
+    },
+    {
+     "session": "Jan 2024",
+     "marks": 5,
+     "text": "Explain the working of Binary Locks and Shared/Exclusive Locks"
+    },
+    {
+     "session": "Jan 2024",
+     "marks": 9,
+     "text": "Explain Two-Phase locking protocol and any three variants of it"
+    },
+    {
+     "session": "Jun 2023",
+     "marks": 7,
+     "text": "What is the two-phase locking (2PL) protocol? How does it guarantee serializability? How strict 2PL differs from basic 2PL?"
+    },
+    {
+     "session": "Jun 2022",
+     "marks": 8,
+     "text": "What is two phase locking protocol? How does it guarantee serializability?"
+    },
+    {
+     "session": "Jul 2021",
+     "marks": 4,
+     "text": "What do you mean by two phase locking protocols in concurrency control?"
+    },
+    {
+     "session": "Jul 2021",
+     "marks": 10,
+     "text": "Illustrate deadlock and starvation in database transactions."
+    },
+    {
+     "session": "Jul 2021",
+     "marks": 3,
+     "text": "Illustrate two phase locking"
+    },
+    {
+     "session": "Jul 2021",
+     "marks": 3,
+     "text": "How conversions of locks are achieved in concurrency control?"
+    }
+   ],
+   "practice_questions": [
+    {
+     "session": "PCCST402 Model Paper (2024 scheme CSE S4 sibling, aligned items)",
+     "marks": 3,
+     "text": "Explain the Two-Phase Locking (2PL) protocol. Describe the growing and shrinking phases, and explain why 2PL guarantees serializability."
+    }
+   ]
+  },
+  {
+   "rank": 11,
+   "name": "Normal forms (1NF, 2NF, 3NF) and normalization decomposition",
+   "module": 3,
+   "tier": "high",
+   "asked": 8,
+   "papers": 10,
+   "notes": [
+    {
+     "module": 3,
+     "pages": "6-9",
+     "url": "https://drive.google.com/file/d/1csK55HBYhhHdv5AVCunhpcrB-Zt1Vn5f/view",
+     "file": null
+    }
+   ],
+   "marks": 69,
+   "past": [
+    {
+     "session": "Apr 2026",
+     "marks": 3,
+     "text": "Illustrate partial functional dependency with an example and demonstrate how it causes redundancy."
+    },
+    {
+     "session": "Jan 2026",
+     "marks": 6,
+     "text": "Explain different normal forms in database."
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 7,
+     "text": "What is normalization? Explain about 1NF, 2NF and 3NF with definition and relevant examples."
+    },
+    {
+     "session": "Jul 2021",
+     "marks": 3,
+     "text": "State first normal form."
+    },
+    {
+     "session": "Jul 2021",
+     "marks": 6,
+     "text": "Give a set of functional dependencies for relation schema R(A,B,C,D) with primary key AB under which R is in 1NF but not in 2NF."
+    },
+    {
+     "session": "Jul 2021",
+     "marks": 9,
+     "text": "Consider the relation R = {A, B, C, D, E, F, G, H} and the set of functional dependencies F = {A->DE, B->F, AB->C, C->GH, G->H}. What is the key for R? Decompose R into 2NF and then 3NF relations."
+    }
+   ],
+   "practice_questions": [
+    {
+     "session": "PBEOT504 Second Internal Exam (Oct 2026, CET)",
+     "marks": 7,
+     "text": "Explain 1NF, 2NF, 3NF and BCNF with examples. Clearly state the conditions required for each normal form."
+    }
+   ]
+  },
+  {
+   "rank": 12,
+   "name": "Synthesizing ER diagram into relational schema",
+   "module": 2,
+   "tier": "high",
+   "asked": 7,
+   "papers": 10,
+   "notes": [
+    {
+     "module": 2,
+     "pages": "47-53",
+     "url": "https://drive.google.com/file/d/1_Qd34jxf3jhhKnNIBfOEE1Tcg-hWIXgd/view",
+     "file": null
+    }
+   ],
+   "marks": 60,
+   "past": [
+    {
+     "session": "May 2026",
+     "marks": 14,
+     "text": "Convert the given factory-employee-assembly_line-model-part-vendor ER diagram to relational model."
+    },
+    {
+     "session": "Jan 2026",
+     "marks": 8,
+     "text": "Convert the ER Schema of ship tracking database into a relational schema. Specify all primary keys and foreign keys."
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 10,
+     "text": "Write the rules for converting ER diagram to relational model and convert the given Student-Program-Course ER diagram to relational model."
+    },
+    {
+     "session": "Jun 2024",
+     "marks": 7,
+     "text": "Illustrate with an example the different steps involved in synthesizing an ER diagram into a relational schema."
+    },
+    {
+     "session": "Jan 2024",
+     "marks": 3,
+     "text": "Explain the Cross-Reference approach to mapping a Binary 1:1 Relationship Type when mapping an ER Model into a Relational Schema, with an example."
+    },
+    {
+     "session": "Jan 2024",
+     "marks": 14,
+     "text": "Design an ER diagram for a typical college library database and then map it into a relational database schema. List your assumptions and indicate the cardinality mappings."
+    },
+    {
+     "session": "Jun 2023",
+     "marks": 4,
+     "text": "Convert the given ER diagram (student, submit, submission, complete, assignment) into a relational schema."
+    },
+    {
+     "session": "Jul 2021",
+     "marks": 7,
+     "text": "Transform the ER diagram for a car insurance company (person, car, accident) to appropriate relations and attributes in relational schema."
+    }
+   ],
+   "practice_questions": [
+    {
+     "session": "PBEOT504 First Internal Exam (Aug 2026, CET)",
+     "marks": 7,
+     "text": "Explain the conversion of ER diagram to relational schema."
+    }
+   ]
+  },
+  {
+   "rank": 13,
+   "name": "Single-level and multi-level indices (primary, clustering, secondary & numerical problems)",
+   "module": 1,
+   "tier": "high",
+   "asked": 7,
+   "papers": 10,
+   "notes": [],
+   "marks": 70.5,
+   "past": [
+    {
+     "session": "May 2026",
+     "marks": 8,
+     "text": "Explain single level indexing and multi level indexing."
+    },
+    {
+     "session": "Jan 2026",
+     "marks": 3,
+     "text": "Differentiate sparse index and dense index with a neat diagram."
+    },
+    {
+     "session": "Jan 2026",
+     "marks": 8,
+     "text": "Consider an ordered file with r=30,000 records, B=4096 bytes, unspanned record length R=100 bytes, key v=9 bytes, block pointer P=6 bytes. Find blocking factor, binary search block accesses before indexing, after single-level indexing, and number of levels and block accesses for multi-level indexing."
+    },
+    {
+     "session": "Jan 2026",
+     "marks": 6,
+     "text": "Compare single level index and multi-level index."
+    },
+    {
+     "session": "Jun 2024",
+     "marks": 8,
+     "text": "With the help of an example explain Single-level indexing and multi-level indexing. Explain the difference (any four) between single-level indexing and multi-level indexing."
+    },
+    {
+     "session": "Jun 2024",
+     "marks": 6,
+     "text": "Explain a situation where a multi-level index would be significantly less effective than a single-level index, and vice versa."
+    },
+    {
+     "session": "Jan 2024",
+     "marks": 8,
+     "text": "With the help of an example explain Single-level indexing and multi-level indexing. Also, compare and contrast single-level indexing with multi-level indexing"
+    },
+    {
+     "session": "Jan 2024",
+     "marks": 6,
+     "text": "Explain a situation where a multi-level index would be significantly less effective than a single-level index, and vice versa"
+    },
+    {
+     "session": "Jun 2023",
+     "marks": 9,
+     "text": "Disk block B=512 bytes, P=6 bytes, PR=7 bytes, r=30,000 EMPLOYEE records (fixed fields total + 1 deletion byte): (i) calculate record size R, (ii) primary index on Ssn: number of first-level index entries and index blocks, (iii) number of levels needed for multi-level index."
+    },
+    {
+     "session": "Jun 2022",
+     "marks": 8,
+     "text": "What is multi-level indexing? How does it improve the efficiency of searching an index file?"
+    },
+    {
+     "session": "Jul 2021",
+     "marks": 9,
+     "text": "What are the different types of single-level ordered indices? Explain."
+    }
+   ]
+  },
+  {
+   "rank": 14,
+   "name": "SQL views, assertions and triggers",
+   "module": 2,
+   "tier": "high",
+   "asked": 10,
+   "papers": 10,
+   "notes": [
+    {
+     "module": 2,
+     "pages": "38-44",
+     "url": "https://drive.google.com/file/d/1_Qd34jxf3jhhKnNIBfOEE1Tcg-hWIXgd/view",
+     "file": null
+    }
+   ],
+   "marks": 60,
+   "past": [
+    {
+     "session": "May 2026",
+     "marks": 6,
+     "text": "Differentiate assertions and triggers with examples."
+    },
+    {
+     "session": "Apr 2026",
+     "marks": 5,
+     "text": "Based on a suitable database scenario, justify the need for a trigger, create the trigger in SQL, and explain its syntax and execution."
+    },
+    {
+     "session": "Jan 2026",
+     "marks": 3,
+     "text": "Write short note on views in SQL."
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 3,
+     "text": "What is an assertion? How they differ from triggers?"
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 8,
+     "text": "Define views in SQL. Write simple SQL queries to create a view, update a view and drop a view."
+    },
+    {
+     "session": "Jun 2024",
+     "marks": 3,
+     "text": "Outline concept of assertion in SQL with an example."
+    },
+    {
+     "session": "Jan 2024",
+     "marks": 3,
+     "text": "Views simplify the specification of certain queries. Justify this statement."
+    },
+    {
+     "session": "Jan 2024",
+     "marks": 3,
+     "text": "Differentiate between Assertions and Triggers."
+    },
+    {
+     "session": "Jun 2023",
+     "marks": 4,
+     "text": "What is an assertion? How they differ from triggers?"
+    },
+    {
+     "session": "Jun 2022",
+     "marks": 3,
+     "text": "Give any three uses of a trigger"
+    },
+    {
+     "session": "Jul 2021",
+     "marks": 10,
+     "text": "Define views in SQL. Write sample SQL queries to create a view, update view and drop view."
+    },
+    {
+     "session": "Jul 2021",
+     "marks": 6,
+     "text": "Write an SQL trigger on delete of an account(account_number, branch_name, balance) to delete owner from depositor(customer_name, account_number) if no accounts remain."
+    },
+    {
+     "session": "Jul 2021",
+     "marks": 3,
+     "text": "Illustrate the concept of trigger in SQL with an example"
+    }
+   ],
+   "practice_questions": [
+    {
+     "session": "PBEOT504 First Internal Exam (Aug 2026, CET)",
+     "marks": 3,
+     "text": "Summarize the operation of trigger."
+    }
+   ]
+  },
+  {
+   "rank": 15,
+   "name": "Attribute closure, finding candidate keys and equivalence of functional dependencies",
+   "module": 3,
+   "tier": "high",
+   "asked": 5,
+   "papers": 10,
+   "notes": [
+    {
+     "module": 3,
+     "pages": "4",
+     "url": "https://drive.google.com/file/d/1csK55HBYhhHdv5AVCunhpcrB-Zt1Vn5f/view",
+     "file": null
+    },
+    {
+     "module": 3,
+     "pages": "10-11",
+     "url": "https://drive.google.com/file/d/17VHulcKO6_DXdKo_97YvpkdtPK5VIgCw/view",
+     "file": null
+    }
+   ],
+   "marks": 43,
+   "past": [
+    {
+     "session": "Jan 2026",
+     "marks": 8,
+     "text": "Compute the closure of FDs for relation R=(A,B,C,D,E) with F={A->BC, CD->E, B->D, E->A}. List the candidate keys for R."
+    },
+    {
+     "session": "Jun 2024",
+     "marks": 6,
+     "text": "Write an algorithm to find the closure of an attribute."
+    },
+    {
+     "session": "Jun 2024",
+     "marks": 6,
+     "text": "P and Q are two sets of FDs for R(A,B,C,D): P:{A->B, B->C, C->D} and Q:{A->BC, C->D}. Check whether P covers Q and Q covers P, and whether P and Q are equivalent."
+    },
+    {
+     "session": "Jun 2023",
+     "marks": 6,
+     "text": "Consider R(A,B,C,D,E) with FDs A->B, BC->E, ED->A: (i) list all keys for R, (ii) is R in 3NF?, (iii) is R in BCNF?"
+    },
+    {
+     "session": "Jun 2022",
+     "marks": 3,
+     "text": "Suppose a relational schema R(P,Q,R,S) has FD sets F:{P->Q, Q->R, R->S} and G:{P->QR, R->S}. Check the equivalency of F and G."
+    },
+    {
+     "session": "Jun 2022",
+     "marks": 8,
+     "text": "Consider R(A,B,C,D,E) with FDs AB->C, AC->B, BC->A, D->E. Determine all keys of R and decompose R into BCNF."
+    },
+    {
+     "session": "Jul 2021",
+     "marks": 10,
+     "text": "(i) What are Armstrong's axioms? (ii) Write an algorithm to compute the attribute closure of a set of attributes (X) under a set of functional dependencies (F). (iii) Explain three uses of attribute closure algorithm."
+    }
+   ]
+  },
+  {
+   "rank": 16,
+   "name": "NoSQL key-value stores (Redis) and document databases (MongoDB)",
+   "module": 4,
+   "tier": "high",
+   "asked": 7,
+   "papers": 10,
+   "notes": [
+    {
+     "module": 4,
+     "pages": "12-15",
+     "url": "https://drive.google.com/file/d/15aprWkeJCfMQNwqwEioby0OgZNVC5wOe/view",
+     "file": null
+    },
+    {
+     "module": 4,
+     "pages": "43-49",
+     "url": "https://drive.google.com/file/d/15aprWkeJCfMQNwqwEioby0OgZNVC5wOe/view",
+     "file": null
+    }
+   ],
+   "marks": 35,
+   "past": [
+    {
+     "session": "May 2026",
+     "marks": 6,
+     "text": "What are the main characteristics of NOSQL systems?"
+    },
+    {
+     "session": "Apr 2026",
+     "marks": 3,
+     "text": "Differentiate between relational databases and NOSQL databases."
+    },
+    {
+     "session": "Apr 2026",
+     "marks": 3,
+     "text": "How do flexible schema and horizontal scaling make NOSQL databases suitable for modern applications?"
+    },
+    {
+     "session": "Apr 2026",
+     "marks": 5,
+     "text": "Explain the important characteristics of key-value stores, the three operations on their APIs, and any one practical use case for them."
+    },
+    {
+     "session": "Jan 2026",
+     "marks": 3,
+     "text": "List out any three salient features of NoSQL database."
+    },
+    {
+     "session": "Jan 2026",
+     "marks": 6,
+     "text": "Explain column oriented database and document oriented database."
+    },
+    {
+     "session": "Jun 2024",
+     "marks": 6,
+     "text": "What is REDIS? What are the Features (any four) of REDIS?"
+    },
+    {
+     "session": "Jun 2023",
+     "marks": 3,
+     "text": "What is a key-value database? List its major properties."
+    },
+    {
+     "session": "Jun 2022",
+     "marks": 6,
+     "text": "What are the main characteristics of NOSQL systems in the areas related to data models and query languages?"
+    },
+    {
+     "session": "Jul 2021",
+     "marks": 3,
+     "text": "Define NoSQL database. Give an example."
+    }
+   ],
+   "practice_questions": [
+    {
+     "session": "PCCST402 Model Paper (2024 scheme CSE S4 sibling, aligned items)",
+     "marks": 9,
+     "text": "A social media company manages user profiles, posts with likes count, friend/follower connections/recommendations, and real-time activity feed/notifications. Identify the most suitable NoSQL database type for each and design sample schemas for any two."
+    },
+    {
+     "session": "PCCST402 Model Paper (2024 scheme CSE S4 sibling, aligned items)",
+     "marks": 3,
+     "text": "Compare Key-Value Stores and Document Stores in terms of data model, query flexibility, and a practical use case for each."
+    },
+    {
+     "session": "PCCST402 Model Paper (2024 scheme CSE S4 sibling, aligned items)",
+     "marks": 5,
+     "text": "Compare the four types of NoSQL architectural patterns: Key-Value Stores, Document Stores, Column Family Stores, and Graph Stores. Describe each data model and give one industry use case."
+    }
+   ]
+  },
+  {
+   "rank": 17,
+   "name": "Structure of relational databases, keys and integrity constraints",
+   "module": 2,
+   "tier": "quick",
+   "asked": 9,
+   "papers": 10,
+   "notes": [
+    {
+     "module": 2,
+     "pages": "2-3",
+     "url": "https://drive.google.com/file/d/1_Qd34jxf3jhhKnNIBfOEE1Tcg-hWIXgd/view",
+     "file": null
+    }
+   ],
+   "marks": 54,
+   "past": [
+    {
+     "session": "May 2026",
+     "marks": 3,
+     "text": "Explain primary keys and candidate keys with example."
+    },
+    {
+     "session": "Apr 2026",
+     "marks": 3,
+     "text": "Explain the concepts of super key, candidate key, and primary key with a suitable example."
+    },
+    {
+     "session": "Apr 2026",
+     "marks": 3,
+     "text": "Differentiate between entity integrity and referential integrity constraints with suitable examples."
+    },
+    {
+     "session": "Jan 2026",
+     "marks": 3,
+     "text": "Discuss the entity integrity and referential integrity constraints."
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 3,
+     "text": "Define primary key, candidate key and super key."
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 6,
+     "text": "What is meant by constraints in relational database? Explain each with example."
+    },
+    {
+     "session": "Jun 2024",
+     "marks": 3,
+     "text": "Differentiate between Super key, Candidate key and Primary key."
+    },
+    {
+     "session": "Jun 2024",
+     "marks": 7,
+     "text": "What is constraint? Discuss about domain constraint, entity integrity and referential integrity constraint with suitable example."
+    },
+    {
+     "session": "Jun 2023",
+     "marks": 3,
+     "text": "Define primary key, candidate key and super key."
+    },
+    {
+     "session": "Jun 2023",
+     "marks": 4,
+     "text": "What is a foreign key constraint? Why are such constraints important? What is referential integrity?"
+    },
+    {
+     "session": "Jun 2022",
+     "marks": 3,
+     "text": "Write briefly about any three relational database integrity constraints."
+    },
+    {
+     "session": "Jul 2021",
+     "marks": 3,
+     "text": "State a few reasons for the occurrence of NULL values in a relation."
+    },
+    {
+     "session": "Jul 2021",
+     "marks": 4,
+     "text": "Differentiate entity integrity constraint and referential integrity constraint."
+    },
+    {
+     "session": "Jul 2021",
+     "marks": 3,
+     "text": "What is entity integrity? Why is it important?"
+    },
+    {
+     "session": "Jul 2021",
+     "marks": 3,
+     "text": "Distinguish between Super key, Candidate key, and Primary key using a real convincing example."
+    }
+   ],
+   "practice_questions": [
+    {
+     "session": "PBEOT504 First Internal Exam (Aug 2026, CET)",
+     "marks": 7,
+     "text": "Describe the schema based integrity constraints."
+    }
+   ]
+  },
+  {
+   "rank": 18,
+   "name": "Boyce-Codd Normal Form (BCNF) and BCNF decomposition",
+   "module": 3,
+   "tier": "quick",
+   "asked": 7,
+   "papers": 10,
+   "notes": [],
+   "marks": 35,
+   "past": [
+    {
+     "session": "May 2026",
+     "marks": 3,
+     "text": "Explain BCNF. How it differs from 3NF."
+    },
+    {
+     "session": "Jan 2026",
+     "marks": 6,
+     "text": "Explain different normal forms in database."
+    },
+    {
+     "session": "Jun 2024",
+     "marks": 8,
+     "text": "Define 1NF, 2NF, 3NF and BCNF with suitable examples."
+    },
+    {
+     "session": "Jun 2023",
+     "marks": 6,
+     "text": "Consider R(A,B,C,D,E) with FDs A->B, BC->E, ED->A: (i) list all keys for R, (ii) is R in 3NF?, (iii) is R in BCNF?"
+    },
+    {
+     "session": "Jun 2023",
+     "marks": 8,
+     "text": "Explain with example 2NF, 3NF and BCNF."
+    },
+    {
+     "session": "Jun 2022",
+     "marks": 3,
+     "text": "Define Boyce-Codd normal form. How does it differ from 3NF?"
+    },
+    {
+     "session": "Jun 2022",
+     "marks": 8,
+     "text": "Consider R(A,B,C,D,E) with FDs AB->C, AC->B, BC->A, D->E. Determine all keys of R and decompose R into BCNF."
+    },
+    {
+     "session": "Jul 2021",
+     "marks": 4,
+     "text": "Explain the difference between BCNF and 3NF with an example"
+    }
+   ],
+   "past_total": 9
+  },
+  {
+   "rank": 19,
+   "name": "Log-based recovery, deferred database modification and checkpointing",
+   "module": 4,
+   "tier": "quick",
+   "asked": 7,
+   "papers": 10,
+   "notes": [
+    {
+     "module": 3,
+     "pages": "23-24",
+     "url": "https://drive.google.com/file/d/1csK55HBYhhHdv5AVCunhpcrB-Zt1Vn5f/view",
+     "file": null
+    },
+    {
+     "module": 3,
+     "pages": "77-82",
+     "url": "https://drive.google.com/file/d/17VHulcKO6_DXdKo_97YvpkdtPK5VIgCw/view",
+     "file": null
+    }
+   ],
+   "marks": 34,
+   "past": [
+    {
+     "session": "Apr 2026",
+     "marks": 4,
+     "text": "Explain the concept of database recovery and describe log-based recovery, checkpointing, and shadow paging with suitable illustrations."
+    },
+    {
+     "session": "Jan 2026",
+     "marks": 4,
+     "text": "Explain no undo / redo recovery technique in recovery system."
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 3,
+     "text": "What is the significance of Log-Based Recovery?"
+    },
+    {
+     "session": "Jun 2024",
+     "marks": 7,
+     "text": "What is deferred database modification? How is it different from immediate database modification? Explain the recovery steps in deferred database modification with an example."
+    },
+    {
+     "session": "Jan 2024",
+     "marks": 3,
+     "text": "Explain the importance of transaction logging and checkpointing for efficient transaction processing."
+    },
+    {
+     "session": "Jun 2022",
+     "marks": 3,
+     "text": "Write briefly on log based recovery"
+    },
+    {
+     "session": "Jul 2021",
+     "marks": 10,
+     "text": "Explain the concepts behind: i) Log-Based Recovery ii) Deferred Database Modification."
+    }
+   ]
+  },
+  {
+   "rank": 20,
+   "name": "ER model: entity sets, attribute types, relationships, cardinality and participation constraints",
+   "module": 1,
+   "tier": "quick",
+   "asked": 4,
+   "papers": 10,
+   "notes": [
+    {
+     "module": 1,
+     "pages": "18-26",
+     "url": "https://drive.google.com/file/d/1FlODuzWkYpE-nC3vkbBVqTrXilQUNxZ7/view",
+     "file": null
+    }
+   ],
+   "marks": 24,
+   "past": [
+    {
+     "session": "Jan 2026",
+     "marks": 3,
+     "text": "Define the term: Composite attribute, Derived attribute, Multivalued attribute."
+    },
+    {
+     "session": "Jan 2026",
+     "marks": 6,
+     "text": "Explain the constraint on binary relationship types."
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 7,
+     "text": "What is an attribute? Explain different types of attributes in the database management system."
+    },
+    {
+     "session": "Jun 2023",
+     "marks": 8,
+     "text": "Analyze the given BANK ER diagram (strong vs weak entities, partial key, identifying relationship, min-max constraints)."
+    }
+   ]
+  },
+  {
+   "rank": 21,
+   "name": "NoSQL column-family databases (Cassandra) and graph databases (ArangoDB)",
+   "module": 4,
+   "tier": "quick",
+   "asked": 5,
+   "papers": 10,
+   "notes": [
+    {
+     "module": 4,
+     "pages": "16-18",
+     "url": "https://drive.google.com/file/d/15aprWkeJCfMQNwqwEioby0OgZNVC5wOe/view",
+     "file": null
+    }
+   ],
+   "marks": 27,
+   "past": [
+    {
+     "session": "May 2026",
+     "marks": 3,
+     "text": "Explain the main characteristics of column family databases."
+    },
+    {
+     "session": "Apr 2026",
+     "marks": 3,
+     "text": "Differentiate between relational databases and NOSQL databases."
+    },
+    {
+     "session": "Apr 2026",
+     "marks": 5,
+     "text": "Examine the major types of NoSQL databases and identify the most suitable type for a recommendation system analysing relationships among users, movies, genres, and ratings, with justification."
+    },
+    {
+     "session": "Jan 2026",
+     "marks": 3,
+     "text": "List out any three salient features of NoSQL database."
+    },
+    {
+     "session": "Jan 2026",
+     "marks": 6,
+     "text": "Explain column oriented database and document oriented database."
+    },
+    {
+     "session": "Jun 2023",
+     "marks": 7,
+     "text": "Explain the need for multimodal database. List the important characteristics of ArangoDB."
+    },
+    {
+     "session": "Jun 2022",
+     "marks": 3,
+     "text": "Explain briefly the characteristics of Column family database."
+    },
+    {
+     "session": "Jun 2022",
+     "marks": 6,
+     "text": "What are the main characteristics of NOSQL systems in the areas related to data models and query languages?"
+    }
+   ]
+  },
+  {
+   "rank": 22,
+   "name": "Canonical / minimal cover of functional dependencies",
+   "module": 3,
+   "tier": "quick",
+   "asked": 2,
+   "papers": 10,
+   "notes": [],
+   "marks": 22,
+   "past": [
+    {
+     "session": "Jan 2024",
+     "marks": 3,
+     "text": "Give an algorithm to find the Minimal Cover for a set of Functional Dependencies."
+    },
+    {
+     "session": "Jun 2023",
+     "marks": 8,
+     "text": "Define minimal cover. Let the given set of functional dependencies be E:{B->A, D->A, AB->D}. Find the minimal cover of E."
+    }
+   ],
+   "past_total": 4
+  },
+  {
+   "rank": 23,
+   "name": "Weak entity sets, identifying relationships and ternary (degree-3) / recursive relationships",
+   "module": 1,
+   "tier": "quick",
+   "asked": 4,
+   "papers": 10,
+   "notes": [
+    {
+     "module": 1,
+     "pages": "22-23",
+     "url": "https://drive.google.com/file/d/1FlODuzWkYpE-nC3vkbBVqTrXilQUNxZ7/view",
+     "file": null
+    },
+    {
+     "module": 1,
+     "pages": "27",
+     "url": "https://drive.google.com/file/d/1FlODuzWkYpE-nC3vkbBVqTrXilQUNxZ7/view",
+     "file": null
+    }
+   ],
+   "marks": 20.5,
+   "past": [
+    {
+     "session": "Apr 2025",
+     "marks": 3,
+     "text": "Compare weak entity and strong entity with examples."
+    },
+    {
+     "session": "Jun 2023",
+     "marks": 3,
+     "text": "What is the concept of a weak entity used in data modelling? Define the terms owner entity type, Identifying relationship type."
+    },
+    {
+     "session": "Jun 2023",
+     "marks": 8,
+     "text": "Analyze the given BANK ER diagram (strong vs weak entities, partial key, identifying relationship, min-max constraints)."
+    },
+    {
+     "session": "Jul 2021",
+     "marks": 3,
+     "text": "Why do we need weak entity sets? How can we convert a weak entity set into a strong entity set?"
+    }
+   ],
+   "practice_questions": [
+    {
+     "session": "PCCST402 Model Paper (2024 scheme CSE S4 sibling, aligned items)",
+     "marks": 4,
+     "text": "What are weak entity types? Explain with an example from the COMPANY database. Show how weak entities and their identifying relationships are represented in an ER diagram."
+    }
+   ]
+  },
+  {
+   "rank": 24,
+   "name": "Physical data organization: physical/logical records, blocking factor, pinned/unpinned & heap files",
+   "module": 1,
+   "tier": "quick",
+   "asked": 3,
+   "papers": 10,
+   "notes": [],
+   "marks": 11.5,
+   "past": [
+    {
+     "session": "Jan 2026",
+     "marks": 8,
+     "text": "Consider an ordered file with r=30,000 records, B=4096 bytes, unspanned record length R=100 bytes, key v=9 bytes, block pointer P=6 bytes. Find blocking factor, binary search block accesses before indexing, after single-level indexing, and number of levels and block accesses for multi-level indexing."
+    },
+    {
+     "session": "Jun 2023",
+     "marks": 9,
+     "text": "Disk block B=512 bytes, P=6 bytes, PR=7 bytes, r=30,000 EMPLOYEE records (fixed fields total + 1 deletion byte): (i) calculate record size R, (ii) primary index on Ssn: number of first-level index entries and index blocks, (iii) number of levels needed for multi-level index."
+    },
+    {
+     "session": "Jun 2022",
+     "marks": 3,
+     "text": "A file has r = 20000 STUDENT records of fixed length with fields NAME(30), SSN(9), ADDRESS(40), PHONE(9), BIRTHDATE(8), GENDER(1), DEPTID(4), CLASSCODE(4), PROGID(3) plus 1 deletion-marker byte; block size B = 512 bytes. Calculate record size R, blocking factor bfr, number of blocks b (unspanned), and average linear search time."
+    }
+   ]
+  }
+ ],
+ "predicted": {
+  "A": [
+   {
+    "n": "1",
+    "text": "What are the major differences between structured, unstructured and semi-structured data?",
+    "marks": 2,
+    "seen": [
+     "Jul 2021 CST204",
+     "Jan 2024 CST204",
+     "Apr 2025 CST204"
+    ],
+    "topic_rank": 9
+   },
+   {
+    "n": "2",
+    "text": "Compare weak entity and strong entity with examples.",
+    "marks": 2,
+    "seen": [
+     "Jul 2021 ITT206",
+     "Apr 2025 CST204"
+    ],
+    "topic_rank": 23
+   },
+   {
+    "n": "3",
+    "text": "Differentiate between entity integrity and referential integrity constraints with suitable examples.",
+    "marks": 2,
+    "seen": [
+     "Jul 2021 CST204",
+     "Jul 2021 ITT206",
+     "Jun 2024 CST204",
+     "Jan 2026 CST204",
+     "Apr 2026 PCCST402"
+    ],
+    "topic_rank": 17
+   },
+   {
+    "n": "4",
+    "text": "Define views in SQL. Write simple SQL queries to create a view, update a view and drop a view.",
+    "marks": 2,
+    "seen": [
+     "Jul 2021 ITT206",
+     "Apr 2025 CST204"
+    ],
+    "topic_rank": 14
+   },
+   {
+    "n": "5",
+    "text": "What are different anomalies in designing a database? Explain each with examples.",
+    "marks": 2,
+    "seen": [
+     "Jul 2021 CST204",
+     "Jun 2022 CST204",
+     "Apr 2025 CST204"
+    ],
+    "topic_rank": 4
+   },
+   {
+    "n": "6",
+    "text": "Give an algorithm to find the Minimal Cover for a set of Functional Dependencies.",
+    "marks": 2,
+    "seen": [
+     "Jun 2023 CST204",
+     "Jan 2024 CST204"
+    ],
+    "topic_rank": 22
+   },
+   {
+    "n": "7",
+    "text": "What are the main characteristics of NOSQL systems?",
+    "marks": 2,
+    "seen": [
+     "Jun 2022 CST204",
+     "May 2026 CST204"
+    ],
+    "topic_rank": 16
+   },
+   {
+    "n": "8",
+    "text": "Explain the main characteristics of column family databases.",
+    "marks": 2,
+    "seen": [
+     "Jun 2022 CST204",
+     "May 2026 CST204"
+    ],
+    "topic_rank": 21
+   }
+  ],
+  "B": [
+   {
+    "module": 1,
+    "options": [
+     [
+      {
+       "n": "9a",
+       "text": "Draw an ER diagram using min-max notation for a company with salespersons, managers, customers, orders, items, assembled parts, and suppliers. Identify and list entities, suitable attributes, primary keys, and relationships.",
+       "marks": 3,
+       "seen": [
+        "Jul 2021 CST204"
+       ],
+       "topic_rank": 2
+      },
+      {
+       "n": "9b",
+       "text": "Explain different data models with examples.",
+       "marks": 3,
+       "seen": [
+        "Jan 2024 CST204",
+        "Apr 2026 PCCST402",
+        "May 2026 CST204"
+       ],
+       "topic_rank": 5
+      }
+     ],
+     [
+      {
+       "n": "10a",
+       "text": "Explain single level indexing and multi level indexing.",
+       "marks": 3,
+       "seen": [
+        "Jan 2024 CST204",
+        "Jun 2024 CST204",
+        "May 2026 CST204"
+       ],
+       "topic_rank": 13
+      },
+      {
+       "n": "10b",
+       "text": "Interpret the given ER diagram (Artist, Album, Track, Played).",
+       "marks": 3,
+       "seen": [
+        "Jun 2022 CST204"
+       ],
+       "topic_rank": 20
+      }
+     ]
+    ]
+   },
+   {
+    "module": 2,
+    "options": [
+     [
+      {
+       "n": "11a",
+       "text": "Explain outer join with suitable example.",
+       "marks": 3,
+       "seen": [
+        "Jul 2021 CST204",
+        "Jun 2024 CST204",
+        "Jan 2026 CST204"
+       ],
+       "topic_rank": 1
+      },
+      {
+       "n": "11b",
+       "text": "Differentiate between DROP, DELETE, and TRUNCATE statements with examples.",
+       "marks": 3,
+       "seen": [
+        "Jun 2022 CST204",
+        "Apr 2025 CST204",
+        "Jan 2026 CST204",
+        "Apr 2026 PCCST402"
+       ],
+       "topic_rank": 7
+      }
+     ],
+     [
+      {
+       "n": "12",
+       "text": "Design an ER diagram for a typical college library database and then map it into a relational database schema. List your assumptions and indicate the cardinality mappings.",
+       "marks": 6,
+       "seen": [
+        "Jan 2024 CST204"
+       ],
+       "topic_rank": 12
+      }
+     ]
+    ]
+   },
+   {
+    "module": 3,
+    "options": [
+     [
+      {
+       "n": "13a",
+       "text": "Consider relation schema R(A,B,C,D,E,F,G,H) with FDs AB->CE, C->DE, F->GH, E->F. Determine whether decomposition into R1(A,B), R2(B,C,D), R3(D,E,F), R4(C,G,H) is lossless or lossy. Write complete steps.",
+       "marks": 3,
+       "seen": [
+        "Jun 2022 CST204",
+        "Jan 2024 CST204",
+        "Jun 2024 CST204",
+        "Jan 2026 CST204"
+       ],
+       "topic_rank": 8
+      },
+      {
+       "n": "13b",
+       "text": "Compute the closure of FDs for relation R=(A,B,C,D,E) with F={A->BC, CD->E, B->D, E->A}. List the candidate keys for R.",
+       "marks": 3,
+       "seen": [
+        "Jun 2022 CST204",
+        "Jun 2023 CST204",
+        "Jan 2026 CST204"
+       ],
+       "topic_rank": 11
+      }
+     ],
+     [
+      {
+       "n": "14a",
+       "text": "Write an algorithm to find the closure of an attribute.",
+       "marks": 3,
+       "seen": [
+        "Jul 2021 CST204",
+        "Jun 2024 CST204"
+       ],
+       "topic_rank": 15
+      },
+      {
+       "n": "14b",
+       "text": "Define normalisation. Define 1NF, 2NF and 3NF with examples.",
+       "marks": 3,
+       "seen": [
+        "Jun 2023 CST204",
+        "Jun 2024 CST204",
+        "May 2026 CST204"
+       ],
+       "topic_rank": 18
+      }
+     ]
+    ]
+   },
+   {
+    "module": 4,
+    "options": [
+     [
+      {
+       "n": "15a",
+       "text": "Check whether schedule S: r3(Y), r3(Z), r1(X), w1(X), w3(Y), w3(Z), r2(Z), r1(Y), w1(Y), r2(Y), w2(Y), r2(X), w2(X) is serializable or not.",
+       "marks": 3,
+       "seen": [
+        "Jun 2022 CST204",
+        "Jun 2023 CST204",
+        "Jan 2024 CST204",
+        "Jun 2024 CST204",
+        "Jan 2026 CST204",
+        "Apr 2026 PCCST402",
+        "May 2026 CST204"
+       ],
+       "topic_rank": 3
+      },
+      {
+       "n": "15b",
+       "text": "Explain ACID properties of transactions.",
+       "marks": 3,
+       "seen": [
+        "Jul 2021 CST204",
+        "Jun 2023 CST204",
+        "May 2026 CST204"
+       ],
+       "topic_rank": 6
+      }
+     ],
+     [
+      {
+       "n": "16a",
+       "text": "What is two phase locking protocol? Explain its types.",
+       "marks": 3,
+       "seen": [
+        "Jul 2021 CST204",
+        "Jun 2022 CST204",
+        "Jan 2024 CST204",
+        "May 2026 CST204"
+       ],
+       "topic_rank": 10
+      },
+      {
+       "n": "16b",
+       "text": "What is deferred database modification? How is it different from immediate database modification? Explain the recovery steps in deferred database modification with an example.",
+       "marks": 3,
+       "seen": [
+        "Jul 2021 CST204",
+        "Jun 2024 CST204"
+       ],
+       "topic_rank": 19
+      }
+     ]
+    ]
+   }
+  ]
+ },
+ "backup": null,
+ "module_notes": [
+  {
+   "module": 2,
+   "text": "Ranking adds little in this module: study the whole module."
+  }
+ ],
+ "confidence": {
+  "papers_used": [
+   "Jul 2021 CST204",
+   "Jul 2021 ITT206",
+   "Jun 2022 CST204",
+   "Jun 2023 CST204",
+   "Jan 2024 CST204",
+   "Jun 2024 CST204",
+   "Apr 2025 CST204",
+   "Jan 2026 CST204",
+   "Apr 2026 PCCST402",
+   "May 2026 CST204"
+  ],
+  "basis": "backtest",
+  "backtest": {
+   "20%": {
+    "mean": 0.32047619047619047,
+    "worst": 0.2,
+    "random": 0.2998619047619048
+   },
+   "30%": {
+    "mean": 0.4747619047619048,
+    "worst": 0.38,
+    "random": 0.42105952380952383
+   },
+   "40%": {
+    "mean": 0.599047619047619,
+    "worst": 0.43333333333333335,
+    "random": 0.5280285714285714
+   },
+   "50%": {
+    "mean": 0.7128571428571429,
+    "worst": 0.65,
+    "random": 0.6309452380952381
+   },
+   "60%": {
+    "mean": 0.7685714285714286,
+    "worst": 0.65,
+    "random": 0.7381261904761904
+   },
+   "70%": {
+    "mean": 0.8442857142857143,
+    "worst": 0.75,
+    "random": 0.8179404761904762
+   },
+   "80%": {
+    "mean": 0.8814285714285715,
+    "worst": 0.75,
+    "random": 0.8973428571428571
+   }
+  },
+  "counts": {
+   "papers": 10,
+   "questions": 290
+  }
+ },
+ "pdf": {
+  "set1": "/pdf/PBEOT504-set1.pdf",
+  "set2": null
+ },
+ "practice": {
+  "basis": "syllabus-led practice",
+  "sources": [
+   {
+    "label": "PBEOT504 First Internal Exam (Aug 2026, CET)",
+    "course": "PBEOT504",
+    "kind": "internal"
+   },
+   {
+    "label": "PBEOT504 Second Internal Exam (Oct 2026, CET)",
+    "course": "PBEOT504",
+    "kind": "internal"
+   },
+   {
+    "label": "PCCST402 Model Paper (2024 scheme CSE S4 sibling, aligned items)",
+    "course": "PCCST402",
+    "kind": "sibling"
+   }
+  ],
+  "uncovered": [
+   {
+    "module": 1,
+    "topics": [
+     {
+      "rank": 20,
+      "name": "ER model: entity sets, attribute types, relationships, cardinality and participation constraints"
+     }
+    ]
+   },
+   {
+    "module": 3,
+    "topics": [
+     {
+      "rank": 18,
+      "name": "Boyce-Codd Normal Form (BCNF) and BCNF decomposition"
+     }
+    ]
+   },
+   {
+    "module": 4,
+    "topics": [
+     {
+      "rank": 19,
+      "name": "Log-based recovery, deferred database modification and checkpointing"
+     },
+     {
+      "rank": 21,
+      "name": "NoSQL column-family databases (Cassandra) and graph databases (ArangoDB)"
+     }
+    ]
+   }
+  ]
+ },
+ "released_under_bar": {
+  "gain": 5.9,
+  "needed": 10.0,
+  "reason": "Built from verified CSE/IT S4 DBMS predecessor/sibling papers (CST204, ITT206, PCCST402) and CET SAC internals with off-syllabus topics filtered; released early for the Dec 2026 EL S5 exam despite a narrow backtest margin."
+ }
+}
