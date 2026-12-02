@@ -17,6 +17,7 @@ import { builtBeforeExam, getCatalogue, getCourses, getExamDate, pctOf } from '.
 import { examStatusKind, formatExamCountdown, formatExamDateTime, getCountdownBreakdown } from '../lib/countdown.ts';
 import { maxMarks as mlMaxMarks, results as mlResults, resultsPath as mlResultsPath } from '../lib/pccst503-results.ts';
 import type { Course, CatalogueEntry } from '../lib/courses.ts';
+import { orderKey } from '../scripts/progress.ts';
 
 export function getStaticPaths() {
   const courses = getCourses();
@@ -43,6 +44,8 @@ const asOf = archive && builtBeforeExam(archive) ? 'as predicted' : 'as rebuilt 
 const hasPapers = !!(course?.pdf.set1 || course?.pdf.set2);
 const hasDocs = getCourseDocs(code).length > 0;
 // revise.ts's note for a first visit, rendered up front so the line is there at first paint.
+// Fingerprint of the topic order, so revise.ts can clear ticks saved against an older order.
+const topicOrder = course ? orderKey([...course.topics].sort((a, b) => a.rank - b.rank).map((t) => t.name)) : undefined;
 const firstTopic = (course?.topics ?? []).reduce<NonNullable<typeof course>['topics'][number] | undefined>((a, t) => (!a || t.rank < a.rank ? t : a), undefined);
 const branches = (entry ?? course)!.branches;
 const branch = BRANCHES.find((b) => branches.includes(b.name))?.slug;
@@ -136,7 +139,7 @@ const description = course && hasMlResults
             : <p class="preview">PREVIEW: failed gate because {(course.preview_reasons ?? []).join('; ')}</p>}
           </div>
           {!archive && course.topics.length > 0 && (
-            <div class="revise" data-progress data-total={course.topics.length} data-name={course.name.replace(/[<>]/g, "")} data-exam={examAt ?? undefined}
+            <div class="revise" data-progress data-total={course.topics.length} data-name={course.name.replace(/[<>]/g, "")} data-exam={examAt ?? undefined} data-order={topicOrder}
               data-cut-n={course.headline && course.headline.n < course.topics.length ? course.headline.n : undefined}
               data-cut-score={course.headline?.score} data-cut-total={course.headline?.total} hidden>
               <p class="revise-text"><strong data-progress-done>0</strong> of {course.topics.length} topics revised<span class="revise-left" data-progress-left></span></p>

@@ -14,6 +14,8 @@ export interface CourseProgress {
   readonly next?: { readonly rank: number; readonly name: string };
   /** when each revised topic (by rank) was last revised, for spaced review */
   readonly doneAt?: Readonly<Record<string, number>>;
+  /** fingerprint of the topic order these ranks refer to (orderKey) */
+  readonly order?: string;
 }
 type Store = Record<string, CourseProgress>;
 
@@ -23,6 +25,7 @@ const isProgress = (v: unknown): v is CourseProgress => {
   return typeof p.name === 'string' && typeof p.total === 'number' && typeof p.at === 'number'
     && Array.isArray(p.done) && p.done.every((n) => Number.isInteger(n))
     && (p.exam === undefined || typeof p.exam === 'string')
+    && (p.order === undefined || typeof p.order === 'string')
     && (p.doneAt === undefined || (typeof p.doneAt === 'object' && p.doneAt !== null
       && Object.values(p.doneAt).every((t) => typeof t === 'number')))
     && (p.next === undefined || (typeof p.next === 'object' && p.next !== null
@@ -56,3 +59,24 @@ export const recent = (n: number): readonly (CourseProgress & { readonly code: s
     .map(([code, p]) => ({ code, ...p }))
     .sort((a, b) => b.at - a.at)
     .slice(0, n);
+
+/** Fingerprint (FNV-1a, 32-bit hex) of the topic names in rank order. Saved ticks are ranks, so a re-export
+ * that reorders topics changes this key and the old ticks no longer point at the topics they were made on. */
+export const orderKey = (names: readonly string[]): string => {
+  let h = 0x811c9dc5;
+  for (const ch of names.join('\n')) {
+    h ^= ch.codePointAt(0) ?? 0;
+    h = Math.imul(h, 0x01000193) >>> 0;
+  }
+  return h.toString(16).padStart(8, '0');
+};
+
+/** True when saved ticks were made against a different topic order, so they must be cleared rather than
+ * shown on the wrong topics. Entries saved before the order key existed are checked through their saved
+ * "next" topic: if that rank now holds a different topic, the order changed. */
+export const isStale = (saved: CourseProgress | undefined, order: string | undefined,
+  nameAt: (rank: number) => string | undefined): boolean => {
+  if (!saved || saved.done.length === 0 || order === undefined) return false;
+  if (saved.order !== undefined) return saved.order !== order;
+  return saved.next !== undefined && nameAt(saved.next.rank) !== saved.next.name;
+};

@@ -5,7 +5,7 @@
 // - the next unrevised topic is always named and linked (an open loop is easier to come back to);
 // - the forecast's own top-N cut is a first, nearer goal on the bar (effort rises near a goal);
 // - "only N left" appears once the end is close, and finishing says what it bought.
-import { readAll, save } from './progress.ts';
+import { isStale, readAll, save } from './progress.ts';
 
 const NEAR = 5;
 // Distributed practice: a topic revised this long ago is due for another look.
@@ -42,7 +42,11 @@ if (root && code && meter && toggles.length > 0) {
     .map((b) => ({ rank: Number(b.dataset.done), name: b.closest('li.topic')?.querySelector('.tn')?.textContent?.trim() ?? '' }))
     .sort((a, b) => a.rank - b.rank);
   const ranks = new Set(topics.map((t) => t.rank));
-  const saved = readAll()[code];
+  const order = meter.dataset.order;
+  const stored = readAll()[code];
+  // A re-export that reorders topics would move rank-based ticks onto other topics: clear them once instead.
+  const cleared = isStale(stored, order, (r) => topics.find((t) => t.rank === r)?.name);
+  const saved = cleared ? undefined : stored;
   const done = new Set((saved?.done ?? []).filter((r) => ranks.has(r)));
   // Entries saved before review times existed count from their last visit.
   const doneAt = new Map<number, number>([...done].map((r) => [r, saved?.doneAt?.[String(r)] ?? saved?.at ?? Date.now()]));
@@ -58,7 +62,9 @@ if (root && code && meter && toggles.length > 0) {
   const nextUp = (): TopicRef | undefined => topics.find((t) => !done.has(t.rank));
   const topDone = (): boolean => cutN > 0 && topics.slice(0, cutN).every((t) => done.has(t.rank));
 
+  let showCleared = cleared;
   const noteFor = (next: TopicRef | undefined): readonly (string | Node)[] => {
+    if (showCleared && next) return ['The topic order was updated, so your earlier ticks were cleared. Start with ', link(next), '.'];
     const due = topics.filter((t) => isDue(t.rank));
     if (due.length > 0) {
       return [`${due.length} revised topic${due.length === 1 ? ' is' : 's are'} due for a second look. Start with `, link(due[0]), '.'];
@@ -95,7 +101,7 @@ if (root && code && meter && toggles.length > 0) {
   const persist = (): void => {
     const next = nextUp();
     const stamps = Object.fromEntries([...doneAt].filter(([r]) => done.has(r)).map(([r, t]) => [String(r), t]));
-    save(code, { name, total, done: [...done].sort((a, b) => a - b), at: Date.now(), doneAt: stamps, ...(exam ? { exam } : {}), ...(next ? { next } : {}) });
+    save(code, { name, total, done: [...done].sort((a, b) => a - b), at: Date.now(), doneAt: stamps, ...(exam ? { exam } : {}), ...(next ? { next } : {}), ...(order ? { order } : {}) });
   };
 
   toggles.forEach((b) => {
@@ -106,6 +112,7 @@ if (root && code && meter && toggles.length > 0) {
       if (isDue(r)) doneAt.set(r, Date.now());
       else if (done.has(r)) { done.delete(r); doneAt.delete(r); }
       else { done.add(r); doneAt.set(r, Date.now()); }
+      showCleared = false;
       paint();
       persist();
     });
