@@ -17,17 +17,24 @@ const tilesFor = (scheme: string) => BRANCHES.map((b) => {
 const schemes = SCHEMES.map((sc) => ({ ...sc, tiles: tilesFor(sc.id) })).filter((sc) => sc.tiles.length > 0);
 ---
 <Base title="KTU Important Topics & Predicted Question Papers | KTUPredict" description="Find important topics, predicted question papers and notes for your KTU B.Tech exams. Search by course code or browse the 2024 and 2019 schemes by branch.">
+  <div class="home-cover">
+    <div class="cover-in">
+      <section class="hero" aria-labelledby="hero-h">
+        <div class="hero-copy">
+          <h1 id="hero-h">Important topics for KTU exams</h1>
+          <p class="lede">Ranked topics, notes pages and practice papers for your B.Tech course, so you know what to read first.</p>
+        </div>
+        <div class="hero-search">
+          <SearchBox picks={false} />
+        </div>
+      </section>
+      <section class="continue" id="continue" aria-labelledby="continue-h" hidden>
+        <h2 id="continue-h">Continue revising</h2>
+        <ul class="clist" data-continue></ul>
+      </section>
+    </div>
+  </div>
   <div class="wrap home-stage">
-    <section class="hero" aria-labelledby="hero-h">
-      <div class="hero-copy">
-        <h1 id="hero-h">Important topics for KTU exams</h1>
-        <p class="lede">Find predicted question papers, ranked topics and notes for your B.Tech course</p>
-      </div>
-      <div class="hero-search">
-        <SearchBox picks={false} />
-      </div>
-    </section>
-
     <div class="reqstrip" id="request">
       <details>
         <summary>Can't find your course? <span class="rq">Request it</span></summary>
@@ -85,32 +92,89 @@ const schemes = SCHEMES.map((sc) => ({ ...sc, tiles: tilesFor(sc.id) })).filter(
   };
   openRequest();
   window.addEventListener('hashchange', openRequest);
+
+  // "Continue revising": the courses this browser opened most recently, with how far revision got.
+  import { recent } from '../scripts/progress.ts';
+  const list = document.querySelector<HTMLUListElement>('[data-continue]');
+  const items = recent(4);
+  if (list && items.length > 0) {
+    list.replaceChildren(...items.map((c) => {
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.className = 'citem';
+      a.href = `/${c.code}/`;
+      const done = Math.min(c.done.length, c.total);
+      const code = document.createElement('span');
+      code.className = 'ccode';
+      code.textContent = c.code;
+      const name = document.createElement('span');
+      name.className = 'cname';
+      name.textContent = c.name;
+      const meter = document.createElement('span');
+      meter.className = 'cmeter';
+      meter.style.setProperty('--p', String(c.total > 0 ? done / c.total : 0));
+      meter.setAttribute('aria-hidden', 'true');
+      const count = document.createElement('span');
+      count.className = 'ccount';
+      count.textContent = done === 0 ? 'Not started' : done >= c.total ? 'All topics revised' : `${done} of ${c.total} topics revised`;
+      a.append(code, name, meter, count);
+      li.append(a);
+      return li;
+    }));
+    list.closest('#continue')?.removeAttribute('hidden');
+  }
 </script>
 
 <style>
-  .home-stage { gap: 40px; }
+  .home-stage { gap: 32px; padding-top: 16px; }
   section { display: grid; gap: 16px; align-content: start; }
 
-  /* above the later sections, so the search dropdown is never painted under them */
-  .hero { position: relative; z-index: 5; justify-items: center; gap: 24px; padding-block: 40px 16px; }
-  .hero-copy { display: grid; justify-items: center; gap: 12px; text-align: center; }
-  .hero h1 { font-size: clamp(2.25rem, 1.55rem + 2.65vw, 3.75rem); line-height: 1.06; font-weight: 600; letter-spacing: -0.03em; text-wrap: balance; }
-  .hero .lede { margin: 0; max-width: 56ch; }
-  .hero-search { width: min(100%, 36rem); }
+  /* the cover: one ink band that holds the search and, for returning students, where they left off */
+  .home-cover { background: var(--ink-bg); color: var(--ink-fg); border-bottom: 1px solid var(--ink-line); position: relative; z-index: 5; }
+  /* fill the first screen, minus the header (about 53px) and a peek of the next section so it's clear there's more below */
+  .home-cover { --peek: clamp(120px, 16svh, 160px); }
+  .cover-in { max-width: calc(1160px + 2 * var(--gutter)); min-height: calc(100vh - 53px - var(--peek)); min-height: calc(100svh - 53px - var(--peek)); margin: 0 auto; padding: clamp(40px, 6vw, 72px) var(--gutter) clamp(32px, 5vw, 56px); display: grid; gap: 40px; align-content: center; }
+  .hero { position: relative; z-index: 5; justify-items: center; gap: 28px; text-align: center; }
+  .hero-copy { display: grid; justify-items: center; gap: 16px; max-width: 46rem; }
+  .hero h1 { color: var(--ink-fg); font-size: clamp(2.4rem, 1.5rem + 3.6vw, 4.5rem); line-height: 1.02; font-weight: 800; letter-spacing: -0.035em; text-wrap: balance; }
+  .hero .lede { margin: 0; max-width: 46ch; color: var(--ink-muted); }
+  .hero-search { width: min(100%, 40rem); text-align: start; }
+  .hero-search :global(.search) { max-width: none; }
+  .hero-search :global(.lbl) { color: var(--ink-muted); justify-self: center; }
+  .hero-search :global(input) { min-height: 60px; font-size: 1.0625rem; border-color: transparent; box-shadow: 0 0 0 1px var(--ink-line), 0 18px 40px -18px rgb(0 0 0 / 0.6); }
+  .hero-search :global(input:focus) { border-color: var(--hl); box-shadow: 0 0 0 3px var(--hl); outline: none; }
+  .hero-search :global(.field:focus-within .ico) { color: var(--fg); }
   @media (max-width: 599px) {
-    .hero { gap: 20px; padding-block: 16px 8px; }
+    .home-cover { --peek: 112px; }
+    .cover-in { padding-block: 32px 28px; gap: 28px; }
+    .hero { gap: 20px; }
   }
+
+  .continue { gap: 12px; justify-items: center; width: min(100%, 52rem); justify-self: center; }
+  .continue[hidden] { display: none; }
+  .continue h2 { color: var(--ink-fg); font-size: var(--fs-md); font-weight: 700; letter-spacing: -0.01em; }
+  .clist { list-style: none; margin: 0; padding: 0; width: 100%; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+  .clist > :global(li) { flex: 1 1 15.5rem; max-width: 18rem; }
+  @media (max-width: 479px) { .clist > :global(li) { max-width: none; } }
+  .clist :global(.citem) { display: grid; gap: 6px; height: 100%; padding: 14px 16px 16px; border-radius: var(--r-sheet); background: var(--ink-raise); border: 1px solid var(--ink-line); color: var(--ink-fg); transition: border-color var(--t-fast) var(--ease); }
+  .clist :global(.citem:hover) { border-color: var(--hl); }
+  .clist :global(.ccode) { font: 500 var(--fs-xs)/1.3 var(--mono); color: var(--ink-muted); }
+  .clist :global(.cname) { font: 600 1rem/1.3 var(--font); }
+  .clist :global(.cmeter) { display: block; height: 6px; margin-top: 6px; border-radius: 3px; background: var(--ink-line); overflow: hidden; }
+  .clist :global(.cmeter::after) { content: ""; display: block; height: 100%; width: calc(var(--p) * 100%); background: var(--hl); border-radius: 3px; }
+  .clist :global(.ccount) { font-size: var(--fs-xs); color: var(--ink-muted); }
 
   /* compact request entry: one line closed; sits above the later sections so its dropdown is not painted under them */
   .reqstrip { position: relative; z-index: 4; }
   .reqstrip summary { display: flex; flex-wrap: wrap; gap: 0 8px; align-items: center; min-height: 44px; cursor: pointer; color: var(--muted); list-style: none; border-radius: var(--r-ctl); }
   .reqstrip summary::-webkit-details-marker { display: none; }
-  .reqstrip .rq { color: var(--accent); font-weight: 600; }
+  .reqstrip .rq { color: var(--accent); font-weight: 600; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--accent) 35%, transparent); text-underline-offset: 3px; }
+  .reqstrip summary:hover .rq { text-decoration-color: var(--accent); }
   .reqstrip summary:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
   .reqbody { display: grid; gap: 12px; padding: 8px 0 12px; }
   .reqbody .sub { margin: 0; }
 
-  #browse h2 { font-size: var(--fs-xl); font-weight: 600; }
+  #browse h2 { font-size: var(--fs-xl); }
   .schemepick {
     position: relative;
     justify-self: center;
