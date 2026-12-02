@@ -204,7 +204,8 @@ test('PDF rail comes before topics in reading order; cut line; revision toggles 
   assert.equal(toggles.length, loadFixture('PCCST503').topics.length);
   assert.ok(toggles.every((b) => /\bhidden\b/.test(b) && /aria-pressed="false"/.test(b)));
   assert.match(h, /<div class="revise"[^>]*hidden/);
-  assert.ok(!/<script[^>]+src="https?:/.test(h));
+  // The AdSense loader is the one allowed third-party script.
+  assert.ok(!/<script[^>]+src="https?:(?!\/\/pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js)/.test(h));
   assert.match(h, /rel="preload"[^>]+as="font"/);
   const t = textOf(main(readPage('PCCST503')));
   assert.match(t, /Request another course/);

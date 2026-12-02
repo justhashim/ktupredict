@@ -14,7 +14,7 @@ const tips = [
 const paymentUrl = `upi://pay?pa=${encodeURIComponent(SUPPORT.upiId)}&pn=${encodeURIComponent(AUTHOR.name)}&tn=${encodeURIComponent(defaultNote)}&cu=INR`;
 const qr = `data:image/svg+xml,${encodeURIComponent(renderSVG(paymentUrl, { border: 4, ecc: 'M' }))}`;
 ---
-<Base title="Buy me a chaya | KTUPredict" description="Support KTUPredict with an optional tip via UPI." noindex>
+<Base title="Buy me a chaya | KTUPredict" description="Support KTUPredict with an optional tip via UPI." noindex ads={false}>
   <div class="wrap support-page">
     <header>
       <span class="chai-mark"><ChaiIcon size={28} /></span>
