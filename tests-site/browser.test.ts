@@ -371,7 +371,9 @@ test('the two disclosures in a row have separate 44px tap areas, and a tap just 
   await sum.scrollIntoViewIfNeeded();
   const a = (await sum.boundingBox())!, b = (await past.boundingBox())!;
   assert.ok(a.height >= 44 && b.height >= 44, `${a.height} ${b.height}`);
-  assert.ok(a.y + a.height <= b.y + 0.5, `short ${a.y + a.height} overlaps past ${b.y}`);
+  // side by side or stacked, the two tap areas never overlap
+  const apart = a.y + a.height <= b.y + 0.5 || a.x + a.width <= b.x + 0.5;
+  assert.ok(apart, `short ${JSON.stringify(a)} overlaps past ${JSON.stringify(b)}`);
   await page.mouse.click(a.x + 20, a.y + a.height - 3);
   assert.equal(await row.locator('details.short').evaluate((e) => (e as HTMLDetailsElement).open), true);
   assert.equal(await row.locator('details.past').evaluate((e) => (e as HTMLDetailsElement).open), false);

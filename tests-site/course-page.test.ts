@@ -193,15 +193,17 @@ test('below-the-bar notice shows for an overridden course only, under the headli
   assert.doesNotMatch(t, /Passed quality check/);
 });
 
-test('PDF rail comes before topics in reading order; cut line; no checkboxes or third-party scripts', () => {
+test('PDF rail comes before topics in reading order; cut line; revision toggles hidden until JS; no third-party scripts', () => {
   const h = readPage('PCCST503');
   assert.ok(h.indexOf('class="rail"') > h.indexOf('class="jump"'));
   assert.ok(h.indexOf('class="rail"') < h.indexOf('id="topics"'));
   const hl = loadFixture('PCCST503').headline;
   assert.ok(textOf(main(h)).includes(`Your ${hl.n} topics end here: about ${hl.score}/60 on past papers`));
-  assert.ok(!/done-box|type="checkbox"/.test(h));
-  // The shared layout may save a theme; course content does not store study progress.
-  assert.ok(!/localStorage/.test(main(h)));
+  // Revision progress is opt-in per topic: one toggle per ranked topic, hidden until the script can save it.
+  const toggles = h.match(/<button[^>]*class="done-toggle"[^>]*>/g) ?? [];
+  assert.equal(toggles.length, loadFixture('PCCST503').topics.length);
+  assert.ok(toggles.every((b) => /\bhidden\b/.test(b) && /aria-pressed="false"/.test(b)));
+  assert.match(h, /<div class="revise"[^>]*hidden/);
   assert.ok(!/<script[^>]+src="https?:/.test(h));
   assert.match(h, /rel="preload"[^>]+as="font"/);
   const t = textOf(main(readPage('PCCST503')));
