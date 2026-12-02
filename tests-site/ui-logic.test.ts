@@ -2,6 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { sessionLabels, weightOf } from '../src/lib/links.ts';
 import { builtBeforeExam } from '../src/lib/courses.ts';
+import { isUpcomingWithinWindow } from '../src/lib/countdown.ts';
+import { selectUpcomingExams, type UpcomingExamItem } from '../src/lib/upcoming.ts';
 import { groupHits } from '../src/scripts/search.ts';
 
 test('weightOf clamps to 8%..100%', () => {
@@ -32,4 +34,35 @@ test('an archive counts as predicted only when its snapshot is older than the ex
   assert.equal(builtBeforeExam(c('2026-11-29', '2026-11-20')), false);
   assert.equal(builtBeforeExam(c('2026-11-29')), false);
   assert.equal(builtBeforeExam(c(null, '2026-12-05')), false);
+});
+
+test('selectUpcomingExams enforces strict 7-day future window and drops started exams', () => {
+  const now = Date.parse('2026-12-02T13:30:00+05:30');
+  const item = (code: string, examAt: string, st: string | null = null): UpcomingExamItem => ({
+    code,
+    name: code,
+    examAt,
+    semester: 'S5',
+    scheme: '2024',
+    slot: null,
+    branchSlugs: ['cse'],
+    branchLabels: ['CSE'],
+    st,
+    stKind: st ? 'ok' : 'none',
+  });
+  const list = [
+    item('PAST', '2026-12-02T13:29:59+05:30'),
+    item('STARTED_NOW', '2026-12-02T13:30:00+05:30'),
+    item('SOON_NO_FORECAST', '2026-12-03T13:30:00+05:30'),
+    item('SOON_READY', '2026-12-03T13:30:00+05:30', 'First exam'),
+    item('AT_7_DAYS', '2026-12-09T13:30:00+05:30'),
+    item('OVER_7_DAYS', '2026-12-09T13:30:01+05:30'),
+  ];
+  assert.equal(isUpcomingWithinWindow('2026-12-02T13:30:00+05:30', now), false);
+  assert.equal(isUpcomingWithinWindow('2026-12-09T13:30:00+05:30', now), true);
+  assert.equal(isUpcomingWithinWindow('2026-12-09T13:30:01+05:30', now), false);
+  assert.deepEqual(
+    selectUpcomingExams(list, now).map((x) => x.code),
+    ['SOON_READY', 'SOON_NO_FORECAST', 'AT_7_DAYS'],
+  );
 });

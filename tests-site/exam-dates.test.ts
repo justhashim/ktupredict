@@ -136,3 +136,44 @@ test('client countdown updates live against system clock and semester next-exam 
     server.close();
   }
 });
+
+test('home upcoming exams section shows only next 7 days and removes exams once they start', async () => {
+  const { base, server } = await serveDist();
+  const browser = await chromium.launch();
+  try {
+    const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+    // 1 second before PBCST504 starts: PBCST504 is visible; HUT300 (Jan 19) is outside 7 days
+    await page.clock.install({ time: new Date('2026-12-03T13:29:59+05:30') });
+    await page.clock.pauseAt(new Date('2026-12-03T13:29:59+05:30'));
+    await page.goto(`${base}/`);
+    assert.equal(await page.locator('#upcoming').isVisible(), true);
+    assert.deepEqual(
+      await page.locator('#upcoming .up-item').evaluateAll((els) => els.map((el) => el.getAttribute('data-code'))),
+      ['PBCST504'],
+    );
+    assert.equal(await page.locator('#upcoming [data-up-cd]').textContent(), 'In 0m 01s');
+
+    // Cross the exact exam start timestamp: PBCST504 is automatically removed and section hides
+    await page.clock.runFor(1000);
+    assert.equal(await page.locator('#upcoming .up-item').count(), 0);
+    assert.equal(await page.locator('#upcoming').isVisible(), false);
+
+    // More than 7 days before HUT300 (Jan 19 13:30 IST): still hidden
+    await page.clock.pauseAt(new Date('2027-01-12T13:29:59+05:30'));
+    await page.goto(`${base}/`);
+    assert.equal(await page.locator('#upcoming').isVisible(), false);
+
+    // Exactly inside 7 days before HUT300: section appears with HUT300
+    await page.clock.pauseAt(new Date('2027-01-12T13:30:01+05:30'));
+    await page.goto(`${base}/`);
+    assert.equal(await page.locator('#upcoming').isVisible(), true);
+    assert.deepEqual(
+      await page.locator('#upcoming .up-item').evaluateAll((els) => els.map((el) => el.getAttribute('data-code'))),
+      ['HUT300'],
+    );
+    await page.close();
+  } finally {
+    await browser.close();
+    server.close();
+  }
+});
