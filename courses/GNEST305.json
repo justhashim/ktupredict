@@ -1,0 +1,1293 @@
+{
+ "code": "GNEST305",
+ "name": "Introduction to Artificial Intelligence and Data Science",
+ "old_codes": [],
+ "branches": [
+  "Electronics and Communication Engineering",
+  "Electrical and Electronics Engineering",
+  "Mechanical Engineering",
+  "Civil Engineering",
+  "Electrical and Computer Engineering"
+ ],
+ "semester": "S3",
+ "scheme": "2024",
+ "status": "live",
+ "generated": "2026-12-03",
+ "skill_version": null,
+ "pattern": {
+  "part_a": 8,
+  "part_a_marks": 3,
+  "part_b_marks": 9,
+  "modules": 4,
+  "total": 60
+ },
+ "headline": null,
+ "topics": [
+  {
+   "rank": 1,
+   "name": "Statistics and ML in data science; ML applications (forecasting)",
+   "module": 4,
+   "tier": "must",
+   "asked": 3,
+   "papers": 3,
+   "notes": [
+    {
+     "module": 4,
+     "pages": "4",
+     "url": "https://drive.google.com/file/d/1doMMsKnmCQLcjMNBisfxRlauAF8SoRXR/view",
+     "file": null
+    },
+    {
+     "module": 4,
+     "pages": "10",
+     "url": "https://drive.google.com/file/d/1doMMsKnmCQLcjMNBisfxRlauAF8SoRXR/view",
+     "file": null
+    },
+    {
+     "module": 4,
+     "pages": "14",
+     "url": "https://drive.google.com/file/d/1doMMsKnmCQLcjMNBisfxRlauAF8SoRXR/view",
+     "file": null
+    }
+   ],
+   "marks": 28,
+   "past": [
+    {
+     "session": "Model paper",
+     "marks": 4,
+     "text": "Discuss any two applications of machine learning in data science."
+    },
+    {
+     "session": "May 2026",
+     "marks": 3,
+     "text": "Discuss the significance of statistics for data science."
+    },
+    {
+     "session": "May 2026",
+     "marks": 3,
+     "text": "What are the applications of machine learning in data science?"
+    },
+    {
+     "session": "May 2026",
+     "marks": 6,
+     "text": "Describe how machine learning contributes to business forecasting."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 3,
+     "text": "What are the applications of machine learning in data science?"
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "name": "Singular Value Decomposition (steps + numerical, low-rank/compression)",
+   "module": 2,
+   "tier": "must",
+   "asked": 3,
+   "papers": 3,
+   "notes": [
+    {
+     "module": 2,
+     "pages": "18-19",
+     "url": "https://drive.google.com/file/d/129_Ksn5_NdOoLFeEiJpbvUbDEJi_d3em/view",
+     "file": null
+    }
+   ],
+   "marks": 27,
+   "past": [
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "Define Singular Value Decomposition (SVD) with its component matrices and its relevance with reference to the rows and columns of the data matrix."
+    },
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "A noisy image matrix is approximated using only the first two largest singular values in its SVD. Explain computationally why this reduces storage and how it helps in image compression."
+    },
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "For the 2x2 matrix A with rows (0, 1) and (1, 0), find AᵀA and use it to compute the singular values of A."
+    },
+    {
+     "session": "May 2026",
+     "marks": 4,
+     "text": "Perform the Singular Value Decomposition (SVD) of the 2x2 matrix with rows (4, 1) and (1, 4)."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 5,
+     "text": "Explain the steps of Singular Value Decomposition (SVD) with an example."
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "name": "Correlation: Pearson's r, covariance vs correlation",
+   "module": 3,
+   "tier": "must",
+   "asked": 3,
+   "papers": 3,
+   "notes": [],
+   "marks": 21.5,
+   "past": [
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "Differentiate between correlation and regression in terms of their applicability in statistical modelling."
+    },
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "The data for X: {1, 2, 3, 4, 5}, Y: {2, 4, 6, 8, 10}. Compute the correlation coefficient. What does the result indicate?"
+    },
+    {
+     "session": "May 2026",
+     "marks": 3,
+     "text": "Compare correlation and regression."
+    },
+    {
+     "session": "May 2026",
+     "marks": 3,
+     "text": "Distinguish between covariance and Karl Pearson's correlation coefficient."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 5,
+     "text": "Given the following data, calculate the Pearson correlation coefficient: X = (1, 2, 3); Y = (2, 3, 6)."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 3,
+     "text": "Distinguish between covariance and Karl Pearson's correlation coefficient."
+    }
+   ]
+  },
+  {
+   "rank": 4,
+   "name": "ML basics: definition, elements, types of ML systems, challenges",
+   "module": 1,
+   "tier": "must",
+   "asked": 3,
+   "papers": 3,
+   "notes": [
+    {
+     "module": 1,
+     "pages": "25-26",
+     "url": "https://drive.google.com/file/d/1mvqkgY5ba3hA9uHo_dAGchsQqOk1bI6w/view",
+     "file": null
+    }
+   ],
+   "marks": 20,
+   "past": [
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "List the types of machine learning systems with one example each."
+    },
+    {
+     "session": "May 2026",
+     "marks": 3,
+     "text": "What is the role of model-based and instance-based learning?"
+    },
+    {
+     "session": "May 2026",
+     "marks": 3,
+     "text": "What are supervised and unsupervised learning methods?"
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 3,
+     "text": "Explain different types of machine learning systems with one example each."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 5,
+     "text": "What is machine learning? What are the different elements of machine learning?"
+    }
+   ]
+  },
+  {
+   "rank": 5,
+   "name": "Data science process, data processing steps & modelling process",
+   "module": 4,
+   "tier": "must",
+   "asked": 3,
+   "papers": 3,
+   "notes": [
+    {
+     "module": 4,
+     "pages": "16",
+     "url": "https://drive.google.com/file/d/1doMMsKnmCQLcjMNBisfxRlauAF8SoRXR/view",
+     "file": null
+    },
+    {
+     "module": 4,
+     "pages": "21-22",
+     "url": "https://drive.google.com/file/d/1doMMsKnmCQLcjMNBisfxRlauAF8SoRXR/view",
+     "file": null
+    }
+   ],
+   "marks": 28,
+   "past": [
+    {
+     "session": "Model paper",
+     "marks": 5,
+     "text": "A bank wants to predict whether a loan applicant will default (Yes/No). The dataset contains: Age, Income, Loan Amount, Previous Default (Yes/No). (a) Write the steps to build a classification model using machine learning. (b) Suggest which algorithm (Logistic Regression / Decision Tree) could be used and why."
+    },
+    {
+     "session": "Model paper",
+     "marks": 5,
+     "text": "A university wants to analyze students’ performance data - attendance, assignment scores, exam scores. Describe how the data science process would be applied here."
+    },
+    {
+     "session": "May 2026",
+     "marks": 5,
+     "text": "What are the important steps of data processing? Explain in detail."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 6,
+     "text": "A hospital collects patient records, lab reports and medical images. How would you design a system to manage this diverse data effectively?"
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 5,
+     "text": "What are the important steps of data processing? Explain in detail."
+    }
+   ]
+  },
+  {
+   "rank": 6,
+   "name": "Random variables, probability distributions & statistical measures",
+   "module": 3,
+   "tier": "must",
+   "asked": 2,
+   "papers": 3,
+   "notes": [
+    {
+     "module": 3,
+     "pages": "115",
+     "url": "https://drive.google.com/file/d/1Pwnfc2wpCkppy6m1rJpL9vdUBMh79f-J/view",
+     "file": null
+    }
+   ],
+   "marks": 21,
+   "past": [
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "Define a random variable with an example."
+    },
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "A coin is tossed 3 times. List the possible outcomes of the experiment. Also write the probability distribution for the event of getting at least two heads."
+    },
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "The marks of 5 students are: 50, 60, 70, 80, 90. Compute the mean and variance. Use these parameters to interpret the data distribution."
+    },
+    {
+     "session": "May 2026",
+     "marks": 6,
+     "text": "Explain all the probability distributions in detail."
+    }
+   ]
+  },
+  {
+   "rank": 7,
+   "name": "Supervised models: regression vs classification (with accuracy)",
+   "module": 1,
+   "tier": "must",
+   "asked": 2,
+   "papers": 3,
+   "notes": [
+    {
+     "module": 1,
+     "pages": "8-11",
+     "url": "https://drive.google.com/file/d/1mvqkgY5ba3hA9uHo_dAGchsQqOk1bI6w/view",
+     "file": null
+    }
+   ],
+   "marks": 18,
+   "past": [
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "What is the difference between classification and regression?"
+    },
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "In binary classification, a model outputs a probability of p = 0.8. If the decision boundary is 0.5, state the predicted class. Justify your reasoning."
+    },
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "A dataset has 100 samples. A classification model misclassifies 12 samples. Compute its accuracy."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 3,
+     "text": "What is the difference between classification and regression?"
+    }
+   ]
+  },
+  {
+   "rank": 8,
+   "name": "Spectral decomposition of a symmetric matrix",
+   "module": 2,
+   "tier": "must",
+   "asked": 3,
+   "papers": 3,
+   "notes": [
+    {
+     "module": 2,
+     "pages": "39",
+     "url": "https://drive.google.com/file/d/129_Ksn5_NdOoLFeEiJpbvUbDEJi_d3em/view",
+     "file": null
+    }
+   ],
+   "marks": 18,
+   "past": [
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "Apply spectral decomposition to the symmetric 2x2 matrix A with rows (1, 2) and (2, 4)."
+    },
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "For the 2x2 covariance matrix A with rows (4, 2) and (2, 3), identify whether the eigenvectors will be orthogonal or not."
+    },
+    {
+     "session": "May 2026",
+     "marks": 5,
+     "text": "What is Principal Component Analysis (PCA) and Spectral Decomposition?"
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 5,
+     "text": "What is Principal Component Analysis (PCA) and Spectral Decomposition?"
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 4,
+     "text": "Given the symmetric 2x2 matrix A with rows (4, 1) and (1, 4), perform its spectral decomposition."
+    }
+   ]
+  },
+  {
+   "rank": 9,
+   "name": "Big Data: 5 Vs, traditional vs big data analysis, scenarios",
+   "module": 4,
+   "tier": "high",
+   "asked": 3,
+   "papers": 3,
+   "notes": [
+    {
+     "module": 4,
+     "pages": "27",
+     "url": "https://drive.google.com/file/d/1doMMsKnmCQLcjMNBisfxRlauAF8SoRXR/view",
+     "file": null
+    }
+   ],
+   "marks": 28,
+   "past": [
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "What is meant by Big Data, and how is it related to data science?"
+    },
+    {
+     "session": "Model paper",
+     "marks": 4,
+     "text": "A bank receives the following types of data daily: 500,000 transaction records (numerical), 50,000 customer feedback forms (text), ATM surveillance videos (image/video). (a) Identify the Big Data characteristics present. (b) Briefly explain why traditional methods fail and how data science techniques overcome this."
+    },
+    {
+     "session": "May 2026",
+     "marks": 4,
+     "text": "Differentiate between Traditional data analysis and Big data analysis."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 3,
+     "text": "Describe the role of 5 V's in helping organising of Big Data."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 6,
+     "text": "A hospital collects patient records, lab reports and medical images. How would you design a system to manage this diverse data effectively?"
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 4,
+     "text": "Differentiate between Traditional data analysis and Big data analysis."
+    }
+   ]
+  },
+  {
+   "rank": 10,
+   "name": "PCA and dimensionality reduction",
+   "module": 2,
+   "tier": "high",
+   "asked": 3,
+   "papers": 3,
+   "notes": [
+    {
+     "module": 2,
+     "pages": "2-4",
+     "url": "https://drive.google.com/file/d/129_Ksn5_NdOoLFeEiJpbvUbDEJi_d3em/view",
+     "file": null
+    },
+    {
+     "module": 2,
+     "pages": "12-14",
+     "url": "https://drive.google.com/file/d/129_Ksn5_NdOoLFeEiJpbvUbDEJi_d3em/view",
+     "file": null
+    },
+    {
+     "module": 2,
+     "pages": "38",
+     "url": "https://drive.google.com/file/d/129_Ksn5_NdOoLFeEiJpbvUbDEJi_d3em/view",
+     "file": null
+    }
+   ],
+   "marks": 18,
+   "past": [
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "A dataset has 100 features. After applying PCA, only 10 features are retained. What does this imply about dimensionality reduction and why might it be useful in Machine Learning?"
+    },
+    {
+     "session": "May 2026",
+     "marks": 3,
+     "text": "Explain any 4 applications of PCA."
+    },
+    {
+     "session": "May 2026",
+     "marks": 4,
+     "text": "Define the term 'dimensionality reduction' and explain why it is needed in AI and data science."
+    },
+    {
+     "session": "May 2026",
+     "marks": 5,
+     "text": "What is Principal Component Analysis (PCA) and Spectral Decomposition?"
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 5,
+     "text": "What is Principal Component Analysis (PCA) and Spectral Decomposition?"
+    }
+   ]
+  },
+  {
+   "rank": 11,
+   "name": "Linear regression by least squares; correlation vs regression",
+   "module": 3,
+   "tier": "high",
+   "asked": 3,
+   "papers": 3,
+   "notes": [],
+   "marks": 15.5,
+   "past": [
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "Differentiate between correlation and regression in terms of their applicability in statistical modelling."
+    },
+    {
+     "session": "May 2026",
+     "marks": 3,
+     "text": "Compare correlation and regression."
+    },
+    {
+     "session": "May 2026",
+     "marks": 3,
+     "text": "What is the principle of least squares? How is it used in linear regression?"
+    },
+    {
+     "session": "May 2026",
+     "marks": 4,
+     "text": "Explain the Least square method in detail."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 4,
+     "text": "Explain the Least square method in detail."
+    }
+   ]
+  },
+  {
+   "rank": 12,
+   "name": "Artificial neuron & perceptron learning (AND/OR gate)",
+   "module": 1,
+   "tier": "high",
+   "asked": 3,
+   "papers": 3,
+   "notes": [
+    {
+     "module": 1,
+     "pages": "51",
+     "url": "https://drive.google.com/file/d/1mvqkgY5ba3hA9uHo_dAGchsQqOk1bI6w/view",
+     "file": null
+    }
+   ],
+   "marks": 15,
+   "past": [
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "For input x = (1, 1), weights w = (0.5, 0.5), and bias b = 0, compute the perceptron output before applying activation."
+    },
+    {
+     "session": "May 2026",
+     "marks": 3,
+     "text": "What is an artificial neuron? Describe the basic structure with a diagram."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 6,
+     "text": "Illustrate how the perceptron learning algorithm can be used to solve the two-input AND gate problem. Use: (i) learning rate = 1, (ii) all initial weights and bias are zero, (iii) show calculations for at least two epochs or until the perceptron converges."
+    }
+   ]
+  },
+  {
+   "rank": 13,
+   "name": "Eigenvalues, eigenvectors & rank of a matrix",
+   "module": 2,
+   "tier": "high",
+   "asked": 3,
+   "papers": 3,
+   "notes": [
+    {
+     "module": 2,
+     "pages": "11",
+     "url": "https://drive.google.com/file/d/129_Ksn5_NdOoLFeEiJpbvUbDEJi_d3em/view",
+     "file": null
+    },
+    {
+     "module": 2,
+     "pages": "39-40",
+     "url": "https://drive.google.com/file/d/129_Ksn5_NdOoLFeEiJpbvUbDEJi_d3em/view",
+     "file": null
+    }
+   ],
+   "marks": 15,
+   "past": [
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "Find the eigenvalues of the 2x2 matrix A with rows (2, 0) and (0, 3)."
+    },
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "For the 2x2 covariance matrix A with rows (4, 2) and (2, 3), identify whether the eigenvectors will be orthogonal or not."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 3,
+     "text": "Explain the concept of rank of a matrix."
+    }
+   ]
+  },
+  {
+   "rank": 14,
+   "name": "Bayes' theorem and applications",
+   "module": 3,
+   "tier": "high",
+   "asked": 2,
+   "papers": 3,
+   "notes": [
+    {
+     "module": 3,
+     "pages": "37",
+     "url": "https://drive.google.com/file/d/1Pwnfc2wpCkppy6m1rJpL9vdUBMh79f-J/view",
+     "file": null
+    }
+   ],
+   "marks": 15,
+   "past": [
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "A factory has 3 machines A, B, C producing 30%, 50%, and 20% of items, respectively. Their defect rates are 2%, 3%, and 4%. If a randomly chosen item is defective, find the probability it was produced by machine B."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 3,
+     "text": "State Bayes' Theorem."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 6,
+     "text": "A bag contains 60% red balls and 40% blue balls. 10% of the red balls are defective, and 5% of the blue balls are defective. A ball is chosen at random and found to be defective. What is the probability that it is red?"
+    }
+   ]
+  },
+  {
+   "rank": 15,
+   "name": "MLP, Universal Approximation Theorem, Deep Neural Networks",
+   "module": 1,
+   "tier": "high",
+   "asked": 3,
+   "papers": 3,
+   "notes": [
+    {
+     "module": 1,
+     "pages": "25",
+     "url": "https://drive.google.com/file/d/1mvqkgY5ba3hA9uHo_dAGchsQqOk1bI6w/view",
+     "file": null
+    },
+    {
+     "module": 1,
+     "pages": "44",
+     "url": "https://drive.google.com/file/d/1mvqkgY5ba3hA9uHo_dAGchsQqOk1bI6w/view",
+     "file": null
+    },
+    {
+     "module": 1,
+     "pages": "66-67",
+     "url": "https://drive.google.com/file/d/1mvqkgY5ba3hA9uHo_dAGchsQqOk1bI6w/view",
+     "file": null
+    }
+   ],
+   "marks": 13,
+   "past": [
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "Explain with an example how a Multi-Layer Perceptron (MLP) can solve a problem that a single perceptron cannot."
+    },
+    {
+     "session": "May 2026",
+     "marks": 4,
+     "text": "What is a Multi-Layer Perceptron? Describe its architecture."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 3,
+     "text": "Explain the Universal Approximation Theorem in detail."
+    }
+   ]
+  },
+  {
+   "rank": 16,
+   "name": "Benefits / importance of data science",
+   "module": 4,
+   "tier": "high",
+   "asked": 3,
+   "papers": 3,
+   "notes": [
+    {
+     "module": 4,
+     "pages": "4-10",
+     "url": "https://drive.google.com/file/d/1doMMsKnmCQLcjMNBisfxRlauAF8SoRXR/view",
+     "file": null
+    }
+   ],
+   "marks": 12,
+   "past": [
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "What are the main benefits of data science in modern industries?"
+    },
+    {
+     "session": "May 2026",
+     "marks": 3,
+     "text": "Why should we learn Data science?"
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 3,
+     "text": "Explain the importance of Data science."
+    }
+   ]
+  },
+  {
+   "rank": 17,
+   "name": "Role of linear algebra in data representation & analysis",
+   "module": 2,
+   "tier": "quick",
+   "asked": 3,
+   "papers": 3,
+   "notes": [
+    {
+     "module": 2,
+     "pages": "2-3",
+     "url": "https://drive.google.com/file/d/129_Ksn5_NdOoLFeEiJpbvUbDEJi_d3em/view",
+     "file": null
+    }
+   ],
+   "marks": 14,
+   "past": [
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "What is the importance of linear algebra in data representation?"
+    },
+    {
+     "session": "May 2026",
+     "marks": 5,
+     "text": "What is linear algebra? Write the applications of linear algebra in detail."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 3,
+     "text": "What is the role of linear algebra in data representation and analysis?"
+    }
+   ]
+  },
+  {
+   "rank": 18,
+   "name": "Probability basics, uses and rules",
+   "module": 3,
+   "tier": "quick",
+   "asked": 2,
+   "papers": 3,
+   "notes": [
+    {
+     "module": 3,
+     "pages": "22-23",
+     "url": "https://drive.google.com/file/d/1Pwnfc2wpCkppy6m1rJpL9vdUBMh79f-J/view",
+     "file": null
+    }
+   ],
+   "marks": 12,
+   "past": [
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "A coin is tossed 3 times. List the possible outcomes of the experiment. Also write the probability distribution for the event of getting at least two heads."
+    },
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "A bag contains 3 red and 2 blue balls. One ball is drawn at random. Find the probability that it is (i) red, (ii) blue."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 3,
+     "text": "What is probability? Discuss the different uses of probability in detail."
+    }
+   ]
+  },
+  {
+   "rank": 19,
+   "name": "K-means clustering (manual iteration)",
+   "module": 1,
+   "tier": "quick",
+   "asked": 2,
+   "papers": 3,
+   "notes": [
+    {
+     "module": 1,
+     "pages": "29-31",
+     "url": "https://drive.google.com/file/d/1mvqkgY5ba3hA9uHo_dAGchsQqOk1bI6w/view",
+     "file": null
+    }
+   ],
+   "marks": 11,
+   "past": [
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "Apply one step of K-means clustering to the dataset {2, 4, 8, 10} with k = 2 and initial centroids 2 and 8. Show new clusters."
+    },
+    {
+     "session": "May 2026",
+     "marks": 5,
+     "text": "A K-Means clustering task is to be performed manually on the 2D data points Q1=(3,9), Q2=(2,3), Q3=(6,2), Q4=(7,6), Q5=(4,7), Q6=(5,3). The initial centroids are C1=(2,10) and C2=(5,4). Perform one complete iteration of the K-Means algorithm."
+    }
+   ]
+  },
+  {
+   "rank": 20,
+   "name": "Statistical estimation & Maximum Likelihood Estimator",
+   "module": 3,
+   "tier": "quick",
+   "asked": 2,
+   "papers": 3,
+   "notes": [],
+   "marks": 11,
+   "past": [
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "A sample of size n is drawn from a normal distribution N(μ, σ²) with known variance. Show that the sample mean is the MLE of μ."
+    },
+    {
+     "session": "May 2026",
+     "marks": 5,
+     "text": "Explain maximum likelihood estimator in detail with necessary steps."
+    }
+   ]
+  },
+  {
+   "rank": 21,
+   "name": "Activation functions in ANN",
+   "module": 1,
+   "tier": "quick",
+   "asked": 2,
+   "papers": 3,
+   "notes": [
+    {
+     "module": 1,
+     "pages": "52",
+     "url": "https://drive.google.com/file/d/1mvqkgY5ba3hA9uHo_dAGchsQqOk1bI6w/view",
+     "file": null
+    },
+    {
+     "module": 1,
+     "pages": "66-68",
+     "url": "https://drive.google.com/file/d/1mvqkgY5ba3hA9uHo_dAGchsQqOk1bI6w/view",
+     "file": null
+    }
+   ],
+   "marks": 10,
+   "past": [
+    {
+     "session": "May 2026",
+     "marks": 6,
+     "text": "Explain the different types of Activation function in ANN."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 4,
+     "text": "Explain the different types of Activation function in ANN."
+    }
+   ]
+  },
+  {
+   "rank": 22,
+   "name": "Matrix decomposition methods (LU, QR, Cholesky, ...)",
+   "module": 2,
+   "tier": "quick",
+   "asked": 1,
+   "papers": 3,
+   "notes": [
+    {
+     "module": 2,
+     "pages": "13-15",
+     "url": "https://drive.google.com/file/d/129_Ksn5_NdOoLFeEiJpbvUbDEJi_d3em/view",
+     "file": null
+    },
+    {
+     "module": 2,
+     "pages": "38-41",
+     "url": "https://drive.google.com/file/d/129_Ksn5_NdOoLFeEiJpbvUbDEJi_d3em/view",
+     "file": null
+    }
+   ],
+   "marks": 4,
+   "past": [
+    {
+     "session": "Nov 2025",
+     "marks": 4,
+     "text": "What is matrix decomposition? List the matrix decomposition methods used to solve the system of linear equations."
+    }
+   ]
+  },
+  {
+   "rank": 23,
+   "name": "Logistic regression (probability output, decision threshold)",
+   "module": 1,
+   "tier": "quick",
+   "asked": 1,
+   "papers": 3,
+   "notes": [
+    {
+     "module": 1,
+     "pages": "35-37",
+     "url": "https://drive.google.com/file/d/1mvqkgY5ba3hA9uHo_dAGchsQqOk1bI6w/view",
+     "file": null
+    }
+   ],
+   "marks": 9,
+   "past": [
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "In binary classification, a model outputs a probability of p = 0.8. If the decision boundary is 0.5, state the predicted class. Justify your reasoning."
+    },
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "Logistic regression is used to predict whether a patient has a disease (Yes/No). Explain how the probability output can be used for decision- making."
+    }
+   ]
+  }
+ ],
+ "predicted": {
+  "A": [
+   {
+    "n": "1",
+    "text": "Explain different types of machine learning systems with one example each.",
+    "marks": 3,
+    "seen": [
+     "Nov 2025 GNEST305"
+    ],
+    "topic_rank": 4
+   },
+   {
+    "n": "2",
+    "text": "What is the difference between classification and regression?",
+    "marks": 3,
+    "seen": [
+     "Nov 2025 GNEST305"
+    ],
+    "topic_rank": 7
+   },
+   {
+    "n": "3",
+    "text": "Define Singular Value Decomposition (SVD) with its component matrices and its relevance with reference to the rows and columns of the data matrix.",
+    "marks": 3,
+    "seen": [
+     "Model paper"
+    ],
+    "topic_rank": 2
+   },
+   {
+    "n": "4",
+    "text": "Explain any 4 applications of PCA.",
+    "marks": 3,
+    "seen": [
+     "May 2026 GNEST305"
+    ],
+    "topic_rank": 10
+   },
+   {
+    "n": "5",
+    "text": "Compare correlation and regression.",
+    "marks": 3,
+    "seen": [
+     "May 2026 GNEST305"
+    ],
+    "topic_rank": 3
+   },
+   {
+    "n": "6",
+    "text": "Define a random variable with an example.",
+    "marks": 3,
+    "seen": [
+     "Model paper"
+    ],
+    "topic_rank": 6
+   },
+   {
+    "n": "7",
+    "text": "Discuss the significance of statistics for data science.",
+    "marks": 3,
+    "seen": [
+     "May 2026 GNEST305"
+    ],
+    "topic_rank": 1
+   },
+   {
+    "n": "8",
+    "text": "Describe the role of 5 V's in helping organising of Big Data.",
+    "marks": 3,
+    "seen": [
+     "Nov 2025 GNEST305"
+    ],
+    "topic_rank": 9
+   }
+  ],
+  "B": [
+   {
+    "module": 1,
+    "options": [
+     [
+      {
+       "n": "9a",
+       "text": "In binary classification, a model outputs a probability of p = 0.8. If the decision boundary is 0.5, state the predicted class. Justify your reasoning.",
+       "marks": 3,
+       "seen": [
+        "Model paper"
+       ],
+       "topic_rank": 7
+      },
+      {
+       "n": "9b",
+       "text": "Apply one step of K-means clustering to the dataset {2, 4, 8, 10} with k = 2 and initial centroids 2 and 8. Show new clusters.",
+       "marks": 3,
+       "seen": [
+        "Model paper"
+       ],
+       "topic_rank": 19
+      },
+      {
+       "n": "9c",
+       "text": "A dataset has 100 samples. A classification model misclassifies 12 samples. Compute its accuracy.",
+       "marks": 3,
+       "seen": [
+        "Model paper"
+       ],
+       "topic_rank": 7
+      }
+     ],
+     [
+      {
+       "n": "10a",
+       "text": "For input x = (1, 1), weights w = (0.5, 0.5), and bias b = 0, compute the perceptron output before applying activation.",
+       "marks": 3,
+       "seen": [
+        "Model paper"
+       ],
+       "topic_rank": 12
+      },
+      {
+       "n": "10b",
+       "text": "Explain with an example how a Multi-Layer Perceptron (MLP) can solve a problem that a single perceptron cannot.",
+       "marks": 3,
+       "seen": [
+        "Model paper"
+       ],
+       "topic_rank": 15
+      },
+      {
+       "n": "10c",
+       "text": "Logistic regression is used to predict whether a patient has a disease (Yes/No). Explain how the probability output can be used for decision- making.",
+       "marks": 3,
+       "seen": [
+        "Model paper"
+       ],
+       "topic_rank": 23
+      }
+     ]
+    ]
+   },
+   {
+    "module": 2,
+    "options": [
+     [
+      {
+       "n": "11a",
+       "text": "Find the eigenvalues of the 2x2 matrix A with rows (2, 0) and (0, 3).",
+       "marks": 3,
+       "seen": [
+        "Model paper"
+       ],
+       "topic_rank": 13
+      },
+      {
+       "n": "11b",
+       "text": "Apply spectral decomposition to the symmetric 2x2 matrix A with rows (1, 2) and (2, 4).",
+       "marks": 3,
+       "seen": [
+        "Model paper"
+       ],
+       "topic_rank": 8
+      },
+      {
+       "n": "11c",
+       "text": "For the 2x2 covariance matrix A with rows (4, 2) and (2, 3), identify whether the eigenvectors will be orthogonal or not.",
+       "marks": 3,
+       "seen": [
+        "Model paper"
+       ],
+       "topic_rank": 8
+      }
+     ],
+     [
+      {
+       "n": "12a",
+       "text": "A dataset has 100 features. After applying PCA, only 10 features are retained. What does this imply about dimensionality reduction and why might it be useful in Machine Learning?",
+       "marks": 3,
+       "seen": [
+        "Model paper"
+       ],
+       "topic_rank": 10
+      },
+      {
+       "n": "12b",
+       "text": "A noisy image matrix is approximated using only the first two largest singular values in its SVD. Explain computationally why this reduces storage and how it helps in image compression.",
+       "marks": 3,
+       "seen": [
+        "Model paper"
+       ],
+       "topic_rank": 2
+      },
+      {
+       "n": "12c",
+       "text": "For the 2x2 matrix A with rows (0, 1) and (1, 0), find AᵀA and use it to compute the singular values of A.",
+       "marks": 3,
+       "seen": [
+        "Model paper"
+       ],
+       "topic_rank": 2
+      }
+     ]
+    ]
+   },
+   {
+    "module": 3,
+    "options": [
+     [
+      {
+       "n": "13a",
+       "text": "The marks of 5 students are: 50, 60, 70, 80, 90. Compute the mean and variance. Use these parameters to interpret the data distribution.",
+       "marks": 3,
+       "seen": [
+        "Model paper"
+       ],
+       "topic_rank": 6
+      },
+      {
+       "n": "13b",
+       "text": "The data for X: {1, 2, 3, 4, 5}, Y: {2, 4, 6, 8, 10}. Compute the correlation coefficient. What does the result indicate?",
+       "marks": 3,
+       "seen": [
+        "Model paper"
+       ],
+       "topic_rank": 3
+      },
+      {
+       "n": "13c",
+       "text": "A sample of size n is drawn from a normal distribution N(μ, σ²) with known variance. Show that the sample mean is the MLE of μ.",
+       "marks": 3,
+       "seen": [
+        "Model paper"
+       ],
+       "topic_rank": 20
+      }
+     ],
+     [
+      {
+       "n": "14a",
+       "text": "A coin is tossed 3 times. List the possible outcomes of the experiment. Also write the probability distribution for the event of getting at least two heads.",
+       "marks": 3,
+       "seen": [
+        "Model paper"
+       ],
+       "topic_rank": 6
+      },
+      {
+       "n": "14b",
+       "text": "A bag contains 3 red and 2 blue balls. One ball is drawn at random. Find the probability that it is (i) red, (ii) blue.",
+       "marks": 3,
+       "seen": [
+        "Model paper"
+       ],
+       "topic_rank": 18
+      },
+      {
+       "n": "14c",
+       "text": "A factory has 3 machines A, B, C producing 30%, 50%, and 20% of items, respectively. Their defect rates are 2%, 3%, and 4%. If a randomly chosen item is defective, find the probability it was produced by machine B.",
+       "marks": 3,
+       "seen": [
+        "Model paper"
+       ],
+       "topic_rank": 14
+      }
+     ]
+    ]
+   },
+   {
+    "module": 4,
+    "options": [
+     [
+      {
+       "n": "15a",
+       "text": "What are the applications of machine learning in data science?",
+       "marks": 3,
+       "seen": [
+        "Nov 2025 GNEST305"
+       ],
+       "topic_rank": 1
+      },
+      {
+       "n": "15b",
+       "text": "A hospital collects patient records, lab reports and medical images. How would you design a system to manage this diverse data effectively?",
+       "marks": 6,
+       "seen": [
+        "Nov 2025 GNEST305"
+       ],
+       "topic_rank": 5
+      }
+     ],
+     [
+      {
+       "n": "16a",
+       "text": "A university wants to analyze students’ performance data - attendance, assignment scores, exam scores. Describe how the data science process would be applied here.",
+       "marks": 5,
+       "seen": [
+        "Model paper"
+       ],
+       "topic_rank": 5
+      },
+      {
+       "n": "16b",
+       "text": "A bank receives the following types of data daily: 500,000 transaction records (numerical), 50,000 customer feedback forms (text), ATM surveillance videos (image/video). (a) Identify the Big Data characteristics present. (b) Briefly explain why traditional methods fail and how data science techniques overcome this.",
+       "marks": 4,
+       "seen": [
+        "Model paper"
+       ],
+       "topic_rank": 9
+      }
+     ]
+    ]
+   }
+  ]
+ },
+ "backup": null,
+ "module_notes": [
+  {
+   "module": 4,
+   "text": "Ranking adds little in this module: study the whole module."
+  }
+ ],
+ "confidence": {
+  "papers_used": [
+   "Nov 2025 GNEST305",
+   "May 2026 GNEST305",
+   "Model paper"
+  ],
+  "basis": null,
+  "backtest": {},
+  "counts": {
+   "papers": 3,
+   "questions": 78
+  }
+ },
+ "pdf": {
+  "set1": "/pdf/GNEST305-set1.pdf",
+  "set2": null
+ },
+ "practice": {
+  "basis": "same-course practice",
+  "sources": [],
+  "uncovered": [
+   {
+    "module": 1,
+    "topics": [
+     {
+      "rank": 21,
+      "name": "Activation functions in ANN"
+     }
+    ]
+   },
+   {
+    "module": 2,
+    "topics": [
+     {
+      "rank": 22,
+      "name": "Matrix decomposition methods (LU, QR, Cholesky, ...)"
+     }
+    ]
+   }
+  ]
+ },
+ "young_course": {
+  "papers": 2,
+  "needed": 4,
+  "reason": "This course has been examined only twice (Nov 2025 and May 2026 supplementary). The forecast uses both papers, the official model paper and the syllabus, with every question checked by hand."
+ }
+}
