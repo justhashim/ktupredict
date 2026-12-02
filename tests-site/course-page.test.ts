@@ -300,3 +300,13 @@ test('a single page reads "page", a range "pages"', () => {
   assert.match(more, /page 29(?!\d)/);
   assert.doesNotMatch(more, /pages 29(?!\d)/);
 });
+
+test('young course: badge explains the paper count, no accuracy claim, no pass badge', () => {
+  const t = textOf(main(readPage('YNG305')));
+  assert.ok(t.includes('New course: only 2 past papers so far'), t.slice(0, 900));
+  assert.ok(t.includes('This course has sat only twice (Nov 2025 and May 2026).'));
+  assert.ok(t.includes('We normally need 4 past papers to test the topic order, so this forecast has no accuracy score.'));
+  assert.ok(t.includes('This course has been examined only 2 times, so there are too few past papers to test the topic order (we normally need 4).'));
+  assert.doesNotMatch(t, /Passed quality check|Released early|Study the top \d+ topics about/);
+  for (const c of ['PCCST502', 'PCEOT501', 'PCCST503']) assert.doesNotMatch(textOf(main(readPage(c))), /New course: only/);
+});
