@@ -1,5 +1,4 @@
 ---
-import '@fontsource-variable/archivo/wght.css';
 import Base from '../layouts/Base.astro';
 import ExamResultsSummary from '../components/ExamResultsSummary.astro';
 import Headline from '../components/Headline.astro';
@@ -110,15 +109,22 @@ const description = course && hasMlResults
             ? <p class="badge">Passed quality check</p>
             : <p class="preview">PREVIEW: failed gate because {(course.preview_reasons ?? []).join('; ')}</p>}
           </div>
+          {!archive && course.topics.length > 0 && (
+            <div class="revise" data-progress data-total={course.topics.length} data-name={course.name.replace(/[<>]/g, "")} hidden>
+              <p class="revise-text"><strong data-progress-done>0</strong> of {course.topics.length} topics revised</p>
+              <span class="revise-bar" aria-hidden="true"><span data-progress-bar></span></span>
+              <button type="button" class="revise-reset" data-progress-reset hidden>Start over</button>
+            </div>
+          )}
         </header>
         <nav class="jump" aria-label="Jump to section">
           {hasMlResults && <a class="exam-results-link" href={mlResultsPath}>Nov 2026 exam results <span aria-hidden="true">↗</span></a>}
           {jumps.map((jump) => jump && <a href={`#${jump.id}`}>{jump.label}</a>)}
         </nav>
-        {hasMlResults && <ExamResultsSummary />}
         </div>
         {hasPapers && <div class="c-rail"><CourseRail c={course} archive={!!archive} asOf={asOf} /></div>}
         <div class="c-rest">
+        {hasMlResults && <ExamResultsSummary />}
         {archive?.archive && <ArchiveScore a={archive.archive} generated={archive.generated} />}
         {!archive && course.headline && <Headline h={course.headline} bar={course.released_under_bar} />}
         <TopicList topics={course.topics} code={course.code} archive={!!archive} exam={archive?.archive?.exam} firstExam={!!course.first_exam} practiceForecast={!!practice} modules={course.pattern.modules} cut={archive?.archive ? { n: archive.archive.n, score: archive.archive.score, total: archive.archive.total } : course.headline ? { n: course.headline.n, score: course.headline.score, total: course.headline.total } : null} />
@@ -243,6 +249,29 @@ const description = course && hasMlResults
   .rq .mk { font-weight: 600; color: var(--sheet-fg); }
   .rq a { color: var(--sheet-fg); }
   .top { display: grid; gap: 8px; justify-items: start; padding-block: 8px 16px; }
+  /* the cover: the course's identity, exam time and revision progress on one ink block */
+  .course .top { grid-template-columns: minmax(0, 1fr); gap: 20px; padding: clamp(20px, 3vw, 36px); background: var(--ink-bg); color: var(--ink-fg); border-radius: var(--r-sheet); }
+  .course .top :is(h1, .crumb, .crumb .code) { color: var(--ink-fg); }
+  .course .top :is(.sub, .crumb .sem, .exam-when, .badge) { color: var(--ink-muted); }
+  .course .top .crumb .sem { border-color: var(--ink-line); }
+  .course .top .exam-when .exam-cd, .course .top .exam-when.soon .exam-cd { color: var(--hl); }
+  .course .top .exam-when.past .exam-cd { color: var(--ink-muted); }
+  .course .top .badge.early { color: var(--hl); }
+  .course .top .badge.early::before { background: var(--hl); }
+  .course .top .badge-why .why { background: var(--ink-raise); border-color: var(--ink-line); color: var(--ink-fg); }
+  @media (min-width: 1024px) {
+    .course .top { grid-template-columns: minmax(0, 1fr) minmax(16rem, 20rem); align-items: end; column-gap: 48px; }
+    .course .top .revise { padding: 0 0 4px; border-top: 0; }
+  }
+  .revise { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px 16px; width: 100%; max-width: 36rem; padding-top: 16px; border-top: 1px solid var(--ink-line); }
+  .revise[hidden] { display: none; }
+  .revise-text { margin: 0; color: var(--ink-muted); font-size: .9375rem; }
+  .revise-text strong { color: var(--ink-fg); font: 700 1.25rem/1 var(--display); margin-right: 2px; }
+  .revise-bar { grid-column: 1 / -1; grid-row: 2; display: block; height: 8px; border-radius: 4px; background: var(--ink-line); overflow: hidden; }
+  .revise-bar > span { display: block; height: 100%; width: calc(var(--p, 0) * 100%); background: var(--hl); border-radius: 4px; transition: width var(--t-mid) var(--ease); }
+  .revise-reset { grid-column: 2; grid-row: 1; min-height: 44px; padding: 0 12px; border: 0; border-radius: var(--r-ctl); background: transparent; color: var(--ink-muted); font: 500 .875rem var(--font); cursor: pointer; }
+  .revise-reset:hover { color: var(--ink-fg); background: var(--ink-raise); }
+  .revise-reset[hidden] { display: none; }
   .cover-copy { display: grid; gap: 8px; justify-items: start; min-width: 0; width: 100%; }
   .top.not-ready { max-width: 46rem; }
   .not-ready :global(.btn) { margin-top: 12px; }
@@ -250,15 +279,14 @@ const description = course && hasMlResults
   .crumb { margin: 0; display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; font: 500 .875rem/1.4 var(--body); }
   .crumb .code { color: var(--fg); font-family: var(--mono); }
   .crumb .sem { font-weight: 500; color: var(--muted); border-inline-start: 1px solid var(--line); padding-inline-start: 12px; }
-  .top h1 { font-family: var(--display); font-weight: 600; letter-spacing: -.028em; font-size: clamp(2rem, 4vw, 3.5rem); line-height: 1.08; text-wrap: pretty; }
+  .top h1 { font-family: var(--display); font-weight: 800; letter-spacing: -.032em; font-size: clamp(2rem, 4vw, 3.5rem); line-height: 1.04; text-wrap: pretty; }
   .top .sub { font-size: clamp(.9375rem, 1.5vw, 1.0625rem); }
   .exam-when { margin: 4px 0 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; font-size: .9375rem; color: var(--muted); }
   .exam-when .exam-cd { font-weight: 600; color: var(--fg); font-variant-numeric: tabular-nums; }
   .exam-when.soon .exam-cd { color: var(--accent); }
   .exam-when.past .exam-cd { color: var(--muted); }
-  .jump { display: flex; flex-wrap: wrap; gap: 4px 8px; padding: 8px 0; border-block: 1px solid var(--line); }
+  .jump { display: flex; flex-wrap: wrap; gap: 4px 8px; padding: 4px 0; border-bottom: 1px solid var(--line); }
   .jump a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: var(--r-ctl); text-decoration: none; color: var(--muted); font: 500 .875rem var(--body); transition: background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease); }
-  .jump a:first-child { color: var(--fg); }
   .jump a:hover { background: var(--surface-2); color: var(--fg); }
   .jump a.exam-results-link { gap: 8px; background: var(--surface-2); color: var(--accent); }
   .jump a.exam-results-link:hover { color: var(--fg); }

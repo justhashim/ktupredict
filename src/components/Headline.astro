@@ -28,7 +28,7 @@ const isModel = !!ho && /model/i.test(ho.paper ?? '');
   .main { display: grid; gap: var(--s1); max-width: none; }
   .main span { display: block; }
   .l1 { font: 500 var(--fs-base)/1.3 var(--body); color: var(--muted); }
-  .l2 { font: 700 var(--fs-2xl)/1.05 var(--display); letter-spacing: -0.02em; }
+  .l2 { font: 800 var(--fs-2xl)/1.05 var(--display); letter-spacing: -0.03em; }
   .l2 .key { font-weight: 700; white-space: nowrap; color: var(--accent); }
   .l2 .on { display: inline-block; margin-left: 0.3em; white-space: nowrap; font: 600 var(--fs-md)/1.2 var(--display); letter-spacing: -0.015em; color: var(--muted); }
   @media (min-width: 1024px) { .l2 { font-size: var(--fs-3xl); } }
@@ -36,8 +36,9 @@ const isModel = !!ho && /model/i.test(ho.paper ?? '');
   .holdout, .bar, .caveat { max-width: 68ch; }
   .holdout { font-size: var(--fs-xs); color: var(--muted); }
   /* the two warnings: loud, never collapsed */
-  .bar, .caveat { padding: var(--s4) var(--s5); border: 1px solid var(--warn-line); background: var(--warn-bg); color: var(--fg); font-size: var(--fs-base); border-radius: var(--r-sheet); position: relative; padding-left: calc(var(--s5) + 14px); }
-  .bar::before, .caveat::before { content: ""; position: absolute; left: var(--s4); top: var(--s4); bottom: var(--s4); width: 4px; border-radius: 4px; background: var(--warn); }
-  .bar strong { color: var(--warn-text); font-weight: 700; }
+  /* guidance, not an error: a caution tone that still can't be missed */
+  .bar, .caveat { padding: var(--s4) var(--s5); border: 1px solid color-mix(in srgb, var(--caution) 30%, var(--line)); background: var(--hl-soft); color: var(--fg); font-size: var(--fs-base); border-radius: var(--r-sheet); position: relative; padding-left: calc(var(--s5) + 14px); }
+  .bar::before, .caveat::before { content: ""; position: absolute; left: var(--s4); top: var(--s4); bottom: var(--s4); width: 4px; border-radius: 4px; background: var(--caution); }
+  .bar strong { color: var(--hl-soft-fg); font-weight: 700; }
   .caveat { font-weight: 600; }
 </style>
