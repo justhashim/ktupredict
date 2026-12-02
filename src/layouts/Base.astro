@@ -175,9 +175,6 @@ const ldJson = JSON.stringify({
     <script>
       import { initExamCountdowns } from '../scripts/countdown';
       initExamCountdowns();
-      if (import.meta.env.PUBLIC_AUDIENCE_METRICS === '1') {
-        import('../scripts/audience').then(({ measure }) => measure());
-      }
       if (import.meta.env.PUBLIC_POSTHOG_KEY) {
         import('../scripts/posthog-events').then(({ trackPostHogEvents }) => trackPostHogEvents());
       }

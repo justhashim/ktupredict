@@ -8,7 +8,6 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "analytics": "node --env-file-if-exists=.env.analytics scripts/audience-report.mjs",
     "astro": "astro",
     "test:site": "pnpm run build:test && node --test --test-concurrency=1 \"tests-site/*.test.ts\"",
     "build:test": "PUBLIC_ADSENSE_CLIENT=ca-pub-0000000000000000 COURSES_DIR=site-fixtures/courses CATALOGUE=site-fixtures/catalogue.json COURSE_DOCS=site-fixtures/course-docs.json astro build --outDir dist-test",
@@ -18,7 +17,6 @@
     "@astrojs/sitemap": "3.7.6",
     "@fontsource-variable/archivo": "^5.3.0",
     "@fontsource-variable/geist": "^5.3.0",
-    "@upstash/redis": "^1.41.1",
     "astro": "7.4.1",
     "uqr": "0.1.3"
   },
