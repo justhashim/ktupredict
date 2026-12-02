@@ -99,6 +99,20 @@ export function examStatusKind(iso: string, nowMs: number = Date.now()): ExamSta
   return 'upcoming';
 }
 
+export const UPCOMING_WINDOW_MS = 7 * 24 * 60 * 60 * 1000;
+
+/** True when an exam has not started yet and begins within the next 7 days. */
+export function isUpcomingWithinWindow(
+  iso: string,
+  nowMs: number = Date.now(),
+  windowMs: number = UPCOMING_WINDOW_MS,
+): boolean {
+  const targetMs = Date.parse(iso);
+  if (Number.isNaN(targetMs)) return false;
+  const diffMs = targetMs - nowMs;
+  return diffMs > 0 && diffMs <= windowMs;
+}
+
 /** True once the exam window (start + 2.5h) has elapsed. */
 export function isExamFinished(iso: string, nowMs: number = Date.now()): boolean {
   const targetMs = Date.parse(iso);
@@ -147,6 +161,23 @@ const timeOnlyFmt = new Intl.DateTimeFormat('en-GB', {
   minute: '2-digit',
   hour12: true,
 });
+
+const shortWeekdayDayFmt = new Intl.DateTimeFormat('en-GB', {
+  timeZone: EXAM_TZ,
+  weekday: 'short',
+  day: 'numeric',
+  month: 'short',
+});
+
+/** Format an exam timestamp concisely in IST, e.g. "Thu, 3 Dec · 1:30 PM". */
+export function formatExamShortDateTime(iso: string): string {
+  const ms = Date.parse(iso);
+  if (Number.isNaN(ms)) return iso;
+  const d = new Date(ms);
+  const day = shortWeekdayDayFmt.format(d);
+  const time = timeOnlyFmt.format(d).toUpperCase();
+  return `${day} · ${time}`;
+}
 
 /** Format an exam timestamp in IST, e.g. "3 Dec 2026, 1:30 PM". */
 export function formatExamDateTime(iso: string): string {
