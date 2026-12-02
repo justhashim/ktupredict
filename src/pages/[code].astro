@@ -42,6 +42,8 @@ const practicePapers = !!(course?.first_exam || practice);
 const asOf = archive && builtBeforeExam(archive) ? 'as predicted' : 'as rebuilt without the real paper';
 const hasPapers = !!(course?.pdf.set1 || course?.pdf.set2);
 const hasDocs = getCourseDocs(code).length > 0;
+// revise.ts's note for a first visit, rendered up front so the line is there at first paint.
+const firstTopic = (course?.topics ?? []).reduce<NonNullable<typeof course>['topics'][number] | undefined>((a, t) => (!a || t.rank < a.rank ? t : a), undefined);
 const branches = (entry ?? course)!.branches;
 const branch = BRANCHES.find((b) => branches.includes(b.name))?.slug;
 const shareName = `${name} exam forecast`.replace(/[<>]/g, '');
@@ -142,7 +144,7 @@ const description = course && hasMlResults
                 <span data-progress-bar></span>
                 {course.headline && course.headline.n < course.topics.length && <span class="revise-cut" data-progress-cut><span>Top {course.headline.n}</span></span>}
               </span>
-              <p class="revise-note" data-progress-note aria-live="polite"></p>
+              <p class="revise-note" data-progress-note aria-live="polite">{firstTopic && <>Start with <a href={`#t${firstTopic.rank}`}>#{firstTopic.rank} {firstTopic.name}</a>.</>}</p>
               <button type="button" class="focus-start" data-focus-start hidden>
                 <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8" /><path d="M12 9v4l2 2" /><path d="M10 2h4" /></svg>
                 Start a 25-minute focus session
@@ -342,6 +344,9 @@ const description = course && hasMlResults
   .exam-clock.soon .ec-cell:last-child .ec-v { color: var(--hl); }
   .revise { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px 16px; width: 100%; max-width: 36rem; padding-top: 16px; border-top: 1px solid var(--ink-line); }
   .revise[hidden] { display: none; }
+  /* With JS on, revise.ts and focus.ts always reveal the meter and the focus button: lay them out
+     (invisible) from the first paint so revealing them does not push the page down (CLS). */
+  :global(.js) .revise[hidden] { display: grid; visibility: hidden; }
   .revise-text { margin: 0; color: var(--ink-muted); font-size: .9375rem; }
   .revise-text strong { color: var(--ink-fg); font: 700 1.25rem/1 var(--display); margin-right: 2px; }
   .revise-left { color: var(--hl); font-weight: 600; margin-left: 8px; }
@@ -361,6 +366,7 @@ const description = course && hasMlResults
   .focus-start:hover { filter: brightness(1.05); }
   .focus-start:active { transform: scale(0.98); }
   .focus-start[hidden] { display: none; }
+  :global(.js) .focus-start[hidden] { display: inline-flex; visibility: hidden; }
   :global(.focus-on) .focus-start { display: none; }
 
   /* the session bar: pinned to the bottom, one topic, the time, and what to do next */
