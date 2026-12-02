@@ -4,14 +4,17 @@
 import { filterIndex, groupHits, isReady, type IndexEntry } from './search.ts';
 import { formatExamCountdown } from '../lib/countdown.ts';
 import { requestUrl } from '../lib/form.ts';
+import { loadTrending, trendingEntries } from './trending.ts';
 
 let index: IndexEntry[] | null = null;
+let trending: string[] = [];
 let loading: Promise<void> | null = null;
 
 const MAX_BRANCHES_SHOWN = 3;
 const MAX_OLD_CODES_SHOWN = 2;
 const ALL_RESULTS = 99;
 const MAX_TYPED = 100;
+const MAX_TREND_CHIPS = 4;
 
 const fetchIndex = async (): Promise<void> => {
   try {
@@ -126,9 +129,9 @@ const option = (e: IndexEntry, id: string, words: readonly string[], mode: Mode)
   return li;
 };
 
-const group = (label: string): HTMLLIElement => {
+const group = (label: string, kind = ''): HTMLLIElement => {
   const li = document.createElement('li');
-  li.className = 'grp';
+  li.className = kind ? `grp ${kind}` : 'grp';
   li.setAttribute('role', 'presentation');
   li.textContent = label;
   return li;
@@ -180,10 +183,18 @@ document.querySelectorAll<HTMLElement>('[data-search]').forEach((box) => {
     const words = q.toLowerCase().split(/\s+/).filter(Boolean);
     if (!q && mode === 'request') { list.replaceChildren(); status.textContent = ''; open(false); return; }
     if (!q) {
-      const ready = index.filter(isReady);
-      list.replaceChildren(group('Ready now'), ...ready.map((e, i) => option(e, oid(i), [], mode)));
+      // Nothing typed yet: what other students are opening first (recognition beats recall), then every ready course.
+      const top = mode === 'course' ? trendingEntries(index, trending) : [];
+      const topCodes = new Set(top.map((e) => e.code));
+      const ready = index.filter((e) => isReady(e) && !topCodes.has(e.code));
+      let k = 0;
+      const rows = [
+        ...(top.length > 0 ? [group('Trending now', 'trend-grp'), ...top.map((e) => option(e, oid(k++), [], mode))] : []),
+        ...(ready.length > 0 ? [group('Ready now'), ...ready.map((e) => option(e, oid(k++), [], mode))] : []),
+      ];
+      list.replaceChildren(...rows);
       status.textContent = '';
-      open(ready.length > 0);
+      open(rows.length > 0);
       return;
     }
     const hits = filterIndex(index, q);
@@ -220,6 +231,33 @@ document.querySelectorAll<HTMLElement>('[data-search]').forEach((box) => {
   };
 
   const run = async (): Promise<void> => { await load(); render(); };
+  // Trending never holds up the dropdown: when it lands while the box is open and still empty, redraw.
+  if (mode === 'course') void loadTrending().then((codes) => {
+    trending = codes;
+    if (!panel.hidden && !input.value.trim()) render();
+  });
+
+  // Chips under the box (home hero): filled once the index and trending list are in, otherwise the row stays hidden.
+  const chips = box.querySelector<HTMLElement>('[data-trend]');
+  if (chips) {
+    const fill = async (): Promise<void> => {
+      const [, codes] = await Promise.all([load(), loadTrending()]);
+      const top = index ? trendingEntries(index, codes).slice(0, MAX_TREND_CHIPS) : [];
+      if (top.length === 0) return;
+      chips.append(...top.map((e) => {
+        const a = document.createElement('a');
+        a.className = 'tpick';
+        a.href = `/${encodeURIComponent(e.code)}/`;
+        a.title = `${e.code} · ${e.name}`;
+        a.dataset.trending = e.code;
+        a.textContent = e.name;
+        return a;
+      }));
+      chips.hidden = false;
+    };
+    const idle = (cb: () => void): void => { if ('requestIdleCallback' in window) window.requestIdleCallback(cb, { timeout: 2000 }); else window.setTimeout(cb, 300); };
+    idle(() => { void fill(); });
+  }
   const runNow = (): void => { void run(); };
   input.addEventListener('focus', runNow);
   input.addEventListener('input', runNow);

@@ -25,7 +25,7 @@ const schemes = SCHEMES.map((sc) => ({ ...sc, tiles: tilesFor(sc.id) })).filter(
           <p class="lede">Ranked topics, notes pages and practice papers for your B.Tech course, so you know what to read first.</p>
         </div>
         <div class="hero-search">
-          <SearchBox picks={false} />
+          <SearchBox picks={false} trending />
         </div>
       </section>
       <section class="continue" id="continue" aria-labelledby="continue-h" hidden>
@@ -147,6 +147,9 @@ const schemes = SCHEMES.map((sc) => ({ ...sc, tiles: tilesFor(sc.id) })).filter(
   .hero-search :global(input) { min-height: 60px; font-size: 1.0625rem; border-color: transparent; box-shadow: 0 0 0 1px var(--ink-line), 0 18px 40px -18px rgb(0 0 0 / 0.6); }
   .hero-search :global(input:focus) { border-color: var(--hl); box-shadow: 0 0 0 3px var(--hl); outline: none; }
   .hero-search :global(.field:focus-within .ico) { color: var(--fg); }
+  .hero-search :global(.trend-row) { justify-content: center; color: var(--ink-muted); }
+  .hero-search :global(.tpick) { background: transparent; border-color: var(--ink-line); color: var(--ink-fg); }
+  .hero-search :global(.tpick:hover) { border-color: var(--ink-fg); background: color-mix(in srgb, var(--ink-fg) 8%, transparent); }
   @media (max-width: 599px) {
     .home-cover { --peek: 112px; }
     .cover-in { padding-block: 32px 28px; gap: 28px; }
