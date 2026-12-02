@@ -86,7 +86,8 @@ test('search index', () => {
   assert.deepEqual(daa.old_codes, ['CST306', 'CS302']);
   assert.equal(idx.find((e: any) => e.code === 'PCCST501').live, false);
   assert.ok(idx.some((e: any) => e.code === 'ITT201' && e.live === false));
-  assert.deepEqual(Object.keys(daa).sort(), ['branches', 'code', 'live', 'name', 'old_codes', 'semester']);
+  assert.deepEqual(Object.keys(daa).sort(), ['branches', 'code', 'exam_date', 'live', 'name', 'old_codes', 'semester']);
+  assert.equal(daa.exam_date, '2026-11-27T13:30:00+05:30');
 });
 
 test('filterIndex', () => {

@@ -1,0 +1,114 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { chromium } from 'playwright';
+import { examStatusKind, formatExamCountdown, formatExamDateTime } from '../src/lib/countdown.ts';
+import { main, readPage, serveDist, textOf } from './helpers.ts';
+
+test('formatExamCountdown formats short and long countdowns and past states', () => {
+  const target = '2026-12-03T13:30:00+05:30';
+  const targetMs = Date.parse(target);
+
+  assert.equal(formatExamCountdown(target, 'short', 'In ', targetMs - (15 * 86400 + 3 * 3600) * 1000), 'In 15d');
+  assert.equal(formatExamCountdown(target, 'long', 'Exam in ', targetMs - (15 * 86400 + 3 * 3600) * 1000), 'Exam in 15 days');
+
+  assert.equal(formatExamCountdown(target, 'short', 'In ', targetMs - (4 * 86400 + 5 * 3600) * 1000), 'In 4d 5h');
+  assert.equal(formatExamCountdown(target, 'long', 'Exam in ', targetMs - (1 * 86400 + 1 * 3600) * 1000), 'Exam in 1 day, 1 hour');
+
+  assert.equal(formatExamCountdown(target, 'short', 'In ', targetMs - (20 * 3600 + 15 * 60) * 1000), 'In 20h 15m');
+  assert.equal(formatExamCountdown(target, 'long', 'Exam in ', targetMs - (2 * 3600 + 5 * 60) * 1000), 'Exam in 2 hours, 5 minutes');
+
+  assert.equal(formatExamCountdown(target, 'short', 'In ', targetMs - 45 * 60_000), 'In 45m');
+  assert.equal(formatExamCountdown(target, 'long', 'Exam in ', targetMs - 60_000), 'Exam in 1 minute');
+  assert.equal(formatExamCountdown(target, 'long', 'Exam in ', targetMs - 20_000), 'Starting now');
+
+  assert.equal(formatExamCountdown(target, 'short', 'In ', targetMs + 60 * 60_000), 'Exam in progress');
+  assert.equal(formatExamCountdown(target, 'short', 'In ', targetMs + 3 * 3600_000), 'Exam over');
+
+  assert.equal(examStatusKind(target, targetMs - 72 * 3600_000), 'upcoming');
+  assert.equal(examStatusKind(target, targetMs - 12 * 3600_000), 'soon');
+  assert.equal(examStatusKind(target, targetMs + 3 * 3600_000), 'past');
+  assert.match(formatExamDateTime(target), /3 Dec 2026.*1:30 PM/);
+});
+
+test('data/catalogue.json excludes lab and workshop courses', () => {
+  const cat = JSON.parse(fs.readFileSync('data/catalogue.json', 'utf8')) as { code: string; name: string }[];
+  assert.ok(cat.length > 300);
+  for (const entry of cat) {
+    assert.ok(!/^[A-Z]{2,}L\d{3}$/.test(entry.code), `lab code in catalogue: ${entry.code}`);
+    assert.ok(!/\b(lab|laboratory|workshop)\b/i.test(entry.name), `lab name in catalogue: ${entry.code} ${entry.name}`);
+  }
+});
+
+test('data/exam-dates.json covers S1, S3, S5 timetable subjects with valid IST timestamps', () => {
+  const dates = JSON.parse(fs.readFileSync('data/exam-dates.json', 'utf8')) as Record<string, string>;
+  const cat = JSON.parse(fs.readFileSync('data/catalogue.json', 'utf8')) as { code: string; semester: string; scheme: string }[];
+
+  for (const [code, iso] of Object.entries(dates)) {
+    assert.match(iso, /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\+05:30$/, `${code}: ${iso}`);
+    assert.ok(!Number.isNaN(Date.parse(iso)), `${code}: unparseable ${iso}`);
+  }
+
+  for (const e of cat) {
+    if (e.semester === 'S5' && e.scheme === '2024') {
+      assert.ok(dates[e.code], `missing S5 2024 exam date for ${e.code}`);
+    }
+  }
+  for (const expected of ['GAMAT101', 'UCEST105', 'GAMAT301', 'PBCST304', 'PCEOT303', 'PCCST501', 'PBCST504', 'PECST522', 'CST301']) {
+    assert.ok(dates[expected], `missing expected exam date for ${expected}`);
+  }
+});
+
+test('built pages render time till exam on course pages, semester cards, and home ready list', () => {
+  const mc = main(readPage('PBCST504'));
+  assert.match(mc, /data-exam-at="2026-12-03T13:30:00\+05:30"/);
+  assert.match(textOf(mc), /3 Dec 2026, 1:30 PM/);
+
+  const notReady = main(readPage('PCCST501'));
+  assert.match(notReady, /data-exam-at="2026-11-23T13:30:00\+05:30"/);
+  assert.match(textOf(notReady), /23 Nov 2026, 1:30 PM/);
+
+  const sem = readPage('branch/cse/2024/s5');
+  assert.match(sem, /href="\/PBCST504\/"[\s\S]*?data-exam-countdown="short"/);
+
+  const home = readPage('');
+  assert.match(home, /href="\/PBCST504\/"[\s\S]*?data-exam-countdown="short"/);
+});
+
+test('client countdown updates live against system clock and semester next-exam card is clickable', async () => {
+  const { base, server } = await serveDist();
+  const browser = await chromium.launch();
+  try {
+    const page = await browser.newPage({ viewport: { width: 375, height: 800 } });
+    await page.clock.setFixedTime(new Date('2026-12-01T13:30:00+05:30'));
+    await page.goto(`${base}/PBCST504/`);
+    assert.equal(await page.locator('[data-exam-countdown]').textContent(), 'Exam in 2 days');
+
+    await page.goto(`${base}/branch/cse/2024/s5/`);
+    const cardCd = await page.locator('.cgrid a[href="/PBCST504/"] [data-exam-countdown]').textContent();
+    assert.equal(cardCd, 'In 2d');
+
+    // Next exam card picks PCCST503 while it is still in progress at 13:30 on Dec 1, then advances to PBCST504 at Dec 2
+    assert.equal(await page.locator('.next-exam').getAttribute('href'), '/PCCST503/');
+    await page.clock.setFixedTime(new Date('2026-12-02T17:00:00+05:30'));
+    await page.reload();
+    const nextLink = page.locator('.next-exam');
+    assert.equal(await nextLink.getAttribute('href'), '/PBCST504/');
+    assert.match((await nextLink.locator('.next-cd').textContent()) ?? '', /In 20 hours, 30 minutes/);
+
+    const w = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
+    assert.ok(w[0] <= w[1], `scrollWidth ${w[0]} > ${w[1]}`);
+
+    await nextLink.click();
+    await page.waitForURL('**/PBCST504/');
+
+    // When all exams in the semester are finished, the next-exam banner hides
+    await page.clock.setFixedTime(new Date('2026-12-20T10:00:00+05:30'));
+    await page.goto(`${base}/branch/cse/2024/s5/`);
+    assert.equal(await page.locator('.next-wrap').isVisible(), false);
+    await page.close();
+  } finally {
+    await browser.close();
+    server.close();
+  }
+});
