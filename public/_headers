@@ -1,3 +1,7 @@
+# Vite content-hashes every file in /_astro/, so a changed file gets a new name: cache them for a year.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
 /pdf/*
   X-Robots-Tag: noindex
 
