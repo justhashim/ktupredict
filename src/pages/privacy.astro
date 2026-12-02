@@ -22,11 +22,11 @@ import { CONTACT_EMAIL, SITE } from '../site.config.ts';
     </section>}
     {import.meta.env.PUBLIC_POSTHOG_KEY && <section>
       <h2>PostHog Analytics</h2>
-      <p>We use <a href="https://posthog.com">PostHog</a> to see aggregate traffic, popular courses, search queries, and study-link clicks. It skips browsers reporting Global Privacy Control or Do Not Track.</p>
+      <p>We use <a href="https://posthog.com">PostHog</a> to see aggregate traffic, popular courses, search queries, and study-link clicks. The "Trending now" courses beside the search box are the course pages the most visitors opened in the last 48 hours, counted from these page views; only course names are shown, never counts or visitors. It skips browsers reporting Global Privacy Control or Do Not Track.</p>
     </section>}
     {import.meta.env.PUBLIC_AUDIENCE_METRICS === '1' && <section>
       <h2>How we measure site usage</h2>
-      <p>We count page views, coarse screen sizes and traffic sources, scroll milestones, selected study-link clicks, and timing. These are stored as daily totals for 31 days. The "Trending now" courses beside the search box come from the last two days of these page-view totals; only course names are shown, never counts. Our own counter doesn't use cookies, visitor IDs, search terms, or session recordings. It skips browsers reporting Global Privacy Control or Do Not Track.</p>
+      <p>We count page views, coarse screen sizes and traffic sources, scroll milestones, selected study-link clicks, and timing. These are stored as daily totals for 31 days. Our own counter doesn't use cookies, visitor IDs, search terms, or session recordings. It skips browsers reporting Global Privacy Control or Do Not Track.</p>
     </section>}
     <section>
       <h2>Stored on your device</h2>
