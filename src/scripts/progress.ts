@@ -8,6 +8,10 @@ export interface CourseProgress {
   readonly total: number;
   readonly done: readonly number[];
   readonly at: number;
+  /** ISO exam start, so "Continue revising" can show the countdown */
+  readonly exam?: string;
+  /** the first topic, in rank order, not yet revised */
+  readonly next?: { readonly rank: number; readonly name: string };
 }
 type Store = Record<string, CourseProgress>;
 
@@ -15,7 +19,10 @@ const isProgress = (v: unknown): v is CourseProgress => {
   if (!v || typeof v !== 'object') return false;
   const p = v as Record<string, unknown>;
   return typeof p.name === 'string' && typeof p.total === 'number' && typeof p.at === 'number'
-    && Array.isArray(p.done) && p.done.every((n) => Number.isInteger(n));
+    && Array.isArray(p.done) && p.done.every((n) => Number.isInteger(n))
+    && (p.exam === undefined || typeof p.exam === 'string')
+    && (p.next === undefined || (typeof p.next === 'object' && p.next !== null
+      && Number.isInteger((p.next as Record<string, unknown>).rank) && typeof (p.next as Record<string, unknown>).name === 'string'));
 };
 
 export const readAll = (): Store => {
