@@ -29,3 +29,37 @@ export function selectUpcomingExams(
       || a.code.localeCompare(b.code)
     ));
 }
+
+export interface UpcomingSession {
+  readonly examAt: string;
+  readonly slot: string | null;
+  readonly items: readonly UpcomingExamItem[];
+}
+
+/** Group sorted exams by start time, so a timetable shows each sitting once. Input order is kept. */
+export function groupBySession(items: readonly UpcomingExamItem[]): UpcomingSession[] {
+  return items.reduce<UpcomingSession[]>((groups, item) => {
+    const last = groups[groups.length - 1];
+    if (last && last.examAt === item.examAt) {
+      return [...groups.slice(0, -1), { ...last, slot: last.slot ?? item.slot, items: [...last.items, item] }];
+    }
+    return [...groups, { examAt: item.examAt, slot: item.slot, items: [item] }];
+  }, []);
+}
+
+const IST_DAY = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata', year: 'numeric', month: '2-digit', day: '2-digit' });
+const IST_LABEL = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', weekday: 'short', day: 'numeric', month: 'short' });
+const IST_TIME = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', hour: 'numeric', minute: '2-digit', hour12: true });
+const DAY_MS = 86_400_000;
+
+/** "Today", "Tomorrow", or a short date like "Sat 5 Dec", judged on the IST calendar. */
+export function sessionDayLabel(iso: string, nowMs: number = Date.now()): string {
+  const target = IST_DAY.format(new Date(iso));
+  if (target === IST_DAY.format(new Date(nowMs))) return 'Today';
+  if (target === IST_DAY.format(new Date(nowMs + DAY_MS))) return 'Tomorrow';
+  return IST_LABEL.format(new Date(iso)).replace(',', '');
+}
+
+/** The full date under a relative label, e.g. "Thu 3 Dec", and the start time, e.g. "1:30 pm". */
+export const sessionDate = (iso: string): string => IST_LABEL.format(new Date(iso)).replace(',', '');
+export const sessionTime = (iso: string): string => IST_TIME.format(new Date(iso));
