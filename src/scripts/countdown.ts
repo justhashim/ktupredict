@@ -86,9 +86,30 @@ function refreshNextExams(nowMs: number): void {
   }
 }
 
+/** Course-cover clocks: days, hours, minutes and seconds; hidden once the exam starts. */
+function refreshClocks(nowMs: number): void {
+  document.querySelectorAll<HTMLElement>('[data-exam-clock]').forEach((clock) => {
+    const iso = clock.dataset.examAt;
+    if (!iso) return;
+    const parts = getCountdownBreakdown(iso, nowMs);
+    clock.toggleAttribute('hidden', parts.state !== 'upcoming');
+    clock.classList.toggle('soon', examStatusKind(iso, nowMs) === 'soon');
+    const set = (unit: string, text: string): void => {
+      const el = clock.querySelector(`[data-clock-unit="${unit}"]`);
+      if (el && el.textContent !== text) el.replaceChildren(text);
+    };
+    set('days', String(parts.days));
+    set('hours', pad2(parts.hours));
+    set('minutes', pad2(parts.minutes));
+    set('seconds', pad2(parts.seconds));
+    clock.querySelector('[data-clock-label="days"]')?.replaceChildren(parts.days === 1 ? 'day' : 'days');
+  });
+}
+
 /** Refresh all rendered [data-exam-countdown] elements and semester next-exam banners against the live clock. */
 export function refreshExamCountdowns(nowMs: number = Date.now()): void {
   refreshNextExams(nowMs);
+  refreshClocks(nowMs);
   const els = document.querySelectorAll<HTMLElement>('[data-exam-countdown]');
   for (const el of els) {
     const iso = el.dataset.examAt ?? el.getAttribute('datetime');
@@ -107,7 +128,7 @@ export function refreshExamCountdowns(nowMs: number = Date.now()): void {
 }
 
 export function initExamCountdowns(): void {
-  const hasNextBanner = document.querySelectorAll('[data-next-exams]').length > 0;
+  const hasNextBanner = document.querySelectorAll('[data-next-exams], [data-exam-clock]').length > 0;
   const hasCountdowns = document.querySelectorAll('[data-exam-countdown]').length > 0;
   if (!hasNextBanner && !hasCountdowns) return;
   refreshExamCountdowns();

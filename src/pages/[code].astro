@@ -12,7 +12,7 @@ import { FORM } from '../site.config.ts';
 import { BRANCHES } from '../lib/branches.ts';
 import '../styles/course.css';
 import { builtBeforeExam, getCatalogue, getCourses, getExamDate, pctOf } from '../lib/courses.ts';
-import { examStatusKind, formatExamCountdown, formatExamDateTime } from '../lib/countdown.ts';
+import { examStatusKind, formatExamCountdown, formatExamDateTime, getCountdownBreakdown } from '../lib/countdown.ts';
 import { maxMarks as mlMaxMarks, results as mlResults, resultsPath as mlResultsPath } from '../lib/pccst503-results.ts';
 import type { Course, CatalogueEntry } from '../lib/courses.ts';
 
@@ -32,6 +32,9 @@ const examAt = getExamDate(code);
 const hasMlResults = code === 'PCCST503';
 const mlCombined = mlResults.find((result) => result.key === 'combined')!;
 const archive = course?.status === 'archive' ? course : null;
+// Build-time values for the live clock; the script corrects them on load and ticks every second.
+const clock = examAt ? getCountdownBreakdown(examAt) : null;
+const pad2 = (n: number): string => String(n).padStart(2, '0');
 const practice = course?.practice_forecast;
 const practicePapers = !!(course?.first_exam || practice);
 const asOf = archive && builtBeforeExam(archive) ? 'as predicted' : 'as rebuilt without the real paper';
@@ -87,6 +90,14 @@ const description = course && hasMlResults
                 : <><span class="exam-cd" data-exam-countdown="long" data-exam-at={examAt} data-exam-prefix="Exam in ">{formatExamCountdown(examAt, 'long', 'Exam in ')}</span> <span class="exam-sep" aria-hidden="true">·</span> <time datetime={examAt}>{formatExamDateTime(examAt)}</time></>
               }
             </p>
+          )}
+          {!archive && examAt && clock && (
+            <div class="exam-clock" data-exam-clock data-exam-at={examAt} role="timer" aria-label="Time left until the exam" hidden={clock.state !== 'upcoming'}>
+              <span class="ec-cell"><span class="ec-v" data-clock-unit="days">{clock.days}</span><span class="ec-u" data-clock-label="days">{clock.days === 1 ? 'day' : 'days'}</span></span>
+              <span class="ec-cell"><span class="ec-v" data-clock-unit="hours">{pad2(clock.hours)}</span><span class="ec-u">hrs</span></span>
+              <span class="ec-cell"><span class="ec-v" data-clock-unit="minutes">{pad2(clock.minutes)}</span><span class="ec-u">min</span></span>
+              <span class="ec-cell"><span class="ec-v" data-clock-unit="seconds">{pad2(clock.seconds)}</span><span class="ec-u">sec</span></span>
+            </div>
           )}
           {course.status === 'archive'
             ? <p class="badge" data-status="past">Exam over</p>
@@ -269,6 +280,17 @@ const description = course && hasMlResults
     .course .top { grid-template-columns: minmax(0, 1fr) minmax(16rem, 20rem); align-items: end; column-gap: 48px; }
     .course .top .revise { padding: 0 0 4px; border-top: 0; }
   }
+  /* live exam clock: four ink tiles, seconds included */
+  .exam-clock { display: grid; grid-template-columns: repeat(4, minmax(0, 4.5rem)); gap: 8px; margin: 4px 0; }
+  .exam-clock[hidden] { display: none; }
+  /* while the clock runs, the sentence countdown would repeat it: keep just the date */
+  .cover-copy:has(.exam-clock:not([hidden])) .exam-when :is(.exam-cd, .exam-sep) { display: none; }
+  .cover-copy:has(.exam-clock:not([hidden])) .exam-when { color: var(--ink-fg); }
+  .ec-cell { display: grid; justify-items: center; gap: 2px; padding: 10px 4px 8px; border-radius: var(--r-ctl); background: var(--ink-raise); border: 1px solid var(--ink-line); }
+  .ec-v { font: 800 clamp(1.35rem, 1.1rem + 1vw, 1.75rem)/1 var(--display); color: var(--ink-fg); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+  .ec-u { font: 500 .75rem/1.2 var(--font); color: var(--ink-muted); }
+  .exam-clock.soon .ec-cell:last-child { border-color: color-mix(in srgb, var(--hl) 45%, var(--ink-line)); }
+  .exam-clock.soon .ec-cell:last-child .ec-v { color: var(--hl); }
   .revise { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px 16px; width: 100%; max-width: 36rem; padding-top: 16px; border-top: 1px solid var(--ink-line); }
   .revise[hidden] { display: none; }
   .revise-text { margin: 0; color: var(--ink-muted); font-size: .9375rem; }
