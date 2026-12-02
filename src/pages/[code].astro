@@ -130,6 +130,10 @@ const description = course && hasMlResults
                 {course.headline && course.headline.n < course.topics.length && <span class="revise-cut" data-progress-cut><span>Top {course.headline.n}</span></span>}
               </span>
               <p class="revise-note" data-progress-note aria-live="polite"></p>
+              <button type="button" class="focus-start" data-focus-start hidden>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8" /><path d="M12 9v4l2 2" /><path d="M10 2h4" /></svg>
+                Start a 25-minute focus session
+              </button>
               <button type="button" class="revise-reset" data-progress-reset hidden>Start over</button>
             </div>
           )}
@@ -205,6 +209,23 @@ const description = course && hasMlResults
           <a class="share" href={waHref} rel="noopener noreferrer" target="_blank" data-share data-share-title={shareName} data-share-url={pageUrl}>Share with your class<span class="sr-only"> (opens in a new tab)</span></a>
           {!archive && <a href={FORM.url} rel="noopener noreferrer" target="_blank">Request another course<span class="sr-only"> (opens in a new tab)</span></a>}
         </nav>
+        {!archive && course.topics.length > 0 && (
+          <div class="focus-bar" data-focus-bar role="region" aria-label="Focus session" hidden>
+            <div class="fb-main">
+              <span class="fb-time" data-focus-time role="timer">25:00</span>
+              <span class="fb-text">
+                <span class="fb-label">Focusing on</span>
+                <a class="fb-topic" data-focus-topic href="#topics"></a>
+              </span>
+            </div>
+            <p class="fb-msg" data-focus-msg aria-live="polite"></p>
+            <div class="fb-actions">
+              <button type="button" class="fb-btn fb-primary" data-focus-done hidden>Mark revised</button>
+              <button type="button" class="fb-btn" data-focus-pause>Pause</button>
+              <button type="button" class="fb-btn fb-quiet" data-focus-end>End</button>
+            </div>
+          </div>
+        )}
         {archive?.archive && <SupportCard variant="result" />}
         {!archive && <SupportCard variant="end" course={course.name} papers={!course.first_exam && !practice ? course.confidence.counts.papers : 0} />}
         </div>
@@ -230,6 +251,7 @@ const description = course && hasMlResults
 </Base>
 <script>
   import '../scripts/share.ts';
+  import '../scripts/focus.ts';
 
   const details = document.querySelector<HTMLDetailsElement>('#confidence');
   if (details) {
@@ -308,6 +330,35 @@ const description = course && hasMlResults
   .revise-note:empty { display: none; }
   .revise-note :global(a) { color: var(--hl); font-weight: 600; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--hl) 40%, transparent); text-underline-offset: 3px; }
   .revise-note :global(a:hover) { text-decoration-color: var(--hl); background: none; }
+  .focus-start { grid-column: 1 / -1; grid-row: 4; justify-self: start; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 4px; padding: 0 16px; border: 0; border-radius: var(--r-ctl); background: var(--hl); color: var(--hl-fg); font: 650 .9375rem var(--font); cursor: pointer; transition: transform var(--t-fast) var(--ease), filter var(--t-fast) var(--ease); }
+  .focus-start:hover { filter: brightness(1.05); }
+  .focus-start:active { transform: scale(0.98); }
+  .focus-start[hidden] { display: none; }
+  :global(.focus-on) .focus-start { display: none; }
+
+  /* the session bar: pinned to the bottom, one topic, the time, and what to do next */
+  .focus-bar { position: fixed; z-index: 40; left: 50%; bottom: max(12px, env(safe-area-inset-bottom)); transform: translateX(-50%); width: min(720px, calc(100vw - 24px)); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; align-items: center; padding: 12px 12px 12px 16px; border-radius: 14px; background: var(--ink-bg); color: var(--ink-fg); border: 1px solid var(--ink-line); box-shadow: 0 24px 60px -20px rgb(0 0 0 / 0.55); }
+  .focus-bar[hidden] { display: none; }
+  .fb-main { display: flex; align-items: center; gap: 14px; min-width: 0; }
+  .fb-time { flex: none; white-space: nowrap; overflow-wrap: normal; font: 800 1.75rem/1 var(--display); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; color: var(--hl); }
+  .fb-text { display: grid; min-width: 0; }
+  .fb-label { font-size: .75rem; color: var(--ink-muted); }
+  .fb-topic { color: var(--ink-fg); font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .fb-topic:hover { text-decoration: underline; background: none; }
+  .fb-msg { grid-column: 1 / -1; grid-row: 2; margin: 0; max-width: none; font-size: .875rem; color: var(--ink-muted); }
+  .fb-msg:empty { display: none; }
+  .fb-actions { grid-column: 2; grid-row: 1; display: flex; gap: 6px; }
+  .fb-btn { min-height: 40px; padding: 0 14px; border: 1px solid var(--ink-line); border-radius: var(--r-ctl); background: var(--ink-raise); color: var(--ink-fg); font: 600 .875rem var(--font); cursor: pointer; }
+  .fb-btn:hover { border-color: var(--ink-muted); }
+  .fb-btn[hidden] { display: none; }
+  .fb-primary { background: var(--hl); border-color: var(--hl); color: var(--hl-fg); }
+  .fb-quiet { background: transparent; border-color: transparent; color: var(--ink-muted); }
+  .focus-bar.is-finished .fb-msg { color: var(--ink-fg); }
+  @media (max-width: 599px) {
+    .focus-bar { grid-template-columns: minmax(0, 1fr); bottom: 8px; width: calc(100vw - 16px); }
+    .fb-actions { grid-column: 1; grid-row: 3; }
+    .fb-btn { flex: 1; min-height: 44px; }
+  }
   .revise-reset { grid-column: 2; grid-row: 1; min-height: 44px; padding: 0 12px; border: 0; border-radius: var(--r-ctl); background: transparent; color: var(--ink-muted); font: 500 .875rem var(--font); cursor: pointer; }
   .revise-reset:hover { color: var(--ink-fg); background: var(--ink-raise); }
   .revise-reset[hidden] { display: none; }

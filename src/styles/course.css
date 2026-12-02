@@ -145,3 +145,12 @@ main:has(> .course-page) { min-height: 70vh; }
 .course-page .tprog { margin: 0; font-size: var(--fs-xs); font-weight: 600; color: var(--muted); white-space: nowrap; }
 .course-page .tprog[hidden] { display: none; }
 .course-page .tprog span { color: var(--fg); }
+
+/* focus session: the current topic stays bright, everything competing for attention steps back */
+.focus-on main:has(.course-page) { padding-bottom: 160px; }
+.focus-on .course-page .topic:not(.focus-current) { opacity: .35; transition: opacity var(--t-mid) var(--ease); }
+.focus-on .course-page .topic:not(.focus-current):hover,
+.focus-on .course-page .topic:not(.focus-current):focus-within { opacity: 1; }
+.focus-on .course-page .topic.focus-current { background: var(--hl-soft); box-shadow: inset 3px 0 var(--hl); border-radius: 4px; }
+.focus-on .course-page :is(.support, .course-links, .c-rail .rail-chai) { display: none; }
+.focus-on .site-header .support-link { visibility: hidden; }
