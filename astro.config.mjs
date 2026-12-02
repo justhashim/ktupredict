@@ -6,7 +6,7 @@ import { RESULTS_URL } from './src/site.config.ts';
 
 // Include public forecast results as well as main, branch, and live or archived course pages.
 const liveCodes = new Set(getCourses().map((c) => c.code));
-const MAIN = new Set(['/', '/about/', RESULTS_URL, resultsPath]);
+const MAIN = new Set(['/', '/about/', '/privacy/', '/contact/', RESULTS_URL, resultsPath]);
 
 export default defineConfig({
   devToolbar: { enabled: false },
