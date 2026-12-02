@@ -59,6 +59,26 @@ test('a course page does not shift once its scripts reveal the meter and toggles
   }
 });
 
+test('the revise meter is visible before any script runs, so LCP does not wait for JS', async () => {
+  const page = await browser.newPage({ viewport: { width: 412, height: 915 } });
+  try {
+    // Astro inlines small module scripts, so strip every module script to see the page before they run.
+    await page.route(`${base}/PCCST502/`, async (r) => {
+      const html = await (await r.fetch()).text();
+      await r.fulfill({ contentType: 'text/html', body: html.replace(/<script type="module"[\s\S]*?<\/script>/g, '') });
+    });
+    await page.goto(`${base}/PCCST502/`, { waitUntil: 'load' });
+    assert.equal(await page.locator('html.js').count(), 1, 'inline head script ran');
+    assert.equal(await page.locator('[data-focus-start][hidden]').count(), 1, 'module scripts did not run');
+    assert.ok(await page.locator('[data-progress-note]').isVisible(), 'note visible');
+    assert.ok(await page.locator('[data-progress-note] a[href="#t1"]').isVisible());
+    // buttons that need their script stay invisible but keep their space
+    assert.equal(await page.locator('[data-focus-start]').evaluate((b) => getComputedStyle(b).visibility), 'hidden');
+  } finally {
+    await page.close();
+  }
+});
+
 test('PostHog does not start until the page has loaded', async () => {
   const src = fs.readFileSync('src/components/PostHog.astro', 'utf8');
   const inline = src.match(/<script is:inline define:vars=\{\{ config \}\}>([\s\S]*?)<\/script>/)?.[1];
