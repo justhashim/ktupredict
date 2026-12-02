@@ -1,0 +1,109 @@
+import test, { after, before } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { chromium, type Browser } from 'playwright';
+import { DIST, readPage, serveDist } from './helpers.ts';
+import type http from 'node:http';
+
+test('hashed /_astro/ files are cached for a year; other files are not', () => {
+  const headers = fs.readFileSync(path.join(DIST, '_headers'), 'utf8');
+  const rule = headers.match(/^\/_astro\/\*\n((?:[ \t]+.+\n)+)/m);
+  assert.ok(rule, '/_astro/* rule present');
+  assert.match(rule[1], /Cache-Control: public, max-age=31536000, immutable/);
+  assert.equal(headers.match(/immutable/g)?.length, 1, 'only /_astro/ is immutable');
+  // Every file in that folder must carry a content hash, or a year-long cache would serve stale copies.
+  for (const f of fs.readdirSync(path.join(DIST, '_astro'))) assert.match(f, /\.[\w-]{8}\.\w+$/, f);
+});
+
+test('pages carry their CSS inline: no render-blocking stylesheet request after the HTML', () => {
+  for (const r of ['', 'about', 'PCCST502', 'branch/cse']) {
+    const html = readPage(r);
+    assert.doesNotMatch(html, /<link[^>]+rel="stylesheet"/, r);
+    assert.match(html, /<style>/, r);
+  }
+});
+
+test('the revise note ships with its first-visit text, as revise.ts would write it', () => {
+  assert.match(readPage('PCCST502'), /data-progress-note[^>]*>Start with <a href="#t1"[^>]*>#1 [^<]+<\/a>\.<\/p>/);
+});
+
+let browser: Browser;
+let server: http.Server;
+let base = '';
+before(async () => {
+  browser = await chromium.launch();
+  ({ base, server } = await serveDist());
+});
+after(async () => { await browser?.close(); server?.close(); });
+
+test('a course page does not shift once its scripts reveal the meter and toggles (CLS)', async () => {
+  const page = await browser.newPage({ viewport: { width: 412, height: 915 } });
+  try {
+    await page.addInitScript(() => {
+      (window as any).__cls = 0;
+      new PerformanceObserver((list) => {
+        for (const e of list.getEntries() as any[]) if (!e.hadRecentInput) (window as any).__cls += e.value;
+      }).observe({ type: 'layout-shift', buffered: true });
+    });
+    // Hold the module scripts back so the page paints before they run, as on a slow phone.
+    await page.route('**/_astro/*.js', async (r) => { await new Promise((res) => setTimeout(res, 300)); await r.continue(); });
+    await page.goto(`${base}/PCCST502/`, { waitUntil: 'load' });
+    await page.locator('[data-progress]:not([hidden])').waitFor();
+    await page.locator('[data-focus-start]:not([hidden])').waitFor();
+    await page.waitForTimeout(300);
+    const cls = await page.evaluate(() => (window as any).__cls as number);
+    assert.ok(cls < 0.02, `CLS ${cls}`);
+  } finally {
+    await page.close();
+  }
+});
+
+test('PostHog does not start until the page has loaded', async () => {
+  const src = fs.readFileSync('src/components/PostHog.astro', 'utf8');
+  const inline = src.match(/<script is:inline define:vars=\{\{ config \}\}>([\s\S]*?)<\/script>/)?.[1];
+  assert.ok(inline, 'inline PostHog script found');
+  const config = JSON.stringify({ apiKey: 'phc_test', apiHost: '/ph', uiHost: 'https://eu.posthog.com' });
+  const html = `<!doctype html><script>(() => { const config = ${JSON.stringify(config)};${inline}})()</script><p>hi</p><img src="/slow.png">`;
+
+  const page = await browser.newPage();
+  const order: string[] = [];
+  try {
+    await page.route('http://ph.test/', (r) => r.fulfill({ contentType: 'text/html', body: html }));
+    await page.route('http://ph.test/slow.png', async (r) => {
+      await new Promise((res) => setTimeout(res, 400));
+      order.push('slow image');
+      await r.fulfill({ status: 204 });
+    });
+    const started = new Promise<void>((resolve) => page.route('http://ph.test/ph/static/array.js', async (r) => {
+      order.push('posthog');
+      await r.fulfill({ contentType: 'text/javascript', body: '' });
+      resolve();
+    }));
+    await page.goto('http://ph.test/');
+    await started;
+    assert.deepEqual(order, ['slow image', 'posthog']);
+    assert.equal(await page.evaluate(() => typeof (window as any).posthog?.capture), 'function');
+  } finally {
+    await page.close();
+  }
+});
+
+test('PostHog stays off under Global Privacy Control', async () => {
+  const src = fs.readFileSync('src/components/PostHog.astro', 'utf8');
+  const inline = src.match(/<script is:inline define:vars=\{\{ config \}\}>([\s\S]*?)<\/script>/)![1];
+  const config = JSON.stringify({ apiKey: 'phc_test', apiHost: '/ph', uiHost: 'https://eu.posthog.com' });
+  const page = await browser.newPage();
+  try {
+    await page.addInitScript(() => Object.defineProperty(navigator, 'globalPrivacyControl', { value: true }));
+    let requested = false;
+    await page.route('http://ph.test/ph/**', (r) => { requested = true; return r.abort(); });
+    await page.route('http://ph.test/', (r) => r.fulfill({ contentType: 'text/html', body: `<!doctype html><script>(() => { const config = ${JSON.stringify(config)};${inline}})()</script>` }));
+    await page.goto('http://ph.test/', { waitUntil: 'load' });
+    await page.waitForTimeout(300);
+    assert.equal(requested, false);
+    assert.equal(await page.evaluate(() => 'posthog' in window), false);
+  } finally {
+    await page.close();
+  }
+});
