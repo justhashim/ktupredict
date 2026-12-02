@@ -11,8 +11,9 @@ const describe = (d: CourseDoc): string => {
     const page = PAGE_IN_HASH.exec(d.href)?.[1];
     return page ? `Official KTU, from page ${page}` : 'Official KTU, whole semester';
   }
-  if (d.kind === 'model') return d.year ? `Official KTU, ${d.year}` : 'Official KTU';
-  return d.year ? `CET internal exam, ${d.year}` : 'CET internal exam';
+  if (d.kind === 'model') return 'Official KTU';
+  if (d.held) return `CET internal exam, ${d.held}`;
+  return d.batch ? `CET internal exam, ${d.batch} batch` : 'CET internal exam';
 };
 ---
 {docs.length > 0 && (
