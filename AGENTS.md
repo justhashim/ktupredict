@@ -19,7 +19,23 @@ Follow this workflow for every task in this repository.
    ```
    - **Labels** (`--label`): pick one or more matching repository labels (e.g. `enhancement`, `bug`, `documentation`, `accessibility`; check `gh label list`).
    - **Type** (`--type`): set the repository issue type (`Feature`, `Bug`, or `Task`).
-   - **Fields (e.g. `Effort`)**: if the issue belongs to a GitHub Project or uses repository/project fields such as `Effort`, link the project (`--project "<project>"`) and populate `Effort` (e.g. via `gh project item-edit` or the GitHub UI if the CLI token lacks `project` scope).
+   - **Issue Fields (e.g. `Effort`, `Priority`)**: set the repository's native issue fields directly on the issue (no GitHub Project link required) via GraphQL `setIssueFieldValue`:
+     ```sh
+     ISSUE_ID=$(gh api repos/justhashim/ktupredict/issues/<issue-number> --jq '.node_id')
+     jq -n --arg id "$ISSUE_ID" '{
+       query: "mutation($issueId: ID!, $fields: [IssueFieldCreateOrUpdateInput!]!) { setIssueFieldValue(input: { issueId: $issueId, issueFields: $fields }) { issue { number } } }",
+       variables: {
+         issueId: $id,
+         fields: [
+           { fieldId: "IFSS_kgDOAwX0dQ", singleSelectOptionId: "<effort-option-id>" },
+           { fieldId: "IFSS_kgDOAwX0cg", singleSelectOptionId: "<priority-option-id>" }
+         ]
+       }
+     }' | gh api graphql --input -
+     ```
+     - **`Effort`** (`IFSS_kgDOAwX0dQ`): `High` (`IFSSO_kgDOBUtB3g`), `Medium` (`IFSSO_kgDOBUtB3w`), `Low` (`IFSSO_kgDOBUtB4A`).
+     - **`Priority`** (`IFSS_kgDOAwX0cg`): `Urgent` (`IFSSO_kgDOBUtB2g`), `High` (`IFSSO_kgDOBUtB2w`), `Medium` (`IFSSO_kgDOBUtB3A`), `Low` (`IFSSO_kgDOBUtB3Q`).
+     - Other available fields: `Start date` (`IFD_kgDOAwX0cw`), `Target date` (`IFD_kgDOAwX0dA`). Query current definitions anytime via `repository.issueFields`.
    - If an open issue already exists without an assignee, label, type, or `Effort` field, update it so those fields are filled in.
 
 ## 2. Create a Branch for the Issue
