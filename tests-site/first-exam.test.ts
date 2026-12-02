@@ -21,7 +21,7 @@ test('no headline, no holdout, no below-the-bar notice', () => {
   assert.equal(c.headline, null);
   assert.ok(!t.includes('Random picks:'));
   assert.ok(!t.includes('Study the top'));
-  assert.doesNotMatch(t, /Below our usual bar|on past papers|newest paper/);
+  assert.doesNotMatch(t, /How to use this forecast|on past papers|newest paper/);
 });
 
 test('the badge reads at a glance and opens a short explanation', () => {

@@ -13,7 +13,7 @@ const isModel = !!ho && /model/i.test(ho.paper ?? '');
     <span class="l3">Random picks: {h.random}/{h.total}</span>
   </p>
   {bar && (
-    <p class="bar" role="note"><strong>Below our usual bar:</strong> on past papers this ranking {bar.gain >= 0.5 ? `beat random picks by about ${Math.round(bar.gain)} points` : bar.gain > -0.5 ? 'did about as well as random picks' : `did worse than random picks, by about ${Math.round(-bar.gain)} points`}; we normally require it to beat them by {Math.round(bar.needed)} points. {bar.reason} Use it as a rough priority and cover every module.</p>
+    <p class="bar" role="note"><strong>How to use this forecast:</strong> {bar.reason ? `${bar.reason} ` : ''}The topic order isn't as sharp as usual, so mainly study from the top topics across every module first, and do the practice question paper only after you finish revising.</p>
   )}
   {ho && (
     <p class="holdout">{isModel ? 'On the official model paper (not a real exam; not used to rank)' : `On the ${ho.paper ?? 'newest paper'} (newest paper, not used to rank)`}: {pct(ho.pct)} of marks vs {pct(ho.random_pct)} for random picks, when studying {ho.share} of the syllabus.{ho.optimistic && ' This is probably a little optimistic, because topics were edited after that paper was seen.'}</p>
