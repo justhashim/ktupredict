@@ -6,6 +6,8 @@ import ArchiveScore from '../components/ArchiveScore.astro';
 import TopicList from '../components/TopicList.astro';
 import Confidence from '../components/Confidence.astro';
 import CourseRail from '../components/CourseRail.astro';
+import CourseDocs from '../components/CourseDocs.astro';
+import { getCourseDocs } from '../lib/docs.ts';
 import RequestButton from '../components/RequestButton.astro';
 import SupportCard from '../components/SupportCard.astro';
 import { FORM } from '../site.config.ts';
@@ -39,6 +41,7 @@ const practice = course?.practice_forecast;
 const practicePapers = !!(course?.first_exam || practice);
 const asOf = archive && builtBeforeExam(archive) ? 'as predicted' : 'as rebuilt without the real paper';
 const hasPapers = !!(course?.pdf.set1 || course?.pdf.set2);
+const hasDocs = getCourseDocs(code).length > 0;
 const branches = (entry ?? course)!.branches;
 const branch = BRANCHES.find((b) => branches.includes(b.name))?.slug;
 const shareName = `${name} exam forecast`.replace(/[<>]/g, '');
@@ -143,7 +146,12 @@ const description = course && hasMlResults
           {jumps.map((jump) => jump && <a href={`#${jump.id}`}>{jump.label}</a>)}
         </nav>
         </div>
-        {hasPapers && <div class="c-rail"><CourseRail c={course} archive={!!archive} asOf={asOf} /></div>}
+        {(hasPapers || hasDocs) && (
+          <div class="c-rail"><div class="rail-stack">
+            {hasPapers && <CourseRail c={course} archive={!!archive} asOf={asOf} />}
+            <CourseDocs code={code} />
+          </div></div>
+        )}
         <div class="c-rest">
         {hasMlResults && <ExamResultsSummary />}
         {archive?.archive && <ArchiveScore a={archive.archive} generated={archive.generated} />}
@@ -231,6 +239,7 @@ const description = course && hasMlResults
         </div>
       </>
     ) : (
+      <>
       <header class="top not-ready" data-b={branch}>
         <p class="crumb"><span class="code">{code}</span>{entry && <span class="sem">Semester {entry.semester.replace('S', '')}</span>}</p>
         <h1>{name}</h1>
@@ -246,6 +255,8 @@ const description = course && hasMlResults
         <p class="sub">Request this course to help us decide what to publish next.</p>
         <RequestButton code={code} name={name} branches={branches} />
       </header>
+      {hasDocs && <div class="nr-docs"><CourseDocs code={code} /></div>}
+      </>
     )}
   </div>
 </Base>
@@ -276,9 +287,11 @@ const description = course && hasMlResults
     .c-rest { grid-column: 1; grid-row: 3; }
     .c-rail { grid-column: 2; grid-row: 3; align-self: stretch; }
   }
+  .rail-stack { display: grid; gap: 16px; }
   @media (min-width: 1024px) and (min-height: 740px) {
-    .c-rail :global(aside.rail) { position: sticky; top: 24px; }
+    .rail-stack { position: sticky; top: 24px; }
   }
+  .nr-docs { max-width: 46rem; }
   .real { list-style: none; margin: 0; padding: 8px 24px; display: grid; background: var(--surface); color: var(--fg); border: 1px solid var(--line); border-radius: var(--r-sheet); }
   .rq { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 8px; padding: 12px 0; border-bottom: 1px solid var(--sheet-line); }
   .rq:last-child { border-bottom: 0; }
