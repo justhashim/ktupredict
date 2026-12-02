@@ -124,6 +124,25 @@ export function initUpcomingExams(): void {
   const moreBtn = section.querySelector<HTMLButtonElement>('[data-upcoming-more]');
   if (!list || !filtersEl) return;
 
+  // On phones the pills scroll sideways: mark which edges hide more pills (CSS fades them), and keep the
+  // selected pill in view without moving the page vertically.
+  const markEdges = (): void => {
+    const { scrollLeft, scrollWidth, clientWidth } = filtersEl;
+    const more = [scrollLeft > 1 ? 'start' : '', scrollLeft + clientWidth < scrollWidth - 1 ? 'end' : ''].filter(Boolean).join(' ');
+    if (more) filtersEl.dataset.more = more;
+    else delete filtersEl.dataset.more;
+  };
+  const revealActivePill = (): void => {
+    const pill = filtersEl.querySelector<HTMLElement>('[aria-pressed="true"]');
+    if (!pill || filtersEl.scrollWidth <= filtersEl.clientWidth) return;
+    const left = pill.getBoundingClientRect().left - filtersEl.getBoundingClientRect().left + filtersEl.scrollLeft;
+    const right = left + pill.offsetWidth;
+    if (left < filtersEl.scrollLeft) filtersEl.scrollLeft = Math.max(0, left - 40);
+    else if (right > filtersEl.scrollLeft + filtersEl.clientWidth) filtersEl.scrollLeft = right - filtersEl.clientWidth + 40;
+  };
+  filtersEl.addEventListener('scroll', markEdges, { passive: true });
+  window.addEventListener('resize', markEdges, { passive: true });
+
   let activeFilter = readFilter();
   let expanded = false;
   let lastStructureKey = '';
@@ -184,6 +203,8 @@ export function initUpcomingExams(): void {
         });
         return btn;
       }));
+      revealActivePill();
+      markEdges();
 
       // Sittings come from every filtered exam, so a sitting's count stays true when its rows are capped.
       const shown = new Set(visible.map((v) => v.code));
