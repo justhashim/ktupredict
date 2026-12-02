@@ -4,17 +4,18 @@
    "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv2.0.0%2Fsyllabus-cse-syllabus-s3.pdf#page=23"
   },
   "model": {
-   "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-cse-s3-digital-electronics-and-logic-design-2025-model-question-paper.pdf",
-   "year": 2025
+   "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-cse-s3-digital-electronics-and-logic-design-2025-model-question-paper.pdf"
   },
   "series": [
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-cse-s3-digital-electronics-and-logic-design-2024-series-1.pdf",
-    "year": 2024
+    "batch": 2024,
+    "held": "August 2025"
    },
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-cse-s3-digital-electronics-and-logic-design-2024-series-2.pdf",
-    "year": 2024
+    "batch": 2024,
+    "held": "October 2025"
    }
   ]
  },
@@ -23,17 +24,16 @@
    "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv2.0.0%2Fsyllabus-cse-syllabus-s1.pdf#page=2"
   },
   "model": {
-   "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-cse-s1-mathematics-2025-model-question-paper.pdf",
-   "year": 2025
+   "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-cse-s1-mathematics-2025-model-question-paper.pdf"
   },
   "series": [
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-cse-s1-mathematics-2025-series-1.pdf",
-    "year": 2025
+    "batch": 2025
    },
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-cse-s1-mathematics-2025-series-2.pdf",
-    "year": 2025
+    "batch": 2025
    }
   ]
  },
@@ -44,11 +44,13 @@
   "series": [
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-cse-s2-mathematics-2024-series-1.pdf",
-    "year": 2024
+    "batch": 2024,
+    "held": "February 2025"
    },
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-cse-s2-mathematics-2024-series-2.pdf",
-    "year": 2024
+    "batch": 2024,
+    "held": "April 2025"
    }
   ]
  },
@@ -57,17 +59,17 @@
    "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv2.0.0%2Fsyllabus-cse-syllabus-s3.pdf#page=2"
   },
   "model": {
-   "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-cse-s3-mathematics-2025-model-question-paper.pdf",
-   "year": 2025
+   "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-cse-s3-mathematics-2025-model-question-paper.pdf"
   },
   "series": [
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv2.0.0%2Fs3-series-1-math-1-_6f4ce0.pdf",
-    "year": 2025
+    "batch": 2025,
+    "held": "August 2026"
    },
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv2.0.0%2Fs3-maths-series-2-1-_2e17cc.pdf",
-    "year": 2025
+    "batch": 2025
    }
   ]
  },
@@ -78,11 +80,11 @@
   "series": [
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-cse-s4-mathematics-2024-series-1.pdf",
-    "year": 2024
+    "batch": 2024
    },
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-cse-s4-mathematics-2024-series-2.pdf",
-    "year": 2024
+    "batch": 2024
    }
   ]
  },
@@ -91,17 +93,18 @@
    "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv2.0.0%2Fsyllabus-cse-syllabus-s1.pdf#page=7"
   },
   "model": {
-   "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-cse-s1-physics-2025-model-question-paper.pdf",
-   "year": 2025
+   "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-cse-s1-physics-2025-model-question-paper.pdf"
   },
   "series": [
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-cse-s1-physics-2024-series-1.pdf",
-    "year": 2024
+    "batch": 2024,
+    "held": "November 2024"
    },
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-cse-s1-physics-2024-series-2.pdf",
-    "year": 2024
+    "batch": 2024,
+    "held": "December 2024"
    }
   ]
  },
@@ -117,11 +120,11 @@
   "series": [
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-ece-s4-mathematics-2024-series-1.pdf",
-    "year": 2024
+    "batch": 2024
    },
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-ece-s4-mathematics-2024-series-2.pdf",
-    "year": 2024
+    "batch": 2024
    }
   ]
  },
@@ -130,17 +133,16 @@
    "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv2.0.0%2Fsyllabus-ece-syllabus-s1.pdf#page=7"
   },
   "model": {
-   "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-ece-s1-physics-2025-model-question-paper.pdf",
-   "year": 2025
+   "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-ece-s1-physics-2025-model-question-paper.pdf"
   },
   "series": [
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-ece-s1-physics-2025-series-1.pdf",
-    "year": 2025
+    "batch": 2025
    },
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-ece-s1-physics-2025-series-2.pdf",
-    "year": 2025
+    "batch": 2025
    }
   ]
  },
@@ -149,17 +151,18 @@
    "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv2.0.0%2Fsyllabus-me-syllabus-s1.pdf#page=16"
   },
   "model": {
-   "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-me-s1-chemistry-2025-model-question-paper.pdf",
-   "year": 2025
+   "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-me-s1-chemistry-2025-model-question-paper.pdf"
   },
   "series": [
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-me-s1-chemistry-2025-series-1.pdf",
-    "year": 2025
+    "batch": 2025,
+    "held": "October 2025"
    },
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-me-s1-chemistry-2025-series-2.pdf",
-    "year": 2025
+    "batch": 2025,
+    "held": "November 2025"
    }
   ]
  },
@@ -180,7 +183,7 @@
   "series": [
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-me-s4-mathematics-2024-series-1.pdf",
-    "year": 2024
+    "batch": 2024
    }
   ]
  },
@@ -189,17 +192,16 @@
    "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv2.0.0%2Fsyllabus-cse-syllabus-s1.pdf#page=22"
   },
   "model": {
-   "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-cse-s1-engineering-graphics-2025-model-question-paper.pdf",
-   "year": 2025
+   "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-cse-s1-engineering-graphics-2025-model-question-paper.pdf"
   },
   "series": [
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-cse-s1-engineering-graphics-2025-series-1.pdf",
-    "year": 2025
+    "batch": 2025
    },
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-cse-s1-engineering-graphics-2025-series-2.pdf",
-    "year": 2025
+    "batch": 2025
    }
   ]
  },
@@ -208,17 +210,17 @@
    "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv2.0.0%2Fsyllabus-ece-syllabus-s3.pdf#page=20"
   },
   "model": {
-   "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-ece-s3-ai-ds-2025-model-question-paper.pdf",
-   "year": 2025
+   "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-ece-s3-ai-ds-2025-model-question-paper.pdf"
   },
   "series": [
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv2.0.0%2Fai-ds-ser1-ec2-1-_4e191c.pdf",
-    "year": 2025
+    "batch": 2025,
+    "held": "August 2026"
    },
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv2.0.0%2Fai-ds_5ac858.pdf",
-    "year": 2025
+    "batch": 2025
    }
   ]
  },
@@ -227,17 +229,16 @@
    "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv2.0.0%2Fsyllabus-cse-syllabus-s2.pdf#page=13"
   },
   "model": {
-   "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-cse-s1-chemistry-2025-model-question-paper.pdf",
-   "year": 2025
+   "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-cse-s1-chemistry-2025-model-question-paper.pdf"
   },
   "series": [
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-cse-s1-chemistry-2025-series-1.pdf",
-    "year": 2025
+    "batch": 2025
    },
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-cse-s1-chemistry-2025-series-2.pdf",
-    "year": 2025
+    "batch": 2025
    }
   ]
  },
@@ -246,17 +247,16 @@
    "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv2.0.0%2Fsyllabus-cse-syllabus-s1.pdf#page=26"
   },
   "model": {
-   "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-cse-s1-introduction-to-electrical-and-electronics-engineering-2025-model-question-paper.pdf",
-   "year": 2025
+   "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-cse-s1-introduction-to-electrical-and-electronics-engineering-2025-model-question-paper.pdf"
   },
   "series": [
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-cse-s1-introduction-to-electrical-and-electronics-engineering-2025-series-1.pdf",
-    "year": 2025
+    "batch": 2025
    },
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-cse-s1-introduction-to-electrical-and-electronics-engineering-2025-series-2.pdf",
-    "year": 2025
+    "batch": 2025
    }
   ]
  },
@@ -267,11 +267,13 @@
   "series": [
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-cse-s2-foundations-of-computing-2024-series-1.pdf",
-    "year": 2024
+    "batch": 2024,
+    "held": "February 2025"
    },
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-cse-s2-foundations-of-computing-2024-series-2.pdf",
-    "year": 2024
+    "batch": 2024,
+    "held": "April 2025"
    }
   ]
  },
@@ -282,7 +284,8 @@
   "series": [
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-cse-s2-programming-in-c-2024-series-1.pdf",
-    "year": 2024
+    "batch": 2024,
+    "held": "February 2025"
    }
   ]
  },
@@ -296,17 +299,16 @@
    "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv2.0.0%2Fsyllabus-ece-syllabus-s1.pdf#page=2"
   },
   "model": {
-   "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-ece-s1-mathematics-2025-model-question-paper.pdf",
-   "year": 2025
+   "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-ece-s1-mathematics-2025-model-question-paper.pdf"
   },
   "series": [
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-ece-s1-mathematics-2025-series-1.pdf",
-    "year": 2025
+    "batch": 2025
    },
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-ece-s1-mathematics-2025-series-2.pdf",
-    "year": 2025
+    "batch": 2025
    }
   ]
  },
@@ -317,11 +319,11 @@
   "series": [
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-ece-s2-mathematics-2025-series-1.pdf",
-    "year": 2025
+    "batch": 2025
    },
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-ece-s2-mathematics-2025-series-2.pdf",
-    "year": 2025
+    "batch": 2025
    }
   ]
  },
@@ -330,17 +332,17 @@
    "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv2.0.0%2Fsyllabus-ece-syllabus-s3.pdf#page=2"
   },
   "model": {
-   "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-ece-s3-mathematics-2025-model-question-paper.pdf",
-   "year": 2025
+   "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-ece-s3-mathematics-2025-model-question-paper.pdf"
   },
   "series": [
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv2.0.0%2Fs3-maths-series1-1-_daca09.pdf",
-    "year": 2025
+    "batch": 2025
    },
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv2.0.0%2Fs3-maths-series2-3-_cd54e1.pdf",
-    "year": 2025
+    "batch": 2025,
+    "held": "October 2026"
    }
   ]
  },
@@ -354,17 +356,16 @@
    "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv2.0.0%2Fsyllabus-me-syllabus-s1.pdf#page=7"
   },
   "model": {
-   "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-me-s1-physics-2025-model-question-paper.pdf",
-   "year": 2025
+   "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-me-s1-physics-2025-model-question-paper.pdf"
   },
   "series": [
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-me-s1-physics-2024-series-1.pdf",
-    "year": 2024
+    "batch": 2024
    },
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-me-s1-physics-2024-series-2.pdf",
-    "year": 2024
+    "batch": 2024
    }
   ]
  },
@@ -373,17 +374,16 @@
    "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv2.0.0%2Fsyllabus-ce-syllabus-s3.pdf#page=15"
   },
   "model": {
-   "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-ce-s3-surveying-geomatics-2025-model-question-paper.pdf",
-   "year": 2025
+   "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-ce-s3-surveying-geomatics-2025-model-question-paper.pdf"
   },
   "series": [
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-ce-s3-surveying-geomatics-2024-series-1.pdf",
-    "year": 2024
+    "batch": 2024
    },
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-ce-s3-surveying-geomatics-2024-series-2.pdf",
-    "year": 2024
+    "batch": 2024
    }
   ]
  },
@@ -394,11 +394,11 @@
   "series": [
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-ce-s4-design-of-concrete-structures-2024-series-1.pdf",
-    "year": 2024
+    "batch": 2024
    },
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-ce-s4-design-of-concrete-structures-2024-series-2.pdf",
-    "year": 2024
+    "batch": 2024
    }
   ]
  },
@@ -409,11 +409,11 @@
   "series": [
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv3.0.0%2Ffoundation-engineering_6b8625.pdf",
-    "year": 2024
+    "batch": 2024
    },
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv3.0.0%2Ffoundation_5e75bf.pdf",
-    "year": 2024
+    "batch": 2024
    }
   ]
  },
@@ -422,17 +422,18 @@
    "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv2.0.0%2Fsyllabus-cse-syllabus-s3.pdf#page=15"
   },
   "model": {
-   "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-cse-s3-object-oriented-programming-2025-model-question-paper.pdf",
-   "year": 2025
+   "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-cse-s3-object-oriented-programming-2025-model-question-paper.pdf"
   },
   "series": [
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv2.0.0%2Fs3-series-1-oop_644e79.pdf",
-    "year": 2025
+    "batch": 2025,
+    "held": "August 2026"
    },
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv2.0.0%2Fs3-oop-series-2-1-_74c9a5.pdf",
-    "year": 2025
+    "batch": 2025,
+    "held": "October 2026"
    }
   ]
  },
@@ -443,11 +444,11 @@
   "series": [
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-cse-s4-computer-organization-architecture-2024-series-1.pdf",
-    "year": 2024
+    "batch": 2024
    },
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-cse-s4-computer-organization-architecture-2024-series-2.pdf",
-    "year": 2024
+    "batch": 2024
    }
   ]
  },
@@ -456,17 +457,16 @@
    "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv2.0.0%2Fsyllabus-cse-syllabus-s5.pdf#page=16"
   },
   "model": {
-   "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv3.0.0%2Fpbcst504-microcontrollers_6e0cea.pdf",
-   "year": 2024
+   "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv3.0.0%2Fpbcst504-microcontrollers_6e0cea.pdf"
   },
   "series": [
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv2.0.0%2Fmc-1-1_cedb42.pdf",
-    "year": 2024
+    "batch": 2024
    },
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv2.0.0%2Fmc-2-1_46df66.pdf",
-    "year": 2024
+    "batch": 2024
    }
   ]
  },
@@ -475,17 +475,17 @@
    "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv2.0.0%2Fsyllabus-ece-syllabus-s3.pdf#page=14"
   },
   "model": {
-   "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-ece-s3-logic-circuit-design-2025-model-question-paper.pdf",
-   "year": 2025
+   "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-ece-s3-logic-circuit-design-2025-model-question-paper.pdf"
   },
   "series": [
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv3.0.0%2Flcd-ser1-f2bc60_e80a7d.pdf",
-    "year": 2025
+    "batch": 2025,
+    "held": "August 2026"
    },
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv2.0.0%2Flcd-qp-series-2-1-_f6b7bd.pdf",
-    "year": 2025
+    "batch": 2025
    }
   ]
  },
@@ -496,11 +496,11 @@
   "series": [
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-ece-s4-microcontrollers-2024-series-1.pdf",
-    "year": 2024
+    "batch": 2024
    },
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-ece-s4-microcontrollers-2024-series-2.pdf",
-    "year": 2024
+    "batch": 2024
    }
   ]
  },
@@ -511,11 +511,11 @@
   "series": [
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv3.0.0%2Fpbect504-digital-signal-processing-first-internal_6ef790.pdf",
-    "year": 2024
+    "batch": 2024
    },
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv3.0.0%2Fpbect504-digital-signal-processing-second-internal_7fa295.pdf",
-    "year": 2024
+    "batch": 2024
    }
   ]
  },
@@ -524,17 +524,17 @@
    "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv2.0.0%2Fsyllabus-eee-syllabus-s3.pdf#page=13"
   },
   "model": {
-   "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-eee-s3-analog-electronics-2025-model-question-paper.pdf",
-   "year": 2025
+   "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-eee-s3-analog-electronics-2025-model-question-paper.pdf"
   },
   "series": [
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv2.0.0%2Fanalog-series1_190933.pdf",
-    "year": 2025
+    "batch": 2025,
+    "held": "August 2026"
    },
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv2.0.0%2Fanalog-electronics-ee-series-2-1-_f7abdd.pdf",
-    "year": 2025
+    "batch": 2025
    }
   ]
  },
@@ -545,11 +545,12 @@
   "series": [
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-eee-s4-digital-electronics-2024-series-1.pdf",
-    "year": 2024
+    "batch": 2024
    },
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-eee-s4-digital-electronics-2024-series-2.pdf",
-    "year": 2024
+    "batch": 2024,
+    "held": "March 2026"
    }
   ]
  },
@@ -560,11 +561,13 @@
   "series": [
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv2.0.0%2Fmicroprocessor-and-embedded-systems_4a0efa.pdf",
-    "year": 2024
+    "batch": 2024,
+    "held": "August 2026"
    },
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv3.0.0%2Fmicroprocessor-and-embedded-systems_88c519.pdf",
-    "year": 2024
+    "batch": 2024,
+    "held": "October 2026"
    }
   ]
  },
@@ -573,17 +576,16 @@
    "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv2.0.0%2Fsyllabus-el-syllabus-s3.pdf#page=13"
   },
   "model": {
-   "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-el-s3-digital-electronics-and-logic-system-design-2025-model-question-paper.pdf",
-   "year": 2025
+   "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-el-s3-digital-electronics-and-logic-system-design-2025-model-question-paper.pdf"
   },
   "series": [
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-el-s3-digital-electronics-and-logic-system-design-2025-series-1.pdf",
-    "year": 2025
+    "batch": 2025
    },
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv2.0.0%2Fdeld-2-_09d78d.pdf",
-    "year": 2025
+    "batch": 2025
    }
   ]
  },
@@ -594,11 +596,11 @@
   "series": [
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-el-s4-object-oriented-programming-2024-series-1.pdf",
-    "year": 2024
+    "batch": 2024
    },
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-el-s4-object-oriented-programming-2024-series-2.pdf",
-    "year": 2024
+    "batch": 2024
    }
   ]
  },
@@ -609,11 +611,11 @@
   "series": [
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv3.0.0%2Fdbms-first-internal_05934d.pdf",
-    "year": 2024
+    "batch": 2024
    },
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv3.0.0%2Fdbms-second-internal_5e17a3.pdf",
-    "year": 2024
+    "batch": 2024
    }
   ]
  },
@@ -627,17 +629,17 @@
    "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv2.0.0%2Fsyllabus-me-syllabus-s3.pdf#page=14"
   },
   "model": {
-   "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-me-s3-manufacturing-processes-2025-model-question-paper.pdf",
-   "year": 2025
+   "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-me-s3-manufacturing-processes-2025-model-question-paper.pdf"
   },
   "series": [
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv2.0.0%2Fmanufacturing-process_c77bb6.pdf",
-    "year": 2025
+    "batch": 2025,
+    "held": "August 2026"
    },
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv2.0.0%2Fmanufacturing-process-1-_e28a0f.pdf",
-    "year": 2025
+    "batch": 2025
    }
   ]
  },
@@ -648,11 +650,11 @@
   "series": [
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-me-s4-mechanics-of-machinery-2024-series-1.pdf",
-    "year": 2024
+    "batch": 2024
    },
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-me-s4-mechanics-of-machinery-2024-series-2.pdf",
-    "year": 2024
+    "batch": 2024
    }
   ]
  },
@@ -663,11 +665,11 @@
   "series": [
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv2.0.0%2Fmfe-1-1-images_7126fb.pdf",
-    "year": 2024
+    "batch": 2024
    },
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv2.0.0%2Fmfe-2-1-images_f7a5b2.pdf",
-    "year": 2024
+    "batch": 2024
    }
   ]
  },
@@ -696,17 +698,16 @@
    "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv2.0.0%2Fsyllabus-ce-syllabus-s3.pdf#page=11"
   },
   "model": {
-   "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-ce-s3-structural-analysis-i-2025-model-question-paper.pdf",
-   "year": 2025
+   "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-ce-s3-structural-analysis-i-2025-model-question-paper.pdf"
   },
   "series": [
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-ce-s3-structural-analysis-i-2024-series-1.pdf",
-    "year": 2024
+    "batch": 2024
    },
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-ce-s3-structural-analysis-i-2024-series-2.pdf",
-    "year": 2024
+    "batch": 2024
    }
   ]
  },
@@ -717,11 +718,11 @@
   "series": [
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-ce-s4-soil-mechanics-2024-series-1.pdf",
-    "year": 2024
+    "batch": 2024
    },
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-ce-s4-soil-mechanics-2024-series-2.pdf",
-    "year": 2024
+    "batch": 2024
    }
   ]
  },
@@ -737,11 +738,11 @@
   "series": [
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv3.0.0%2Fhydrology-and-water-resources-engineering-exam-paper-2_fe7a1d.pdf",
-    "year": 2024
+    "batch": 2024
    },
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv3.0.0%2Fhydrology-and-water-resources_55c43b.pdf",
-    "year": 2024
+    "batch": 2024
    }
   ]
  },
@@ -752,11 +753,11 @@
   "series": [
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv3.0.0%2Ftransportation-engineering_253cfd.pdf",
-    "year": 2024
+    "batch": 2024
    },
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv3.0.0%2Ftransportation_7cbc89.pdf",
-    "year": 2024
+    "batch": 2024
    }
   ]
  },
@@ -767,11 +768,11 @@
   "series": [
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv3.0.0%2Fenvironmental-engineering_f7dc5d.pdf",
-    "year": 2024
+    "batch": 2024
    },
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv3.0.0%2Fenvironmental_5d6ea4.pdf",
-    "year": 2024
+    "batch": 2024
    }
   ]
  },
@@ -785,17 +786,18 @@
    "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv2.0.0%2Fsyllabus-cse-syllabus-s3.pdf#page=6"
   },
   "model": {
-   "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-cse-s3-theory-of-computation-2025-model-question-paper.pdf",
-   "year": 2025
+   "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-cse-s3-theory-of-computation-2025-model-question-paper.pdf"
   },
   "series": [
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv2.0.0%2Fs3-series-1-toc_8bba7f.pdf",
-    "year": 2025
+    "batch": 2025,
+    "held": "August 2026"
    },
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-cse-s3-theory-of-computation-2024-series-2.pdf",
-    "year": 2024
+    "batch": 2024,
+    "held": "October 2025"
    }
   ]
  },
@@ -804,17 +806,18 @@
    "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv2.0.0%2Fsyllabus-cse-syllabus-s3.pdf#page=11"
   },
   "model": {
-   "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-cse-s3-data-structures-and-algorithms-2025-model-question-paper.pdf",
-   "year": 2025
+   "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-cse-s3-data-structures-and-algorithms-2025-model-question-paper.pdf"
   },
   "series": [
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv2.0.0%2Fs3-series-1-dsa_7cae52.pdf",
-    "year": 2025
+    "batch": 2025,
+    "held": "August 2026"
    },
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv2.0.0%2Fs3-dsa-series-2_ebf76f.pdf",
-    "year": 2025
+    "batch": 2025,
+    "held": "October 2026"
    }
   ]
  },
@@ -825,11 +828,11 @@
   "series": [
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-cse-s4-database-management-systems-2024-series-1.pdf",
-    "year": 2024
+    "batch": 2024
    },
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-cse-s4-database-management-systems-2024-series-2.pdf",
-    "year": 2024
+    "batch": 2024
    }
   ]
  },
@@ -840,11 +843,11 @@
   "series": [
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-cse-s4-operating-systems-2024-series-1.pdf",
-    "year": 2024
+    "batch": 2024
    },
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-cse-s4-operating-systems-2024-series-2.pdf",
-    "year": 2024
+    "batch": 2024
    }
   ]
  },
@@ -853,17 +856,16 @@
    "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv2.0.0%2Fsyllabus-cse-syllabus-s5.pdf#page=3"
   },
   "model": {
-   "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv3.0.0%2Fpccst501-computer-networks_0eab45.pdf",
-   "year": 2024
+   "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv3.0.0%2Fpccst501-computer-networks_0eab45.pdf"
   },
   "series": [
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv2.0.0%2Fcn-1-1_cd2b6f.pdf",
-    "year": 2024
+    "batch": 2024
    },
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv2.0.0%2Fcn-2-1_9c050b.pdf",
-    "year": 2024
+    "batch": 2024
    }
   ]
  },
@@ -872,17 +874,16 @@
    "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv2.0.0%2Fsyllabus-cse-syllabus-s5.pdf#page=7"
   },
   "model": {
-   "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv3.0.0%2Fpccst502-design-and-analysis-of-algorithms_8ae6f0.pdf",
-   "year": 2024
+   "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv3.0.0%2Fpccst502-design-and-analysis-of-algorithms_8ae6f0.pdf"
   },
   "series": [
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv2.0.0%2Fdaa-1-1_d5ae0a.pdf",
-    "year": 2024
+    "batch": 2024
    },
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv2.0.0%2Fdaa-2-1_2a0adb.pdf",
-    "year": 2024
+    "batch": 2024
    }
   ]
  },
@@ -891,17 +892,16 @@
    "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv2.0.0%2Fsyllabus-cse-syllabus-s5.pdf#page=12"
   },
   "model": {
-   "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv3.0.0%2Fpccst503-machine-learning-v2_87e30b.pdf",
-   "year": 2024
+   "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv3.0.0%2Fpccst503-machine-learning-v2_87e30b.pdf"
   },
   "series": [
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv2.0.0%2Fml-1-1_514d1b.pdf",
-    "year": 2024
+    "batch": 2024
    },
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv2.0.0%2Fml-2-1_703a73.pdf",
-    "year": 2024
+    "batch": 2024
    }
   ]
  },
@@ -910,17 +910,17 @@
    "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv2.0.0%2Fsyllabus-ece-syllabus-s3.pdf#page=6"
   },
   "model": {
-   "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-ece-s3-solid-state-devices-2025-model-question-paper.pdf",
-   "year": 2025
+   "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-ece-s3-solid-state-devices-2025-model-question-paper.pdf"
   },
   "series": [
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv2.0.0%2Fssd-ser1_970835.pdf",
-    "year": 2025
+    "batch": 2025,
+    "held": "August 2026"
    },
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv2.0.0%2Fssd-ec2_8fefe5.pdf",
-    "year": 2025
+    "batch": 2025
    }
   ]
  },
@@ -929,17 +929,18 @@
    "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv2.0.0%2Fsyllabus-ece-syllabus-s3.pdf#page=10"
   },
   "model": {
-   "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-ece-s3-analog-circuits-2025-model-question-paper.pdf",
-   "year": 2025
+   "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-ece-s3-analog-circuits-2025-model-question-paper.pdf"
   },
   "series": [
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv2.0.0%2Fanalog-circuits-ser1-ec2-2-_68feb6.pdf",
-    "year": 2025
+    "batch": 2025,
+    "held": "August 2026"
    },
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv3.0.0%2Fanalog-circuits-series-1-and-2-2026-2-3_9d179b.pdf",
-    "year": 2025
+    "batch": 2025,
+    "held": "October 2026"
    }
   ]
  },
@@ -955,11 +956,11 @@
   "series": [
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-ece-s4-linear-integrated-circuits-2024-series-1.pdf",
-    "year": 2024
+    "batch": 2024
    },
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-ece-s4-linear-integrated-circuits-2024-series-2.pdf",
-    "year": 2024
+    "batch": 2024
    }
   ]
  },
@@ -970,11 +971,11 @@
   "series": [
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv3.0.0%2Fpcect501-electromagnetics-first-internal_470ef4.pdf",
-    "year": 2024
+    "batch": 2024
    },
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv3.0.0%2Fpcect501-electromagnetics-second-internal_41e922.pdf",
-    "year": 2024
+    "batch": 2024
    }
   ]
  },
@@ -985,11 +986,11 @@
   "series": [
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv3.0.0%2Fpcect502-analog-and-digital-communication-first-internal_fb15c9.pdf",
-    "year": 2024
+    "batch": 2024
    },
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv3.0.0%2Fpcect502-analog-and-digital-communication-second-internal_c000ee.pdf",
-    "year": 2024
+    "batch": 2024
    }
   ]
  },
@@ -1000,11 +1001,11 @@
   "series": [
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv3.0.0%2Fpcect503-control-systems-first-internal_0fc715.pdf",
-    "year": 2024
+    "batch": 2024
    },
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv3.0.0%2Fpcect503-control-systems-second-internal_e346ef.pdf",
-    "year": 2024
+    "batch": 2024
    }
   ]
  },
@@ -1013,17 +1014,17 @@
    "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv2.0.0%2Fsyllabus-eee-syllabus-s3.pdf#page=6"
   },
   "model": {
-   "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-eee-s3-circuits-and-networks-2025-model-question-paper.pdf",
-   "year": 2025
+   "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-eee-s3-circuits-and-networks-2025-model-question-paper.pdf"
   },
   "series": [
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv2.0.0%2Fc-n-series1_d020a0.pdf",
-    "year": 2025
+    "batch": 2025,
+    "held": "August 2026"
    },
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv2.0.0%2Fcan_f317d1.pdf",
-    "year": 2025
+    "batch": 2025
    }
   ]
  },
@@ -1032,17 +1033,18 @@
    "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv2.0.0%2Fsyllabus-eee-syllabus-s3.pdf#page=9"
   },
   "model": {
-   "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-eee-s3-dc-machines-and-transformers-2025-model-question-paper.pdf",
-   "year": 2025
+   "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-eee-s3-dc-machines-and-transformers-2025-model-question-paper.pdf"
   },
   "series": [
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv2.0.0%2Fdcmachines-series1_97f342.pdf",
-    "year": 2025
+    "batch": 2025,
+    "held": "August 2026"
    },
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv2.0.0%2Fdc-machines-and-transformers-series2-1-_abeacc.pdf",
-    "year": 2025
+    "batch": 2025,
+    "held": "October 2026"
    }
   ]
  },
@@ -1053,11 +1055,11 @@
   "series": [
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-eee-s4-synchronous-and-induction-machines-2024-series-1.pdf",
-    "year": 2024
+    "batch": 2024
    },
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-eee-s4-synchronous-and-induction-machines-2024-series-2.pdf",
-    "year": 2024
+    "batch": 2024
    }
   ]
  },
@@ -1068,11 +1070,12 @@
   "series": [
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-eee-s4-power-electronics-and-drives-2024-series-1.pdf",
-    "year": 2024
+    "batch": 2024
    },
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-eee-s4-power-electronics-and-drives-2024-series-2.pdf",
-    "year": 2024
+    "batch": 2024,
+    "held": "March 2026"
    }
   ]
  },
@@ -1083,11 +1086,13 @@
   "series": [
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv2.0.0%2Fpower-generation-transmission-and-protection_7e8860.pdf",
-    "year": 2024
+    "batch": 2024,
+    "held": "August 2026"
    },
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv3.0.0%2Fpower-generation-transmission-and-protection_4d7ee7.pdf",
-    "year": 2024
+    "batch": 2024,
+    "held": "October 2026"
    }
   ]
  },
@@ -1098,11 +1103,12 @@
   "series": [
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv2.0.0%2Felectromagnetic-theory_c1cac0.pdf",
-    "year": 2024
+    "batch": 2024,
+    "held": "August 2026"
    },
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv3.0.0%2Felectromagnetic-theory_7ed576.pdf",
-    "year": 2024
+    "batch": 2024
    }
   ]
  },
@@ -1113,11 +1119,13 @@
   "series": [
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv2.0.0%2Fsignals-systems_f19cd5.pdf",
-    "year": 2024
+    "batch": 2024,
+    "held": "August 2026"
    },
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv3.0.0%2Fsignals-systems_c73229.pdf",
-    "year": 2024
+    "batch": 2024,
+    "held": "October 2026"
    }
   ]
  },
@@ -1131,17 +1139,16 @@
    "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv2.0.0%2Fsyllabus-el-syllabus-s3.pdf#page=9"
   },
   "model": {
-   "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-el-s3-data-structures-and-algorithms-2025-model-question-paper.pdf",
-   "year": 2025
+   "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-el-s3-data-structures-and-algorithms-2025-model-question-paper.pdf"
   },
   "series": [
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-el-s3-data-structures-and-algorithms-2025-series-1.pdf",
-    "year": 2025
+    "batch": 2025
    },
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv2.0.0%2Fdsa-2-_d8d44d.pdf",
-    "year": 2025
+    "batch": 2025
    }
   ]
  },
@@ -1152,11 +1159,11 @@
   "series": [
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-el-s4-electrical-machines-2024-series-1.pdf",
-    "year": 2024
+    "batch": 2024
    },
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-el-s4-electrical-machines-2024-series-2.pdf",
-    "year": 2024
+    "batch": 2024
    }
   ]
  },
@@ -1167,11 +1174,11 @@
   "series": [
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-el-s4-computer-organization-architecture-2024-series-1.pdf",
-    "year": 2024
+    "batch": 2024
    },
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-el-s4-computer-organization-architecture-2024-series-2.pdf",
-    "year": 2024
+    "batch": 2024
    }
   ]
  },
@@ -1182,11 +1189,11 @@
   "series": [
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv3.0.0%2Fs5-1-1-2_096b5e.pdf",
-    "year": 2024
+    "batch": 2024
    },
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv3.0.0%2Fmicrocontrollers-series-exam-2_f08bb7.pdf",
-    "year": 2024
+    "batch": 2024
    }
   ]
  },
@@ -1197,11 +1204,12 @@
   "series": [
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv3.0.0%2Fs5-1-10-11_4d6eb6.pdf",
-    "year": 2024
+    "batch": 2024
    },
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv3.0.0%2Fadobe-scan-05-nov-2026_8dd532.pdf",
-    "year": 2024
+    "batch": 2024,
+    "held": "October 2026"
    }
   ]
  },
@@ -1212,11 +1220,11 @@
   "series": [
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv3.0.0%2Fpower-systems-first-internal_3280fa.pdf",
-    "year": 2024
+    "batch": 2024
    },
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv3.0.0%2Fpower-systems-second-internal_ca3af8.pdf",
-    "year": 2024
+    "batch": 2024
    }
   ]
  },
@@ -1240,17 +1248,18 @@
    "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv2.0.0%2Fsyllabus-me-syllabus-s3.pdf#page=6"
   },
   "model": {
-   "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-me-s3-mechanics-of-solids-2025-model-question-paper.pdf",
-   "year": 2025
+   "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-me-s3-mechanics-of-solids-2025-model-question-paper.pdf"
   },
   "series": [
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv2.0.0%2Fmechanics-of-solids-ser1_bb16f2.pdf",
-    "year": 2025
+    "batch": 2025,
+    "held": "August 2026"
    },
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv2.0.0%2Fmechanics-of-solids-_a608ec.pdf",
-    "year": 2025
+    "batch": 2025,
+    "held": "October 2026"
    }
   ]
  },
@@ -1259,17 +1268,17 @@
    "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv2.0.0%2Fsyllabus-me-syllabus-s3.pdf#page=10"
   },
   "model": {
-   "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-me-s3-fluid-mechanics-and-machinery-2025-model-question-paper.pdf",
-   "year": 2025
+   "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-me-s3-fluid-mechanics-and-machinery-2025-model-question-paper.pdf"
   },
   "series": [
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv2.0.0%2Ffm_a92523.pdf",
-    "year": 2025
+    "batch": 2025,
+    "held": "August 2026"
    },
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv2.0.0%2Ffm-1-_69397e.pdf",
-    "year": 2025
+    "batch": 2025
    }
   ]
  },
@@ -1280,11 +1289,11 @@
   "series": [
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-me-s4-machine-tools-metrology-2024-series-1.pdf",
-    "year": 2024
+    "batch": 2024
    },
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-me-s4-machine-tools-metrology-2024-series-2.pdf",
-    "year": 2024
+    "batch": 2024
    }
   ]
  },
@@ -1295,11 +1304,11 @@
   "series": [
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-me-s4-engineering-thermodynamics-2024-series-1.pdf",
-    "year": 2024
+    "batch": 2024
    },
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-me-s4-engineering-thermodynamics-2024-series-2.pdf",
-    "year": 2024
+    "batch": 2024
    }
   ]
  },
@@ -1310,11 +1319,11 @@
   "series": [
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv2.0.0%2Fdom-1-1-images_620deb.pdf",
-    "year": 2024
+    "batch": 2024
    },
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv2.0.0%2Fdom-2-1_04e86e.pdf",
-    "year": 2024
+    "batch": 2024
    }
   ]
  },
@@ -1325,11 +1334,11 @@
   "series": [
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv2.0.0%2Fame-1-1-images_e80b3e.pdf",
-    "year": 2024
+    "batch": 2024
    },
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv2.0.0%2Fame-2-1_b6069c.pdf",
-    "year": 2024
+    "batch": 2024
    }
   ]
  },
@@ -1340,11 +1349,11 @@
   "series": [
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv2.0.0%2Fhmt-1-1-images_540b8a.pdf",
-    "year": 2024
+    "batch": 2024
    },
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv2.0.0%2Fhmt-2-1-images_c14106.pdf",
-    "year": 2024
+    "batch": 2024
    }
   ]
  },
@@ -1365,11 +1374,11 @@
   "series": [
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-ce-s4-concrete-technology-2024-series-1.pdf",
-    "year": 2024
+    "batch": 2024
    },
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-ce-s4-concrete-technology-2024-series-2.pdf",
-    "year": 2024
+    "batch": 2024
    }
   ]
  },
@@ -1380,11 +1389,11 @@
   "series": [
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-ce-s4-mechanics-of-fluid-flow-2024-series-1.pdf",
-    "year": 2024
+    "batch": 2024
    },
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-ce-s4-mechanics-of-fluid-flow-2024-series-2.pdf",
-    "year": 2024
+    "batch": 2024
    }
   ]
  },
@@ -1405,11 +1414,12 @@
   "series": [
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-ce-s4-engineering-geology-2024-series-1.pdf",
-    "year": 2024
+    "batch": 2024,
+    "held": "January 2026"
    },
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-ce-s4-engineering-geology-2024-series-2.pdf",
-    "year": 2024
+    "batch": 2024
    }
   ]
  },
@@ -1425,11 +1435,11 @@
   "series": [
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-ce-s4-environmental-law-policy-2024-series-1.pdf",
-    "year": 2024
+    "batch": 2024
    },
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-ce-s4-environmental-law-policy-2024-series-2.pdf",
-    "year": 2024
+    "batch": 2024
    }
   ]
  },
@@ -1440,11 +1450,11 @@
   "series": [
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv3.0.0%2Fadvance-structural-analysis_003dd3.pdf",
-    "year": 2024
+    "batch": 2024
    },
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv3.0.0%2Fadvanced-structural-analysis_b137d8.pdf",
-    "year": 2024
+    "batch": 2024
    }
   ]
  },
@@ -1465,11 +1475,11 @@
   "series": [
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv3.0.0%2Fdisaster-management_d8556a.pdf",
-    "year": 2024
+    "batch": 2024
    },
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv3.0.0%2Fdisaster-management_f0e55b.pdf",
-    "year": 2024
+    "batch": 2024
    }
   ]
  },
@@ -1480,7 +1490,7 @@
   "series": [
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv3.0.0%2Fdesign-of-prestressed-concrete_2286ce.pdf",
-    "year": 2024
+    "batch": 2024
    }
   ]
  },
@@ -1496,7 +1506,7 @@
   "series": [
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv3.0.0%2Ftown-planning_576274.pdf",
-    "year": 2024
+    "batch": 2024
    }
   ]
  },
@@ -1512,11 +1522,13 @@
   "series": [
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-cse-s4-software-engineering-2024-series-1.pdf",
-    "year": 2024
+    "batch": 2024,
+    "held": "August 2025"
    },
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-cse-s4-software-engineering-2024-series-2.pdf",
-    "year": 2024
+    "batch": 2024,
+    "held": "October 2025"
    }
   ]
  },
@@ -1527,11 +1539,11 @@
   "series": [
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-cse-s4-pattern-recognition-2024-series-1.pdf",
-    "year": 2024
+    "batch": 2024
    },
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-cse-s4-pattern-recognition-2024-series-2.pdf",
-    "year": 2024
+    "batch": 2024
    }
   ]
  },
@@ -1585,8 +1597,7 @@
    "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv2.0.0%2Fsyllabus-cse-syllabus-s5.pdf#page=27"
   },
   "model": {
-   "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv3.0.0%2Fpecst522-artificial-intelligence_1c1a2b.pdf",
-   "year": 2024
+   "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv3.0.0%2Fpecst522-artificial-intelligence_1c1a2b.pdf"
   }
  },
  "PECST523": {
@@ -1594,8 +1605,7 @@
    "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv2.0.0%2Fsyllabus-cse-syllabus-s5.pdf#page=31"
   },
   "model": {
-   "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv3.0.0%2Fpecst523-data-analytics_a4b695.pdf",
-   "year": 2024
+   "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv3.0.0%2Fpecst523-data-analytics_a4b695.pdf"
   }
  },
  "PECST524": {
@@ -1608,13 +1618,12 @@
    "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv2.0.0%2Fsyllabus-cse-syllabus-s5.pdf#page=52"
   },
   "model": {
-   "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv3.0.0%2Fpecst525-data-mining_391bcc.pdf",
-   "year": 2024
+   "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv3.0.0%2Fpecst525-data-mining_391bcc.pdf"
   },
   "series": [
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv2.0.0%2Fdm-1-1_4133f7.pdf",
-    "year": 2024
+    "batch": 2024
    }
   ]
  },
@@ -1638,13 +1647,12 @@
    "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv2.0.0%2Fsyllabus-cse-syllabus-s5.pdf#page=56"
   },
   "model": {
-   "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv3.0.0%2Fpecst595-advanced-graph-algorithms_5be3ef.pdf",
-   "year": 2024
+   "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv3.0.0%2Fpecst595-advanced-graph-algorithms_5be3ef.pdf"
   },
   "series": [
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv2.0.0%2Fdocscanner-2-nov-2026-15-28_049a79.pdf",
-    "year": 2024
+    "batch": 2024
    }
   ]
  },
@@ -1668,17 +1676,18 @@
    "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv2.0.0%2Fsyllabus-cse-syllabus-s3.pdf"
   },
   "model": {
-   "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-cse-s3-object-oriented-programming-2025-model-question-paper.pdf",
-   "year": 2025
+   "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-cse-s3-object-oriented-programming-2025-model-question-paper.pdf"
   },
   "series": [
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv2.0.0%2Fs3-series-1-oop_644e79.pdf",
-    "year": 2025
+    "batch": 2025,
+    "held": "August 2026"
    },
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv2.0.0%2Fs3-oop-series-2-1-_74c9a5.pdf",
-    "year": 2025
+    "batch": 2025,
+    "held": "October 2026"
    }
   ]
  },
@@ -1724,11 +1733,11 @@
   "series": [
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv3.0.0%2Fpeect526-high-speed-digital-design-first-internal_4aa38b.pdf",
-    "year": 2024
+    "batch": 2024
    },
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv3.0.0%2Fpeect526-high-speed-digital-design-second-internal_c204be.pdf",
-    "year": 2024
+    "batch": 2024
    }
   ]
  },
@@ -1749,11 +1758,11 @@
   "series": [
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-eee-s4-renewable-energy-sources-2024-series-1.pdf",
-    "year": 2024
+    "batch": 2024
    },
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-eee-s4-renewable-energy-sources-2024-series-2.pdf",
-    "year": 2024
+    "batch": 2024
    }
   ]
  },
@@ -1764,11 +1773,11 @@
   "series": [
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-eee-s4-mathematics-for-machine-learning-2024-series-1.pdf",
-    "year": 2024
+    "batch": 2024
    },
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-eee-s4-mathematics-for-machine-learning-2024-series-2.pdf",
-    "year": 2024
+    "batch": 2024
    }
   ]
  },
@@ -1784,11 +1793,12 @@
   "series": [
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-eee-s4-computer-organization-2024-series-1.pdf",
-    "year": 2024
+    "batch": 2024
    },
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-eee-s4-computer-organization-2024-series-2.pdf",
-    "year": 2024
+    "batch": 2024,
+    "held": "March 2026"
    }
   ]
  },
@@ -1799,11 +1809,11 @@
   "series": [
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-eee-s4-solid-state-devices-2024-series-1.pdf",
-    "year": 2024
+    "batch": 2024
    },
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-eee-s4-solid-state-devices-2024-series-2.pdf",
-    "year": 2024
+    "batch": 2024
    }
   ]
  },
@@ -1817,17 +1827,18 @@
    "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv2.0.0%2Fsyllabus-cse-syllabus-s3.pdf"
   },
   "model": {
-   "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-cse-s3-object-oriented-programming-2025-model-question-paper.pdf",
-   "year": 2025
+   "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-cse-s3-object-oriented-programming-2025-model-question-paper.pdf"
   },
   "series": [
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv2.0.0%2Fs3-series-1-oop_644e79.pdf",
-    "year": 2025
+    "batch": 2025,
+    "held": "August 2026"
    },
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv2.0.0%2Fs3-oop-series-2-1-_74c9a5.pdf",
-    "year": 2025
+    "batch": 2025,
+    "held": "October 2026"
    }
   ]
  },
@@ -1838,7 +1849,8 @@
   "series": [
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv3.0.0%2Fenergy-storage-systems_68b2b7.pdf",
-    "year": 2024
+    "batch": 2024,
+    "held": "August 2026"
    }
   ]
  },
@@ -1849,11 +1861,12 @@
   "series": [
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv3.0.0%2Felectric-vehicles_851b1d.pdf",
-    "year": 2024
+    "batch": 2024,
+    "held": "August 2026"
    },
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv3.0.0%2Felectric-vehicles_76a976.pdf",
-    "year": 2024
+    "batch": 2024
    }
   ]
  },
@@ -1864,11 +1877,12 @@
   "series": [
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv2.0.0%2Fdigital-system-design_df4e91.pdf",
-    "year": 2024
+    "batch": 2024,
+    "held": "August 2026"
    },
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv3.0.0%2Fdigital-system-design_ed9ec7.pdf",
-    "year": 2024
+    "batch": 2024
    }
   ]
  },
@@ -1999,11 +2013,11 @@
   "series": [
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv3.0.0%2Fmodern-operating-systems-first-internal_20bc55.pdf",
-    "year": 2024
+    "batch": 2024
    },
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv3.0.0%2Fmodern-operating-systems-second-internal_a95244.pdf",
-    "year": 2024
+    "batch": 2024
    }
   ]
  },
@@ -2039,11 +2053,11 @@
   "series": [
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-me-s4-turbo-machinery-2024-series-1.pdf",
-    "year": 2024
+    "batch": 2024
    },
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-me-s4-turbo-machinery-2024-series-2.pdf",
-    "year": 2024
+    "batch": 2024
    }
   ]
  },
@@ -2054,11 +2068,11 @@
   "series": [
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-me-s4-nuclear-energy-2024-series-1.pdf",
-    "year": 2024
+    "batch": 2024
    },
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-me-s4-nuclear-energy-2024-series-2.pdf",
-    "year": 2024
+    "batch": 2024
    }
   ]
  },
@@ -2074,11 +2088,11 @@
   "series": [
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-me-s4-components-of-intelligent-systems-2024-series-1.pdf",
-    "year": 2024
+    "batch": 2024
    },
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-me-s4-components-of-intelligent-systems-2024-series-2.pdf",
-    "year": 2024
+    "batch": 2024
    }
   ]
  },
@@ -2129,11 +2143,11 @@
   "series": [
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv2.0.0%2Fam-1-1-images_b5c40f.pdf",
-    "year": 2024
+    "batch": 2024
    },
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv2.0.0%2Fam-2-1-images_586fa3.pdf",
-    "year": 2024
+    "batch": 2024
    }
   ]
  },
@@ -2162,17 +2176,16 @@
    "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv2.0.0%2Fsyllabus-cse-syllabus-s1.pdf#page=32"
   },
   "model": {
-   "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-cse-s1-algorithmic-thinking-with-python-2025-model-question-paper.pdf",
-   "year": 2025
+   "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-cse-s1-algorithmic-thinking-with-python-2025-model-question-paper.pdf"
   },
   "series": [
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-cse-s1-algorithmic-thinking-with-python-2025-series-1.pdf",
-    "year": 2025
+    "batch": 2025
    },
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-cse-s1-algorithmic-thinking-with-python-2025-series-2.pdf",
-    "year": 2025
+    "batch": 2025
    }
   ]
  },
@@ -2183,11 +2196,13 @@
   "series": [
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-cse-s2-engineering-entrepreneurship-2024-series-1.pdf",
-    "year": 2024
+    "batch": 2024,
+    "held": "February 2025"
    },
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-cse-s2-engineering-entrepreneurship-2024-series-2.pdf",
-    "year": 2024
+    "batch": 2024,
+    "held": "April 2025"
    }
   ]
  },
@@ -2203,11 +2218,13 @@
   "series": [
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv2.0.0%2Fs3-series-1-economics_222858.pdf",
-    "year": 2025
+    "batch": 2025,
+    "held": "August 2026"
    },
    {
     "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv2.0.0%2Feconomics-ser2-1-_b33228.pdf",
-    "year": 2025
+    "batch": 2025,
+    "held": "October 2026"
    }
   ]
  },
