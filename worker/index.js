@@ -10,6 +10,76 @@ if ARGV[3] == 'sample' then redis.call('HINCRBY', KEYS[1], ARGV[1] .. ':samples'
 redis.call('EXPIRE', KEYS[1], 2678400)
 return 1`;
 
+// Trending: the course pages opened most in the last 48 hours at most, summed from the same daily totals.
+// The totals are UTC-day buckets, so today plus yesterday covers between 24 and 48 hours, never more.
+// Lowercase main pages (home, branch, about) and timing samples never match the field pattern.
+const TRENDING_DAYS = 2;
+const TRENDING_MAX = 5;
+// Below these, the list says nothing true about other students, so it stays empty and the page shows Ready now.
+const TRENDING_MIN_VIEWS = 10;
+const TRENDING_MIN_COURSES = 3;
+const TRENDING_TTL = 900;
+const sumViews = `
+local totals = {}
+for _, key in ipairs(KEYS) do
+  local h = redis.call('HGETALL', key)
+  for i = 1, #h, 2 do
+    local page = string.match(h[i], '^([A-Z0-9]+):%a+:view_%a+$')
+    if page then totals[page] = (totals[page] or 0) + tonumber(h[i + 1]) end
+  end
+end
+local out = {}
+for page, n in pairs(totals) do out[#out + 1] = page; out[#out + 1] = n end
+return out`;
+
+/** Top course codes from a flat [code, views, code, views, ...] list, or none when too few courses have real traffic. */
+export function pickTrending(flat) {
+  const rows = [];
+  for (let i = 0; i + 1 < (flat?.length ?? 0); i += 2) {
+    const code = String(flat[i]);
+    const views = Number(flat[i + 1]);
+    if (/^[A-Z0-9]{2,16}$/.test(code) && Number.isFinite(views) && views >= TRENDING_MIN_VIEWS) rows.push({ code, views });
+  }
+  if (rows.length < TRENDING_MIN_COURSES) return [];
+  return rows.sort((a, b) => b.views - a.views || a.code.localeCompare(b.code)).slice(0, TRENDING_MAX).map((r) => r.code);
+}
+
+function trendingKeys(now = new Date()) {
+  return Array.from({ length: TRENDING_DAYS }, (_, i) =>
+    `ktu:audience:${new Date(now.getTime() - i * 86400000).toISOString().slice(0, 10)}`);
+}
+
+async function trending(request, env, ctx) {
+  if (request.method !== 'GET' && request.method !== 'HEAD') {
+    return new Response(null, { status: 405, headers: { Allow: 'GET, HEAD', 'X-Robots-Tag': 'noindex' } });
+  }
+  const cache = globalThis.caches?.default;
+  const cacheKey = new Request(new URL('/api/trending', request.url));
+  const hit = await cache?.match(cacheKey);
+  if (hit) return hit;
+  const { UPSTASH_REDIS_REST_URL, UPSTASH_REDIS_REST_TOKEN } = env;
+  const fail = () => new Response(JSON.stringify({ courses: [] }), {
+    status: 503, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' },
+  });
+  if (!UPSTASH_REDIS_REST_URL || !UPSTASH_REDIS_REST_TOKEN) return fail();
+  let courses;
+  try {
+    const redis = new Redis({
+      url: UPSTASH_REDIS_REST_URL, token: UPSTASH_REDIS_REST_TOKEN, signal: AbortSignal.timeout(3000),
+      retry: false, enableAutoPipelining: false, automaticDeserialization: false,
+    });
+    courses = pickTrending(await redis.eval(sumViews, trendingKeys(), []));
+  } catch { return fail(); }
+  const res = new Response(JSON.stringify({ courses }), {
+    headers: { 'Content-Type': 'application/json', 'Cache-Control': `public, max-age=${TRENDING_TTL}`, 'X-Robots-Tag': 'noindex' },
+  });
+  if (cache) {
+    const put = cache.put(cacheKey, res.clone());
+    if (ctx?.waitUntil) ctx.waitUntil(put); else await put;
+  }
+  return res;
+}
+
 function reply(status) {
   const headers = { 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' };
   if (status === 405) headers.Allow = 'POST';
@@ -85,8 +155,11 @@ async function proxyPostHog(request, url, env) {
 }
 
 export default {
-  fetch(request, env) {
+  fetch(request, env, ctx) {
     const url = new URL(request.url);
+    if (url.pathname === '/api/trending' || url.pathname === '/api/trending/') {
+      return trending(request, env, ctx);
+    }
     if (url.pathname === '/api/measure' || url.pathname === '/api/measure/') {
       return measure(request, url, env);
     }
