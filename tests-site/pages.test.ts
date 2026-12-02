@@ -202,7 +202,7 @@ test('home scheme grids: each has a heading, each radio has a non-empty grid, an
   }
   assert.equal((html.match(/data-tiles="/g) ?? []).length, radios.length);
   // the :has() hiding sits inside @supports, so browsers without it show both grids under their headings
-  const css = fs.readdirSync(path.join(DIST, '_astro')).filter((f) => f.endsWith('.css')).map((f) => fs.readFileSync(path.join(DIST, '_astro', f), 'utf8')).join('\n');
+  const css = [...html.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map((m) => m[1]).join('\n');
   assert.match(css, /@supports selector\(:has\(\*\)\)/);
 });
 

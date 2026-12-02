@@ -10,6 +10,9 @@ const MAIN = new Set(['/', '/about/', '/privacy/', '/contact/', RESULTS_URL, res
 
 export default defineConfig({
   devToolbar: { enabled: false },
+  // Each page needs only ~13 KB of CSS (gzipped). Inlining it removes the render-blocking stylesheet
+  // round trip after the HTML, which is most of first paint on a slow mobile connection.
+  build: { inlineStylesheets: 'always' },
   site: 'https://ktupredict.live',
   integrations: [sitemap({
     filter: (page) => {
