@@ -504,3 +504,60 @@ test('browse by branch shows 3 equal-sized boxes per row on desktop', async () =
   }
   await page.close();
 });
+
+test('mobile header controls are 44px touch targets and fit at 360px', async () => {
+  const page = await browser.newPage({ viewport: { width: 360, height: 780 } });
+  try {
+    for (const route of ['/', '/PCCST502/', '/branch/cse/2024/s5/']) {
+      await page.goto(`${base}${route}`);
+      const controls = ['.nav-trigger', '.brand', '.search-trigger', '.support-link', '.theme-trigger'].map((s) => page.locator(`.site-header ${s}`));
+      for (const c of controls) {
+        const box = await c.boundingBox();
+        assert.ok(box, `${route}: control not visible`);
+        assert.ok(box.height >= 44, `${route}: ${await c.getAttribute('class')} is ${box.height}px tall`);
+        assert.ok(box.x >= 0 && box.x + box.width <= 360, `${route}: control off screen at x=${box.x}`);
+      }
+      for (const c of [controls[0], controls[2], controls[3], controls[4]]) assert.ok(((await c.boundingBox())?.width ?? 0) >= 44);
+    }
+  } finally {
+    await page.close();
+  }
+});
+
+test('the breadcrumb wraps on phones instead of clipping the current page', async () => {
+  const page = await browser.newPage({ viewport: { width: 360, height: 780 } });
+  await page.goto(`${base}/branch/cse/2024/s5/`);
+  const current = await page.locator('.crumbs [aria-current="page"]').boundingBox();
+  assert.ok(current && current.x + current.width <= 360, `current crumb ends at ${current && current.x + current.width}`);
+  const clipped = await page.locator('.crumbs ol').evaluate((ol) => ol.scrollWidth > ol.clientWidth);
+  assert.equal(clipped, false);
+  await page.close();
+});
+
+test('footer links are 44px touch targets', async () => {
+  const page = await browser.newPage({ viewport: { width: 360, height: 780 } });
+  await page.goto(`${base}/about/`);
+  const links = await page.getByRole('navigation', { name: 'Footer' }).getByRole('link').all();
+  assert.ok(links.length >= 3);
+  for (const a of links) assert.ok(((await a.boundingBox())?.height ?? 0) >= 44);
+  await page.close();
+});
+
+test('upcoming exam filters are 44px and fade the edge that hides more pills', async () => {
+  const page = await browser.newPage({ viewport: { width: 360, height: 780 } });
+  try {
+    await page.clock.setFixedTime(new Date('2026-12-03T09:00:00+05:30'));
+    await page.goto(`${base}/`);
+    const pills = page.locator('.up-pill');
+    if (!(await page.locator('[data-upcoming-filters]').isVisible()) || (await pills.count()) < 2) return;
+    for (const p of await pills.all()) assert.ok(((await p.boundingBox())?.height ?? 0) >= 44);
+    const row = page.locator('[data-upcoming-filters]');
+    const overflows = await row.evaluate((el) => el.scrollWidth > el.clientWidth);
+    if (!overflows) return;
+    assert.equal(await row.getAttribute('data-more'), 'end');
+    await row.evaluate((el) => { el.scrollLeft = el.scrollWidth; el.dispatchEvent(new Event('scroll')); });
+    assert.equal(await row.getAttribute('data-more'), 'start');
+  } finally {
+    await page.close();
+  }
+});
