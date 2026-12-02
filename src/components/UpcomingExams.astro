@@ -1,0 +1,357 @@
+---
+import { BRANCHES } from '../lib/branches.ts';
+import { getArchiveCourses, getCatalogue, getExamDates, getLiveCourses } from '../lib/courses.ts';
+import {
+  examStatusKind,
+  formatExamCountdown,
+  formatExamShortDateTime,
+  getCountdownBreakdown,
+  getExamSlot,
+} from '../lib/countdown.ts';
+import { selectUpcomingExams, type UpcomingExamItem, type UpcomingStatusKind } from '../lib/upcoming.ts';
+
+const DEFAULT_VISIBLE_CAP = 6;
+const nowMs = Date.now();
+const branchByName = new Map(BRANCHES.map((b) => [b.name, b]));
+const courses = new Map([...getLiveCourses(), ...getArchiveCourses()].map((c) => [c.code, c]));
+const examDates = getExamDates();
+
+const statusOf = (code: string): { st: string | null; stKind: UpcomingStatusKind } => {
+  const c = courses.get(code);
+  if (!c || c.status === 'archive') return { st: null, stKind: 'none' };
+  if (c.first_exam) return { st: 'First exam', stKind: 'first' };
+  if (c.practice_forecast) return { st: 'Practice forecast', stKind: 'first' };
+  if (c.released_under_bar) return { st: 'Released early', stKind: 'early' };
+  return { st: 'Forecast ready', stKind: 'ok' };
+};
+
+const scheduledExams: UpcomingExamItem[] = [];
+for (const entry of getCatalogue()) {
+  const examAt = examDates[entry.code];
+  if (!examAt) continue;
+  const course = courses.get(entry.code);
+  if (course?.status === 'archive') continue;
+  const { st, stKind } = statusOf(entry.code);
+  const mappedBranches = entry.branches
+    .map((name) => branchByName.get(name))
+    .filter((b): b is NonNullable<typeof b> => Boolean(b));
+  scheduledExams.push({
+    code: entry.code,
+    name: entry.name,
+    examAt,
+    semester: entry.semester,
+    scheme: entry.scheme,
+    slot: getExamSlot(entry.code),
+    branchSlugs: mappedBranches.map((b) => b.slug),
+    branchLabels: mappedBranches.map((b) => b.short.replace(' & ', ' / ')),
+    st,
+    stKind,
+  });
+}
+
+const initialActive = selectUpcomingExams(scheduledExams, nowMs);
+const initialReadyCount = initialActive.filter((item) => Boolean(item.st)).length;
+const initialVisible = initialActive.slice(0, DEFAULT_VISIBLE_CAP);
+
+const branchCounts = new Map<string, { label: string; count: number }>();
+for (const item of initialActive) {
+  item.branchSlugs.forEach((slug, i) => {
+    const label = item.branchLabels[i] ?? slug.toUpperCase();
+    const prev = branchCounts.get(slug);
+    branchCounts.set(slug, { label, count: (prev?.count ?? 0) + 1 });
+  });
+}
+
+const pad2 = (n: number): string => String(n).padStart(2, '0');
+const initialTimer = (iso: string): string => {
+  const b = getCountdownBreakdown(iso, nowMs);
+  if (b.state !== 'upcoming') return '';
+  if (b.days >= 2) return formatExamCountdown(iso, 'short', 'In ', nowMs);
+  if (b.days === 1) return `In 1d ${b.hours}h ${pad2(b.minutes)}m`;
+  if (b.hours > 0) return `In ${b.hours}h ${pad2(b.minutes)}m ${pad2(b.seconds)}s`;
+  return `In ${b.minutes}m ${pad2(b.seconds)}s`;
+};
+
+const shortBranchPill = (slug: string, fallback: string): string => {
+  const map: Record<string, string> = {
+    cse: 'CSE',
+    ece: 'ECE',
+    eee: 'EEE',
+    me: 'Mechanical',
+    ce: 'Civil',
+    el: 'EL',
+  };
+  return map[slug] ?? fallback;
+};
+
+const cardBranchLabel = (slug: string, fallback: string): string => {
+  const map: Record<string, string> = {
+    cse: 'CSE',
+    ece: 'ECE',
+    eee: 'EEE',
+    me: 'Mech',
+    ce: 'Civil',
+    el: 'EL',
+  };
+  return map[slug] ?? fallback;
+};
+---
+<section
+  id="upcoming"
+  class="upcomingsec"
+  aria-labelledby="upcoming-h"
+  data-upcoming-exams={JSON.stringify(scheduledExams)}
+  hidden={initialActive.length === 0}
+>
+  <div class="up-head">
+    <div class="up-titles">
+      <h2 id="upcoming-h">Upcoming exams</h2>
+      <p class="up-sub" data-upcoming-summary>
+        {initialActive.length > 0 && (
+          initialReadyCount > 0
+            ? `${initialActive.length} ${initialActive.length === 1 ? 'exam' : 'exams'} in the next 7 days · ${initialReadyCount} with forecasts`
+            : `${initialActive.length} ${initialActive.length === 1 ? 'exam' : 'exams'} in the next 7 days`
+        )}
+      </p>
+    </div>
+    <div class="up-filters" role="group" aria-label="Filter upcoming exams" data-upcoming-filters>
+      {initialActive.length > 0 && (
+        <>
+          <button type="button" class="up-pill" data-filter="all" aria-pressed="true">
+            All {initialActive.length}
+          </button>
+          {initialReadyCount > 0 && initialReadyCount < initialActive.length && (
+            <button type="button" class="up-pill" data-filter="ready" aria-pressed="false">
+              Forecasts ready {initialReadyCount}
+            </button>
+          )}
+          {[...branchCounts.entries()].map(([slug, info]) => (
+            <button type="button" class="up-pill" data-filter={slug} aria-pressed="false">
+              {shortBranchPill(slug, info.label)} {info.count}
+            </button>
+          ))}
+        </>
+      )}
+    </div>
+  </div>
+
+  <div class="up-sheet">
+    <ul class="up-list" data-upcoming-list>
+      {initialVisible.map((item) => (
+        <li
+          class:list={['up-item', item.st && 'has-forecast']}
+          data-code={item.code}
+          data-exam-at={item.examAt}
+        >
+          <a class="up-row" href={`/${item.code}/`}>
+            <span class="up-code">{item.code}</span>
+            <span class="up-main">
+              <span class="up-name">{item.name}</span>
+              <span class="up-submeta">
+                {[
+                  item.semester,
+                  item.branchSlugs.slice(0, 2).map((s, i) => cardBranchLabel(s, item.branchLabels[i] ?? s.toUpperCase())).join(' · '),
+                  formatExamShortDateTime(item.examAt),
+                  item.slot,
+                ].filter(Boolean).join(' · ')}
+              </span>
+            </span>
+            <span class="up-meta">
+              <time class:list={['up-cd', examStatusKind(item.examAt, nowMs)]} datetime={item.examAt} data-up-cd={item.examAt}>
+                {initialTimer(item.examAt)}
+              </time>
+              <span class={`st chip-s ${item.stKind}`}>{item.st ?? 'Syllabus'}</span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <div class="up-more-wrap" data-upcoming-more-wrap hidden={initialActive.length <= DEFAULT_VISIBLE_CAP}>
+    <button type="button" class="up-more-btn" data-upcoming-more aria-expanded="false">
+      Show all {initialActive.length} exams
+    </button>
+  </div>
+</section>
+
+<script>
+  import { initUpcomingExams } from '../scripts/upcoming.ts';
+  initUpcomingExams();
+</script>
+
+<style>
+  .upcomingsec {
+    display: grid;
+    gap: 16px;
+    align-content: start;
+    min-width: 0;
+  }
+  .upcomingsec[hidden] { display: none; }
+  .up-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 12px 24px;
+    min-width: 0;
+  }
+  .up-titles {
+    display: grid;
+    gap: 4px;
+    min-width: 0;
+  }
+  .up-titles h2 {
+    font-size: var(--fs-xl);
+    font-weight: 600;
+  }
+  .up-sub {
+    margin: 0;
+    color: var(--muted);
+    font-size: var(--fs-xs);
+  }
+  .up-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding: 4px;
+    border-radius: var(--r-ctl);
+    background: var(--surface-2);
+    max-width: 100%;
+    min-width: 0;
+  }
+  :global(.up-pill) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--muted);
+    font: 500 var(--fs-xs)/1 var(--font);
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+  }
+  :global(.up-pill:hover) { color: var(--fg); }
+  :global(.up-pill[aria-pressed="true"]) {
+    background: var(--surface);
+    color: var(--fg);
+  }
+
+  .up-sheet {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r-sheet);
+    overflow: hidden;
+  }
+  .up-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  :global(.up-item + .up-item) {
+    border-top: 1px solid var(--line);
+  }
+  :global(.up-item.has-forecast .up-row) {
+    box-shadow: inset 3px 0 0 var(--accent);
+  }
+  :global(.up-row) {
+    display: grid;
+    grid-template-columns: 7rem minmax(0, 1fr) auto;
+    gap: 4px 16px;
+    align-items: center;
+    min-height: 64px;
+    padding: 12px 20px;
+    color: var(--fg);
+    text-decoration: none;
+    transition: background-color var(--t-fast) var(--ease);
+  }
+  :global(.up-row:hover) {
+    background: var(--surface-2);
+  }
+  :global(.up-row:hover .up-name) {
+    color: var(--accent);
+  }
+  :global(.up-code) {
+    font: 500 0.875rem/1.4 var(--mono);
+    color: var(--muted);
+  }
+  :global(.up-item.has-forecast .up-code) {
+    color: var(--fg);
+  }
+  :global(.up-main) {
+    display: grid;
+    gap: 2px;
+    min-width: 0;
+  }
+  :global(.up-name) {
+    font: 500 var(--fs-base)/1.35 var(--font);
+    color: var(--fg);
+    transition: color var(--t-fast) var(--ease);
+  }
+  :global(.up-submeta) {
+    font: 400 var(--fs-xs)/1.35 var(--font);
+    color: var(--muted);
+  }
+  :global(.up-meta) {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+    text-align: right;
+  }
+  :global(.up-cd) {
+    font: 600 var(--fs-xs)/1.3 var(--font);
+    font-variant-numeric: tabular-nums;
+    color: var(--fg);
+    white-space: nowrap;
+  }
+  :global(.up-cd.soon) {
+    color: var(--accent);
+  }
+
+  .up-more-wrap {
+    justify-self: start;
+  }
+  .up-more-wrap[hidden] { display: none; }
+  .up-more-btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1px solid var(--line);
+    border-radius: var(--r-ctl);
+    background: var(--surface);
+    color: var(--fg);
+    font: 500 var(--fs-xs)/1 var(--font);
+    cursor: pointer;
+    transition: background-color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
+  }
+  .up-more-btn:hover { background: var(--surface-2); border-color: var(--muted); }
+  .up-more-btn:active { transform: scale(0.98); }
+
+  @media (max-width: 767px) {
+    .up-filters {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+      width: 100%;
+    }
+    .up-filters::-webkit-scrollbar { display: none; }
+    :global(.up-pill) { min-height: 40px; }
+    :global(.up-row) {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 6px;
+      padding: 12px 16px;
+    }
+    :global(.up-meta) {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      text-align: left;
+    }
+  }
+</style>
