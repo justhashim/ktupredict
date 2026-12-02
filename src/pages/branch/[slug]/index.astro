@@ -40,15 +40,15 @@ const options = SCHEMES.map((s) => ({ ...s, count: cat.filter((e) => e.scheme ==
   import '../../../scripts/scheme.ts';
 </script>
 <style>
-  .bhead { display: grid; gap: var(--s4); }
-  .title { display: flex; gap: var(--s4); align-items: center; }
+  .bhead { display: grid; gap: 16px; }
+  .title { display: flex; gap: 16px; align-items: center; }
   .icon { flex: none; display: grid; place-items: center; width: 36px; height: 36px; color: var(--muted); align-self: start; }
-  .title h1 { margin-bottom: var(--s1); }
-  .schemes { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: var(--s3); max-width: 760px; }
-  .scheme { display: grid; gap: var(--s1); padding: var(--s4); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-sheet); color: var(--fg); position: relative; transition: background-color var(--t-fast); }
+  .title h1 { margin-bottom: 4px; font-weight: 600; }
+  .schemes { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 12px; max-width: 760px; }
+  .scheme { display: grid; gap: 4px; padding: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-sheet); color: var(--fg); position: relative; transition: background-color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease); }
   .scheme:hover { background: var(--surface-2); }
-  .scheme::after { content: ""; position: absolute; right: var(--s4); top: var(--s5); width: 8px; height: 8px; border-top: 1.5px solid var(--muted); border-right: 1.5px solid var(--muted); transform: rotate(45deg); }
-  .lbl { font: 600 1rem/1.4 var(--mono); }
+  .scheme::after { content: ""; position: absolute; right: 16px; top: 20px; width: 8px; height: 8px; border-top: 1.5px solid var(--muted); border-right: 1.5px solid var(--muted); transform: rotate(45deg); }
+  .lbl { font: 500 1rem/1.4 var(--mono); }
   .cnt { font-size: var(--fs-xs); color: var(--muted); }
   :global(.scheme[data-last]) { border-color: var(--blue); }
 </style>

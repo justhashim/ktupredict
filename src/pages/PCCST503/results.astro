@@ -108,31 +108,31 @@ const sections = [
   h1, h2, h3, p { margin: 0; }
   h1 { max-width: 29ch; font: 650 clamp(2rem, 5vw, 3.75rem)/1.06 var(--display); letter-spacing: -.035em; text-wrap: balance; }
   h2 { font: 650 clamp(1.3rem, 3vw, 1.65rem)/1.2 var(--display); }
-  .back { display: inline-flex; gap: var(--s2); align-items: center; min-height: 44px; justify-self: start; }
-  .context, .number { font: 650 .875rem/1.5 var(--mono); }
+  .back { display: inline-flex; gap: 8px; align-items: center; min-height: 44px; justify-self: start; }
+  .context, .number { font: 600 .875rem/1.5 var(--mono); }
   .context, .intro, .detail, .marks, li p, dt { color: var(--muted); }
   .byline { color: var(--muted); font-size: .875rem; }
-  .scores { display: grid; gap: var(--s3); grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .score { display: grid; align-content: start; gap: var(--s2); padding: var(--s4); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-sheet); }
+  .scores { display: grid; gap: 12px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .score { display: grid; align-content: start; gap: 8px; padding: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-sheet); }
   .score.combined { border-color: var(--accent); }
   .score h3 { font-size: 1rem; }
-  .figure { display: flex; gap: var(--s2); justify-content: space-between; align-items: baseline; font-variant-numeric: tabular-nums; }
-  .figure strong { font: 700 2.25rem/1.15 var(--display); }
+  .figure { display: flex; gap: 8px; justify-content: space-between; align-items: baseline; font-variant-numeric: tabular-nums; }
+  .figure strong { font: 600 2.25rem/1.15 var(--display); }
   .figure strong span { font-size: 1rem; color: var(--muted); }
   meter { inline-size: 100%; block-size: .65rem; accent-color: var(--accent); }
   meter::-webkit-meter-bar { background: var(--surface-2); border: 0; }
   meter::-webkit-meter-optimum-value { background: var(--accent); border-radius: 4px; }
   meter::-moz-meter-bar { background: var(--accent); border-radius: 4px; }
   .detail, .takeaway, td span, .marks, li p, dl { font-size: .875rem; }
-  table { width: 100%; border-collapse: collapse; background: var(--surface); font-variant-numeric: tabular-nums; }
-  th, td { padding: var(--s3) var(--s2); border-bottom: 1px solid var(--line); text-align: center; }
+  table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-sheet); font-variant-numeric: tabular-nums; }
+  th, td { padding: 12px 8px; border-bottom: 1px solid var(--line); text-align: center; }
   th:first-child { text-align: left; }
   thead th, tbody th { font-size: .875rem; }
-  td:last-child { font-weight: 750; }
+  td:last-child { font-weight: 600; }
   td span { color: var(--muted); }
   .method { max-width: 75ch; }
   .questions { list-style: none; display: grid; margin: 0; padding: 0; }
-  .questions li { padding: var(--s4) 0; border-top: 1px solid var(--line); }
+  .questions li { padding: 16px 0; border-top: 1px solid var(--line); }
   .questions h3 { display: grid; grid-template-columns: 3rem minmax(0, 1fr) auto; gap: var(--s2); font-size: 1rem; }
   .marks { white-space: nowrap; font-weight: 500; }
   dl { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s5); margin: var(--s2) 0; }

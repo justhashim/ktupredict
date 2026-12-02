@@ -59,8 +59,8 @@
 .tools[data-js][data-ready] { visibility: visible; }
 .tgroup { display: grid; gap: var(--s1); }
 .tlabel { margin: 0; font: 500 var(--fs-xs)/1.4 var(--body); color: var(--muted); }
-.seg { display: inline-grid; grid-auto-flow: column; grid-auto-columns: minmax(44px, 1fr); padding: 3px; gap: 2px; background: var(--surface-2); border-radius: var(--r-ctl); }
-.seg button { font: 600 0.9rem var(--body); border: 0; background: transparent; color: var(--muted); padding: 0 var(--s3); min-height: 44px; cursor: pointer; white-space: nowrap; border-radius: calc(var(--r-ctl) - 2px); transition: background-color var(--t-mid) var(--ease), color var(--t-mid) var(--ease); }
+.seg { display: inline-grid; grid-auto-flow: column; grid-auto-columns: minmax(44px, 1fr); padding: 4px; gap: 2px; background: var(--surface-2); border-radius: var(--r-ctl); }
+.seg button { font: 500 0.9rem var(--body); border: 0; background: transparent; color: var(--muted); padding: 0 12px; min-height: 44px; cursor: pointer; white-space: nowrap; border-radius: 6px; transition: background-color var(--t-mid) var(--ease), color var(--t-mid) var(--ease); }
 .seg button:hover { color: var(--fg); }
 .seg button[aria-pressed="true"] { background: var(--surface); color: var(--fg); }
 

@@ -19,7 +19,7 @@ const qr = `data:image/svg+xml,${encodeURIComponent(renderSVG(paymentUrl, { bord
     <header>
       <span class="chai-mark"><ChaiIcon size={28} /></span>
       <h1>Buy me a chaya</h1>
-      <p class="lede">If KTUPredict saved you time before an exam, a chaya helps me keep new forecasts coming.</p>
+      <p class="lede">If KTUPredict saved you time before an exam, a chaya helps me keep new forecasts coming</p>
     </header>
 
     <section class="payment" aria-labelledby="pay-heading">
@@ -120,13 +120,13 @@ const qr = `data:image/svg+xml,${encodeURIComponent(renderSVG(paymentUrl, { bord
 </script>
 
 <style>
-  .support-page { max-width: 48rem; gap: var(--s5); }
+  .support-page { max-width: 48rem; gap: 24px; }
   .chai-mark {
     display: inline-grid;
     place-items: center;
     width: 48px;
     height: 48px;
-    margin-bottom: var(--s4);
+    margin-bottom: 16px;
     border-radius: var(--r-sheet);
     background: var(--chai);
     color: var(--chai-fg);
@@ -135,77 +135,79 @@ const qr = `data:image/svg+xml,${encodeURIComponent(renderSVG(paymentUrl, { bord
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: start;
-    gap: var(--s5);
-    padding: var(--s5);
+    gap: 24px;
+    padding: 24px;
     border: 1px solid var(--line);
     border-radius: var(--r-sheet);
     background: var(--surface);
   }
   h2 { font-size: var(--fs-lg); }
-  .payment-details > p { margin: var(--s2) 0 0; color: var(--muted); }
-  fieldset { min-width: 0; margin: var(--s4) 0 0; padding: 0; border: 0; }
-  legend { margin-bottom: var(--s2); padding: 0; font-size: var(--fs-xs); font-weight: 650; }
-  .amount-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s2); }
+  .payment-details > p { margin: 8px 0 0; color: var(--muted); }
+  fieldset { min-width: 0; margin: 16px 0 0; padding: 0; border: 0; }
+  legend { margin-bottom: 8px; padding: 0; font-size: var(--fs-xs); font-weight: 600; }
+  .amount-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .amount-option {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: var(--s2);
+    gap: 8px;
     min-height: 44px;
-    padding: 0 var(--s3);
+    padding: 0 12px;
     border: 1px solid var(--line);
     border-radius: var(--r-ctl);
     font-size: var(--fs-xs);
-    font-weight: 650;
+    font-weight: 600;
     cursor: pointer;
+    transition: background-color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease);
   }
   .any-amount { grid-column: 1 / -1; justify-self: start; }
   .amount-options label:hover .amount-option { background: var(--surface-2); }
   .amount-options input:checked + .amount-option { border-color: var(--accent); background: var(--accent-soft); }
   .amount-options input:focus-visible + .amount-option { outline: 3px solid var(--focus); outline-offset: 2px; }
-  .note-field { display: grid; gap: var(--s2); margin-top: var(--s4); }
-  .note-field label { font-size: var(--fs-xs); font-weight: 650; }
+  .note-field { display: grid; gap: 8px; margin-top: 16px; }
+  .note-field label { font-size: var(--fs-xs); font-weight: 600; }
   .note-field label span { color: var(--muted); font-weight: 400; }
   .note-field input {
     width: 100%;
     min-height: 44px;
-    padding: 0 var(--s3);
+    padding: 0 12px;
     border: 1px solid var(--line);
     border-radius: var(--r-ctl);
     background: var(--bg);
     color: var(--fg);
     font: inherit;
   }
-  .pay { margin-top: var(--s4); background: var(--chai); color: var(--chai-fg); }
+  .pay { margin-top: 16px; background: var(--chai); color: var(--chai-fg); }
   .pay:hover { background: var(--chai-hover); }
   .mobile-payment { display: none; }
-  .mobile-payment p, .copy-status { margin: var(--s2) 0 0; color: var(--muted); font-size: var(--fs-xs); }
+  .mobile-payment p, .copy-status { margin: 8px 0 0; color: var(--muted); font-size: var(--fs-xs); }
   .upi {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--s2) var(--s4);
-    margin-top: var(--s5);
-    padding-top: var(--s3);
+    gap: 8px 16px;
+    margin-top: 24px;
+    padding-top: 12px;
     border-top: 1px solid var(--line);
   }
   .upi p, figure { margin: 0; }
   code { font: var(--fs-xs) var(--mono); user-select: all; }
   .upi button {
     min-height: 44px;
-    padding: 0 var(--s3);
+    padding: 0 12px;
     border: 1px solid var(--line);
     border-radius: var(--r-ctl);
     background: var(--surface);
     color: var(--fg);
     font: 600 var(--fs-xs) var(--font);
     cursor: pointer;
+    transition: background-color var(--t-fast) var(--ease);
   }
   .upi button:hover { background: var(--surface-2); }
   .copy-status:empty { margin: 0; }
   figure { max-width: 100%; text-align: center; }
   figure img { display: block; max-width: 100%; height: auto; margin: 0 auto; }
-  figcaption { margin-top: var(--s2); color: var(--muted); font-size: var(--fs-xs); }
+  figcaption { margin-top: 8px; color: var(--muted); font-size: var(--fs-xs); }
   .back { justify-self: start; min-height: 44px; display: flex; align-items: center; text-decoration: underline; }
   @media (max-width: 559px), (pointer: coarse) {
     .mobile-payment { display: block; }
