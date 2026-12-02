@@ -12,13 +12,11 @@ const { items } = Astro.props;
 </nav>
 <style>
   .crumbs { min-width: 0; }
-  .crumbs ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 0; font-size: var(--fs-xs); font-weight: 600; color: var(--muted); }
+  .crumbs ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0; font-size: var(--fs-xs); font-weight: 600; color: var(--muted); }
   .crumbs li { display: flex; align-items: center; min-height: 44px; white-space: nowrap; }
-  .crumbs li + li::before { content: "/" / ""; margin: 0 8px; color: var(--rule); }
+  /* the separator trails each step, so a wrapped line starts with a link, not a stray slash */
+  .crumbs li:not(:last-child)::after { content: "/" / ""; margin: 0 8px; color: var(--rule); }
   .crumbs [aria-current] { color: var(--fg); }
-  /* one line on phones: the trail scrolls sideways instead of orphaning its last step */
-  .crumbs ol { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
-  .crumbs ol::-webkit-scrollbar { display: none; }
   .crumbs a { color: var(--blue); text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
   .crumbs a:hover { color: var(--fg); }
 </style>

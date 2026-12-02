@@ -46,6 +46,7 @@ const sems = SEMESTERS.map((s) => {
   </div>
 </Base>
 <style>
+  @media (max-width: 479px) { .title > .icon { display: none; } }
   .bhead { display: grid; gap: 16px; }
   .title { display: flex; gap: 16px; align-items: center; }
   .icon { flex: none; display: grid; place-items: center; width: 36px; height: 36px; color: var(--muted); align-self: start; }

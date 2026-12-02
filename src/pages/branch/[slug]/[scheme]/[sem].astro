@@ -161,6 +161,7 @@ const pad2 = (v: number) => String(v).padStart(2, '0');
   </div>
 </Base>
 <style>
+  @media (max-width: 479px) { .title > .icon { display: none; } }
   .shead { display: grid; gap: 12px; }
   .title { display: flex; gap: 12px; align-items: center; }
   .title h1 { font-weight: 600; }
