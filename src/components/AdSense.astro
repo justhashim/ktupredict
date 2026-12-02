@@ -1,0 +1,7 @@
+---
+interface Props { client: string }
+const { client } = Astro.props;
+const src = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${client}`;
+---
+<meta name="google-adsense-account" content={client} />
+<script is:inline async src={src} crossorigin="anonymous"></script>

@@ -8,10 +8,14 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import SearchPalette from '../components/SearchPalette.astro';
 import PostHog from '../components/PostHog.astro';
+import AdSense from '../components/AdSense.astro';
+import { siteAdsConfig } from '../lib/ads.ts';
 import { AUTHOR, SITE } from '../site.config.ts';
 
-interface Props { title: string; description: string; noindex?: boolean; pageType?: 'WebPage' | 'AboutPage' }
-const { title: rawTitle, description: rawDescription, noindex = false, pageType = 'WebPage' } = Astro.props;
+interface Props { title: string; description: string; noindex?: boolean; ads?: boolean; pageType?: 'WebPage' | 'AboutPage' }
+const { title: rawTitle, description: rawDescription, noindex = false, ads = true, pageType = 'WebPage' } = Astro.props;
+// Ads only on pages meant for search: never on noindex pages (support, 404, not-ready courses).
+const adsense = ads && !noindex ? siteAdsConfig() : null;
 // Course text is untrusted: keep angle brackets out of attribute values too.
 const title = rawTitle.replace(/[<>]/g, '');
 const description = rawDescription.replace(/[<>]/g, '');
@@ -150,6 +154,7 @@ const ldJson = JSON.stringify({
     <link rel="manifest" href="/site.webmanifest" />
     {!noindex && <script type="application/ld+json" set:html={ldJson} />}
     <slot name="head" />
+    {adsense && <AdSense client={adsense.client} />}
     {posthogKey && <PostHog apiKey={posthogKey} region={posthogRegion} apiHost={posthogHost} />}
   </head>
   <body>
