@@ -166,8 +166,14 @@ if (dlg && input && list && typeof dlg.showModal === 'function') {
     await load();
     render();
   };
+  // The on-screen keyboard shrinks the visual viewport, not the layout one: size the list to what is
+  // actually visible so the last results can scroll above the keyboard instead of hiding under it.
+  const vv = window.visualViewport;
+  const fit = (): void => { dlg.style.setProperty('--palette-vh', `${Math.round(vv?.height ?? window.innerHeight)}px`); };
   const open = (): void => {
     if (dlg.open) return;
+    fit();
+    vv?.addEventListener('resize', fit);
     opener = document.activeElement instanceof HTMLElement && document.activeElement !== document.body ? document.activeElement : null;
     dlg.showModal();
     setExpanded(true);
@@ -177,6 +183,7 @@ if (dlg && input && list && typeof dlg.showModal === 'function') {
   };
   const close = (): void => { if (dlg.open) dlg.close(); };
   dlg.addEventListener('close', () => {
+    vv?.removeEventListener('resize', fit);
     setExpanded(false);
     const back = opener && opener.isConnected ? opener : (triggers[0] ?? document.body);
     opener = null;

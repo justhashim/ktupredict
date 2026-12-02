@@ -80,7 +80,7 @@
     .p-in input { min-height: 56px; font-size: 1rem; }
     .p-close-key { display: none; }
     .p-close-x { display: block; }
-    .p-list { max-height: calc(100svh - 96px); }
+    .p-list { max-height: calc(100svh - 96px); max-height: calc(var(--palette-vh, 100svh) - 96px); overscroll-behavior: contain; }
     .p-hint { display: none; }
     .p-row { padding-inline: 12px; }
     .p-row .go { display: none; }
