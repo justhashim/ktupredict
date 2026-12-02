@@ -86,3 +86,14 @@ test('sitting day labels follow the IST calendar', () => {
   assert.equal(sessionDayLabel('2026-12-03T09:30:00+05:30', now), 'Tomorrow');
   assert.equal(sessionDayLabel('2026-12-05T13:30:00+05:30', now), 'Sat 5 Dec');
 });
+
+test('trendingEntries keeps rank order, drops unknown, unready or past courses, and needs three', async () => {
+  const { trendingEntries } = await import('../src/scripts/trending.ts');
+  const e = (code: string, live: boolean, archive?: boolean) => ({ code, name: code, old_codes: [], branches: [], semester: 'S5', live, ...(archive ? { archive } : {}) });
+  const index = [e('A', true), e('B', true), e('C', true), e('D', false), e('E', true, true), e('F', true), e('G', true), e('H', true)];
+  assert.deepEqual(trendingEntries(index, ['C', 'D', 'A', 'X', 'E', 'B']).map((x) => x.code), ['C', 'A', 'B']);
+  assert.deepEqual(trendingEntries(index, ['A', 'D', 'E', 'B']), []);
+  assert.deepEqual(trendingEntries(index, ['H', 'G', 'F', 'C', 'B', 'A']).map((x) => x.code), ['H', 'G', 'F', 'C', 'B']);
+  assert.deepEqual(trendingEntries(index, ['A', 'A', 'B']), []);
+  assert.deepEqual(trendingEntries(index, []), []);
+});

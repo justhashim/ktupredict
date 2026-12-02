@@ -2,8 +2,9 @@
 import { getCourses } from '../lib/courses.ts';
 // Quick picks under the box: the courses that are ready now, so a student can tap instead of type.
 // `picks={false}` hides them where the same list already appears on the page (the home hero).
-interface Props { id?: string; mode?: 'course' | 'request'; picks?: boolean }
-const { id = 'search', mode = 'course', picks = true } = Astro.props;
+// `trending` adds a row of chips for the courses students opened most in the last 48 hours; it stays hidden when there is no real trend.
+interface Props { id?: string; mode?: 'course' | 'request'; picks?: boolean; trending?: boolean }
+const { id = 'search', mode = 'course', picks = true, trending = false } = Astro.props;
 const request = mode === 'request';
 const showPicks = picks && !request;
 const picksList = showPicks ? getCourses().map((c) => ({ code: c.code, name: c.name })) : [];
@@ -28,6 +29,11 @@ const picksList = showPicks ? getCourses().map((c) => ({ code: c.code, name: c.n
     <div class="picks">
       <span class="pl">Ready now:</span>
       {picksList.map((p) => <a class="pick" href={`/${p.code}/`} title={p.name}>{p.code}</a>)}
+    </div>
+  )}
+  {trending && !request && (
+    <div class="picks trend-row" data-trend hidden>
+      <span class="pl"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 17 6-6 4 4 8-8" /><path d="M14 7h7v7" /></svg>Trending now<span class="sr-only">, most opened by students in the last 48 hours</span></span>
     </div>
   )}
   {!request && <noscript><p class="sub">Search needs JavaScript. {showPicks ? 'Use the ready courses above or browse by branch below.' : 'Browse by branch below.'}</p></noscript>}
@@ -60,8 +66,18 @@ const picksList = showPicks ? getCourses().map((c) => ({ code: c.code, name: c.n
   .picks { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: var(--fs-xs); color: var(--muted); }
   .pick { display: inline-flex; align-items: center; min-height: 32px; padding: 0 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--fg); font-weight: 600; text-decoration: none; transition: border-color var(--t-fast), background-color var(--t-fast); }
   .pick:hover { border-color: var(--fg); }
+  .trend-row[hidden] { display: none; }
+  .trend-row .pl { display: inline-flex; align-items: center; gap: 6px; }
+  /* chips are built by the script, so the scoped .pick rule cannot reach them */
+  .trend-row :global(.tpick) { display: inline-block; min-height: 44px; line-height: 42px; max-width: 24ch; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--fg); font-weight: 600; text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: border-color var(--t-fast), background-color var(--t-fast); }
+  .trend-row :global(.tpick:hover) { border-color: var(--fg); }
+  @media (prefers-reduced-motion: no-preference) { .trend-row:not([hidden]) { animation: trend-in 240ms ease-out; } }
+  @keyframes trend-in { from { opacity: 0; } to { opacity: 1; } }
   /* rows are built by the script; style them globally inside this component */
   .results :global(.grp) { padding: 10px 10px 4px; font: 600 var(--fs-xs)/1.4 var(--body); color: var(--muted); }
+  .results :global(.grp.trend-grp) { display: flex; align-items: center; gap: 6px; }
+  .results :global(.grp.trend-grp::before) { content: ''; width: 14px; height: 14px; background: currentColor; -webkit-mask: var(--trend-ico) center / contain no-repeat; mask: var(--trend-ico) center / contain no-repeat; }
+  .search { --trend-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 17 6-6 4 4 8-8'/%3E%3Cpath d='M14 7h7v7'/%3E%3C/svg%3E"); }
   .results :global(.opt) { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; align-items: center; padding: 10px 12px; border-radius: 10px; color: var(--fg); text-decoration: none; cursor: pointer; }
   .results :global(.opt[aria-selected="true"]), .results :global(.opt:hover) { background: var(--surface-2); }
   .results :global(.opt .t) { font-weight: 600; min-width: 0; }
