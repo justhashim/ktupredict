@@ -17,6 +17,16 @@
   --accent-panel: light-dark(var(--accent-fill), #161c26);
   --accent-panel-fg: light-dark(var(--accent-fill-fg), #e2ebf5);
   --accent-panel-edge: light-dark(transparent, #2c3547);
+  /* the answer-booklet cover: deep ink with a highlighter mark for what to study first */
+  --ink-bg: light-dark(#15233a, #111a29);
+  --ink-fg: #f3f6fb;
+  --ink-muted: #aebbd0;
+  --ink-line: light-dark(#2c3d58, #26344b);
+  --ink-raise: light-dark(#1d2e4a, #182337);
+  --hl: #ffd84d;
+  --hl-fg: #1e1a05;
+  --hl-soft: light-dark(#fff3c2, #3a3213);
+  --hl-soft-fg: light-dark(#4f3e00, #f6dc7c);
   --ink: var(--fg); --rule: var(--line); --link: var(--accent); --focus: var(--accent);
   --blue: var(--accent);
   --success: light-dark(#365a77, #bdd3ec);
@@ -33,7 +43,7 @@
   --sheet-fg: var(--fg); --sheet-muted: var(--muted); --sheet-line: var(--line);
   --track: var(--surface-2); --bar: var(--accent);
   --font: "Geist Variable", "Geist Fallback", system-ui, sans-serif;
-  --display: var(--font); --body: var(--font);
+  --display: "Archivo Variable", var(--font); --body: var(--font);
   --mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
   --gutter: clamp(16px, 4vw, 32px);
   /* fluid type: scales smoothly from a 360px phone to a 1280px desktop (ratio about 1.2 on phones, 1.25 on desktop) */
@@ -70,6 +80,8 @@
   --accent-panel-fg: #dceaf6;
   --accent-panel-edge: #405772;
   --success-bg: #283b52;
+  --ink-bg: #0f1621;
+  --ink-raise: #172131;
 }
 
 /* status chips */
@@ -80,7 +92,7 @@
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: 16px; }
 body { margin: 0; background: var(--bg); color: var(--fg); overflow-wrap: anywhere; font: 400 var(--fs-base)/1.6 var(--font); font-variant-numeric: tabular-nums; min-height: 100vh; }
-h1, h2, h3 { font-family: var(--font); font-weight: 600; color: var(--fg); text-wrap: balance; margin: 0; line-height: 1.12; letter-spacing: -0.025em; }
+h1, h2, h3 { font-family: var(--display); font-weight: 700; color: var(--fg); text-wrap: balance; margin: 0; line-height: 1.12; letter-spacing: -0.025em; }
 h2 { font-size: var(--fs-xl); }
 h3 { font-size: var(--fs-md); letter-spacing: 0; }
 h1 { font-size: var(--fs-3xl); }
