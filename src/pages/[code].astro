@@ -344,9 +344,10 @@ const description = course && hasMlResults
   .exam-clock.soon .ec-cell:last-child .ec-v { color: var(--hl); }
   .revise { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px 16px; width: 100%; max-width: 36rem; padding-top: 16px; border-top: 1px solid var(--ink-line); }
   .revise[hidden] { display: none; }
-  /* With JS on, revise.ts and focus.ts always reveal the meter and the focus button: lay them out
-     (invisible) from the first paint so revealing them does not push the page down (CLS). */
-  :global(.js) .revise[hidden] { display: grid; visibility: hidden; }
+  /* With JS on, revise.ts always reveals the meter. It is server-rendered in its first-visit state,
+     so show it from the first paint: hiding it until the script ran pushed the page down (CLS) and,
+     as the largest text block, held LCP back until the scripts had run. */
+  :global(.js) .revise[hidden] { display: grid; }
   .revise-text { margin: 0; color: var(--ink-muted); font-size: .9375rem; }
   .revise-text strong { color: var(--ink-fg); font: 700 1.25rem/1 var(--display); margin-right: 2px; }
   .revise-left { color: var(--hl); font-weight: 600; margin-left: 8px; }
@@ -366,6 +367,7 @@ const description = course && hasMlResults
   .focus-start:hover { filter: brightness(1.05); }
   .focus-start:active { transform: scale(0.98); }
   .focus-start[hidden] { display: none; }
+  /* the focus button does nothing until focus.ts runs: keep its space, show it once it works */
   :global(.js) .focus-start[hidden] { display: inline-flex; visibility: hidden; }
   :global(.focus-on) .focus-start { display: none; }
 
