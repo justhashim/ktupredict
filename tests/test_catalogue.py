@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import Mock, patch
 
-from exporter.catalogue import CORE_BRANCHES, filter_catalogue, normalise_branch, run_catalogue, scheme_of
+from exporter.catalogue import CORE_BRANCHES, filter_catalogue, is_lab_course, normalise_branch, run_catalogue, scheme_of
 
 
 class CatalogueTests(unittest.TestCase):
@@ -46,9 +46,15 @@ class CatalogueTests(unittest.TestCase):
             {"code": "ITT201", "name": "IT thing", "sem": "S3", "branch": "IT"},
             {"code": "PCCST502", "name": "Design and Analysis of Algorithms", "sem": "S5", "branch": "CSE"},
             {"code": "GAMAT301", "name": "Maths 3", "sem": "S3", "branch": "CSE"},
+            {"code": "PCCSL507", "name": "Networks Lab", "sem": "S5", "branch": "CSE"},
+            {"code": "CS202", "name": "Data Structures Lab", "sem": "S3", "branch": "CSE"},
+            {"code": "GXESL106", "name": "Basic Electrical and Electronics Engineering Workshop", "sem": "S1", "branch": "EL"},
+            {"code": "PECST521", "name": "Software Project Management", "sem": "S5", "branch": "CSE"},
         ]
         out = filter_catalogue(raw)
-        self.assertEqual([e["code"] for e in out], ["GAMAT301", "MA101", "PCCST502"])
+        self.assertEqual([e["code"] for e in out], ["GAMAT301", "MA101", "PCCST502", "PECST521"])
+        self.assertTrue(is_lab_course("PCMEL307", "Computer Aided Machine Drawing & Modelling"))
+        self.assertFalse(is_lab_course("PECST521", "Software Project Management"))
         ma = out[1]
         self.assertEqual(ma, {"code": "MA101", "name": "Maths 1", "branches": [
             "Computer Science and Engineering", "Electronics and Communication Engineering"],
