@@ -90,13 +90,14 @@ def pick_papers(subject):
             if not isinstance(paper, dict) or not is_doc_url(paper.get("href")):
                 continue
             label = paper.get("label", "").strip()
-            year = paper.get("year") or group.get("year")
+            # SAC's year is the batch (admission year), not when the paper was set.
+            batch = paper.get("year") or group.get("year")
             kind = {"Model Question Paper": "model", "Series 1": "series1", "Series 2": "series2"}.get(label)
-            if kind and (kind not in newest or year > newest[kind]["year"]):
-                newest[kind] = {"url": paper["href"], "year": year}
+            if kind and (kind not in newest or batch > newest[kind]["batch"]):
+                newest[kind] = {"url": paper["href"], "batch": batch}
     doc = {}
     if "model" in newest:
-        doc["model"] = newest["model"]
+        doc["model"] = {"url": newest["model"]["url"]}
     series = [newest[k] for k in ("series1", "series2") if k in newest]
     if series:
         doc["series"] = series
@@ -167,6 +168,31 @@ def sac_syllabi():
     return found
 
 
+MONTHS = ["January", "February", "March", "April", "May", "June", "July",
+          "August", "September", "October", "November", "December"]
+# A month written in full or as a common abbreviation ("Feb", "Sept"), then a year: never "Marks 2025".
+MONTH_NAMES = "|".join(sorted({*MONTHS, *(m[:3] for m in MONTHS), "Sept"}, key=len, reverse=True))
+MONTH_YEAR = re.compile(r"\b(" + MONTH_NAMES + r")\.?[\s,'-]*(20\d\d)\b", re.I)
+NUMERIC_DATE = re.compile(r"\b\d{1,2}[./-](\d{1,2})[./-](20\d\d)\b")
+
+
+def exam_held(pdf_text):
+    """'First Internal Exam - FEBRUARY 2025' -> 'February 2025'; None when the paper names no date."""
+    m = MONTH_YEAR.search(pdf_text)
+    if m:
+        return f"{MONTHS[[x[:3].lower() for x in MONTHS].index(m.group(1)[:3].lower())]} {m.group(2)}"
+    m = NUMERIC_DATE.search(pdf_text)
+    if m and 1 <= int(m.group(1)) <= 12:
+        return f"{MONTHS[int(m.group(1)) - 1]} {m.group(2)}"
+    return None
+
+
+def pdf_text(pdf, last_page=None):
+    cmd = ["pdftotext", "-layout"] + (["-l", str(last_page)] if last_page else []) + [str(pdf), "-"]
+    txt = subprocess.run(cmd, capture_output=True, text=True)
+    return txt.stdout if txt.returncode == 0 else ""
+
+
 def syllabus_page(pdf_text, code):
     """1-based page of the first mention of the course code, or None for scanned PDFs."""
     for i, page in enumerate(pdf_text.split("\f")):
@@ -177,7 +203,7 @@ def syllabus_page(pdf_text, code):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--pages", action="store_true", help="download syllabus PDFs to link each course's own page")
+    ap.add_argument("--pages", action="store_true", help="download PDFs to link each course's syllabus page and date each series paper")
     ap.add_argument("--cache", help="keep downloaded syllabus PDFs in this folder between runs")
     args = ap.parse_args()
 
@@ -197,8 +223,7 @@ def main():
             pdf = cache / f"{key[0]}-{key[1]}.pdf"
             if not pdf.exists():
                 pdf.write_bytes(fetch(asset_of(syllabi[key])))
-            txt = subprocess.run(["pdftotext", "-layout", str(pdf), "-"], capture_output=True, text=True)
-            return key, (txt.stdout if txt.returncode == 0 else "")
+            return key, pdf_text(pdf)
 
         with ThreadPoolExecutor(max_workers=12) as pool:
             texts = dict(pool.map(page_text, wanted))
@@ -217,9 +242,32 @@ def main():
         if doc:
             out[c["code"]] = doc
 
+    if args.pages:
+        # Series papers carry the month they were held; read it off the first page.
+        papers_cache = cache / "papers"
+        papers_cache.mkdir(exist_ok=True)
+
+        def held(series):
+            pdf = papers_cache / (re.sub(r"[^A-Za-z0-9._-]+", "_", asset_of(series["url"]).rsplit("/", 1)[-1]))
+            if not pdf.exists():
+                try:
+                    pdf.write_bytes(fetch(asset_of(series["url"])))
+                except subprocess.CalledProcessError:
+                    return series, None
+            return series, exam_held(pdf_text(pdf, last_page=1))
+
+        every = [s for d in out.values() for s in d.get("series", [])]
+        with ThreadPoolExecutor(max_workers=12) as pool:
+            for series, when in pool.map(held, every):
+                if when:
+                    series["held"] = when
+
     OUT.write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n")
     papers = sum(1 for d in out.values() if "model" in d or "series" in d)
-    print(f"{len(out)} courses with documents, {papers} with papers -> {OUT.relative_to(ROOT)}")
+    series = [s for d in out.values() for s in d.get("series", [])]
+    dated = sum(1 for s in series if "held" in s)
+    print(f"{len(out)} courses with documents, {papers} with papers, {dated}/{len(series)} series papers dated"
+          f" -> {OUT.relative_to(ROOT)}")
 
 
 if __name__ == "__main__":

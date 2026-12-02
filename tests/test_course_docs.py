@@ -87,11 +87,27 @@ class PickTest(unittest.TestCase):
             ]},
         ]}
         doc = bcd.pick_papers(subject)
-        self.assertEqual(doc["model"], {"url": url("m-2024.pdf"), "year": 2024})
-        self.assertEqual([s["url"] for s in doc["series"]], [url("s1-2025.pdf"), url("s2-2024.pdf")])
+        # The model paper carries no year; series papers keep SAC's year as their batch.
+        self.assertEqual(doc["model"], {"url": url("m-2024.pdf")})
+        self.assertEqual(doc["series"], [{"url": url("s1-2025.pdf"), "batch": 2025}, {"url": url("s2-2024.pdf"), "batch": 2024}])
 
     def test_nothing_usable(self):
         self.assertEqual(bcd.pick_papers({"yearGroups": [{"year": 2025, "papers": ["$ref"]}]}), {})
+
+
+class ExamHeldTest(unittest.TestCase):
+    def test_reads_month_and_year(self):
+        self.assertEqual(bcd.exam_held("First Internal Exam - FEBRUARY 2025"), "February 2025")
+        self.assertEqual(bcd.exam_held("First Class test - August 2025"), "August 2025")
+        self.assertEqual(bcd.exam_held("SERIES TEST II  Sept. 2025"), "September 2025")
+        self.assertEqual(bcd.exam_held("December, 2025"), "December 2025")
+        self.assertEqual(bcd.exam_held("Date: 12-09-2025"), "September 2025")
+
+    def test_rejects_lookalikes(self):
+        self.assertIsNone(bcd.exam_held("Max. Marks 2025"))
+        self.assertIsNone(bcd.exam_held("Decimal 2025"))
+        self.assertIsNone(bcd.exam_held("Date: 12-13-2025"))
+        self.assertIsNone(bcd.exam_held(""))
 
 
 class RefsAndPagesTest(unittest.TestCase):
