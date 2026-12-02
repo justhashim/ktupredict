@@ -1179,6 +1179,15 @@
   "scheme": "2024"
  },
  {
+  "code": "GAMAT101",
+  "name": "Mathematics for Computer and Information Science - 1",
+  "branches": [
+   "Computer Science and Engineering"
+  ],
+  "semester": "S1",
+  "scheme": "2024"
+ },
+ {
   "code": "GAMAT201",
   "name": "Mathematics for Information Science - 2",
   "branches": [
@@ -1294,6 +1303,9 @@
   "name": "Introduction to Artificial Intelligence and Data Science",
   "branches": [
    "Electronics and Communication Engineering",
+   "Electrical and Electronics Engineering",
+   "Mechanical Engineering",
+   "Civil Engineering",
    "Electrical and Computer Engineering"
   ],
   "semester": "S3",
@@ -1353,6 +1365,9 @@
   "name": "Mathematics for Electrical Science and Physical Science - 1",
   "branches": [
    "Electronics and Communication Engineering",
+   "Electrical and Electronics Engineering",
+   "Mechanical Engineering",
+   "Civil Engineering",
    "Electrical and Computer Engineering"
   ],
   "semester": "S1",
@@ -1373,6 +1388,9 @@
   "name": "Mathematics for Electrical Science and Physical Science - 3",
   "branches": [
    "Electronics and Communication Engineering",
+   "Electrical and Electronics Engineering",
+   "Mechanical Engineering",
+   "Civil Engineering",
    "Electrical and Computer Engineering"
   ],
   "semester": "S3",
@@ -3453,7 +3471,11 @@
   "code": "UCEST105",
   "name": "Algorithmic Thinking with Python",
   "branches": [
+   "Computer Science and Engineering",
    "Electronics and Communication Engineering",
+   "Electrical and Electronics Engineering",
+   "Mechanical Engineering",
+   "Civil Engineering",
    "Electrical and Computer Engineering"
   ],
   "semester": "S1",
@@ -3483,7 +3505,11 @@
   "code": "UCHUT346",
   "name": "Engineering Economics",
   "branches": [
+   "Computer Science and Engineering",
    "Electronics and Communication Engineering",
+   "Electrical and Electronics Engineering",
+   "Mechanical Engineering",
+   "Civil Engineering",
    "Electrical and Computer Engineering"
   ],
   "semester": "S3",
@@ -3493,7 +3519,11 @@
   "code": "UCHUT347",
   "name": "Engineering Ethics and Sustainable Development",
   "branches": [
+   "Computer Science and Engineering",
+   "Electronics and Communication Engineering",
    "Electrical and Electronics Engineering",
+   "Mechanical Engineering",
+   "Civil Engineering",
    "Electrical and Computer Engineering"
   ],
   "semester": "S3",
