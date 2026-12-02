@@ -10,43 +10,31 @@ if ARGV[3] == 'sample' then redis.call('HINCRBY', KEYS[1], ARGV[1] .. ':samples'
 redis.call('EXPIRE', KEYS[1], 2678400)
 return 1`;
 
-// Trending: the course pages opened most in the last 48 hours at most, summed from the same daily totals.
-// The totals are UTC-day buckets, so today plus yesterday covers between 24 and 48 hours, never more.
-// Lowercase main pages (home, branch, about) and timing samples never match the field pattern.
-const TRENDING_DAYS = 2;
+// Trending: the course pages the most students opened in the last 48 hours, from PostHog's own $pageview events.
+// Unique visitors, not views, so one student refreshing a page cannot make it trend.
 const TRENDING_MAX = 5;
 // Below these, the list says nothing true about other students, so it stays empty and the page shows Ready now.
-const TRENDING_MIN_VIEWS = 10;
+const TRENDING_MIN_STUDENTS = 5;
 const TRENDING_MIN_COURSES = 3;
 const TRENDING_TTL = 900;
-const sumViews = `
-local totals = {}
-for _, key in ipairs(KEYS) do
-  local h = redis.call('HGETALL', key)
-  for i = 1, #h, 2 do
-    local page = string.match(h[i], '^([A-Z0-9]+):%a+:view_%a+$')
-    if page then totals[page] = (totals[page] or 0) + tonumber(h[i + 1]) end
-  end
-end
-local out = {}
-for page, n in pairs(totals) do out[#out + 1] = page; out[#out + 1] = n end
-return out`;
+// Course pages are /CODE/ (plus /study/CODE/... and /print/CODE/...). Lowercase pages such as /about/ never match.
+export const TRENDING_QUERY = `SELECT extract(properties.$pathname, '^/(?:study/|print/)?([A-Z0-9]{2,16})(?:/|$)') AS code,
+  count(DISTINCT distinct_id) AS students
+FROM events
+WHERE event = '$pageview' AND timestamp > now() - INTERVAL 48 HOUR AND code != ''
+GROUP BY code ORDER BY students DESC LIMIT 20`;
 
-/** Top course codes from a flat [code, views, code, views, ...] list, or none when too few courses have real traffic. */
-export function pickTrending(flat) {
-  const rows = [];
-  for (let i = 0; i + 1 < (flat?.length ?? 0); i += 2) {
-    const code = String(flat[i]);
-    const views = Number(flat[i + 1]);
-    if (/^[A-Z0-9]{2,16}$/.test(code) && Number.isFinite(views) && views >= TRENDING_MIN_VIEWS) rows.push({ code, views });
+/** Top course codes from PostHog rows [[code, students], ...], or none when too few courses have real traffic. */
+export function pickTrending(rows) {
+  const ok = [];
+  for (const row of Array.isArray(rows) ? rows : []) {
+    if (!Array.isArray(row)) continue;
+    const code = String(row[0]);
+    const students = Number(row[1]);
+    if (/^[A-Z0-9]{2,16}$/.test(code) && Number.isFinite(students) && students >= TRENDING_MIN_STUDENTS) ok.push({ code, students });
   }
-  if (rows.length < TRENDING_MIN_COURSES) return [];
-  return rows.sort((a, b) => b.views - a.views || a.code.localeCompare(b.code)).slice(0, TRENDING_MAX).map((r) => r.code);
-}
-
-function trendingKeys(now = new Date()) {
-  return Array.from({ length: TRENDING_DAYS }, (_, i) =>
-    `ktu:audience:${new Date(now.getTime() - i * 86400000).toISOString().slice(0, 10)}`);
+  if (ok.length < TRENDING_MIN_COURSES) return [];
+  return ok.sort((a, b) => b.students - a.students || a.code.localeCompare(b.code)).slice(0, TRENDING_MAX).map((r) => r.code);
 }
 
 async function trending(request, env, ctx) {
@@ -57,18 +45,22 @@ async function trending(request, env, ctx) {
   const cacheKey = new Request(new URL('/api/trending', request.url));
   const hit = await cache?.match(cacheKey);
   if (hit) return hit;
-  const { UPSTASH_REDIS_REST_URL, UPSTASH_REDIS_REST_TOKEN } = env;
   const fail = () => new Response(JSON.stringify({ courses: [] }), {
     status: 503, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' },
   });
-  if (!UPSTASH_REDIS_REST_URL || !UPSTASH_REDIS_REST_TOKEN) return fail();
+  const { POSTHOG_PROJECT_ID, POSTHOG_PERSONAL_API_KEY } = env;
+  if (!/^\d+$/.test(String(POSTHOG_PROJECT_ID ?? '')) || !POSTHOG_PERSONAL_API_KEY) return fail();
+  const region = (env.POSTHOG_REGION || env.PUBLIC_POSTHOG_REGION) === 'us' ? 'us' : 'eu';
   let courses;
   try {
-    const redis = new Redis({
-      url: UPSTASH_REDIS_REST_URL, token: UPSTASH_REDIS_REST_TOKEN, signal: AbortSignal.timeout(3000),
-      retry: false, enableAutoPipelining: false, automaticDeserialization: false,
+    const r = await fetch(`https://${region}.posthog.com/api/projects/${POSTHOG_PROJECT_ID}/query/`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${POSTHOG_PERSONAL_API_KEY}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ query: { kind: 'HogQLQuery', query: TRENDING_QUERY }, name: 'ktupredict trending' }),
+      signal: AbortSignal.timeout(5000),
     });
-    courses = pickTrending(await redis.eval(sumViews, trendingKeys(), []));
+    if (!r.ok) return fail();
+    courses = pickTrending((await r.json())?.results);
   } catch { return fail(); }
   const res = new Response(JSON.stringify({ courses }), {
     headers: { 'Content-Type': 'application/json', 'Cache-Control': `public, max-age=${TRENDING_TTL}`, 'X-Robots-Tag': 'noindex' },
