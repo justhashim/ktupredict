@@ -12,7 +12,8 @@ import SupportCard from '../components/SupportCard.astro';
 import { FORM } from '../site.config.ts';
 import { BRANCHES } from '../lib/branches.ts';
 import '../styles/course.css';
-import { builtBeforeExam, getCatalogue, getCourses, pctOf } from '../lib/courses.ts';
+import { builtBeforeExam, getCatalogue, getCourses, getExamDate, pctOf } from '../lib/courses.ts';
+import { examStatusKind, formatExamCountdown, formatExamDateTime } from '../lib/countdown.ts';
 import { maxMarks as mlMaxMarks, results as mlResults, resultsPath as mlResultsPath } from '../lib/pccst503-results.ts';
 import type { Course, CatalogueEntry } from '../lib/courses.ts';
 
@@ -28,6 +29,7 @@ interface Props { course: Course | null; entry: CatalogueEntry | null }
 const { course, entry } = Astro.props;
 const code = (course ?? entry)!.code;
 const name = (course ?? entry)!.name;
+const examAt = getExamDate(code);
 const hasMlResults = code === 'PCCST503';
 const mlCombined = mlResults.find((result) => result.key === 'combined')!;
 const archive = course?.status === 'archive' ? course : null;
@@ -79,6 +81,14 @@ const description = course && hasMlResults
           <h1>{course.name}</h1>
           {branches.length > 0 && <p class="sub">{branches.join(', ')}</p>}
           {course.old_codes.length > 0 && <p class="sub">Earlier codes: {course.old_codes.join(', ')}</p>}
+          {examAt && (
+            <p class:list={['exam-when', examStatusKind(examAt)]}>
+              {archive
+                ? <>Exam held <time datetime={examAt}>{formatExamDateTime(examAt)}</time></>
+                : <><span class="exam-cd" data-exam-countdown="long" data-exam-at={examAt} data-exam-prefix="Exam in ">{formatExamCountdown(examAt, 'long', 'Exam in ')}</span> <span class="exam-sep" aria-hidden="true">·</span> <time datetime={examAt}>{formatExamDateTime(examAt)}</time></>
+              }
+            </p>
+          )}
           {course.status === 'archive'
             ? <p class="badge" data-status="past">Exam over</p>
             : practice
@@ -181,6 +191,13 @@ const description = course && hasMlResults
         <p class="crumb"><span class="code">{code}</span>{entry && <span class="sem">Semester {entry.semester.replace('S', '')}</span>}</p>
         <h1>{name}</h1>
         {branches.length > 0 && <p class="sub">{branches.join(', ')}</p>}
+        {examAt && (
+          <p class:list={['exam-when', examStatusKind(examAt)]}>
+            <span class="exam-cd" data-exam-countdown="long" data-exam-at={examAt} data-exam-prefix="Exam in ">{formatExamCountdown(examAt, 'long', 'Exam in ')}</span>
+            <span class="exam-sep" aria-hidden="true">·</span>
+            <time datetime={examAt}>{formatExamDateTime(examAt)}</time>
+          </p>
+        )}
         <p class="lede">Forecast not available yet</p>
         <p class="sub">Request this course to help us decide what to publish next.</p>
         <RequestButton code={code} name={name} branches={branches} />
@@ -235,6 +252,10 @@ const description = course && hasMlResults
   .crumb .sem { font-weight: 500; color: var(--muted); border-inline-start: 1px solid var(--line); padding-inline-start: var(--s3); }
   .top h1 { font-family: var(--display); font-weight: 600; letter-spacing: -.032em; font-size: clamp(2rem, 4vw, 3.5rem); line-height: 1.08; text-wrap: pretty; }
   .top .sub { font-size: clamp(.9375rem, 1.5vw, 1.0625rem); }
+  .exam-when { margin: var(--s1) 0 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--s2); font-size: .9375rem; color: var(--muted); }
+  .exam-when .exam-cd { font-weight: 600; color: var(--fg); }
+  .exam-when.soon .exam-cd { color: var(--accent); }
+  .exam-when.past .exam-cd { color: var(--muted); }
   .jump { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s2); padding: var(--s2) 0; border-block: 1px solid var(--line); }
   .jump a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--s3); border-radius: var(--r-ctl); text-decoration: none; color: var(--muted); font: 600 .875rem var(--body); }
   .jump a:first-child { color: var(--fg); }

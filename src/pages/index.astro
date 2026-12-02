@@ -1,13 +1,15 @@
 ---
 import Base from '../layouts/Base.astro';
 import SearchBox from '../components/SearchBox.astro';
-import { getArchiveCourses, getCatalogue, getLiveCourses } from '../lib/courses.ts';
+import { getArchiveCourses, getCatalogue, getExamDates, getLiveCourses } from '../lib/courses.ts';
+import { examStatusKind, formatExamCountdown } from '../lib/countdown.ts';
 import BranchIcon from '../components/BranchIcon.astro';
 import { BRANCHES, SCHEMES } from '../lib/branches.ts';
 import { FORM } from '../site.config.ts';
 
 const readyList = [...getLiveCourses(), ...getArchiveCourses()];
 const catalogue = getCatalogue();
+const examDates = getExamDates();
 const readyCodes = new Set(readyList.map((c) => c.code));
 const tilesFor = (scheme: string) => BRANCHES.map((b) => {
   const entries = catalogue.filter((e) => e.branches.includes(b.name) && e.scheme === scheme);
@@ -42,9 +44,12 @@ const statusOf = (c: (typeof readyList)[number]) => c.status === 'archive' ? 'Ex
       <section id="ready" class="readysec" aria-labelledby="ready-h">
         <h2 id="ready-h">Ready now</h2>
         <ul class="ready">
-          {readyList.map((c) => (
-            <li><a href={`/${c.code}/`}><span class="code">{c.code}</span><span class="cname">{c.name}</span><span class={`st chip-s ${c.status === 'archive' ? 'past' : c.first_exam || c.practice_forecast ? 'first' : c.released_under_bar ? 'early' : 'ok'}`}>{statusOf(c)}</span></a></li>
-          ))}
+          {readyList.map((c) => {
+            const examAt = examDates[c.code];
+            return (
+              <li><a href={`/${c.code}/`}><span class="code">{c.code}</span><span class="cname">{c.name}</span><span class="rmeta">{examAt && c.status !== 'archive' && <time class:list={['etime', examStatusKind(examAt)]} datetime={examAt} data-exam-countdown="short" data-exam-at={examAt}>{formatExamCountdown(examAt, 'short')}</time>}<span class={`st chip-s ${c.status === 'archive' ? 'past' : c.first_exam || c.practice_forecast ? 'first' : c.released_under_bar ? 'early' : 'ok'}`}>{statusOf(c)}</span></span></a></li>
+            );
+          })}
         </ul>
       </section>
     )}
@@ -118,7 +123,10 @@ const statusOf = (c: (typeof readyList)[number]) => c.status === 'archive' ? 'Ex
   .ready a:hover .cname { color: var(--accent); }
   .ready .code { font: 600 .875rem/1.4 var(--mono); color: var(--muted); }
   .ready .cname { transition: color var(--t-fast); }
-  @media (max-width: 479px) { .ready a { grid-template-columns: 6rem minmax(0, 1fr); } .ready .st { grid-column: 2; justify-self: start; } }
+  .ready .rmeta { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s3); justify-content: flex-end; }
+  .ready .etime { font: 600 var(--fs-xs)/1.4 var(--font); color: var(--muted); white-space: nowrap; }
+  .ready .etime.soon { color: var(--accent); }
+  @media (max-width: 479px) { .ready a { grid-template-columns: 6rem minmax(0, 1fr); } .ready .rmeta { grid-column: 2; justify-self: start; justify-content: flex-start; } }
   .schemepick {
     position: relative;
     justify-self: center;

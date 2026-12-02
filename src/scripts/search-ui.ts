@@ -2,6 +2,7 @@
 // Arrow keys move, Enter opens, Escape closes. "/" focuses it from anywhere on the page.
 // Results come from /search-index.json and are rendered with textContent only (course text is untrusted).
 import { filterIndex, groupHits, isReady, type IndexEntry } from './search.ts';
+import { formatExamCountdown } from '../lib/countdown.ts';
 import { requestUrl } from '../lib/form.ts';
 
 let index: IndexEntry[] | null = null;
@@ -96,7 +97,8 @@ const option = (e: IndexEntry, id: string, words: readonly string[], mode: Mode)
   m.className = 'm';
   const branches = e.branches.map((b) => BRANCH_SHORT[b] ?? b).slice(0, MAX_BRANCHES_SHOWN).join(', ');
   const old = e.old_codes.length > 0 ? `was ${e.old_codes.slice(0, MAX_OLD_CODES_SHOWN).join(', ')}` : '';
-  m.textContent = [e.semester ? `Semester ${e.semester.replace('S', '')}` : '', branches, old].filter(Boolean).join('  ·  ');
+  const examCd = e.exam_date && !e.archive ? formatExamCountdown(e.exam_date, 'short') : '';
+  m.textContent = [e.semester ? `Semester ${e.semester.replace('S', '')}` : '', examCd, branches, old].filter(Boolean).join('  ·  ');
   const st = statusOf(e);
   const s = document.createElement('span');
   s.className = `s chip-s ${st.kind}`;

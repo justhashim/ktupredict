@@ -3,7 +3,8 @@ import Base from '../../../../layouts/Base.astro';
 import BranchIcon from '../../../../components/BranchIcon.astro';
 import Crumbs from '../../../../components/Crumbs.astro';
 import { BRANCHES, SCHEMES, SEMESTERS, branchBySlug, schemeById } from '../../../../lib/branches.ts';
-import { getArchiveCourses, getCatalogue, getLiveCourses } from '../../../../lib/courses.ts';
+import { getArchiveCourses, getCatalogue, getExamDates, getLiveCourses } from '../../../../lib/courses.ts';
+import { examStatusKind, formatExamCountdown, formatExamDateTime, isExamFinished } from '../../../../lib/countdown.ts';
 
 export function getStaticPaths() {
   const cat = getCatalogue();
@@ -16,6 +17,7 @@ const sc = schemeById(Astro.params.scheme!)!;
 const sem = Astro.params.sem!.toUpperCase();
 const n = Number(sem.slice(1));
 const courses = new Map([...getLiveCourses(), ...getArchiveCourses()].map((c) => [c.code, c]));
+const examDates = getExamDates();
 const entries = getCatalogue()
   .filter((e) => e.semester === sem && e.scheme === sc.id && e.branches.includes(b.name))
   .sort((x, y) => Number(courses.has(y.code)) - Number(courses.has(x.code)) || x.code.localeCompare(y.code));
@@ -24,6 +26,18 @@ const statusOf = (code: string) => {
   if (!c) return null;
   return c.status === 'archive' ? 'Exam over' : c.first_exam ? 'First exam' : c.practice_forecast ? 'Practice forecast' : c.released_under_bar ? 'Released early' : 'Forecast ready';
 };
+const statusKindOf = (st: string | null): 'past' | 'first' | 'early' | 'ok' | 'none' =>
+  st === 'Exam over' ? 'past' : st === 'First exam' || st === 'Practice forecast' ? 'first' : st === 'Released early' ? 'early' : st ? 'ok' : 'none';
+const datedExams = entries
+  .filter((e) => Boolean(examDates[e.code]))
+  .map((e) => {
+    const st = statusOf(e.code);
+    return { code: e.code, name: e.name, examAt: examDates[e.code], st, stKind: statusKindOf(st) };
+  })
+  .filter((e) => e.st !== 'Exam over')
+  .sort((x, y) => Date.parse(x.examAt) - Date.parse(y.examAt) || Number(Boolean(y.st)) - Number(Boolean(x.st)) || x.code.localeCompare(y.code));
+const nextExam = datedExams.find((e) => !isExamFinished(e.examAt)) ?? null;
+const fallbackExam = nextExam ?? datedExams[0] ?? null;
 ---
 <Base title={`${b.short} S${n}, ${sc.label}: KTU courses | KTUPredict`} description={`KTU ${b.name} semester ${n} courses (${sc.label}), with exam forecasts where they are ready.`}>
   <div class="wrap" data-b={b.slug}>
@@ -35,13 +49,36 @@ const statusOf = (code: string) => {
       </div>
       <p class="sub">{sc.label}, {entries.length} courses. Courses with a forecast are listed first; the rest can be requested from their page.</p>
     </header>
+    {fallbackExam && (
+      <div class="next-wrap" data-next-exams={JSON.stringify(datedExams)} hidden={!nextExam}>
+        <a href={`/${fallbackExam.code}/`} class:list={['next-exam', examStatusKind(fallbackExam.examAt)]}>
+          <span class="next-label">Next exam</span>
+          <span class="next-cd" data-exam-countdown="long" data-exam-at={fallbackExam.examAt} data-exam-prefix="In ">{formatExamCountdown(fallbackExam.examAt, 'long', 'In ')}</span>
+          <span class="next-course">
+            <span class="next-code">{fallbackExam.code}</span>
+            <span class="next-name">{fallbackExam.name}</span>
+          </span>
+          <span class="next-foot">
+            <time class="next-date" datetime={fallbackExam.examAt}>{formatExamDateTime(fallbackExam.examAt)}</time>
+            <span class={`st chip-s ${fallbackExam.stKind}`}>{fallbackExam.st ?? 'Not ready yet'}</span>
+            <span class="go" aria-hidden="true">{fallbackExam.st ? 'Open' : 'Request'}</span>
+          </span>
+        </a>
+      </div>
+    )}
     <ul class="cgrid" id="browse">
       {entries.map((e) => {
         const st = statusOf(e.code);
+        const examAt = examDates[e.code];
         return (
           <li>
             <a href={`/${e.code}/`} class="ccard">
-              <span class="code">{e.code}</span>
+              <span class="chead">
+                <span class="code">{e.code}</span>
+                {examAt && st !== 'Exam over' && (
+                  <time class:list={['etime', examStatusKind(examAt)]} datetime={examAt} data-exam-countdown="short" data-exam-at={examAt}>{formatExamCountdown(examAt, 'short')}</time>
+                )}
+              </span>
               <span class="name">{e.name}</span>
               <span class="foot">
                 {st ? <span class={`st chip-s ${st === 'Exam over' ? 'past' : st === 'First exam' || st === 'Practice forecast' ? 'first' : st === 'Released early' ? 'early' : 'ok'}`}>{st}</span> : <span class="st chip-s none">Not ready yet</span>}
@@ -58,10 +95,25 @@ const statusOf = (code: string) => {
   .shead { display: grid; gap: var(--s3); }
   .title { display: flex; gap: var(--s3); align-items: center; }
   .icon { flex: none; display: grid; place-items: center; width: 36px; height: 36px; color: var(--muted); }
+  .next-wrap[hidden] { display: none; }
+  .next-exam { display: grid; gap: var(--s2); padding: var(--s4) var(--s5); background: var(--surface); color: var(--fg); border: 1px solid var(--line); border-radius: var(--r-sheet); transition: background-color var(--t-fast), border-color var(--t-fast); }
+  .next-exam.soon { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); background: var(--accent-soft); }
+  .next-exam:hover { background: var(--surface-2); border-color: var(--accent); }
+  .next-label { font: 700 var(--fs-xs)/1.3 var(--font); text-transform: uppercase; letter-spacing: 0.04em; color: var(--accent); }
+  .next-cd { font: 700 var(--fs-lg)/1.2 var(--font); color: var(--fg); }
+  .next-course { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s1) var(--s3); }
+  .next-code { font: 600 .9375rem/1.4 var(--mono); color: var(--muted); }
+  .next-name { font: 600 var(--fs-md)/1.35 var(--font); color: var(--fg); }
+  .next-foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s4); padding-top: var(--s2); border-top: 1px solid var(--line); }
+  .next-date { font-size: var(--fs-xs); color: var(--muted); margin-right: auto; }
+  .next-exam:hover .go { color: var(--accent); }
   .cgrid { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s3); }
   .ccard { display: grid; grid-template-rows: auto 1fr auto; gap: var(--s2); height: 100%; min-height: 124px; padding: var(--s4); background: var(--surface); color: var(--fg); border: 1px solid var(--line); border-radius: var(--r-sheet); transition: background-color var(--t-fast); }
   .ccard:hover { background: var(--surface-2); }
+  .chead { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--s1) var(--s2); }
   .code { font: 600 .875rem/1.4 var(--mono); color: var(--muted); }
+  .etime { font: 600 var(--fs-xs)/1.4 var(--font); color: var(--muted); white-space: nowrap; }
+  .etime.soon { color: var(--accent); }
   .name { font: 600 1rem/1.4 var(--font); }
   .foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s1) var(--s2); padding-top: var(--s2); border-top: 1px solid var(--line); }
   .go { font-size: var(--fs-xs); font-weight: 600; color: var(--muted); display: inline-flex; align-items: center; gap: var(--s2); }
