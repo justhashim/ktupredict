@@ -110,9 +110,15 @@ const description = course && hasMlResults
             : <p class="preview">PREVIEW: failed gate because {(course.preview_reasons ?? []).join('; ')}</p>}
           </div>
           {!archive && course.topics.length > 0 && (
-            <div class="revise" data-progress data-total={course.topics.length} data-name={course.name.replace(/[<>]/g, "")} hidden>
-              <p class="revise-text"><strong data-progress-done>0</strong> of {course.topics.length} topics revised</p>
-              <span class="revise-bar" aria-hidden="true"><span data-progress-bar></span></span>
+            <div class="revise" data-progress data-total={course.topics.length} data-name={course.name.replace(/[<>]/g, "")} data-exam={examAt ?? undefined}
+              data-cut-n={course.headline && course.headline.n < course.topics.length ? course.headline.n : undefined}
+              data-cut-score={course.headline?.score} data-cut-total={course.headline?.total} hidden>
+              <p class="revise-text"><strong data-progress-done>0</strong> of {course.topics.length} topics revised<span class="revise-left" data-progress-left></span></p>
+              <span class="revise-bar" aria-hidden="true" style={course.headline && course.headline.n < course.topics.length ? `--cut:${course.headline.n / course.topics.length}` : undefined}>
+                <span data-progress-bar></span>
+                {course.headline && course.headline.n < course.topics.length && <span class="revise-cut" data-progress-cut><span>Top {course.headline.n}</span></span>}
+              </span>
+              <p class="revise-note" data-progress-note aria-live="polite"></p>
               <button type="button" class="revise-reset" data-progress-reset hidden>Start over</button>
             </div>
           )}
@@ -267,8 +273,19 @@ const description = course && hasMlResults
   .revise[hidden] { display: none; }
   .revise-text { margin: 0; color: var(--ink-muted); font-size: .9375rem; }
   .revise-text strong { color: var(--ink-fg); font: 700 1.25rem/1 var(--display); margin-right: 2px; }
-  .revise-bar { grid-column: 1 / -1; grid-row: 2; display: block; height: 8px; border-radius: 4px; background: var(--ink-line); overflow: hidden; }
-  .revise-bar > span { display: block; height: 100%; width: calc(var(--p, 0) * 100%); background: var(--hl); border-radius: 4px; transition: width var(--t-mid) var(--ease); }
+  .revise-left { color: var(--hl); font-weight: 600; margin-left: 8px; }
+  .revise-left:empty { display: none; }
+  .revise-bar { grid-column: 1 / -1; grid-row: 2; position: relative; display: block; height: 8px; margin-bottom: 18px; border-radius: 4px; background: var(--ink-line); }
+  .revise-bar > span[data-progress-bar] { display: block; height: 100%; width: calc(var(--p, 0) * 100%); background: var(--hl); border-radius: 4px; transition: width var(--t-mid) var(--ease); }
+  /* the forecast's own sub-goal: where the top-N topics end */
+  .revise-cut { position: absolute; top: -3px; bottom: -3px; left: calc(var(--cut) * 100%); width: 2px; background: var(--ink-fg); border-radius: 1px; }
+  .revise-cut > span { position: absolute; top: calc(100% + 3px); left: 50%; transform: translateX(-50%); font: 600 .6875rem/1 var(--font); color: var(--ink-muted); white-space: nowrap; }
+  .revise-cut.reached { background: var(--hl); }
+  .revise-cut.reached > span { color: var(--hl); }
+  .revise-note { grid-column: 1 / -1; grid-row: 3; margin: 0; font-size: .9375rem; color: var(--ink-fg); }
+  .revise-note:empty { display: none; }
+  .revise-note :global(a) { color: var(--hl); font-weight: 600; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--hl) 40%, transparent); text-underline-offset: 3px; }
+  .revise-note :global(a:hover) { text-decoration-color: var(--hl); background: none; }
   .revise-reset { grid-column: 2; grid-row: 1; min-height: 44px; padding: 0 12px; border: 0; border-radius: var(--r-ctl); background: transparent; color: var(--ink-muted); font: 500 .875rem var(--font); cursor: pointer; }
   .revise-reset:hover { color: var(--ink-fg); background: var(--ink-raise); }
   .revise-reset[hidden] { display: none; }
