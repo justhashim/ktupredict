@@ -1,0 +1,52 @@
+---
+import Base from '../layouts/Base.astro';
+import { CONTACT_EMAIL, SITE } from '../site.config.ts';
+---
+<Base title="Privacy policy | KTUPredict" description="What KTUPredict collects, the cookies Google AdSense uses, and how to opt out.">
+  <div class="wrap prose">
+    <h1>Privacy policy</h1>
+    <p class="updated">Last updated: 3 December 2026</p>
+    <section>
+      <h2>The short version</h2>
+      <p>{SITE.name} has no accounts and no sign-up forms. We don't ask for your name or email. We use analytics to see which pages are useful, and Google AdSense shows ads, which uses cookies.</p>
+    </section>
+    <section>
+      <h2>Advertising</h2>
+      <p>We use Google AdSense to show ads. Google and its partners use cookies to serve ads based on your earlier visits to this site and other websites. Google's use of advertising cookies lets it and its partners show you ads based on those visits.</p>
+      <p>You can turn off personalised ads in <a href="https://adssettings.google.com">Google Ads Settings</a>. You can also opt out of some third-party vendors' cookies at <a href="https://www.aboutads.info/choices/">aboutads.info</a>. To learn how Google uses this data, read <a href="https://policies.google.com/technologies/partner-sites">How Google uses information from sites that use its services</a>.</p>
+      <p>Visitors in the European Economic Area, the UK and Switzerland are asked for consent through Google's consent message before personalised ads are shown.</p>
+    </section>
+    {import.meta.env.PUBLIC_CLOUDFLARE_ANALYTICS_TOKEN && <section>
+      <h2>Cloudflare Web Analytics</h2>
+      <p>We use <a href="https://developers.cloudflare.com/web-analytics/about/">Cloudflare Web Analytics</a> for aggregate traffic, page views, and site performance. Its beacon strips query strings and fragments from reported URLs. We skip it when your browser signals Global Privacy Control or Do Not Track.</p>
+    </section>}
+    {import.meta.env.PUBLIC_POSTHOG_KEY && <section>
+      <h2>PostHog Analytics</h2>
+      <p>We use <a href="https://posthog.com">PostHog</a> to see aggregate traffic, popular courses, search queries, and study-link clicks. It skips browsers reporting Global Privacy Control or Do Not Track.</p>
+    </section>}
+    {import.meta.env.PUBLIC_AUDIENCE_METRICS === '1' && <section>
+      <h2>How we measure site usage</h2>
+      <p>We count page views, coarse screen sizes and traffic sources, scroll milestones, selected study-link clicks, and timing. These are stored as daily totals for 31 days. Our own counter doesn't use cookies, visitor IDs, search terms, or session recordings. It skips browsers reporting Global Privacy Control or Do Not Track.</p>
+    </section>}
+    <section>
+      <h2>Stored on your device</h2>
+      <p>Your theme, scheme and exam-list filter choices, and which topics you've marked as revised, are saved in your browser's local storage. They never leave your device, and clearing site data removes them.</p>
+    </section>
+    <section>
+      <h2>Links to other sites</h2>
+      <p>Notes and past papers link to ktunotes, and course requests open a Google Form. Those sites have their own privacy policies.</p>
+    </section>
+    <section>
+      <h2>Contact</h2>
+      <p>Questions about this policy: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+    </section>
+  </div>
+</Base>
+<style>
+  .prose { max-width: 56rem; gap: 24px; }
+  .prose section { display: grid; gap: 12px; padding-top: 20px; border-top: 1px solid var(--line); }
+  .prose h1 { font-size: var(--fs-xl); font-weight: 600; }
+  .prose h2 { font-size: var(--fs-l); font-weight: 600; }
+  .prose p { margin: 0; max-width: 66ch; }
+  .updated { color: var(--muted); }
+</style>

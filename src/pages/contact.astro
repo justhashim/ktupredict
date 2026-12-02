@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import { AUTHOR, CONTACT_EMAIL, FORM } from '../site.config.ts';
+---
+<Base title="Contact | KTUPredict" description="How to reach KTUPredict: email, course requests, and the creator's profiles.">
+  <div class="wrap prose">
+    <h1>Contact</h1>
+    <section>
+      <h2>Email</h2>
+      <p>For questions, corrections, privacy requests, or anything else, email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+    </section>
+    <section>
+      <h2>Request a course</h2>
+      <p>Want a forecast for a course that isn't here yet? <a href={FORM.url} rel="noopener noreferrer" target="_blank">Fill in the course request form<span class="sr-only"> (opens in a new tab)</span></a>.</p>
+    </section>
+    <section>
+      <h2>Find {AUTHOR.name} online</h2>
+      <p>
+        {AUTHOR.profiles.map((p, i) => (
+          <>
+            {i > 0 && ' · '}
+            <a href={p.url} rel="noopener noreferrer" target="_blank">{p.label}<span class="sr-only"> (opens in a new tab)</span></a>
+          </>
+        ))}
+      </p>
+    </section>
+  </div>
+</Base>
+<style>
+  .prose { max-width: 56rem; gap: 24px; }
+  .prose section { display: grid; gap: 12px; padding-top: 20px; border-top: 1px solid var(--line); }
+  .prose h1 { font-size: var(--fs-xl); font-weight: 600; }
+  .prose h2 { font-size: var(--fs-l); font-weight: 600; }
+  .prose p { margin: 0; max-width: 66ch; }
+</style>
