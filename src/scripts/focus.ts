@@ -50,7 +50,9 @@ if (root && code && startBtn && bar) {
   let timer: number | undefined;
 
   const firstOpen = (): { rank: number; name: string } | null => {
-    const row = [...root.querySelectorAll<HTMLElement>('li.topic')].find((li) => !li.classList.contains('is-done'));
+    // A topic due for review comes first, then the next one not yet revised.
+    const all = [...root.querySelectorAll<HTMLElement>('li.topic')];
+    const row = all.find((li) => li.classList.contains('is-due')) ?? all.find((li) => !li.classList.contains('is-done'));
     return row ? { rank: Number(row.dataset.rank), name: row.querySelector('.tn')?.textContent?.trim() ?? '' } : null;
   };
   const leftOf = (s: Session): number => s.pausedLeft ?? s.endsAt - Date.now();
@@ -124,7 +126,7 @@ if (root && code && startBtn && bar) {
   doneBtn?.addEventListener('click', () => {
     if (!session) return;
     const toggle = root.querySelector<HTMLButtonElement>(`button[data-done="${session.rank}"]`);
-    if (toggle?.getAttribute('aria-pressed') === 'false') toggle.click();
+    if (toggle && (toggle.getAttribute('aria-pressed') === 'false' || toggle.classList.contains('is-due'))) toggle.click();
     end();
   });
   // Leaving the tab is the commonest distraction: on return, say plainly how much time is left.

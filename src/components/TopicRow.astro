@@ -12,6 +12,10 @@ const links = t.notes.map((n) => {
 });
 const short = showPast ? (t.short ?? []) : [];
 const marks = (n: number) => `${n} mark${n === 1 ? '' : 's'}`;
+// Practice testing beats rereading: offer one real question to answer before opening the notes.
+// Past questions are newest first, so the highest-marks one wins ties with the most recent.
+const pool = [...questions, ...practiceQs];
+const quiz = track && pool.length > 0 ? pool.reduce((best, q) => (q.marks > best.marks ? q : best)) : null;
 ---
 <li class:list={['topic', { after }]} id={anchor ? `t${t.rank}` : undefined} data-module={t.module} data-rank={t.rank} data-marks={!archive ? (t.marks ?? 0) : undefined} value={t.rank}>
   <span class="rank">{t.rank}</span>
@@ -46,11 +50,22 @@ const marks = (n: number) => `${n} mark${n === 1 ? '' : 's'}`;
       )}
     </p>
     {(short.length > 0 || questions.length > 0 || practiceQs.length > 0) && <div class="topic-actions">
+    {quiz && (
+      <details class="quiz">
+        <summary>Test yourself first</summary>
+        <div class="qbody">
+          <p class="qq">{quiz.text}</p>
+          <p class="qmeta">{quiz.session}</p>
+          <p class="qhow">Answer it from memory, on paper or out loud, before you open the notes. Then check what you missed: that gap is what to read.</p>
+        </div>
+      </details>
+    )}
     {short.length > 0 && (
       <details class="short">
         <summary>Short note</summary>
         <div class="sbody">
           <ul>{short.map((p) => <li>{p}</li>)}</ul>
+          {track && <p class="explain">Now cover this and explain it in your own words. If you get stuck, that's the part to reread.</p>}
           {links.length > 0 && (
             <p class="more">For detail: {links.map(({ n, long }, i) => (
               <>{i > 0 && ', '}{isAllowedUrl(n.url)
