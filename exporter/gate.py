@@ -27,6 +27,7 @@ class GateResult:
     archive: bool = False  # an archive course: shown as a past result, the forecast gate does not apply
     would_fail: list[str] = field(default_factory=list)  # archive only: rules 1, 4, 5 it fails, recorded not blocking
     warnings: list[str] = field(default_factory=list)  # never block; printed as WARN lines by the export
+    young_course: dict | None = None  # set by young_gate: {"papers": own past papers, "needed": MIN_PAPERS}
 
 
 WAIVABLE = ("rule2_backtest",)  # the only check an owner override may waive
@@ -77,6 +78,40 @@ def garble_reasons(ci: CourseInput) -> list[str]:
     return out
 
 
+def _holdout_reasons(ci: CourseInput) -> list[str]:
+    """Rule 3: the ranking is not worse than random picks on the newest paper, when that check exists."""
+    if not ci.results.get("holdout"):
+        return []
+    hg = holdout_gain_pp(ci.results)
+    if hg is None:
+        return ["newest-paper check missing: its curves are incomplete"]
+    if hg < MIN_HOLDOUT_GAIN_PP:
+        return [f"ranking is worse than random picks on the newest paper ({-hg:.1f} points below)"]
+    return []
+
+
+def _has_model_paper(ci: CourseInput) -> bool:
+    return any(isinstance(p, dict) and p.get("model") is True and p.get("questions") for p in ci.papers)
+
+
+def young_gate(ci: CourseInput, h: Headline | None) -> GateResult:
+    """Young-course tier (owner override): a course examined 1 to MIN_PAPERS - 1 times. Rule 1 and rule 2 cannot
+    be met yet (too few papers for a rolling backtest), so they are replaced by: at least one own past paper and
+    an official model paper with questions. The holdout floor, the garble rule and blocking warnings still apply."""
+    n = usable_papers(ci)
+    reasons: list[str] = []
+    if n < 1:
+        reasons.append("young-course tier needs at least 1 own past paper (use the first-exam tier instead)")
+    elif n >= MIN_PAPERS:
+        reasons.append(f"this course has {n} usable past papers: the young-course tier no longer applies, "
+                       "so remove the young_course override and use the normal gate")
+    if not _has_model_paper(ci):
+        reasons.append("young-course tier needs an official model paper with questions")
+    reasons += _holdout_reasons(ci)
+    reasons += garble_reasons(ci)
+    return GateResult(not reasons, reasons, young_course={"papers": n, "needed": MIN_PAPERS})
+
+
 def gate(ci: CourseInput, h: Headline | None, waive: tuple[str, ...] | list[str] = ()) -> GateResult:
     reasons: list[str] = []
     waived_gain: float | None = None
@@ -91,12 +126,7 @@ def gate(ci: CourseInput, h: Headline | None, waive: tuple[str, ...] | list[str]
             waived_gain = bg
         else:
             reasons.append(f"ranking beats random by {bg:.1f} points on past papers (needs 10)")
-    if ci.results.get("holdout"):
-        hg = holdout_gain_pp(ci.results)
-        if hg is None:
-            reasons.append("newest-paper check missing: its curves are incomplete")
-        elif hg < MIN_HOLDOUT_GAIN_PP:
-            reasons.append(f"ranking is worse than random picks on the newest paper ({-hg:.1f} points below)")
+    reasons += _holdout_reasons(ci)
     reasons += garble_reasons(ci)
     released = None
     if not reasons and waived_gain is not None:

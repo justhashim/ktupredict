@@ -7,7 +7,7 @@ import re
 from .archive import SESSION_CODE, archive_block, real_paper, real_text_problems
 from .first_exam import build_practice_set2, coverage, has_families, model_left_out, syllabus_checks
 from .garble import build_vocab, question_clean, strip_notes
-from .gate import GateResult, garble_reasons, gate, papers_reasons
+from .gate import GateResult, garble_reasons, gate, papers_reasons, young_gate
 from .headline import Headline, headline, modules_of
 from .links import notes_file_urls, notes_files, notes_links, notes_urls
 from .load import CourseInput
@@ -236,6 +236,10 @@ def build_course(ci: CourseInput, catalogue_entry: dict | None,
         result = GateResult(True, [])
         result.reasons, fe_info = syllabus_checks(ci)
         result.passed = not result.reasons
+    elif archive is None and (override or {}).get("young_course"):
+        h = headline(ci)
+        result = young_gate(ci, h)
+        result.young_course["reason"] = override.get("reason", "")
     elif archive is None:
         h = headline(ci)
         result = gate(ci, h, (override or {}).get("waive", ()))
@@ -357,6 +361,8 @@ def build_course(ci: CourseInput, catalogue_entry: dict | None,
         course["first_exam"] = {"reason": override["reason"], **fe_info, "covered": covered, "of": of,
                                 **({"groups": True} if has_families(ci) else {}),
                                 "model_left_out": model_left_out(ci, set1)}
+    if result.passed and result.young_course is not None:
+        course["young_course"] = dict(result.young_course)
     if result.passed and result.released_under_bar is not None:
         course["released_under_bar"] = dict(result.released_under_bar)
     if not result.passed:
