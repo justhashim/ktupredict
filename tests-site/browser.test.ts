@@ -168,7 +168,11 @@ test('palette: Ctrl+K opens, groups, arrows move, Escape closes and returns focu
   await page.locator('.p-row').first().waitFor();
   assert.ok((await page.locator('.p-grp').allTextContents()).includes('All courses'));
   await page.locator('#palette-input').fill('');
-  await page.waitForFunction(() => document.querySelector('.p-grp')?.textContent === 'Ready now');
+  // Opening a course records a visit, so an empty query leads with it, then the other ready courses.
+  await page.waitForFunction(() => document.querySelector('.p-grp')?.textContent === 'Continue revising');
+  const leading = ['Continue revising', 'Ready now'];
+  assert.deepEqual((await page.locator('.p-grp').allTextContents()).slice(0, leading.length), leading);
+  assert.equal(await page.locator('[role="group"][aria-label="Continue revising"] .p-row').first().getAttribute('href'), '/PCCST503/');
   const first = await page.locator('.p-row.active').getAttribute('id');
   await page.keyboard.press('ArrowDown');
   assert.notEqual(await page.locator('.p-row.active').getAttribute('id'), first);
