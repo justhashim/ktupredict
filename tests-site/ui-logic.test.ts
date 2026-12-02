@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { sessionLabels, weightOf } from '../src/lib/links.ts';
 import { builtBeforeExam } from '../src/lib/courses.ts';
 import { isUpcomingWithinWindow } from '../src/lib/countdown.ts';
-import { selectUpcomingExams, type UpcomingExamItem } from '../src/lib/upcoming.ts';
+import { groupBySession, selectUpcomingExams, sessionDayLabel, type UpcomingExamItem } from '../src/lib/upcoming.ts';
 import { groupHits } from '../src/scripts/search.ts';
 
 test('weightOf clamps to 8%..100%', () => {
@@ -65,4 +65,24 @@ test('selectUpcomingExams enforces strict 7-day future window and drops started 
     selectUpcomingExams(list, now).map((x) => x.code),
     ['SOON_READY', 'SOON_NO_FORECAST', 'AT_7_DAYS'],
   );
+});
+
+test('upcoming exams group into one sitting per start time, keeping order', () => {
+  const at = (code: string, examAt: string, slot: string | null = null): UpcomingExamItem => ({
+    code, name: code, examAt, semester: 'S5', scheme: '2024', slot, branchSlugs: [], branchLabels: [], st: null, stKind: 'none',
+  });
+  const thu = '2026-12-03T13:30:00+05:30';
+  const sat = '2026-12-05T13:30:00+05:30';
+  const groups = groupBySession([at('A', thu), at('B', thu, 'Slot D'), at('C', sat, 'Slot E')]);
+  assert.deepEqual(groups.map((g) => [g.examAt, g.slot, g.items.map((i) => i.code)]), [
+    [thu, 'Slot D', ['A', 'B']],
+    [sat, 'Slot E', ['C']],
+  ]);
+});
+
+test('sitting day labels follow the IST calendar', () => {
+  const now = Date.parse('2026-12-02T23:30:00+05:30');
+  assert.equal(sessionDayLabel('2026-12-02T23:45:00+05:30', now), 'Today');
+  assert.equal(sessionDayLabel('2026-12-03T09:30:00+05:30', now), 'Tomorrow');
+  assert.equal(sessionDayLabel('2026-12-05T13:30:00+05:30', now), 'Sat 5 Dec');
 });

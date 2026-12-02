@@ -1,123 +1,140 @@
+// Home timetable: upcoming exams grouped by sitting. Students in a semester sit most papers at the
+// same time, so the next sitting gets one live clock (driven by countdown.ts via [data-exam-clock])
+// and every exam in it is listed underneath; later sittings show just their day and time.
+import { examStatusKind, formatExamCountdown, getCountdownBreakdown } from '../lib/countdown.ts';
 import {
-  examStatusKind,
-  formatExamCountdown,
-  formatExamShortDateTime,
-  getCountdownBreakdown,
-} from '../lib/countdown.ts';
-import { selectUpcomingExams, type UpcomingExamItem } from '../lib/upcoming.ts';
+  groupBySession,
+  selectUpcomingExams,
+  sessionDate,
+  sessionDayLabel,
+  sessionTime,
+  type UpcomingExamItem,
+  type UpcomingSession,
+} from '../lib/upcoming.ts';
 
 const DEFAULT_VISIBLE_CAP = 6;
+/** From this many days out, the text countdown drops minutes and seconds. */
+const COARSE_FROM_DAYS = 2;
+/** A row names at most this many branches. */
+const MAX_ROW_BRANCHES = 2;
+const TICK_MS = 1000;
+const FILTER_KEY = 'ktupredict-upcoming-filter';
 
-const SHORT_BRANCH_PILL: Readonly<Record<string, string>> = {
-  cse: 'CSE',
-  ece: 'ECE',
-  eee: 'EEE',
-  me: 'Mechanical',
-  ce: 'Civil',
-  el: 'EL',
-};
+const SHORT_BRANCH_PILL: Readonly<Record<string, string>> = { cse: 'CSE', ece: 'ECE', eee: 'EEE', me: 'Mechanical', ce: 'Civil', el: 'EL' };
+const CARD_BRANCH_LABEL: Readonly<Record<string, string>> = { cse: 'CSE', ece: 'ECE', eee: 'EEE', me: 'Mech', ce: 'Civil', el: 'EL' };
 
-const CARD_BRANCH_LABEL: Readonly<Record<string, string>> = {
-  cse: 'CSE',
-  ece: 'ECE',
-  eee: 'EEE',
-  me: 'Mech',
-  ce: 'Civil',
-  el: 'EL',
-};
+const pad2 = (n: number): string => String(n).padStart('00'.length, '0');
 
-const pad2 = (n: number): string => String(n).padStart(2, '0');
-
-function formatCardTimer(iso: string, nowMs: number): string {
+/** The text countdown: days and hours far out, down to seconds on the day. */
+export function formatCardTimer(iso: string, nowMs: number): string {
   const b = getCountdownBreakdown(iso, nowMs);
   if (b.state !== 'upcoming') return '';
-  if (b.days >= 2) return formatExamCountdown(iso, 'short', 'In ', nowMs);
+  if (b.days >= COARSE_FROM_DAYS) return formatExamCountdown(iso, 'short', 'In ', nowMs);
   if (b.days === 1) return `In 1d ${b.hours}h ${pad2(b.minutes)}m`;
   if (b.hours > 0) return `In ${b.hours}h ${pad2(b.minutes)}m ${pad2(b.seconds)}s`;
   return `In ${b.minutes}m ${pad2(b.seconds)}s`;
 }
 
-function buildRow(item: UpcomingExamItem, nowMs: number): HTMLLIElement {
-  const li = document.createElement('li');
-  li.className = item.st ? 'up-item has-forecast' : 'up-item';
+const el = <K extends keyof HTMLElementTagNameMap>(tag: K, cls: string, ...kids: readonly (string | Node)[]): HTMLElementTagNameMap[K] => {
+  const node = document.createElement(tag);
+  node.className = cls;
+  node.append(...kids);
+  return node;
+};
+
+function buildRow(item: UpcomingExamItem): HTMLLIElement {
+  const li = el('li', item.st ? 'up-item has-forecast' : 'up-item');
   li.dataset.code = item.code;
   li.dataset.examAt = item.examAt;
-
-  const a = document.createElement('a');
-  a.className = 'up-row';
+  const a = el('a', 'up-row');
   a.href = `/${encodeURIComponent(item.code)}/`;
-
-  const code = document.createElement('span');
-  code.className = 'up-code';
-  code.textContent = item.code;
-
-  const main = document.createElement('span');
-  main.className = 'up-main';
-  const name = document.createElement('span');
-  name.className = 'up-name';
-  name.textContent = item.name;
-  const sub = document.createElement('span');
-  sub.className = 'up-submeta';
-  const branchText = item.branchSlugs
-    .slice(0, 2)
-    .map((slug, i) => CARD_BRANCH_LABEL[slug] ?? item.branchLabels[i] ?? slug.toUpperCase())
-    .join(' · ');
-  sub.textContent = [item.semester, branchText, formatExamShortDateTime(item.examAt), item.slot].filter(Boolean).join(' · ');
-  main.append(name, sub);
-
-  const meta = document.createElement('span');
-  meta.className = 'up-meta';
-
-  const cd = document.createElement('time');
-  cd.className = `up-cd ${examStatusKind(item.examAt, nowMs)}`;
-  cd.setAttribute('datetime', item.examAt);
-  cd.dataset.upCd = item.examAt;
-  cd.textContent = formatCardTimer(item.examAt, nowMs);
-
-  const st = document.createElement('span');
-  st.className = `st chip-s ${item.stKind}`;
-  st.textContent = item.st ?? 'Syllabus';
-
-  meta.append(cd, st);
-  a.append(code, main, meta);
+  const branches = item.branchSlugs.slice(0, MAX_ROW_BRANCHES).map((slug, i) => CARD_BRANCH_LABEL[slug] ?? item.branchLabels[i] ?? slug.toUpperCase()).join(', ');
+  const meta = el('span', 'up-submeta', el('span', 'up-code', item.code), [item.semester, branches].filter(Boolean).join(' · '));
+  if (item.st) meta.append(el('span', `st chip-s ${item.stKind}`, item.st));
+  a.append(el('span', 'up-main', el('span', 'up-name', item.name), meta), el('span', 'up-go', item.st ? 'Open forecast' : 'Request'));
   li.append(a);
   return li;
 }
 
+function buildClock(iso: string, nowMs: number): HTMLElement {
+  const parts = getCountdownBreakdown(iso, nowMs);
+  const clock = el('div', 'up-clock');
+  clock.dataset.examClock = '';
+  clock.dataset.examAt = iso;
+  clock.setAttribute('aria-hidden', 'true');
+  const cell = (unit: string, value: string, label: string): HTMLElement => {
+    const v = el('span', 'uc-v', value);
+    v.dataset.clockUnit = unit;
+    const u = el('span', 'uc-u', label);
+    if (unit === 'days') u.dataset.clockLabel = 'days';
+    return el('span', 'uc-cell', v, u);
+  };
+  clock.append(
+    cell('days', String(parts.days), parts.days === 1 ? 'day' : 'days'),
+    cell('hours', pad2(parts.hours), 'hrs'),
+    cell('minutes', pad2(parts.minutes), 'min'),
+    cell('seconds', pad2(parts.seconds), 'sec'),
+  );
+  return clock;
+}
+
+function buildSession(session: UpcomingSession, rows: readonly UpcomingExamItem[], isNext: boolean, nowMs: number): HTMLElement {
+  const sec = el('section', isNext ? 'up-session is-next' : 'up-session');
+  sec.dataset.session = session.examAt;
+  const day = sessionDayLabel(session.examAt, nowMs);
+  const when = [day === sessionDate(session.examAt) ? '' : sessionDate(session.examAt), sessionTime(session.examAt), session.slot ?? '']
+    .filter(Boolean).join(' · ');
+  const cd = el('time', `up-cd ${examStatusKind(session.examAt, nowMs)}`, formatCardTimer(session.examAt, nowMs));
+  cd.setAttribute('datetime', session.examAt);
+  cd.dataset.upCd = session.examAt;
+  const count = session.items.length;
+  const head = el('header', 'up-shead',
+    el('span', 'up-when', el('span', 'up-day', isNext ? `Next sitting: ${day}` : day), el('span', 'up-date', when)),
+    cd,
+    el('span', 'up-count', `${count} ${count === 1 ? 'exam' : 'exams'}`));
+  if (isNext) head.append(buildClock(session.examAt, nowMs));
+  sec.append(head, el('ul', 'up-list', ...rows.map(buildRow)));
+  return sec;
+}
+
+const readFilter = (): string => {
+  try { return localStorage.getItem(FILTER_KEY) ?? 'all'; } catch { return 'all'; }
+};
+const writeFilter = (id: string): void => {
+  try {
+    if (id === 'all') localStorage.removeItem(FILTER_KEY); else localStorage.setItem(FILTER_KEY, id);
+  } catch { /* storage blocked: the filter lasts for this visit */ }
+};
+
 export function initUpcomingExams(): void {
   const section = document.querySelector<HTMLElement>('#upcoming[data-upcoming-exams]');
-  if (!section) return;
-  const raw = section.dataset.upcomingExams;
-  if (!raw) return;
+  const raw = section?.dataset.upcomingExams;
+  if (!section || !raw) return;
 
-  let allItems: UpcomingExamItem[];
-  try {
-    allItems = JSON.parse(raw) as UpcomingExamItem[];
-  } catch {
-    return;
-  }
+  const parsed = ((): UpcomingExamItem[] | null => {
+    try { return JSON.parse(raw) as UpcomingExamItem[]; } catch { return null; }
+  })();
+  if (!parsed) return;
+  const allItems = parsed;
 
-  const list = section.querySelector<HTMLUListElement>('[data-upcoming-list]');
+  const list = section.querySelector<HTMLElement>('[data-upcoming-list]');
   const filtersEl = section.querySelector<HTMLElement>('[data-upcoming-filters]');
   const summaryEl = section.querySelector<HTMLElement>('[data-upcoming-summary]');
   const moreWrap = section.querySelector<HTMLElement>('[data-upcoming-more-wrap]');
   const moreBtn = section.querySelector<HTMLButtonElement>('[data-upcoming-more]');
   if (!list || !filtersEl) return;
 
-  let activeFilter = 'all';
+  let activeFilter = readFilter();
   let expanded = false;
   let lastStructureKey = '';
 
-  const getFiltered = (active: UpcomingExamItem[]): UpcomingExamItem[] => {
-    if (activeFilter === 'ready') return active.filter((item) => Boolean(item.st));
-    if (activeFilter !== 'all') return active.filter((item) => item.branchSlugs.includes(activeFilter));
-    return active;
-  };
+  const matches = (item: UpcomingExamItem): boolean =>
+    activeFilter === 'all' || (activeFilter === 'ready' ? Boolean(item.st) : item.branchSlugs.includes(activeFilter));
 
   const render = (nowMs: number, force = false): void => {
     const active = selectUpcomingExams(allItems, nowMs);
+    section.toggleAttribute('hidden', active.length === 0);
     if (active.length === 0) {
-      section.hidden = true;
       if (lastStructureKey !== 'empty') {
         list.replaceChildren();
         filtersEl.replaceChildren();
@@ -125,86 +142,69 @@ export function initUpcomingExams(): void {
       }
       return;
     }
-    section.hidden = false;
 
     const readyCount = active.filter((item) => Boolean(item.st)).length;
-    const branchMap = new Map<string, { label: string; count: number }>();
-    for (const item of active) {
-      item.branchSlugs.forEach((slug, i) => {
-        const label = item.branchLabels[i] ?? slug.toUpperCase();
-        const prev = branchMap.get(slug);
-        branchMap.set(slug, { label, count: (prev?.count ?? 0) + 1 });
-      });
-    }
+    const branchCounts = active.reduce((m, item) => {
+      item.branchSlugs.forEach((slug, i) => m.set(slug, { label: item.branchLabels[i] ?? slug.toUpperCase(), count: (m.get(slug)?.count ?? 0) + 1 }));
+      return m;
+    }, new Map<string, { label: string; count: number }>());
 
-    if (activeFilter === 'ready' && readyCount === 0) activeFilter = 'all';
-    if (activeFilter !== 'all' && activeFilter !== 'ready' && !branchMap.has(activeFilter)) activeFilter = 'all';
+    const known = activeFilter === 'all' || (activeFilter === 'ready' ? readyCount > 0 : branchCounts.has(activeFilter));
+    if (!known) activeFilter = 'all';
 
-    const filtered = getFiltered(active);
-    const limit = activeFilter === 'all' && !expanded ? DEFAULT_VISIBLE_CAP : filtered.length;
+    const filtered = active.filter(matches);
+    const limit = expanded ? filtered.length : DEFAULT_VISIBLE_CAP;
     const visible = filtered.slice(0, limit);
     const structureKey = `${activeFilter}:${expanded ? 1 : 0}:${visible.map((v) => v.code).join(',')}:${active.length}`;
 
     if (summaryEl) {
       const noun = active.length === 1 ? 'exam' : 'exams';
-      summaryEl.textContent = readyCount > 0
-        ? `${active.length} ${noun} in the next 7 days · ${readyCount} with forecasts`
-        : `${active.length} ${noun} in the next 7 days`;
+      const sittings = groupBySession(active).length;
+      summaryEl.replaceChildren(`${active.length} ${noun} over ${sittings} ${sittings === 1 ? 'sitting' : 'sittings'} in the next 7 days${readyCount > 0 ? `, ${readyCount} with forecasts` : ''}`);
     }
 
     if (force || structureKey !== lastStructureKey) {
       lastStructureKey = structureKey;
-
-      const pills: { id: string; label: string; count: number }[] = [
+      const pills = [
         { id: 'all', label: 'All', count: active.length },
+        ...(readyCount > 0 && readyCount < active.length ? [{ id: 'ready', label: 'Forecasts ready', count: readyCount }] : []),
+        ...[...branchCounts].map(([slug, info]) => ({ id: slug, label: SHORT_BRANCH_PILL[slug] ?? info.label, count: info.count })),
       ];
-      if (readyCount > 0 && readyCount < active.length) {
-        pills.push({ id: 'ready', label: 'Forecasts ready', count: readyCount });
-      }
-      for (const [slug, info] of branchMap) {
-        pills.push({ id: slug, label: SHORT_BRANCH_PILL[slug] ?? info.label, count: info.count });
-      }
+      filtersEl.replaceChildren(...pills.map((pill) => {
+        const btn = el('button', 'up-pill', `${pill.label} `, el('span', 'n', String(pill.count)));
+        btn.type = 'button';
+        btn.dataset.filter = pill.id;
+        btn.setAttribute('aria-pressed', String(activeFilter === pill.id));
+        btn.addEventListener('click', () => {
+          if (activeFilter === pill.id) return;
+          activeFilter = pill.id;
+          writeFilter(pill.id);
+          expanded = false;
+          render(Date.now(), true);
+        });
+        return btn;
+      }));
 
-      filtersEl.replaceChildren(
-        ...pills.map((pill) => {
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'up-pill';
-          btn.dataset.filter = pill.id;
-          btn.setAttribute('aria-pressed', String(activeFilter === pill.id));
-          btn.textContent = `${pill.label} ${pill.count}`;
-          btn.addEventListener('click', () => {
-            if (activeFilter === pill.id) return;
-            activeFilter = pill.id;
-            expanded = false;
-            render(Date.now(), true);
-          });
-          return btn;
-        }),
-      );
+      // Sittings come from every filtered exam, so a sitting's count stays true when its rows are capped.
+      const shown = new Set(visible.map((v) => v.code));
+      list.replaceChildren(...groupBySession(filtered)
+        .map((s, i) => ({ s, i, rows: s.items.filter((item) => shown.has(item.code)) }))
+        .filter(({ rows }) => rows.length > 0)
+        .map(({ s, i, rows }) => buildSession(s, rows, i === 0, nowMs)));
 
-      list.replaceChildren(...visible.map((item) => buildRow(item, nowMs)));
-
-      if (moreWrap && moreBtn) {
-        const hasOverflow = activeFilter === 'all' && filtered.length > DEFAULT_VISIBLE_CAP;
-        moreWrap.hidden = !hasOverflow;
-        if (hasOverflow) {
-          moreBtn.setAttribute('aria-expanded', String(expanded));
-          moreBtn.textContent = expanded
-            ? 'Show fewer'
-            : `Show all ${filtered.length} exams`;
-        }
-      }
+      const hasOverflow = filtered.length > DEFAULT_VISIBLE_CAP;
+      moreWrap?.toggleAttribute('hidden', !hasOverflow);
+      moreBtn?.setAttribute('aria-expanded', String(expanded));
+      moreBtn?.replaceChildren(expanded ? 'Show fewer' : `Show all ${filtered.length} exams`);
     } else {
-      for (const cd of list.querySelectorAll<HTMLElement>('[data-up-cd]')) {
+      list.querySelectorAll<HTMLElement>('[data-up-cd]').forEach((cd) => {
         const iso = cd.dataset.upCd;
-        if (!iso) continue;
+        if (!iso) return;
         const txt = formatCardTimer(iso, nowMs);
-        if (txt) cd.textContent = txt;
-        const kind = examStatusKind(iso, nowMs);
+        if (txt && cd.textContent !== txt) cd.replaceChildren(txt);
         cd.classList.remove('soon', 'upcoming', 'past');
-        cd.classList.add(kind);
-      }
+        cd.classList.add(examStatusKind(iso, nowMs));
+      });
     }
   };
 
@@ -214,7 +214,7 @@ export function initUpcomingExams(): void {
   });
 
   render(Date.now(), true);
-  window.setInterval(() => render(Date.now()), 1000);
+  window.setInterval(() => render(Date.now()), TICK_MS);
   document.addEventListener('visibilitychange', () => {
     if (!document.hidden) render(Date.now());
   });

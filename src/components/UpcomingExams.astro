@@ -8,7 +8,7 @@ import {
   getCountdownBreakdown,
   getExamSlot,
 } from '../lib/countdown.ts';
-import { selectUpcomingExams, type UpcomingExamItem, type UpcomingStatusKind } from '../lib/upcoming.ts';
+import { groupBySession, selectUpcomingExams, sessionDate, sessionDayLabel, sessionTime, type UpcomingExamItem, type UpcomingStatusKind } from '../lib/upcoming.ts';
 
 const DEFAULT_VISIBLE_CAP = 6;
 const nowMs = Date.now();
@@ -52,6 +52,15 @@ for (const entry of getCatalogue()) {
 const initialActive = selectUpcomingExams(scheduledExams, nowMs);
 const initialReadyCount = initialActive.filter((item) => Boolean(item.st)).length;
 const initialVisible = initialActive.slice(0, DEFAULT_VISIBLE_CAP);
+const shownCodes = new Set(initialVisible.map((i) => i.code));
+const initialSessions = groupBySession(initialActive)
+  .map((session, i) => ({ session, isNext: i === 0, rows: session.items.filter((item) => shownCodes.has(item.code)) }))
+  .filter(({ rows }) => rows.length > 0);
+const sittings = groupBySession(initialActive).length;
+const whenOf = (iso: string, slot: string | null): string => {
+  const day = sessionDayLabel(iso, nowMs);
+  return [day === sessionDate(iso) ? '' : sessionDate(iso), sessionTime(iso), slot ?? ''].filter(Boolean).join(' · ');
+};
 
 const branchCounts = new Map<string, { label: string; count: number }>();
 for (const item of initialActive) {
@@ -107,27 +116,23 @@ const cardBranchLabel = (slug: string, fallback: string): string => {
     <div class="up-titles">
       <h2 id="upcoming-h">Upcoming exams</h2>
       <p class="up-sub" data-upcoming-summary>
-        {initialActive.length > 0 && (
-          initialReadyCount > 0
-            ? `${initialActive.length} ${initialActive.length === 1 ? 'exam' : 'exams'} in the next 7 days · ${initialReadyCount} with forecasts`
-            : `${initialActive.length} ${initialActive.length === 1 ? 'exam' : 'exams'} in the next 7 days`
-        )}
+        {initialActive.length > 0 && `${initialActive.length} ${initialActive.length === 1 ? 'exam' : 'exams'} over ${sittings} ${sittings === 1 ? 'sitting' : 'sittings'} in the next 7 days${initialReadyCount > 0 ? `, ${initialReadyCount} with forecasts` : ''}`}
       </p>
     </div>
     <div class="up-filters" role="group" aria-label="Filter upcoming exams" data-upcoming-filters>
       {initialActive.length > 0 && (
         <>
           <button type="button" class="up-pill" data-filter="all" aria-pressed="true">
-            All {initialActive.length}
+            All <span class="n">{initialActive.length}</span>
           </button>
           {initialReadyCount > 0 && initialReadyCount < initialActive.length && (
             <button type="button" class="up-pill" data-filter="ready" aria-pressed="false">
-              Forecasts ready {initialReadyCount}
+              Forecasts ready <span class="n">{initialReadyCount}</span>
             </button>
           )}
           {[...branchCounts.entries()].map(([slug, info]) => (
             <button type="button" class="up-pill" data-filter={slug} aria-pressed="false">
-              {shortBranchPill(slug, info.label)} {info.count}
+              {shortBranchPill(slug, info.label)} <span class="n">{info.count}</span>
             </button>
           ))}
         </>
@@ -135,37 +140,45 @@ const cardBranchLabel = (slug: string, fallback: string): string => {
     </div>
   </div>
 
-  <div class="up-sheet">
-    <ul class="up-list" data-upcoming-list>
-      {initialVisible.map((item) => (
-        <li
-          class:list={['up-item', item.st && 'has-forecast']}
-          data-code={item.code}
-          data-exam-at={item.examAt}
-        >
-          <a class="up-row" href={`/${item.code}/`}>
-            <span class="up-code">{item.code}</span>
-            <span class="up-main">
-              <span class="up-name">{item.name}</span>
-              <span class="up-submeta">
-                {[
-                  item.semester,
-                  item.branchSlugs.slice(0, 2).map((s, i) => cardBranchLabel(s, item.branchLabels[i] ?? s.toUpperCase())).join(' · '),
-                  formatExamShortDateTime(item.examAt),
-                  item.slot,
-                ].filter(Boolean).join(' · ')}
-              </span>
-            </span>
-            <span class="up-meta">
-              <time class:list={['up-cd', examStatusKind(item.examAt, nowMs)]} datetime={item.examAt} data-up-cd={item.examAt}>
-                {initialTimer(item.examAt)}
-              </time>
-              <span class={`st chip-s ${item.stKind}`}>{item.st ?? 'Syllabus'}</span>
-            </span>
-          </a>
-        </li>
-      ))}
-    </ul>
+  <div class="up-sessions" data-upcoming-list>
+    {initialSessions.map(({ session, isNext, rows }) => {
+      const parts = getCountdownBreakdown(session.examAt, nowMs);
+      const day = sessionDayLabel(session.examAt, nowMs);
+      return (
+        <section class:list={['up-session', { 'is-next': isNext }]} data-session={session.examAt}>
+          <header class="up-shead">
+            <span class="up-when"><span class="up-day">{isNext ? `Next sitting: ${day}` : day}</span><span class="up-date">{whenOf(session.examAt, session.slot)}</span></span>
+            <time class:list={['up-cd', examStatusKind(session.examAt, nowMs)]} datetime={session.examAt} data-up-cd={session.examAt}>{initialTimer(session.examAt)}</time>
+            <span class="up-count">{session.items.length} {session.items.length === 1 ? 'exam' : 'exams'}</span>
+            {isNext && (
+              <div class="up-clock" data-exam-clock data-exam-at={session.examAt} aria-hidden="true">
+                <span class="uc-cell"><span class="uc-v" data-clock-unit="days">{parts.days}</span><span class="uc-u" data-clock-label="days">{parts.days === 1 ? 'day' : 'days'}</span></span>
+                <span class="uc-cell"><span class="uc-v" data-clock-unit="hours">{pad2(parts.hours)}</span><span class="uc-u">hrs</span></span>
+                <span class="uc-cell"><span class="uc-v" data-clock-unit="minutes">{pad2(parts.minutes)}</span><span class="uc-u">min</span></span>
+                <span class="uc-cell"><span class="uc-v" data-clock-unit="seconds">{pad2(parts.seconds)}</span><span class="uc-u">sec</span></span>
+              </div>
+            )}
+          </header>
+          <ul class="up-list">
+            {rows.map((item) => (
+              <li class:list={['up-item', item.st && 'has-forecast']} data-code={item.code} data-exam-at={item.examAt}>
+                <a class="up-row" href={`/${item.code}/`}>
+                  <span class="up-main">
+                    <span class="up-name">{item.name}</span>
+                    <span class="up-submeta">
+                      <span class="up-code">{item.code}</span>
+                      {[item.semester, item.branchSlugs.slice(0, 2).map((sl, i) => cardBranchLabel(sl, item.branchLabels[i] ?? sl.toUpperCase())).join(', ')].filter(Boolean).join(' · ')}
+                      {item.st && <span class={`st chip-s ${item.stKind}`}>{item.st}</span>}
+                    </span>
+                  </span>
+                  <span class="up-go">{item.st ? 'Open forecast' : 'Request'}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      );
+    })}
   </div>
 
   <div class="up-more-wrap" data-upcoming-more-wrap hidden={initialActive.length <= DEFAULT_VISIBLE_CAP}>
@@ -241,77 +254,47 @@ const cardBranchLabel = (slug: string, fallback: string): string => {
     color: var(--fg);
   }
 
-  .up-sheet {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: var(--r-sheet);
-    overflow: hidden;
-  }
-  .up-list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-  :global(.up-item + .up-item) {
-    border-top: 1px solid var(--line);
-  }
-  :global(.up-item.has-forecast .up-row) {
-    box-shadow: inset 3px 0 0 var(--accent);
-  }
-  :global(.up-row) {
-    display: grid;
-    grid-template-columns: 7rem minmax(0, 1fr) auto;
-    gap: 4px 16px;
-    align-items: center;
-    min-height: 64px;
-    padding: 12px 20px;
-    color: var(--fg);
-    text-decoration: none;
-    transition: background-color var(--t-fast) var(--ease);
-  }
-  :global(.up-row:hover) {
-    background: var(--surface-2);
-  }
-  :global(.up-row:hover .up-name) {
-    color: var(--accent);
-  }
-  :global(.up-code) {
-    font: 500 0.875rem/1.4 var(--mono);
-    color: var(--muted);
-  }
-  :global(.up-item.has-forecast .up-code) {
-    color: var(--fg);
-  }
-  :global(.up-main) {
-    display: grid;
-    gap: 2px;
-    min-width: 0;
-  }
-  :global(.up-name) {
-    font: 500 var(--fs-base)/1.35 var(--font);
-    color: var(--fg);
-    transition: color var(--t-fast) var(--ease);
-  }
-  :global(.up-submeta) {
-    font: 400 var(--fs-xs)/1.35 var(--font);
-    color: var(--muted);
-  }
-  :global(.up-meta) {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 2px;
-    text-align: right;
-  }
-  :global(.up-cd) {
-    font: 600 var(--fs-xs)/1.3 var(--font);
-    font-variant-numeric: tabular-nums;
-    color: var(--fg);
-    white-space: nowrap;
-  }
-  :global(.up-cd.soon) {
-    color: var(--accent);
-  }
+  /* the timetable: one block per sitting, the next one with a single live clock */
+  .up-sessions { display: grid; gap: 16px; }
+  :global(.up-session) { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-sheet); overflow: hidden; }
+  :global(.up-shead) { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 4px 16px; padding: 14px 20px; background: var(--surface-2); border-bottom: 1px solid var(--line); }
+  :global(.up-when) { display: grid; gap: 2px; min-width: 0; }
+  :global(.up-day) { font: 700 var(--fs-md)/1.2 var(--display); letter-spacing: -0.01em; color: var(--fg); }
+  :global(.up-date) { font-size: var(--fs-xs); color: var(--muted); }
+  :global(.up-cd) { font: 600 var(--fs-xs)/1.3 var(--font); font-variant-numeric: tabular-nums; color: var(--fg); white-space: nowrap; }
+  :global(.up-cd.soon) { color: var(--accent); }
+  :global(.up-count) { font: 600 var(--fs-xs)/1 var(--font); padding: 5px 8px; border-radius: 999px; background: var(--surface); color: var(--muted); white-space: nowrap; }
+
+  /* the next sitting: ink header, one big clock for every exam in it */
+  :global(.up-session.is-next) { border-color: var(--ink-line); }
+  :global(.up-session.is-next .up-shead) { grid-template-columns: minmax(0, 1fr) auto; background: var(--ink-bg); border-bottom-color: var(--ink-line); padding: 18px 20px; gap: 14px 20px; }
+  :global(.up-session.is-next .up-day) { color: var(--ink-fg); font-size: var(--fs-lg); }
+  :global(.up-session.is-next .up-date) { color: var(--ink-muted); }
+  :global(.up-session.is-next .up-count) { grid-column: 2; grid-row: 1; justify-self: end; align-self: start; background: var(--ink-raise); color: var(--ink-muted); }
+  :global(.up-session.is-next .up-cd) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  :global(.up-clock) { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 5rem)); gap: 8px; }
+  :global(.up-clock[hidden]) { display: none; }
+  :global(.uc-cell) { display: grid; justify-items: center; gap: 2px; padding: 10px 4px 8px; border-radius: var(--r-ctl); background: var(--ink-raise); border: 1px solid var(--ink-line); }
+  :global(.uc-v) { font: 800 clamp(1.4rem, 1.15rem + 1vw, 1.9rem)/1 var(--display); color: var(--ink-fg); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+  :global(.uc-u) { font: 500 .75rem/1.2 var(--font); color: var(--ink-muted); }
+  :global(.up-clock.soon .uc-cell:last-child) { border-color: color-mix(in srgb, var(--hl) 45%, var(--ink-line)); }
+  :global(.up-clock.soon .uc-cell:last-child .uc-v) { color: var(--hl); }
+
+  .up-sessions :global(.up-list) { list-style: none; margin: 0; padding: 0; }
+  :global(.up-item + .up-item) { border-top: 1px solid var(--line); }
+  :global(.up-row) { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; align-items: center; min-height: 60px; padding: 12px 20px; color: var(--fg); text-decoration: none; transition: background-color var(--t-fast) var(--ease); }
+  :global(.up-row:hover) { background: var(--surface-2); }
+  :global(.up-main) { display: grid; gap: 4px; min-width: 0; }
+  :global(.up-name) { font: 600 var(--fs-base)/1.35 var(--font); color: var(--fg); }
+  :global(.up-submeta) { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; font: 400 var(--fs-xs)/1.35 var(--font); color: var(--muted); }
+  :global(.up-code) { font: 500 var(--fs-xs)/1.4 var(--mono); color: var(--fg); }
+  :global(.up-go) { display: inline-flex; align-items: center; gap: 6px; font: 600 var(--fs-xs)/1 var(--font); color: var(--muted); white-space: nowrap; }
+  :global(.up-go::after) { content: ""; width: 6px; height: 6px; border-top: 1.5px solid currentColor; border-right: 1.5px solid currentColor; transform: rotate(45deg); }
+  :global(.up-item.has-forecast .up-go) { padding: 8px 12px; border-radius: var(--r-ctl); background: var(--accent-soft); color: var(--accent); }
+  :global(.up-row:hover .up-go) { color: var(--fg); }
+  :global(.up-item.has-forecast .up-row:hover .up-go) { background: var(--accent); color: var(--accent-fg); }
+  :global(.up-pill .n) { margin-left: 4px; color: var(--muted); font-weight: 500; }
+  :global(.up-pill[aria-pressed="true"] .n) { color: var(--accent); }
 
   .up-more-wrap {
     justify-self: start;
@@ -342,16 +325,13 @@ const cardBranchLabel = (slug: string, fallback: string): string => {
     }
     .up-filters::-webkit-scrollbar { display: none; }
     :global(.up-pill) { min-height: 40px; }
-    :global(.up-row) {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 6px;
-      padding: 12px 16px;
-    }
-    :global(.up-meta) {
-      flex-direction: row;
-      align-items: center;
-      justify-content: space-between;
-      text-align: left;
-    }
+    :global(.up-row) { padding: 12px 16px; gap: 4px 12px; }
+    :global(.up-shead) { padding: 12px 16px; grid-template-columns: minmax(0, 1fr) auto; }
+    :global(.up-shead .up-cd) { grid-column: 1; grid-row: 2; }
+    :global(.up-shead .up-count) { grid-column: 2; grid-row: 1; }
+    :global(.up-session.is-next .up-shead) { padding: 16px; }
+    :global(.up-clock) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    :global(.up-item.has-forecast .up-go) { padding: 8px 10px; }
+    :global(.up-go) { font-size: .75rem; }
   }
 </style>
