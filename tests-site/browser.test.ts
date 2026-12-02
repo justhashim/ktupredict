@@ -232,7 +232,7 @@ test('forecast results are visible on desktop and first in the keyboard-accessib
 
   await menu.click();
   assert.equal(await results.isVisible(), true);
-  await page.locator('#ready-h').click();
+  await page.locator('#browse-h').click();
   assert.equal(await results.isVisible(), false);
 
   await page.setViewportSize({ width: 1280, height: 900 });

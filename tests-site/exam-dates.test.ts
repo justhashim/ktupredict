@@ -75,7 +75,7 @@ test('data/exam-dates.json covers S1, S3, S5 timetable subjects with valid IST t
   assert.ok(eeeS3.some((e: any) => e.code === 'GNEST305'), 'EEE S3 includes GNEST305');
 });
 
-test('built pages render time till exam on course pages, semester cards, and home ready list', () => {
+test('built pages render time till exam on course pages and semester cards', () => {
   const mc = main(readPage('PBCST504'));
   assert.match(mc, /data-exam-at="2026-12-03T13:30:00\+05:30"/);
   assert.match(textOf(mc), /3 Dec 2026, 1:30 PM/);
@@ -86,9 +86,6 @@ test('built pages render time till exam on course pages, semester cards, and hom
 
   const sem = readPage('branch/cse/2024/s5');
   assert.match(sem, /href="\/PBCST504\/"[\s\S]*?data-exam-countdown="short"/);
-
-  const home = readPage('');
-  assert.match(home, /href="\/PBCST504\/"[\s\S]*?data-exam-countdown="short"/);
 });
 
 test('client countdown updates live against system clock and semester next-exam card is clickable', async () => {

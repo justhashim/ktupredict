@@ -85,13 +85,9 @@ test('the real paper is listed with the forecast topic and its rank', () => {
   assert.match(sec, /forecast topic \d+/);
 });
 
-test('homepage links to the archived course without showing its results', () => {
+test('homepage does not show archived course results or a ready list', () => {
   const h = readPage('');
-  assert.doesNotMatch(h, /id="how-we-did"|class="proofs/);
-  const ready = h.slice(h.indexOf('id="ready"'), h.indexOf('id="browse"'));
-  const row = ready.match(/<a href="\/ARC502\/"[^>]*>.*?<\/a>/s)?.[0] ?? '';
-  assert.match(textOf(row), /Exam over$/);
-  assert.ok(textOf(ready).includes('Forecast'));
+  assert.doesNotMatch(h, /id="how-we-did"|class="proofs|id="ready"/);
 });
 
 test('archive pages are in the sitemap, not-ready pages are not', () => {
