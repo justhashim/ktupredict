@@ -121,6 +121,32 @@ const description = course && hasMlResults
           {course.module_notes.length > 0 && (
             <ul class="mnotes">{course.module_notes.map((m) => <li><strong>Module {m.module}:</strong> {m.text}</li>)}</ul>
           )}
+          {course.practice?.study_plan && course.practice.study_plan.length > 0 && (
+            <div class="plan-block">
+              <h3>Part B focus in Set 1</h3>
+              <ul class="plan-list">
+                {course.practice.study_plan.map((row) => (
+                  <li><strong>Module {row.module}:</strong> {row.primary}{row.backup && <> <span class="plan-sep">·</span> <strong>Backup:</strong> {row.backup}</>}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+          {course.practice?.uncovered && course.practice.uncovered.length > 0 && (
+            <div class="plan-block">
+              <h3>Topics not yet in practice questions</h3>
+              <p class="sub">These syllabus topics have no questions in the sources used yet — read them from the notes.</p>
+              <ul class="plan-list">
+                {course.practice.uncovered.map((row) => (
+                  <li>
+                    <strong>Module {row.module}:</strong>{' '}
+                    {row.topics.map((t, i) => (
+                      <>{i > 0 && ', '}{t.rank != null ? <a href={`#t${t.rank}`}>{t.name}</a> : t.name}</>
+                    ))}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </section>}
         {archive?.archive && (
           <section id="real-paper" aria-labelledby="real-h">
@@ -242,4 +268,8 @@ const description = course && hasMlResults
   .course-links { display: flex; flex-wrap: wrap; column-gap: var(--s5); border-top: 1px solid var(--line); padding-top: var(--s2); }
   .course-links a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
   .mnotes { margin: 0; padding-left: 1.2rem; max-width: 66ch; }
+  .plan-block { display: grid; gap: var(--s2); padding-top: var(--s3); border-top: 1px solid var(--line); }
+  .plan-block h3 { font-size: var(--fs-base); }
+  .plan-list { margin: 0; padding-left: 1.2rem; display: grid; gap: var(--s2); max-width: 68ch; font-size: var(--fs-base); }
+  .plan-sep { color: var(--muted); }
 </style>

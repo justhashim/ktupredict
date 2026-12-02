@@ -11,7 +11,7 @@ from .gate import GateResult, garble_reasons, gate, papers_reasons
 from .headline import Headline, headline, modules_of
 from .links import notes_file_urls, notes_files, notes_links, notes_urls
 from .load import CourseInput
-from .papers import PaperSet, build_set1, build_set2
+from .papers import PaperSet, _flat, _norm, build_practice_set, build_set1, build_set2
 
 MODULE_NOTE = "Ranking adds little in this module: study the whole module."
 MODULE_WARNINGS = (r"Module (\d+) has only", r"Module (\d+): topic probabilities are nearly equal")
@@ -88,10 +88,12 @@ def _past_questions(ci: CourseInput, vocab, key: str, name: str = "", covers: li
     words = _topic_words(name, covers or [])
     out, total = [], 0
     for p in reversed(ci.papers):
-        if p.get("auto") and not str(p.get("extract_status", "")).startswith("ok"):
-            continue
+        paper_ok = not p.get("auto") or str(p.get("extract_status", "")).startswith("ok")
         for q in p.get("questions", []):
             if key not in (q.get("topics") or []):
+                continue
+            if not paper_ok and q.get("checked") is not True:
+                total += 1
                 continue
             text = q.get("text") or ""
             if isinstance(q.get("marks"), int) and text and question_clean({"text": text, "checked": True}, vocab):
@@ -103,6 +105,102 @@ def _past_questions(ci: CourseInput, vocab, key: str, name: str = "", covers: li
             else:
                 total += 1
     return out, total
+
+
+def _practice_questions_by_topic(ci: CourseInput, vocab, first: bool, set2: PaperSet | None) -> dict[str, list[dict]]:
+    """Collect clean v1.7.0 practice drills/prompts per topic (supplemental internals/siblings for normal
+    courses; all verified practice prompts + Set 2 for first-exam courses)."""
+    practice = ci.results.get("practice")
+    if not isinstance(practice, dict):
+        return {}
+    by_topic: dict[str, list[dict]] = {}
+    seen: dict[str, set[str]] = {}
+
+    def add(topic: str, session: str, marks: int, text: str) -> None:
+        clean = strip_notes(str(text or "").strip())
+        if not clean or type(marks) is not int or marks <= 0 or not question_clean({"text": clean, "checked": True}, vocab):
+            return
+        norm = _norm(clean)
+        if norm in seen.setdefault(topic, set()):
+            return
+        seen[topic].add(norm)
+        label = SESSION_CODE.sub("", str(session or "")).strip() or "Practice"
+        by_topic.setdefault(topic, []).append({"session": label, "marks": marks, "text": clean})
+
+    for bucket in (practice.get("part_a_review") or {}, practice.get("worked_review") or {}):
+        if not isinstance(bucket, dict):
+            continue
+        for items in bucket.values():
+            for q in items or []:
+                if not isinstance(q, dict) or not q.get("topic"):
+                    continue
+                if not first and q.get("source") not in ("internal", "sibling"):
+                    continue
+                add(q["topic"], q.get("session", ""), q.get("marks"), q.get("text", ""))
+    if first:
+        for s in practice.get("sets") or []:
+            for mod in s.get("modules") or []:
+                for q in [*(mod.get("part_a") or []), *(x for opt in mod.get("part_b") or [] for x in opt)]:
+                    if isinstance(q, dict) and q.get("topic"):
+                        add(q["topic"], q.get("session", ""), q.get("marks"), q.get("text", ""))
+        for p in ci.papers:
+            for q in p.get("questions", []):
+                if q.get("checked") is False:
+                    continue
+                for tk in q.get("topics") or []:
+                    add(tk, p.get("label", ""), q.get("marks"), q.get("text", ""))
+        if set2 is not None:
+            for q in _flat(set2):
+                if q.get("topic"):
+                    add(q["topic"], "Practice Set 2", q.get("marks"), q.get("text", ""))
+    return by_topic
+
+
+def _practice_meta(ci: CourseInput, ranks: dict[str, int], topic_pqs: dict[str, list[dict]]) -> dict | None:
+    """Compact v1.7.0 practice metadata for the course page (sources, Part B study plan, uncovered topics)."""
+    practice = ci.results.get("practice")
+    if not isinstance(practice, dict):
+        return None
+    sources = [
+        {"label": str(s["label"]), "course": str(s["course"]), "kind": str(s["kind"])}
+        for s in practice.get("supplemental_sources") or []
+        if isinstance(s, dict) and s.get("label")
+    ]
+    study_plan = []
+    sets = practice.get("sets") or []
+    if sets and isinstance(sets[0], dict):
+        has_methods = any(
+            isinstance(q, dict) and str(q.get("method") or "").strip()
+            for m in sets[0].get("modules") or []
+            for opt in m.get("part_b") or []
+            for q in opt
+        )
+        if has_methods:
+            for m in sets[0].get("modules") or []:
+                skills = [
+                    "; ".join(str(q.get("method") or q.get("task") or "").strip().rstrip(".") for q in opt if isinstance(q, dict))
+                    for opt in m.get("part_b") or []
+                ]
+                primary, backup = (skills + [""] * 2)[:2]
+                if primary or backup:
+                    study_plan.append({"module": m["module"], "primary": primary, "backup": backup})
+    uncovered = []
+    for mod_str, items in sorted((practice.get("uncovered_topics") or {}).items(), key=lambda kv: int(kv[0]) if str(kv[0]).isdigit() else 99):
+        kept = [
+            {"rank": ranks.get(t["key"]), "name": t["name"]}
+            for t in items or []
+            if isinstance(t, dict) and t.get("key") in ranks and not topic_pqs.get(t["key"])
+        ]
+        if kept:
+            uncovered.append({"module": int(mod_str), "topics": kept})
+    if not (sources or study_plan or uncovered):
+        return None
+    out: dict = {"basis": practice.get("basis") or "syllabus-led practice", "sources": sources}
+    if study_plan:
+        out["study_plan"] = study_plan
+    if uncovered:
+        out["uncovered"] = uncovered
+    return out
 
 
 def _num(x) -> int | float:
@@ -160,7 +258,9 @@ def build_course(ci: CourseInput, catalogue_entry: dict | None,
         result.reasons.append(f"Set 1 cannot be filled with clean text: {why[0]}{extra}")
         result.passed = False
     if first:
-        set2 = build_practice_set2(ci, vocab, set1) if set1 is not None else None
+        set2 = build_practice_set(ci, vocab, 2, banned_texts={_norm(q["text"]) for q in _flat(set1)}) if set1 is not None else None
+        if set2 is None and set1 is not None and ci.practice:
+            set2 = build_practice_set2(ci, vocab, set1)
         covered, of = coverage(ci, set1, set2)
         if covered < of:
             why2 = "" if set2 is not None else " (no Set 2: practice.json cannot fill every module with clean questions)"
@@ -172,6 +272,7 @@ def build_course(ci: CourseInput, catalogue_entry: dict | None,
         set2 = build_set2(ci, vocab, set1) if set1 is not None else None
 
     ranks = {t["key"]: t["rank"] for t in res["topics"]}
+    topic_pqs = _practice_questions_by_topic(ci, vocab, first, set2) if archive is None else {}
     urls, files = notes_urls(ci.materials), notes_files(ci.materials)
     file_urls = notes_file_urls(ci.materials)
     no_pages = not any(ci.topics.get(t["key"], {}).get("notes") for t in res["topics"])  # no page data anywhere
@@ -192,6 +293,7 @@ def build_course(ci: CourseInput, catalogue_entry: dict | None,
     for t in res["topics"]:
         meta = ci.topics.get(t["key"], {})
         past, past_total = ([], 0) if first else _past_questions(ci, vocab, t["key"], t["name"], t.get("covers"))
+        pqs = topic_pqs.get(t["key"], [])
         topics.append({
             "rank": t["rank"], "name": t["name"], "module": t["module"],
             "tier": tier_for(t["rank"], n_topics), "asked": t["asked"], "papers": n_papers,
@@ -202,6 +304,7 @@ def build_course(ci: CourseInput, catalogue_entry: dict | None,
             **({"short": ci.short_notes[t["key"]]} if t["key"] in ci.short_notes else {}),
             **({"past": past} if past else {}),
             **({"past_total": past_total} if past_total > len(past) else {}),
+            **({"practice_questions": pqs} if pqs else {}),
             **({"came": marks.get(t["key"], 0) > 0, "marks": marks.get(t["key"], 0)} if arch else {}),
         })
 
@@ -247,6 +350,9 @@ def build_course(ci: CourseInput, catalogue_entry: dict | None,
     keys = {t["key"] for t in res["topics"]}
     result.warnings += [f"short_notes.json: dropped {d}" for d in ci.short_notes_dropped]
     result.warnings += [f"short_notes.json: {k} is not a topic of this course (ignored)" for k in ci.short_notes if k not in keys]
+    practice_meta = _practice_meta(ci, ranks, topic_pqs) if archive is None else None
+    if practice_meta is not None:
+        course["practice"] = practice_meta
     if first and result.passed:
         course["first_exam"] = {"reason": override["reason"], **fe_info, "covered": covered, "of": of,
                                 **({"groups": True} if has_families(ci) else {}),

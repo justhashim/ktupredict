@@ -53,6 +53,12 @@ export interface Headline {
   n: number; of: number; score: number; random: number; total: number;
   basis: 'backtest'; share: string; holdout: HoldoutLine | null;
 }
+export interface PracticeMeta {
+  basis: 'same-course practice' | 'syllabus-led practice';
+  sources: { label: string; course: string; kind: string }[];
+  study_plan?: { module: number; primary: string; backup: string }[];
+  uncovered?: { module: number; topics: { rank: number | null; name: string }[] }[];
+}
 export interface Course {
   code: string; name: string; old_codes: string[]; branches: string[]; semester: string | null; scheme: string;
   status: 'live' | 'archive' | 'preview'; generated: string | null; skill_version: string | null;
@@ -65,6 +71,7 @@ export interface Course {
   };
   pdf: { set1: string | null; set2: string | null };
   first_exam?: FirstExam;
+  practice?: PracticeMeta;
   practice_forecast?: { evidence: { label: string; url: string }[]; guide: string };
   released_under_bar?: { gain: number; needed: number; reason: string };
   preview_reasons?: string[];

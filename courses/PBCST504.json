@@ -8,7 +8,7 @@
  "semester": "S5",
  "scheme": "2024",
  "status": "live",
- "generated": "2026-11-29",
+ "generated": "2026-12-02",
  "skill_version": null,
  "pattern": {
   "part_a": 8,
@@ -21,6 +21,42 @@
  "topics": [
   {
    "rank": 1,
+   "name": "Operating Modes (Thread/Handler), Privilege Levels, MSP/PSP & the CONTROL Register",
+   "module": 1,
+   "tier": "must",
+   "asked": 1,
+   "papers": 1,
+   "notes": [
+    {
+     "module": 1,
+     "pages": "29",
+     "url": "https://drive.google.com/file/d/16e-IHNZxlt2AlDBjuK64eNRiHxHAiOqc/view",
+     "file": null
+    }
+   ],
+   "marks": 10,
+   "short": [
+    "Cortex-M has two modes. Thread mode runs normal application code. Handler mode runs exceptions and ISRs, and is always privileged.",
+    "Privilege levels: privileged has full access; unprivileged is restricted from some registers and memory, set up by the MPU. Thread mode can be either.",
+    "Two stack pointers: MSP (Main, default, used in Handler mode and at reset) and PSP (Process, usually for RTOS tasks). R13 shows whichever is active.",
+    "CONTROL register: bit 0 nPRIV (0 = privileged, 1 = unprivileged), bit 1 SPSEL (0 = MSP, 1 = PSP). Only privileged code can write it.",
+    "Handler mode always uses MSP and privileged access. Exception entry switches to Handler mode; exit returns to the interrupted mode, which is Thread mode unless exceptions were nested."
+   ],
+   "practice_questions": [
+    {
+     "session": "Model paper",
+     "marks": 2,
+     "text": "Explain the purpose of the main stack pointer (MSP) and the process stack pointer (PSP) in a Cortex-M33 processor. Which bit in the control register selects the stack pointer in thread mode?"
+    },
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "Explain the operating modes (Thread and Handler) and privilege levels (privileged and unprivileged) of the ARM Cortex-M processor. Describe how the CONTROL register is used to manage and switch between privileged and unprivileged execution in Thread mode."
+    }
+   ]
+  },
+  {
+   "rank": 2,
    "name": "USART/UART: Frame Format, Baud Rate, Parity, Flow Control",
    "module": 3,
    "tier": "must",
@@ -32,12 +68,6 @@
      "pages": "3-4",
      "url": "https://drive.google.com/file/d/1gD6fpRQc3VIdzhz1I6LxgzP0rhXOHA1v/view",
      "file": null
-    },
-    {
-     "module": 3,
-     "pages": "9-11",
-     "url": "https://drive.google.com/file/d/1gD6fpRQc3VIdzhz1I6LxgzP0rhXOHA1v/view",
-     "file": null
     }
    ],
    "marks": 10,
@@ -47,35 +77,28 @@
     "8N1 means 8 data bits, no parity, 1 stop bit. That is 10 bits per byte. At 9600 baud one byte takes about 1.04 ms. At 115200 baud it takes about 87 microseconds.",
     "Parity (even or odd) gives simple single-bit error detection. Both devices must use the same baud rate, data bits, parity and stop bits.",
     "Hardware flow control uses RTS and CTS lines so a receiver can tell the sender to pause. Common baud rates: 9600, 19200, 38400, 57600, 115200."
-   ]
-  },
-  {
-   "rank": 2,
-   "name": "Operating Modes (Thread/Handler), Privilege Levels, MSP/PSP & the CONTROL Register",
-   "module": 1,
-   "tier": "must",
-   "asked": 1,
-   "papers": 1,
-   "notes": [
-    {
-     "module": 1,
-     "pages": "44-45",
-     "url": "https://drive.google.com/file/d/1OAY236aSi6F-I9OT4s_PufPyE2G4Zf7x/view",
-     "file": null
-    }
    ],
-   "marks": 10,
-   "short": [
-    "Cortex-M has two modes. Thread mode runs normal application code. Handler mode runs exceptions and ISRs, and is always privileged.",
-    "Privilege levels: privileged has full access; unprivileged is restricted from some registers and memory, set up by the MPU. Thread mode can be either.",
-    "Two stack pointers: MSP (Main, default, used in Handler mode and at reset) and PSP (Process, usually for RTOS tasks). R13 shows whichever is active.",
-    "CONTROL register: bit 0 nPRIV (0 = privileged, 1 = unprivileged), bit 1 SPSEL (0 = MSP, 1 = PSP). Only privileged code can write it.",
-    "Handler mode always uses MSP and privileged access. Exception entry switches to Handler mode; exit returns to the interrupted mode, which is Thread mode unless exceptions were nested."
+   "practice_questions": [
+    {
+     "session": "Model paper",
+     "marks": 2,
+     "text": "Explain the USART frame format 8N1 and calculate the time, in milliseconds, required to transmit one byte at a baud rate of 9600 bits per second."
+    },
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "Explain how the USART protocol works, including its frame format, baud rate, and the functions of the start, stop, and parity bits. Also explain how HAL code can be used to receive a string from a serial terminal application in interrupt mode and echo the received string back to the terminal."
+    },
+    {
+     "session": "Practice Set 2",
+     "marks": 2,
+     "text": "A high-speed UART link drops incoming bytes when the microcontroller is busy. Explain how RTS and CTS hardware flow control prevent buffer overflow, and contrast synchronous USART with asynchronous UART."
+    }
    ]
   },
   {
    "rank": 3,
-   "name": "IoT Protocols: MQTT vs CoAP",
+   "name": "FreeRTOS Queues, Semaphores, Timers and Delays",
    "module": 4,
    "tier": "must",
    "asked": 1,
@@ -83,30 +106,30 @@
    "notes": [
     {
      "module": 4,
-     "pages": "2-3",
-     "url": "https://drive.google.com/file/d/1tsBOOqjKQIJUGSDZJiPwSXquSDir-b6h/view",
-     "file": null
-    },
-    {
-     "module": 4,
-     "pages": "14-15",
-     "url": "https://drive.google.com/file/d/1tsBOOqjKQIJUGSDZJiPwSXquSDir-b6h/view",
-     "file": null
-    },
-    {
-     "module": 4,
-     "pages": "20-22",
+     "pages": "59",
      "url": "https://drive.google.com/file/d/1tsBOOqjKQIJUGSDZJiPwSXquSDir-b6h/view",
      "file": null
     }
    ],
-   "marks": 6,
+   "marks": 7,
    "short": [
-    "MQTT is a lightweight publish/subscribe protocol over TCP. Clients publish to topics (such as lab/room1/humidity); a central broker routes messages to subscribers.",
-    "MQTT concepts: broker, topic, publish, subscribe, retained message and last-will message. QoS 0 is at most once, QoS 1 at least once, QoS 2 exactly once.",
-    "CoAP is a REST-like request/response protocol, usually over UDP, for constrained devices. Methods: GET, POST, PUT, DELETE. Resources use URIs such as coap://host/temperature.",
-    "CoAP messages can be confirmable or non-confirmable and return response codes. It maps easily to HTTP.",
-    "MQTT vs CoAP: MQTT is pub/sub, TCP and broker-based, good for telemetry. CoAP is client/server, UDP and direct, good for querying or controlling a device resource."
+    "Queues pass data between tasks: xQueueCreate(length, item size), xQueueSend(q, &item, ticks), xQueueReceive(q, &buf, ticks). A task blocks until timeout when empty or full.",
+    "Binary semaphore is a signal (0 or 1) used to sync a task with an ISR. Counting semaphore holds a count for events or resource pools. Mutex protects shared data with priority inheritance.",
+    "Use xSemaphoreGiveFromISR(sem, &woken) inside interrupts, then portYIELD_FROM_ISR(woken). Task side uses xSemaphoreTake(sem, timeout).",
+    "vTaskDelay(n) waits n ticks from the call, so period drifts. vTaskDelayUntil(&last, n) gives a fixed period. pdMS_TO_TICKS converts ms to ticks.",
+    "Software timers (xTimerCreate, xTimerStart) run callbacks from the timer service task, either one-shot or auto-reload. Callbacks must not block."
+   ],
+   "practice_questions": [
+    {
+     "session": "Model paper",
+     "marks": 2,
+     "text": "Explain the concept of a queue in FreeRTOS and distinguish it from a counting semaphore, particularly in the context of inter-task communication and synchronization."
+    },
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "Explain how FreeRTOS can be implemented on an STM32 to create two tasks that blink two LEDs at different rates using vTaskDelay(). Also, describe how a third task can be synchronized using a binary semaphore released by a button interrupt, and explain the purpose and meaning of each parameter passed to xTaskCreate()."
+    }
    ]
   },
   {
@@ -137,6 +160,18 @@
     "Each segment needs a current-limiting resistor, typically 220 to 330 ohm. Segment pins a to g go to GPIO pins such as PA0 to PA6.",
     "CC digit codes (gfedcba): 0 = 0x3F, 1 = 0x06, 2 = 0x5B, 3 = 0x4F, 4 = 0x66, 5 = 0x6D, 6 = 0x7D, 7 = 0x07, 8 = 0x7F, 9 = 0x6F. For CA, invert the code.",
     "To show a digit, write each bit of its code to the segment pins with HAL_GPIO_WritePin, then HAL_Delay between digits."
+   ],
+   "practice_questions": [
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "Explain how a common-cathode seven-segment display can be interfaced with an STM32 microcontroller. Provide the segment code table for displaying digits 0-3, and demonstrate how STM32 HAL-based code can be used to display a counter from 0 to 9 with a 1-second delay between successive digits."
+    },
+    {
+     "session": "CET SAC Series 1 — August 2026 (2024 intake)",
+     "marks": 9,
+     "text": "Identify the STM32 peripheral requirements for displaying numerical data, receiving user input, and controlling a high-power load. Justify the suitability of the selected peripherals based on their functionality and system requirements."
+    }
    ]
   },
   {
@@ -161,6 +196,23 @@
     "APB: simple, low-power, low-speed bus for peripherals such as UART, timers and GPIO. An AHB-to-APB bridge connects the two.",
     "Peripherals use APB because they do not need AHB bandwidth, which saves power and design complexity.",
     "On STM32 the bus matrix lets several masters (CPU, DMA) reach different slaves (Flash, SRAM, peripherals) at once. AXI is the advanced high-speed bus used in larger cores."
+   ],
+   "practice_questions": [
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "Using a neat and well-labeled block diagram, explain the typical architecture of an ARM Cortex-M-based microcontroller. Describe the functions and roles of the CPU core, Flash memory, SRAM, bus matrix, and peripheral interfaces within the system."
+    },
+    {
+     "session": "CET SAC Series 1 — August 2026 (2024 intake)",
+     "marks": 8,
+     "text": "Analyse an ARMv8-M based smart sensor system that processes data from input acquisition to communication and explain the system workflow by integrating the processor, memory, sensor interfaces, and communication peripherals."
+    },
+    {
+     "session": "CET SAC Series 1 — August 2026 (2024 intake)",
+     "marks": 7,
+     "text": "Illustrate how the ARM bus architecture enables a controller to execute instructions, access memory, and communicate with peripherals during simultaneous operations. Analyse the interactions between the processor core, memory system, and peripheral interfaces by examining bus transactions, data transfers, and access timing. Interpret the collected or simulated data to evaluate bus performance, efficiency, and response time."
+    }
    ]
   },
   {
@@ -173,7 +225,7 @@
    "notes": [
     {
      "module": 2,
-     "pages": "41-42",
+     "pages": "41",
      "url": "https://drive.google.com/file/d/1N8r0DcwOnuRukq0lvtNmQ8mvU_qp7puL/view",
      "file": null
     },
@@ -190,11 +242,18 @@
     "Other HAL calls: HAL_GPIO_WritePin(GPIOA, GPIO_PIN_5, GPIO_PIN_SET) turns it on, GPIO_PIN_RESET turns it off. HAL_GPIO_ReadPin() reads an input.",
     "Register version: RCC->AHB2ENR1 |= RCC_AHB2ENR1_GPIOAEN; GPIOA->MODER &= ~(3<<10); GPIOA->MODER |= (1<<10); GPIOA->ODR ^= (1<<5). Same result, harder to read.",
     "Steps in CubeIDE: create project, set the pin as GPIO_Output, generate code, add the HAL code in the while(1) loop, build, flash and debug."
+   ],
+   "practice_questions": [
+    {
+     "session": "Model paper",
+     "marks": 2,
+     "text": "Write the STM32 HAL statements to toggle an LED that is connected to pin PB7 every 500 ms inside an infinite loop."
+    }
    ]
   },
   {
    "rank": 7,
-   "name": "IoT Security Principles and Common Threats",
+   "name": "RTOS Concepts and FreeRTOS on STM32: Task Creation and Scheduling",
    "module": 4,
    "tier": "must",
    "asked": 1,
@@ -202,30 +261,25 @@
    "notes": [
     {
      "module": 4,
-     "pages": "3",
-     "url": "https://drive.google.com/file/d/1tsBOOqjKQIJUGSDZJiPwSXquSDir-b6h/view",
-     "file": null
-    },
-    {
-     "module": 4,
-     "pages": "30",
-     "url": "https://drive.google.com/file/d/1tsBOOqjKQIJUGSDZJiPwSXquSDir-b6h/view",
-     "file": null
-    },
-    {
-     "module": 4,
-     "pages": "46",
+     "pages": "59-60",
      "url": "https://drive.google.com/file/d/1tsBOOqjKQIJUGSDZJiPwSXquSDir-b6h/view",
      "file": null
     }
    ],
-   "marks": 4,
+   "marks": 3,
    "short": [
-    "Security principles are the CIA triad: Confidentiality (only authorised users see data), Integrity (data is not altered) and Availability (service stays up). Also authentication.",
-    "Common threats: weak or default passwords, unencrypted traffic (eavesdropping), poor authentication, firmware bugs, insecure updates, physical tampering, DoS and privacy leaks.",
-    "Protection: strong unique credentials, encryption such as TLS or DTLS, authentication, signed secure firmware updates, secure boot, and minimal open interfaces.",
-    "Hardware help: ARM TrustZone isolates keys and security code in the Secure state, away from the ordinary application.",
-    "Keep keys out of normal firmware and protect telemetry and control commands, since attackers can inject commands as well as read data."
+    "An RTOS runs several tasks (threads) with a scheduler that gives deterministic, priority-based timing. FreeRTOS is the common choice on STM32.",
+    "Create a task with xTaskCreate(function, name, stack depth in words, parameter, priority, &handle). It returns pdPASS on success. The task function loops forever and never returns.",
+    "Start scheduling with vTaskStartScheduler(), which does not return. Higher priority number means higher priority; idle task is priority 0.",
+    "FreeRTOS uses preemptive priority scheduling with round-robin time slicing among equal-priority ready tasks. Task states: Running, Ready, Blocked, Suspended.",
+    "Use vTaskDelay inside tasks, not HAL_Delay busy waits. Keep ISRs short and signal a task using a queue or semaphore."
+   ],
+   "practice_questions": [
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "Explain how FreeRTOS can be implemented on an STM32 to create two tasks that blink two LEDs at different rates using vTaskDelay(). Also, describe how a third task can be synchronized using a binary semaphore released by a button interrupt, and explain the purpose and meaning of each parameter passed to xTaskCreate()."
+    }
    ]
   },
   {
@@ -286,11 +340,71 @@
     "SPI: usually 4 wires (SCLK, MOSI, MISO, CS), synchronous, one master, full duplex, fastest of the four, CS per slave. Used for flash, SD cards and displays.",
     "CAN: 2 differential wires (CANH, CANL), asynchronous (no clock line), multi-master bus with ID-based priority, up to 1 Mbit/s classical, long distance and noise-robust.",
     "SPI vs I2C in one line: SPI is faster and full duplex but needs more wires and CS lines; I2C needs only 2 wires and uses addresses and ACK but is slower."
+   ],
+   "practice_questions": [
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "Compare the USART, I2C, SPI, and CAN communication protocols in terms of the number of wires required, communication speed, synchronous or asynchronous operation, network topology, and typical applications."
+    },
+    {
+     "session": "CET SAC Series 2 — October 2026 (2024 intake)",
+     "marks": 3,
+     "text": "An STM32U575 is required to communicate with three different peripherals using USART, I²C, and SPI. Identify the appropriate signal lines used for each communication protocol."
+    }
    ]
   },
   {
    "rank": 10,
-   "name": "ARM Registers: R0-R12, SP, LR, PC & the Program Status Register (xPSR)",
+   "name": "IoT Security Principles and Common Threats",
+   "module": 4,
+   "tier": "must",
+   "asked": 1,
+   "papers": 1,
+   "notes": [
+    {
+     "module": 4,
+     "pages": "3",
+     "url": "https://drive.google.com/file/d/1tsBOOqjKQIJUGSDZJiPwSXquSDir-b6h/view",
+     "file": null
+    },
+    {
+     "module": 4,
+     "pages": "30",
+     "url": "https://drive.google.com/file/d/1tsBOOqjKQIJUGSDZJiPwSXquSDir-b6h/view",
+     "file": null
+    },
+    {
+     "module": 4,
+     "pages": "46",
+     "url": "https://drive.google.com/file/d/1tsBOOqjKQIJUGSDZJiPwSXquSDir-b6h/view",
+     "file": null
+    }
+   ],
+   "marks": 4,
+   "short": [
+    "Security principles are the CIA triad: Confidentiality (only authorised users see data), Integrity (data is not altered) and Availability (service stays up). Also authentication.",
+    "Common threats: weak or default passwords, unencrypted traffic (eavesdropping), poor authentication, firmware bugs, insecure updates, physical tampering, DoS and privacy leaks.",
+    "Protection: strong unique credentials, encryption such as TLS or DTLS, authentication, signed secure firmware updates, secure boot, and minimal open interfaces.",
+    "Hardware help: ARM TrustZone isolates keys and security code in the Secure state, away from the ordinary application.",
+    "Keep keys out of normal firmware and protect telemetry and control commands, since attackers can inject commands as well as read data."
+   ],
+   "practice_questions": [
+    {
+     "session": "Model paper",
+     "marks": 2,
+     "text": "Identify two common security threats to IoT devices and explain the security principle or mechanism that can be employed to mitigate each threat."
+    },
+    {
+     "session": "CET SAC Series 2 — October 2026 (2024 intake)",
+     "marks": 8,
+     "text": "An IoT system consists of connected devices that collect and exchange data. Apply IoT security principles to identify suitable measures for protecting the system against common threats such as unauthorized access, malware, eavesdropping, DoS, spoofing, and data theft."
+    }
+   ]
+  },
+  {
+   "rank": 11,
+   "name": "ARM and the Cortex-M Series: Overview, Features & Applications",
    "module": 1,
    "tier": "must",
    "asked": 0,
@@ -298,22 +412,29 @@
    "notes": [
     {
      "module": 1,
-     "pages": "44-47",
+     "pages": "19-22",
      "url": "https://drive.google.com/file/d/1OAY236aSi6F-I9OT4s_PufPyE2G4Zf7x/view",
      "file": null
     }
    ],
    "marks": 0,
    "short": [
-    "Cortex-M register set: R0 to R12 general purpose, R13 SP, R14 LR, R15 PC, and xPSR. R0 to R7 are low registers; R8 to R12 are high registers.",
-    "SP is the stack pointer (LIFO, used for calls, locals and interrupt context). LR holds the return address for BL. PC holds the address of the next instruction.",
-    "xPSR combines APSR, IPSR and EPSR. Condition flags in APSR: N negative, Z zero, C carry, V overflow.",
-    "Correction: the notes show CPSR and banked registers per mode, which is ARM7/classic ARM. Cortex-M uses xPSR and two stack pointers, MSP and PSP, with no banked mode registers.",
-    "A conditional branch such as BEQ tests the Z flag. CMP R0, R1 sets flags without storing a result."
+    "ARM Ltd designs and licenses RISC processor cores. It does not make chips. STMicro, NXP and TI build microcontrollers (such as STM32) around ARM cores.",
+    "Cortex-M is a family of 32-bit ARM cores for microcontrollers. M stands for Microcontroller. Optimised for low power, small size, low cost, fast interrupts and real-time operation.",
+    "Cortex-M was created because one processor cannot serve both a simple thermometer and an industrial robot. The family scales cost, power and performance.",
+    "Evolution: Armv6-M (M0, M0+, M1), Armv7(E)-M (M3, M4, M7), Armv8-M (M23, M33).",
+    "Key features: Thumb-2, NVIC, SysTick, low-power sleep modes, optional MPU, and optional FPU, DSP and TrustZone in newer cores."
+   ],
+   "practice_questions": [
+    {
+     "session": "CET SAC Series 1 — August 2026 (2024 intake)",
+     "marks": 3,
+     "text": "A bank wants to develop a secure ATM controller. Find a Cortex-M processor and justify your selection."
+    }
    ]
   },
   {
-   "rank": 11,
+   "rank": 12,
    "name": "Relay Interfacing",
    "module": 2,
    "tier": "must",
@@ -337,16 +458,53 @@
    ]
   },
   {
-   "rank": 12,
+   "rank": 13,
+   "name": "16x2 LCD Interfacing in 4-bit Mode",
+   "module": 2,
+   "tier": "must",
+   "asked": 1,
+   "papers": 1,
+   "notes": [
+    {
+     "module": 2,
+     "pages": "51-52",
+     "url": "https://drive.google.com/file/d/1N8r0DcwOnuRukq0lvtNmQ8mvU_qp7puL/view",
+     "file": null
+    }
+   ],
+   "marks": 6,
+   "short": [
+    "16x2 LCD shows 16 characters on each of 2 rows, 32 in total. It has 16 pins: VSS, VDD, VEE (contrast), RS, RW, EN, D0 to D7, LED+ and LED-.",
+    "RS = 0 selects the command register, RS = 1 selects the data register. RW = 0 write, RW = 1 read; RW is usually tied to GND. EN latches data on a high-to-low pulse.",
+    "4-bit mode uses only D4 to D7, saves GPIO pins and is most common. Each byte is sent as two nibbles. 8-bit mode uses D0 to D7 and needs more pins.",
+    "Commands: 0x01 clear display, 0x02 return home, 0x0C display on cursor off, 0x80 first row start, 0xC0 second row start. Common 4-bit setup uses 0x28.",
+    "Example connections: RS PA0, EN PA1, D4 to D7 PA2 to PA5. Then LCD_SetCursor and LCD_Print(\"HELLO\"). Limits: few characters, needs several pins."
+   ],
+   "practice_questions": [
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "Explain how a 16x2 character LCD can be interfaced with an STM32 microcontroller using 4-bit mode. Describe the LCD initialization sequence and provide suitable functions for sending command and data bytes to the display."
+    }
+   ]
+  },
+  {
+   "rank": 14,
    "name": "IoT: Introduction, Characteristics & Architecture Layers",
    "module": 4,
    "tier": "must",
-   "asked": 0,
+   "asked": 1,
    "papers": 1,
    "notes": [
     {
      "module": 4,
      "pages": "3",
+     "url": "https://drive.google.com/file/d/1tsBOOqjKQIJUGSDZJiPwSXquSDir-b6h/view",
+     "file": null
+    },
+    {
+     "module": 4,
+     "pages": "9",
      "url": "https://drive.google.com/file/d/1tsBOOqjKQIJUGSDZJiPwSXquSDir-b6h/view",
      "file": null
     },
@@ -355,209 +513,58 @@
      "pages": "14",
      "url": "https://drive.google.com/file/d/1tsBOOqjKQIJUGSDZJiPwSXquSDir-b6h/view",
      "file": null
-    },
-    {
-     "module": 4,
-     "pages": "48",
-     "url": "https://drive.google.com/file/d/1tsBOOqjKQIJUGSDZJiPwSXquSDir-b6h/view",
-     "file": null
     }
    ],
-   "marks": 0,
+   "marks": 3,
    "short": [
     "IoT is a network of physical devices with sensors, software and connectivity that collect and exchange data over the Internet, often with little human input.",
     "Key characteristics: connectivity, sensing, small constrained devices, low power, large scale, remote monitoring and control, and data-driven action.",
     "Typical architecture layers: perception (sensors and actuators), network (Wi-Fi, BLE, LoRa, GSM), middleware or processing (gateway, cloud) and application (dashboards, apps).",
     "Data flow: sensor, STM32 node, wireless link, gateway, cloud, then application or user. Commands can flow back to actuators.",
     "IoT protocols must suit low bandwidth, low power, small packets and unreliable links. MQTT and CoAP are the main application layer choices."
-   ]
-  },
-  {
-   "rank": 13,
-   "name": "Sensor Interfacing with ADC: LM35, LDR, Microphone",
-   "module": 2,
-   "tier": "must",
-   "asked": 1,
-   "papers": 1,
-   "notes": [
-    {
-     "module": 2,
-     "pages": "71-77",
-     "url": "https://drive.google.com/file/d/1N8r0DcwOnuRukq0lvtNmQ8mvU_qp7puL/view",
-     "file": null
-    }
    ],
-   "marks": 6,
-   "short": [
-    "LM35 gives 10 mV per degree C (0 C = 0 V, 25 C = 250 mV), range -55 to +150 C. Pins: VCC, OUT (to ADC pin such as PA0), GND.",
-    "LM35 temperature in C = (ADC value x Vref / 4095) / 0.01, which is ADC x 3.3 x 100 / 4095 on a 3.3 V reference.",
-    "LDR works on photoconductivity: more light gives more free electrons, so resistance falls. Use it in a voltage divider with a fixed resistor to get a voltage for the ADC.",
-    "Microphone converts sound to a small analog voltage. Electret module has VCC, GND, AO and DO; use the AO pin for ADC. Signal chain: sound, mic, analog voltage, ADC, digital data.",
-    "All three sensors give analog outputs, so each connects to an ADC1 input channel such as PA0 and is read with HAL_ADC_GetValue()."
-   ]
-  },
-  {
-   "rank": 14,
-   "name": "RTOS Concepts and FreeRTOS on STM32: Task Creation and Scheduling",
-   "module": 4,
-   "tier": "must",
-   "asked": 1,
-   "papers": 1,
-   "notes": [
+   "practice_questions": [
     {
-     "module": 4,
-     "pages": "59-60",
-     "url": "https://drive.google.com/file/d/1tsBOOqjKQIJUGSDZJiPwSXquSDir-b6h/view",
-     "file": null
+     "session": "Model paper",
+     "marks": 3,
+     "text": "Describe the different layers of IoT architecture and explain the role of each layer. Compare the MQTT and CoAP communication protocols in terms of their underlying transport protocols, communication models, and suitability for resource-constrained IoT devices."
+    },
+    {
+     "session": "CET SAC Series 2 — October 2026 (2024 intake)",
+     "marks": 8,
+     "text": "A smart city system collects traffic information using sensors and provides traffic information to users through a mobile application. Apply the IoT architecture to explain how the information moves through the different layers."
     }
-   ],
-   "marks": 6,
-   "short": [
-    "An RTOS runs several tasks (threads) with a scheduler that gives deterministic, priority-based timing. FreeRTOS is the common choice on STM32.",
-    "Create a task with xTaskCreate(function, name, stack depth in words, parameter, priority, &handle). It returns pdPASS on success. The task function loops forever and never returns.",
-    "Start scheduling with vTaskStartScheduler(), which does not return. Higher priority number means higher priority; idle task is priority 0.",
-    "FreeRTOS uses preemptive priority scheduling with round-robin time slicing among equal-priority ready tasks. Task states: Running, Ready, Blocked, Suspended.",
-    "Use vTaskDelay inside tasks, not HAL_Delay busy waits. Keep ISRs short and signal a task using a queue or semaphore."
    ]
   },
   {
    "rank": 15,
-   "name": "Writing to and Reading from an SPI EEPROM",
-   "module": 3,
+   "name": "ARM Processor Core Components: Register File, ALU, Barrel Shifter, Multiplier",
+   "module": 1,
    "tier": "must",
    "asked": 0,
    "papers": 1,
    "notes": [
     {
-     "module": 3,
-     "pages": "39-45",
-     "url": "https://drive.google.com/file/d/1gD6fpRQc3VIdzhz1I6LxgzP0rhXOHA1v/view",
+     "module": 1,
+     "pages": "23-24",
+     "url": "https://drive.google.com/file/d/1OAY236aSi6F-I9OT4s_PufPyE2G4Zf7x/view",
      "file": null
     }
    ],
    "marks": 0,
    "short": [
-    "An SPI EEPROM is non-volatile memory. STM32 is the SPI master; the EEPROM is the slave. Lines: SCK, MOSI, MISO, CS. SPI mode (CPOL, CPHA) must match the datasheet.",
-    "Write steps: send WREN (Write Enable) as its own CS-low transaction, then CS low, WRITE command, address, data, CS high. The EEPROM then runs an internal write cycle.",
-    "After a write, poll the status register until WIP (Write In Progress) is 0. WEL (Write Enable Latch) shows if writing is enabled.",
-    "Read steps: CS low, READ command, address, then clock in data on MISO, CS high. Reads need no write enable and can run sequentially.",
-    "HAL calls: HAL_SPI_Transmit, HAL_SPI_Receive, HAL_SPI_TransmitReceive, with CS driven by HAL_GPIO_WritePin. Command codes and address size depend on the chip."
+    "Core blocks: register file, ALU, barrel shifter, multiplier, instruction decode and control unit, address register with incrementer, and address and data buses.",
+    "Register file: R0 to R12 general purpose, R13 = SP, R14 = LR, R15 = PC. Register access is far faster than memory.",
+    "ALU does add, subtract, AND, OR, XOR and compares. One input comes from the register file, the other from the barrel shifter, and results can update the flags.",
+    "Barrel shifter shifts or rotates an operand (LSL, LSR, ASR, ROR) before the ALU, so a shift and an operation take one instruction. The multiplier keeps the low 32 bits unless a long multiply is used.",
+    "Correction: the notes name a 17th register CPSR (classic ARM7). Cortex-M has no CPSR; its status register is xPSR with flags N, Z, C, V."
    ]
   },
   {
    "rank": 16,
-   "name": "ARM Addressing Modes & Instruction Set (Thumb, Thumb-2)",
-   "module": 1,
-   "tier": "must",
-   "asked": 0,
-   "papers": 1,
-   "notes": [
-    {
-     "module": 1,
-     "pages": "51-54",
-     "url": "https://drive.google.com/file/d/1OAY236aSi6F-I9OT4s_PufPyE2G4Zf7x/view",
-     "file": null
-    }
-   ],
-   "marks": 0,
-   "short": [
-    "An addressing mode says where an instruction finds its operand: in the instruction, in a register, or in memory.",
-    "Four modes: immediate (MOV R0, #10), register (ADD R2, R0, R1), indexed or register-indirect (LDR R0, [R1, #4]), PC-relative (B LOOP, BL func).",
-    "Register addressing is fastest, with no memory access. PC-relative gives relocatable code and is used for branches and nearby constants.",
-    "Instruction types: arithmetic (ADD, SUB, MUL), logical (AND, ORR, EOR), data transfer (LDR, STR, MOV), branch (B, BL, BX).",
-    "Thumb is 16-bit for small code size. Thumb-2 mixes 16-bit and 32-bit instructions for good density plus performance, and is used by Cortex-M. Cortex-M runs only Thumb state."
-   ]
-  },
-  {
-   "rank": 17,
-   "name": "FreeRTOS Queues, Semaphores, Timers and Delays",
-   "module": 4,
-   "tier": "must",
-   "asked": 1,
-   "papers": 1,
-   "notes": [
-    {
-     "module": 4,
-     "pages": "59",
-     "url": "https://drive.google.com/file/d/1tsBOOqjKQIJUGSDZJiPwSXquSDir-b6h/view",
-     "file": null
-    }
-   ],
-   "marks": 4,
-   "short": [
-    "Queues pass data between tasks: xQueueCreate(length, item size), xQueueSend(q, &item, ticks), xQueueReceive(q, &buf, ticks). A task blocks until timeout when empty or full.",
-    "Binary semaphore is a signal (0 or 1) used to sync a task with an ISR. Counting semaphore holds a count for events or resource pools. Mutex protects shared data with priority inheritance.",
-    "Use xSemaphoreGiveFromISR(sem, &woken) inside interrupts, then portYIELD_FROM_ISR(woken). Task side uses xSemaphoreTake(sem, timeout).",
-    "vTaskDelay(n) waits n ticks from the call, so period drifts. vTaskDelayUntil(&last, n) gives a fixed period. pdMS_TO_TICKS converts ms to ticks.",
-    "Software timers (xTimerCreate, xTimerStart) run callbacks from the timer service task, either one-shot or auto-reload. Callbacks must not block."
-   ]
-  },
-  {
-   "rank": 18,
-   "name": "ADC on STM32: Conversion, Resolution & Potentiometer",
-   "module": 2,
-   "tier": "must",
-   "asked": 0,
-   "papers": 1,
-   "notes": [
-    {
-     "module": 2,
-     "pages": "66-69",
-     "url": "https://drive.google.com/file/d/1N8r0DcwOnuRukq0lvtNmQ8mvU_qp7puL/view",
-     "file": null
-    }
-   ],
-   "marks": 0,
-   "short": [
-    "An ADC converts a continuous analog voltage into a proportional binary number. STM32U575 ADC1 is 14-bit but is usually set to 12-bit, so 0 to 3.3 V maps to 0 to 4095.",
-    "Conversion steps: sample and hold, quantize to the nearest level, encode to binary, send the digital output to the CPU.",
-    "Digital value = Vin x 4095 / Vref, so Vin = value x Vref / 4095. Step size (LSB) = Vref / 4096, about 0.8 mV at 3.3 V.",
-    "HAL polling sequence: HAL_ADC_Start(&hadc1); HAL_ADC_PollForConversion(&hadc1, 10); val = HAL_ADC_GetValue(&hadc1);",
-    "Potentiometer: a 3-terminal voltage divider. Ends go to 3.3 V and GND, the wiper gives 0 V to 3.3 V (about 1.65 V mid, ADC about 2048) into an ADC pin.",
-    "STM32 ADC also supports interrupt mode, DMA and multiple channels, with low power operation."
-   ]
-  },
-  {
-   "rank": 19,
-   "name": "ARM and the Cortex-M Series: Overview, Features & Applications",
-   "module": 1,
-   "tier": "high",
-   "asked": 0,
-   "papers": 1,
-   "notes": [
-    {
-     "module": 1,
-     "pages": "3",
-     "url": "https://drive.google.com/file/d/1OAY236aSi6F-I9OT4s_PufPyE2G4Zf7x/view",
-     "file": null
-    },
-    {
-     "module": 1,
-     "pages": "19",
-     "url": "https://drive.google.com/file/d/1OAY236aSi6F-I9OT4s_PufPyE2G4Zf7x/view",
-     "file": null
-    },
-    {
-     "module": 1,
-     "pages": "22",
-     "url": "https://drive.google.com/file/d/1OAY236aSi6F-I9OT4s_PufPyE2G4Zf7x/view",
-     "file": null
-    }
-   ],
-   "marks": 0,
-   "short": [
-    "ARM Ltd designs and licenses RISC processor cores. It does not make chips. STMicro, NXP and TI build microcontrollers (such as STM32) around ARM cores.",
-    "Cortex-M is a family of 32-bit ARM cores for microcontrollers. M stands for Microcontroller. Optimised for low power, small size, low cost, fast interrupts and real-time operation.",
-    "Cortex-M was created because one processor cannot serve both a simple thermometer and an industrial robot. The family scales cost, power and performance.",
-    "Evolution: Armv6-M (M0, M0+, M1), Armv7(E)-M (M3, M4, M7), Armv8-M (M23, M33).",
-    "Key features: Thumb-2, NVIC, SysTick, low-power sleep modes, optional MPU, and optional FPU, DSP and TrustZone in newer cores."
-   ]
-  },
-  {
-   "rank": 20,
    "name": "SPI Protocol: Signals, CPOL/CPHA Modes, Multi-Slave",
    "module": 3,
-   "tier": "high",
+   "tier": "must",
    "asked": 0,
    "papers": 1,
    "notes": [
@@ -575,10 +582,214 @@
     "CPOL sets the idle level of the clock (0 low, 1 high). CPHA picks the sampling edge (0 first edge, 1 second edge). Mode 0 is 0,0; Mode 1 is 0,1; Mode 2 is 1,0; Mode 3 is 1,1.",
     "Multi-slave: share SCLK, MOSI and MISO, and give each slave its own CS line. The master pulls only one CS low at a time.",
     "Pros: fast, simple, no addressing. Cons: more wires than I2C, one CS per slave, no ACK, short distance only."
+   ],
+   "practice_questions": [
+    {
+     "session": "CET SAC Series 2 — October 2026 (2024 intake)",
+     "marks": 7,
+     "text": "A digital camera uses an STM32 microcontroller to communicate with an SPI-based memory device for storing image data. Apply the SPI communication principle to explain how data is transferred between the microcontroller and the memory device."
+    },
+    {
+     "session": "CET SAC Series 2 — October 2026 (2024 intake)",
+     "marks": 3,
+     "text": "An STM32U575 communicates with an SPI peripheral that operates in Mode 3. Apply your knowledge of SPI clock polarity and phase to determine the CPOL and CPHA values and state the clock's idle state."
+    },
+    {
+     "session": "Practice Set 2",
+     "marks": 2,
+     "text": "An STM32 communicates with a sensor configured for SPI Mode 2 (CPOL = 1, CPHA = 0). State the idle level of SCK, the clock edge on which data is sampled, and the roles of MOSI, MISO, SCK, and NSS."
+    }
+   ]
+  },
+  {
+   "rank": 17,
+   "name": "IoT Protocols: MQTT vs CoAP",
+   "module": 4,
+   "tier": "must",
+   "asked": 1,
+   "papers": 1,
+   "notes": [
+    {
+     "module": 4,
+     "pages": "2-3",
+     "url": "https://drive.google.com/file/d/1tsBOOqjKQIJUGSDZJiPwSXquSDir-b6h/view",
+     "file": null
+    },
+    {
+     "module": 4,
+     "pages": "14-15",
+     "url": "https://drive.google.com/file/d/1tsBOOqjKQIJUGSDZJiPwSXquSDir-b6h/view",
+     "file": null
+    },
+    {
+     "module": 4,
+     "pages": "20-22",
+     "url": "https://drive.google.com/file/d/1tsBOOqjKQIJUGSDZJiPwSXquSDir-b6h/view",
+     "file": null
+    }
+   ],
+   "marks": 3,
+   "short": [
+    "MQTT is a lightweight publish/subscribe protocol over TCP. Clients publish to topics (such as lab/room1/humidity); a central broker routes messages to subscribers.",
+    "MQTT concepts: broker, topic, publish, subscribe, retained message and last-will message. QoS 0 is at most once, QoS 1 at least once, QoS 2 exactly once.",
+    "CoAP is a REST-like request/response protocol, usually over UDP, for constrained devices. Methods: GET, POST, PUT, DELETE. Resources use URIs such as coap://host/temperature.",
+    "CoAP messages can be confirmable or non-confirmable and return response codes. It maps easily to HTTP.",
+    "MQTT vs CoAP: MQTT is pub/sub, TCP and broker-based, good for telemetry. CoAP is client/server, UDP and direct, good for querying or controlling a device resource."
+   ],
+   "practice_questions": [
+    {
+     "session": "CET SAC Series 2 — October 2026 (2024 intake)",
+     "marks": 6,
+     "text": "Compare MQTT and CoAP with respect to their communication models, communication mechanisms, key features, and suitable IoT applications. Present the comparison with suitable real-life examples."
+    },
+    {
+     "session": "CET SAC Series 2 — October 2026 (2024 intake)",
+     "marks": 3,
+     "text": "A smart agriculture system uses MQTT to send soil moisture data from an IoT device to a monitoring application. Apply the MQTT publish-subscribe model to explain the role of the broker in transferring the sensor data."
+    },
+    {
+     "session": "CET SAC Series 2 — October 2026 (2024 intake)",
+     "marks": 6,
+     "text": "A smart parking system contains IoT devices that provide information about individual parking slots. Analyze how CoAP can be used to access the status of a specific parking slot and explain the request-response process."
+    },
+    {
+     "session": "CET SAC Series 2 — October 2026 (2024 intake)",
+     "marks": 3,
+     "text": "For a smart home temperature-monitoring system, identify the MQTT publisher, subscriber and broker."
+    },
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "Describe the different layers of IoT architecture and explain the role of each layer. Compare the MQTT and CoAP communication protocols in terms of their underlying transport protocols, communication models, and suitability for resource-constrained IoT devices."
+    }
+   ]
+  },
+  {
+   "rank": 18,
+   "name": "ARM Registers: R0-R12, SP, LR, PC & the Program Status Register (xPSR)",
+   "module": 1,
+   "tier": "must",
+   "asked": 0,
+   "papers": 1,
+   "notes": [
+    {
+     "module": 1,
+     "pages": "44-47",
+     "url": "https://drive.google.com/file/d/1OAY236aSi6F-I9OT4s_PufPyE2G4Zf7x/view",
+     "file": null
+    }
+   ],
+   "marks": 0,
+   "short": [
+    "Cortex-M register set: R0 to R12 general purpose, R13 SP, R14 LR, R15 PC, and xPSR. R0 to R7 are low registers; R8 to R12 are high registers.",
+    "SP is the stack pointer (LIFO, used for calls, locals and interrupt context). LR holds the return address for BL. PC holds the address of the next instruction.",
+    "xPSR combines APSR, IPSR and EPSR. Condition flags in APSR: N negative, Z zero, C carry, V overflow.",
+    "Correction: the notes show CPSR and banked registers per mode, which is ARM7/classic ARM. Cortex-M uses xPSR and two stack pointers, MSP and PSP, with no banked mode registers.",
+    "A conditional branch such as BEQ tests the Z flag. CMP R0, R1 sets flags without storing a result."
+   ],
+   "practice_questions": [
+    {
+     "session": "Practice Set 2",
+     "marks": 2,
+     "text": "Identify the roles of R13, R14, R15, and xPSR in a Cortex-M processor. After executing SUBS R0, R1, R1 where R1 = 5, state the values of the N and Z flags in xPSR."
+    }
+   ]
+  },
+  {
+   "rank": 19,
+   "name": "Matrix Keypad Interfacing",
+   "module": 2,
+   "tier": "high",
+   "asked": 0,
+   "papers": 1,
+   "notes": [
+    {
+     "module": 2,
+     "pages": "54",
+     "url": "https://drive.google.com/file/d/1N8r0DcwOnuRukq0lvtNmQ8mvU_qp7puL/view",
+     "file": null
+    }
+   ],
+   "marks": 0,
+   "short": [
+    "A matrix keypad arranges keys in rows and columns, so a 4x4 keypad (16 keys) needs only 8 GPIO pins instead of 16.",
+    "Scanning: drive one row LOW at a time and read the columns. A column reading LOW tells you which key in that row is pressed.",
+    "Rows are set as outputs, columns as inputs with pull-ups (internal pull-up or resistors). Key row and column together identify the key.",
+    "Add a short debounce delay (about 10 to 20 ms) so one press is read once.",
+    "Types: 3x4 and 4x4 keypads. The 4x4 layout is 1 2 3 A, 4 5 6 B, 7 8 9 C, * 0 # D."
+   ],
+   "practice_questions": [
+    {
+     "session": "CET SAC Series 1 — August 2026 (2024 intake)",
+     "marks": 5,
+     "text": "A digital door lock uses a 4×4 matrix keypad for password entry. Explain the matrix keypad scanning technique to explain how the microcontroller identifies the pressed key."
+    }
+   ]
+  },
+  {
+   "rank": 20,
+   "name": "Writing to and Reading from an SPI EEPROM",
+   "module": 3,
+   "tier": "high",
+   "asked": 0,
+   "papers": 1,
+   "notes": [
+    {
+     "module": 3,
+     "pages": "39-45",
+     "url": "https://drive.google.com/file/d/1gD6fpRQc3VIdzhz1I6LxgzP0rhXOHA1v/view",
+     "file": null
+    }
+   ],
+   "marks": 0,
+   "short": [
+    "An SPI EEPROM is non-volatile memory. STM32 is the SPI master; the EEPROM is the slave. Lines: SCK, MOSI, MISO, CS. SPI mode (CPOL, CPHA) must match the datasheet.",
+    "Write steps: send WREN (Write Enable) as its own CS-low transaction, then CS low, WRITE command, address, data, CS high. The EEPROM then runs an internal write cycle.",
+    "After a write, poll the status register until WIP (Write In Progress) is 0. WEL (Write Enable Latch) shows if writing is enabled.",
+    "Read steps: CS low, READ command, address, then clock in data on MISO, CS high. Reads need no write enable and can run sequentially.",
+    "HAL calls: HAL_SPI_Transmit, HAL_SPI_Receive, HAL_SPI_TransmitReceive, with CS driven by HAL_GPIO_WritePin. Command codes and address size depend on the chip."
+   ],
+   "practice_questions": [
+    {
+     "session": "Practice Set 2",
+     "marks": 6,
+     "text": "An STM32 stores calibration logs in an external SPI EEPROM. Explain the write-enable (WREN), page-write, status-register WIP polling, and read sequences, and write the STM32 HAL SPI statements for writing and reading back a byte."
+    }
    ]
   },
   {
    "rank": 21,
+   "name": "Sensor Interfacing with ADC: LM35, LDR, Microphone",
+   "module": 2,
+   "tier": "high",
+   "asked": 1,
+   "papers": 1,
+   "notes": [
+    {
+     "module": 2,
+     "pages": "71-74",
+     "url": "https://drive.google.com/file/d/1N8r0DcwOnuRukq0lvtNmQ8mvU_qp7puL/view",
+     "file": null
+    }
+   ],
+   "marks": 6,
+   "short": [
+    "LM35 gives 10 mV per degree C (0 C = 0 V, 25 C = 250 mV), range -55 to +150 C. Pins: VCC, OUT (to ADC pin such as PA0), GND.",
+    "LM35 temperature in C = (ADC value x Vref / 4095) / 0.01, which is ADC x 3.3 x 100 / 4095 on a 3.3 V reference.",
+    "LDR works on photoconductivity: more light gives more free electrons, so resistance falls. Use it in a voltage divider with a fixed resistor to get a voltage for the ADC.",
+    "Microphone converts sound to a small analog voltage. Electret module has VCC, GND, AO and DO; use the AO pin for ADC. Signal chain: sound, mic, analog voltage, ADC, digital data.",
+    "All three sensors give analog outputs, so each connects to an ADC1 input channel such as PA0 and is read with HAL_ADC_GetValue()."
+   ],
+   "practice_questions": [
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "For an LDR-based voltage divider connected to the ADC input of the STM32U575, explain how the ADC can be configured and demonstrate how STM32 HAL code can read the ADC value in polling mode and activate a relay when the measured light level falls below a specified threshold."
+    }
+   ]
+  },
+  {
+   "rank": 22,
    "name": "CAN Communication between STM32U575 Boards",
    "module": 3,
    "tier": "high",
@@ -599,42 +810,18 @@
     "All nodes must use the same bit rate. Normal mode is for operation; loopback mode is for testing. The STM32U575 CAN peripheral is FDCAN, which also handles classical CAN.",
     "Acceptance filters pass only wanted IDs, for example accept 0x100 and 0x200 and reject 0x300. This reduces CPU load.",
     "Transmit: fill an FDCAN_TxHeaderTypeDef (Identifier, IdType, TxFrameType, DataLength) and up to 8 data bytes, call HAL_FDCAN_AddMessageToTxFifoQ. Receive: HAL_FDCAN_GetRxMessage from Rx FIFO0."
-   ]
-  },
-  {
-   "rank": 22,
-   "name": "Timer-Based Real-Time Clock (RTC) and Alarms",
-   "module": 2,
-   "tier": "high",
-   "asked": 1,
-   "papers": 1,
-   "notes": [
-    {
-     "module": 2,
-     "pages": "24",
-     "url": "https://drive.google.com/file/d/1N8r0DcwOnuRukq0lvtNmQ8mvU_qp7puL/view",
-     "file": null
-    },
-    {
-     "module": 2,
-     "pages": "32",
-     "url": "https://drive.google.com/file/d/1N8r0DcwOnuRukq0lvtNmQ8mvU_qp7puL/view",
-     "file": null
-    },
-    {
-     "module": 2,
-     "pages": "35",
-     "url": "https://drive.google.com/file/d/1N8r0DcwOnuRukq0lvtNmQ8mvU_qp7puL/view",
-     "file": null
-    }
    ],
-   "marks": 6,
-   "short": [
-    "The RTC keeps date and time. It runs from a low-power clock (32.768 kHz LSE) and keeps counting through low-power modes and on a backup battery (VBAT).",
-    "Uses: clocks, calendars, data logging, smart meters, and waking the MCU from Stop or Standby with an alarm or wakeup timer.",
-    "Timer-based RTC idea: a timer overflows or interrupts every 1 s and the ISR increments seconds, minutes, hours and the date.",
-    "HAL calls: HAL_RTC_SetTime(), HAL_RTC_SetDate(), HAL_RTC_GetTime(), HAL_RTC_GetDate(), HAL_RTC_SetAlarm_IT(). Time values are BCD or binary format.",
-    "Alarm fires an interrupt when time matches the set value. Read the date after the time, or the time registers stay locked."
+   "practice_questions": [
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "Explain how CAN communication can be configured between two STM32U575 boards. Describe how HAL code can be used to transmit a CAN data frame with the identifier 0x123 from one node and configure the other node to receive the frame using an interrupt."
+    },
+    {
+     "session": "CET SAC Series 2 — October 2026 (2024 intake)",
+     "marks": 7,
+     "text": "An automotive system uses multiple STM32U575 microcontrollers for engine and dashboard control. Apply the CAN communication protocol to explain how the microcontrollers exchange information."
+    }
    ]
   },
   {
@@ -665,11 +852,18 @@
     "TZSC marks each peripheral Secure or Non-secure, so a UART can be reserved for Secure code. TZIC reports illegal accesses as flags and interrupts.",
     "Option bytes enable TrustZone (TZEN=1). Flash and SRAM security regions are set through SAU, option bytes (SECWM) and MPCBB.",
     "Secure boot checks the firmware signature and integrity before running it. If the check fails, the device rejects the image or recovers by policy."
+   ],
+   "practice_questions": [
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "Briefly explain the steps involved in implementing TrustZone on the STM32U575."
+    }
    ]
   },
   {
    "rank": 24,
-   "name": "ARM Processor Core Components: Register File, ALU, Barrel Shifter, Multiplier",
+   "name": "ARM Cortex-M Memory Architecture & Memory Map",
    "module": 1,
    "tier": "high",
    "asked": 0,
@@ -677,22 +871,102 @@
    "notes": [
     {
      "module": 1,
-     "pages": "23-24",
+     "pages": "48-49",
      "url": "https://drive.google.com/file/d/1OAY236aSi6F-I9OT4s_PufPyE2G4Zf7x/view",
      "file": null
     }
    ],
    "marks": 0,
    "short": [
-    "Core blocks: register file, ALU, barrel shifter, multiplier, instruction decode and control unit, address register with incrementer, and address and data buses.",
-    "Register file: R0 to R12 general purpose, R13 = SP, R14 = LR, R15 = PC. Register access is far faster than memory.",
-    "ALU does add, subtract, AND, OR, XOR and compares. One input comes from the register file, the other from the barrel shifter, and results can update the flags.",
-    "Barrel shifter shifts or rotates an operand (LSL, LSR, ASR, ROR) before the ALU, so a shift and an operation take one instruction. The multiplier keeps the low 32 bits unless a long multiply is used.",
-    "Correction: the notes name a 17th register CPSR (classic ARM7). Cortex-M has no CPSR; its status register is xPSR with flags N, Z, C, V."
+    "A memory map assigns fixed address ranges to code, SRAM, peripherals and system control. Cortex-M has one 32-bit space, 0x00000000 to 0xFFFFFFFF (4 GB).",
+    "Main regions: Code (Flash) 0x00000000, SRAM 0x20000000, Peripherals 0x40000000, external RAM 0x60000000, system and PPB (NVIC, SysTick, SCB) 0xE0000000.",
+    "Flash: non-volatile, holds the program. SRAM: volatile and fast, holds variables, stack, heap. EEPROM: non-volatile, small, for configuration data.",
+    "Stack: LIFO, automatic, holds locals, call info and return addresses, grows downward. Heap: dynamic memory with malloc() and free(), programmer-managed.",
+    "Peripheral registers are memory-mapped, so a read or write at a peripheral address controls the hardware directly."
    ]
   },
   {
    "rank": 25,
+   "name": "ARM Addressing Modes & Instruction Set (Thumb, Thumb-2)",
+   "module": 1,
+   "tier": "high",
+   "asked": 0,
+   "papers": 1,
+   "notes": [
+    {
+     "module": 1,
+     "pages": "51-54",
+     "url": "https://drive.google.com/file/d/1OAY236aSi6F-I9OT4s_PufPyE2G4Zf7x/view",
+     "file": null
+    }
+   ],
+   "marks": 0,
+   "short": [
+    "An addressing mode says where an instruction finds its operand: in the instruction, in a register, or in memory.",
+    "Four modes: immediate (MOV R0, #10), register (ADD R2, R0, R1), indexed or register-indirect (LDR R0, [R1, #4]), PC-relative (B LOOP, BL func).",
+    "Register addressing is fastest, with no memory access. PC-relative gives relocatable code and is used for branches and nearby constants.",
+    "Instruction types: arithmetic (ADD, SUB, MUL), logical (AND, ORR, EOR), data transfer (LDR, STR, MOV), branch (B, BL, BX).",
+    "Thumb is 16-bit for small code size. Thumb-2 mixes 16-bit and 32-bit instructions for good density plus performance, and is used by Cortex-M. Cortex-M runs only Thumb state."
+   ]
+  },
+  {
+   "rank": 26,
+   "name": "ADC on STM32: Conversion, Resolution & Potentiometer",
+   "module": 2,
+   "tier": "high",
+   "asked": 0,
+   "papers": 1,
+   "notes": [
+    {
+     "module": 2,
+     "pages": "66-69",
+     "url": "https://drive.google.com/file/d/1N8r0DcwOnuRukq0lvtNmQ8mvU_qp7puL/view",
+     "file": null
+    }
+   ],
+   "marks": 0,
+   "short": [
+    "An ADC converts a continuous analog voltage into a proportional binary number. STM32U575 ADC1 is 14-bit but is usually set to 12-bit, so 0 to 3.3 V maps to 0 to 4095.",
+    "Conversion steps: sample and hold, quantize to the nearest level, encode to binary, send the digital output to the CPU.",
+    "Digital value = Vin x 4095 / Vref, so Vin = value x Vref / 4095. Step size (LSB) = Vref / 4096, about 0.8 mV at 3.3 V.",
+    "HAL polling sequence: HAL_ADC_Start(&hadc1); HAL_ADC_PollForConversion(&hadc1, 10); val = HAL_ADC_GetValue(&hadc1);",
+    "Potentiometer: a 3-terminal voltage divider. Ends go to 3.3 V and GND, the wiper gives 0 V to 3.3 V (about 1.65 V mid, ADC about 2048) into an ADC pin.",
+    "STM32 ADC also supports interrupt mode, DMA and multiple channels, with low power operation."
+   ],
+   "practice_questions": [
+    {
+     "session": "CET SAC Series 1 — August 2026 (2024 intake)",
+     "marks": 8,
+     "text": "Analyze the STM32 family architecture to determine the suitability of GPIO, ADC, communication interfaces, and security features for a smart home controller. Examine how these peripherals interact to meet the functional requirements."
+    }
+   ]
+  },
+  {
+   "rank": 27,
+   "name": "CAN Protocol: Frame Format, Arbitration, Error Detection",
+   "module": 3,
+   "tier": "high",
+   "asked": 0,
+   "papers": 1,
+   "notes": [
+    {
+     "module": 3,
+     "pages": "30-32",
+     "url": "https://drive.google.com/file/d/1gD6fpRQc3VIdzhz1I6LxgzP0rhXOHA1v/view",
+     "file": null
+    }
+   ],
+   "marks": 0,
+   "short": [
+    "CAN is a multi-master, message-based serial bus on a two-wire differential pair (CANH and CANL). It has high noise immunity and is used in cars and industry.",
+    "Classical CAN data frame: SOF, identifier, RTR, control field (IDE, DLC), data (0 to 8 bytes), CRC, ACK, EOF, then inter-frame space.",
+    "Arbitration is non-destructive and bitwise. Dominant bit is 0 and recessive is 1; dominant wins the bus. Lower ID means higher priority. A node sending recessive but seeing dominant stops.",
+    "Error detection: bit monitoring, bit stuffing (a bit of opposite value after five equal bits), CRC, frame check and ACK check.",
+    "On error the node sends an error frame and the message is retransmitted automatically. Nodes keep error counters and can go bus-off."
+   ]
+  },
+  {
+   "rank": 28,
    "name": "ARM TrustZone: Architecture, Secure and Non-Secure States, Memory Partitioning",
    "module": 4,
    "tier": "high",
@@ -722,115 +996,7 @@
    ]
   },
   {
-   "rank": 26,
-   "name": "Timers and Counters: Prescaler, ARR & Timer Configuration",
-   "module": 2,
-   "tier": "high",
-   "asked": 0,
-   "papers": 1,
-   "notes": [
-    {
-     "module": 2,
-     "pages": "17-18",
-     "url": "https://drive.google.com/file/d/1N8r0DcwOnuRukq0lvtNmQ8mvU_qp7puL/view",
-     "file": null
-    },
-    {
-     "module": 2,
-     "pages": "24",
-     "url": "https://drive.google.com/file/d/1N8r0DcwOnuRukq0lvtNmQ8mvU_qp7puL/view",
-     "file": null
-    },
-    {
-     "module": 2,
-     "pages": "31",
-     "url": "https://drive.google.com/file/d/1N8r0DcwOnuRukq0lvtNmQ8mvU_qp7puL/view",
-     "file": null
-    }
-   ],
-   "marks": 0,
-   "short": [
-    "A timer is a hardware counter driven by a clock. It makes delays, counts events, measures pulse width (input capture), compares (output compare) and generates PWM.",
-    "Timer clock after prescaler = fclk / (PSC + 1). Overflow or update frequency = fclk / ((PSC + 1) x (ARR + 1)). Example: 80 MHz, PSC 7999, ARR 9999 gives 1 Hz.",
-    "PSC (prescaler) divides the clock. ARR (auto-reload) is the count limit. The counter counts 0 to ARR, then sets the update event and reloads.",
-    "HAL: HAL_TIM_Base_Start_IT(&htim2) starts the timer with an interrupt. The ISR calls HAL_TIM_PeriodElapsedCallback(htim).",
-    "As a counter, the timer counts external pulses on its input pin (external clock mode) instead of the internal clock. Use it to count events or measure frequency."
-   ]
-  },
-  {
-   "rank": 27,
-   "name": "CAN Protocol: Frame Format, Arbitration, Error Detection",
-   "module": 3,
-   "tier": "high",
-   "asked": 0,
-   "papers": 1,
-   "notes": [
-    {
-     "module": 3,
-     "pages": "30-32",
-     "url": "https://drive.google.com/file/d/1gD6fpRQc3VIdzhz1I6LxgzP0rhXOHA1v/view",
-     "file": null
-    }
-   ],
-   "marks": 0,
-   "short": [
-    "CAN is a multi-master, message-based serial bus on a two-wire differential pair (CANH and CANL). It has high noise immunity and is used in cars and industry.",
-    "Classical CAN data frame: SOF, identifier, RTR, control field (IDE, DLC), data (0 to 8 bytes), CRC, ACK, EOF, then inter-frame space.",
-    "Arbitration is non-destructive and bitwise. Dominant bit is 0 and recessive is 1; dominant wins the bus. Lower ID means higher priority. A node sending recessive but seeing dominant stops.",
-    "Error detection: bit monitoring, bit stuffing (a bit of opposite value after five equal bits), CRC, frame check and ACK check.",
-    "On error the node sends an error frame and the message is retransmitted automatically. Nodes keep error counters and can go bus-off."
-   ]
-  },
-  {
-   "rank": 28,
-   "name": "ARM Cortex-M Memory Architecture & Memory Map",
-   "module": 1,
-   "tier": "high",
-   "asked": 0,
-   "papers": 1,
-   "notes": [
-    {
-     "module": 1,
-     "pages": "48-49",
-     "url": "https://drive.google.com/file/d/1OAY236aSi6F-I9OT4s_PufPyE2G4Zf7x/view",
-     "file": null
-    }
-   ],
-   "marks": 0,
-   "short": [
-    "A memory map assigns fixed address ranges to code, SRAM, peripherals and system control. Cortex-M has one 32-bit space, 0x00000000 to 0xFFFFFFFF (4 GB).",
-    "Main regions: Code (Flash) 0x00000000, SRAM 0x20000000, Peripherals 0x40000000, external RAM 0x60000000, system and PPB (NVIC, SysTick, SCB) 0xE0000000.",
-    "Flash: non-volatile, holds the program. SRAM: volatile and fast, holds variables, stack, heap. EEPROM: non-volatile, small, for configuration data.",
-    "Stack: LIFO, automatic, holds locals, call info and return addresses, grows downward. Heap: dynamic memory with malloc() and free(), programmer-managed.",
-    "Peripheral registers are memory-mapped, so a read or write at a peripheral address controls the hardware directly."
-   ]
-  },
-  {
    "rank": 29,
-   "name": "USB HID: Enumeration, Descriptors, Keyboard/Mouse Emulation",
-   "module": 3,
-   "tier": "high",
-   "asked": 1,
-   "papers": 1,
-   "notes": [
-    {
-     "module": 3,
-     "pages": "54-62",
-     "url": "https://drive.google.com/file/d/1gD6fpRQc3VIdzhz1I6LxgzP0rhXOHA1v/view",
-     "file": null
-    }
-   ],
-   "marks": 6,
-   "short": [
-    "HID (Human Interface Device) is a USB class for keyboards, mice and joysticks. Hosts have built-in HID drivers, so no custom driver is needed. STM32 runs as a USB device.",
-    "Enumeration: device attached, host detects and resets it, requests descriptors, assigns a USB address, selects a configuration, then the HID interface is ready.",
-    "Descriptors: device (VID, PID, class, max packet size), configuration, interface (class HID), HID descriptor, endpoint (number, direction, type, interval) and report descriptor.",
-    "The report descriptor defines the data format. A keyboard report is 8 bytes: 1 modifier, 1 reserved, 6 key codes. A mouse report holds buttons, X, Y and wheel.",
-    "Reports go to the host on an interrupt IN endpoint, polled at a fixed interval. Send a key press report, then an all-zero release report. Use USBD_HID_SendReport."
-   ]
-  },
-  {
-   "rank": 30,
    "name": "Cortex-M23 vs Cortex-M33: Block Diagrams, Baseline vs Mainline",
    "module": 1,
    "tier": "high",
@@ -857,34 +1023,53 @@
     "Extra in M33: optional DSP extension and FPU, ITM and ETM trace options, and a coprocessor interface. M23 has no DSP or FPU. Both have the same 4 GB address space.",
     "Comparison: M23 = Baseline, simpler, 2-stage pipeline, lowest power. M33 = Mainline, 3-stage pipeline, higher performance. M33 is a superset of M23 features.",
     "STM32U575 uses Cortex-M33 at up to 160 MHz."
+   ],
+   "practice_questions": [
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "Explain the Armv8-M architecture and its two profiles, Baseline and Mainline. Describe how the Cortex-M23 and Cortex-M33 processors correspond to these profiles. Discuss the additional features and capabilities provided by the Cortex-M33."
+    }
    ]
   },
   {
-   "rank": 31,
-   "name": "16x2 LCD Interfacing in 4-bit Mode",
-   "module": 2,
+   "rank": 30,
+   "name": "USB HID: Enumeration, Descriptors, Keyboard/Mouse Emulation",
+   "module": 3,
    "tier": "high",
    "asked": 1,
    "papers": 1,
    "notes": [
     {
-     "module": 2,
-     "pages": "51-53",
-     "url": "https://drive.google.com/file/d/1N8r0DcwOnuRukq0lvtNmQ8mvU_qp7puL/view",
+     "module": 3,
+     "pages": "54-62",
+     "url": "https://drive.google.com/file/d/1gD6fpRQc3VIdzhz1I6LxgzP0rhXOHA1v/view",
      "file": null
     }
    ],
    "marks": 6,
    "short": [
-    "16x2 LCD shows 16 characters on each of 2 rows, 32 in total. It has 16 pins: VSS, VDD, VEE (contrast), RS, RW, EN, D0 to D7, LED+ and LED-.",
-    "RS = 0 selects the command register, RS = 1 selects the data register. RW = 0 write, RW = 1 read; RW is usually tied to GND. EN latches data on a high-to-low pulse.",
-    "4-bit mode uses only D4 to D7, saves GPIO pins and is most common. Each byte is sent as two nibbles. 8-bit mode uses D0 to D7 and needs more pins.",
-    "Commands: 0x01 clear display, 0x02 return home, 0x0C display on cursor off, 0x80 first row start, 0xC0 second row start. Common 4-bit setup uses 0x28.",
-    "Example connections: RS PA0, EN PA1, D4 to D7 PA2 to PA5. Then LCD_SetCursor and LCD_Print(\"HELLO\"). Limits: few characters, needs several pins."
+    "HID (Human Interface Device) is a USB class for keyboards, mice and joysticks. Hosts have built-in HID drivers, so no custom driver is needed. STM32 runs as a USB device.",
+    "Enumeration: device attached, host detects and resets it, requests descriptors, assigns a USB address, selects a configuration, then the HID interface is ready.",
+    "Descriptors: device (VID, PID, class, max packet size), configuration, interface (class HID), HID descriptor, endpoint (number, direction, type, interval) and report descriptor.",
+    "The report descriptor defines the data format. A keyboard report is 8 bytes: 1 modifier, 1 reserved, 6 key codes. A mouse report holds buttons, X, Y and wheel.",
+    "Reports go to the host on an interrupt IN endpoint, polled at a fixed interval. Send a key press report, then an all-zero release report. Use USBD_HID_SendReport."
+   ],
+   "practice_questions": [
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "Explain the USB HID enumeration process for a keyboard, including how the host identifies and configures the device. Describe how a keyboard key press is reported using a HID report, and outline the steps required to implement a USB HID keyboard/mouse device on the STM32U575."
+    },
+    {
+     "session": "CET SAC Series 2 — October 2026 (2024 intake)",
+     "marks": 7,
+     "text": "Demonstrate the procedure for configuring an STM32U575 as a USB HID keyboard by applying the required USB descriptors, HID report format, and data-transfer process."
+    }
    ]
   },
   {
-   "rank": 32,
+   "rank": 31,
    "name": "Debugging Strategies, Tools and Processor Faults",
    "module": 4,
    "tier": "high",
@@ -898,6 +1083,56 @@
     "On a fault the CPU stacks R0-R3, R12, LR, PC and xPSR. The stacked PC usually points to the faulting instruction (not for imprecise bus faults), so read it in a HardFault handler.",
     "Debug with SWD (2-pin debug port: SWDIO, SWCLK) using ST-LINK, breakpoints (stop at code address) and watchpoints (stop when a variable is read or written).",
     "ITM and SWO give printf-style trace output without a UART. Also use a serial terminal, LEDs, logic analyser and single-step. Use unit tests."
+   ],
+   "practice_questions": [
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "How does fault analysis help in debugging embedded systems? Mention any two common processor faults."
+    }
+   ]
+  },
+  {
+   "rank": 32,
+   "name": "Timers and Counters: Prescaler, ARR & Timer Configuration",
+   "module": 2,
+   "tier": "high",
+   "asked": 1,
+   "papers": 1,
+   "notes": [
+    {
+     "module": 2,
+     "pages": "2",
+     "url": "https://drive.google.com/file/d/1N8r0DcwOnuRukq0lvtNmQ8mvU_qp7puL/view",
+     "file": null
+    },
+    {
+     "module": 2,
+     "pages": "24",
+     "url": "https://drive.google.com/file/d/1N8r0DcwOnuRukq0lvtNmQ8mvU_qp7puL/view",
+     "file": null
+    },
+    {
+     "module": 2,
+     "pages": "31",
+     "url": "https://drive.google.com/file/d/1N8r0DcwOnuRukq0lvtNmQ8mvU_qp7puL/view",
+     "file": null
+    }
+   ],
+   "marks": 3,
+   "short": [
+    "A timer is a hardware counter driven by a clock. It makes delays, counts events, measures pulse width (input capture), compares (output compare) and generates PWM.",
+    "Timer clock after prescaler = fclk / (PSC + 1). Overflow or update frequency = fclk / ((PSC + 1) x (ARR + 1)). Example: 80 MHz, PSC 7999, ARR 9999 gives 1 Hz.",
+    "PSC (prescaler) divides the clock. ARR (auto-reload) is the count limit. The counter counts 0 to ARR, then sets the update event and reloads.",
+    "HAL: HAL_TIM_Base_Start_IT(&htim2) starts the timer with an interrupt. The ISR calls HAL_TIM_PeriodElapsedCallback(htim).",
+    "As a counter, the timer counts external pulses on its input pin (external clock mode) instead of the internal clock. Use it to count events or measure frequency."
+   ],
+   "practice_questions": [
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "Explain the operation of a timer in counter mode and in real-time clock (RTC) mode. Describe how the STM32 RTC is configured to maintain accurate time, and explain how an alarm can be configured to generate an interrupt at a specified time."
+    }
    ]
   },
   {
@@ -922,245 +1157,68 @@
     "Transfer order: START, 7-bit slave address, R/W bit (0 write, 1 read), ACK, data byte, ACK, STOP. ACK means the receiver pulls SDA low; NACK means SDA stays high.",
     "Each slave has an address (7-bit common, 10-bit also possible), so no chip-select lines are needed. Speeds: Standard 100 kbit/s, Fast 400 kbit/s, Fast Mode Plus 1 Mbit/s.",
     "Clock stretching: a slave holds SCL low to make the master wait until it is ready. Multi-master is allowed with arbitration."
+   ],
+   "practice_questions": [
+    {
+     "session": "Model paper",
+     "marks": 2,
+     "text": "Explain the differences between 7-bit and 10-bit I2C addressing, and describe the purpose and importance of pull-up resistors on the SDA and SCL lines."
+    },
+    {
+     "session": "CET SAC Series 2 — October 2026 (2024 intake)",
+     "marks": 7,
+     "text": "A smart oven uses an STM32U575, an I²C temperature sensor, and an LCD. Apply the I²C communication process to explain how the temperature is read from the sensor and displayed on the LCD."
+    }
    ]
   },
   {
    "rank": 34,
-   "name": "Cortex-A vs Cortex-M Processors",
-   "module": 1,
-   "tier": "high",
-   "asked": 0,
-   "papers": 1,
-   "notes": [
-    {
-     "module": 1,
-     "pages": "58",
-     "url": "https://drive.google.com/file/d/1OAY236aSi6F-I9OT4s_PufPyE2G4Zf7x/view",
-     "file": null
-    },
-    {
-     "module": 1,
-     "pages": "61-63",
-     "url": "https://drive.google.com/file/d/1OAY236aSi6F-I9OT4s_PufPyE2G4Zf7x/view",
-     "file": null
-    }
-   ],
-   "marks": 0,
-   "short": [
-    "Cortex-A is an application processor: GHz clocks, multi-core, MMU, runs Linux or Android, large DDR RAM. Examples: Raspberry Pi, smartphones.",
-    "Cortex-M is a microcontroller core: MHz clocks, low power, deterministic real-time response, runs bare-metal or RTOS. Examples: STM32, NXP LPC.",
-    "Cortex-M has small SRAM and Flash, fast boot, fast NVIC interrupts and low cost. Cortex-A has high cost, higher power and longer boot.",
-    "Comparison in one line: Cortex-A trades power and cost for performance and an OS. Cortex-M trades speed for low power, low cost and real-time control.",
-    "Use Cortex-M for sensors, IoT and automation. Use Cortex-A for AI, robotics, multimedia and smartphones."
-   ]
-  },
-  {
-   "rank": 35,
-   "name": "Matrix Keypad Interfacing",
+   "name": "Timer-Based Real-Time Clock (RTC) and Alarms",
    "module": 2,
    "tier": "high",
-   "asked": 0,
-   "papers": 1,
-   "notes": [
-    {
-     "module": 2,
-     "pages": "54",
-     "url": "https://drive.google.com/file/d/1N8r0DcwOnuRukq0lvtNmQ8mvU_qp7puL/view",
-     "file": null
-    }
-   ],
-   "marks": 0,
-   "short": [
-    "A matrix keypad arranges keys in rows and columns, so a 4x4 keypad (16 keys) needs only 8 GPIO pins instead of 16.",
-    "Scanning: drive one row LOW at a time and read the columns. A column reading LOW tells you which key in that row is pressed.",
-    "Rows are set as outputs, columns as inputs with pull-ups (internal pull-up or resistors). Key row and column together identify the key.",
-    "Add a short debounce delay (about 10 to 20 ms) so one press is read once.",
-    "Types: 3x4 and 4x4 keypads. The 4x4 layout is 1 2 3 A, 4 5 6 B, 7 8 9 C, * 0 # D."
-   ]
-  },
-  {
-   "rank": 36,
-   "name": "Code and Memory Optimization Techniques",
-   "module": 4,
-   "tier": "high",
-   "asked": 0,
-   "papers": 1,
-   "notes": [],
-   "marks": 0,
-   "short": [
-    "Compiler optimisation levels: -O0 none (easy to debug), -O1, -O2 speed, -O3 most speed (bigger code), -Os smaller size. Embedded builds often use -Os.",
-    "Put constant tables in flash with const rather than RAM. Use smaller types (uint8_t, uint16_t) and a suitable data width instead of int everywhere.",
-    "inline removes call overhead but grows code. Loop unrolling is faster but larger, so it trades size for speed.",
-    "Use DMA for bulk transfers to free the CPU, and the lowest suitable clock and sleep modes for power.",
-    "Avoid dynamic allocation (malloc and free) because of fragmentation and unpredictable timing. Use static buffers or memory pools and avoid recursion and large stack arrays."
-   ]
-  },
-  {
-   "rank": 37,
-   "name": "Interrupt Handling on STM32: Polling vs Interrupts, NVIC, EXTI",
-   "module": 2,
-   "tier": "quick",
    "asked": 1,
    "papers": 1,
    "notes": [
     {
      "module": 2,
-     "pages": "13",
+     "pages": "24",
      "url": "https://drive.google.com/file/d/1N8r0DcwOnuRukq0lvtNmQ8mvU_qp7puL/view",
      "file": null
-    }
-   ],
-   "marks": 4,
-   "short": [
-    "An interrupt is a signal that pauses the main program so the CPU can run an ISR for an urgent event, then returns to where it left off.",
-    "Polling: CPU keeps checking a flag in a loop. It wastes CPU time and responds slowly. Interrupt: hardware tells the CPU, giving fast response and free CPU time.",
-    "NVIC (Nested Vectored Interrupt Controller) assigns priorities, lets higher priority preempt lower, and jumps via the vector table for fast response.",
-    "EXTI handles pin interrupts on rising or falling edges. Enable with HAL_NVIC_SetPriority() and HAL_NVIC_EnableIRQ(). STM32U5 callbacks: HAL_GPIO_EXTI_Rising_Callback(), HAL_GPIO_EXTI_Falling_Callback().",
-    "Keep ISRs short and mark variables shared with the main code as volatile."
-   ]
-  },
-  {
-   "rank": 38,
-   "name": "Interfacing an I2C Temperature Sensor and Displaying on an LCD",
-   "module": 3,
-   "tier": "quick",
-   "asked": 0,
-   "papers": 1,
-   "notes": [
-    {
-     "module": 3,
-     "pages": "35-38",
-     "url": "https://drive.google.com/file/d/1gD6fpRQc3VIdzhz1I6LxgzP0rhXOHA1v/view",
-     "file": null
-    }
-   ],
-   "marks": 0,
-   "short": [
-    "STM32 is the I2C master and the sensor (for example LM75) is the slave. SDA and SCL need pull-up resistors. A 16x2 LCD can sit on the same bus through a PCF8574 I/O expander.",
-    "Read sequence: START, slave address with write bit, ACK, temperature register address, ACK, repeated START with read bit, read data bytes, NACK on the last byte, STOP.",
-    "Raw sensor bits are converted to degrees Celsius in software, for example 28.5 C, then printed on the LCD.",
-    "Program flow: HAL_Init, SystemClock_Config, MX_GPIO_Init, MX_I2C1_Init, LCD_Init, then loop: read temperature, clear LCD, set cursor, print, HAL_Delay(1000).",
-    "HAL calls for I2C: HAL_I2C_Master_Transmit, HAL_I2C_Master_Receive, or HAL_I2C_Mem_Read. The slave address is passed shifted left by 1 in HAL."
-   ]
-  },
-  {
-   "rank": 39,
-   "name": "LoRa and LoRaWAN Communication",
-   "module": 4,
-   "tier": "quick",
-   "asked": 0,
-   "papers": 1,
-   "notes": [
-    {
-     "module": 4,
-     "pages": "40",
-     "url": "https://drive.google.com/file/d/1tsBOOqjKQIJUGSDZJiPwSXquSDir-b6h/view",
-     "file": null
     },
-    {
-     "module": 4,
-     "pages": "43-45",
-     "url": "https://drive.google.com/file/d/1tsBOOqjKQIJUGSDZJiPwSXquSDir-b6h/view",
-     "file": null
-    }
-   ],
-   "marks": 0,
-   "short": [
-    "LoRa (Long Range) is a low-power wide-area radio that uses chirp spread spectrum modulation. It is designed for long range and small payloads, not high data rate.",
-    "LoRaWAN is the network protocol on top of LoRa: end devices talk to gateways, which forward packets over IP to a network server and then applications.",
-    "Typical uses: smart agriculture, metering, environmental monitoring and asset tracking, where a node sends a few bytes occasionally on battery.",
-    "LoRa vs GSM vs Bluetooth: LoRa has long range, very low power and low data rate. GSM has wide coverage, higher power and higher rate. Bluetooth has short range and low power."
-   ]
-  },
-  {
-   "rank": 40,
-   "name": "Cortex-M23/M33 Compared with Previous Cortex-M Generations",
-   "module": 1,
-   "tier": "quick",
-   "asked": 0,
-   "papers": 1,
-   "notes": [
-    {
-     "module": 1,
-     "pages": "22",
-     "url": "https://drive.google.com/file/d/1OAY236aSi6F-I9OT4s_PufPyE2G4Zf7x/view",
-     "file": null
-    },
-    {
-     "module": 1,
-     "pages": "36",
-     "url": "https://drive.google.com/file/d/1OAY236aSi6F-I9OT4s_PufPyE2G4Zf7x/view",
-     "file": null
-    },
-    {
-     "module": 1,
-     "pages": "43",
-     "url": "https://drive.google.com/file/d/1OAY236aSi6F-I9OT4s_PufPyE2G4Zf7x/view",
-     "file": null
-    }
-   ],
-   "marks": 0,
-   "short": [
-    "Cortex-M0, M0+ and M1 use Armv6-M: low cost, low power, for simple sensors and wearables. Cortex-M3, M4 and M7 use Armv7(E)-M: higher performance.",
-    "M3 is general control. M4 adds DSP and optional FPU for motor control and signal processing. M7 is the highest performance, for robotics and edge AI.",
-    "Armv8-M (M23, M33) adds TrustZone security and splits into Baseline (M23) and Mainline (M33).",
-    "Cortex-M23 is the TrustZone successor to M0 and M0+. Cortex-M33 is the TrustZone successor to M3 and M4.",
-    "Evolution in one line: v6-M basic and low power, v7-M performance and DSP, v8-M adds security."
-   ]
-  },
-  {
-   "rank": 41,
-   "name": "STM32 Family, Series & STM32 vs 8-bit Microcontrollers",
-   "module": 2,
-   "tier": "quick",
-   "asked": 0,
-   "papers": 1,
-   "notes": [
     {
      "module": 2,
-     "pages": "2-7",
+     "pages": "32",
+     "url": "https://drive.google.com/file/d/1N8r0DcwOnuRukq0lvtNmQ8mvU_qp7puL/view",
+     "file": null
+    },
+    {
+     "module": 2,
+     "pages": "35",
      "url": "https://drive.google.com/file/d/1N8r0DcwOnuRukq0lvtNmQ8mvU_qp7puL/view",
      "file": null
     }
    ],
-   "marks": 0,
+   "marks": 3,
    "short": [
-    "STM32 is a family of 32-bit microcontrollers from STMicroelectronics (ST = STMicroelectronics, M = microcontroller, 32 = 32-bit) built on ARM Cortex-M cores.",
-    "Series: F0 (M0, entry), F1 (M3, general), F3 (M4, mixed-signal), F4 (M4, DSP and FPU), F7 (M7), H7 (highest performance), L (ultra-low power), G (general, efficient), U5 (M33, low power and secure).",
-    "Common peripherals: GPIO, timers, ADC, DAC, UART, SPI, I2C, CAN, USB, Ethernet, plus Flash and SRAM on chip.",
-    "STM32 vs 8-bit MCUs (8051, AVR, PIC): 32-bit core, much higher clock (tens to hundreds of MHz), more memory and peripherals, DMA, NVIC, with CubeIDE and HAL tools.",
-    "Scalable: code moves easily between STM32 devices. Typical uses: industrial, robotics, medical, consumer, IoT, automotive."
-   ]
-  },
-  {
-   "rank": 42,
-   "name": "GSM Interfacing: Call, SMS and Internet with AT Commands",
-   "module": 4,
-   "tier": "quick",
-   "asked": 0,
-   "papers": 1,
-   "notes": [
-    {
-     "module": 4,
-     "pages": "32-34",
-     "url": "https://drive.google.com/file/d/1tsBOOqjKQIJUGSDZJiPwSXquSDir-b6h/view",
-     "file": null
-    }
+    "The RTC keeps date and time. It runs from a low-power clock (32.768 kHz LSE) and keeps counting through low-power modes and on a backup battery (VBAT).",
+    "Uses: clocks, calendars, data logging, smart meters, and waking the MCU from Stop or Standby with an alarm or wakeup timer.",
+    "Timer-based RTC idea: a timer overflows or interrupts every 1 s and the ISR increments seconds, minutes, hours and the date.",
+    "HAL calls: HAL_RTC_SetTime(), HAL_RTC_SetDate(), HAL_RTC_GetTime(), HAL_RTC_GetDate(), HAL_RTC_SetAlarm_IT(). Time values are BCD or binary format.",
+    "Alarm fires an interrupt when time matches the set value. Read the date after the time, or the time registers stay locked."
    ],
-   "marks": 0,
-   "short": [
-    "The STM32 talks to a GSM module (SIM800 or SIM900 class) over UART using AT commands, which are text commands sent to a modem. It needs a SIM card, antenna and enough supply current.",
-    "Start with AT and expect OK. Check SIM and network with AT+CPIN? and AT+CREG?.",
-    "Voice call: dial with ATD<number>; and hang up with ATH. Monitor the response and call status.",
-    "SMS: set text mode with AT+CMGF=1, set the number with AT+CMGS=\"number\", send the text, then end with Ctrl+Z (0x1A). Wait for the +CMGS response.",
-    "Internet uses GPRS: attach with AT+CGATT=1, set the APN (AT+CSTT or AT+SAPBR), bring up the link (AT+CIICR), then open TCP with AT+CIPSTART. Use a state machine with timeouts, not blocking."
+   "practice_questions": [
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "Explain the operation of a timer in counter mode and in real-time clock (RTC) mode. Describe how the STM32 RTC is configured to maintain accurate time, and explain how an alarm can be configured to generate an interrupt at a specified time."
+    }
    ]
   },
   {
-   "rank": 43,
+   "rank": 35,
    "name": "Armv8-M Architecture: Block Diagram and Core Components",
    "module": 1,
-   "tier": "quick",
+   "tier": "high",
    "asked": 0,
    "papers": 1,
    "notes": [
@@ -1187,32 +1245,196 @@
    ]
   },
   {
-   "rank": 44,
-   "name": "Embedded C Register Bit Manipulation & the volatile Qualifier",
-   "module": 1,
+   "rank": 36,
+   "name": "Code and Memory Optimization Techniques",
+   "module": 4,
+   "tier": "high",
+   "asked": 0,
+   "papers": 1,
+   "notes": [],
+   "marks": 0,
+   "short": [
+    "Compiler optimisation levels: -O0 none (easy to debug), -O1, -O2 speed, -O3 most speed (bigger code), -Os smaller size. Embedded builds often use -Os.",
+    "Put constant tables in flash with const rather than RAM. Use smaller types (uint8_t, uint16_t) and a suitable data width instead of int everywhere.",
+    "inline removes call overhead but grows code. Loop unrolling is faster but larger, so it trades size for speed.",
+    "Use DMA for bulk transfers to free the CPU, and the lowest suitable clock and sleep modes for power.",
+    "Avoid dynamic allocation (malloc and free) because of fragmentation and unpredictable timing. Use static buffers or memory pools and avoid recursion and large stack arrays."
+   ],
+   "practice_questions": [
+    {
+     "session": "Practice Set 2",
+     "marks": 2,
+     "text": "An STM32 firmware image exceeds Flash and SRAM limits. Suggest four concrete code or memory optimization techniques (for example, data-type sizing, const in Flash, bit-fields, or compiler optimization) and state each benefit."
+    }
+   ]
+  },
+  {
+   "rank": 37,
+   "name": "Interrupt Handling on STM32: Polling vs Interrupts, NVIC, EXTI",
+   "module": 2,
    "tier": "quick",
    "asked": 1,
    "papers": 1,
    "notes": [
     {
+     "module": 2,
+     "pages": "13",
+     "url": "https://drive.google.com/file/d/1N8r0DcwOnuRukq0lvtNmQ8mvU_qp7puL/view",
+     "file": null
+    }
+   ],
+   "marks": 4,
+   "short": [
+    "An interrupt is a signal that pauses the main program so the CPU can run an ISR for an urgent event, then returns to where it left off.",
+    "Polling: CPU keeps checking a flag in a loop. It wastes CPU time and responds slowly. Interrupt: hardware tells the CPU, giving fast response and free CPU time.",
+    "NVIC (Nested Vectored Interrupt Controller) assigns priorities, lets higher priority preempt lower, and jumps via the vector table for fast response.",
+    "EXTI handles pin interrupts on rising or falling edges. Enable with HAL_NVIC_SetPriority() and HAL_NVIC_EnableIRQ(). STM32U5 callbacks: HAL_GPIO_EXTI_Rising_Callback(), HAL_GPIO_EXTI_Falling_Callback().",
+    "Keep ISRs short and mark variables shared with the main code as volatile."
+   ],
+   "practice_questions": [
+    {
+     "session": "Model paper",
+     "marks": 2,
+     "text": "How does polling differ from interrupt-driven I/O, and how to configure GPIO pin in STM32 HAL as an external interrupt input?"
+    },
+    {
+     "session": "CET SAC Series 1 — August 2026 (2024 intake)",
+     "marks": 3,
+     "text": "Identify a safe and reliable interrupt-handling system for a smart washing machine using an ARM Cortex-M23 processor. The system must detect a door-opening event during a wash cycle and safely respond while managing other simultaneous interrupts such as water-level monitoring, motor control, temperature sensing, and fault detection. Design the solution, considering interrupt priority, nesting and response time."
+    }
+   ]
+  },
+  {
+   "rank": 38,
+   "name": "Cortex-M23/M33 Compared with Previous Cortex-M Generations",
+   "module": 1,
+   "tier": "quick",
+   "asked": 0,
+   "papers": 1,
+   "notes": [
+    {
      "module": 1,
-     "pages": "13-15",
+     "pages": "22",
      "url": "https://drive.google.com/file/d/1OAY236aSi6F-I9OT4s_PufPyE2G4Zf7x/view",
      "file": null
     }
    ],
-   "marks": 6,
+   "marks": 0,
    "short": [
-    "Set a bit: REG |= (1<<n). Clear a bit: REG &= ~(1<<n). Toggle: REG ^= (1<<n). Test: if (REG & (1<<n)).",
-    "STM32 example: GPIOA->ODR ^= (1<<5) toggles PA5. On the STM32U575, RCC->AHB2ENR1 |= RCC_AHB2ENR1_GPIOAEN turns on the GPIOA clock.",
-    "volatile tells the compiler a variable can change outside program flow (hardware registers, ISR flags, sensor status), so it must re-read it every time. Example: volatile int sensorValue;",
-    "const makes a read-only variable. Hardware registers are often declared volatile uint32_t *.",
-    "Prefer fixed-width types uint8_t, uint16_t, uint32_t: known size, portable, match peripheral registers, easy bit handling."
+    "Cortex-M0, M0+ and M1 use Armv6-M: low cost, low power, for simple sensors and wearables. Cortex-M3, M4 and M7 use Armv7(E)-M: higher performance.",
+    "M3 is general control. M4 adds DSP and optional FPU for motor control and signal processing. M7 is the highest performance, for robotics and edge AI.",
+    "Armv8-M (M23, M33) adds TrustZone security and splits into Baseline (M23) and Mainline (M33).",
+    "Cortex-M23 is the TrustZone successor to M0 and M0+. Cortex-M33 is the TrustZone successor to M3 and M4.",
+    "Evolution in one line: v6-M basic and low power, v7-M performance and DSP, v8-M adds security."
+   ],
+   "practice_questions": [
+    {
+     "session": "CET SAC Series 1 — August 2026 (2024 intake)",
+     "marks": 6,
+     "text": "A designer is selecting between an older Cortex-M processor and a newer Cortex-M processor for a modern embedded application. Apply the characteristics of different Cortex-M generations to make the selection."
+    },
+    {
+     "session": "Practice Set 2",
+     "marks": 6,
+     "text": "An industrial motor controller requires real-time DSP filtering and hardware security isolation. Compare Cortex-M33 with earlier Cortex-M3 and Cortex-M4 processors across security, DSP/FPU support, and bus/stack-limit features to justify selecting Cortex-M33."
+    }
    ]
   },
   {
-   "rank": 45,
-   "name": "STM32U575 Power Management & Low-Power Modes",
+   "rank": 39,
+   "name": "Interfacing an I2C Temperature Sensor and Displaying on an LCD",
+   "module": 3,
+   "tier": "quick",
+   "asked": 0,
+   "papers": 1,
+   "notes": [
+    {
+     "module": 3,
+     "pages": "35-38",
+     "url": "https://drive.google.com/file/d/1gD6fpRQc3VIdzhz1I6LxgzP0rhXOHA1v/view",
+     "file": null
+    }
+   ],
+   "marks": 0,
+   "short": [
+    "STM32 is the I2C master and the sensor (for example LM75) is the slave. SDA and SCL need pull-up resistors. A 16x2 LCD can sit on the same bus through a PCF8574 I/O expander.",
+    "Read sequence: START, slave address with write bit, ACK, temperature register address, ACK, repeated START with read bit, read data bytes, NACK on the last byte, STOP.",
+    "Raw sensor bits are converted to degrees Celsius in software, for example 28.5 C, then printed on the LCD.",
+    "Program flow: HAL_Init, SystemClock_Config, MX_GPIO_Init, MX_I2C1_Init, LCD_Init, then loop: read temperature, clear LCD, set cursor, print, HAL_Delay(1000).",
+    "HAL calls for I2C: HAL_I2C_Master_Transmit, HAL_I2C_Master_Receive, or HAL_I2C_Mem_Read. The slave address is passed shifted left by 1 in HAL."
+   ],
+   "practice_questions": [
+    {
+     "session": "Practice Set 2",
+     "marks": 6,
+     "text": "An STM32U575 reads ambient temperature from an I2C sensor (7-bit slave address 0x48) and displays it on a 16x2 LCD. Trace the full I2C read transaction (START, address+R/W, register pointer, repeated START, ACK/NACK, STOP) and outline the HAL I2C and LCD display flow."
+    }
+   ]
+  },
+  {
+   "rank": 40,
+   "name": "GSM Interfacing: Call, SMS and Internet with AT Commands",
+   "module": 4,
+   "tier": "quick",
+   "asked": 0,
+   "papers": 1,
+   "notes": [
+    {
+     "module": 4,
+     "pages": "32-34",
+     "url": "https://drive.google.com/file/d/1tsBOOqjKQIJUGSDZJiPwSXquSDir-b6h/view",
+     "file": null
+    }
+   ],
+   "marks": 0,
+   "short": [
+    "The STM32 talks to a GSM module (SIM800 or SIM900 class) over UART using AT commands, which are text commands sent to a modem. It needs a SIM card, antenna and enough supply current.",
+    "Start with AT and expect OK. Check SIM and network with AT+CPIN? and AT+CREG?.",
+    "Voice call: dial with ATD<number>; and hang up with ATH. Monitor the response and call status.",
+    "SMS: set text mode with AT+CMGF=1, set the number with AT+CMGS=\"number\", send the text, then end with Ctrl+Z (0x1A). Wait for the +CMGS response.",
+    "Internet uses GPRS: attach with AT+CGATT=1, set the APN (AT+CSTT or AT+SAPBR), bring up the link (AT+CIICR), then open TCP with AT+CIPSTART. Use a state machine with timeouts, not blocking."
+   ],
+   "practice_questions": [
+    {
+     "session": "Practice Set 2",
+     "marks": 6,
+     "text": "Design an STM32-based remote flood-alert station using a GSM module over UART. Specify the hardware interfacing, the exact AT command sequences to send an SMS alert and POST sensor data over HTTP, and how the firmware parses module responses."
+    }
+   ]
+  },
+  {
+   "rank": 41,
+   "name": "Cortex-A vs Cortex-M Processors",
+   "module": 1,
+   "tier": "quick",
+   "asked": 0,
+   "papers": 1,
+   "notes": [
+    {
+     "module": 1,
+     "pages": "58",
+     "url": "https://drive.google.com/file/d/1OAY236aSi6F-I9OT4s_PufPyE2G4Zf7x/view",
+     "file": null
+    },
+    {
+     "module": 1,
+     "pages": "61-63",
+     "url": "https://drive.google.com/file/d/1OAY236aSi6F-I9OT4s_PufPyE2G4Zf7x/view",
+     "file": null
+    }
+   ],
+   "marks": 0,
+   "short": [
+    "Cortex-A is an application processor: GHz clocks, multi-core, MMU, runs Linux or Android, large DDR RAM. Examples: Raspberry Pi, smartphones.",
+    "Cortex-M is a microcontroller core: MHz clocks, low power, deterministic real-time response, runs bare-metal or RTOS. Examples: STM32, NXP LPC.",
+    "Cortex-M has small SRAM and Flash, fast boot, fast NVIC interrupts and low cost. Cortex-A has high cost, higher power and longer boot.",
+    "Comparison in one line: Cortex-A trades power and cost for performance and an OS. Cortex-M trades speed for low power, low cost and real-time control.",
+    "Use Cortex-M for sensors, IoT and automation. Use Cortex-A for AI, robotics, multimedia and smartphones."
+   ]
+  },
+  {
+   "rank": 42,
+   "name": "STM32 Family, Series & STM32 vs 8-bit Microcontrollers",
    "module": 2,
    "tier": "quick",
    "asked": 0,
@@ -1220,22 +1442,22 @@
    "notes": [
     {
      "module": 2,
-     "pages": "33-37",
+     "pages": "2-7",
      "url": "https://drive.google.com/file/d/1N8r0DcwOnuRukq0lvtNmQ8mvU_qp7puL/view",
      "file": null
     }
    ],
    "marks": 0,
    "short": [
-    "STM32U575 low-power software: STM32CubeU5 package (HAL, LL, middleware, examples), HAL, LL, PWR, RCC, RTC, LPTIM, DMA and CubeMX power configuration.",
-    "HAL sleep calls: HAL_PWR_EnterSLEEPMode(), HAL_PWR_EnterSTOPMode(), HAL_PWREx_EnterSTOP2Mode(), HAL_PWR_EnterSTANDBYMode(). HAL_SuspendTick() and HAL_ResumeTick() control SysTick.",
-    "Mode depth: Sleep stops only the CPU clock. Stop 0 to 3 keep SRAM and registers with the main clocks off. Standby loses most state. Shutdown is lowest. Deeper modes save more but wake slower.",
-    "Wake-up sources: HAL_PWR_EnableWakeUpPin(), EXTI pins, RTC alarm, and LPTIM, which runs in Stop mode.",
-    "Saving power: gate unused clocks (__HAL_RCC_GPIOA_CLK_DISABLE()), lower the clock and voltage scaling, and use DMA so the CPU can sleep."
+    "STM32 is a family of 32-bit microcontrollers from STMicroelectronics (ST = STMicroelectronics, M = microcontroller, 32 = 32-bit) built on ARM Cortex-M cores.",
+    "Series: F0 (M0, entry), F1 (M3, general), F3 (M4, mixed-signal), F4 (M4, DSP and FPU), F7 (M7), H7 (highest performance), L (ultra-low power), G (general, efficient), U5 (M33, low power and secure).",
+    "Common peripherals: GPIO, timers, ADC, DAC, UART, SPI, I2C, CAN, USB, Ethernet, plus Flash and SRAM on chip.",
+    "STM32 vs 8-bit MCUs (8051, AVR, PIC): 32-bit core, much higher clock (tens to hundreds of MHz), more memory and peripherals, DMA, NVIC, with CubeIDE and HAL tools.",
+    "Scalable: code moves easily between STM32 devices. Typical uses: industrial, robotics, medical, consumer, IoT, automotive."
    ]
   },
   {
-   "rank": 46,
+   "rank": 43,
    "name": "Bluetooth Communication Basics (Classic and BLE)",
    "module": 4,
    "tier": "quick",
@@ -1259,7 +1481,44 @@
    ]
   },
   {
-   "rank": 47,
+   "rank": 44,
+   "name": "Embedded C Register Bit Manipulation & the volatile Qualifier",
+   "module": 1,
+   "tier": "quick",
+   "asked": 1,
+   "papers": 1,
+   "notes": [
+    {
+     "module": 1,
+     "pages": "13",
+     "url": "https://drive.google.com/file/d/1OAY236aSi6F-I9OT4s_PufPyE2G4Zf7x/view",
+     "file": null
+    },
+    {
+     "module": 1,
+     "pages": "62",
+     "url": "https://drive.google.com/file/d/1OAY236aSi6F-I9OT4s_PufPyE2G4Zf7x/view",
+     "file": null
+    }
+   ],
+   "marks": 6,
+   "short": [
+    "Set a bit: REG |= (1<<n). Clear a bit: REG &= ~(1<<n). Toggle: REG ^= (1<<n). Test: if (REG & (1<<n)).",
+    "STM32 example: GPIOA->ODR ^= (1<<5) toggles PA5. On the STM32U575, RCC->AHB2ENR1 |= RCC_AHB2ENR1_GPIOAEN turns on the GPIOA clock.",
+    "volatile tells the compiler a variable can change outside program flow (hardware registers, ISR flags, sensor status), so it must re-read it every time. Example: volatile int sensorValue;",
+    "const makes a read-only variable. Hardware registers are often declared volatile uint32_t *.",
+    "Prefer fixed-width types uint8_t, uint16_t, uint32_t: known size, portable, match peripheral registers, easy bit handling."
+   ],
+   "practice_questions": [
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "Explain how bit 5 of a memory-mapped 32-bit GPIOx_ODR register can be set, cleared, toggled, and tested using Embedded C macros. Also, explain the significance of the volatile qualifier when accessing hardware registers, with a suitable example."
+    }
+   ]
+  },
+  {
+   "rank": 45,
    "name": "STM32U575 Architecture, Features & Specifications",
    "module": 2,
    "tier": "quick",
@@ -1286,10 +1545,58 @@
     "Security: TrustZone, secure boot, secure firmware update, HASH (SHA) hardware, TRNG and tamper detection. AES and PKA crypto accelerators are on the sister STM32U585, not the U575.",
     "Peripherals: one 14-bit and one 12-bit ADC, 12-bit DAC, timers and LPTIM, RTC, watchdogs, UART, SPI, I2C, FDCAN (CAN FD) and USB. Many are low power.",
     "Applications: IoT, wearables, smart meters, medical devices, industrial monitoring and battery-powered products."
+   ],
+   "practice_questions": [
+    {
+     "session": "CET SAC Series 1 — August 2026 (2024 intake)",
+     "marks": 6,
+     "text": "Use the STM32U575 specifications to select and configure suitable peripherals for interfacing displays, sensors, and communication modules in a smart home controller."
+    },
+    {
+     "session": "Practice Set 2",
+     "marks": 6,
+     "text": "A smart greenhouse controller uses an STM32U575 to sample humidity via ADC, drive a cooling relay, and log data over UART. Map these needs to STM32U575 specifications and show how STM32CubeIDE and the HAL library speed up peripheral setup and firmware portability."
+    }
    ]
   },
   {
-   "rank": 48,
+   "rank": 46,
+   "name": "LoRa and LoRaWAN Communication",
+   "module": 4,
+   "tier": "quick",
+   "asked": 0,
+   "papers": 1,
+   "notes": [
+    {
+     "module": 4,
+     "pages": "40",
+     "url": "https://drive.google.com/file/d/1tsBOOqjKQIJUGSDZJiPwSXquSDir-b6h/view",
+     "file": null
+    },
+    {
+     "module": 4,
+     "pages": "43-45",
+     "url": "https://drive.google.com/file/d/1tsBOOqjKQIJUGSDZJiPwSXquSDir-b6h/view",
+     "file": null
+    }
+   ],
+   "marks": 0,
+   "short": [
+    "LoRa (Long Range) is a low-power wide-area radio that uses chirp spread spectrum modulation. It is designed for long range and small payloads, not high data rate.",
+    "LoRaWAN is the network protocol on top of LoRa: end devices talk to gateways, which forward packets over IP to a network server and then applications.",
+    "Typical uses: smart agriculture, metering, environmental monitoring and asset tracking, where a node sends a few bytes occasionally on battery.",
+    "LoRa vs GSM vs Bluetooth: LoRa has long range, very low power and low data rate. GSM has wide coverage, higher power and higher rate. Bluetooth has short range and low power."
+   ],
+   "practice_questions": [
+    {
+     "session": "Practice Set 2",
+     "marks": 2,
+     "text": "An agricultural node 3 km from a gateway must run for two years on a single battery. Choose between LoRaWAN and cellular GSM and justify your choice across range, power consumption, data rate, and operating bands."
+    }
+   ]
+  },
+  {
+   "rank": 47,
    "name": "Embedded C: C vs Embedded C, Program Structure, while(1) & Data Types",
    "module": 1,
    "tier": "quick",
@@ -1316,6 +1623,49 @@
     "Program structure: header files, macro definitions, global variables, main(), with initialisation first and then an endless while(1) loop.",
     "while(1) is used because firmware must never end. It keeps reading inputs and driving outputs forever, and there is no OS to return to.",
     "Data types: char 1 byte, int 2 or 4 bytes, float 4, double 8. Fixed-width uint8_t, uint16_t, uint32_t are preferred because plain int size varies by compiler."
+   ],
+   "practice_questions": [
+    {
+     "session": "Practice Set 2",
+     "marks": 6,
+     "text": "Design an Embedded C firmware skeleton for a temperature-monitoring node using an infinite super-loop. Explain the role of header files, macro definitions, global state flags, and the while(1) loop, and contrast Embedded C constraints with desktop C."
+    }
+   ]
+  },
+  {
+   "rank": 48,
+   "name": "STM32U575 Power Management & Low-Power Modes",
+   "module": 2,
+   "tier": "quick",
+   "asked": 0,
+   "papers": 1,
+   "notes": [
+    {
+     "module": 2,
+     "pages": "33-37",
+     "url": "https://drive.google.com/file/d/1N8r0DcwOnuRukq0lvtNmQ8mvU_qp7puL/view",
+     "file": null
+    }
+   ],
+   "marks": 0,
+   "short": [
+    "STM32U575 low-power software: STM32CubeU5 package (HAL, LL, middleware, examples), HAL, LL, PWR, RCC, RTC, LPTIM, DMA and CubeMX power configuration.",
+    "HAL sleep calls: HAL_PWR_EnterSLEEPMode(), HAL_PWR_EnterSTOPMode(), HAL_PWREx_EnterSTOP2Mode(), HAL_PWR_EnterSTANDBYMode(). HAL_SuspendTick() and HAL_ResumeTick() control SysTick.",
+    "Mode depth: Sleep stops only the CPU clock. Stop 0 to 3 keep SRAM and registers with the main clocks off. Standby loses most state. Shutdown is lowest. Deeper modes save more but wake slower.",
+    "Wake-up sources: HAL_PWR_EnableWakeUpPin(), EXTI pins, RTC alarm, and LPTIM, which runs in Stop mode.",
+    "Saving power: gate unused clocks (__HAL_RCC_GPIOA_CLK_DISABLE()), lower the clock and voltage scaling, and use DMA so the CPU can sleep."
+   ],
+   "practice_questions": [
+    {
+     "session": "CET SAC Series 1 — August 2026 (2024 intake)",
+     "marks": 3,
+     "text": "Compare how the STM32U575 low-power modes help to reduce energy consumption in a battery-powered sensor."
+    },
+    {
+     "session": "Practice Set 2",
+     "marks": 2,
+     "text": "A wireless soil sensor sleeps between hourly readings. Name two STM32U575 low-power modes and choose which mode suits keeping RAM retained while waking from an RTC alarm."
+    }
    ]
   },
   {
@@ -1340,6 +1690,13 @@
     "Control flow: read sensor, compare with threshold, drive a relay through a GPIO pin with a transistor or optocoupler driver, then publish the new state.",
     "CoAP alternative: a client sends a PUT to change a setpoint and the device returns a response code saying if it was accepted.",
     "Design points: low power, secure authentication and encryption, reliable reconnect, and an RTOS to separate sensing, control and network tasks."
+   ],
+   "practice_questions": [
+    {
+     "session": "Practice Set 2",
+     "marks": 6,
+     "text": "Design an IoT-based smart home automation system using an STM32U575 microcontroller. Draw the system block diagram and trace end-to-end operation across sensors, relay/actuator outputs, wireless connectivity, MQTT broker topics, and basic security safeguards."
+    }
    ]
   },
   {
@@ -1370,6 +1727,13 @@
     "Block diagram: input unit (sensors, switches), processor or controller, memory, output unit (actuators, displays, relays), power supply, and a communication interface.",
     "Working: sensors feed the microcontroller, it runs the program and decides, then drives outputs. For example, an automatic fan reads temperature and switches the fan.",
     "Applications: consumer appliances, automotive, medical devices, industrial control, IoT and wearables."
+   ],
+   "practice_questions": [
+    {
+     "session": "Model paper",
+     "marks": 2,
+     "text": "Explain the difference between an embedded system and a general-purpose computer. Mention any four applications of embedded systems."
+    }
    ]
   },
   {
@@ -1404,7 +1768,7 @@
   },
   {
    "rank": 52,
-   "name": "Classification of Processors: RISC vs CISC, Harvard vs Von Neumann, Pipelining",
+   "name": "Microprocessor vs Microcontroller & Popular Microcontroller Families",
    "module": 1,
    "tier": "quick",
    "asked": 0,
@@ -1412,18 +1776,25 @@
    "notes": [
     {
      "module": 1,
-     "pages": "25-28",
+     "pages": "16-18",
      "url": "https://drive.google.com/file/d/1OAY236aSi6F-I9OT4s_PufPyE2G4Zf7x/view",
      "file": null
     }
    ],
    "marks": 0,
    "short": [
-    "RISC uses a small set of simple, fixed-length instructions, mostly single cycle, which suits pipelining. CISC uses many complex, variable-length instructions. Cortex-M is RISC.",
-    "Harvard architecture has separate instruction and data memories and buses, so fetch and data access happen together. Von Neumann shares one memory and one bus for both.",
-    "Harvard advantages: no bus conflicts, simultaneous instruction fetch and data access, faster. Von Neumann is simpler but has a bottleneck on the single bus.",
-    "Pipelining overlaps instruction stages. Three stages: Fetch, Decode, Execute. While ADD executes, SUB is decoded and CMP is fetched.",
-    "Pipelining raises throughput to about one instruction per clock, cuts CPU idle time and keeps power low."
+    "Microprocessor is a CPU chip only (ALU, decoder, registers). RAM, ROM and I/O are separate external chips. Examples: Intel 8085, 8086.",
+    "Microcontroller is a single-chip computer: CPU, RAM, ROM or Flash, I/O, timers, interrupt controller and serial port on one chip. Examples: 8051, PIC, AVR, STM32.",
+    "Comparison: MPU is general-purpose, costly and higher power, with a flexible memory choice. MCU is control-oriented, cheap, low power and compact, with fixed on-chip memory.",
+    "Popular families: 8051 (8-bit), Microchip PIC (8/16-bit), Atmel AVR (8-bit, Arduino), TI MSP430 (16-bit ultra-low power), ARM Cortex-M (32-bit).",
+    "Microcontrollers are preferred for embedded work because they cut chip count, cost, size and power."
+   ],
+   "practice_questions": [
+    {
+     "session": "CET SAC Series 1 — August 2026 (2024 intake)",
+     "marks": 7,
+     "text": "A washing machine requires GPIO, timers, memory, and sensor interfaces for its control and monitoring functions. Illustrate the key engineering requirements of the system, review the microcontroller and microprocessor architectures, and analyse their differences in terms of GPIO availability, timers, memory integration, sensor interfacing, power consumption, cost, and real-time performance. Based on the analysis, recommend the most suitable processor architecture for the washing machine."
+    }
    ]
   },
   {
@@ -1448,11 +1819,23 @@
     "Sine wave: store one cycle of samples in a lookup table (for example uint16_t sineTable[]), send them to the DAC at regular intervals from a timer interrupt, then smooth with a low-pass filter.",
     "Sine frequency = sample rate / number of samples per cycle. More samples give a smoother wave. Centre value is 2048 for a 12-bit DAC.",
     "Audio output works the same way: send audio sample values to the DAC at the sample rate (timer triggered, often with DMA), then filter and amplify."
+   ],
+   "practice_questions": [
+    {
+     "session": "Practice Set 2",
+     "marks": 2,
+     "text": "A 12-bit STM32 DAC uses Vref = 3.3 V. Compute the digital code required to output 1.65 V and write the STM32 HAL statements to start DAC channel 1 and load this value."
+    },
+    {
+     "session": "Practice Set 2",
+     "marks": 6,
+     "text": "Design a 1 kHz sine-wave generator on an STM32 using a 12-bit DAC and a 32-sample lookup table. Calculate the required timer trigger rate, outline the timer-triggered HAL DAC flow, and explain how the same pipeline extends to audio playback."
+    }
    ]
   },
   {
    "rank": 54,
-   "name": "Microprocessor vs Microcontroller & Popular Microcontroller Families",
+   "name": "Classification of Processors: RISC vs CISC, Harvard vs Von Neumann, Pipelining",
    "module": 1,
    "tier": "quick",
    "asked": 0,
@@ -1460,18 +1843,25 @@
    "notes": [
     {
      "module": 1,
-     "pages": "16-18",
+     "pages": "25-28",
      "url": "https://drive.google.com/file/d/1OAY236aSi6F-I9OT4s_PufPyE2G4Zf7x/view",
      "file": null
     }
    ],
    "marks": 0,
    "short": [
-    "Microprocessor is a CPU chip only (ALU, decoder, registers). RAM, ROM and I/O are separate external chips. Examples: Intel 8085, 8086.",
-    "Microcontroller is a single-chip computer: CPU, RAM, ROM or Flash, I/O, timers, interrupt controller and serial port on one chip. Examples: 8051, PIC, AVR, STM32.",
-    "Comparison: MPU is general-purpose, costly and higher power, with a flexible memory choice. MCU is control-oriented, cheap, low power and compact, with fixed on-chip memory.",
-    "Popular families: 8051 (8-bit), Microchip PIC (8/16-bit), Atmel AVR (8-bit, Arduino), TI MSP430 (16-bit ultra-low power), ARM Cortex-M (32-bit).",
-    "Microcontrollers are preferred for embedded work because they cut chip count, cost, size and power."
+    "RISC uses a small set of simple, fixed-length instructions, mostly single cycle, which suits pipelining. CISC uses many complex, variable-length instructions. Cortex-M is RISC.",
+    "Harvard architecture has separate instruction and data memories and buses, so fetch and data access happen together. Von Neumann shares one memory and one bus for both.",
+    "Harvard advantages: no bus conflicts, simultaneous instruction fetch and data access, faster. Von Neumann is simpler but has a bottleneck on the single bus.",
+    "Pipelining overlaps instruction stages. Three stages: Fetch, Decode, Execute. While ADD executes, SUB is decoded and CMP is fetched.",
+    "Pipelining raises throughput to about one instruction per clock, cuts CPU idle time and keeps power low."
+   ],
+   "practice_questions": [
+    {
+     "session": "Practice Set 2",
+     "marks": 2,
+     "text": "Compare Harvard and Von Neumann architectures and justify why ARM Cortex-M microcontrollers adopt a modified Harvard bus for simultaneous instruction fetch and data access."
+    }
    ]
   }
  ],
@@ -1484,16 +1874,16 @@
     "seen": [
      "Model paper"
     ],
-    "topic_rank": 2
+    "topic_rank": 1
    },
    {
     "n": "2",
-    "text": "Explain the Armv8-M architecture and its two profiles, Baseline and Mainline. Describe how the Cortex-M23 and Cortex-M33 processors correspond to these profiles. Discuss the additional features and capabilities provided by the Cortex-M33.",
+    "text": "Explain the difference between an embedded system and a general-purpose computer. Mention any four applications of embedded systems.",
     "marks": 2,
     "seen": [
      "Model paper"
     ],
-    "topic_rank": 30
+    "topic_rank": 50
    },
    {
     "n": "3",
@@ -1506,12 +1896,12 @@
    },
    {
     "n": "4",
-    "text": "Explain how a 16x2 character LCD can be interfaced with an STM32 microcontroller using 4-bit mode. Describe the LCD initialization sequence and provide suitable functions for sending command and data bytes to the display.",
+    "text": "How does polling differ from interrupt-driven I/O, and how to configure GPIO pin in STM32 HAL as an external interrupt input?",
     "marks": 2,
     "seen": [
      "Model paper"
     ],
-    "topic_rank": 31
+    "topic_rank": 37
    },
    {
     "n": "5",
@@ -1520,16 +1910,16 @@
     "seen": [
      "Model paper"
     ],
-    "topic_rank": 1
+    "topic_rank": 2
    },
    {
     "n": "6",
-    "text": "Explain the USB HID enumeration process for a keyboard, including how the host identifies and configures the device. Describe how a keyboard key press is reported using a HID report, and outline the steps required to implement a USB HID keyboard/mouse device on the STM32U575.",
+    "text": "Explain the differences between 7-bit and 10-bit I2C addressing, and describe the purpose and importance of pull-up resistors on the SDA and SCL lines.",
     "marks": 2,
     "seen": [
      "Model paper"
     ],
-    "topic_rank": 29
+    "topic_rank": 33
    },
    {
     "n": "7",
@@ -1538,7 +1928,7 @@
     "seen": [
      "Model paper"
     ],
-    "topic_rank": 7
+    "topic_rank": 10
    },
    {
     "n": "8",
@@ -1547,7 +1937,7 @@
     "seen": [
      "Model paper"
     ],
-    "topic_rank": 17
+    "topic_rank": 3
    }
   ],
   "B": [
@@ -1566,32 +1956,32 @@
       },
       {
        "n": "9b",
+       "text": "Explain the operating modes (Thread and Handler) and privilege levels (privileged and unprivileged) of the ARM Cortex-M processor. Describe how the CONTROL register is used to manage and switch between privileged and unprivileged execution in Thread mode.",
+       "marks": 3,
+       "seen": [
+        "Model paper"
+       ],
+       "topic_rank": 1
+      }
+     ],
+     [
+      {
+       "n": "10a",
+       "text": "Explain the Armv8-M architecture and its two profiles, Baseline and Mainline. Describe how the Cortex-M23 and Cortex-M33 processors correspond to these profiles. Discuss the additional features and capabilities provided by the Cortex-M33.",
+       "marks": 3,
+       "seen": [
+        "Model paper"
+       ],
+       "topic_rank": 29
+      },
+      {
+       "n": "10b",
        "text": "Explain how bit 5 of a memory-mapped 32-bit GPIOx_ODR register can be set, cleared, toggled, and tested using Embedded C macros. Also, explain the significance of the volatile qualifier when accessing hardware registers, with a suitable example.",
        "marks": 3,
        "seen": [
         "Model paper"
        ],
        "topic_rank": 44
-      }
-     ],
-     [
-      {
-       "n": "10a",
-       "text": "Explain the difference between an embedded system and a general-purpose computer. Mention any four applications of embedded systems.",
-       "marks": 3,
-       "seen": [
-        "Model paper"
-       ],
-       "topic_rank": 50
-      },
-      {
-       "n": "10b",
-       "text": "Explain the operating modes (Thread and Handler) and privilege levels (privileged and unprivileged) of the ARM Cortex-M processor. Describe how the CONTROL register is used to manage and switch between privileged and unprivileged execution in Thread mode.",
-       "marks": 3,
-       "seen": [
-        "Model paper"
-       ],
-       "topic_rank": 2
       }
      ]
     ]
@@ -1611,7 +2001,7 @@
       },
       {
        "n": "11b",
-       "text": "For an LDR-based voltage divider connected to the ADC input of the STM32U575, explain how the ADC can be configured and demonstrate how STM32 HAL code can read the ADC value in polling mode and activate a relay when the measured light level falls below a specified threshold.",
+       "text": "Explain how a 16x2 character LCD can be interfaced with an STM32 microcontroller using 4-bit mode. Describe the LCD initialization sequence and provide suitable functions for sending command and data bytes to the display.",
        "marks": 3,
        "seen": [
         "Model paper"
@@ -1622,12 +2012,12 @@
      [
       {
        "n": "12a",
-       "text": "How does polling differ from interrupt-driven I/O, and how to configure GPIO pin in STM32 HAL as an external interrupt input?",
+       "text": "For an LDR-based voltage divider connected to the ADC input of the STM32U575, explain how the ADC can be configured and demonstrate how STM32 HAL code can read the ADC value in polling mode and activate a relay when the measured light level falls below a specified threshold.",
        "marks": 3,
        "seen": [
         "Model paper"
        ],
-       "topic_rank": 37
+       "topic_rank": 21
       },
       {
        "n": "12b",
@@ -1636,7 +2026,7 @@
        "seen": [
         "Model paper"
        ],
-       "topic_rank": 22
+       "topic_rank": 32
       }
      ]
     ]
@@ -1647,6 +2037,26 @@
      [
       {
        "n": "13a",
+       "text": "Explain how the USART protocol works, including its frame format, baud rate, and the functions of the start, stop, and parity bits. Also explain how HAL code can be used to receive a string from a serial terminal application in interrupt mode and echo the received string back to the terminal.",
+       "marks": 3,
+       "seen": [
+        "Model paper"
+       ],
+       "topic_rank": 2
+      },
+      {
+       "n": "13b",
+       "text": "Explain the USB HID enumeration process for a keyboard, including how the host identifies and configures the device. Describe how a keyboard key press is reported using a HID report, and outline the steps required to implement a USB HID keyboard/mouse device on the STM32U575.",
+       "marks": 3,
+       "seen": [
+        "Model paper"
+       ],
+       "topic_rank": 30
+      }
+     ],
+     [
+      {
+       "n": "14a",
        "text": "Compare the USART, I2C, SPI, and CAN communication protocols in terms of the number of wires required, communication speed, synchronous or asynchronous operation, network topology, and typical applications.",
        "marks": 3,
        "seen": [
@@ -1655,33 +2065,13 @@
        "topic_rank": 9
       },
       {
-       "n": "13b",
-       "text": "Explain the differences between 7-bit and 10-bit I2C addressing, and describe the purpose and importance of pull-up resistors on the SDA and SCL lines.",
-       "marks": 3,
-       "seen": [
-        "Model paper"
-       ],
-       "topic_rank": 33
-      }
-     ],
-     [
-      {
-       "n": "14a",
+       "n": "14b",
        "text": "Explain how CAN communication can be configured between two STM32U575 boards. Describe how HAL code can be used to transmit a CAN data frame with the identifier 0x123 from one node and configure the other node to receive the frame using an interrupt.",
        "marks": 3,
        "seen": [
         "Model paper"
        ],
-       "topic_rank": 21
-      },
-      {
-       "n": "14b",
-       "text": "Explain how the USART protocol works, including its frame format, baud rate, and the functions of the start, stop, and parity bits. Also explain how HAL code can be used to receive a string from a serial terminal application in interrupt mode and echo the received string back to the terminal.",
-       "marks": 3,
-       "seen": [
-        "Model paper"
-       ],
-       "topic_rank": 1
+       "topic_rank": 22
       }
      ]
     ]
@@ -1697,27 +2087,27 @@
        "seen": [
         "Model paper"
        ],
-       "topic_rank": 3
+       "topic_rank": 14
       },
       {
        "n": "15b",
-       "text": "How does fault analysis help in debugging embedded systems? Mention any two common processor faults.",
-       "marks": 3,
-       "seen": [
-        "Model paper"
-       ],
-       "topic_rank": 32
-      }
-     ],
-     [
-      {
-       "n": "16a",
        "text": "Explain how FreeRTOS can be implemented on an STM32 to create two tasks that blink two LEDs at different rates using vTaskDelay(). Also, describe how a third task can be synchronized using a binary semaphore released by a button interrupt, and explain the purpose and meaning of each parameter passed to xTaskCreate().",
        "marks": 3,
        "seen": [
         "Model paper"
        ],
-       "topic_rank": 14
+       "topic_rank": 3
+      }
+     ],
+     [
+      {
+       "n": "16a",
+       "text": "How does fault analysis help in debugging embedded systems? Mention any two common processor faults.",
+       "marks": 3,
+       "seen": [
+        "Model paper"
+       ],
+       "topic_rank": 31
       },
       {
        "n": "16b",
@@ -1737,67 +2127,67 @@
   "A": [
    {
     "n": "1",
-    "text": "Compare Harvard and Von Neumann computer architectures. State why Harvard architecture is preferred in ARM Cortex-M microcontrollers.",
+    "text": "Compare Harvard and Von Neumann architectures and justify why ARM Cortex-M microcontrollers adopt a modified Harvard bus for simultaneous instruction fetch and data access.",
     "marks": 2,
     "seen": [],
-    "source": "ktunotes important topics (shortened)",
-    "topic_rank": 52
+    "source": "ktunotes important topics (application-framed)",
+    "topic_rank": 54
    },
    {
     "n": "2",
-    "text": "What is the xPSR (program status register) of a Cortex-M processor and what does it store? Name its condition flags.",
+    "text": "Identify the roles of R13, R14, R15, and xPSR in a Cortex-M processor. After executing SUBS R0, R1, R1 where R1 = 5, state the values of the N and Z flags in xPSR.",
     "marks": 2,
     "seen": [],
-    "source": "ktunotes notes, Module 1 question list (adapted: Cortex-M has xPSR, not CPSR)",
-    "topic_rank": 10
+    "source": "ktunotes notes, Module 1 (adapted to Cortex-M xPSR)",
+    "topic_rank": 18
    },
    {
     "n": "3",
-    "text": "Mention two low-power modes available in the STM32 microcontroller and briefly explain how each mode achieves reduced power consumption.",
+    "text": "A wireless soil sensor sleeps between hourly readings. Name two STM32U575 low-power modes and choose which mode suits keeping RAM retained while waking from an RTC alarm.",
     "marks": 2,
     "seen": [],
-    "source": "ktunotes important topics",
-    "topic_rank": 45
+    "source": "ktunotes important topics (application-framed)",
+    "topic_rank": 48
    },
    {
     "n": "4",
-    "text": "What is a DAC? Write the STM32 HAL statements to output 1.65 V on channel 1 of a 12-bit DAC with a 3.3 V reference.",
+    "text": "A 12-bit STM32 DAC uses Vref = 3.3 V. Compute the digital code required to output 1.65 V and write the STM32 HAL statements to start DAC channel 1 and load this value.",
     "marks": 2,
     "seen": [],
-    "source": "KTUPredict, written from the syllabus (no past or notes question exists)",
+    "source": "KTUPredict, syllabus-led application exercise",
     "topic_rank": 53
    },
    {
     "n": "5",
-    "text": "Define CPOL and CPHA. List the four SPI modes.",
+    "text": "An STM32 communicates with a sensor configured for SPI Mode 2 (CPOL = 1, CPHA = 0). State the idle level of SCK, the clock edge on which data is sampled, and the roles of MOSI, MISO, SCK, and NSS.",
     "marks": 2,
     "seen": [],
-    "source": "ktunotes notes, Module 3 question list",
-    "topic_rank": 20
+    "source": "ktunotes notes, Module 3 (application-framed)",
+    "topic_rank": 16
    },
    {
     "n": "6",
-    "text": "Differentiate synchronous USART and asynchronous UART modes. Explain the function of hardware flow control lines (RTS and CTS).",
+    "text": "A high-speed UART link drops incoming bytes when the microcontroller is busy. Explain how RTS and CTS hardware flow control prevent buffer overflow, and contrast synchronous USART with asynchronous UART.",
     "marks": 2,
     "seen": [],
-    "source": "ktunotes important topics",
-    "topic_rank": 1
+    "source": "ktunotes important topics (application-framed)",
+    "topic_rank": 2
    },
    {
     "n": "7",
-    "text": "List any four code or memory optimization techniques used in embedded firmware and state the benefit of each.",
+    "text": "An STM32 firmware image exceeds Flash and SRAM limits. Suggest four concrete code or memory optimization techniques (for example, data-type sizing, const in Flash, bit-fields, or compiler optimization) and state each benefit.",
     "marks": 2,
     "seen": [],
-    "source": "KTUPredict, written from the syllabus (no past or notes question exists)",
+    "source": "KTUPredict, syllabus-led application exercise",
     "topic_rank": 36
    },
    {
     "n": "8",
-    "text": "Contrast LoRaWAN with cellular GSM in terms of range, battery life, data rate, and operating frequency bands.",
+    "text": "An agricultural node 3 km from a gateway must run for two years on a single battery. Choose between LoRaWAN and cellular GSM and justify your choice across range, power consumption, data rate, and operating bands.",
     "marks": 2,
     "seen": [],
-    "source": "ktunotes important topics",
-    "topic_rank": 39
+    "source": "ktunotes important topics (application-framed)",
+    "topic_rank": 46
    }
   ],
   "B": [
@@ -1807,21 +2197,21 @@
      [
       {
        "n": "9",
-       "text": "Explain the structure of an Embedded C program with a neat diagram.",
+       "text": "Design an Embedded C firmware skeleton for a temperature-monitoring node using an infinite super-loop. Explain the role of header files, macro definitions, global state flags, and the while(1) loop, and contrast Embedded C constraints with desktop C.",
        "marks": 6,
        "seen": [],
-       "source": "ktunotes notes, Module 1 question list",
-       "topic_rank": 48
+       "source": "ktunotes notes, Module 1 (application-framed)",
+       "topic_rank": 47
       }
      ],
      [
       {
        "n": "10",
-       "text": "Compare the Cortex-M33 processor with previous ARM Cortex-M generations (Cortex-M3 and Cortex-M4). Highlight improvements in security, DSP performance, and bus architecture.",
+       "text": "An industrial motor controller requires real-time DSP filtering and hardware security isolation. Compare Cortex-M33 with earlier Cortex-M3 and Cortex-M4 processors across security, DSP/FPU support, and bus/stack-limit features to justify selecting Cortex-M33.",
        "marks": 6,
        "seen": [],
-       "source": "ktunotes important topics",
-       "topic_rank": 40
+       "source": "ktunotes important topics (application-framed)",
+       "topic_rank": 38
       }
      ]
     ]
@@ -1832,20 +2222,20 @@
      [
       {
        "n": "11",
-       "text": "Explain the architecture and key features of the STM32U575 microcontroller. Discuss how the STM32CubeIDE and HAL libraries simplify peripheral configuration and cross-platform embedded firmware development.",
+       "text": "A smart greenhouse controller uses an STM32U575 to sample humidity via ADC, drive a cooling relay, and log data over UART. Map these needs to STM32U575 specifications and show how STM32CubeIDE and the HAL library speed up peripheral setup and firmware portability.",
        "marks": 6,
        "seen": [],
-       "source": "ktunotes important topics",
-       "topic_rank": 47
+       "source": "ktunotes important topics (application-framed)",
+       "topic_rank": 45
       }
      ],
      [
       {
        "n": "12",
-       "text": "Explain how a sine wave can be generated using the DAC of an STM32 microcontroller with a lookup table, and write the HAL code for it. How can the same approach be extended to generate an audio signal?",
+       "text": "Design a 1 kHz sine-wave generator on an STM32 using a 12-bit DAC and a 32-sample lookup table. Calculate the required timer trigger rate, outline the timer-triggered HAL DAC flow, and explain how the same pipeline extends to audio playback.",
        "marks": 6,
        "seen": [],
-       "source": "KTUPredict, written from the syllabus (no past or notes question exists)",
+       "source": "KTUPredict, syllabus-led application exercise",
        "topic_rank": 53
       }
      ]
@@ -1857,21 +2247,21 @@
      [
       {
        "n": "13",
-       "text": "Explain the complete byte transfer sequence on an I2C bus including START, 7-bit slave address, R/W bit, ACK/NACK generation, data byte transfer, and STOP condition with timing diagrams.",
+       "text": "An STM32U575 reads ambient temperature from an I2C sensor (7-bit slave address 0x48) and displays it on a 16x2 LCD. Trace the full I2C read transaction (START, address+R/W, register pointer, repeated START, ACK/NACK, STOP) and outline the HAL I2C and LCD display flow.",
        "marks": 6,
        "seen": [],
-       "source": "ktunotes important topics",
-       "topic_rank": 33
+       "source": "ktunotes important topics (application-framed)",
+       "topic_rank": 39
       }
      ],
      [
       {
        "n": "14",
-       "text": "Explain the write and read operations of an SPI EEPROM, including WREN, status register and the HAL code.",
+       "text": "An STM32 stores calibration logs in an external SPI EEPROM. Explain the write-enable (WREN), page-write, status-register WIP polling, and read sequences, and write the STM32 HAL SPI statements for writing and reading back a byte.",
        "marks": 6,
        "seen": [],
-       "source": "ktunotes notes, Module 3 question list",
-       "topic_rank": 15
+       "source": "ktunotes notes, Module 3 (application-framed)",
+       "topic_rank": 20
       }
      ]
     ]
@@ -1882,20 +2272,20 @@
      [
       {
        "n": "15",
-       "text": "Explain how an STM32 microcontroller can be interfaced with a GSM module using AT commands to send sensor alert SMS and establish an HTTP connection.",
+       "text": "Design an STM32-based remote flood-alert station using a GSM module over UART. Specify the hardware interfacing, the exact AT command sequences to send an SMS alert and POST sensor data over HTTP, and how the firmware parses module responses.",
        "marks": 6,
        "seen": [],
-       "source": "ktunotes important topics",
-       "topic_rank": 42
+       "source": "ktunotes important topics (application-framed)",
+       "topic_rank": 40
       }
      ],
      [
       {
        "n": "16",
-       "text": "Design an IoT-based home automation system using an STM32 microcontroller. Draw the block diagram and explain how the sensors, relays, wireless module and an MQTT broker work together.",
+       "text": "Design an IoT-based smart home automation system using an STM32U575 microcontroller. Draw the system block diagram and trace end-to-end operation across sensors, relay/actuator outputs, wireless connectivity, MQTT broker topics, and basic security safeguards.",
        "marks": 6,
        "seen": [],
-       "source": "KTUPredict, written from the syllabus (no past or notes question exists)",
+       "source": "KTUPredict, syllabus-led application exercise",
        "topic_rank": 49
       }
      ]
@@ -1918,6 +2308,113 @@
  "pdf": {
   "set1": "/pdf/PBCST504-set1.pdf",
   "set2": "/pdf/PBCST504-set2.pdf"
+ },
+ "practice": {
+  "basis": "syllabus-led practice",
+  "sources": [
+   {
+    "label": "CET SAC Series 1 — August 2026 (2024 intake)",
+    "course": "PBCST504",
+    "kind": "internal"
+   },
+   {
+    "label": "CET SAC Series 2 — October 2026 (2024 intake)",
+    "course": "PBCST504",
+    "kind": "internal"
+   }
+  ],
+  "study_plan": [
+   {
+    "module": 1,
+    "primary": "draw ARM Cortex-M MCU block diagram and explain CPU, Flash, SRAM, bus matrix and peripherals; explain Thread/Handler modes, privilege levels and CONTROL register switching",
+    "backup": "compare Armv8-M Baseline (Cortex-M23) and Mainline (Cortex-M33) features; write Embedded C bit-manipulation macros on GPIOx_ODR and justify volatile"
+   },
+   {
+    "module": 2,
+    "primary": "interface common-cathode 7-segment display with STM32 HAL 0-9 counter; interface 16x2 LCD in 4-bit mode with init sequence and command/data HAL functions",
+    "backup": "configure STM32U575 ADC polling for LDR divider and drive relay below threshold; contrast timer counter mode vs RTC mode and configure STM32 RTC alarm interrupt"
+   },
+   {
+    "module": 3,
+    "primary": "explain USART framing/baud rate and write HAL interrupt RX echo code; trace USB HID enumeration, keyboard report structure and STM32U575 implementation",
+    "backup": "compare USART, I2C, SPI and CAN across wires, speed, sync, topology and uses; configure two STM32U575 CAN nodes to TX ID 0x123 and RX by interrupt in HAL"
+   },
+   {
+    "module": 4,
+    "primary": "describe IoT architecture layers and compare MQTT vs CoAP transport and suitability; create two FreeRTOS LED tasks, synchronize third task by ISR semaphore and explain xTaskCreate",
+    "backup": "explain fault analysis in embedded debugging and name two Cortex-M processor faults; outline steps to configure and implement TrustZone on STM32U575"
+   }
+  ],
+  "uncovered": [
+   {
+    "module": 1,
+    "topics": [
+     {
+      "rank": 15,
+      "name": "ARM Processor Core Components: Register File, ALU, Barrel Shifter, Multiplier"
+     },
+     {
+      "rank": 24,
+      "name": "ARM Cortex-M Memory Architecture & Memory Map"
+     },
+     {
+      "rank": 25,
+      "name": "ARM Addressing Modes & Instruction Set (Thumb, Thumb-2)"
+     },
+     {
+      "rank": 35,
+      "name": "Armv8-M Architecture: Block Diagram and Core Components"
+     },
+     {
+      "rank": 41,
+      "name": "Cortex-A vs Cortex-M Processors"
+     }
+    ]
+   },
+   {
+    "module": 2,
+    "topics": [
+     {
+      "rank": 12,
+      "name": "Relay Interfacing"
+     },
+     {
+      "rank": 42,
+      "name": "STM32 Family, Series & STM32 vs 8-bit Microcontrollers"
+     },
+     {
+      "rank": 51,
+      "name": "STM32CubeIDE and the HAL Library"
+     }
+    ]
+   },
+   {
+    "module": 3,
+    "topics": [
+     {
+      "rank": 8,
+      "name": "Serial Communication Fundamentals & Serial Terminal Application"
+     },
+     {
+      "rank": 27,
+      "name": "CAN Protocol: Frame Format, Arbitration, Error Detection"
+     }
+    ]
+   },
+   {
+    "module": 4,
+    "topics": [
+     {
+      "rank": 28,
+      "name": "ARM TrustZone: Architecture, Secure and Non-Secure States, Memory Partitioning"
+     },
+     {
+      "rank": 43,
+      "name": "Bluetooth Communication Basics (Classic and BLE)"
+     }
+    ]
+   }
+  ]
  },
  "first_exam": {
   "reason": "First exam of this 2024-scheme course (Dec 2026). The older course CST307 (8085/8086/8051) was not used: its syllabus is entirely different.",

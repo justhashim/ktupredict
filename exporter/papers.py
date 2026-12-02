@@ -123,10 +123,95 @@ def _all_texts(s: PaperSet) -> list[str]:
     return [_norm(q["text"]) for q in s["A"]] + [_norm(q["text"]) for m in s["B"] for o in m["options"] for q in o]
 
 
+def build_practice_set(ci: CourseInput, vocab, set_number: int,
+                       banned_texts: set[str] | None = None) -> PaperSet | None:
+    """Convert a complete set from v1.7.0 results['practice']['sets'], preserving original marks and sources."""
+    practice = ci.results.get("practice")
+    if not isinstance(practice, dict):
+        return None
+    target = next((s for s in practice.get("sets") or []
+                   if isinstance(s, dict) and s.get("number") == set_number), None)
+    if not target or target.get("complete") is not True:
+        return None
+    mods = target.get("modules") or []
+    if [m.get("module") for m in mods if isinstance(m, dict)] != _modules(ci):
+        return None
+    pat = ci.subject["pattern"]
+    valid_topics = {t["key"] for t in ci.results.get("topics", [])}
+    seen_texts = set(banned_texts or ())
+    a: list[Question] = []
+    b: list[dict] = []
+    b_base = _b_numbers(ci)
+    opt_idx = 0
+
+    def convert(q: dict, n: str) -> Question | None:
+        if not isinstance(q, dict):
+            return None
+        raw = str(q.get("text") or "").strip()
+        if not raw or MADE_UP.match(raw):
+            return None
+        text = strip_notes(raw)
+        if not _clean_text(text, vocab):
+            return None
+        marks = q.get("marks")
+        topic = q.get("topic")
+        if type(marks) is not int or marks <= 0 or topic not in valid_topics:
+            return None
+        key = _norm(text)
+        if key in seen_texts:
+            return None
+        seen_texts.add(key)
+        src = q.get("source")
+        session = str(q.get("session") or "").strip()
+        out: Question = {
+            "n": n,
+            "text": text,
+            "marks": marks,
+            "topic": topic,
+            "seen": [session] if src in ("model", "current exam", "predecessor") and session else [],
+        }
+        if src in ("internal", "sibling") and session:
+            out["source"] = session
+        return out
+
+    for blk in mods:
+        part_a = blk.get("part_a") or []
+        expected_a = blk.get("part_a_expected")
+        if not part_a or (expected_a is not None and len(part_a) != expected_a):
+            return None
+        for q in part_a:
+            if q.get("marks") != pat["part_a_marks"]:
+                return None
+            item = convert(q, str(len(a) + 1))
+            if item is None:
+                return None
+            a.append(item)
+        part_b = blk.get("part_b") or []
+        if len(part_b) != 2:
+            return None
+        options = []
+        for opt in part_b:
+            if not isinstance(opt, list) or not opt:
+                return None
+            if sum(q.get("marks", 0) for q in opt if isinstance(q, dict) and type(q.get("marks")) is int) != pat["part_b_marks"]:
+                return None
+            parts_out = []
+            for i, q in enumerate(opt):
+                item = convert(q, _b_label(b_base, opt_idx, i, len(opt)))
+                if item is None:
+                    return None
+                parts_out.append(item)
+            options.append(parts_out)
+            opt_idx += 1
+        b.append({"module": blk["module"], "options": options})
+    return {"A": a, "B": b}
+
+
 def build_set1(ci: CourseInput, vocab) -> tuple[PaperSet | None, list[str]]:
-    """Set 1 as before; when that fails or repeats a question, a second build may reuse a topic's other
-    model-paper wording and swap repeats. The second build is taken only when it fills every slot with no
-    question printed twice, so it can never turn a passing course into a failing one."""
+    """Use v1.7.0 results['practice'] Set 1 when complete and clean; else fall back to results['paper']."""
+    from_practice = build_practice_set(ci, vocab, 1)
+    if from_practice is not None:
+        return from_practice, []
     first, why = _build_set1(ci, vocab, reuse=False)
     if first is not None and len(set(_all_texts(first))) == len(_all_texts(first)):
         return first, why
@@ -257,6 +342,8 @@ def _fill_module(fams: list[dict], need_a: int, prefer: str, vocab, parts, banne
 
 
 def build_set2(ci: CourseInput, vocab, set1: PaperSet) -> PaperSet | None:
+    if isinstance(ci.results.get("practice"), dict):
+        return build_practice_set(ci, vocab, 2, banned_texts={_norm(q["text"]) for q in _flat(set1)})
     pat = ci.subject["pattern"]
     used_topics = {q["topic"] for q in _flat(set1)}
     set1_texts = {_norm(q["text"]) for q in _flat(set1)}

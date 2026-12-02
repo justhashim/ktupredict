@@ -36,13 +36,13 @@ main:has(> .course-page) { min-height: 70vh; }
   background: transparent;
 }
 .course-page .topic .wbar { margin-top: 0; background: var(--surface-2); }
-.course-page .topic :is(.short, .past) { margin-top: 0; }
-.course-page .topic :is(.short, .past) summary { margin-left: 0; gap: var(--s2); padding-inline: var(--s2); color: var(--fg); border: 1px solid var(--line); border-radius: var(--r-ctl); }
-.course-page .topic :is(.short, .past) summary::before { flex: 0 0 6px; }
-.course-page .topic :is(.short, .past) summary:hover,
+.course-page .topic :is(.short, .past, .practice-qs) { margin-top: 0; }
+.course-page .topic :is(.short, .past, .practice-qs) summary { margin-left: 0; gap: var(--s2); padding-inline: var(--s2); color: var(--fg); border: 1px solid var(--line); border-radius: var(--r-ctl); }
+.course-page .topic :is(.short, .past, .practice-qs) summary::before { flex: 0 0 6px; }
+.course-page .topic :is(.short, .past, .practice-qs) summary:hover,
 .course-page .topics .topic .meta .notes a:hover { background: var(--accent-soft); text-decoration: none; }
-.course-page .topic :is(.short, .past)[open] summary { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
-.course-page .topic :is(.sbody, .past ol) { margin: var(--s2) 0 0; background: var(--surface-2); border-color: transparent; }
+.course-page .topic :is(.short, .past, .practice-qs)[open] summary { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.course-page .topic :is(.sbody, .past ol, .practice-qs ol) { margin: var(--s2) 0 0; background: var(--surface-2); border-color: transparent; }
 .course-page .cut { padding: var(--s3) var(--s4); background: var(--accent-soft); color: var(--accent); border-bottom-color: var(--line); }
 
 .course-page .tools { margin: 0; min-width: 0; }
@@ -75,7 +75,8 @@ main:has(> .course-page) { min-height: 70vh; }
 
 @media (prefers-reduced-motion: no-preference) {
   .course-page .topic .short[open] .sbody,
-  .course-page .topic .past[open] ol { animation: note-in var(--t-mid) var(--ease) both; }
+  .course-page .topic .past[open] ol,
+  .course-page .topic .practice-qs[open] ol { animation: note-in var(--t-mid) var(--ease) both; }
   @keyframes note-in {
     from { opacity: .75; transform: translateY(-4px); }
     to { opacity: 1; transform: translateY(0); }
