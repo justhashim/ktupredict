@@ -18,7 +18,7 @@ const themes = [
     <div class="nav-start">
       <button class="nav-trigger" type="button" popovertarget="site-menu">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
-        <span>Menu</span>
+        <span class="sr-only">Menu</span>
       </button>
       <nav class="site-menu" id="site-menu" popover aria-label="Main">
         {navLinks.map(({ href, label }) => (
@@ -101,11 +101,10 @@ const themes = [
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 4px;
     flex: none;
-    min-width: 44px;
+    width: 44px;
     height: 44px;
-    padding: 0 8px;
+    padding: 0;
     border: 1px solid var(--line);
     border-radius: var(--r-ctl);
     background: transparent;
@@ -286,19 +285,24 @@ const themes = [
     .search-trigger .short { display: inline; }
   }
   @media (max-width: 599px) {
-    .search-trigger { width: 36px; padding: 0; justify-content: center; }
+    .search-trigger { padding: 0; justify-content: center; }
     .search-trigger .short { display: none; }
   }
+  /* phones: every control keeps a 44px target */
+  @media (max-width: 599px) {
+    .brand { height: 44px; }
+    .search-trigger, .theme-trigger:not([hidden]) { width: 44px; height: 44px; }
+  }
   @media (max-width: 479px) {
-    .in { gap: 8px; }
-    .nav-start { gap: 8px; }
-    .nav-end { gap: 6px; }
+    .in { gap: 4px; }
+    .nav-start { gap: 4px; }
+    .nav-end { gap: 4px; }
     .brand :global(.logo) { gap: 8px; }
     .brand :global(.mark) { width: 18px; height: 18px; }
     .brand :global(.word) { font-size: 1rem; }
-    .search-trigger, .theme-trigger:not([hidden]) { width: 34px; height: 34px; }
-    .support-link { width: 36px; height: 34px; justify-content: center; padding: 0; }
+    .support-link { width: 44px; height: 44px; justify-content: center; padding: 0; }
     .support-link > span { display: none; }
+    :is(.search-trigger, .support-link, .theme-trigger)::after { inset: 0; }
   }
   @media (max-width: 359px) {
     .brand :global(.mark) { display: none; }
