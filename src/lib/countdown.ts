@@ -9,6 +9,14 @@ const MINUTE_MS = 60_000;
 const HOUR_MINUTES = 60;
 const DAY_MINUTES = 24 * HOUR_MINUTES;
 
+export interface CountdownBreakdown {
+  state: 'upcoming' | 'in_progress' | 'over';
+  days: number;
+  hours: number;
+  minutes: number;
+  seconds: number;
+}
+
 interface TemporalLike {
   Instant: {
     from(iso: string): { epochMilliseconds: number; toZonedDateTimeISO(tz: string): ZonedDateTimeLike };
@@ -97,6 +105,21 @@ export function isExamFinished(iso: string, nowMs: number = Date.now()): boolean
   return Number.isNaN(targetMs) || nowMs - targetMs >= EXAM_WINDOW_MS;
 }
 
+/** Return live days, hours, minutes, and seconds remaining for the 4-tile timer. */
+export function getCountdownBreakdown(iso: string, nowMs: number = Date.now()): CountdownBreakdown {
+  const targetMs = Date.parse(iso);
+  if (Number.isNaN(targetMs)) return { state: 'over', days: 0, hours: 0, minutes: 0, seconds: 0 };
+  const diffMs = targetMs - nowMs;
+  if (diffMs <= -EXAM_WINDOW_MS) return { state: 'over', days: 0, hours: 0, minutes: 0, seconds: 0 };
+  if (diffMs <= 0) return { state: 'in_progress', days: 0, hours: 0, minutes: 0, seconds: 0 };
+  const totalSeconds = Math.floor(diffMs / 1000);
+  const days = Math.floor(totalSeconds / 86_400);
+  const hours = Math.floor((totalSeconds % 86_400) / 3600);
+  const minutes = Math.floor((totalSeconds % 3600) / 60);
+  const seconds = totalSeconds % 60;
+  return { state: 'upcoming', days, hours, minutes, seconds };
+}
+
 const dateTimeFmt = new Intl.DateTimeFormat('en-GB', {
   timeZone: EXAM_TZ,
   day: 'numeric',
@@ -107,9 +130,68 @@ const dateTimeFmt = new Intl.DateTimeFormat('en-GB', {
   hour12: true,
 });
 
+const weekdayFmt = new Intl.DateTimeFormat('en-GB', {
+  timeZone: EXAM_TZ,
+  weekday: 'long',
+});
+
+const dayMonthFmt = new Intl.DateTimeFormat('en-GB', {
+  timeZone: EXAM_TZ,
+  day: 'numeric',
+  month: 'long',
+});
+
+const timeOnlyFmt = new Intl.DateTimeFormat('en-GB', {
+  timeZone: EXAM_TZ,
+  hour: 'numeric',
+  minute: '2-digit',
+  hour12: true,
+});
+
 /** Format an exam timestamp in IST, e.g. "3 Dec 2026, 1:30 PM". */
 export function formatExamDateTime(iso: string): string {
   const ms = Date.parse(iso);
   if (Number.isNaN(ms)) return iso;
   return dateTimeFmt.format(new Date(ms)).replace(/\b(am|pm)\b/gi, (m) => m.toUpperCase());
+}
+
+/** Format an exam timestamp as "Saturday, 5 December at 1:30 pm". */
+export function formatExamFullDateTime(iso: string): string {
+  const ms = Date.parse(iso);
+  if (Number.isNaN(ms)) return iso;
+  const d = new Date(ms);
+  const weekday = weekdayFmt.format(d);
+  const dayMonth = dayMonthFmt.format(d);
+  const time = timeOnlyFmt.format(d).toLowerCase();
+  return `${weekday}, ${dayMonth} at ${time}`;
+}
+
+const SLOT_2024_SUFFIX: Readonly<Record<string, string>> = {
+  '101': 'Slot A', '121': 'Slot B', '122': 'Slot B', '103': 'Slot C', '104': 'Slot D', '105': 'Slot F',
+  '301': 'Slot A', '302': 'Slot B', '303': 'Slot C', '304': 'Slot D', '305': 'Slot F', '346': 'Slot G', '347': 'Slot G',
+  '501': 'Slot A', '502': 'Slot B', '503': 'Slot C', '504': 'Slot D', '595': 'Slot E',
+};
+
+const SLOT_2019: Readonly<Record<string, string>> = {
+  MAT101: 'Slot A', PHT100: 'Slot B', PHT110: 'Slot B', CYT100: 'Slot B', EST100: 'Slot C', EST110: 'Slot C',
+  EST120: 'Slot D', EST130: 'Slot D', HUN101: 'Slot E', EST102: 'Slot F',
+  MAT201: 'Slot A', MAT203: 'Slot A', CET201: 'Slot B', ECT201: 'Slot B', EET201: 'Slot B', MET201: 'Slot B',
+  CST201: 'Slot B', CET203: 'Slot C', CST203: 'Slot C', ECT203: 'Slot C', EET203: 'Slot C', MET203: 'Slot C',
+  CET205: 'Slot D', CST205: 'Slot D', ECT205: 'Slot D', EET205: 'Slot D', MET205: 'Slot D',
+  EST200: 'Slot E', HUT200: 'Slot E', MCN201: 'Slot F',
+  CET301: 'Slot A', CST301: 'Slot A', ECT301: 'Slot A', EET301: 'Slot A', MET301: 'Slot A',
+  CET303: 'Slot B', CST303: 'Slot B', ECT303: 'Slot B', EET303: 'Slot B', MET303: 'Slot B',
+  CET305: 'Slot C', CST305: 'Slot C', ECT305: 'Slot C', EET305: 'Slot C', MET305: 'Slot C',
+  CET307: 'Slot D', CST307: 'Slot D', ECT307: 'Slot D', EET307: 'Slot D', MET307: 'Slot D',
+  CET309: 'Slot E', CST309: 'Slot E', HUT300: 'Slot E', HUT310: 'Slot E', MCN301: 'Slot F',
+};
+
+/** Return the KTU timetable slot label (e.g. "Slot F") when known. */
+export function getExamSlot(code: string): string | null {
+  if (/^[A-Z]{4,6}\d{3}$/.test(code)) {
+    const suffix = code.slice(-3);
+    if (SLOT_2024_SUFFIX[suffix]) return SLOT_2024_SUFFIX[suffix];
+    if (suffix.startsWith('52')) return 'Slot E';
+  }
+  return SLOT_2019[code] ?? null;
 }
