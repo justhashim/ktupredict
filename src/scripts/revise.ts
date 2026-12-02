@@ -8,6 +8,14 @@
 import { readAll, save } from './progress.ts';
 
 const NEAR = 5;
+// Distributed practice: a topic revised this long ago is due for another look.
+const REVIEW_AFTER_DAYS = 2;
+const HOURS_PER_DAY = 24;
+const MINUTES_PER_HOUR = 60;
+const SECONDS_PER_MINUTE = 60;
+const MS_PER_SECOND = 1000;
+const DAY_MS = HOURS_PER_DAY * MINUTES_PER_HOUR * SECONDS_PER_MINUTE * MS_PER_SECOND;
+const REVIEW_AFTER_MS = REVIEW_AFTER_DAYS * DAY_MS;
 
 const root = document.querySelector<HTMLElement>('#topics');
 const code = root?.dataset.course;
@@ -34,7 +42,11 @@ if (root && code && meter && toggles.length > 0) {
     .map((b) => ({ rank: Number(b.dataset.done), name: b.closest('li.topic')?.querySelector('.tn')?.textContent?.trim() ?? '' }))
     .sort((a, b) => a.rank - b.rank);
   const ranks = new Set(topics.map((t) => t.rank));
-  const done = new Set((readAll()[code]?.done ?? []).filter((r) => ranks.has(r)));
+  const saved = readAll()[code];
+  const done = new Set((saved?.done ?? []).filter((r) => ranks.has(r)));
+  // Entries saved before review times existed count from their last visit.
+  const doneAt = new Map<number, number>([...done].map((r) => [r, saved?.doneAt?.[String(r)] ?? saved?.at ?? Date.now()]));
+  const isDue = (r: number): boolean => done.has(r) && Date.now() - (doneAt.get(r) ?? Date.now()) >= REVIEW_AFTER_MS;
   const counts = [...document.querySelectorAll<HTMLElement>('[data-progress-done]')];
   const bar = meter.querySelector<HTMLElement>('[data-progress-bar]');
   const cut = meter.querySelector<HTMLElement>('[data-progress-cut]');
@@ -47,6 +59,10 @@ if (root && code && meter && toggles.length > 0) {
   const topDone = (): boolean => cutN > 0 && topics.slice(0, cutN).every((t) => done.has(t.rank));
 
   const noteFor = (next: TopicRef | undefined): readonly (string | Node)[] => {
+    const due = topics.filter((t) => isDue(t.rank));
+    if (due.length > 0) {
+      return [`${due.length} revised topic${due.length === 1 ? ' is' : 's are'} due for a second look. Start with `, link(due[0]), '.'];
+    }
     if (!next) return ['Every topic revised. The night before, skim the short notes for the top ones again.'];
     if (done.size === 0) return ['Start with ', link(next), '.'];
     if (topDone() && done.size < total) {
@@ -58,10 +74,15 @@ if (root && code && meter && toggles.length > 0) {
 
   const paint = (): void => {
     toggles.forEach((b) => {
-      const on = done.has(Number(b.dataset.done));
+      const r = Number(b.dataset.done);
+      const on = done.has(r);
+      const due = isDue(r);
       b.setAttribute('aria-pressed', String(on));
-      b.querySelector('.dl')?.replaceChildren(on ? 'Revised' : 'Mark revised');
+      b.classList.toggle('is-due', due);
+      const label = [['Review due', due], ['Revised', on]].find(([, flag]) => flag)?.[0] ?? 'Mark revised';
+      b.querySelector('.dl')?.replaceChildren(String(label));
       b.closest('li.topic')?.classList.toggle('is-done', on);
+      b.closest('li.topic')?.classList.toggle('is-due', due);
     });
     const remaining = total - done.size;
     counts.forEach((c) => c.replaceChildren(String(done.size)));
@@ -73,20 +94,25 @@ if (root && code && meter && toggles.length > 0) {
   };
   const persist = (): void => {
     const next = nextUp();
-    save(code, { name, total, done: [...done].sort((a, b) => a - b), at: Date.now(), ...(exam ? { exam } : {}), ...(next ? { next } : {}) });
+    const stamps = Object.fromEntries([...doneAt].filter(([r]) => done.has(r)).map(([r, t]) => [String(r), t]));
+    save(code, { name, total, done: [...done].sort((a, b) => a - b), at: Date.now(), doneAt: stamps, ...(exam ? { exam } : {}), ...(next ? { next } : {}) });
   };
 
   toggles.forEach((b) => {
     b.removeAttribute('hidden');
     b.addEventListener('click', () => {
       const r = Number(b.dataset.done);
-      if (done.has(r)) done.delete(r); else done.add(r);
+      // A due topic's first click records the review; otherwise the button toggles.
+      if (isDue(r)) doneAt.set(r, Date.now());
+      else if (done.has(r)) { done.delete(r); doneAt.delete(r); }
+      else { done.add(r); doneAt.set(r, Date.now()); }
       paint();
       persist();
     });
   });
   reset?.addEventListener('click', () => {
     done.clear();
+    doneAt.clear();
     paint();
     persist();
   });

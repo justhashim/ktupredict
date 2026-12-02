@@ -12,6 +12,8 @@ export interface CourseProgress {
   readonly exam?: string;
   /** the first topic, in rank order, not yet revised */
   readonly next?: { readonly rank: number; readonly name: string };
+  /** when each revised topic (by rank) was last revised, for spaced review */
+  readonly doneAt?: Readonly<Record<string, number>>;
 }
 type Store = Record<string, CourseProgress>;
 
@@ -21,6 +23,8 @@ const isProgress = (v: unknown): v is CourseProgress => {
   return typeof p.name === 'string' && typeof p.total === 'number' && typeof p.at === 'number'
     && Array.isArray(p.done) && p.done.every((n) => Number.isInteger(n))
     && (p.exam === undefined || typeof p.exam === 'string')
+    && (p.doneAt === undefined || (typeof p.doneAt === 'object' && p.doneAt !== null
+      && Object.values(p.doneAt).every((t) => typeof t === 'number')))
     && (p.next === undefined || (typeof p.next === 'object' && p.next !== null
       && Number.isInteger((p.next as Record<string, unknown>).rank) && typeof (p.next as Record<string, unknown>).name === 'string'));
 };

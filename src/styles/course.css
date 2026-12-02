@@ -23,14 +23,40 @@ main:has(> .course-page) { min-height: 70vh; }
 .course-page .topic .tname { font-size: 1.0625rem; }
 .course-page .topic .tn { text-wrap: pretty; }
 .course-page .topic .meta { gap: 4px 12px; }
-.course-page .topic .meta .notes-list { display: flex; flex: 1 0 100%; flex-wrap: wrap; gap: 0 12px; }
+.course-page .topic .meta .notes-list { display: flex; flex: 1 0 100%; flex-wrap: wrap; gap: 8px; margin-top: 2px; }
+/* notes links look like buttons: outlined, a document icon in front, an open-in-new-tab arrow behind */
 .course-page .topics .topic .meta .notes a {
   display: inline-flex;
-  min-height: 32px;
-  padding: 0;
-  border: 0;
-  background: transparent;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 0 10px 0 9px;
+  border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--line));
+  border-radius: var(--r-ctl);
+  background: var(--surface);
+  color: var(--accent);
+  font-weight: 650;
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--accent) 18%, transparent);
+  transition: background-color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
 }
+.course-page .topics .topic .meta .notes a::before,
+.course-page .topics .topic .meta .notes a::after {
+  content: "";
+  flex: none;
+  background: currentColor;
+  -webkit-mask: var(--icon) center / contain no-repeat;
+  mask: var(--icon) center / contain no-repeat;
+}
+.course-page .topics .topic .meta .notes a::before {
+  width: 15px; height: 15px;
+  --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z'/%3E%3Cpath d='M14 2v4a2 2 0 0 0 2 2h4'/%3E%3Cpath d='M8 13h8M8 17h5'/%3E%3C/svg%3E");
+}
+.course-page .topics .topic .meta .notes a::after {
+  width: 12px; height: 12px; opacity: .7;
+  --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 7h10v10'/%3E%3Cpath d='M7 17 17 7'/%3E%3C/svg%3E");
+}
+.course-page .topics .topic .meta .notes a:hover { border-color: var(--accent); }
+.course-page .topics .topic .meta .notes a:active { transform: scale(0.98); }
 /* the frequency bar sits inline after "asked in N of M papers" instead of on its own line */
 .course-page .topic .meta .asked { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
 .course-page .topic .meta .wbar { width: 48px; height: 4px; margin: 0; background: var(--surface-2); }
@@ -154,3 +180,22 @@ main:has(> .course-page) { min-height: 70vh; }
 .focus-on .course-page .topic.focus-current { background: var(--hl-soft); box-shadow: inset 3px 0 var(--hl); border-radius: 4px; }
 .focus-on .course-page :is(.support, .course-links, .c-rail .rail-chai) { display: none; }
 .focus-on .site-header .support-link { visibility: hidden; }
+
+/* test yourself first: one real question before reading (practice testing over rereading) */
+.course-page .topic .quiz summary { cursor: pointer; list-style: none; display: inline-flex; gap: 8px; align-items: center; min-height: 44px; padding-inline: 10px 12px; border: 1px solid color-mix(in srgb, var(--caution) 45%, var(--line)); border-radius: var(--r-ctl); background: var(--hl-soft); color: var(--hl-soft-fg); font-size: var(--fs-xs); font-weight: 650; }
+.course-page .topic .quiz summary::-webkit-details-marker { display: none; }
+.course-page .topic .quiz summary::before { content: "?"; display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--hl); color: var(--hl-fg); font: 800 .75rem/1 var(--font); }
+.course-page .topic .quiz[open] summary { border-color: var(--caution); }
+.course-page .topic .quiz .qbody { margin: 8px 0 0; padding: 14px 16px; border-radius: var(--r-sheet); background: var(--surface-2); display: grid; gap: 6px; max-width: 68ch; }
+.course-page .topic .quiz p { margin: 0; }
+.course-page .topic .quiz .qq { font-size: var(--fs-base); line-height: 1.6; }
+.course-page .topic .quiz .qmeta { font-size: var(--fs-xs); color: var(--muted); font-weight: 600; }
+.course-page .topic .quiz .qhow { font-size: var(--fs-xs); color: var(--fg); padding-top: 6px; border-top: 1px solid var(--line); }
+.course-page .topic .short .explain { margin: 0; padding-top: 8px; border-top: 1px solid var(--line); font-size: var(--fs-xs); color: var(--fg); font-weight: 600; }
+@media (prefers-reduced-motion: no-preference) {
+  .course-page .topic .quiz[open] .qbody { animation: note-in var(--t-mid) var(--ease) both; }
+}
+
+/* spaced review: a topic revised two or more days ago asks to be looked at again */
+.course-page .done-toggle.is-due { background: var(--surface); border-color: var(--caution); color: var(--caution); }
+.course-page .topic.is-done.is-due .tname { color: var(--fg); }
