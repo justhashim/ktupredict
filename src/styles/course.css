@@ -148,6 +148,8 @@ main:has(> .course-page) { min-height: 70vh; }
   transition: background-color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
 }
 .course-page .done-toggle[hidden] { display: none; }
+/* revise.ts reveals every toggle when JS runs: keep its space from the first paint so names do not rewrap (CLS) */
+.js .course-page .done-toggle[hidden] { display: inline-flex; visibility: hidden; }
 .course-page .done-toggle svg { opacity: .45; }
 .course-page .done-toggle:hover { border-color: var(--fg); color: var(--fg); }
 .course-page .done-toggle[aria-pressed="true"] { background: var(--hl); border-color: var(--hl); color: var(--hl-fg); }
