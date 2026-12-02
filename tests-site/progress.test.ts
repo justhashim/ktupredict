@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { isStale, orderKey, type CourseProgress } from '../src/scripts/progress.ts';
+import { isStale, migrate, orderKey, topicIds, type CourseProgress, type PageTopic } from '../src/scripts/progress.ts';
 
 const base: CourseProgress = { name: 'MC', total: 3, done: [1, 2], at: 0 };
 const names = ['USART', 'Bus', 'LED'];
@@ -29,4 +29,54 @@ test('nothing to clear without ticks, saved progress or a page order', () => {
   assert.equal(isStale(undefined, 'x', nameAt), false);
   assert.equal(isStale({ ...base, done: [], order: 'y' }, 'x', nameAt), false);
   assert.equal(isStale({ ...base, order: 'y' }, undefined, nameAt), false);
+});
+
+const raw = [{ name: 'USART', module: 3 }, { name: 'Bus', module: 1 }, { name: 'LED', module: 2 }];
+const page = (list: readonly { name: string; module: number }[]): PageTopic[] => {
+  const ids = topicIds(list);
+  return list.map((t, i) => ({ rank: i + 1, name: t.name, id: ids[i] }));
+};
+
+test('topic IDs follow name and module, not rank, and stay unique for repeated names', () => {
+  const [usart] = topicIds(raw);
+  assert.equal(topicIds([raw[2], raw[0]])[1], usart);
+  assert.notEqual(topicIds([{ name: 'USART', module: 4 }])[0], usart);
+  const dup = topicIds([{ name: 'X', module: 2 }, { name: 'X', module: 2 }]);
+  assert.equal(new Set(dup).size, 2);
+  assert.equal(dup[1], `${dup[0]}-2`);
+});
+
+test('ticks keep their topics when a re-export reorders them (#109)', () => {
+  const before = page(raw);
+  const usart = before[0].id;
+  const saved: CourseProgress = { name: 'MC', total: 3, done: [usart], doneAt: { [usart]: 5 }, at: 9 };
+  const after = page([raw[1], raw[2], raw[0]]);   // USART drops from #1 to #3
+  const { doneAt, cleared } = migrate(saved, after, orderKey(after.map((t) => t.name)));
+  assert.equal(cleared, false);
+  assert.deepEqual([...doneAt], [[usart, 5]]);
+  assert.equal(after.find((t) => t.id === usart)?.rank, 3);
+});
+
+test('ticks on topics a re-export removed are dropped', () => {
+  const ids = page(raw).map((t) => t.id);
+  const { doneAt } = migrate({ name: 'MC', total: 3, done: ids, at: 9 }, page(raw.slice(0, 2)), undefined);
+  assert.deepEqual([...doneAt.keys()], ids.slice(0, 2));
+  assert.deepEqual([...doneAt.values()], [9, 9]);   // no review times saved: count from the last visit
+});
+
+test('rank-based ticks move onto IDs when saved against the same order', () => {
+  const topics = page(raw);
+  const order = orderKey(topics.map((t) => t.name));
+  const { doneAt, cleared } = migrate({ name: 'MC', total: 3, done: [1, 3], doneAt: { 3: 7 }, at: 9, order }, topics, order);
+  assert.equal(cleared, false);
+  assert.deepEqual([...doneAt], [[topics[0].id, 9], [topics[2].id, 7]]);
+});
+
+test('rank-based ticks saved against another order are cleared once, not misplaced', () => {
+  const topics = page(raw);
+  const old = orderKey(['Bus', 'USART', 'LED']);
+  const { doneAt, cleared } = migrate({ name: 'MC', total: 3, done: [1], at: 9, order: old }, topics, orderKey(topics.map((t) => t.name)));
+  assert.equal(cleared, true);
+  assert.equal(doneAt.size, 0);
+  assert.deepEqual(migrate(undefined, topics, undefined), { doneAt: new Map(), cleared: false });
 });

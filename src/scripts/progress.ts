@@ -6,15 +6,16 @@ const KEEP = 12;
 export interface CourseProgress {
   readonly name: string;
   readonly total: number;
-  readonly done: readonly number[];
+  /** revised topics, by topicId. Entries saved before topic IDs existed hold ranks instead (see migrate). */
+  readonly done: readonly (string | number)[];
   readonly at: number;
   /** ISO exam start, so "Continue revising" can show the countdown */
   readonly exam?: string;
   /** the first topic, in rank order, not yet revised */
   readonly next?: { readonly rank: number; readonly name: string };
-  /** when each revised topic (by rank) was last revised, for spaced review */
+  /** when each revised topic (keyed like done) was last revised, for spaced review */
   readonly doneAt?: Readonly<Record<string, number>>;
-  /** fingerprint of the topic order these ranks refer to (orderKey) */
+  /** legacy rank-based entries only: fingerprint of the topic order those ranks refer to (orderKey) */
   readonly order?: string;
 }
 type Store = Record<string, CourseProgress>;
@@ -23,7 +24,7 @@ const isProgress = (v: unknown): v is CourseProgress => {
   if (!v || typeof v !== 'object') return false;
   const p = v as Record<string, unknown>;
   return typeof p.name === 'string' && typeof p.total === 'number' && typeof p.at === 'number'
-    && Array.isArray(p.done) && p.done.every((n) => Number.isInteger(n))
+    && Array.isArray(p.done) && (p.done.every((n) => Number.isInteger(n)) || p.done.every((n) => typeof n === 'string'))
     && (p.exam === undefined || typeof p.exam === 'string')
     && (p.order === undefined || typeof p.order === 'string')
     && (p.doneAt === undefined || (typeof p.doneAt === 'object' && p.doneAt !== null
@@ -60,15 +61,30 @@ export const recent = (n: number): readonly (CourseProgress & { readonly code: s
     .sort((a, b) => b.at - a.at)
     .slice(0, n);
 
-/** Fingerprint (FNV-1a, 32-bit hex) of the topic names in rank order. Saved ticks are ranks, so a re-export
- * that reorders topics changes this key and the old ticks no longer point at the topics they were made on. */
-export const orderKey = (names: readonly string[]): string => {
+/** FNV-1a, 32-bit, as 8 hex digits. */
+const fnv = (text: string): string => {
   let h = 0x811c9dc5;
-  for (const ch of names.join('\n')) {
+  for (const ch of text) {
     h ^= ch.codePointAt(0) ?? 0;
     h = Math.imul(h, 0x01000193) >>> 0;
   }
   return h.toString(16).padStart(8, '0');
+};
+
+/** Fingerprint of the topic names in rank order. Legacy ticks are ranks, so a re-export that reorders
+ * topics changes this key and those ticks no longer point at the topics they were made on. */
+export const orderKey = (names: readonly string[]): string => fnv(names.join('\n'));
+
+/** Stable IDs for a course's topics: a hash of module and name, so a tick stays on its topic when a
+ * re-export changes the ranks. A name repeated in one module gets -2, -3… in the order given. */
+export const topicIds = (topics: readonly { readonly name: string; readonly module: number }[]): readonly string[] => {
+  const seen = new Map<string, number>();
+  return topics.map((t) => {
+    const id = fnv(`${t.module}\n${t.name}`);
+    const n = (seen.get(id) ?? 0) + 1;
+    seen.set(id, n);
+    return n === 1 ? id : `${id}-${n}`;
+  });
 };
 
 /** True when saved ticks were made against a different topic order, so they must be cleared rather than
@@ -79,4 +95,24 @@ export const isStale = (saved: CourseProgress | undefined, order: string | undef
   if (!saved || saved.done.length === 0 || order === undefined) return false;
   if (saved.order !== undefined) return saved.order !== order;
   return saved.next !== undefined && nameAt(saved.next.rank) !== saved.next.name;
+};
+
+export interface PageTopic { readonly rank: number; readonly name: string; readonly id: string }
+
+/** The saved ticks for the topics on this page, keyed by topic ID, with when each was last revised.
+ * Legacy rank-based entries are moved onto IDs through the order they were saved against; if that order
+ * is no longer the page's, they cannot be placed and are cleared (cleared: true). */
+export const migrate = (saved: CourseProgress | undefined, topics: readonly PageTopic[], order: string | undefined):
+  { readonly doneAt: ReadonlyMap<string, number>; readonly cleared: boolean } => {
+  if (!saved || saved.done.length === 0) return { doneAt: new Map(), cleared: false };
+  // Entries saved before review times existed count from their last visit.
+  const when = (key: string): number => saved.doneAt?.[key] ?? saved.at;
+  if (saved.done.every((d) => typeof d === 'string')) {
+    const ids = new Set(topics.map((t) => t.id));
+    return { doneAt: new Map(saved.done.filter((id) => ids.has(id)).map((id) => [id, when(id)])), cleared: false };
+  }
+  const nameAt = (r: number): string | undefined => topics.find((t) => t.rank === r)?.name;
+  if (isStale(saved, order, nameAt)) return { doneAt: new Map(), cleared: true };
+  const ranks = new Set(saved.done);
+  return { doneAt: new Map(topics.filter((t) => ranks.has(t.rank)).map((t) => [t.id, when(String(t.rank))])), cleared: false };
 };
