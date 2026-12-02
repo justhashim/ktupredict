@@ -203,6 +203,13 @@ test('PDF rail comes before topics in reading order; cut line; revision toggles 
   const toggles = h.match(/<button[^>]*class="done-toggle"[^>]*>/g) ?? [];
   assert.equal(toggles.length, loadFixture('PCCST503').topics.length);
   assert.ok(toggles.every((b) => /\bhidden\b/.test(b) && /aria-pressed="false"/.test(b)));
+  // Ticks are saved by a stable topic ID (#109), one per toggle and never shared.
+  // The ID is 8 hex digits, with -2, -3… for a name repeated in one module: matches 'data-topic="0a1b2c3d"'
+  // and 'data-topic="0a1b2c3d-2"', rejects 'data-topic="12"'.
+  // https://regex101.com/?regex=data-topic%3D%22%28%5B0-9a-f%5D%7B8%7D%28%3F%3A-%5Cd%2B%29%3F%29%22&testString=data-topic%3D%220a1b2c3d-2%22
+  const ids = toggles.map((b) => /data-topic="([0-9a-f]{8}(?:-\d+)?)"/.exec(b)?.[1]);
+  assert.ok(ids.every(Boolean));
+  assert.equal(new Set(ids).size, ids.length);
   assert.match(h, /<div class="revise"[^>]*hidden/);
   // The AdSense loader is the one allowed third-party script.
   assert.ok(!/<script[^>]+src="https?:(?!\/\/pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js)/.test(h));

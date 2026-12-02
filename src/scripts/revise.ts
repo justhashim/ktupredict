@@ -5,7 +5,7 @@
 // - the next unrevised topic is always named and linked (an open loop is easier to come back to);
 // - the forecast's own top-N cut is a first, nearer goal on the bar (effort rises near a goal);
 // - "only N left" appears once the end is close, and finishing says what it bought.
-import { isStale, readAll, save } from './progress.ts';
+import { migrate, readAll, save, type PageTopic } from './progress.ts';
 
 const NEAR = 5;
 // Distributed practice: a topic revised this long ago is due for another look.
@@ -22,9 +22,7 @@ const code = root?.dataset.course;
 const meter = document.querySelector<HTMLElement>('[data-progress]');
 const toggles = [...(root?.querySelectorAll<HTMLButtonElement>('button[data-done]') ?? [])];
 
-interface TopicRef { readonly rank: number; readonly name: string }
-
-const link = (t: TopicRef): HTMLAnchorElement => {
+const link = (t: PageTopic): HTMLAnchorElement => {
   const a = document.createElement('a');
   a.href = `#t${t.rank}`;
   a.append(`#${t.rank} ${t.name}`);
@@ -38,19 +36,16 @@ if (root && code && meter && toggles.length > 0) {
   const cutN = Number(meter.dataset.cutN) || 0;
   const cutScore = meter.dataset.cutScore;
   const cutTotal = meter.dataset.cutTotal;
-  const topics: readonly TopicRef[] = toggles
-    .map((b) => ({ rank: Number(b.dataset.done), name: b.closest('li.topic')?.querySelector('.tn')?.textContent?.trim() ?? '' }))
+  const topics: readonly PageTopic[] = toggles
+    .map((b) => ({ rank: Number(b.dataset.done), id: b.dataset.topic ?? `r${b.dataset.done}`, name: b.closest('li.topic')?.querySelector('.tn')?.textContent?.trim() ?? '' }))
     .sort((a, b) => a.rank - b.rank);
-  const ranks = new Set(topics.map((t) => t.rank));
-  const order = meter.dataset.order;
-  const stored = readAll()[code];
-  // A re-export that reorders topics would move rank-based ticks onto other topics: clear them once instead.
-  const cleared = isStale(stored, order, (r) => topics.find((t) => t.rank === r)?.name);
-  const saved = cleared ? undefined : stored;
-  const done = new Set((saved?.done ?? []).filter((r) => ranks.has(r)));
-  // Entries saved before review times existed count from their last visit.
-  const doneAt = new Map<number, number>([...done].map((r) => [r, saved?.doneAt?.[String(r)] ?? saved?.at ?? Date.now()]));
-  const isDue = (r: number): boolean => done.has(r) && Date.now() - (doneAt.get(r) ?? Date.now()) >= REVIEW_AFTER_MS;
+  const idOf = (b: HTMLButtonElement): string => topics.find((t) => t.rank === Number(b.dataset.done))?.id ?? '';
+  // Ticks are kept by topic ID, so a re-export that reorders topics leaves them on their topics. Older
+  // rank-based ticks move onto IDs here, or are cleared once if they were saved against another order.
+  const { doneAt: savedAt, cleared } = migrate(readAll()[code], topics, meter.dataset.order);
+  const doneAt = new Map(savedAt);
+  const done = new Set(doneAt.keys());
+  const isDue = (id: string): boolean => done.has(id) && Date.now() - (doneAt.get(id) ?? Date.now()) >= REVIEW_AFTER_MS;
   const counts = [...document.querySelectorAll<HTMLElement>('[data-progress-done]')];
   const bar = meter.querySelector<HTMLElement>('[data-progress-bar]');
   const cut = meter.querySelector<HTMLElement>('[data-progress-cut]');
@@ -59,13 +54,13 @@ if (root && code && meter && toggles.length > 0) {
   const reset = meter.querySelector<HTMLButtonElement>('[data-progress-reset]');
   const short = document.querySelector<HTMLElement>('[data-progress-short]');
 
-  const nextUp = (): TopicRef | undefined => topics.find((t) => !done.has(t.rank));
-  const topDone = (): boolean => cutN > 0 && topics.slice(0, cutN).every((t) => done.has(t.rank));
+  const nextUp = (): PageTopic | undefined => topics.find((t) => !done.has(t.id));
+  const topDone = (): boolean => cutN > 0 && topics.slice(0, cutN).every((t) => done.has(t.id));
 
   let showCleared = cleared;
-  const noteFor = (next: TopicRef | undefined): readonly (string | Node)[] => {
+  const noteFor = (next: PageTopic | undefined): readonly (string | Node)[] => {
     if (showCleared && next) return ['The topic order was updated, so your earlier ticks were cleared. Start with ', link(next), '.'];
-    const due = topics.filter((t) => isDue(t.rank));
+    const due = topics.filter((t) => isDue(t.id));
     if (due.length > 0) {
       return [`${due.length} revised topic${due.length === 1 ? ' is' : 's are'} due for a second look. Start with `, link(due[0]), '.'];
     }
@@ -80,9 +75,9 @@ if (root && code && meter && toggles.length > 0) {
 
   const paint = (): void => {
     toggles.forEach((b) => {
-      const r = Number(b.dataset.done);
-      const on = done.has(r);
-      const due = isDue(r);
+      const id = idOf(b);
+      const on = done.has(id);
+      const due = isDue(id);
       b.setAttribute('aria-pressed', String(on));
       b.classList.toggle('is-due', due);
       const label = [['Review due', due], ['Revised', on]].find(([, flag]) => flag)?.[0] ?? 'Mark revised';
@@ -100,18 +95,19 @@ if (root && code && meter && toggles.length > 0) {
   };
   const persist = (): void => {
     const next = nextUp();
-    const stamps = Object.fromEntries([...doneAt].filter(([r]) => done.has(r)).map(([r, t]) => [String(r), t]));
-    save(code, { name, total, done: [...done].sort((a, b) => a - b), at: Date.now(), doneAt: stamps, ...(exam ? { exam } : {}), ...(next ? { next } : {}), ...(order ? { order } : {}) });
+    const ids = topics.map((t) => t.id).filter((id) => done.has(id));
+    const stamps = Object.fromEntries(ids.map((id) => [id, doneAt.get(id) ?? Date.now()]));
+    save(code, { name, total, done: ids, at: Date.now(), doneAt: stamps, ...(exam ? { exam } : {}), ...(next ? { next: { rank: next.rank, name: next.name } } : {}) });
   };
 
   toggles.forEach((b) => {
     b.removeAttribute('hidden');
     b.addEventListener('click', () => {
-      const r = Number(b.dataset.done);
+      const id = idOf(b);
       // A due topic's first click records the review; otherwise the button toggles.
-      if (isDue(r)) doneAt.set(r, Date.now());
-      else if (done.has(r)) { done.delete(r); doneAt.delete(r); }
-      else { done.add(r); doneAt.set(r, Date.now()); }
+      if (isDue(id)) doneAt.set(id, Date.now());
+      else if (done.has(id)) { done.delete(id); doneAt.delete(id); }
+      else { done.add(id); doneAt.set(id, Date.now()); }
       showCleared = false;
       paint();
       persist();

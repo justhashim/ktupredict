@@ -1,8 +1,8 @@
 ---
 import type { Topic } from '../lib/courses.ts';
 import { isAllowedUrl, pagesText, TIER_LABEL, weightOf } from '../lib/links.ts';
-interface Props { t: Topic; archive?: boolean; after?: boolean; anchor?: boolean; showPast?: boolean; firstExam?: boolean; practiceForecast?: boolean; track?: boolean }
-const { t, archive = false, after = false, anchor = true, showPast = true, firstExam = false, practiceForecast = false, track = false } = Astro.props;
+interface Props { t: Topic; id?: string; archive?: boolean; after?: boolean; anchor?: boolean; showPast?: boolean; firstExam?: boolean; practiceForecast?: boolean; track?: boolean }
+const { t, id, archive = false, after = false, anchor = true, showPast = true, firstExam = false, practiceForecast = false, track = false } = Astro.props;
 const questions = showPast ? (practiceForecast ? t.practice_questions : t.past) ?? [] : [];
 const practiceQs = showPast && !practiceForecast ? (t.practice_questions ?? []) : [];
 const questionLabel = practiceForecast ? 'practice question' : 'past question';
@@ -23,7 +23,7 @@ const quiz = track && pool.length > 0 ? pool.reduce((best, q) => (q.marks > best
     <div class="thead">
       <p class="tname"><span class="tn">{t.name}</span></p>
       {track && (
-        <button type="button" class="done-toggle" data-done={t.rank} aria-pressed="false" hidden>
+        <button type="button" class="done-toggle" data-done={t.rank} data-topic={id} aria-pressed="false" hidden>
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
           <span class="dl">Mark revised</span><span class="sr-only">: {t.name}</span>
         </button>
