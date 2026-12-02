@@ -1,7 +1,3 @@
-.course-page {
-  --display: "Archivo Variable", var(--font);
-}
-
 main:has(> .course-page) { min-height: 70vh; }
 
 .course-page h2 { font-family: var(--display); }
@@ -35,7 +31,9 @@ main:has(> .course-page) { min-height: 70vh; }
   border: 0;
   background: transparent;
 }
-.course-page .topic .wbar { margin-top: 0; background: var(--surface-2); }
+/* the frequency bar sits inline after "asked in N of M papers" instead of on its own line */
+.course-page .topic .meta .asked { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+.course-page .topic .meta .wbar { width: 48px; height: 4px; margin: 0; background: var(--surface-2); }
 .course-page .topic :is(.short, .past, .practice-qs) { margin-top: 0; }
 .course-page .topic :is(.short, .past, .practice-qs) summary { margin-left: 0; gap: 8px; padding-inline: 8px; color: var(--fg); border: 1px solid var(--line); border-radius: var(--r-ctl); }
 .course-page .topic :is(.short, .past, .practice-qs) summary::before { flex: 0 0 6px; }
@@ -88,7 +86,8 @@ main:has(> .course-page) { min-height: 70vh; }
   .course-page .topic-actions:has(details[open]) { display: grid; }
 }
 @media (max-width: 639px) {
-  .course-page .topic-actions { display: grid; gap: var(--s1); }
+  .course-page .topic-actions { display: flex; flex-wrap: wrap; gap: var(--s2); }
+  .course-page .topic-actions:has(details[open]) { display: grid; }
   .course-page .topics .topic .meta .notes a { min-height: 44px; }
 }
 @media (max-width: 1023px) {
@@ -98,3 +97,51 @@ main:has(> .course-page) { min-height: 70vh; }
 @media (max-width: 399px) {
   .course-page .seg { --filter-size: 40px; }
 }
+
+/* topic title with its "Mark revised" toggle on the right */
+.course-page .topic .thead { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px 16px; }
+.course-page .topic .thead .tname { flex: 1 1 auto; min-width: 0; padding-top: 2px; }
+.course-page .done-toggle {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 12px 0 10px;
+  margin-top: -4px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  font: 600 var(--fs-xs)/1 var(--font);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+}
+.course-page .done-toggle[hidden] { display: none; }
+.course-page .done-toggle svg { opacity: .45; }
+.course-page .done-toggle:hover { border-color: var(--fg); color: var(--fg); }
+.course-page .done-toggle[aria-pressed="true"] { background: var(--hl); border-color: var(--hl); color: var(--hl-fg); }
+.course-page .done-toggle[aria-pressed="true"] svg { opacity: 1; }
+.course-page .done-toggle::after { content: ""; position: absolute; inset: -4px; }
+.course-page .done-toggle { position: relative; }
+.course-page .topic.is-done .tname { color: var(--muted); }
+.course-page .topic.is-done .rank { color: var(--muted); }
+@media (pointer: coarse) { .course-page .done-toggle { min-height: 44px; margin-top: -8px; } }
+@media (max-width: 479px) {
+  .course-page .done-toggle { padding: 0; width: 44px; justify-content: center; }
+  .course-page .done-toggle .dl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .course-page .done-toggle svg { width: 18px; height: 18px; }
+}
+
+/* tiers: a highlighter mark on what to study first, plain labels for the rest */
+.course-page .topic .meta .tier { padding: 2px 8px; border-radius: var(--r-pill); background: var(--surface-2); color: var(--fg); }
+.course-page .topic .meta .tier.must { background: var(--hl); color: var(--hl-fg); }
+.course-page .topic .meta .tier.quick { background: transparent; padding-inline: 0; color: var(--muted); }
+.course-page .topic:not(.after) .rank { color: var(--fg); }
+
+/* the module filter and progress count stay in view while the list scrolls, at every width */
+.course-page .tools { position: sticky; top: 0; z-index: 5; background: var(--bg); padding: var(--s1) 0; margin: 0; border-bottom: 1px solid var(--line); flex-wrap: nowrap; gap: var(--s3); align-items: center; justify-content: space-between; }
+.course-page .tprog { margin: 0; font-size: var(--fs-xs); font-weight: 600; color: var(--muted); white-space: nowrap; }
+.course-page .tprog[hidden] { display: none; }
+.course-page .tprog span { color: var(--fg); }

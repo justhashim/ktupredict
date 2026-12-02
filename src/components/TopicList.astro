@@ -32,6 +32,7 @@ const cutAt = cut && cut.n < topics.length ? cut.n : null;
             {availableModules.map((m) => <button type="button" data-filter={String(m)} aria-label={`Module ${m}`} aria-pressed="false">M{m}</button>)}
           </div>
         </div>
+      <p class="tprog" data-progress-short hidden><span data-progress-done>0</span>/{topics.length} revised</p>
       <p class="sr-only" role="status" aria-live="polite" data-status></p>
     </div>
   )}
@@ -41,24 +42,19 @@ const cutAt = cut && cut.n < topics.length ? cut.n : null;
         {cutAt != null && i === cutAt && cut && (
           <li class="cut" data-cut-line value={t.rank}>Your {cut.n} topics end here: {archive ? `${cut.score}/${cut.total} of the real ${exam} paper` : `about ${cut.score}/${cut.total} on past papers`}</li>
         )}
-        <TopicRow t={t} archive={archive} firstExam={firstExam} practiceForecast={practiceForecast} after={cutAt != null && i >= cutAt} />
+        <TopicRow t={t} archive={archive} track={!archive} firstExam={firstExam} practiceForecast={practiceForecast} after={cutAt != null && i >= cutAt} />
       </>
     ))}
   </ol>}
 </section>
 {!archive && <script>
   import '../scripts/topics.ts';
+  import '../scripts/revise.ts';
 </script>}
 <style>
   .topics { display: grid; gap: var(--s3); align-content: start; }
   .topics .sub { margin-bottom: var(--s2); }
-  .start {
-    padding: var(--s3) var(--s4);
-    border-inline-start: 3px solid light-dark(var(--accent-fill-fg), var(--accent-fill));
-    border-radius: 4px;
-    background: var(--accent-panel);
-    color: var(--accent-panel-fg);
-  }
+  .start strong { padding: 1px 6px; margin-right: 2px; border-radius: 4px; background: var(--hl); color: var(--hl-fg); }
   .start p { margin: 0; }
   .frequency { margin: 0; color: var(--muted); font-size: .875rem; }
 </style>
