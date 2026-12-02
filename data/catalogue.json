@@ -36,15 +36,6 @@
   "scheme": "2019"
  },
  {
-  "code": "CE204",
-  "name": "Surveying and Geomatics Lab",
-  "branches": [
-   "Civil Engineering"
-  ],
-  "semester": "S3",
-  "scheme": "2019"
- },
- {
   "code": "CE301",
   "name": "Soil Mechanics",
   "branches": [
@@ -132,24 +123,6 @@
    "Civil Engineering"
   ],
   "semester": "S4",
-  "scheme": "2019"
- },
- {
-  "code": "CEL331",
-  "name": "Geotechnical Engineering Lab",
-  "branches": [
-   "Civil Engineering"
-  ],
-  "semester": "S5",
-  "scheme": "2019"
- },
- {
-  "code": "CEL333",
-  "name": "Concrete Lab (MT-2)",
-  "branches": [
-   "Civil Engineering"
-  ],
-  "semester": "S5",
   "scheme": "2019"
  },
  {
@@ -324,28 +297,10 @@
   "scheme": "2019"
  },
  {
-  "code": "CS103",
-  "name": "IT Workshop",
-  "branches": [
-   "Electronics and Communication Engineering"
-  ],
-  "semester": "S2",
-  "scheme": "2019"
- },
- {
   "code": "CS201",
   "name": "Introduction to Artificial Intelligence and Data Science",
   "branches": [
    "Electronics and Communication Engineering"
-  ],
-  "semester": "S3",
-  "scheme": "2019"
- },
- {
-  "code": "CS202",
-  "name": "Data Structures Lab",
-  "branches": [
-   "Computer Science and Engineering"
   ],
   "semester": "S3",
   "scheme": "2019"
@@ -801,15 +756,6 @@
   "scheme": "2019"
  },
  {
-  "code": "EC204",
-  "name": "Analog Circuits and Simulation Lab",
-  "branches": [
-   "Electronics and Communication Engineering"
-  ],
-  "semester": "S3",
-  "scheme": "2019"
- },
- {
   "code": "EC301",
   "name": "Digital Communication",
   "branches": [
@@ -864,39 +810,12 @@
   "scheme": "2019"
  },
  {
-  "code": "EC307",
-  "name": "Microcontroller and Embedded System Lab",
-  "branches": [
-   "Electronics and Communication Engineering"
-  ],
-  "semester": "S4",
-  "scheme": "2019"
- },
- {
   "code": "EC401",
   "name": "Microwaves and Antennas",
   "branches": [
    "Electronics and Communication Engineering"
   ],
   "semester": "S7",
-  "scheme": "2019"
- },
- {
-  "code": "ECL331",
-  "name": "Digital Signal Processing Lab",
-  "branches": [
-   "Electronics and Communication Engineering"
-  ],
-  "semester": "S5",
-  "scheme": "2019"
- },
- {
-  "code": "ECL333",
-  "name": "Communication Lab I",
-  "branches": [
-   "Electronics and Communication Engineering"
-  ],
-  "semester": "S5",
   "scheme": "2019"
  },
  {
@@ -1071,15 +990,6 @@
   "scheme": "2019"
  },
  {
-  "code": "EE204",
-  "name": "Electrical Machines Lab - I",
-  "branches": [
-   "Electrical and Electronics Engineering"
-  ],
-  "semester": "S3",
-  "scheme": "2019"
- },
- {
   "code": "EE301",
   "name": "Power Generation Transmission and Protection",
   "branches": [
@@ -1149,24 +1059,6 @@
    "Electrical and Electronics Engineering"
   ],
   "semester": "S7",
-  "scheme": "2019"
- },
- {
-  "code": "EEL331",
-  "name": "Microprocessors and Embedded Systems Lab",
-  "branches": [
-   "Electrical and Electronics Engineering"
-  ],
-  "semester": "S5",
-  "scheme": "2019"
- },
- {
-  "code": "EEL333",
-  "name": "AC Machines Lab",
-  "branches": [
-   "Electrical and Electronics Engineering"
-  ],
-  "semester": "S5",
   "scheme": "2019"
  },
  {
@@ -1412,25 +1304,6 @@
   "name": "Chemistry for Information Science and Electrical Science",
   "branches": [
    "Computer Science and Engineering",
-   "Electrical and Computer Engineering"
-  ],
-  "semester": "S2",
-  "scheme": "2024"
- },
- {
-  "code": "GXESL106",
-  "name": "Basic Electrical and Electronics Engineering Workshop",
-  "branches": [
-   "Electrical and Computer Engineering"
-  ],
-  "semester": "S1",
-  "scheme": "2024"
- },
- {
-  "code": "GXESL208",
-  "name": "IT Workshop",
-  "branches": [
-   "Electronics and Communication Engineering",
    "Electrical and Computer Engineering"
   ],
   "semester": "S2",
@@ -1803,33 +1676,6 @@
   "scheme": "2019"
  },
  {
-  "code": "ME311",
-  "name": "Fluid Mechanics & Machines Lab",
-  "branches": [
-   "Mechanical Engineering"
-  ],
-  "semester": "S4",
-  "scheme": "2019"
- },
- {
-  "code": "MEL331",
-  "name": "Thermal Engineering Lab-1",
-  "branches": [
-   "Mechanical Engineering"
-  ],
-  "semester": "S5",
-  "scheme": "2019"
- },
- {
-  "code": "MEL333",
-  "name": "Mechanical Engineering Lab",
-  "branches": [
-   "Mechanical Engineering"
-  ],
-  "semester": "S5",
-  "scheme": "2019"
- },
- {
   "code": "MET301",
   "name": "Dynamics of Machinery",
   "branches": [
@@ -2055,15 +1901,6 @@
   "scheme": "2024"
  },
  {
-  "code": "PBECL507",
-  "name": "Digital Signal Processing Lab",
-  "branches": [
-   "Electronics and Communication Engineering"
-  ],
-  "semester": "S5",
-  "scheme": "2024"
- },
- {
   "code": "PBECT304",
   "name": "Logic Circuit Design",
   "branches": [
@@ -2199,60 +2036,6 @@
   "scheme": "2024"
  },
  {
-  "code": "PCCEL307",
-  "name": "Surveying and Geomatics Lab",
-  "branches": [
-   "Civil Engineering"
-  ],
-  "semester": "S3",
-  "scheme": "2024"
- },
- {
-  "code": "PCCEL308",
-  "name": "Fluid Mechanics Lab",
-  "branches": [
-   "Civil Engineering"
-  ],
-  "semester": "S3",
-  "scheme": "2024"
- },
- {
-  "code": "PCCEL407",
-  "name": "Materials Testing Lab (Group C)",
-  "branches": [
-   "Civil Engineering"
-  ],
-  "semester": "S4",
-  "scheme": "2024"
- },
- {
-  "code": "PCCEL408",
-  "name": "Civil Engineering Modelling Lab",
-  "branches": [
-   "Civil Engineering"
-  ],
-  "semester": "S4",
-  "scheme": "2024"
- },
- {
-  "code": "PCCEL507",
-  "name": "Geotechnical Engineering Lab",
-  "branches": [
-   "Civil Engineering"
-  ],
-  "semester": "S5",
-  "scheme": "2024"
- },
- {
-  "code": "PCCEL508",
-  "name": "Concrete Lab (MT-2)",
-  "branches": [
-   "Civil Engineering"
-  ],
-  "semester": "S5",
-  "scheme": "2024"
- },
- {
   "code": "PCCET205",
   "name": "Mechanics of Solids (Civil Engineering)",
   "branches": [
@@ -2320,60 +2103,6 @@
   "name": "Environmental Engineering",
   "branches": [
    "Civil Engineering"
-  ],
-  "semester": "S5",
-  "scheme": "2024"
- },
- {
-  "code": "PCCSL307",
-  "name": "Data Structures Lab",
-  "branches": [
-   "Computer Science and Engineering"
-  ],
-  "semester": "S3",
-  "scheme": "2024"
- },
- {
-  "code": "PCCSL308",
-  "name": "Digital Lab",
-  "branches": [
-   "Computer Science and Engineering"
-  ],
-  "semester": "S3",
-  "scheme": "2024"
- },
- {
-  "code": "PCCSL407",
-  "name": "Operating Systems Lab",
-  "branches": [
-   "Computer Science and Engineering"
-  ],
-  "semester": "S4",
-  "scheme": "2024"
- },
- {
-  "code": "PCCSL408",
-  "name": "DBMS Lab",
-  "branches": [
-   "Computer Science and Engineering"
-  ],
-  "semester": "S4",
-  "scheme": "2024"
- },
- {
-  "code": "PCCSL507",
-  "name": "Networks Lab",
-  "branches": [
-   "Computer Science and Engineering"
-  ],
-  "semester": "S5",
-  "scheme": "2024"
- },
- {
-  "code": "PCCSL508",
-  "name": "Machine Learning Lab",
-  "branches": [
-   "Computer Science and Engineering"
   ],
   "semester": "S5",
   "scheme": "2024"
@@ -2451,51 +2180,6 @@
   "scheme": "2024"
  },
  {
-  "code": "PCECL307",
-  "name": "Analog Circuits and Simulation Lab",
-  "branches": [
-   "Electronics and Communication Engineering"
-  ],
-  "semester": "S3",
-  "scheme": "2024"
- },
- {
-  "code": "PCECL308",
-  "name": "Logic Circuit Design Laboratory",
-  "branches": [
-   "Electronics and Communication Engineering"
-  ],
-  "semester": "S3",
-  "scheme": "2024"
- },
- {
-  "code": "PCECL407",
-  "name": "Linear Integrated Circuits Lab",
-  "branches": [
-   "Electronics and Communication Engineering"
-  ],
-  "semester": "S4",
-  "scheme": "2024"
- },
- {
-  "code": "PCECL408",
-  "name": "Microcontroller and Embedded System Lab",
-  "branches": [
-   "Electronics and Communication Engineering"
-  ],
-  "semester": "S4",
-  "scheme": "2024"
- },
- {
-  "code": "PCECL508",
-  "name": "Communication Lab I",
-  "branches": [
-   "Electronics and Communication Engineering"
-  ],
-  "semester": "S5",
-  "scheme": "2024"
- },
- {
   "code": "PCECT302",
   "name": "Solid State Devices",
   "branches": [
@@ -2554,60 +2238,6 @@
   "name": "Control Systems",
   "branches": [
    "Electronics and Communication Engineering"
-  ],
-  "semester": "S5",
-  "scheme": "2024"
- },
- {
-  "code": "PCEEL307",
-  "name": "Electrical Machines Lab - I",
-  "branches": [
-   "Electrical and Electronics Engineering"
-  ],
-  "semester": "S3",
-  "scheme": "2024"
- },
- {
-  "code": "PCEEL308",
-  "name": "Analog Electronics Lab",
-  "branches": [
-   "Electrical and Electronics Engineering"
-  ],
-  "semester": "S3",
-  "scheme": "2024"
- },
- {
-  "code": "PCEEL407",
-  "name": "DC Machines & Transformers Lab",
-  "branches": [
-   "Electrical and Electronics Engineering"
-  ],
-  "semester": "S4",
-  "scheme": "2024"
- },
- {
-  "code": "PCEEL408",
-  "name": "Power Electronics and Drives Lab",
-  "branches": [
-   "Electrical and Electronics Engineering"
-  ],
-  "semester": "S4",
-  "scheme": "2024"
- },
- {
-  "code": "PCEEL507",
-  "name": "AC Machines Lab",
-  "branches": [
-   "Electrical and Electronics Engineering"
-  ],
-  "semester": "S5",
-  "scheme": "2024"
- },
- {
-  "code": "PCEEL508",
-  "name": "Microprocessors and Embedded Systems Lab",
-  "branches": [
-   "Electrical and Electronics Engineering"
   ],
   "semester": "S5",
   "scheme": "2024"
@@ -2674,69 +2304,6 @@
    "Electrical and Electronics Engineering"
   ],
   "semester": "S5",
-  "scheme": "2024"
- },
- {
-  "code": "PCEOL307",
-  "name": "Analog and Digital Electronics Lab",
-  "branches": [
-   "Electrical and Computer Engineering"
-  ],
-  "semester": "S3",
-  "scheme": "2024"
- },
- {
-  "code": "PCEOL308",
-  "name": "Data Structures Lab",
-  "branches": [
-   "Electrical and Computer Engineering"
-  ],
-  "semester": "S3",
-  "scheme": "2024"
- },
- {
-  "code": "PCEOL407",
-  "name": "Electrical Machines Lab",
-  "branches": [
-   "Electrical and Computer Engineering"
-  ],
-  "semester": "S4",
-  "scheme": "2024"
- },
- {
-  "code": "PCEOL408",
-  "name": "Object Oriented Programming (JAVA) Lab",
-  "branches": [
-   "Electrical and Computer Engineering"
-  ],
-  "semester": "S4",
-  "scheme": "2024"
- },
- {
-  "code": "PCEOL507",
-  "name": "Power Electronics Lab",
-  "branches": [
-   "Electrical and Computer Engineering"
-  ],
-  "semester": "S5",
-  "scheme": "2024"
- },
- {
-  "code": "PCEOL508",
-  "name": "Microcontroller and Embedded Systems Lab",
-  "branches": [
-   "Electrical and Computer Engineering"
-  ],
-  "semester": "S5",
-  "scheme": "2024"
- },
- {
-  "code": "PCEOL607",
-  "name": "Electrical Simulation Lab",
-  "branches": [
-   "Electrical and Computer Engineering"
-  ],
-  "semester": "S6",
   "scheme": "2024"
  },
  {
@@ -2827,60 +2394,6 @@
    "Computer Science and Engineering"
   ],
   "semester": "S3",
-  "scheme": "2024"
- },
- {
-  "code": "PCMEL307",
-  "name": "Computer Aided Machine Drawing & Modelling",
-  "branches": [
-   "Mechanical Engineering"
-  ],
-  "semester": "S3",
-  "scheme": "2024"
- },
- {
-  "code": "PCMEL308",
-  "name": "Materials Testing Lab",
-  "branches": [
-   "Mechanical Engineering"
-  ],
-  "semester": "S3",
-  "scheme": "2024"
- },
- {
-  "code": "PCMEL407",
-  "name": "Fluid Mechanics & Machines Lab",
-  "branches": [
-   "Mechanical Engineering"
-  ],
-  "semester": "S4",
-  "scheme": "2024"
- },
- {
-  "code": "PCMEL408",
-  "name": "Manufacturing Technology Lab",
-  "branches": [
-   "Mechanical Engineering"
-  ],
-  "semester": "S4",
-  "scheme": "2024"
- },
- {
-  "code": "PCMEL507",
-  "name": "Thermal Engineering Lab-1",
-  "branches": [
-   "Mechanical Engineering"
-  ],
-  "semester": "S5",
-  "scheme": "2024"
- },
- {
-  "code": "PCMEL508",
-  "name": "Mechanical Engineering Lab",
-  "branches": [
-   "Mechanical Engineering"
-  ],
-  "semester": "S5",
   "scheme": "2024"
  },
  {

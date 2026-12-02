@@ -19,7 +19,14 @@ _SHORT = {"CSE": CORE_BRANCHES[0], "ECE": CORE_BRANCHES[1], "EEE": CORE_BRANCHES
           "MECH": CORE_BRANCHES[3], "CIVIL": CORE_BRANCHES[4], "EL": EL, "EO": EL}
 _BY_NAME = {b.lower(): b for b in CORE_BRANCHES}
 _2024 = re.compile(r"^[A-Z]{4,6}\d{3}$")
+_LAB_CODE = re.compile(r"^[A-Z]{2,}L\d{3}$")
+_LAB_NAME = re.compile(r"\b(?:lab|laboratory|workshop)\b", re.IGNORECASE)
 _EL_2024 = Path(__file__).with_name("data") / "el_2024.json"
+
+
+def is_lab_course(code: str, name: str = "") -> bool:
+    """True for lab/workshop courses that have no university theory exam."""
+    return bool(_LAB_CODE.match(code.strip()) or _LAB_NAME.search(name))
 
 
 def normalise_branch(raw: str) -> str | None:
@@ -37,7 +44,7 @@ def filter_catalogue(entries: list[dict]) -> list[dict]:
     merged: dict[str, dict] = {}
     for e in entries:
         branch = normalise_branch(e.get("branch", ""))
-        if branch is None:
+        if branch is None or is_lab_course(e.get("code", ""), e.get("name", "")):
             continue
         cur = merged.setdefault(e["code"], {"code": e["code"], "name": e["name"], "branches": set(),
                                             "semester": e["sem"], "scheme": scheme_of(e["code"])})
