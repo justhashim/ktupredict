@@ -2,7 +2,14 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { chromium } from 'playwright';
-import { examStatusKind, formatExamCountdown, formatExamDateTime } from '../src/lib/countdown.ts';
+import {
+  examStatusKind,
+  formatExamCountdown,
+  formatExamDateTime,
+  formatExamFullDateTime,
+  getCountdownBreakdown,
+  getExamSlot,
+} from '../src/lib/countdown.ts';
 import { main, readPage, serveDist, textOf } from './helpers.ts';
 
 test('formatExamCountdown formats short and long countdowns and past states', () => {
@@ -29,6 +36,13 @@ test('formatExamCountdown formats short and long countdowns and past states', ()
   assert.equal(examStatusKind(target, targetMs - 12 * 3600_000), 'soon');
   assert.equal(examStatusKind(target, targetMs + 3 * 3600_000), 'past');
   assert.match(formatExamDateTime(target), /3 Dec 2026.*1:30 PM/);
+  assert.match(formatExamFullDateTime('2026-12-05T13:30:00+05:30'), /Saturday, 5 December at 1:30 pm/);
+  assert.equal(getExamSlot('GNEST305'), 'Slot F');
+  assert.equal(getExamSlot('PBCST504'), 'Slot D');
+  assert.equal(getExamSlot('PECST522'), 'Slot E');
+
+  const parts = getCountdownBreakdown('2026-12-05T13:30:00+05:30', Date.parse('2026-12-02T17:18:17+05:30'));
+  assert.deepEqual(parts, { state: 'upcoming', days: 2, hours: 20, minutes: 11, seconds: 43 });
 });
 
 test('data/catalogue.json excludes lab and workshop courses', () => {
@@ -54,9 +68,11 @@ test('data/exam-dates.json covers S1, S3, S5 timetable subjects with valid IST t
       assert.ok(dates[e.code], `missing S5 2024 exam date for ${e.code}`);
     }
   }
-  for (const expected of ['GAMAT101', 'UCEST105', 'GAMAT301', 'PBCST304', 'PCEOT303', 'PCCST501', 'PBCST504', 'PECST522', 'CST301']) {
+  for (const expected of ['GAMAT101', 'UCEST105', 'GAMAT301', 'GNEST305', 'PBCST304', 'PCEOT303', 'PCCST501', 'PBCST504', 'PECST522', 'CST301']) {
     assert.ok(dates[expected], `missing expected exam date for ${expected}`);
   }
+  const eeeS3 = cat.filter((e: any) => e.semester === 'S3' && e.scheme === '2024' && e.branches.includes('Electrical and Electronics Engineering'));
+  assert.ok(eeeS3.some((e: any) => e.code === 'GNEST305'), 'EEE S3 includes GNEST305');
 });
 
 test('built pages render time till exam on course pages, semester cards, and home ready list', () => {
@@ -80,7 +96,8 @@ test('client countdown updates live against system clock and semester next-exam 
   const browser = await chromium.launch();
   try {
     const page = await browser.newPage({ viewport: { width: 375, height: 800 } });
-    await page.clock.setFixedTime(new Date('2026-12-01T13:30:00+05:30'));
+    await page.clock.install({ time: new Date('2026-12-01T13:30:00+05:30') });
+    await page.clock.pauseAt(new Date('2026-12-01T13:30:00+05:30'));
     await page.goto(`${base}/PBCST504/`);
     assert.equal(await page.locator('[data-exam-countdown]').textContent(), 'Exam in 2 days');
 
@@ -90,11 +107,21 @@ test('client countdown updates live against system clock and semester next-exam 
 
     // Next exam card picks PCCST503 while it is still in progress at 13:30 on Dec 1, then advances to PBCST504 at Dec 2
     assert.equal(await page.locator('.next-exam').getAttribute('href'), '/PCCST503/');
-    await page.clock.setFixedTime(new Date('2026-12-02T17:00:00+05:30'));
+    await page.clock.pauseAt(new Date('2026-12-02T17:00:00+05:30'));
     await page.reload();
     const nextLink = page.locator('.next-exam');
     assert.equal(await nextLink.getAttribute('href'), '/PBCST504/');
-    assert.match((await nextLink.locator('.next-cd').textContent()) ?? '', /In 20 hours, 30 minutes/);
+    assert.match((await nextLink.locator('.next-pos').textContent()) ?? '', /Next exam, 4 of 4/);
+    assert.equal(await nextLink.locator('.next-slot').textContent(), 'Slot D');
+    assert.equal(await nextLink.locator('[data-unit="days"]').textContent(), '0');
+    assert.equal(await nextLink.locator('[data-unit="hours"]').textContent(), '20');
+    assert.equal(await nextLink.locator('[data-unit="minutes"]').textContent(), '30');
+    assert.equal(await nextLink.locator('[data-unit="seconds"]').textContent(), '00');
+
+    // Verify the 1-second timer ticks live
+    await page.clock.runFor(1000);
+    assert.equal(await nextLink.locator('[data-unit="minutes"]').textContent(), '29');
+    assert.equal(await nextLink.locator('[data-unit="seconds"]').textContent(), '59');
 
     const w = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
     assert.ok(w[0] <= w[1], `scrollWidth ${w[0]} > ${w[1]}`);
@@ -103,7 +130,7 @@ test('client countdown updates live against system clock and semester next-exam 
     await page.waitForURL('**/PBCST504/');
 
     // When all exams in the semester are finished, the next-exam banner hides
-    await page.clock.setFixedTime(new Date('2026-12-20T10:00:00+05:30'));
+    await page.clock.pauseAt(new Date('2026-12-20T10:00:00+05:30'));
     await page.goto(`${base}/branch/cse/2024/s5/`);
     assert.equal(await page.locator('.next-wrap').isVisible(), false);
     await page.close();
