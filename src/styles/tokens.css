@@ -90,7 +90,26 @@
 .chip-s.ok { --dot: var(--success); } .chip-s.early { --dot: var(--caution); } .chip-s.past { --dot: var(--past); } .chip-s.first { --dot: var(--blue); } .chip-s.none { --dot: var(--line); }
 
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-padding-top: 16px; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 72px; }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+/* scrollbar: a slim ink thumb on the page background, highlighter on hover; follows the theme */
+:root {
+  --sb-thumb: color-mix(in srgb, var(--muted) 55%, var(--bg));
+  --sb-thumb-hover: color-mix(in srgb, var(--fg) 70%, var(--bg));
+  --sb-track: var(--bg);
+}
+@supports not selector(::-webkit-scrollbar) {
+  html { scrollbar-width: thin; scrollbar-color: var(--sb-thumb) var(--sb-track); }
+}
+::-webkit-scrollbar { width: 12px; height: 12px; }
+::-webkit-scrollbar-track { background: var(--sb-track); }
+::-webkit-scrollbar-thumb { background: var(--sb-thumb); border: 3px solid var(--sb-track); border-radius: 999px; min-height: 48px; }
+::-webkit-scrollbar-thumb:hover { background: var(--sb-thumb-hover); }
+::-webkit-scrollbar-thumb:active { background: var(--accent); }
+::-webkit-scrollbar-corner { background: var(--sb-track); }
 body { margin: 0; background: var(--bg); color: var(--fg); overflow-wrap: anywhere; font: 400 var(--fs-base)/1.6 var(--font); font-variant-numeric: tabular-nums; min-height: 100vh; }
 h1, h2, h3 { font-family: var(--display); font-weight: 700; color: var(--fg); text-wrap: balance; margin: 0; line-height: 1.12; letter-spacing: -0.025em; }
 h2 { font-size: var(--fs-xl); }
