@@ -1,23 +1,19 @@
 ---
 import Base from '../layouts/Base.astro';
 import SearchBox from '../components/SearchBox.astro';
-import { getArchiveCourses, getCatalogue, getExamDates, getLiveCourses } from '../lib/courses.ts';
-import { examStatusKind, formatExamCountdown } from '../lib/countdown.ts';
+import { getArchiveCourses, getCatalogue, getLiveCourses } from '../lib/courses.ts';
 import BranchIcon from '../components/BranchIcon.astro';
 import { BRANCHES, SCHEMES } from '../lib/branches.ts';
 import { FORM } from '../site.config.ts';
 
-const readyList = [...getLiveCourses(), ...getArchiveCourses()];
 const catalogue = getCatalogue();
-const examDates = getExamDates();
-const readyCodes = new Set(readyList.map((c) => c.code));
+const readyCodes = new Set([...getLiveCourses(), ...getArchiveCourses()].map((c) => c.code));
 const tilesFor = (scheme: string) => BRANCHES.map((b) => {
   const entries = catalogue.filter((e) => e.branches.includes(b.name) && e.scheme === scheme);
   return { ...b, count: entries.length, ready: entries.filter((e) => readyCodes.has(e.code)).length };
 }).filter((t) => t.count > 0);
 // A scheme with no tiles gets no radio and no grid
 const schemes = SCHEMES.map((sc) => ({ ...sc, tiles: tilesFor(sc.id) })).filter((sc) => sc.tiles.length > 0);
-const statusOf = (c: (typeof readyList)[number]) => c.status === 'archive' ? 'Exam over' : c.first_exam ? 'First exam' : c.practice_forecast ? 'Practice forecast' : c.released_under_bar ? 'Released early' : 'Forecast';
 ---
 <Base title="KTU Important Topics & Predicted Question Papers | KTUPredict" description="Find important topics, predicted question papers and notes for your KTU B.Tech exams. Search by course code or browse the 2024 and 2019 schemes by branch.">
   <div class="wrap">
@@ -40,19 +36,6 @@ const statusOf = (c: (typeof readyList)[number]) => c.status === 'archive' ? 'Ex
         </div>
       </details>
     </div>
-    {readyList.length > 0 && (
-      <section id="ready" class="readysec" aria-labelledby="ready-h">
-        <h2 id="ready-h">Ready now</h2>
-        <ul class="ready">
-          {readyList.map((c) => {
-            const examAt = examDates[c.code];
-            return (
-              <li><a href={`/${c.code}/`}><span class="code">{c.code}</span><span class="cname">{c.name}</span><span class="rmeta">{examAt && c.status !== 'archive' && <time class:list={['etime', examStatusKind(examAt)]} datetime={examAt} data-exam-countdown="short" data-exam-at={examAt}>{formatExamCountdown(examAt, 'short')}</time>}<span class={`st chip-s ${c.status === 'archive' ? 'past' : c.first_exam || c.practice_forecast ? 'first' : c.released_under_bar ? 'early' : 'ok'}`}>{statusOf(c)}</span></span></a></li>
-            );
-          })}
-        </ul>
-      </section>
-    )}
     <section id="browse" aria-labelledby="browse-h">
       <h2 id="browse-h">Browse by branch</h2>
       <fieldset class="schemepick" style={`--scheme-count: ${schemes.length}`}>
@@ -115,18 +98,7 @@ const statusOf = (c: (typeof readyList)[number]) => c.status === 'archive' ? 'Ex
   .reqstrip summary:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
   .reqbody { display: grid; gap: var(--s3); padding: var(--s2) 0 var(--s3); }
   .reqbody .sub { margin: 0; }
-  .readysec h2, #browse h2 { font-size: var(--fs-xl); }
-  .ready { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
-  .ready li { border-bottom: 1px solid var(--line); }
-  .ready a { display: grid; grid-template-columns: 7rem minmax(0, 1fr) auto; gap: var(--s1) var(--s3); align-items: center; padding: var(--s3) var(--s4); min-height: 56px; color: var(--fg); transition: background-color var(--t-fast); }
-  .ready a:hover { background: var(--surface-2); }
-  .ready a:hover .cname { color: var(--accent); }
-  .ready .code { font: 600 .875rem/1.4 var(--mono); color: var(--muted); }
-  .ready .cname { transition: color var(--t-fast); }
-  .ready .rmeta { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s3); justify-content: flex-end; }
-  .ready .etime { font: 600 var(--fs-xs)/1.4 var(--font); color: var(--muted); white-space: nowrap; }
-  .ready .etime.soon { color: var(--accent); }
-  @media (max-width: 479px) { .ready a { grid-template-columns: 6rem minmax(0, 1fr); } .ready .rmeta { grid-column: 2; justify-self: start; justify-content: flex-start; } }
+  #browse h2 { font-size: var(--fs-xl); }
   .schemepick {
     position: relative;
     justify-self: center;
