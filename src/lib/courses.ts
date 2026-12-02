@@ -81,6 +81,7 @@ export interface CatalogueEntry { code: string; name: string; branches: string[]
 
 const coursesDir = () => process.env.COURSES_DIR ?? 'courses';
 const catalogueFile = () => process.env.CATALOGUE ?? 'data/catalogue.json';
+const examDatesFile = () => process.env.EXAM_DATES ?? 'data/exam-dates.json';
 
 /** Courses with a page: live forecasts and archived past results. Never a preview course. */
 export function getCourses(): Course[] {
@@ -118,6 +119,19 @@ export function getArchiveCourses(): Course[] {
 export function getCatalogue(): CatalogueEntry[] {
   const file = path.resolve(catalogueFile());
   return fs.existsSync(file) ? (JSON.parse(fs.readFileSync(file, 'utf8')) as CatalogueEntry[]) : [];
+}
+
+let cachedExamDates: { file: string; map: Record<string, string> } | null = null;
+export function getExamDates(): Record<string, string> {
+  const file = path.resolve(examDatesFile());
+  if (cachedExamDates && cachedExamDates.file === file) return cachedExamDates.map;
+  const map = fs.existsSync(file) ? (JSON.parse(fs.readFileSync(file, 'utf8')) as Record<string, string>) : {};
+  cachedExamDates = { file, map };
+  return map;
+}
+
+export function getExamDate(code: string): string | null {
+  return getExamDates()[code] ?? null;
 }
 
 /** Whole-number percent of a 0 to 1 share. */
