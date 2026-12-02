@@ -35,6 +35,8 @@ const statusOf = (code: string) => {
 };
 const statusKindOf = (st: string | null): 'past' | 'first' | 'early' | 'ok' | 'none' =>
   st === 'Exam over' ? 'past' : st === 'First exam' || st === 'Practice forecast' ? 'first' : st === 'Released early' ? 'early' : st ? 'ok' : 'none';
+const ready = entries.filter((e) => courses.has(e.code));
+const rest = entries.filter((e) => !courses.has(e.code));
 const allSlotTimes = [...new Set(entries.map((e) => examDates[e.code]).filter(Boolean))]
   .sort((a, z) => Date.parse(a) - Date.parse(z));
 const datedExams = entries
@@ -68,7 +70,7 @@ const pad2 = (v: number) => String(v).padStart(2, '0');
         <span class="icon"><BranchIcon icon={b.slug} size={20} /></span>
         <h1>{b.short}, semester {n}</h1>
       </div>
-      <p class="sub">{sc.label}, {entries.length} courses. Courses with a forecast are listed first; the rest can be requested from their page.</p>
+      <p class="sub">{sc.label}, {entries.length} courses, {ready.length} with a forecast.</p>
     </header>
     {fallbackExam && initialParts && (
       <div class="next-wrap" data-next-exams={JSON.stringify(datedExams)} hidden={!nextExam}>
@@ -107,29 +109,55 @@ const pad2 = (v: number) => String(v).padStart(2, '0');
         </a>
       </div>
     )}
-    <ul class="cgrid" id="browse">
-      {entries.map((e) => {
-        const st = statusOf(e.code);
-        const examAt = examDates[e.code];
-        return (
-          <li>
-            <a href={`/${e.code}/`} class="ccard">
-              <span class="chead">
-                <span class="code">{e.code}</span>
-                {examAt && st !== 'Exam over' && (
-                  <time class:list={['etime', examStatusKind(examAt)]} datetime={examAt} data-exam-countdown="short" data-exam-at={examAt}>{formatExamCountdown(examAt, 'short')}</time>
-                )}
-              </span>
-              <span class="name">{e.name}</span>
-              <span class="foot">
-                {st ? <span class={`st chip-s ${st === 'Exam over' ? 'past' : st === 'First exam' || st === 'Practice forecast' ? 'first' : st === 'Released early' ? 'early' : 'ok'}`}>{st}</span> : <span class="st chip-s none">Not ready yet</span>}
-                <span class="go" aria-hidden="true">{st ? 'Open' : 'Request'}</span>
-              </span>
-            </a>
-          </li>
-        );
-      })}
-    </ul>
+    {ready.length > 0 && (
+      <section class="group" aria-labelledby="ready-h">
+        <h2 id="ready-h">Forecast ready <span class="n">{ready.length}</span></h2>
+        <ul class="cgrid" id="browse">
+          {ready.map((e) => {
+            const st = statusOf(e.code)!;
+            const examAt = examDates[e.code];
+            return (
+              <li>
+                <a href={`/${e.code}/`} class="ccard">
+                  <span class="chead">
+                    <span class="code">{e.code}</span>
+                    {examAt && st !== 'Exam over' && (
+                      <time class:list={['etime', examStatusKind(examAt)]} datetime={examAt} data-exam-countdown="short" data-exam-at={examAt}>{formatExamCountdown(examAt, 'short')}</time>
+                    )}
+                  </span>
+                  <span class="name">{e.name}</span>
+                  <span class="foot">
+                    <span class={`st chip-s ${statusKindOf(st)}`}>{st}</span>
+                    <span class="go" aria-hidden="true">Open</span>
+                  </span>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+    )}
+    {rest.length > 0 && (
+      <section class="group" aria-labelledby="rest-h">
+        <h2 id="rest-h">Not ready yet <span class="n">{rest.length}</span></h2>
+        <p class="sub">Open one to request it. The most-requested courses get a forecast next.</p>
+        <ul class="cgrid rest">
+          {rest.map((e) => {
+            const examAt = examDates[e.code];
+            return (
+              <li>
+                <a href={`/${e.code}/`} class="crow">
+                  <span class="code">{e.code}</span>
+                  <span class="name">{e.name}</span>
+                  {examAt && <time class:list={['etime', examStatusKind(examAt)]} datetime={examAt} data-exam-countdown="short" data-exam-at={examAt}>{formatExamCountdown(examAt, 'short')}</time>}
+                  <span class="go"><span class="sr-only">Not ready yet, </span><span aria-hidden="true">Request</span></span>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+    )}
   </div>
 </Base>
 <style>
@@ -144,25 +172,22 @@ const pad2 = (v: number) => String(v).padStart(2, '0');
     gap: 16px 24px;
     align-items: center;
     padding: 20px 24px;
-    background: var(--surface);
-    color: var(--fg);
-    border: 1px solid var(--line);
-    border-inline-start: 3px solid var(--accent);
+    background: var(--ink-bg);
+    color: var(--ink-fg);
+    border: 1px solid var(--ink-line);
     border-radius: var(--r-sheet);
-    transition: background-color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease);
+    transition: border-color var(--t-fast) var(--ease);
   }
-  .next-exam:hover {
-    background: var(--surface-2);
-    border-color: var(--accent);
-  }
+  .next-exam:hover { border-color: var(--hl); }
+  .next-exam .st { color: var(--ink-muted); }
   .next-exam:active { transform: scale(0.99); }
   .next-info { display: grid; gap: 8px; min-width: 0; }
-  .next-eyebrow { display: inline-flex; align-items: center; gap: 8px; font: 500 var(--fs-xs)/1.3 var(--font); color: var(--accent); }
-  .next-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex: none; }
-  .next-name { font: 600 clamp(1.2rem, 1.05rem + 0.7vw, 1.5rem)/1.2 var(--font); letter-spacing: -0.015em; color: var(--fg); text-wrap: balance; }
-  .next-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; font-size: var(--fs-xs); color: var(--muted); }
+  .next-eyebrow { display: inline-flex; align-items: center; gap: 8px; font: 500 var(--fs-xs)/1.3 var(--font); color: var(--hl); }
+  .next-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--hl); flex: none; }
+  .next-name { font: 700 clamp(1.3rem, 1.1rem + 0.9vw, 1.75rem)/1.15 var(--display); letter-spacing: -0.02em; color: var(--ink-fg); text-wrap: balance; }
+  .next-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; font-size: var(--fs-xs); color: var(--ink-muted); }
   .next-date { font-weight: 400; }
-  .next-code { font: 500 var(--fs-xs)/1.4 var(--mono); color: var(--fg); }
+  .next-code { font: 500 var(--fs-xs)/1.4 var(--mono); color: var(--ink-fg); }
   .next-slot[hidden] { display: none; }
   .next-timer { display: grid; grid-template-columns: repeat(4, minmax(3.5rem, 4.25rem)); gap: 8px; }
   .next-tile {
@@ -172,14 +197,31 @@ const pad2 = (v: number) => String(v).padStart(2, '0');
     gap: 2px;
     padding: 8px 4px;
     border-radius: var(--r-ctl);
-    background: var(--bg);
-    border: 1px solid var(--line);
+    background: var(--ink-raise);
+    border: 1px solid var(--ink-line);
   }
-  .next-val { font: 600 clamp(1.15rem, 1rem + 0.6vw, 1.45rem)/1.1 var(--font); font-variant-numeric: tabular-nums; color: var(--fg); }
-  .next-unit { font: 400 0.75rem/1.2 var(--font); color: var(--muted); }
+  .next-val { font: 700 clamp(1.25rem, 1.05rem + 0.7vw, 1.6rem)/1.1 var(--display); font-variant-numeric: tabular-nums; color: var(--ink-fg); }
+  .next-unit { font: 400 0.75rem/1.2 var(--font); color: var(--ink-muted); }
   @media (max-width: 720px) {
     .next-exam { grid-template-columns: 1fr; padding: 16px; gap: 16px; }
     .next-timer { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 22rem; }
+  }
+  .group { display: grid; gap: 12px; }
+  .group h2 { font-size: var(--fs-lg); display: flex; align-items: baseline; gap: 10px; }
+  .group h2 .n { font: 600 var(--fs-xs)/1 var(--font); color: var(--muted); padding: 4px 8px; border-radius: 999px; background: var(--surface-2); letter-spacing: 0; }
+  .group .sub { margin-top: -4px; }
+  .cgrid.rest { gap: 0; border: 1px solid var(--line); border-radius: var(--r-sheet); background: var(--surface); overflow: hidden; }
+  .cgrid.rest li + li { border-top: 1px solid var(--line); }
+  .crow { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr) auto auto; align-items: center; gap: 4px 16px; min-height: 52px; padding: 10px 16px; color: var(--fg); transition: background-color var(--t-fast) var(--ease); }
+  .crow:hover { background: var(--surface-2); }
+  .crow:hover .go { color: var(--accent); }
+  .crow .name { font-size: .9375rem; }
+  @media (max-width: 599px) {
+    .crow { grid-template-columns: minmax(0, 1fr) auto; }
+    .crow .code { grid-column: 1; grid-row: 1; font-size: .8125rem; }
+    .crow .name { grid-column: 1; grid-row: 2; }
+    .crow .etime { grid-column: 2; grid-row: 1; justify-self: end; }
+    .crow .go { grid-column: 2; grid-row: 2; justify-self: end; }
   }
   .cgrid { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
   .ccard { display: grid; grid-template-rows: auto 1fr auto; gap: 8px; height: 100%; min-height: 124px; padding: 16px; background: var(--surface); color: var(--fg); border: 1px solid var(--line); border-radius: var(--r-sheet); transition: background-color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease); }
@@ -193,6 +235,6 @@ const pad2 = (v: number) => String(v).padStart(2, '0');
   .go { font-size: var(--fs-xs); font-weight: 500; color: var(--muted); display: inline-flex; align-items: center; gap: 8px; }
   .go::after { content: ""; flex: 0 0 6px; height: 6px; border-top: 1.5px solid currentColor; border-right: 1.5px solid currentColor; transform: rotate(45deg); }
   .ccard:hover .go { color: var(--accent); }
-  @media (min-width: 600px) { .cgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (min-width: 900px) { .cgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (min-width: 600px) { .cgrid:not(.rest) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 900px) { .cgrid:not(.rest) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 </style>
