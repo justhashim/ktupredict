@@ -84,6 +84,10 @@ Use `PUBLIC_POSTHOG_KEY` to enable PostHog EU Cloud via the first-party `/ph/*` 
 
 Before cutover, use the `workers.dev` URL to verify the pages, PDF downloads, sitemap, and `X-Robots-Tag: noindex`. To cut over, activate the `ktupredict.live` Cloudflare zone with the existing DNS records, attach `www.ktupredict.live` as the Worker's Custom Domain, and set an apex-to-`www` permanent redirect preserving the path and query string. Test HTTPS and both hostnames before detaching Vercel. After cutover, check the `www` sitemap in Google Search Console and inspect a published course URL.
 
+### Ads
+
+Google AdSense Auto ads load on indexable pages (never on `/print/`, `/support/`, 404, or noindex pages). The publisher ID is committed in `src/site.config.ts` (`ADSENSE_CLIENT`) and also generates `/ads.txt`. Set `PUBLIC_ADSENSE_CLIENT=off` in the build to switch ads off, or to another `ca-pub-…` ID to override it. Ad placement, density, and the EEA/UK consent message are configured in the AdSense dashboard (Auto ads and Privacy & messaging), not in code.
+
 ## How forecasts work
 
 The predictor gathers past papers and module notes, maps questions to syllabus topics, and ranks the topics. The Python exporter checks those results and writes [course JSON](courses/). Astro turns the JSON into the course pages. The [About page](https://www.ktupredict.live/about/) explains the numbers students see.
