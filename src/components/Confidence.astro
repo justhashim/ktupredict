@@ -30,6 +30,9 @@ const ho = c.headline?.holdout ?? null;
       <p>No separate newest-paper check was available for this course.</p>
     )}
     <p><strong>{c.first_exam ? 'Official papers used' : 'Papers used'} ({c.confidence.papers_used.length}):</strong> {c.confidence.papers_used.join(', ')}.</p>
+    {c.practice?.sources && c.practice.sources.length > 0 && (
+      <p><strong>Practice sources used ({c.practice.sources.length}):</strong> {c.practice.sources.map((s) => s.label).join(', ')}.</p>
+    )}
     {bt.length > 0 && (
       <table>
         <caption>Share of marks caught by studying the top topics (past-paper test)</caption>

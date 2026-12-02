@@ -40,17 +40,17 @@
 .cut { list-style: none; margin: 0; padding: 12px 0 12px 48px; border-bottom: 1px solid var(--fg); font-size: var(--fs-xs); font-weight: 650; color: var(--fg); letter-spacing: 0.01em; }
 .cut[hidden] { display: none; }
 
-/* expand a row to see every past question on the topic */
-.topic .past { margin-top: -6px; }
-.topic .past summary { cursor: pointer; list-style: none; font-size: var(--fs-xs); font-weight: 650; color: var(--blue); display: inline-flex; gap: 6px; align-items: center; min-height: 44px; padding: 0 8px; margin-left: -8px; }
-.topic .past summary::-webkit-details-marker { display: none; }
-.topic .past summary::before { content: ""; width: 6px; height: 6px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(-45deg); transition: transform var(--t-mid) var(--ease); }
-.topic .past[open] summary::before { transform: rotate(45deg); }
-.topic .past ol { list-style: none; margin: 0 0 4px; padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-sheet); display: grid; gap: 14px; }
-.topic .past ol li { display: grid; gap: 3px; }
-.topic .past ol li + li { border-top: 1px solid var(--line); padding-top: 14px; }
-.topic .past .ph { font-size: var(--fs-xs); color: var(--muted); font-weight: 600; }
-.topic .past .pt { font-size: var(--fs-base); line-height: 1.6; color: var(--fg); }
+/* expand a row to see every past or practice question on the topic */
+.topic :is(.past, .practice-qs) { margin-top: -6px; }
+.topic :is(.past, .practice-qs) summary { cursor: pointer; list-style: none; font-size: var(--fs-xs); font-weight: 650; color: var(--blue); display: inline-flex; gap: 6px; align-items: center; min-height: 44px; padding: 0 8px; margin-left: -8px; }
+.topic :is(.past, .practice-qs) summary::-webkit-details-marker { display: none; }
+.topic :is(.past, .practice-qs) summary::before { content: ""; width: 6px; height: 6px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(-45deg); transition: transform var(--t-mid) var(--ease); }
+.topic :is(.past, .practice-qs)[open] summary::before { transform: rotate(45deg); }
+.topic :is(.past, .practice-qs) ol { list-style: none; margin: 0 0 4px; padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-sheet); display: grid; gap: 14px; }
+.topic :is(.past, .practice-qs) ol li { display: grid; gap: 3px; }
+.topic :is(.past, .practice-qs) ol li + li { border-top: 1px solid var(--line); padding-top: 14px; }
+.topic :is(.past, .practice-qs) .ph { font-size: var(--fs-xs); color: var(--muted); font-weight: 600; }
+.topic :is(.past, .practice-qs) .pt { font-size: var(--fs-base); line-height: 1.6; color: var(--fg); }
 
 
 /* controls above the list: one wrapping row of segmented controls (hidden until the script is ready) */
