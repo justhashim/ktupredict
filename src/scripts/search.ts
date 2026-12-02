@@ -9,6 +9,8 @@ export interface IndexEntry {
   archive?: boolean;
   /** present (true) only for live first-exam courses: no past paper exists yet */
   first_exam?: boolean;
+  /** ISO 8601 exam timestamp in IST when known */
+  exam_date?: string;
 }
 
 const MAX = 20;

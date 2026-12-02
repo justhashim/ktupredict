@@ -1,4 +1,5 @@
 import { groupHits, type IndexEntry } from './search.ts';
+import { formatExamCountdown } from '../lib/countdown.ts';
 
 const dlg = document.querySelector<HTMLDialogElement>('#palette');
 const input = document.querySelector<HTMLInputElement>('#palette-input');
@@ -46,7 +47,9 @@ if (dlg && input && list && typeof dlg.showModal === 'function') {
     const c = document.createElement('span'); c.className = 'c'; c.textContent = e.code;
     const nm = document.createElement('span'); nm.textContent = e.name;
     const st = document.createElement('span'); st.className = 'st';
-    st.textContent = e.live ? 'Forecast' : e.archive ? 'Exam over' : '';
+    const status = e.live ? 'Forecast' : e.archive ? 'Exam over' : '';
+    const examCd = e.exam_date && !e.archive ? formatExamCountdown(e.exam_date, 'short') : '';
+    st.textContent = [examCd, status].filter(Boolean).join(' · ');
     a.append(c, nm, st);
     return a;
   };

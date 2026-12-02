@@ -167,6 +167,8 @@ const ldJson = JSON.stringify({
       }
     </script>}
     <script>
+      import { initExamCountdowns } from '../scripts/countdown';
+      initExamCountdowns();
       if (import.meta.env.PUBLIC_AUDIENCE_METRICS === '1') {
         import('../scripts/audience').then(({ measure }) => measure());
       }
