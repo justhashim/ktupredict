@@ -70,17 +70,17 @@ Course pages link the syllabus, the model paper and the two series test papers f
 
 ## Deploy to Cloudflare
 
-[`wrangler.jsonc`](wrangler.jsonc) builds the static Astro site, serves `dist/` as Workers Static Assets, and routes `/api/measure` and the PostHog reverse proxy `/ph/*` to the Worker. Each asset, including each PDF, must be at most 25 MiB.
+[`wrangler.jsonc`](wrangler.jsonc) builds the static Astro site, serves `dist/` as Workers Static Assets, and routes `/api/trending` and the PostHog reverse proxy `/ph/*` to the Worker. Each asset, including each PDF, must be at most 25 MiB.
 
 ```sh
 pnpm exec wrangler login
 pnpm exec wrangler deploy
-pnpm exec wrangler secret put UPSTASH_REDIS_REST_URL
-pnpm exec wrangler secret put UPSTASH_REDIS_REST_TOKEN
+pnpm exec wrangler secret put POSTHOG_PROJECT_ID
+pnpm exec wrangler secret put POSTHOG_PERSONAL_API_KEY   # personal key scoped to Query: read, for /api/trending
 PUBLIC_POSTHOG_KEY=phc_your_project_key pnpm exec wrangler deploy
 ```
 
-Use `PUBLIC_POSTHOG_KEY` to enable PostHog EU Cloud via the first-party `/ph/*` proxy while respecting Do Not Track and Global Privacy Control (`POSTHOG_REGION` defaults to `eu`; set `PUBLIC_POSTHOG_REGION=us` and `POSTHOG_REGION=us` if using US Cloud). You can also set `PUBLIC_AUDIENCE_METRICS=1` and `PUBLIC_CLOUDFLARE_ANALYTICS_TOKEN` if needed. Use the existing Upstash REST URL and write token (formerly `KV_REST_API_URL` and `KV_REST_API_TOKEN` on Vercel) to keep the daily counters. The report's `AUDIENCE_READ_TOKEN` stays local. Set up [Cloudflare Web Analytics](https://developers.cloudflare.com/web-analytics/get-started/) for `www.ktupredict.live` in manual snippet mode, then use its public site token in the build. Manual mode lets the site respect Do Not Track and Global Privacy Control. For automatic deployments, connect `main` in Workers Builds, use `pnpm exec wrangler deploy` as the deploy command, and set the same public build variables there.
+Use `PUBLIC_POSTHOG_KEY` to enable PostHog EU Cloud via the first-party `/ph/*` proxy while respecting Do Not Track and Global Privacy Control (`POSTHOG_REGION` defaults to `eu`; set `PUBLIC_POSTHOG_REGION=us` and `POSTHOG_REGION=us` if using US Cloud). Set `PUBLIC_CLOUDFLARE_ANALYTICS_TOKEN` for Cloudflare Web Analytics. The "Trending now" list reads PostHog page views through `/api/trending`, which needs `POSTHOG_PROJECT_ID` and a `POSTHOG_PERSONAL_API_KEY` scoped to Query: read. Set up [Cloudflare Web Analytics](https://developers.cloudflare.com/web-analytics/get-started/) for `www.ktupredict.live` in manual snippet mode, then use its public site token in the build. Manual mode lets the site respect Do Not Track and Global Privacy Control. For automatic deployments, connect `main` in Workers Builds, use `pnpm exec wrangler deploy` as the deploy command, and set the same public build variables there.
 
 Before cutover, use the `workers.dev` URL to verify the pages, PDF downloads, sitemap, and `X-Robots-Tag: noindex`. To cut over, activate the `ktupredict.live` Cloudflare zone with the existing DNS records, attach `www.ktupredict.live` as the Worker's Custom Domain, and set an apex-to-`www` permanent redirect preserving the path and query string. Test HTTPS and both hostnames before detaching Vercel. After cutover, check the `www` sitemap in Google Search Console and inspect a published course URL.
 
