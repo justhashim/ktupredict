@@ -46,18 +46,17 @@ const sems = SEMESTERS.map((s) => {
   </div>
 </Base>
 <style>
-  .bhead { display: grid; gap: var(--s4); }
-  .title { display: flex; gap: var(--s4); align-items: center; }
+  .bhead { display: grid; gap: 16px; }
+  .title { display: flex; gap: 16px; align-items: center; }
   .icon { flex: none; display: grid; place-items: center; width: 36px; height: 36px; color: var(--muted); align-self: start; }
-  .title h1 { margin-bottom: var(--s1); }
-  .semgrid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: var(--s3); }
-  .semgrid li { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-sheet); transition: border-color var(--t-mid); }
+  .title h1 { margin-bottom: 4px; font-weight: 600; }
+  .semgrid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 12px; }
+  .semgrid li { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-sheet); transition: border-color var(--t-mid) var(--ease); }
   .semgrid li:hover { border-color: var(--blue); }
-  .semtile { display: grid; gap: var(--s1); padding: var(--s4); min-height: 104px; color: var(--ink); position: relative; transition: background-color var(--t-fast); }
-  .semtile { border-radius: var(--r-sheet); }
+  .semtile { display: grid; gap: 4px; padding: 16px; min-height: 104px; color: var(--ink); position: relative; border-radius: var(--r-sheet); transition: background-color var(--t-fast) var(--ease); }
   .semtile:hover { background: var(--surface-2); }
-  .semtile::after { content: ""; position: absolute; right: var(--s4); top: var(--s5); width: 8px; height: 8px; border-top: 1.5px solid var(--muted); border-right: 1.5px solid var(--muted); transform: rotate(45deg); }
-  .num { font: 600 1.25rem/1.2 var(--mono); color: var(--fg); }
+  .semtile::after { content: ""; position: absolute; right: 16px; top: 20px; width: 8px; height: 8px; border-top: 1.5px solid var(--muted); border-right: 1.5px solid var(--muted); transform: rotate(45deg); }
+  .num { font: 500 1.25rem/1.2 var(--mono); color: var(--fg); }
   .cnt { font-size: var(--fs-xs); color: var(--muted); }
   .rdy { font: 600 var(--fs-xs)/1.4 var(--font); color: var(--success); }
 </style>
