@@ -31,10 +31,10 @@ const entries = getCatalogue()
 const statusOf = (code: string) => {
   const c = courses.get(code);
   if (!c) return null;
-  return c.status === 'archive' ? 'Exam over' : c.first_exam ? 'First exam' : c.practice_forecast ? 'Practice forecast' : c.released_under_bar ? 'Released early' : 'Forecast ready';
+  return c.status === 'archive' ? 'Exam over' : c.first_exam ? 'First exam' : c.practice_forecast ? 'Practice forecast' : c.young_course ? 'New course' : c.released_under_bar ? 'Released early' : 'Forecast ready';
 };
 const statusKindOf = (st: string | null): 'past' | 'first' | 'early' | 'ok' | 'none' =>
-  st === 'Exam over' ? 'past' : st === 'First exam' || st === 'Practice forecast' ? 'first' : st === 'Released early' ? 'early' : st ? 'ok' : 'none';
+  st === 'Exam over' ? 'past' : st === 'First exam' || st === 'Practice forecast' ? 'first' : st === 'Released early' || st === 'New course' ? 'early' : st ? 'ok' : 'none';
 const ready = entries.filter((e) => courses.has(e.code));
 const rest = entries.filter((e) => !courses.has(e.code));
 const allSlotTimes = [...new Set(entries.map((e) => examDates[e.code]).filter(Boolean))]

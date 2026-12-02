@@ -74,6 +74,7 @@ export interface Course {
   practice?: PracticeMeta;
   practice_forecast?: { evidence: { label: string; url: string }[]; guide: string };
   released_under_bar?: { gain: number; needed: number; reason: string };
+  young_course?: { papers: number; needed: number; reason: string };
   preview_reasons?: string[];
   archive?: Archive;
 }

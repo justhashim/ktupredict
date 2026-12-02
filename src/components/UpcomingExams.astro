@@ -21,6 +21,7 @@ const statusOf = (code: string): { st: string | null; stKind: UpcomingStatusKind
   if (!c || c.status === 'archive') return { st: null, stKind: 'none' };
   if (c.first_exam) return { st: 'First exam', stKind: 'first' };
   if (c.practice_forecast) return { st: 'Practice forecast', stKind: 'first' };
+  if (c.young_course) return { st: 'New course', stKind: 'early' };
   if (c.released_under_bar) return { st: 'Released early', stKind: 'early' };
   return { st: 'Forecast ready', stKind: 'ok' };
 };

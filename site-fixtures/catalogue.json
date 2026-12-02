@@ -151,5 +151,14 @@
   ],
   "semester": "S5",
   "scheme": "2024"
+ },
+ {
+  "code": "YNG305",
+  "name": "Young Course Fixture",
+  "branches": [
+   "Computer Science and Engineering"
+  ],
+  "semester": "S3",
+  "scheme": "2024"
  }
 ]

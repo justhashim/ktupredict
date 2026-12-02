@@ -117,6 +117,16 @@ const description = course && hasMlResults
                 </div>
               </details>
             )
+            : course.young_course
+            ? (
+              <details class="badge-why">
+                <summary class="badge early">New course: only {course.young_course.papers} past {course.young_course.papers === 1 ? 'paper' : 'papers'} so far</summary>
+                <div class="why">
+                  <p>{course.young_course.reason}</p>
+                  <p>We normally need {course.young_course.needed} past papers to test the topic order, so this forecast has no accuracy score. Topics come from the official syllabus, the model paper and every past paper. Cover every module.</p>
+                </div>
+              </details>
+            )
             : course.released_under_bar
             ? <p class="badge early">Released early, below our usual bar</p>
             : course.status === 'live'
