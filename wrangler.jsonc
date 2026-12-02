@@ -14,8 +14,11 @@
     "not_found_handling": "404-page",
     "run_worker_first": ["/api/trending", "/api/trending/", "/ph/*"]
   },
+  // Plain variables live here, not in the dashboard: each deploy replaces dashboard variables with
+  // this list. The project ID is not a credential; POSTHOG_PERSONAL_API_KEY is a secret (wrangler secret put).
   "vars": {
-    "POSTHOG_REGION": "eu"
+    "POSTHOG_REGION": "eu",
+    "POSTHOG_PROJECT_ID": "376621"
   },
   "observability": {
     "enabled": false,
