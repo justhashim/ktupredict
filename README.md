@@ -66,6 +66,8 @@ Check the Google Form responses to see which courses people are asking for. The 
 
 Run `python3 -m exporter catalogue` to refresh [`data/catalogue.json`](data/catalogue.json). It keeps CSE, ECE, EEE, Mechanical, Civil, and Electrical and Computer Engineering (EL). The viewer doesn't yet list EL, so the exporter adds [verified EL courses](exporter/data/el_2024.json) from KTU's [2024 curriculum and semester syllabi](https://sac.ksucet.in/syllabus?dept=el), mirrored by KSU CET's Student Assist Cell. If the predictor skill lives somewhere else, pass its directory with `--skill`.
 
+Course pages link the syllabus, the model paper and the two series test papers from the [Student Assist Cell](https://sac.ksucet.in) (2024 scheme only). Run `python3 scripts/build_course_docs.py --pages` to refresh [`data/course-docs.json`](data/course-docs.json) when SAC adds papers. `--pages` needs `pdftotext` and points each syllabus link at the course's own page. Courses are matched by name within the same branch and semester, and a course with nothing on SAC shows no block.
+
 ## Deploy to Cloudflare
 
 [`wrangler.jsonc`](wrangler.jsonc) builds the static Astro site, serves `dist/` as Workers Static Assets, and routes `/api/measure` and the PostHog reverse proxy `/ph/*` to the Worker. Each asset, including each PDF, must be at most 25 MiB.
@@ -124,5 +126,6 @@ Set 1 regroups questions from the model paper. Set 2 comes from `practice.json`,
 | [`exporter/`](exporter/) | Python checks and export from predictor files to course JSON. |
 | [`courses/`](courses/) and [`data/`](data/) | Published course data and the course catalogue. |
 | [`scripts/pdf.mjs`](scripts/pdf.mjs) | Practice PDF generation. |
+| [`scripts/build_course_docs.py`](scripts/build_course_docs.py) | Syllabus and paper links from SAC, written to `data/course-docs.json`. |
 | [`worker/index.js`](worker/index.js) and [`private/`](private/) | Audience analytics: one counter endpoint and a local-only report (`pnpm run analytics`). |
 | [`tests/`](tests/) and [`tests-site/`](tests-site/) | Exporter and site tests. |

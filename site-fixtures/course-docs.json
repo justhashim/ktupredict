@@ -1,0 +1,19 @@
+{
+ "PBCST504": {
+  "syllabus": {"url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fsyllabus-cse-syllabus-s5.pdf#page=16"},
+  "model": {"url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-cse-s5-microcontrollers-2024-model-question-paper.pdf", "year": 2024},
+  "series": [
+   {"url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-cse-s5-microcontrollers-2025-series-1.pdf", "year": 2025},
+   {"url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-cse-s5-microcontrollers-2024-series-2.pdf", "year": 2024},
+   {"url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-cse-s5-microcontrollers-2023-series-3.pdf", "year": 2023}
+  ]
+ },
+ "PCCST502": {
+  "syllabus": {"url": "https://evil.example/syllabus.pdf"},
+  "model": {"url": "javascript:alert(1)"},
+  "series": [{"url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fevil.example%2Fa.pdf"}]
+ },
+ "PCEOT503": {
+  "syllabus": {"url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fsyllabus-el-syllabus-s5.pdf"}
+ }
+}
