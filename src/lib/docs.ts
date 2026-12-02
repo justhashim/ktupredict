@@ -1,8 +1,10 @@
 // Official course documents: syllabus, model question paper and the two series (internal) test papers.
 // Source: data/course-docs.json, written by scripts/build_course_docs.py from KSU Student Assist Cell,
 // CET (sac.ksucet.in). Shape, per course code:
-//   { "syllabus": { "url": "…#page=12" }, "model": { "url": "…", "year": 2025 },
-//     "series": [ { "url": "…", "year": 2025 }, { "url": "…", "year": 2024 } ] }
+//   { "syllabus": { "url": "…#page=12" }, "model": { "url": "…" },
+//     "series": [ { "url": "…", "batch": 2024, "held": "February 2025" }, { "url": "…", "batch": 2024 } ] }
+// "batch" is SAC's year: the admission year of the class that sat the paper, not when it was held.
+// "held" is the month printed on the paper, when the generator could read it.
 // A link is kept only if it passes isDocUrl, so nothing else can become an href.
 import fs from 'node:fs';
 
@@ -12,10 +14,13 @@ export interface CourseDoc {
   readonly kind: DocKind;
   readonly label: string;
   readonly href: string;
-  readonly year?: number;
+  /** "February 2025": when a series paper was held */
+  readonly held?: string;
+  /** 2024: the batch that sat it, used when the paper names no date */
+  readonly batch?: number;
 }
 
-interface RawDoc { readonly url?: unknown; readonly year?: unknown }
+interface RawDoc { readonly url?: unknown; readonly batch?: unknown; readonly held?: unknown }
 interface RawDocs { readonly syllabus?: RawDoc; readonly model?: RawDoc; readonly series?: readonly RawDoc[] }
 
 const MAX_SERIES = 2;
@@ -54,13 +59,23 @@ const readAll = (): Readonly<Record<string, RawDocs>> => {
   return data;
 };
 
-const yearOf = (raw: RawDoc): number | undefined =>
-  typeof raw.year === 'number' && Number.isInteger(raw.year) ? raw.year : undefined;
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const MIN_YEAR = 2000;
+const MAX_YEAR = 2099;
+const isYear = (n: unknown): n is number => typeof n === 'number' && Number.isInteger(n) && n >= MIN_YEAR && n <= MAX_YEAR;
+
+/** "February 2025" passes; "Feb 2025", "February" or "2025" do not. */
+const heldOf = (value: unknown): string | undefined => {
+  if (typeof value !== 'string') return undefined;
+  const [month, year, ...rest] = value.split(' ');
+  return rest.length === 0 && MONTHS.includes(month) && isYear(Number(year)) ? value : undefined;
+};
 
 const toDoc = (kind: DocKind, label: string, raw: RawDoc | undefined): CourseDoc | null => {
   if (!raw || typeof raw !== 'object' || !isDocUrl(raw.url)) return null;
-  const year = yearOf(raw);
-  return { kind, label, href: raw.url, ...(year ? { year } : {}) };
+  if (kind !== 'series') return { kind, label, href: raw.url };
+  const held = heldOf(raw.held);
+  return { kind, label, href: raw.url, ...(held ? { held } : {}), ...(isYear(raw.batch) ? { batch: raw.batch } : {}) };
 };
 
 /** The documents available for a course, in reading order. Empty when none are listed or none are valid. */

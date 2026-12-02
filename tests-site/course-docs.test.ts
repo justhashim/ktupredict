@@ -29,9 +29,12 @@ test('a course with documents lists syllabus, model paper and two series papers'
   const text = textOf(block);
   assert.ok(text.startsWith('Syllabus and papers'), text);
   assert.ok(text.includes('Syllabus PDF (opens in a new tab) Official KTU, from page 16'), text);
-  assert.ok(text.includes('Model paper PDF (opens in a new tab) Official KTU, 2024'), text);
-  assert.ok(text.includes('Series test 1 PDF (opens in a new tab) CET internal exam, 2025'), text);
-  assert.ok(text.includes('Series test 2 PDF (opens in a new tab) CET internal exam, 2024'), text);
+  // The model paper is KTU's sample for the scheme, not a sitting: no year.
+  assert.ok(text.includes('Model paper PDF (opens in a new tab) Official KTU Series'), text);
+  // A series paper shows the month it was held, or its batch when the date is missing or malformed.
+  assert.ok(text.includes('Series test 1 PDF (opens in a new tab) CET internal exam, February 2025'), text);
+  assert.ok(text.includes('Series test 2 PDF (opens in a new tab) CET internal exam, 2024 batch'), text);
+  assert.ok(!text.includes('Feb 2025'), text);
   assert.ok(text.includes('From KSU Student Assist Cell, CET'), text);
   const links = hrefs(block);
   assert.equal(links.length, SHOWN_DOCS);
