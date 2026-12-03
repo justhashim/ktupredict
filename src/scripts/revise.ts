@@ -5,7 +5,7 @@
 // - the next unrevised topic is always named and linked (an open loop is easier to come back to);
 // - the forecast's own top-N cut is a first, nearer goal on the bar (effort rises near a goal);
 // - "only N left" appears once the end is close, and finishing says what it bought.
-import { migrate, readAll, save, type PageTopic } from './progress.ts';
+import { migrate, readAll, save, type PageTopic, type PastOrders } from './progress.ts';
 
 const NEAR = 5;
 // Distributed practice: a topic revised this long ago is due for another look.
@@ -42,7 +42,15 @@ if (root && code && meter && toggles.length > 0) {
   const idOf = (b: HTMLButtonElement): string => topics.find((t) => t.rank === Number(b.dataset.done))?.id ?? '';
   // Ticks are kept by topic ID, so a re-export that reorders topics leaves them on their topics. Older
   // rank-based ticks move onto IDs here, or are cleared once if they were saved against another order.
-  const { doneAt: savedAt, cleared } = migrate(readAll()[code], topics, meter.dataset.order);
+  const past = ((): PastOrders => {
+    try {
+      const raw: unknown = JSON.parse(meter.dataset.pastOrders ?? '[]');
+      return Array.isArray(raw) ? (raw as PastOrders) : [];
+    } catch {
+      return [];
+    }
+  })();
+  const { doneAt: savedAt, cleared } = migrate(readAll()[code], topics, meter.dataset.order, past);
   const doneAt = new Map(savedAt);
   const done = new Set(doneAt.keys());
   const isDue = (id: string): boolean => done.has(id) && Date.now() - (doneAt.get(id) ?? Date.now()) >= REVIEW_AFTER_MS;
