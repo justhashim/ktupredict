@@ -17,13 +17,16 @@ def main(argv: list[str] | None = None) -> int:
     ex.add_argument("--archive", type=Path, default=None, help="archive courses file (default: exporter/data/archive.json)")
     ex.add_argument("--no-drive", action="store_true", help="do not look up Drive links for notes")
     ex.add_argument("--preview", action="store_true", help="also write failing courses, to courses-preview/")
+    ex.add_argument("--news", type=Path, default=Path("data/news.json"), help="site news list; newly live courses are added (not with --preview)")
     cat = sub.add_parser("catalogue", help="snapshot the ktunotes course list for the core branches")
     cat.add_argument("--skill", type=Path, default=Path.home() / ".claude/skills/ktu-exam-predictor")
     cat.add_argument("--out", type=Path, default=Path("data/catalogue.json"))
     args = ap.parse_args(argv)
     if args.cmd == "export":
         from .export import DEFAULT_ARCHIVE, DEFAULT_OVERRIDES, OverrideError, report, run_export
+        from .news import ist_today, record_new_courses, snapshot_statuses
 
+        before = snapshot_statuses(args.out)
         try:
             results = run_export(args.study, args.out, args.catalogue, args.preview, args.overrides or DEFAULT_OVERRIDES,
                                  args.archive or DEFAULT_ARCHIVE, drive=not args.no_drive)
@@ -31,6 +34,9 @@ def main(argv: list[str] | None = None) -> int:
             print(f"error: {e}", file=sys.stderr)
             return 1
         print("\n".join(report(results)))
+        if not args.preview:
+            for code in record_new_courses(before, args.out, args.news, ist_today()):
+                print(f"NEWS {code}")
         return 0
     from .catalogue import run_catalogue
 
