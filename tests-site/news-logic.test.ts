@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { courseInfoMap, forCourse, freshUpdates, getNews, type CourseInfo, type NewsItem } from '../src/lib/news.ts';
+import { branchLabel, courseInfoMap, forCourse, freshRows, freshUpdates, getNews, type CourseInfo, type NewsItem } from '../src/lib/news.ts';
 import type { CatalogueEntry, Course } from '../src/lib/courses.ts';
 
 const CSE = 'cse';
@@ -26,7 +26,7 @@ test('fresh window is 14 days', () => {
 
 test('a single course update names the course and what it has', () => {
   const [u] = freshUpdates([course('PBCST504', '2026-12-03', 'important topics and 2 practice papers')], '2026-12-03', info, noExam);
-  assert.equal(u.message, 'PBCST504 Microcontrollers: important topics and 2 practice papers.');
+  assert.equal(u.message, 'Microcontrollers: important topics and 2 practice papers.');
   assert.equal(u.url, '/PBCST504/');
   assert.equal(u.id, '2026-12-03-pbcst504');
   assert.deepEqual(u.branches, [CSE]);
@@ -37,7 +37,7 @@ test('a single course update names the course and what it has', () => {
 test('same-day course items group', () => {
   const ups = freshUpdates([course('YNG305', '2026-12-03'), course('ECE501', '2026-12-03'), course('PBCST504', '2026-12-03')], '2026-12-03', info, noExam);
   assert.equal(ups.length, 1);
-  assert.equal(ups[0].message, '3 new courses: ECE501, PBCST504, YNG305');
+  assert.equal(ups[0].message, 'Signals, plus 2 more subjects');
   assert.equal(ups[0].url, '/news/');
   assert.equal(ups[0].id, '2026-12-03-group-ece501-pbcst504-yng305');
   assert.deepEqual([...ups[0].branches].sort(), [CSE, 'ece']);
@@ -55,17 +55,17 @@ test('general updates stay separate and are general, newest first', () => {
 test('exam suffix only within 7 days and not past', () => {
   const exam = (code: string) => (code === 'PBCST504' ? '2026-12-05T13:30:00+05:30' : null);
   const msg = (today: string) => freshUpdates([course('PBCST504', '2026-11-25')], today, info, exam)[0]?.message;
-  assert.equal(msg('2026-12-03'), 'PBCST504 Microcontrollers: important topics. Exam Sat 5 Dec');
-  assert.equal(msg('2026-12-05'), 'PBCST504 Microcontrollers: important topics. Exam Sat 5 Dec');
-  assert.equal(msg('2026-11-27'), 'PBCST504 Microcontrollers: important topics.');
-  assert.equal(msg('2026-12-06'), 'PBCST504 Microcontrollers: important topics.');
+  assert.equal(msg('2026-12-03'), 'Microcontrollers: important topics. Exam Sat 5 Dec');
+  assert.equal(msg('2026-12-05'), 'Microcontrollers: important topics. Exam Sat 5 Dec');
+  assert.equal(msg('2026-11-27'), 'Microcontrollers: important topics.');
+  assert.equal(msg('2026-12-06'), 'Microcontrollers: important topics.');
 });
 
 test('forCourse shows only same-semester, shared-branch course news, never the page itself', () => {
   const items = [course('PBCST504', '2026-12-03'), course('YNG305', '2026-12-03'), general('g1', '2026-12-03', 'Results')];
   const pb = { code: 'PBCST504', semester: 'S5', branches: [CSE] };
-  assert.equal(forCourse(items, '2026-12-03', info, noExam, pb)?.message, 'YNG305 Young Course Fixture: important topics.');
-  assert.equal(forCourse(items, '2026-12-03', info, noExam, { ...pb, code: 'OTHER' })?.message, '2 new courses: PBCST504, YNG305');
+  assert.equal(forCourse(items, '2026-12-03', info, noExam, pb)?.message, 'Young Course Fixture: important topics.');
+  assert.equal(forCourse(items, '2026-12-03', info, noExam, { ...pb, code: 'OTHER' })?.message, 'Microcontrollers, plus 1 more subject');
   assert.equal(forCourse(items, '2026-12-03', info, noExam, { ...pb, code: 'OTHER', semester: 'S3' }), null);
   assert.equal(forCourse(items, '2026-12-03', info, noExam, { ...pb, code: 'OTHER', branches: ['ece'] }), null);
   assert.equal(forCourse(items, '2026-12-03', info, noExam, { ...pb, code: 'OTHER', branches: [] }), null);
@@ -75,7 +75,7 @@ test('forCourse shows only same-semester, shared-branch course news, never the p
 test('unknown course still renders from stored name, never on course pages', () => {
   const gone: NewsItem = { id: 'x', date: '2026-12-03', kind: 'course', code: 'GONE1', name: 'Removed Course', text: 'important topics', url: '/GONE1/' };
   const [u] = freshUpdates([gone], '2026-12-03', () => undefined, noExam);
-  assert.equal(u.message, 'GONE1 Removed Course: important topics.');
+  assert.equal(u.message, 'Removed Course: important topics.');
   assert.deepEqual(u.branches, []);
   assert.equal(forCourse([gone], '2026-12-03', () => undefined, noExam, { code: 'A', semester: 'S5', branches: [CSE] }), null);
 });
@@ -128,7 +128,7 @@ test('updates carry their item ids, a short phone message and when they stop bei
   const exam = (code: string) => (code === 'PBCST504' ? '2026-12-05T13:30:00+05:30' : null);
   const [single] = freshUpdates([course('PBCST504', '2026-12-03', 'important topics and 2 practice papers')], '2026-12-03', info, exam);
   assert.deepEqual(single.items, ['2026-12-03-pbcst504']);
-  assert.equal(single.short, 'PBCST504 forecast is live. Exam Sat 5 Dec');
+  assert.equal(single.short, 'Microcontrollers is ready. Exam Sat 5 Dec');
   assert.equal(single.until, '2026-12-17');
   assert.equal(single.exam, '2026-12-05');
   const [two] = freshUpdates([course('PBCST504', '2026-12-03'), course('YNG305', '2026-12-03')], '2026-12-03', info, exam);
@@ -136,8 +136,43 @@ test('updates carry their item ids, a short phone message and when they stop bei
   assert.equal(two.short, two.message);
   assert.equal(two.exam, null);
   const [three] = freshUpdates([course('PBCST504', '2026-12-03'), course('YNG305', '2026-12-03'), course('ECE501', '2026-12-03')], '2026-12-03', info, exam);
-  assert.equal(three.short, '3 new courses');
+  assert.equal(three.short, three.message);
   const [g] = freshUpdates([general('g1', '2026-12-03', 'Results page updated')], '2026-12-03', info, exam);
   assert.deepEqual(g.items, ['g1']);
   assert.equal(g.short, 'Results page updated');
+});
+
+test('branchLabel lists one or two branches, counts more, and says all six', () => {
+  assert.equal(branchLabel([]), '');
+  assert.equal(branchLabel(['cse']), 'CSE');
+  assert.equal(branchLabel(['cse', 'ece']), 'CSE, ECE');
+  assert.equal(branchLabel(['cse', 'ece', 'me']), '3 branches');
+  assert.equal(branchLabel(['cse', 'ece', 'eee', 'me', 'ce', 'el']), 'All branches');
+});
+
+test('freshRows names courses with semester and branch, never codes', () => {
+  const exam = (code: string) => (code === 'PBCST504' ? '2026-12-05T13:30:00+05:30' : null);
+  const items = [course('PBCST504', '2026-12-03'), course('YNG305', '2026-12-03'), general('g1', '2026-12-02', 'Results page updated')];
+  const rows = freshRows(items, '2026-12-03', info, exam);
+  assert.deepEqual(rows.map((r) => r.title), ['Microcontrollers', 'Young Course Fixture', 'Results page updated']);
+  assert.deepEqual(rows.map((r) => r.meta), ['S5 · CSE', 'S5 · CSE', 'Update']);
+  assert.equal(rows[0].examText, 'Exam Sat 5 Dec');
+  assert.equal(rows[0].exam, '2026-12-05');
+  assert.equal(rows[0].until, '2026-12-17');
+  assert.equal(rows[0].url, '/PBCST504/');
+  assert.deepEqual(rows[0].branches, [CSE]);
+  assert.equal(rows[2].general, true);
+  assert.equal(rows[1].examText, '');
+});
+
+test('freshRows drops stale items', () => {
+  const rows = freshRows([course('PBCST504', '2026-12-06'), course('YNG305', '2026-12-05')], '2026-12-20', info, noExam);
+  assert.deepEqual(rows.map((r) => r.id), ['2026-12-06-pbcst504']);
+});
+
+test('a row for a removed course uses the stored name and empty meta', () => {
+  const gone: NewsItem = { id: 'x', date: '2026-12-03', kind: 'course', code: 'GONE1', name: 'Removed Course', text: 'important topics', url: '/GONE1/' };
+  const [row] = freshRows([gone], '2026-12-03', () => undefined, noExam);
+  assert.equal(row.title, 'Removed Course');
+  assert.equal(row.meta, '');
 });

@@ -16,7 +16,7 @@ const candidates = (html: string, kind = 'news-strip') =>
       hidden: open.includes(' hidden'), text: textOf(m[0]) };
   });
 
-const GROUP = '2 new courses: PBCST504, YNG305';
+const GROUP = 'Microcontrollers, plus 1 more subject';
 const NONEWS = path.resolve('dist-test-nonews');
 
 const EXAMNEWS = path.resolve('dist-test-examnews');
@@ -68,7 +68,7 @@ test('course page shows only same-semester, shared-branch news', () => {
   assert.ok(daa[0].text.includes(GROUP));
   const pb = candidates(readPage('PBCST504'));
   assert.equal(pb.length, 1);
-  assert.ok(pb[0].text.startsWith('New YNG305 Young Course Fixture: important topics.'), pb[0].text);
+  assert.ok(pb[0].text.startsWith('New Young Course Fixture: important topics.'), pb[0].text);
   // PCEOT501 is an S5 Electrical and Computer course: no shared branch. BTK101 has no semester or branch.
   assert.equal(candidates(readPage('PCEOT501')).length, 0);
   assert.equal(candidates(readPage('BTK101')).length, 0);
@@ -113,7 +113,7 @@ test('a past exam date drops out of the update in the browser', async () => {
     await ctx.clock.setFixedTime(new Date('2026-12-04T10:00:00+05:30'));
     await page.reload();
     const text = await page.locator('aside.news-strip:visible').innerText();
-    assert.match(text, /PBCST504 Microcontrollers/);
+    assert.match(text, /Microcontrollers: important topics/);
     assert.doesNotMatch(text, /Exam/);
   } finally {
     await browser.close();
