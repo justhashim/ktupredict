@@ -40,9 +40,26 @@ def course_item(course: dict, date: str) -> dict:
             "name": course["name"], "text": text, "url": f"/{code}/"}
 
 
+class NewsError(Exception):
+    pass
+
+
+def load_news(news_path: Path) -> list:
+    """The news list, [] when the file is missing; NewsError when it is not a JSON list."""
+    if not news_path.exists():
+        return []
+    try:
+        items = json.loads(news_path.read_text())
+    except ValueError as e:
+        raise NewsError(f"{news_path} is not valid JSON: {e}") from e
+    if not isinstance(items, list):
+        raise NewsError(f"{news_path} must be a JSON list of news items")
+    return items
+
+
 def record_new_courses(before: dict[str, str], out_dir: Path, news_path: Path, today: str) -> list[str]:
     """Prepend one item per course that is live now but was missing or not live before; return their codes."""
-    items = json.loads(news_path.read_text()) if news_path.exists() else []
+    items = load_news(news_path)
     known = {i.get("code") for i in items if isinstance(i, dict)}
     new = [c for code, c in sorted(_courses(out_dir).items())
            if c.get("status") == "live" and before.get(code) != "live" and code not in known]

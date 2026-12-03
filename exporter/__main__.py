@@ -24,8 +24,14 @@ def main(argv: list[str] | None = None) -> int:
     args = ap.parse_args(argv)
     if args.cmd == "export":
         from .export import DEFAULT_ARCHIVE, DEFAULT_OVERRIDES, OverrideError, report, run_export
-        from .news import ist_today, record_new_courses, snapshot_statuses
+        from .news import NewsError, ist_today, load_news, record_new_courses, snapshot_statuses
 
+        if not args.preview:
+            try:
+                load_news(args.news)  # fail before any course goes live without its news item
+            except NewsError as e:
+                print(f"error: {e}", file=sys.stderr)
+                return 1
         before = snapshot_statuses(args.out)
         try:
             results = run_export(args.study, args.out, args.catalogue, args.preview, args.overrides or DEFAULT_OVERRIDES,

@@ -122,6 +122,18 @@ class NewsCliTests(unittest.TestCase):
         self.run_cli("--news", str(preview), "--preview")
         self.assertFalse(preview.exists())
 
+    def test_cli_refuses_a_broken_news_file_before_exporting(self):
+        for bad in ("{not json", '{"a": 1}'):
+            news = self.tmp / "news.json"
+            news.write_text(bad)
+            err = io.StringIO()
+            with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(err):
+                rc = main(["export", "--study", str(FIX), "--out", str(self.tmp / "courses"),
+                           "--catalogue", str(FIX / "catalogue.json"), "--no-drive", "--news", str(news)])
+            self.assertEqual(rc, 1)
+            self.assertIn(str(news), err.getvalue())
+            self.assertFalse((self.tmp / "courses").exists(), "no course goes live without its news item")
+
 
 if __name__ == "__main__":
     unittest.main()
