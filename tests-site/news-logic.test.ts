@@ -3,14 +3,15 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { forCourse, freshUpdates, getNews, type CourseInfo, type NewsItem } from '../src/lib/news.ts';
+import { courseInfoMap, forCourse, freshUpdates, getNews, type CourseInfo, type NewsItem } from '../src/lib/news.ts';
+import type { CatalogueEntry, Course } from '../src/lib/courses.ts';
 
 const CSE = 'cse';
 const INFO: Record<string, CourseInfo> = {
-  PBCST504: { name: 'Microcontrollers', branches: [CSE], semester: 'S5' },
-  YNG305: { name: 'Young Course Fixture', branches: [CSE], semester: 'S5' },
-  ECE501: { name: 'Signals', branches: ['ece'], semester: 'S5' },
-  S3X: { name: 'Third Sem', branches: [CSE], semester: 'S3' },
+  PBCST504: { name: 'Microcontrollers', branches: [CSE], semester: 'S5', scheme: '2024' },
+  YNG305: { name: 'Young Course Fixture', branches: [CSE], semester: 'S5', scheme: '2024' },
+  ECE501: { name: 'Signals', branches: ['ece'], semester: 'S5', scheme: '2024' },
+  S3X: { name: 'Third Sem', branches: [CSE], semester: 'S3', scheme: '2024' },
 };
 const info = (code: string) => INFO[code];
 const noExam = () => null;
@@ -95,4 +96,48 @@ test('missing or invalid news file gives []', () => {
     if (saved === undefined) delete process.env.NEWS; else process.env.NEWS = saved;
     fs.rmSync(dir, { recursive: true, force: true });
   }
+});
+
+test('forCourse never shows another scheme\'s courses', () => {
+  const items = [course('YNG305', '2026-12-03')];
+  const place = { code: 'CST305', semester: 'S5', branches: [CSE] };
+  assert.equal(forCourse(items, '2026-12-03', info, noExam, { ...place, scheme: '2019' }), null);
+  assert.equal(forCourse(items, '2026-12-03', info, noExam, { ...place, scheme: '2024' })?.codes[0], 'YNG305');
+  assert.equal(forCourse(items, '2026-12-03', info, noExam, place)?.codes[0], 'YNG305', 'unknown scheme does not block');
+});
+
+test('course info takes branches from the catalogue and semester from the course, like the course page', () => {
+  const cat = [
+    { code: 'A', name: 'Cat A', branches: ['Electrical and Computer Engineering'], semester: 'S5', scheme: '2024' },
+    { code: 'Y', name: 'Cat Y', branches: ['Computer Science and Engineering'], semester: 'S3', scheme: '2024' },
+    { code: 'C', name: 'Cat only', branches: ['Civil Engineering'], semester: 'S5', scheme: '2019' },
+  ] as CatalogueEntry[];
+  const courses = [
+    { code: 'A', name: 'Course A', branches: [], semester: null, scheme: '2024' },
+    { code: 'Y', name: 'Course Y', branches: [], semester: 'S5', scheme: '2024' },
+    { code: 'B', name: 'Course B', branches: ['Computer Science and Engineering'], semester: 'S5', scheme: '2024' },
+  ] as unknown as Course[];
+  const map = courseInfoMap(cat, courses);
+  assert.deepEqual(map.get('A'), { name: 'Course A', branches: ['el'], semester: 'S5', scheme: '2024' });
+  assert.deepEqual(map.get('Y'), { name: 'Course Y', branches: [CSE], semester: 'S5', scheme: '2024' });
+  assert.deepEqual(map.get('B'), { name: 'Course B', branches: [CSE], semester: 'S5', scheme: '2024' });
+  assert.deepEqual(map.get('C'), { name: 'Cat only', branches: ['ce'], semester: 'S5', scheme: '2019' });
+});
+
+test('updates carry their item ids, a short phone message and when they stop being true', () => {
+  const exam = (code: string) => (code === 'PBCST504' ? '2026-12-05T13:30:00+05:30' : null);
+  const [single] = freshUpdates([course('PBCST504', '2026-12-03', 'important topics and 2 practice papers')], '2026-12-03', info, exam);
+  assert.deepEqual(single.items, ['2026-12-03-pbcst504']);
+  assert.equal(single.short, 'PBCST504 forecast is live. Exam Sat 5 Dec');
+  assert.equal(single.until, '2026-12-17');
+  assert.equal(single.exam, '2026-12-05');
+  const [two] = freshUpdates([course('PBCST504', '2026-12-03'), course('YNG305', '2026-12-03')], '2026-12-03', info, exam);
+  assert.deepEqual(two.items, ['2026-12-03-pbcst504', '2026-12-03-yng305']);
+  assert.equal(two.short, two.message);
+  assert.equal(two.exam, null);
+  const [three] = freshUpdates([course('PBCST504', '2026-12-03'), course('YNG305', '2026-12-03'), course('ECE501', '2026-12-03')], '2026-12-03', info, exam);
+  assert.equal(three.short, '3 new courses');
+  const [g] = freshUpdates([general('g1', '2026-12-03', 'Results page updated')], '2026-12-03', info, exam);
+  assert.deepEqual(g.items, ['g1']);
+  assert.equal(g.short, 'Results page updated');
 });

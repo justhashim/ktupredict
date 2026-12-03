@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { BRANCHES } from './branches.ts';
-import { getCatalogue, getCourses, getExamDate } from './courses.ts';
+import { getCatalogue, getCourses, getExamDate, type CatalogueEntry, type Course } from './courses.ts';
 
 /** One entry in data/news.json (newest first). Course items keep the name so they still read well if the course leaves the site. */
 export interface NewsItem {
@@ -11,11 +11,17 @@ export interface NewsItem {
 /** What a visitor may see: one item, or several same-day new courses grouped. */
 export interface Update {
   id: string; date: string; message: string; url: string;
+  /** the same message for phones: at most about two lines */
+  short: string;
+  /** the news items it stands for, so a dismissal on one page holds on every page */
+  items: string[];
+  /** last day (IST) it may show, and the exam day (IST) its "Exam ..." text refers to */
+  until: string; exam: string | null; examText: string;
   codes: string[]; branches: string[]; semesters: string[]; general: boolean;
 }
 /** Branches are slugs (cse, ece, ...). */
-export interface CourseInfo { name: string; branches: string[]; semester: string }
-export interface CoursePlace { code: string; semester: string; branches: string[] }
+export interface CourseInfo { name: string; branches: string[]; semester: string; scheme?: string }
+export interface CoursePlace { code: string; semester: string; branches: string[]; scheme?: string | null }
 
 type Info = (code: string) => CourseInfo | undefined;
 type ExamDate = (code: string) => string | null;
@@ -55,11 +61,15 @@ const examLabel = (iso: string): string =>
   new Intl.DateTimeFormat('en-IN', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'Asia/Kolkata' })
     .format(new Date(iso)).replaceAll(',', '');
 
-function examSuffix(code: string, today: string, examDate: ExamDate): string {
+const addDays = (date: string, n: number): string => new Date(Date.parse(date) + n * DAY_MS).toISOString().slice(0, 10);
+
+/** The exam day and its label when the exam is today or within the next week, else null. */
+function soonExam(code: string, today: string, examDate: ExamDate): { day: string; text: string } | null {
   const iso = examDate(code);
-  if (!iso) return '';
-  const until = daysBetween(today, istDay(new Date(iso)));
-  return until >= 0 && until <= EXAM_SOON_DAYS ? ` Exam ${examLabel(iso)}` : '';
+  if (!iso) return null;
+  const day = istDay(new Date(iso));
+  const until = daysBetween(today, day);
+  return until >= 0 && until <= EXAM_SOON_DAYS ? { day, text: `Exam ${examLabel(iso)}` } : null;
 }
 
 /** Fresh updates, newest first: same-day course items grouped, general items kept apart. */
@@ -67,7 +77,8 @@ export function freshUpdates(items: NewsItem[], today: string, info: Info, examD
   keep: (item: NewsItem) => boolean = () => true): Update[] {
   const fresh = items.filter((i) => keep(i) && daysBetween(i.date, today) >= 0 && daysBetween(i.date, today) <= FRESH_DAYS);
   const general: Update[] = fresh.filter((i) => i.kind !== 'course' || !i.code).map((item) => ({
-    id: item.id, date: item.date, message: item.text, url: item.url, codes: [], branches: [], semesters: [], general: true,
+    id: item.id, date: item.date, message: item.text, short: item.text, url: item.url, items: [item.id],
+    until: addDays(item.date, FRESH_DAYS), exam: null, examText: '', codes: [], branches: [], semesters: [], general: true,
   }));
   const courseItems = fresh.filter((i) => i.kind === 'course' && !!i.code);
   const days = [...new Set(courseItems.map((i) => i.date))];
@@ -84,15 +95,18 @@ function dayUpdate(group: NewsItem[], date: string, today: string, info: Info, e
   const infos = codes.map(info);
   const branches = [...new Set(infos.flatMap((c) => c?.branches ?? []))];
   const semesters = [...new Set(infos.flatMap((c) => (c?.semester ? [c.semester] : [])))];
-  const base = { date, codes, branches, semesters, general: false };
+  const base = { date, codes, branches, semesters, general: false, items: sorted.map((i) => i.id), until: addDays(date, FRESH_DAYS) };
   if (sorted.length > 1) {
-    return { ...base, id: `${date}-group-${codes.map((c) => c.toLowerCase()).join('-')}`,
-      message: `${codes.length} new courses: ${codes.join(', ')}`, url: '/news/' };
+    const message = `${codes.length} new courses: ${codes.join(', ')}`;
+    return { ...base, id: `${date}-group-${codes.map((c) => c.toLowerCase()).join('-')}`, message,
+      short: codes.length > 2 ? `${codes.length} new courses` : message, url: '/news/', exam: null, examText: '' };
   }
   const [item] = sorted;
   const title = [item.code, infos[0]?.name ?? item.name].filter(Boolean).join(' ');
-  return { ...base, id: item.id, url: item.url,
-    message: `${title}: ${item.text}.${examSuffix(codes[0], today, examDate)}` };
+  const exam = soonExam(codes[0], today, examDate);
+  const suffix = exam ? ` ${exam.text}` : '';
+  return { ...base, id: item.id, url: item.url, exam: exam?.day ?? null, examText: exam?.text ?? '',
+    message: `${title}: ${item.text}.${suffix}`, short: `${item.code} forecast is live.${suffix}` };
 }
 
 /** The one update to show on a course page: another course for the same semester and a shared branch. */
@@ -100,7 +114,8 @@ export function forCourse(items: NewsItem[], today: string, info: Info, examDate
   const keep = (i: NewsItem): boolean => {
     if (i.kind !== 'course' || !i.code || i.code === course.code) return false;
     const c = info(i.code);
-    return !!c && c.semester === course.semester && c.branches.some((b) => course.branches.includes(b));
+    const sameScheme = !c?.scheme || !course.scheme || c.scheme === course.scheme;
+    return !!c && sameScheme && c.semester === course.semester && c.branches.some((b) => course.branches.includes(b));
   };
   return freshUpdates(items, today, info, examDate, keep)[0] ?? null;
 }
@@ -108,13 +123,27 @@ export function forCourse(items: NewsItem[], today: string, info: Info, examDate
 const slugsOf = (names: string[]): string[] =>
   names.flatMap((n) => BRANCHES.filter((b) => b.name === n).map((b) => b.slug));
 
-/** Course facts for news, from the courses on the site, else the catalogue. */
+/**
+ * Course facts for news, chosen the way the course page chooses them: branches from the catalogue
+ * (course files may list none), name, semester and scheme from the course file when it has them.
+ */
+export function courseInfoMap(catalogue: CatalogueEntry[], courses: Course[]): Map<string, CourseInfo> {
+  const entries = new Map(catalogue.map((e) => [e.code, e]));
+  const files = new Map(courses.map((c) => [c.code, c]));
+  return new Map([...new Set([...entries.keys(), ...files.keys()])].map((code): [string, CourseInfo] => {
+    const e = entries.get(code);
+    const c = files.get(code);
+    return [code, {
+      name: c?.name ?? e?.name ?? '',
+      branches: slugsOf(e?.branches ?? c?.branches ?? []),
+      semester: c?.semester ?? e?.semester ?? '',
+      scheme: c?.scheme ?? e?.scheme ?? '',
+    }];
+  }));
+}
+
 function siteInfo(): Info {
-  // Courses on the site come last so they win over the catalogue.
-  const map = new Map<string, CourseInfo>([
-    ...getCatalogue().map((c): [string, CourseInfo] => [c.code, { name: c.name, branches: slugsOf(c.branches), semester: c.semester }]),
-    ...getCourses().map((c): [string, CourseInfo] => [c.code, { name: c.name, branches: slugsOf(c.branches), semester: c.semester ?? '' }]),
-  ]);
+  const map = courseInfoMap(getCatalogue(), getCourses());
   return (code) => map.get(code);
 }
 
@@ -124,8 +153,8 @@ export function siteUpdates(): Update[] {
 }
 
 /** The update for a course page (branches as full names, as courses store them), or null. */
-export function courseUpdate(course: { code: string; semester: string | null; branches: string[] }): Update | null {
+export function courseUpdate(course: { code: string; semester: string | null; branches: string[]; scheme?: string | null }): Update | null {
   if (!course.semester) return null;
   return forCourse(getNews(), buildDate(), siteInfo(), getExamDate,
-    { code: course.code, semester: course.semester, branches: slugsOf(course.branches) });
+    { code: course.code, semester: course.semester, branches: slugsOf(course.branches), scheme: course.scheme });
 }

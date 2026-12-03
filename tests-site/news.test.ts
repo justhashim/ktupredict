@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
-import { readPage, textOf } from './helpers.ts';
+import { chromium } from 'playwright';
+import { readPage, serveDist, textOf } from './helpers.ts';
 
 /** Every rendered update candidate (strip or pill) on a page, in document order. */
 const candidates = (html: string, kind = 'news-strip') =>
@@ -18,13 +19,20 @@ const candidates = (html: string, kind = 'news-strip') =>
 const GROUP = '2 new courses: PBCST504, YNG305';
 const NONEWS = path.resolve('dist-test-nonews');
 
-before(() => {
-  fs.rmSync(NONEWS, { recursive: true, force: true });
-  execFileSync('pnpm', ['exec', 'astro', 'build', '--outDir', NONEWS], {
+const EXAMNEWS = path.resolve('dist-test-examnews');
+/** A fixture build with a different news file. */
+const build = (outDir: string, news: string) => {
+  fs.rmSync(outDir, { recursive: true, force: true });
+  execFileSync('pnpm', ['exec', 'astro', 'build', '--outDir', outDir], {
     stdio: 'ignore',
     env: { ...process.env, PUBLIC_ADSENSE_CLIENT: 'ca-pub-0000000000000000', COURSES_DIR: 'site-fixtures/courses', CATALOGUE: 'site-fixtures/catalogue.json',
-      COURSE_DOCS: 'site-fixtures/course-docs.json', NEWS: '/nonexistent/news.json', BUILD_DATE: '2026-12-03' },
+      COURSE_DOCS: 'site-fixtures/course-docs.json', NEWS: news, BUILD_DATE: '2026-12-03' },
   });
+};
+
+before(() => {
+  build(NONEWS, '/nonexistent/news.json');
+  build(EXAMNEWS, 'site-fixtures/news-exam.json');
 });
 
 test('home has the pill above the heading and no strip', () => {
@@ -82,7 +90,7 @@ test("footer links What's new", () => {
 });
 
 test('privacy mentions the dismissed update', () => {
-  assert.ok(textOf(readPage('privacy')).includes('which site update you dismissed'));
+  assert.ok(textOf(readPage('privacy')).includes('which site updates you dismissed'));
 });
 
 test('no strip or pill when the news file is missing', () => {
@@ -90,4 +98,25 @@ test('no strip or pill when the news file is missing', () => {
   assert.equal(candidates(page('about')).length, 0);
   assert.equal(candidates(page(''), 'news-pill').length, 0);
   assert.ok(textOf(page('news')).includes('No updates yet'));
+});
+
+test('a past exam date drops out of the update in the browser', async () => {
+  assert.ok(textOf(fs.readFileSync(path.join(EXAMNEWS, 'about', 'index.html'), 'utf8')).includes('Exam Thu 3 Dec'));
+  const { base, server } = await serveDist(EXAMNEWS);
+  const browser = await chromium.launch();
+  try {
+    const ctx = await browser.newContext();
+    await ctx.clock.setFixedTime(new Date('2026-12-03T10:00:00+05:30'));
+    const page = await ctx.newPage();
+    await page.goto(`${base}/about/`);
+    assert.match(await page.locator('aside.news-strip:visible').innerText(), /Exam Thu 3 Dec/);
+    await ctx.clock.setFixedTime(new Date('2026-12-04T10:00:00+05:30'));
+    await page.reload();
+    const text = await page.locator('aside.news-strip:visible').innerText();
+    assert.match(text, /PBCST504 Microcontrollers/);
+    assert.doesNotMatch(text, /Exam/);
+  } finally {
+    await browser.close();
+    server.close();
+  }
 });
