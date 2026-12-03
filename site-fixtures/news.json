@@ -1,0 +1,6 @@
+[
+ {"id": "2026-12-03-pbcst504", "date": "2026-12-03", "kind": "course", "code": "PBCST504", "name": "Microcontrollers", "text": "important topics and 2 practice papers", "url": "/PBCST504/"},
+ {"id": "2026-12-03-yng305", "date": "2026-12-03", "kind": "course", "code": "YNG305", "name": "Young Course Fixture", "text": "important topics", "url": "/YNG305/"},
+ {"id": "2026-12-02-results", "date": "2026-12-02", "kind": "update", "text": "Results page updated", "url": "/results/"},
+ {"id": "2026-11-01-pccst502", "date": "2026-11-01", "kind": "course", "code": "PCCST502", "name": "Design and Analysis of Algorithms", "text": "important topics and 2 practice papers", "url": "/PCCST502/"}
+]
