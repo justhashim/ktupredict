@@ -1,0 +1,76 @@
+---
+// One site update: a strip under the header, or a pill above the home heading.
+// Every fresh candidate is rendered; the inline script right after them picks one before first paint
+// (by the saved branch filter and the dismissed id), so nothing shifts.
+import type { Update } from '../lib/news.ts';
+
+interface Props {
+  updates: Update[];
+  variant?: 'strip' | 'pill';
+  /** Course pages pass one already-relevant update: the saved branch filter must not hide it. */
+  filter?: boolean;
+}
+const { updates, variant = 'strip', filter = true } = Astro.props;
+---
+{updates.length > 0 && (
+  <div class:list={['news', variant]} data-news-filter={filter ? 'on' : 'off'}>
+    {updates.map((u, i) => (
+      <aside class={`news-${variant}`} aria-label="Site update" data-news-id={u.id} data-branches={u.branches.join(' ')}
+        data-general={String(u.general)} hidden={i > 0}>
+        <div class="in">
+          <a class="news-msg" href={u.url}>
+            <span class="badge">{u.general ? 'Update' : 'New'}</span>
+            <span class="text">{u.message} <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="news-all" href="/news/">All updates</a>
+          <button class="news-close" type="button" data-news-close aria-label="Dismiss this update">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg>
+          </button>
+        </div>
+      </aside>
+    ))}
+    <script is:inline>
+      (() => {
+        const box = document.currentScript.parentElement;
+        const items = [...box.querySelectorAll('[data-news-id]')];
+        const read = (key) => { try { return localStorage.getItem(key); } catch { return null; } };
+        const dismissed = read('news-dismissed');
+        const branch = box.dataset.newsFilter === 'on' ? read('ktupredict-upcoming-filter') : null;
+        const fits = (el) => !branch || branch === 'all' || el.dataset.general === 'true' || el.dataset.branches.split(' ').includes(branch);
+        const pick = items.find(fits);
+        for (const el of items) el.hidden = el !== pick || el.dataset.newsId === dismissed;
+        box.addEventListener('click', (event) => {
+          const close = event.target.closest('[data-news-close]');
+          if (!close) return;
+          const item = close.closest('[data-news-id]');
+          item.hidden = true;
+          try { localStorage.setItem('news-dismissed', item.dataset.newsId); } catch { /* storage blocked: hidden for this view only */ }
+        });
+      })();
+    </script>
+  </div>
+)}
+<style>
+  .news-strip { background: var(--accent-soft); border-bottom: 1px solid var(--line); color: var(--fg); }
+  .strip .in { max-width: calc(1160px + 2 * var(--gutter)); margin: 0 auto; padding: 0 var(--gutter); }
+  .in { display: flex; align-items: center; gap: 4px 12px; min-height: 44px; font-size: 0.875rem; line-height: 1.35; }
+  .news-msg { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px 0; color: inherit; font-weight: 600; text-decoration: none; }
+  .news-msg:hover .text, .news-msg:focus-visible .text { text-decoration: underline; text-underline-offset: 2px; }
+  .text { overflow-wrap: anywhere; }
+  .badge { flex: none; padding: 2px 8px; border-radius: 999px; background: var(--accent-fill); color: var(--accent-fill-fg); font-size: 0.75rem; font-weight: 700; letter-spacing: .02em; text-transform: uppercase; }
+  .news-all { flex: none; display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); font-weight: 600; white-space: nowrap; }
+  .news-close { flex: none; display: grid; place-items: center; width: 44px; height: 44px; margin-right: -10px; border: 0; border-radius: var(--r-ctl); background: transparent; color: var(--muted); cursor: pointer; }
+  .news-close:hover, .news-close:focus-visible { background: color-mix(in srgb, currentColor 12%, transparent); color: inherit; }
+  :global(html:not(.js)) .news-close { display: none; }
+  /* Home: a pill in the hero's own colours, above the heading. */
+  /* Sits in the home cover's grid just above the hero; pulls the hero's 40px gap in a little. */
+  .pill { display: flex; justify-content: center; max-width: 100%; margin-bottom: -16px; }
+  .news-pill { max-width: 100%; border: 1px solid var(--ink-line); border-radius: 22px; background: var(--ink-raise); color: var(--ink-fg); text-align: start; }
+  .news-pill .in { padding-left: 6px; }
+  .news-pill .badge { background: var(--ink-fg); color: var(--ink-bg); }
+  .news-pill .news-all { color: var(--ink-fg); }
+  .news-pill .news-close { margin-right: 0; color: var(--ink-muted); }
+  .news-pill .news-close:hover, .news-pill .news-close:focus-visible { color: var(--ink-fg); }
+  aside[hidden] { display: none; }
+  @media (max-width: 560px) { .news-all { display: none; } }
+</style>
