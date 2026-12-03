@@ -41,11 +41,11 @@ export function loadFixture<T = any>(name: string): T {
 const TYPES: Record<string, string> = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.xml': 'application/xml' };
 
 /** Serves dist-test on a free local port, for browser tests. */
-export async function serveDist(): Promise<{ base: string; server: http.Server }> {
+export async function serveDist(dist: string = DIST): Promise<{ base: string; server: http.Server }> {
   const server = http.createServer((req, res) => {
     const url = decodeURIComponent((req.url ?? '/').split('?')[0]);
-    let file = path.join(DIST, url);
-    if (!file.startsWith(DIST)) { res.writeHead(403).end(); return; }
+    let file = path.join(dist, url);
+    if (!file.startsWith(dist)) { res.writeHead(403).end(); return; }
     if (fs.existsSync(file) && fs.statSync(file).isDirectory()) file = path.join(file, 'index.html');
     if (!fs.existsSync(file)) { res.writeHead(404).end('nf'); return; }
     res.writeHead(200, { 'Content-Type': TYPES[path.extname(file)] ?? 'application/octet-stream' });

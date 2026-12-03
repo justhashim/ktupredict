@@ -669,3 +669,55 @@ test('news text wraps without horizontal scroll at 320px and is never ellipsised
   }
   await page.close();
 });
+
+test('the "Forecasts ready" filter is not a branch: course news still shows', async () => {
+  const ctx = await browser.newContext();
+  const page = await ctx.newPage();
+  await page.goto(`${base}/about/`);
+  await page.evaluate(() => localStorage.setItem('ktupredict-upcoming-filter', 'ready'));
+  await page.reload();
+  assert.match(await visibleNews(page).innerText(), /2 new courses: PBCST504, YNG305/);
+  await ctx.close();
+});
+
+test('a dismissal holds on every page: the same news on another page stays hidden', async () => {
+  const ctx = await browser.newContext();
+  const page = await ctx.newPage();
+  await page.goto(`${base}/PBCST504/`);
+  await page.locator('aside.news-strip:visible [data-news-close]').click();
+  await page.goto(`${base}/about/`);
+  await page.locator('aside.news-strip:visible [data-news-close]').click();
+  await page.goto(`${base}/PBCST504/`);
+  assert.equal(await visibleNews(page).count(), 0, 'YNG305 dismissed on its own page stays hidden');
+  await page.goto(`${base}/PCCST502/`);
+  assert.equal(await visibleNews(page).count(), 0, 'the group dismissed on /about/ stays hidden on a course page');
+  await page.goto(`${base}/`);
+  assert.equal(await page.locator('aside.news-pill:visible').count(), 0);
+  assert.equal(await page.locator('.news.pill').isVisible(), false, 'an empty pill leaves no gap');
+  await ctx.close();
+});
+
+test('news expires in the browser after 14 days even without a rebuild', async () => {
+  const ctx = await browser.newContext();
+  await ctx.clock.setFixedTime(new Date('2026-12-18T09:00:00+05:30'));
+  const page = await ctx.newPage();
+  await page.goto(`${base}/about/`);
+  assert.equal(await page.locator('aside.news-strip:visible').count(), 0);
+  assert.equal(await page.locator('.news.strip').isVisible(), false);
+  await page.goto(`${base}/`);
+  assert.equal(await page.locator('.news.pill').isVisible(), false);
+  await ctx.close();
+});
+
+test('on a 320px phone the update is short and at most two lines', async () => {
+  const page = await browser.newPage({ viewport: { width: 320, height: 700 } });
+  for (const route of ['/', '/about/', '/PBCST504/']) {
+    await page.goto(`${base}${route}`);
+    const text = page.locator('.news-msg:visible .text').first();
+    const [height, line] = await text.evaluate((el) => [el.getBoundingClientRect().height, parseFloat(getComputedStyle(el).lineHeight)]);
+    assert.ok(height <= line * 2 + 1, `${route}: ${height}px is more than two ${line}px lines`);
+  }
+  await page.goto(`${base}/PBCST504/`);
+  assert.match(await page.locator('.news-msg:visible').innerText(), /YNG305 forecast is live/);
+  await page.close();
+});

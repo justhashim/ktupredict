@@ -19,7 +19,7 @@ interface Props {
   /** 'off' for pages that show news themselves (home pill, /news/). */
   news?: 'strip' | 'off';
   /** On a course page: show only news for the same semester and branch, never this course. */
-  newsCourse?: { code: string; semester: string | null; branches: string[] };
+  newsCourse?: { code: string; semester: string | null; branches: string[]; scheme?: string | null };
 }
 const { title: rawTitle, description: rawDescription, noindex = false, ads = true, pageType = 'WebPage', news = 'strip', newsCourse } = Astro.props;
 const newsUpdates = news === 'off' ? [] : newsCourse ? [courseUpdate(newsCourse)].filter((u) => u !== null) : siteUpdates().slice(0, 4);
