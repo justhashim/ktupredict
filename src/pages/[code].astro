@@ -79,7 +79,7 @@ const description = course && hasMlResults
   ? `${name} (${code}): ranked topics, notes pages and ${course.backup ? 'two predicted papers' : 'a predicted paper'} for the KTU exam.`
   : `${name} (${code}): not ready yet. Request it and the most-requested KTU courses get forecast next.`;
 ---
-<Base title={title} description={description} noindex={!course}>
+<Base title={title} description={description} noindex={!course} newsCourse={{ code, semester: (course ?? entry)!.semester, branches }}>
   <div class:list={['wrap', 'course-page', { course: !!course }]}>
     <a class="courses-back" href="/#search">
       <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7" /><path d="M19 12H5" /></svg>

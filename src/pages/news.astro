@@ -1,0 +1,39 @@
+---
+// Every site update, newest first, as written in data/news.json.
+import Base from '../layouts/Base.astro';
+import { getNews } from '../lib/news.ts';
+
+const items = getNews();
+const fmt = (d: string) => new Date(`${d}T00:00:00+05:30`).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' });
+---
+<Base title="What's new | KTUPredict" description="New course forecasts and other updates to KTUPredict, newest first." news="off">
+  <div class="wrap news-page">
+    <h1>What's new</h1>
+    {items.length === 0 ? <p class="empty">No updates yet.</p> : (
+      <ol>
+        {items.map((n) => (
+          <li>
+            <time datetime={n.date}>{fmt(n.date)}</time>
+            <p>
+              {n.kind === 'course' && n.code
+                ? <><a href={n.url}>{n.code} {n.name}</a>: {n.text}.</>
+                : <a href={n.url}>{n.text}</a>}
+            </p>
+            {n.kind === 'course' && <span class="tag">New course</span>}
+          </li>
+        ))}
+      </ol>
+    )}
+  </div>
+</Base>
+<style>
+  .news-page { max-width: 56rem; display: grid; gap: 20px; padding-block: 32px 48px; }
+  h1 { font-size: var(--fs-xl); font-weight: 600; }
+  ol { list-style: none; margin: 0; padding: 0; display: grid; }
+  li { display: grid; grid-template-columns: 7.5rem 1fr auto; gap: 4px 16px; align-items: baseline; padding: 14px 0; border-top: 1px solid var(--line); }
+  p { margin: 0; overflow-wrap: anywhere; }
+  a { font-weight: 600; }
+  time, .tag, .empty { color: var(--muted); font-size: var(--fs-xs); }
+  .empty { font-size: var(--fs-base); }
+  @media (max-width: 560px) { li { grid-template-columns: 1fr; } }
+</style>

@@ -599,3 +599,73 @@ test('upcoming exam filters are 44px and fade the edge that hides more pills', a
     await page.close();
   }
 });
+
+const visibleNews = (page: import('playwright').Page) => page.locator('aside.news-strip:visible');
+
+test('news dismiss persists and a newer update returns', async () => {
+  const ctx = await browser.newContext();
+  const page = await ctx.newPage();
+  await page.goto(`${base}/about/`);
+  await page.locator('aside.news-strip:visible [data-news-close]').click();
+  assert.equal(await visibleNews(page).count(), 0);
+  await page.reload();
+  assert.equal(await visibleNews(page).count(), 0);
+  await page.evaluate(() => localStorage.setItem('news-dismissed', '2026-11-20-older'));
+  await page.reload();
+  assert.equal(await visibleNews(page).count(), 1);
+  await ctx.close();
+});
+
+test('the saved branch filter picks the relevant update', async () => {
+  const ctx = await browser.newContext();
+  const page = await ctx.newPage();
+  await page.goto(`${base}/about/`);
+  await page.evaluate(() => localStorage.setItem('ktupredict-upcoming-filter', 'ece'));
+  await page.reload();
+  assert.match(await visibleNews(page).innerText(), /Results page updated/);
+  await page.evaluate(() => localStorage.setItem('ktupredict-upcoming-filter', 'cse'));
+  await page.reload();
+  assert.match(await visibleNews(page).innerText(), /2 new courses: PBCST504, YNG305/);
+  await page.goto(`${base}/`);
+  assert.match(await page.locator('aside.news-pill:visible').innerText(), /2 new courses/);
+  await ctx.close();
+});
+
+test('with storage blocked the strip still shows and ✕ hides it', async () => {
+  const ctx = await browser.newContext();
+  await ctx.addInitScript(() => { Object.defineProperty(window, 'localStorage', { get() { throw new DOMException('denied', 'SecurityError'); } }); });
+  const page = await ctx.newPage();
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(String(e)));
+  await page.goto(`${base}/about/`);
+  assert.equal(await visibleNews(page).count(), 1);
+  await page.locator('aside.news-strip:visible [data-news-close]').click();
+  assert.equal(await visibleNews(page).count(), 0);
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+test('news dismiss buttons are at least 44x44 on the strip and the pill', async () => {
+  const page = await browser.newPage({ viewport: { width: 375, height: 812 } });
+  for (const [route, sel] of [['/about/', 'aside.news-strip'], ['/', 'aside.news-pill']]) {
+    await page.goto(`${base}${route}`);
+    const box = await page.locator(`${sel}:visible [data-news-close]`).boundingBox();
+    assert.ok(box && box.width >= 44 && box.height >= 44, `${route}: ${JSON.stringify(box)}`);
+  }
+  await page.close();
+});
+
+test('news text wraps without horizontal scroll at 320px and is never ellipsised', async () => {
+  const page = await browser.newPage({ viewport: { width: 320, height: 700 } });
+  for (const route of ['/', '/about/', '/PBCST504/']) {
+    await page.goto(`${base}${route}`);
+    // Course pages already overflow 320px by 1px elsewhere (.tprog), so there only the strip itself is measured.
+    const w = await page.evaluate((isCourse) => [isCourse ? Math.ceil(document.querySelector('.news')!.getBoundingClientRect().right) : document.documentElement.scrollWidth, document.documentElement.clientWidth], route === '/PBCST504/');
+    assert.ok(w[0] <= w[1], `${route}: width ${w[0]} > ${w[1]}`);
+    const msg = page.locator('.news-msg:visible').first();
+    const style = await msg.evaluate((el) => [getComputedStyle(el).textOverflow, getComputedStyle(el).whiteSpace]);
+    assert.notEqual(style[0], 'ellipsis', route);
+    assert.notEqual(style[1], 'nowrap', route);
+  }
+  await page.close();
+});
