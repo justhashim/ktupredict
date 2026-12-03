@@ -21,7 +21,7 @@ const schemes = SCHEMES.map((sc) => ({ ...sc, tiles: tilesFor(sc.id) })).filter(
     <div class="cover-in">
       <section class="hero" aria-labelledby="hero-h">
         <div class="hero-copy">
-          <h1 id="hero-h">Important topics for KTU exams</h1>
+          <h1 id="hero-h" tabindex="-1">Important topics for KTU exams</h1>
           <p class="lede">Ranked topics, notes pages and practice papers for your B.Tech course, so you know what to read first.</p>
         </div>
         <div class="hero-search">
@@ -95,19 +95,21 @@ const schemes = SCHEMES.map((sc) => ({ ...sc, tiles: tilesFor(sc.id) })).filter(
 
   // "Continue revising": the courses this browser opened most recently, the next topic to read,
   // and the exam countdown as the honest reason to come back.
-  import { recent } from '../scripts/progress.ts';
+  import { hide, recent } from '../scripts/progress.ts';
   import { formatExamCountdown, isExamFinished } from '../lib/countdown.ts';
   const list = document.querySelector<HTMLUListElement>('[data-continue]');
-  const items = recent(4).filter((c) => !c.exam || !isExamFinished(c.exam));
   const span = (cls: string, text: string): HTMLSpanElement => {
     const el = document.createElement('span');
     el.className = cls;
     el.append(text);
     return el;
   };
-  if (list && items.length > 0) {
+  const renderContinue = (): void => {
+    if (!list) return;
+    const items = recent(4).filter((c) => !c.exam || !isExamFinished(c.exam));
     list.replaceChildren(...items.map((c) => {
       const li = document.createElement('li');
+      li.dataset.code = c.code;
       const a = document.createElement('a');
       a.className = 'citem';
       const done = Math.min(c.done.length, c.total);
@@ -121,11 +123,30 @@ const schemes = SCHEMES.map((sc) => ({ ...sc, tiles: tilesFor(sc.id) })).filter(
       const count = done === 0 ? 'Not started' : done >= c.total ? 'All topics revised' : `${done} of ${c.total} topics revised`;
       a.append(top, span('cname', c.name), meter, span('ccount', count));
       if (c.next && done < c.total) a.append(span('cnext', `${done === 0 ? 'Start with' : 'Next up'}: #${c.next.rank} ${c.next.name}`));
-      li.append(a);
+      // Removing hides the card only: the ticks stay, and opening the course again brings it back.
+      const rm = document.createElement('button');
+      rm.type = 'button';
+      rm.className = 'cremove';
+      rm.dataset.remove = c.code;
+      rm.setAttribute('aria-label', `Remove ${c.code} ${c.name} from Continue revising`);
+      rm.title = 'Remove from Continue revising';
+      li.append(a, rm);
       return li;
     }));
-    list.closest('#continue')?.removeAttribute('hidden');
-  }
+    list.closest('#continue')?.toggleAttribute('hidden', items.length === 0);
+  };
+  renderContinue();
+  list?.addEventListener('click', (e) => {
+    const rm = (e.target as Element | null)?.closest<HTMLButtonElement>('[data-remove]');
+    if (!rm?.dataset.remove) return;
+    const codes = [...list.querySelectorAll<HTMLElement>('li[data-code]')].map((li) => li.dataset.code);
+    const at = codes.indexOf(rm.dataset.remove);
+    hide(rm.dataset.remove);
+    renderContinue();
+    // Keep keyboard focus nearby: the next card's remove button, else the one before, else the page heading.
+    const left = list.querySelectorAll<HTMLButtonElement>('[data-remove]');
+    (left[Math.min(at, left.length - 1)] ?? document.querySelector<HTMLElement>('#hero-h'))?.focus();
+  });
 </script>
 
 <style>
@@ -160,11 +181,17 @@ const schemes = SCHEMES.map((sc) => ({ ...sc, tiles: tilesFor(sc.id) })).filter(
   .continue[hidden] { display: none; }
   .continue h2 { color: var(--ink-fg); font-size: var(--fs-md); font-weight: 700; letter-spacing: -0.01em; }
   .clist { list-style: none; margin: 0; padding: 0; width: 100%; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
-  .clist > :global(li) { flex: 1 1 15.5rem; max-width: 18rem; }
+  .clist > :global(li) { flex: 1 1 15.5rem; max-width: 18rem; position: relative; }
   @media (max-width: 479px) { .clist > :global(li) { max-width: none; } }
   .clist :global(.citem) { display: grid; align-content: start; gap: 6px; height: 100%; padding: 14px 16px 16px; border-radius: var(--r-sheet); background: var(--ink-raise); border: 1px solid var(--ink-line); color: var(--ink-fg); transition: border-color var(--t-fast) var(--ease); }
   .clist :global(.citem:hover) { border-color: var(--hl); }
-  .clist :global(.ctop) { display: flex; justify-content: space-between; gap: 8px; }
+  .clist :global(.ctop) { display: flex; justify-content: space-between; gap: 8px; padding-right: 28px; }
+  /* remove: a sibling of the card link (a button can't sit inside a link), laid over its top-right corner */
+  .clist :global(.cremove) { position: absolute; top: 4px; right: 4px; width: 36px; height: 36px; display: grid; place-items: center; padding: 0; border: 0; border-radius: var(--r-ctl); background: transparent; color: var(--ink-muted); cursor: pointer; transition: color var(--t-fast) var(--ease), background var(--t-fast) var(--ease); }
+  .clist :global(.cremove::before), .clist :global(.cremove::after) { content: ""; grid-area: 1 / 1; width: 14px; height: 1.5px; border-radius: 1px; background: currentColor; transform: rotate(45deg); }
+  .clist :global(.cremove::after) { transform: rotate(-45deg); }
+  .clist :global(.cremove:hover) { color: var(--ink-fg); background: color-mix(in srgb, var(--ink-fg) 10%, transparent); }
+  .clist :global(.cremove:focus-visible) { outline: 2px solid var(--hl); outline-offset: -2px; color: var(--ink-fg); }
   .clist :global(.ccode) { font: 500 var(--fs-xs)/1.3 var(--mono); color: var(--ink-muted); }
   .clist :global(.cexam) { font: 600 var(--fs-xs)/1.3 var(--font); color: var(--hl); white-space: nowrap; }
   .clist :global(.cnext) { margin-top: 2px; padding-top: 8px; border-top: 1px solid var(--ink-line); font-size: var(--fs-xs); color: var(--ink-fg); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
