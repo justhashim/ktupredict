@@ -81,6 +81,40 @@ test('rank-based ticks saved against another order are cleared once, not misplac
   assert.deepEqual(migrate(undefined, topics, undefined), { doneAt: new Map(), cleared: false });
 });
 
+test('rank-based ticks saved against a past order land on the topics they were made on (#118)', () => {
+  const now = page(raw);                                   // USART, Bus, LED
+  const before = page([raw[1], raw[2], raw[0]]);           // Bus, LED, USART
+  const past = [[orderKey(before.map((t) => t.name)), before.map((t) => t.id)]] as const;
+  const order = orderKey(now.map((t) => t.name));
+  const { doneAt, cleared } = migrate({ name: 'MC', total: 3, done: [1, 3], at: 9, order: orderKey(before.map((t) => t.name)) }, now, order, past);
+  assert.equal(cleared, false);
+  assert.deepEqual(new Set(doneAt.keys()), new Set([before[0].id, before[2].id]));   // Bus and USART, not USART and LED
+});
+
+test('entries saved before order keys find their past order through the saved next topic', () => {
+  const now = page(raw);
+  const before = page([raw[1], raw[2], raw[0]]);
+  const past = [['x', before.map((t) => t.id)]] as const;
+  const order = orderKey(now.map((t) => t.name));
+  const { doneAt, cleared } = migrate({ name: 'MC', total: 3, done: [1], at: 9, next: { rank: 2, name: 'LED' } }, now, order, past);
+  assert.equal(cleared, false);
+  assert.deepEqual([...doneAt.keys()], [before[0].id]);                                // Bus
+  assert.equal(migrate({ name: 'MC', total: 3, done: [1], at: 9, next: { rank: 2, name: 'Modes' } }, now, order, past).cleared, true);
+});
+
+test('past orders that fit the saved next topic but disagree on the ticked topics clear the ticks', () => {
+  const now = page([raw[2], raw[0], raw[1]]);              // LED, USART, Bus: LED is not at 3 any more
+  const a = page([raw[1], raw[0], raw[2]]);                // Bus, USART, LED
+  const b = page([raw[0], raw[1], raw[2]]);                // USART, Bus, LED: LED at 3 in both
+  const order = orderKey(now.map((t) => t.name));
+  const both = [['a', a.map((t) => t.id)], ['b', b.map((t) => t.id)]] as const;
+  const legacy = (done: number[]): CourseProgress => ({ name: 'MC', total: 3, done, at: 9, next: { rank: 3, name: 'LED' } });
+  assert.equal(migrate(legacy([1]), now, order, both).cleared, true);           // Bus or USART?
+  const agree = migrate(legacy([1, 2]), now, order, both);                       // Bus and USART either way
+  assert.equal(agree.cleared, false);
+  assert.deepEqual(new Set(agree.doneAt.keys()), new Set([a[0].id, a[1].id]));
+});
+
 test('hide takes a course off recent() but keeps its ticks; saving it again shows it', () => {
   const mem = new Map<string, string>();
   const ls = { getItem: (k: string) => mem.get(k) ?? null, setItem: (k: string, v: string) => { mem.set(k, v); } };

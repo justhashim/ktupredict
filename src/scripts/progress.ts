@@ -112,20 +112,48 @@ export const isStale = (saved: CourseProgress | undefined, order: string | undef
 
 export interface PageTopic { readonly rank: number; readonly name: string; readonly id: string }
 
+/** A course's earlier topic orders, newest first: [order fingerprint (orderKey), topic IDs in rank order]. */
+export type PastOrders = readonly (readonly [string, readonly string[]])[];
+
+/** The topic IDs a legacy rank-based entry's ticks were made on, if its order is known: the page's own order,
+ * or a past one found by its fingerprint or, for entries saved before fingerprints, by the saved "next" topic
+ * sitting at its saved rank. When several past orders fit "next" but put the ticks on different topics, the
+ * order is unknown: misplaced ticks are worse than cleared ones. */
+const legacyTicks = (saved: CourseProgress, topics: readonly PageTopic[], order: string | undefined,
+  past: PastOrders): readonly (string | undefined)[] | undefined => {
+  const on = (ids: readonly string[]): readonly (string | undefined)[] => saved.done.map((r) => ids[Number(r) - 1]);
+  const nameAt = (r: number): string | undefined => topics.find((t) => t.rank === r)?.name;
+  if (!isStale(saved, order, nameAt)) return on(topics.map((t) => t.id));
+  if (saved.order !== undefined) {
+    const ids = past.find(([key]) => key === saved.order)?.[1];
+    return ids && on(ids);
+  }
+  const next = saved.next;
+  if (next === undefined) return undefined;
+  const nameOf = new Map(topics.map((t) => [t.id, t.name]));
+  const fits = past.filter(([, ids]) => nameOf.get(ids[next.rank - 1] ?? '') === next.name).map(([, ids]) => on(ids));
+  const asSet = (ids: readonly (string | undefined)[]): string => [...ids].sort().join('\n');
+  const same = fits.every((f) => asSet(f) === asSet(fits[0] ?? []));
+  return fits.length > 0 && same ? fits[0] : undefined;
+};
+
 /** The saved ticks for the topics on this page, keyed by topic ID, with when each was last revised.
- * Legacy rank-based entries are moved onto IDs through the order they were saved against; if that order
- * is no longer the page's, they cannot be placed and are cleared (cleared: true). */
-export const migrate = (saved: CourseProgress | undefined, topics: readonly PageTopic[], order: string | undefined):
+ * Legacy rank-based entries are moved onto IDs through the order they were saved against (the page's, or one
+ * of the course's past orders); only if that order is unknown are they cleared (cleared: true). */
+export const migrate = (saved: CourseProgress | undefined, topics: readonly PageTopic[], order: string | undefined,
+  past: PastOrders = []):
   { readonly doneAt: ReadonlyMap<string, number>; readonly cleared: boolean } => {
   if (!saved || saved.done.length === 0) return { doneAt: new Map(), cleared: false };
   // Entries saved before review times existed count from their last visit.
   const when = (key: string): number => saved.doneAt?.[key] ?? saved.at;
+  const ids = new Set(topics.map((t) => t.id));
   if (saved.done.every((d) => typeof d === 'string')) {
-    const ids = new Set(topics.map((t) => t.id));
     return { doneAt: new Map(saved.done.filter((id) => ids.has(id)).map((id) => [id, when(id)])), cleared: false };
   }
-  const nameAt = (r: number): string | undefined => topics.find((t) => t.rank === r)?.name;
-  if (isStale(saved, order, nameAt)) return { doneAt: new Map(), cleared: true };
-  const ranks = new Set(saved.done);
-  return { doneAt: new Map(topics.filter((t) => ranks.has(t.rank)).map((t) => [t.id, when(String(t.rank))])), cleared: false };
+  const placedOn = legacyTicks(saved, topics, order, past);
+  if (placedOn === undefined) return { doneAt: new Map(), cleared: true };
+  const placed = saved.done
+    .map((r, i) => [placedOn[i], when(String(r))] as const)
+    .filter((pair): pair is readonly [string, number] => pair[0] !== undefined && ids.has(pair[0]));
+  return { doneAt: new Map(placed), cleared: false };
 };
