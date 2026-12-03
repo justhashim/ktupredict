@@ -1,0 +1,3241 @@
+{
+ "code": "GAEST305",
+ "name": "Digital Electronics and Logic Design",
+ "old_codes": [
+  "CST203",
+  "ECT203"
+ ],
+ "branches": [
+  "Computer Science and Engineering"
+ ],
+ "semester": "S3",
+ "scheme": "2024",
+ "status": "live",
+ "generated": "2026-12-03",
+ "skill_version": null,
+ "pattern": {
+  "part_a": 8,
+  "part_a_marks": 3,
+  "part_b_marks": 9,
+  "modules": 4,
+  "total": 60
+ },
+ "headline": {
+  "n": 14,
+  "of": 29,
+  "score": 49,
+  "random": 40,
+  "total": 60,
+  "basis": "backtest",
+  "share": "60%",
+  "holdout": {
+   "paper": "Model paper",
+   "share": "60%",
+   "pct": 95.16129032258065,
+   "random_pct": 63.10752688172043,
+   "gain_pp": 25.86424731182796,
+   "optimistic": false
+  }
+ },
+ "topics": [
+  {
+   "rank": 1,
+   "name": "Binary arithmetic: unsigned & signed numbers, 1's/2's complement add/subtract, overflow",
+   "module": 1,
+   "tier": "must",
+   "asked": 14,
+   "papers": 14,
+   "notes": [
+    {
+     "module": 1,
+     "pages": "16-18",
+     "url": "https://drive.google.com/file/d/1_JQ6P4VYaeQbM1Xr9GzVhxQGZpolzT87/view",
+     "file": null
+    }
+   ],
+   "marks": 185.2,
+   "past": [
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "A weather monitoring station records the temperature as 8-bit signed integer using twos complement representation. If the current temperature is -5 degrees, obtain its two's complement representation. If the temperature increases by 12 degrees, obtain the new temperature after performing the binary addition using two's complement method."
+    },
+    {
+     "session": "Model paper",
+     "marks": 4,
+     "text": "Compute 64(10) - 100(10) using 8-bit two's complement addition. Provide the 8-bit result and indicate whether two's complement overflow occurred. Check your result by converting the 8-bit result back to decimal."
+    },
+    {
+     "session": "Jun 2026",
+     "marks": 8,
+     "text": "Use 2's complement method to find 65 (base 10) - 78 (base 10). Represent the result as both binary and decimal numbers."
+    },
+    {
+     "session": "Jun 2026",
+     "marks": 3,
+     "text": "Add the following numbers using a) 1's complement method b) 2's complement method. -(82)+34."
+    },
+    {
+     "session": "Jun 2026",
+     "marks": 4,
+     "text": "Represent the numbers +100 and -100 in Signed magnitude, 1's complement and 2's complement representations."
+    },
+    {
+     "session": "Jun 2026",
+     "marks": 8,
+     "text": "Add, subtract, multiply and divide the following binary numbers: 10001 and 00110. And verify the answer by using decimal arithmetic."
+    },
+    {
+     "session": "Jun 2026",
+     "marks": 6,
+     "text": "Give algorithm for the following. 1. 2's complement adder/subtractor. 2. Floating point addition."
+    },
+    {
+     "session": "May 2026",
+     "marks": 5,
+     "text": "A computer uses 8-bit 2's complement representation for signed numbers. Perform the following operations on A = 55 and B = 85 and express the final result in signed decimal form. a. Perform A - B using 2's complement arithmetic. b. Perform A + B using 2's complement arithmetic."
+    },
+    {
+     "session": "Dec 2025",
+     "marks": 8,
+     "text": "Given the two octal numbers A = (56)8 and B = (160)8. Obtain (Y)8 = A-B using 1's complement & 2's complement."
+    },
+    {
+     "session": "Dec 2025",
+     "marks": 3,
+     "text": "Subtract the following decimal numbers by the 9's complement method. i) 574.6 - 279.7  ii) 435 - 645."
+    },
+    {
+     "session": "Dec 2025",
+     "marks": 6,
+     "text": "Describe the different schemes for representing negative numbers with proper examples."
+    },
+    {
+     "session": "Dec 2025",
+     "marks": 6,
+     "text": "Perform the following arithmetic operations: i) (164.57)8 + (537.1)8  ii) (F9AC)16 - (D4C7)16  iii) 46 - 14 using 2's complement method."
+    },
+    {
+     "session": "Dec 2025",
+     "marks": 7,
+     "text": "Draw a flow chart and explain the addition/subtraction of signed 2's complement representation."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 5,
+     "text": "A computer uses 8-bit 2's complement representation for signed numbers. Perform the following operations on A = 85 and B = 55 and express the final result in signed decimal form. a. Perform A - B using 2's complement arithmetic. b. Perform A + B using 2's complement arithmetic."
+    },
+    {
+     "session": "May 2025",
+     "marks": 3,
+     "text": "Express the decimal number -56 in sign-magnitude, 1's complement & 2's complement representation."
+    },
+    {
+     "session": "May 2025",
+     "marks": 6,
+     "text": "Add the following decimal numbers in binary 2's complement method: a. -56 & 23 b. 87 & -41"
+    },
+    {
+     "session": "May 2025",
+     "marks": 3,
+     "text": "(a) Find the reflected code (Gray code) equivalent to (496)10. (b) Find the r's and (r-1)'s complement of (18C)16."
+    },
+    {
+     "session": "May 2025",
+     "marks": 10,
+     "text": "Perform subtraction using r's complement and (r-1)'s complement method: i) (1001010)2 - (1010)2 (Figure: 5 marks); ii) (321)4 - (122)4 (Figure: 5 marks)."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 8,
+     "text": "Perform the following operations using 2's complement arithmetic. (i) 111010 - 01101 (ii) 29.625 - 56.5"
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 3,
+     "text": "Represent +100 and -100 in signed magnitude, 1's complement and 2's complement form."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 7,
+     "text": "Find Binary, 1's complement, 2's complement, BCD, excess-3, 9's complement and 10's complement of the decimal number (1028)10."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 14,
+     "text": "Illustrate the algorithms for, 1. Signed magnitude addition. 2. Floating point addition. 3. BCD Addition."
+    },
+    {
+     "session": "Dec 2023",
+     "marks": 9,
+     "text": "Compute (232)10 - (325)10 by using 2's complement method."
+    },
+    {
+     "session": "Dec 2023",
+     "marks": 8,
+     "text": "Perform the following i) BCD subtraction (7235)10 - (346)10 in 10's complement method. ii) Subtract (9F2C)16 from (A96B)16 in 15's complement method."
+    },
+    {
+     "session": "Dec 2023",
+     "marks": 6,
+     "text": "Perform the following operations using 2's complement representation i) (+12) - (+50) ii) (+85) - (+43)"
+    },
+    {
+     "session": "Dec 2023",
+     "marks": 10,
+     "text": "Draw a flowchart and explain the addition/subtraction of binary numbers in sign-magnitude form."
+    },
+    {
+     "session": "Dec 2022",
+     "marks": 3,
+     "text": "The 2's complement representation of a binary number is 10101100. (i) Determine its decimal value. (ii) Represent it in 1's complement form."
+    },
+    {
+     "session": "Dec 2022",
+     "marks": 7,
+     "text": "(i) Convert (10111101.11100110)2 to octal and hexadecimal bases. (ii) Perform the binary operations 1101 x 110 and 10111 + 1101"
+    },
+    {
+     "session": "Dec 2022",
+     "marks": 10,
+     "text": "(i) Perform the binary subtraction 11011 - 1101 using 1's and 2's complements and verify results by direct subtraction. (ii) Perform the decimal subtraction 2210 - 3560 using 9's and 10's complements and verify results by direct subtraction."
+    },
+    {
+     "session": "Dec 2022",
+     "marks": 4,
+     "text": "Add (i) Hexadecimal numbers B2A and 5C7 (ii) Octal numbers 763 and 456"
+    },
+    {
+     "session": "Dec 2022",
+     "marks": 7,
+     "text": "Illustrate the algorithm for addition of 2's-complement numbers. State why 2's complement representation is preferred for binary arithmetic operations."
+    }
+   ],
+   "past_total": 34
+  },
+  {
+   "rank": 2,
+   "name": "Latches & flip-flops: SR latch (with enable), JK, D, T, enable/reset FFs; characteristic & excitation tables",
+   "module": 4,
+   "tier": "must",
+   "asked": 13,
+   "papers": 14,
+   "notes": [
+    {
+     "module": 4,
+     "pages": "4-17",
+     "url": "https://drive.google.com/file/d/1yo6abHxhuh_2YwmUUqzwRN9vLswLeXV-/view",
+     "file": null
+    },
+    {
+     "module": 4,
+     "pages": "20-24",
+     "url": "https://drive.google.com/file/d/1yo6abHxhuh_2YwmUUqzwRN9vLswLeXV-/view",
+     "file": null
+    },
+    {
+     "module": 4,
+     "pages": "25-35",
+     "url": "https://drive.google.com/file/d/1yo6abHxhuh_2YwmUUqzwRN9vLswLeXV-/view",
+     "file": null
+    }
+   ],
+   "marks": 160,
+   "past": [
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "Derive the characteristic table, characteristic equation, and excitation table for a JK flip-flop."
+    },
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "Design and develop the logic diagram to convert a D flip-flop into a JK flip-flop."
+    },
+    {
+     "session": "Jun 2026",
+     "marks": 3,
+     "text": "Differentiate flip-flops from latches"
+    },
+    {
+     "session": "Jun 2026",
+     "marks": 3,
+     "text": "Implement a JK flip-flop using a D flip-flop."
+    },
+    {
+     "session": "Jun 2026",
+     "marks": 6,
+     "text": "Explain about race around condition with relevant waveform. Explain how this condition is solved."
+    },
+    {
+     "session": "Jun 2026",
+     "marks": 3,
+     "text": "Differentiate latches and flip-flops."
+    },
+    {
+     "session": "Jun 2026",
+     "marks": 6,
+     "text": "What do you mean by race around condition? Explain how to avoid."
+    },
+    {
+     "session": "Jun 2026",
+     "marks": 4,
+     "text": "Give some applications of flip-flops and counters."
+    },
+    {
+     "session": "May 2026",
+     "marks": 3,
+     "text": "Design a toggle flip-flop using a JK flip-flop and show how it can be used to divide the clock frequency by two."
+    },
+    {
+     "session": "May 2026",
+     "marks": 4,
+     "text": "How is a JK flip-flop different from an SR flip-flop? Illustrate the difference with the help of truth tables and logic circuits using universal gates."
+    },
+    {
+     "session": "Dec 2025",
+     "marks": 3,
+     "text": "What is excitation table of a flip-flop? Give the excitation table of SR flip-flop."
+    },
+    {
+     "session": "Dec 2025",
+     "marks": 3,
+     "text": "Show the construction of JK flip-flop from D-flip-flop."
+    },
+    {
+     "session": "Dec 2025",
+     "marks": 5,
+     "text": "Derive the characteristic equation of SR flip-flop"
+    },
+    {
+     "session": "Dec 2025",
+     "marks": 3,
+     "text": "Differentiate between edge triggered and level triggered flip-flops."
+    },
+    {
+     "session": "Dec 2025",
+     "marks": 3,
+     "text": "Give the excitation table of T flip-flop."
+    },
+    {
+     "session": "Dec 2025",
+     "marks": 7,
+     "text": "Explain race around condition in JK flip-flop. Explain how a master slave flip-flop avoids race around condition."
+    },
+    {
+     "session": "Dec 2025",
+     "marks": 5,
+     "text": "How a D-flip-flop can be converted to J-K flip-flop?"
+    },
+    {
+     "session": "May 2025",
+     "marks": 3,
+     "text": "Distinguish between level triggered and edge triggered flip-flop."
+    },
+    {
+     "session": "May 2025",
+     "marks": 4,
+     "text": "Design a circuit to convert a SR flip-flop to JK flip-flop."
+    },
+    {
+     "session": "May 2025",
+     "marks": 3,
+     "text": "Draw the logic circuit of clocked SR flip-flop and derive its truth table, characteristic table, characteristic equation and excitation table."
+    },
+    {
+     "session": "May 2025",
+     "marks": 3,
+     "text": "Explain triggering of Flip-flops."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 3,
+     "text": "Explain race around condition in flip-flops."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 3,
+     "text": "Describe the steps in converting a JK flip-flop into D flip-flop."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 6,
+     "text": "Explain the working of JK flip-flops with the help of excitation table and characteristic equations."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 14,
+     "text": "Design SR flip-flop, JK flip-flop, T flip-flop and D flip-flop. Explain with suitable diagrams, tables and equations."
+    },
+    {
+     "session": "Dec 2023",
+     "marks": 3,
+     "text": "Differentiate between Flip Flop and Latch."
+    },
+    {
+     "session": "Dec 2023",
+     "marks": 3,
+     "text": "Implement a T Flip Flop using D Flip Flop."
+    },
+    {
+     "session": "Dec 2023",
+     "marks": 7,
+     "text": "Explain the operation of Master Slave JK flip-flop."
+    },
+    {
+     "session": "Dec 2023",
+     "marks": 3,
+     "text": "Convert SR to T flip-flop."
+    },
+    {
+     "session": "Dec 2023",
+     "marks": 7,
+     "text": "Explain how a master slave flip-flop eliminates race around condition."
+    },
+    {
+     "session": "Dec 2022",
+     "marks": 3,
+     "text": "Specify the characteristics table and characteristic equation of RS flip-flop."
+    },
+    {
+     "session": "Dec 2022",
+     "marks": 7,
+     "text": "With a circuit diagram, explain the working of master-slave JK flip-flop."
+    },
+    {
+     "session": "Dec 2022",
+     "marks": 7,
+     "text": "Explain the working of 4-bit register with parallel load with the help of a diagram."
+    }
+   ],
+   "past_total": 34
+  },
+  {
+   "rank": 3,
+   "name": "K-map minimisation (3/4/5 variable, SOP & POS, don't cares)",
+   "module": 2,
+   "tier": "must",
+   "asked": 14,
+   "papers": 14,
+   "notes": [
+    {
+     "module": 2,
+     "pages": "13-15",
+     "url": "https://drive.google.com/file/d/1nbT9kZPJSuYr5uf96RK6uQMsAs_qLjq9/view",
+     "file": null
+    },
+    {
+     "module": 2,
+     "pages": "30-31",
+     "url": "https://drive.google.com/file/d/1nbT9kZPJSuYr5uf96RK6uQMsAs_qLjq9/view",
+     "file": null
+    }
+   ],
+   "marks": 152,
+   "past": [
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "You are given a task to design an industrial press machine's safety system. The press will operate (output F=1) only under the following safe conditions. i. The master switch M should be on with the emergency switch either on or off. ii. Two protective guards A and B must be either simultaneously on or either one of them should be on. Create the truth table describing the output F, based on the inputs M,E,A,B. Deduce the simplified Boolean expression in SOP form for the security system."
+    },
+    {
+     "session": "Model paper",
+     "marks": 6,
+     "text": "Using K-map reduction obtain the minimized sum of products (SOP) expression for F = Σm(1,3,9,11) + d(0,4,5). Also obtain the POS expression for F."
+    },
+    {
+     "session": "Jun 2026",
+     "marks": 14,
+     "text": "Consider the Boolean function F = Σ(0, 2, 5, 7, 8, 10, 13, 15). (i) Obtain Canonical SOP expression (ii) Minimise the expression using K-Map (iii) Express the minimised expression in terms of NAND operations only. (iv) Write Verilog code for the minimised expression"
+    },
+    {
+     "session": "Jun 2026",
+     "marks": 14,
+     "text": "Consider the Boolean function F = Π(1,3,4,6,9,11,12,14). (i) Obtain Canonical POS expression (ii) Minimise the expression using K-Map (iii) Express the minimised expression in terms of NOR operations only. (iv) Write Verilog code for the minimised expression"
+    },
+    {
+     "session": "May 2026",
+     "marks": 3,
+     "text": "Simplify the given Boolean function and draw the circuit of the given expression using basic gates. F = AB+BC+BC'"
+    },
+    {
+     "session": "May 2026",
+     "marks": 5,
+     "text": "Simplify the expression by a) considering the don't care condition and b) ignoring the don't care condition. In each case, implement the minimum expression by using logic gates. Y = Σm(0,1,2,3,4,6,8,10,12,14) + Σd(5,7,10)."
+    },
+    {
+     "session": "Dec 2025",
+     "marks": 10,
+     "text": "Minimise the following functions by K-map method and realize using minimum number of gates: i) F1 = Σm(0,1,2,3,11,12,14,15)  ii) F2 = ΠM(1,4,6,9,10,11,14,15)."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 5,
+     "text": "Construct the truth table showing the conversion from BCD input (A,B,C,D) to Excess-3 output (W,X,Y,Z). Draw the logic circuit diagram implementing the converter using minimum number of basic logic gates."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 5,
+     "text": "A logic function is defined by the following minterms: F(A, B, C) = Σm(1,2,5,7). Express the function F in its canonical Product-of-Sums (POS) form. Simplify the expression obtained either using Boolean theorems or by using Karnaugh Maps. Write the function F in canonical Sum-of-Products (SOP) form also."
+    },
+    {
+     "session": "May 2025",
+     "marks": 6,
+     "text": "Given the Boolean expression Y = AB + AC + BC simplify the equation using K map and realize using NAND gates only."
+    },
+    {
+     "session": "May 2025",
+     "marks": 3,
+     "text": "If F = Σm(1,4,5,7), find the minimized POS using k-map."
+    },
+    {
+     "session": "May 2025",
+     "marks": 10,
+     "text": "Find the minimized SOP and POS for the following functions using k-map: i) F1 = Σm(1,2,5,8,12,13,15) + d(3,9,10); ii) F2 = ΠM(2,8,9,12,14).d(1,4,6,7,11). Here d defines don't care."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 8,
+     "text": "Determine the minimal SOP expression for the given function F(a,b,c,d) = Σm(0,2,4,6,7,8,10,11,12) + d(3,14) using Karnaugh maps."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 6,
+     "text": "Implement the function obtained in question (a) using basic logic gates and using NAND gates alone."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 7,
+     "text": "Design a combinational circuit with 3 inputs and one output. The output of circuit is 1 when the decimal value of the inputs is greater than 2."
+    },
+    {
+     "session": "Dec 2023",
+     "marks": 6,
+     "text": "Minimise the following function into SoP form. F(w,x,y,z) = Σm(0,6,8,13,14) + d(2,4,10)"
+    },
+    {
+     "session": "Dec 2023",
+     "marks": 3,
+     "text": "Draw the circuit diagram for the minimised expression."
+    },
+    {
+     "session": "Dec 2023",
+     "marks": 6,
+     "text": "Minimise the following function into PoS form. F(w,x,y,z) = ΠM(1,3,6,9,11,12,14)"
+    },
+    {
+     "session": "Dec 2023",
+     "marks": 3,
+     "text": "Draw the circuit diagram for the minimised expression."
+    },
+    {
+     "session": "Dec 2023",
+     "marks": 3,
+     "text": "A bank vault has three locks with a different key for each lock. Each key is owned by a different person. In order to open the door, at least two people must insert their keys into the assigned locks. The signal lines A, B and C are 1 if there is a key inserted into lock 1, 2 or 3 respectively. Write a minimized Boolean expression for the variable Z which is 1 iff the door should open."
+    },
+    {
+     "session": "Dec 2023",
+     "marks": 7,
+     "text": "Implement F(A, B, C) = Σm (0, 1, 5) using only NAND gates."
+    },
+    {
+     "session": "Dec 2022",
+     "marks": 9,
+     "text": "Simplify the function f(A,B,C,D) = Σ(0,1,2,8,12,13,14) + d(3,5,10,15) with Karnaugh map. d(.) refers to don't care conditions. Implement the simplified function using NAND gates."
+    },
+    {
+     "session": "Dec 2022",
+     "marks": 6,
+     "text": "Simplify the following function and implement using NOR gates. Assume both normal and complement inputs are available. f(x,y,z) = Σ(0,4,6)"
+    }
+   ]
+  },
+  {
+   "rank": 4,
+   "name": "Arithmetic circuits: half/full adder, half/full subtractor, ripple adder",
+   "module": 3,
+   "tier": "must",
+   "asked": 13,
+   "papers": 14,
+   "notes": [
+    {
+     "module": 3,
+     "pages": "3-13",
+     "url": "https://drive.google.com/file/d/1oNF14j_lnplyjLDR9yy-2IpWBwni6VQA/view",
+     "file": null
+    }
+   ],
+   "marks": 126,
+   "past": [
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "Realize a full subtractor circuit using a 3:8 decoder."
+    },
+    {
+     "session": "Model paper",
+     "marks": 5,
+     "text": "Design and realize a full adder circuit using two half adders."
+    },
+    {
+     "session": "Model paper",
+     "marks": 4,
+     "text": "Design a simple digital circuit that implements a 4 bit unsigned adder with an overflow indicator. The design should adhere to the modern digital design flow using Verilog HDL emphasizing good abstraction."
+    },
+    {
+     "session": "Jun 2026",
+     "marks": 3,
+     "text": "Implement a 4-bit parallel adder."
+    },
+    {
+     "session": "Jun 2026",
+     "marks": 3,
+     "text": "Write the verilog code for a half adder."
+    },
+    {
+     "session": "Jun 2026",
+     "marks": 3,
+     "text": "Design Half adder using NAND gate."
+    },
+    {
+     "session": "Jun 2026",
+     "marks": 7,
+     "text": "Design 4 bit parallel adder by using full adders."
+    },
+    {
+     "session": "Jun 2026",
+     "marks": 7,
+     "text": "What are the advantages of Carry look ahead adder and design the circuit."
+    },
+    {
+     "session": "May 2026",
+     "marks": 3,
+     "text": "Design a half subtractor and implement it using basic gates."
+    },
+    {
+     "session": "May 2026",
+     "marks": 4,
+     "text": "Design a full subtractor circuit and write the Verilog code for it using gate level primitives."
+    },
+    {
+     "session": "May 2026",
+     "marks": 5,
+     "text": "Derive the Boolean expression for SUM and CARRY outputs for a full adder. Add the binary numbers 1101 and 1011 using full adder logic. Show step by step carry generation."
+    },
+    {
+     "session": "Dec 2025",
+     "marks": 3,
+     "text": "A test bench is designed to test a Verilog description of a full subtractor with X, Y, Z as its inputs and D&B as its outputs. Draw the timing diagram that will be produced by the simulator for the following stimulus. initial begin X = 0; Y = 0; Z = 1; #2 X = 0; Y = 1; Z = 0; #4 X = 0; Y = 1; Z = 1; #3 end"
+    },
+    {
+     "session": "Dec 2025",
+     "marks": 3,
+     "text": "Construct a 2-bit full subtractor using half subtractors. Use minimum hardware."
+    },
+    {
+     "session": "Dec 2025",
+     "marks": 6,
+     "text": "Construct a 4-bit BCD adder using 4-bit parallel adders and logic gates. (Mark the inputs and outputs properly.)"
+    },
+    {
+     "session": "Dec 2025",
+     "marks": 3,
+     "text": "Derive the simplified Boolean output functions of a full subtractor."
+    },
+    {
+     "session": "Dec 2025",
+     "marks": 9,
+     "text": "How can the principle of look-ahead carry reduce the carry propagation time in a binary parallel adder? Derive the Boolean functions for the carry outputs at different stages of a look-ahead carry generator."
+    },
+    {
+     "session": "Dec 2025",
+     "marks": 5,
+     "text": "Design and implement full adder by using only NAND gates."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 4,
+     "text": "Implement a full adder using two half adders. Show all intermediate outputs and derive the final Boolean expressions for Sum and Carry."
+    },
+    {
+     "session": "May 2025",
+     "marks": 7,
+     "text": "Illustrate the Design of a full subtractor."
+    },
+    {
+     "session": "May 2025",
+     "marks": 3,
+     "text": "Implement a full adder using two half adder."
+    },
+    {
+     "session": "May 2025",
+     "marks": 4,
+     "text": "Write a Verilog description for a single half adder."
+    },
+    {
+     "session": "May 2025",
+     "marks": 3,
+     "text": "Design a 3 bit parallel adder. Show its working with an example."
+    },
+    {
+     "session": "May 2025",
+     "marks": 10,
+     "text": "Design and implement a full adder combinational circuit. Also implement the full adder using two half adders."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 14,
+     "text": "Design full adder and full subtractor and represent by using both universal gates."
+    },
+    {
+     "session": "Dec 2023",
+     "marks": 3,
+     "text": "Design a Half Adder."
+    },
+    {
+     "session": "Dec 2023",
+     "marks": 4,
+     "text": "Design a Full Adder by taking the Half Adder designed in (a) as the building block."
+    },
+    {
+     "session": "Dec 2023",
+     "marks": 4,
+     "text": "Construct a full adder using two half adder circuits."
+    },
+    {
+     "session": "Dec 2022",
+     "marks": 7,
+     "text": "How does look-ahead carry reduce the carry propagation time in a binary parallel adder? Derive the Boolean functions for the carry outputs at different stages of a 4-bit look-ahead carry generator."
+    },
+    {
+     "session": "Dec 2022",
+     "marks": 6,
+     "text": "Design a full adder circuit using a decoder and external gates."
+    }
+   ]
+  },
+  {
+   "rank": 5,
+   "name": "Synchronous counter design (mod-N, arbitrary sequence) with excitation tables",
+   "module": 4,
+   "tier": "must",
+   "asked": 14,
+   "papers": 14,
+   "notes": [
+    {
+     "module": 4,
+     "pages": "50-64",
+     "url": "https://drive.google.com/file/d/1yo6abHxhuh_2YwmUUqzwRN9vLswLeXV-/view",
+     "file": null
+    },
+    {
+     "module": 4,
+     "pages": "25-29",
+     "url": "https://drive.google.com/file/d/13R8JLN0idB0khRjR4D7OSN5e6ZJIbB0E/view",
+     "file": null
+    },
+    {
+     "module": 4,
+     "pages": "33-36",
+     "url": "https://drive.google.com/file/d/13R8JLN0idB0khRjR4D7OSN5e6ZJIbB0E/view",
+     "file": null
+    }
+   ],
+   "marks": 138.5,
+   "past": [
+    {
+     "session": "Model paper",
+     "marks": 4,
+     "text": "Design a synchronous sequence generator to generate the sequence 0,2,4,6,0,2,4,6,...."
+    },
+    {
+     "session": "Model paper",
+     "marks": 6,
+     "text": "Design a mod 10 synchronous counter using JK flip-flop. Draw the circuit and its timing diagram."
+    },
+    {
+     "session": "Jun 2026",
+     "marks": 14,
+     "text": "Design a sequence generator circuit using T flip-flops to generate the following sequence : 0 - 1 - 3 - 4 - 2 - 5 - 7 - 6 - 0"
+    },
+    {
+     "session": "Jun 2026",
+     "marks": 14,
+     "text": "Design 4 bit up/down synchronous and asynchronous counters."
+    },
+    {
+     "session": "May 2026",
+     "marks": 6,
+     "text": "Develop a finite state machine to implement a 2-bit up/down counter."
+    },
+    {
+     "session": "Dec 2025",
+     "marks": 14,
+     "text": "Using positive edge triggering JK flip-flops, design a synchronous counter which counts in the following sequence: 000, 111, 110, 101, 100, 011, 010, 001, 000......"
+    },
+    {
+     "session": "Dec 2025",
+     "marks": 7,
+     "text": "Design a counter that goes through states 0, 3, 5, 6, 0."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 5,
+     "text": "Design a mod-6 synchronous counter either using JK flip-flops or using FSM design process and D flip-flops. Show the state diagram, state transition table and logic equations to the flip-flop input."
+    },
+    {
+     "session": "May 2025",
+     "marks": 12,
+     "text": "Design and implement a BCD synchronous counter using JK flip-flops."
+    },
+    {
+     "session": "May 2025",
+     "marks": 7,
+     "text": "Design and implement 3-bit synchronous UP counter using T flip-flop. Show the logic circuit and timing sequences."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 14,
+     "text": "Design a synchronous counter using T flip-flops that counts through the following sequence 0-2-3-7-9-11-15-0-... The counter should be reset in case any unused state is reached."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 3,
+     "text": "Differentiate synchronous and asynchronous circuits."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 7,
+     "text": "Design a 4 bit synchronous down counter."
+    },
+    {
+     "session": "Dec 2023",
+     "marks": 8,
+     "text": "Design synchronous 3 bit UP counter using JK flip-flop."
+    },
+    {
+     "session": "Dec 2023",
+     "marks": 3,
+     "text": "Find the modulus of 8-bit Ring, Johnson and Synchronous counter."
+    },
+    {
+     "session": "Dec 2023",
+     "marks": 10,
+     "text": "Design a synchronous counter with the following binary sequence 0, 1, 3, 7, 6, 4 and repeat. Use T flip-flops."
+    },
+    {
+     "session": "Dec 2022",
+     "marks": 3,
+     "text": "Differentiate synchronous counters and asynchronous counters. Give examples."
+    },
+    {
+     "session": "Dec 2022",
+     "marks": 6,
+     "text": "Design a synchronous BCD Counter. Give the excitation table and circuit diagram."
+    }
+   ]
+  },
+  {
+   "rank": 6,
+   "name": "Codes & code converters (BCD, Excess-3, Gray, 7-segment style)",
+   "module": 2,
+   "tier": "must",
+   "asked": 14,
+   "papers": 14,
+   "notes": [
+    {
+     "module": 2,
+     "pages": "33-35",
+     "url": "https://drive.google.com/file/d/1nbT9kZPJSuYr5uf96RK6uQMsAs_qLjq9/view",
+     "file": null
+    }
+   ],
+   "marks": 132,
+   "past": [
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "Design a 3 bit code converter circuit with a mode control bit 'M', which converts the input binary code to gray code when M=0, and a gray code to its equivalent binary code when M=1. Draw the logic diagram."
+    },
+    {
+     "session": "Jun 2026",
+     "marks": 6,
+     "text": "Represent the DCBA (base 16) as (i) BCD, (ii) Gray code, (iii) Excess 3 code"
+    },
+    {
+     "session": "Jun 2026",
+     "marks": 8,
+     "text": "Design a 4 bit Gray code to binary converter circuit."
+    },
+    {
+     "session": "Jun 2026",
+     "marks": 6,
+     "text": "Write a verilog code to implement the circuit designed in 16.a"
+    },
+    {
+     "session": "Jun 2026",
+     "marks": 3,
+     "text": "Find even and odd parity bit of the following binary numbers. a) 10111  b) 11111"
+    },
+    {
+     "session": "Jun 2026",
+     "marks": 4,
+     "text": "Explain Hamming Code."
+    },
+    {
+     "session": "Jun 2026",
+     "marks": 4,
+     "text": "Find BCD and Excess-3 code for the decimal numbers 198 and 213."
+    },
+    {
+     "session": "May 2026",
+     "marks": 5,
+     "text": "Design a 3 bit Binary to Gray code converter."
+    },
+    {
+     "session": "Dec 2025",
+     "marks": 3,
+     "text": "Perform the following conversions: (i) Binary number 10011101 to gray code (ii) Binary number 10110011 to Octal (iii) BCD number 10011100 to Excess-3 code"
+    },
+    {
+     "session": "Dec 2025",
+     "marks": 8,
+     "text": "Generate Hamming code with odd parity for the 8-bit data word \"11010101\"."
+    },
+    {
+     "session": "Dec 2025",
+     "marks": 6,
+     "text": "Explain the following codes with suitable examples. i BCD code ii Excess 3 code iii Parity check codes iv ASCII Code"
+    },
+    {
+     "session": "Dec 2025",
+     "marks": 6,
+     "text": "Write a Verilog code for implementing a 4-bit binary to Gray-code encoder."
+    },
+    {
+     "session": "Dec 2025",
+     "marks": 3,
+     "text": "What are error detecting codes? How we detect errors in codes?"
+    },
+    {
+     "session": "Dec 2025",
+     "marks": 7,
+     "text": "With the help of a logic diagram explain 3-bit BCD to binary code converter."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 5,
+     "text": "Construct the truth table showing the conversion from BCD input (A,B,C,D) to Excess-3 output (W,X,Y,Z). Draw the logic circuit diagram implementing the converter using minimum number of basic logic gates."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 4,
+     "text": "Write a Verilog continuous assignment to convert a 4-bit binary input (b3,b2,b1,b0) into its Gray code output (g3,g2,g1,g0) using continuous assignment with logical or conditional operators."
+    },
+    {
+     "session": "May 2025",
+     "marks": 3,
+     "text": "Attach even parity code to the byte: a. 10100100 b. 00110001 c. 10101100"
+    },
+    {
+     "session": "May 2025",
+     "marks": 6,
+     "text": "Determine the even parity Hamming code for the data bits 0011."
+    },
+    {
+     "session": "May 2025",
+     "marks": 4,
+     "text": "Convert the following: a. (1001010)2 to Gray code b. (26.5625)10 to Hexadecimal c. (59.125)10 to binary d. (1011010.1011)2 to BCD"
+    },
+    {
+     "session": "May 2025",
+     "marks": 3,
+     "text": "(a) Find the reflected code (Gray code) equivalent to (496)10. (b) Find the r's and (r-1)'s complement of (18C)16."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 3,
+     "text": "Write down the table for 3-bit Gray code and mention its advantages over other binary codes."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 3,
+     "text": "Design gray to binary code convertor."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 7,
+     "text": "Find Binary, 1's complement, 2's complement, BCD, excess-3, 9's complement and 10's complement of the decimal number (1028)10."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 3,
+     "text": "Explain weighted and non weighted codes with examples."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 4,
+     "text": "What you meant by self reflecting Binary code? Explain with example."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 7,
+     "text": "Design even parity code generator."
+    },
+    {
+     "session": "Dec 2023",
+     "marks": 3,
+     "text": "With an example explain Binary Coded Decimals."
+    },
+    {
+     "session": "Dec 2023",
+     "marks": 3,
+     "text": "Represent the decimal number 8623 in BCD, Excess-3 code and 2421 code."
+    },
+    {
+     "session": "Dec 2023",
+     "marks": 3,
+     "text": "Design a combinational circuit to check for odd parity of four bits."
+    },
+    {
+     "session": "Dec 2023",
+     "marks": 8,
+     "text": "Convert the following numbers from the given base to the bases indicated. i) Octal 623.77 to decimal, binary and hexadecimal. ii) Hexadecimal 2AC5,D to decimal, octal and binary. iii) Decimal number 85 to BCD and Excess-3 code."
+    },
+    {
+     "session": "Dec 2023",
+     "marks": 6,
+     "text": "Design a BCD to Excess -3 code converter using ROM."
+    },
+    {
+     "session": "Dec 2022",
+     "marks": 3,
+     "text": "Design an even parity code generator using XOR gates for a 4-bit code."
+    },
+    {
+     "session": "Dec 2022",
+     "marks": 8,
+     "text": "Design a 3-bit Gray to binary code converter."
+    }
+   ]
+  },
+  {
+   "rank": 7,
+   "name": "Multiplexers & demultiplexers; function realisation with MUX; MUX trees",
+   "module": 3,
+   "tier": "must",
+   "asked": 12,
+   "papers": 14,
+   "notes": [
+    {
+     "module": 3,
+     "pages": "41-45",
+     "url": "https://drive.google.com/file/d/1oNF14j_lnplyjLDR9yy-2IpWBwni6VQA/view",
+     "file": null
+    },
+    {
+     "module": 3,
+     "pages": "26-35",
+     "url": "https://drive.google.com/file/d/1xwrL0dq3eZEO1F13iOwHTyEaOjGfHXd4/view",
+     "file": null
+    },
+    {
+     "module": 3,
+     "pages": "41-48",
+     "url": "https://drive.google.com/file/d/1xwrL0dq3eZEO1F13iOwHTyEaOjGfHXd4/view",
+     "file": null
+    }
+   ],
+   "marks": 99,
+   "past": [
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "Design and realize an 8:1 multiplexer using two 4:1 multiplexers with necessary truth tables and explanations."
+    },
+    {
+     "session": "Model paper",
+     "marks": 4,
+     "text": "Write the complete verilog module for a 2:1 multiplexer using the conditional operator (?) in dataflow model. The module should have two data input 'in0', 'in1', and one selection input 'sel' and one output 'out'."
+    },
+    {
+     "session": "Model paper",
+     "marks": 5,
+     "text": "Design a logic circuit to realize the boolean expression F = Σm(0, 1, 2, 5, 6, 8, 10) using (i) an 8:1 multiplexer, assuming that the multiplexer works with logic low enable input and produces logic low outputs; (ii) 1:16 demultiplexer, assuming that the demultiplexer works with logic low enable input and produces logic low outputs."
+    },
+    {
+     "session": "Jun 2026",
+     "marks": 8,
+     "text": "Implement the logic function f(A,B,C,D) = Σm(0,2,3,5,9,12,15) using (i) 16:1 MUX (ii) 8:1 MUX"
+    },
+    {
+     "session": "Jun 2026",
+     "marks": 6,
+     "text": "Write the verilog code for a 8:1 MUX"
+    },
+    {
+     "session": "Jun 2026",
+     "marks": 3,
+     "text": "Draw the circuit diagram of 1:4 Demultiplexer."
+    },
+    {
+     "session": "May 2026",
+     "marks": 4,
+     "text": "Design an 8:1 multiplexer using two 4:1 multiplexers."
+    },
+    {
+     "session": "Dec 2025",
+     "marks": 8,
+     "text": "Implement the following logic function using 8:1 and 4:1 multiplexers. G(a,b,c) = Σm(0,3,5,6)"
+    },
+    {
+     "session": "Dec 2025",
+     "marks": 3,
+     "text": "Implement the logic function A ⊙ B (XNOR), using 4x1 MUX."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 4,
+     "text": "Demonstrate how a 4-to-1 multiplexer can be used to implement the function, F(A, B, C) = Σ(0,3,6,7) when A and B are used as select lines."
+    },
+    {
+     "session": "May 2025",
+     "marks": 3,
+     "text": "Construct a 32x1 Multiplexer using 8x1 Multiplexers and 4x1 Multiplexers."
+    },
+    {
+     "session": "May 2025",
+     "marks": 4,
+     "text": "Write a Verilog code to implement a 8x1 Multiplexer."
+    },
+    {
+     "session": "May 2025",
+     "marks": 6,
+     "text": "Realize the logic function using 4x1 Multiplexer: F(A,B,C) = Σm(1,2,4,7)"
+    },
+    {
+     "session": "May 2025",
+     "marks": 3,
+     "text": "Realize the function F = Σm(1,3,5,6) using 4x1 MUX."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 10,
+     "text": "Implement the function F(A,B,C) = AB + BC' + A'B'C using (i) 8:1 MUX (ii) 4:1 MUX"
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 7,
+     "text": "Write the Verilog code for 1:8 demultiplexer."
+    },
+    {
+     "session": "Dec 2023",
+     "marks": 8,
+     "text": "Implement the boolean function F(A,B,C,D) = Σm(0,1,2,3,6,10,11,14) using an 8X1 mux."
+    },
+    {
+     "session": "Dec 2023",
+     "marks": 6,
+     "text": "Write the verilog code to implement the boolean function F(A,B,C,D) = Σm(0,1,2,3,6,10,11,14) using an 8X1 mux. (Code should contain separate modules for implementing the mux and the function)"
+    },
+    {
+     "session": "Dec 2023",
+     "marks": 6,
+     "text": "Implement F(A,B,C,D) = Σm(0,1,3,4,8,9,15) using 8 x 1 MUX."
+    }
+   ]
+  },
+  {
+   "rank": 8,
+   "name": "Basic & universal gates: buffer, NOT, AND, OR, NAND, NOR, XOR, XNOR; NAND/NOR-only realisation",
+   "module": 1,
+   "tier": "must",
+   "asked": 13,
+   "papers": 14,
+   "notes": [
+    {
+     "module": 1,
+     "pages": "32",
+     "url": "https://drive.google.com/file/d/1_JQ6P4VYaeQbM1Xr9GzVhxQGZpolzT87/view",
+     "file": null
+    }
+   ],
+   "marks": 92,
+   "past": [
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "Realize the Boolean expression F = A'BC + A'B' + BC using NOR gates alone."
+    },
+    {
+     "session": "Model paper",
+     "marks": 6,
+     "text": "(Figure: Figure: circuit with inputs A, B, C. B passes through an inverter (B'). A AND B' feeds an AND gate; B' also feeds one input of an XOR gate whose other input is C. The AND output and the XOR output feed a 2-input OR gate giving F.) (i) For the given combinational circuit, determine the logic expression for F. (ii) Obtain the truthtable for F. (iii) Deduce and realize the circuit using NOR gates only. (iv) Deduce and realize the circuit using NAND gates only."
+    },
+    {
+     "session": "Jun 2026",
+     "marks": 3,
+     "text": "Show that the dual of XOR operation is also its complement."
+    },
+    {
+     "session": "Jun 2026",
+     "marks": 3,
+     "text": "Design Half adder using NAND gate."
+    },
+    {
+     "session": "Jun 2026",
+     "marks": 8,
+     "text": "Design all logic gates NOT, AND, OR and XOR using universal gates NAND and NOR."
+    },
+    {
+     "session": "May 2026",
+     "marks": 3,
+     "text": "Illustrate the logic function, truth table, logic symbol and waveform representation for the basic gates: AND, OR, XOR."
+    },
+    {
+     "session": "Dec 2025",
+     "marks": 8,
+     "text": "Draw the logic diagram of a 2-input XOR gate using NOR gate and implement it using Verilog code. Use gate-level modeling."
+    },
+    {
+     "session": "Dec 2025",
+     "marks": 4,
+     "text": "Implement the given function F = (A+B').C.(B+C) i) using OR, AND logic gates  ii) using only NOR gates."
+    },
+    {
+     "session": "Dec 2025",
+     "marks": 5,
+     "text": "Design and implement full adder by using only NAND gates."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 3,
+     "text": "Using gate-level primitives, write the Verilog code segment to implement an XOR gate using only NAND gates."
+    },
+    {
+     "session": "May 2025",
+     "marks": 3,
+     "text": "Without reducing, implement the logic circuit for the following equation and then convert it to NAND logic: (A + C)(AB + BC)"
+    },
+    {
+     "session": "May 2025",
+     "marks": 6,
+     "text": "Given the Boolean expression Y = AB + AC + BC simplify the equation using K map and realize using NAND gates only."
+    },
+    {
+     "session": "May 2025",
+     "marks": 6,
+     "text": "Implement the expression using NAND gates only: (AB)'(C((DE)' + (AB)') + BCE)."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 3,
+     "text": "Show that an XOR gate is associative."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 6,
+     "text": "Implement the function obtained in question (a) using basic logic gates and using NAND gates alone."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 3,
+     "text": "Draw the circuit for the expression X+YZ by using, a) NOR gate only b) NAND gate only."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 14,
+     "text": "Design full adder and full subtractor and represent by using both universal gates."
+    },
+    {
+     "session": "Dec 2023",
+     "marks": 7,
+     "text": "Implement F(A, B, C) = Σm (0, 1, 5) using only NAND gates."
+    },
+    {
+     "session": "Dec 2023",
+     "marks": 4,
+     "text": "Implement AND gate using only NOR gates."
+    },
+    {
+     "session": "Dec 2022",
+     "marks": 3,
+     "text": "Design an even parity code generator using XOR gates for a 4-bit code."
+    },
+    {
+     "session": "Dec 2022",
+     "marks": 5,
+     "text": "The Exclusive-OR gate is represented by the Boolean algebra expression AB' + A'B. Using DeMorgan's theorem and other Boolean algebra rules/laws derive an expression for Exclusive-NOR gate."
+    },
+    {
+     "session": "Dec 2022",
+     "marks": 9,
+     "text": "Simplify the function f(A,B,C,D) = Σ(0,1,2,8,12,13,14) + d(3,5,10,15) with Karnaugh map. d(.) refers to don't care conditions. Implement the simplified function using NAND gates."
+    },
+    {
+     "session": "Dec 2022",
+     "marks": 6,
+     "text": "Simplify the following function and implement using NOR gates. Assume both normal and complement inputs are available. f(x,y,z) = Σ(0,4,6)"
+    }
+   ]
+  },
+  {
+   "rank": 9,
+   "name": "Number systems & base conversion (binary, octal, hex, fractions)",
+   "module": 1,
+   "tier": "must",
+   "asked": 14,
+   "papers": 14,
+   "notes": [
+    {
+     "module": 1,
+     "pages": "9-10",
+     "url": "https://drive.google.com/file/d/1_JQ6P4VYaeQbM1Xr9GzVhxQGZpolzT87/view",
+     "file": null
+    }
+   ],
+   "marks": 91.2,
+   "past": [
+    {
+     "session": "Model paper",
+     "marks": 5,
+     "text": "Obtain the following: (i) Hexadecimal equivalent of the octal number 745. (ii) Decimal equivalent of the hexadecimal number F52.2B. (iii) Binary equivalent of the decimal number 75.925. (Figure: printed numbering repeats (ii) for the third item)"
+    },
+    {
+     "session": "Jun 2026",
+     "marks": 3,
+     "text": "Convert 302.625 (base 10) to binary and hexadecimal."
+    },
+    {
+     "session": "Jun 2026",
+     "marks": 6,
+     "text": "Convert (1000111)2 into base 8, 10 and 16."
+    },
+    {
+     "session": "May 2026",
+     "marks": 3,
+     "text": "Perform conversion of the following numbers as provided: i) 13AF to Binary ii) (10110101.101)2 = (....)10 iii) (101101011101)2 = (...)16"
+    },
+    {
+     "session": "Dec 2025",
+     "marks": 3,
+     "text": "Perform the following conversions: (i) Binary number 10011101 to gray code (ii) Binary number 10110011 to Octal (iii) BCD number 10011100 to Excess-3 code"
+    },
+    {
+     "session": "Dec 2025",
+     "marks": 8,
+     "text": "Perform the following conversions using suitable steps: i) (61.3125)10 to binary  ii) (242.257)8 to hexadecimal  iii) (110101.101010)2 to octal  iv) (4A01)16 to binary."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 3,
+     "text": "Perform the following number conversions: i. Binary equivalent of the decimal number, 39.625. ii. Decimal equivalent of the hexadecimal number, A3.B2."
+    },
+    {
+     "session": "May 2025",
+     "marks": 4,
+     "text": "Convert the following: a. (1001010)2 to Gray code b. (26.5625)10 to Hexadecimal c. (59.125)10 to binary d. (1011010.1011)2 to BCD"
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 3,
+     "text": "In a number system with base r, (13)r + (30)r = (103)r. Determine the base/radix r."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 8,
+     "text": "Perform the following arithmetic operations. (i) Hexadecimal addition: (B9)16 + (F3)16. (ii) BCD addition: 686 + 237"
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 3,
+     "text": "Find corresponding Binary, Octal and Hexadecimal numbers. (646.875)10."
+    },
+    {
+     "session": "Dec 2023",
+     "marks": 3,
+     "text": "Convert (202.625)10 to binary."
+    },
+    {
+     "session": "Dec 2023",
+     "marks": 6,
+     "text": "Convert (123B)16 to binary and octal."
+    },
+    {
+     "session": "Dec 2023",
+     "marks": 3,
+     "text": "Convert the decimal number 250.5 to base 7 and base 8."
+    },
+    {
+     "session": "Dec 2023",
+     "marks": 8,
+     "text": "Convert the following numbers from the given base to the bases indicated. i) Octal 623.77 to decimal, binary and hexadecimal. ii) Hexadecimal 2AC5,D to decimal, octal and binary. iii) Decimal number 85 to BCD and Excess-3 code."
+    },
+    {
+     "session": "Dec 2022",
+     "marks": 3,
+     "text": "Perform the mentioned base conversions for the following numbers. (i) (563.8125)10 to binary (ii) (78.89)10 to octal (iii) (EC.4)16 to decimal"
+    },
+    {
+     "session": "Dec 2022",
+     "marks": 7,
+     "text": "(i) Convert (10111101.11100110)2 to octal and hexadecimal bases. (ii) Perform the binary operations 1101 x 110 and 10111 + 1101"
+    },
+    {
+     "session": "Dec 2022",
+     "marks": 4,
+     "text": "Add (i) Hexadecimal numbers B2A and 5C7 (ii) Octal numbers 763 and 456"
+    }
+   ],
+   "past_total": 20
+  },
+  {
+   "rank": 10,
+   "name": "Boolean algebra: axioms, theorems, De Morgan, algebraic minimisation",
+   "module": 2,
+   "tier": "must",
+   "asked": 14,
+   "papers": 14,
+   "notes": [
+    {
+     "module": 2,
+     "pages": "3-5",
+     "url": "https://drive.google.com/file/d/1nbT9kZPJSuYr5uf96RK6uQMsAs_qLjq9/view",
+     "file": null
+    }
+   ],
+   "marks": 80.5,
+   "past": [
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "Realize the Boolean expression F = A'BC + A'B' + BC using NOR gates alone."
+    },
+    {
+     "session": "Model paper",
+     "marks": 5,
+     "text": "Simplify the following Boolean expressions to a minimum number of literals and draw the logic diagrams of the circuits that implement the simplified expressions. (a) A'BC + ABC' + ABC + A'BC'  (b) WXY'Z + W'XZ + WXYZ"
+    },
+    {
+     "session": "Jun 2026",
+     "marks": 2,
+     "text": "Solve X+XY by using Boolean algebra laws."
+    },
+    {
+     "session": "May 2026",
+     "marks": 3,
+     "text": "Simplify the given Boolean function and draw the circuit of the given expression using basic gates. F = AB+BC+BC'"
+    },
+    {
+     "session": "Dec 2025",
+     "marks": 4,
+     "text": "Reduce the following Boolean expression to minimum number of literals: i) AB + (AC)' + AB'C(AB+C)  ii) ((X'Y'+Z))' + Z + XY + WZ."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 4,
+     "text": "Simplify the expression using De-Morgan's law. F = (Figure: (A+B)' (B+C+D)')' AC (Figure: Expression as printed: overbars over (A+B) and over (B+C+D) separately, plus a further overbar over the product of the two; the result is then ANDed with AC. Exact bar grouping is hard to read in the scan.)"
+    },
+    {
+     "session": "May 2025",
+     "marks": 4,
+     "text": "Simplify using Boolean laws and rules and realize using logic gates: 1. Y = AB + ABC + ABCD + ABCD' 2. Y = A(B[AC + (B + C)D])"
+    },
+    {
+     "session": "May 2025",
+     "marks": 3,
+     "text": "Prove that (B+D)(D+C)(A+D) = D+ABC using laws of boolean algebra."
+    },
+    {
+     "session": "May 2025",
+     "marks": 4,
+     "text": "Apply DeMorgan's theorem to the following expressions: i) (AB' + C'D + EF)'; ii) (A'B(C + D') + E)'."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 7,
+     "text": "Explain Boolean algebra laws."
+    },
+    {
+     "session": "Dec 2023",
+     "marks": 3,
+     "text": "Simplify the following Boolean expression, F = ABC + A'B + ABC', to a minimum number of literals using algebraic methods alone."
+    },
+    {
+     "session": "Dec 2023",
+     "marks": 3,
+     "text": "Using the postulates and theorems of Boolean algebra, simplify the expression (A+B)'(A' +B')'"
+    },
+    {
+     "session": "Dec 2022",
+     "marks": 3,
+     "text": "Prove that x(x + y) = x using Boolean algebra postulates and rules."
+    },
+    {
+     "session": "Dec 2022",
+     "marks": 3,
+     "text": "Find the number of possible unique Boolean functions which can be formed using n Boolean variables. Explain."
+    },
+    {
+     "session": "Dec 2022",
+     "marks": 5,
+     "text": "The Exclusive-OR gate is represented by the Boolean algebra expression AB' + A'B. Using DeMorgan's theorem and other Boolean algebra rules/laws derive an expression for Exclusive-NOR gate."
+    }
+   ],
+   "past_total": 19,
+   "practice_questions": [
+    {
+     "session": "CET SAC Series 1 (2024 intake)",
+     "marks": 3,
+     "text": "Simplify the Boolean function F = ABC + A' + AB'C and draw the NAND gate equalization of simplified function. (use the axioms and theorems of Boolean algebra for simplification)"
+    }
+   ]
+  },
+  {
+   "rank": 11,
+   "name": "Magnitude comparators (1-bit, 2-bit, 4-bit)",
+   "module": 3,
+   "tier": "high",
+   "asked": 9,
+   "papers": 14,
+   "notes": [
+    {
+     "module": 3,
+     "pages": "20-27",
+     "url": "https://drive.google.com/file/d/1oNF14j_lnplyjLDR9yy-2IpWBwni6VQA/view",
+     "file": null
+    }
+   ],
+   "marks": 49.5,
+   "past": [
+    {
+     "session": "May 2026",
+     "marks": 5,
+     "text": "Design and implement a two-bit comparator using basic gates."
+    },
+    {
+     "session": "Dec 2025",
+     "marks": 8,
+     "text": "Design a 1-bit comparator, which tests only the following condition Y = A >= B, where A & B are one-bit inputs and Y is one-bit output."
+    },
+    {
+     "session": "Dec 2025",
+     "marks": 7,
+     "text": "Design and implement a 2-bit magnitude comparator using 4 X 16 decoder."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 5,
+     "text": "Two temperature sensors S1 and S2 generate 2-bit values representing measured temperatures. Design a circuit to compare the outputs of these sensors and generate the following control signals: If S1 > S2 : activate Cooling Fan. If S1 < S2 : activate Heater. Otherwise: Cooling fan and Heater are inactive. Derive the Boolean expressions for outputs and draw the logic diagram of the circuit."
+    },
+    {
+     "session": "May 2025",
+     "marks": 4,
+     "text": "Design a 2 bit magnitude comparator circuit."
+    },
+    {
+     "session": "May 2025",
+     "marks": 4,
+     "text": "Draw a logic circuit for magnitude comparison of two 2-bit binary numbers."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 7,
+     "text": "Design a 3-bit comparator circuit and draw the circuit diagram."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 3,
+     "text": "Design magnitude comparator."
+    },
+    {
+     "session": "Dec 2023",
+     "marks": 10,
+     "text": "Explain the operation of a 4-bit magnitude comparator circuit with a neat logic diagram."
+    }
+   ]
+  },
+  {
+   "rank": 12,
+   "name": "Finite state machines: Moore & Mealy, state diagram, FSM design process, sequence detectors",
+   "module": 4,
+   "tier": "high",
+   "asked": 2,
+   "papers": 14,
+   "notes": [
+    {
+     "module": 4,
+     "pages": "21",
+     "url": "https://drive.google.com/file/d/13R8JLN0idB0khRjR4D7OSN5e6ZJIbB0E/view",
+     "file": null
+    }
+   ],
+   "marks": 11,
+   "past": [
+    {
+     "session": "May 2026",
+     "marks": 6,
+     "text": "Develop a finite state machine to implement a 2-bit up/down counter."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 3,
+     "text": "List the building blocks required for implementing an FSM. Explain how a Moore machine is different from a Mealy machine and illustrate this difference using a suitable block diagram."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 5,
+     "text": "Design a Moore-type FSM that outputs logic HIGH when three consecutive 1's are detected on the input. Provide the state diagram, state transition table and logic expression for the next state logic."
+    }
+   ]
+  },
+  {
+   "rank": 13,
+   "name": "Shift registers (SISO, SIPO, PISO, PIPO, universal), ring & Johnson counters",
+   "module": 4,
+   "tier": "high",
+   "asked": 10,
+   "papers": 14,
+   "notes": [
+    {
+     "module": 4,
+     "pages": "36-42",
+     "url": "https://drive.google.com/file/d/1yo6abHxhuh_2YwmUUqzwRN9vLswLeXV-/view",
+     "file": null
+    },
+    {
+     "module": 4,
+     "pages": "19-20",
+     "url": "https://drive.google.com/file/d/13R8JLN0idB0khRjR4D7OSN5e6ZJIbB0E/view",
+     "file": null
+    }
+   ],
+   "marks": 105,
+   "past": [
+    {
+     "session": "Jun 2026",
+     "marks": 8,
+     "text": "Explain the operation of a 4-bit Johnson counter with circuit diagram, truth table and waveforms."
+    },
+    {
+     "session": "Jun 2026",
+     "marks": 7,
+     "text": "Design 4 bit Johnson and Ring counters."
+    },
+    {
+     "session": "Jun 2026",
+     "marks": 8,
+     "text": "Explain the working of 4 bit shift registers."
+    },
+    {
+     "session": "Dec 2025",
+     "marks": 3,
+     "text": "Explain the working of serial in parallel out shift register."
+    },
+    {
+     "session": "Dec 2025",
+     "marks": 6,
+     "text": "Implement a 4-bit bidirectional shift register with parallel load."
+    },
+    {
+     "session": "Dec 2025",
+     "marks": 7,
+     "text": "Explain the working of 4-bit Johnson counter with a timing diagram."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 4,
+     "text": "Explain the working of a serial in serial out (SISO) and a serial in parallel out (SIPO) shift register with the help of logic diagrams and timing diagrams for the input 1101."
+    },
+    {
+     "session": "May 2025",
+     "marks": 10,
+     "text": "Implement a 4-bit bidirectional shift register with parallel load."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 8,
+     "text": "Draw the circuit diagram of 4-bit SIPO shift register and explain the working with the aid of timing diagrams."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 3,
+     "text": "Differentiate Ring and Johnson counters."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 7,
+     "text": "Explain the different types of shift registers."
+    },
+    {
+     "session": "Dec 2023",
+     "marks": 6,
+     "text": "Design and implement 4 bit Johnson counter."
+    },
+    {
+     "session": "Dec 2023",
+     "marks": 3,
+     "text": "Find the modulus of 8-bit Ring, Johnson and Synchronous counter."
+    },
+    {
+     "session": "Dec 2023",
+     "marks": 4,
+     "text": "Draw the logic diagram of a 5-bit Johnson counter."
+    },
+    {
+     "session": "Dec 2023",
+     "marks": 8,
+     "text": "Implement a 4-bit bidirectional shift register with parallel load."
+    },
+    {
+     "session": "Dec 2022",
+     "marks": 3,
+     "text": "Design a 4-bit shift register using D flip-flops."
+    },
+    {
+     "session": "Dec 2022",
+     "marks": 7,
+     "text": "Explain the working of 4-bit register with parallel load with the help of a diagram."
+    },
+    {
+     "session": "Dec 2022",
+     "marks": 8,
+     "text": "Design 4 bit Johnson counter and show its timing sequence."
+    }
+   ]
+  },
+  {
+   "rank": 14,
+   "name": "Canonical SOP & POS, minterms/maxterms, conversion between forms",
+   "module": 2,
+   "tier": "high",
+   "asked": 11,
+   "papers": 14,
+   "notes": [
+    {
+     "module": 2,
+     "pages": "13-18",
+     "url": "https://drive.google.com/file/d/1nbT9kZPJSuYr5uf96RK6uQMsAs_qLjq9/view",
+     "file": null
+    }
+   ],
+   "marks": 77,
+   "past": [
+    {
+     "session": "Model paper",
+     "marks": 6,
+     "text": "(Figure: Figure: circuit with inputs A, B, C. B passes through an inverter (B'). A AND B' feeds an AND gate; B' also feeds one input of an XOR gate whose other input is C. The AND output and the XOR output feed a 2-input OR gate giving F.) (i) For the given combinational circuit, determine the logic expression for F. (ii) Obtain the truthtable for F. (iii) Deduce and realize the circuit using NOR gates only. (iv) Deduce and realize the circuit using NAND gates only."
+    },
+    {
+     "session": "Jun 2026",
+     "marks": 14,
+     "text": "Consider the Boolean function F = Σ(0, 2, 5, 7, 8, 10, 13, 15). (i) Obtain Canonical SOP expression (ii) Minimise the expression using K-Map (iii) Express the minimised expression in terms of NAND operations only. (iv) Write Verilog code for the minimised expression"
+    },
+    {
+     "session": "Jun 2026",
+     "marks": 14,
+     "text": "Consider the Boolean function F = Π(1,3,4,6,9,11,12,14). (i) Obtain Canonical POS expression (ii) Minimise the expression using K-Map (iii) Express the minimised expression in terms of NOR operations only. (iv) Write Verilog code for the minimised expression"
+    },
+    {
+     "session": "Jun 2026",
+     "marks": 3,
+     "text": "Find Standard SOP and POS forms of the expression AB+ABC+A."
+    },
+    {
+     "session": "Dec 2025",
+     "marks": 6,
+     "text": "Convert each of the following into the other canonical form: i. F(x,y,z) = Σm(1,2,4,5) ii. F(A,B,C,D) = ΠM(3,5,8,10) iii. F(p,q,r,s) = Σm(0,3,7,10,12) iv. F(A,B,C) = ΠM(0,1,4,6)"
+    },
+    {
+     "session": "Dec 2025",
+     "marks": 10,
+     "text": "Draw the logic diagram corresponding to the following Boolean expressions without simplifying them. i. (A+C)(C+D')(A'+B+D) ii. (AC+A'B')(BD'+C'D) iii. A+CD+(A+D')(C'+D) iv. AB'+AD+AC'D"
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 3,
+     "text": "A security system activates an alarm (output = 1) only when exactly two of the three sensors - Door sensor (A), Window sensor (B), and Motion sensor (C) - are triggered. Derive the Boolean expression for the alarm output in terms of A, B, and C. Draw the logic circuit diagram for the same."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 5,
+     "text": "A logic function is defined by the following minterms: F(A, B, C) = Σm(1,2,5,7). Express the function F in its canonical Product-of-Sums (POS) form. Simplify the expression obtained either using Boolean theorems or by using Karnaugh Maps. Write the function F in canonical Sum-of-Products (SOP) form also."
+    },
+    {
+     "session": "May 2025",
+     "marks": 2,
+     "text": "Convert the following Boolean expression to standard or canonical SOP form without reducing: F = ABC + AC"
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 7,
+     "text": "Convert F = A + B'C into standard SOP form and POS form."
+    }
+   ],
+   "past_total": 13
+  },
+  {
+   "rank": 15,
+   "name": "Digital circuit operation: logic levels, input/output DC specs, noise margins, power supplies",
+   "module": 1,
+   "tier": "high",
+   "asked": 8,
+   "papers": 14,
+   "notes": [
+    {
+     "module": 1,
+     "pages": "23-25",
+     "url": "https://drive.google.com/file/d/1A8v5TXVVp_EDpC698JgKEebEdWuW9JE8/view",
+     "file": null
+    }
+   ],
+   "marks": 61,
+   "past": [
+    {
+     "session": "Model paper",
+     "marks": 4,
+     "text": "A logic circuit family has all its gates (NAND, INVERTER, NOR) working with the following DC specifications: Output High Voltage (VOH) = 4.5V; Output Low Voltage (VOL) = 0.5V; Input High Voltage (VIH) = 3.0V; Input Low Voltage (VIL) = 1.0V; Power Supply (VDD) = 5V. Determine the Noise Margin Low and Noise Margin High for this circuit family."
+    },
+    {
+     "session": "Jun 2026",
+     "marks": 3,
+     "text": "Define fan out and noise margin."
+    },
+    {
+     "session": "May 2026",
+     "marks": 4,
+     "text": "Explain the concept of noise margin in a logic circuit. Using the given DC specifications, calculate the low-level and high-level noise margin. VIL max = +2.0 V, VOL max = +1.5 V, VOH min = +2.5 V, VIH min = +2.5 V."
+    },
+    {
+     "session": "Dec 2025",
+     "marks": 6,
+     "text": "Compare the Characteristics of TTL & CMOS digital logic families."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 4,
+     "text": "Describe the meaning of logic levels and noise margins in a digital circuit. What are the roles of logic levels and noise margins in ensuring reliable circuit operation?"
+    },
+    {
+     "session": "May 2025",
+     "marks": 3,
+     "text": "Define power consumption and power delay product."
+    },
+    {
+     "session": "May 2025",
+     "marks": 6,
+     "text": "Define propagation delay, noise margin and fanout of logic gates."
+    },
+    {
+     "session": "May 2025",
+     "marks": 6,
+     "text": "Compare the characteristics of TTL and ECL digital logic families."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 3,
+     "text": "Define noise margin of a logic gate and explain its significance."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 6,
+     "text": "Compare TTL, CMOS and ECL logic families in terms of noise margin, propagation delay and power dissipation."
+    },
+    {
+     "session": "Dec 2023",
+     "marks": 7,
+     "text": "Compare TTL & CMOS logic families in terms of logics levels, noise margin, fan-out, propagation delay, transition time, power consumption and power-delay product."
+    },
+    {
+     "session": "Dec 2023",
+     "marks": 7,
+     "text": "List the applications of CMOS and TTL logic families. Justify their use in those applications based on the comparison given above."
+    }
+   ],
+   "past_total": 13
+  },
+  {
+   "rank": 16,
+   "name": "Decoders: one-hot decoder, 7-segment display decoder, function realisation with decoders",
+   "module": 3,
+   "tier": "high",
+   "asked": 9,
+   "papers": 14,
+   "notes": [
+    {
+     "module": 3,
+     "pages": "32-38",
+     "url": "https://drive.google.com/file/d/1oNF14j_lnplyjLDR9yy-2IpWBwni6VQA/view",
+     "file": null
+    },
+    {
+     "module": 3,
+     "pages": "6-21",
+     "url": "https://drive.google.com/file/d/1xwrL0dq3eZEO1F13iOwHTyEaOjGfHXd4/view",
+     "file": null
+    }
+   ],
+   "marks": 31,
+   "past": [
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "Realize a full subtractor circuit using a 3:8 decoder."
+    },
+    {
+     "session": "Jun 2026",
+     "marks": 7,
+     "text": "Design 8:3 encoder and 3:8 decoder circuit."
+    },
+    {
+     "session": "May 2026",
+     "marks": 3,
+     "text": "Illustrate the working of a 2 bit One Hot decoder with truth table."
+    },
+    {
+     "session": "Dec 2025",
+     "marks": 7,
+     "text": "Design and implement a 2-bit magnitude comparator using 4 X 16 decoder."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 5,
+     "text": "A 7-segment display is to show digits 0-7 using a BCD to 7-segment decoder. Show the input-output mapping for the display segments and derive the logic expression for the activation of each segment. Draw the logic diagram of the circuit."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 4,
+     "text": "Realize the function given above using 3:8 decoder."
+    },
+    {
+     "session": "Dec 2023",
+     "marks": 3,
+     "text": "Design a 2-bit decoder."
+    },
+    {
+     "session": "Dec 2023",
+     "marks": 3,
+     "text": "A combinational circuit is defined by the following three functions. F1 = x'y' + xyz'  F2 = x' + y  F3 = xy + x'y'. Design the circuit with a decoder and external gates."
+    },
+    {
+     "session": "Dec 2022",
+     "marks": 6,
+     "text": "Design a full adder circuit using a decoder and external gates."
+    }
+   ],
+   "practice_questions": [
+    {
+     "session": "CET SAC Series 2 (2024 intake)",
+     "marks": 8,
+     "text": "Differentiate between encoders and decoders. Design a BCD to 7 segment decoder. (No need to draw the implementation)."
+    }
+   ]
+  },
+  {
+   "rank": 17,
+   "name": "Toggle-flop clock divider & asynchronous (ripple) counters, mod-N",
+   "module": 4,
+   "tier": "high",
+   "asked": 11,
+   "papers": 14,
+   "notes": [
+    {
+     "module": 4,
+     "pages": "17",
+     "url": "https://drive.google.com/file/d/1yo6abHxhuh_2YwmUUqzwRN9vLswLeXV-/view",
+     "file": null
+    },
+    {
+     "module": 4,
+     "pages": "43-49",
+     "url": "https://drive.google.com/file/d/1yo6abHxhuh_2YwmUUqzwRN9vLswLeXV-/view",
+     "file": null
+    }
+   ],
+   "marks": 103.5,
+   "past": [
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "Design an asynchronous mod 5 up counter using JK flip-flop. Draw its timing diagram and explain."
+    },
+    {
+     "session": "Jun 2026",
+     "marks": 14,
+     "text": "Design 4 bit up/down synchronous and asynchronous counters."
+    },
+    {
+     "session": "May 2026",
+     "marks": 3,
+     "text": "Design a toggle flip-flop using a JK flip-flop and show how it can be used to divide the clock frequency by two."
+    },
+    {
+     "session": "May 2026",
+     "marks": 5,
+     "text": "How does an asynchronous ripple counter work? What is the basic principle behind it? Illustrate with suitable logic and timing diagram."
+    },
+    {
+     "session": "Dec 2025",
+     "marks": 9,
+     "text": "Design a Mod-9 asynchronous counter using JK flip-flops."
+    },
+    {
+     "session": "Dec 2025",
+     "marks": 9,
+     "text": "What is a BCD ripple counter? Explain its operation by means of logic and timing diagram."
+    },
+    {
+     "session": "May 2025",
+     "marks": 10,
+     "text": "Design and implement a modulo 6 asynchronous counter using T flip-flops."
+    },
+    {
+     "session": "May 2025",
+     "marks": 7,
+     "text": "Design and implement a 3-bit asynchronous DOWN counter using T flip-flop. Show the logic circuit and timing sequences."
+    },
+    {
+     "session": "May 2025",
+     "marks": 14,
+     "text": "Design and implement an asynchronous decade counter using JK flip-flop. Explain the operations with timing diagram."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 3,
+     "text": "Differentiate synchronous and asynchronous circuits."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 7,
+     "text": "Design 4 bit asynchronous up counter."
+    },
+    {
+     "session": "Dec 2023",
+     "marks": 7,
+     "text": "Design a mod-10 asynchronous counter."
+    },
+    {
+     "session": "Dec 2023",
+     "marks": 3,
+     "text": "What are ripple counters?"
+    },
+    {
+     "session": "Dec 2023",
+     "marks": 7,
+     "text": "Draw the logic diagram and timing diagram of a mod-5 ripple counter."
+    },
+    {
+     "session": "Dec 2022",
+     "marks": 3,
+     "text": "Differentiate synchronous counters and asynchronous counters. Give examples."
+    },
+    {
+     "session": "Dec 2022",
+     "marks": 8,
+     "text": "Design a 4-bit binary asynchronous counter using JK flip-flops. Give the state diagram and logic diagram."
+    }
+   ]
+  },
+  {
+   "rank": 18,
+   "name": "Verilog continuous assignment (logical & conditional operators, delay)",
+   "module": 2,
+   "tier": "high",
+   "asked": 8,
+   "papers": 14,
+   "notes": [
+    {
+     "module": 2,
+     "pages": "43-45",
+     "url": "https://drive.google.com/file/d/1nbT9kZPJSuYr5uf96RK6uQMsAs_qLjq9/view",
+     "file": null
+    }
+   ],
+   "marks": 57,
+   "past": [
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "Write the verilog module for realizing the SOP and POS expressions for F in above question using the conditional operator (?) in dataflow model."
+    },
+    {
+     "session": "Model paper",
+     "marks": 4,
+     "text": "Write the complete verilog module for a 2:1 multiplexer using the conditional operator (?) in dataflow model. The module should have two data input 'in0', 'in1', and one selection input 'sel' and one output 'out'."
+    },
+    {
+     "session": "Jun 2026",
+     "marks": 3,
+     "text": "Write the verilog code for a half adder."
+    },
+    {
+     "session": "Jun 2026",
+     "marks": 6,
+     "text": "Write a verilog code to implement the circuit designed in 16.a"
+    },
+    {
+     "session": "May 2026",
+     "marks": 3,
+     "text": "In a traffic control system modelled using Verilog, the output signal 'go' should turn ON only when both the V input (vehicle detected) and the T input (timer complete) inputs are HIGH (1). Write a Verilog continuous assignment statement to describe this behaviour using a conditional operator."
+    },
+    {
+     "session": "May 2026",
+     "marks": 3,
+     "text": "Write two short Verilog modules to realize the logic, Y = A + B.C'; one using continuous assignment and another using a procedural block."
+    },
+    {
+     "session": "May 2026",
+     "marks": 4,
+     "text": "Two continuous assignment statements are used in a Verilog module as shown below: assign #2 x = (a && b) ? 1'b1 : 1'b0; assign y = !a;  Explain how these statements together demonstrate concurrent behaviour in Verilog. How does the delay element affect the target signals?"
+    },
+    {
+     "session": "May 2026",
+     "marks": 4,
+     "text": "Implement the following function using continuous assignment with logical operator in Verilog. F(A,B,C) = Σm(1,5,7)."
+    },
+    {
+     "session": "Dec 2025",
+     "marks": 6,
+     "text": "Write a Verilog code for implementing a 4-bit binary to Gray-code encoder."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 3,
+     "text": "In a circuit controlling a heating element, the output signal H (heater on) should become 1 only when the input T (temp low) is 1 and the input E (system enable) is 1. However, due to hardware constraints, the output should turn on only after a delay of 5 time units once the condition becomes true. Write a Verilog continuous assignment statement to model this behaviour using a logical operator and a propagation delay."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 4,
+     "text": "Write a Verilog continuous assignment to convert a 4-bit binary input (b3,b2,b1,b0) into its Gray code output (g3,g2,g1,g0) using continuous assignment with logical or conditional operators."
+    },
+    {
+     "session": "May 2025",
+     "marks": 4,
+     "text": "Write a Verilog code to implement an AND gate."
+    },
+    {
+     "session": "May 2025",
+     "marks": 4,
+     "text": "Write a Verilog code to implement the function Y = AB + BC."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 6,
+     "text": "Write a Verilog code for implementing the above function."
+    },
+    {
+     "session": "Dec 2023",
+     "marks": 5,
+     "text": "Write a Verilog code to implement the same."
+    },
+    {
+     "session": "Dec 2023",
+     "marks": 5,
+     "text": "Write a Verilog code to implement the same."
+    }
+   ]
+  },
+  {
+   "rank": 19,
+   "name": "Driving loads: fan-out, driving other gates, resistive loads and LEDs",
+   "module": 1,
+   "tier": "high",
+   "asked": 5,
+   "papers": 14,
+   "notes": [
+    {
+     "module": 1,
+     "pages": "31-32",
+     "url": "https://drive.google.com/file/d/1A8v5TXVVp_EDpC698JgKEebEdWuW9JE8/view",
+     "file": null
+    }
+   ],
+   "marks": 29,
+   "past": [
+    {
+     "session": "Jun 2026",
+     "marks": 10,
+     "text": "In the following figure, the 7400 NAND gate has VCC = +5 V and a 5-kΩ load connected to its output. Find the output voltage (a) when both the inputs are +5 V and (b) when both the inputs are 0 V. (Figure: Figure: TTL NAND gate with totem-pole output; +Vcc; R1 = 4 kΩ, R2 = 1.6 kΩ, R3 = 1 kΩ, R4 = 130 Ω; multi-emitter transistor Q1 with inputs A, B and clamp diodes D1, D2 to ground; Q2 phase splitter; totem pole Q3, diode D, Q4; output O/P (Vo))"
+    },
+    {
+     "session": "Jun 2026",
+     "marks": 4,
+     "text": "Write the expressions for TTL High state fan-out and low state fan-out. Also, mention what is the actual fanout capability of the gate."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 4,
+     "text": "Define the term \"fan-out\" in digital circuits. Interpret how driving resistive loads or driving other gates can affect the output performance of a logic gate."
+    },
+    {
+     "session": "May 2025",
+     "marks": 6,
+     "text": "Define propagation delay, noise margin and fanout of logic gates."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 3,
+     "text": "Define the terms fan-in and fan-out with respect to a logic gate."
+    }
+   ]
+  },
+  {
+   "rank": 20,
+   "name": "Verilog structural design: module instantiation, gate-level primitives, UDPs, primitive delays",
+   "module": 3,
+   "tier": "high",
+   "asked": 7,
+   "papers": 14,
+   "notes": [
+    {
+     "module": 3,
+     "pages": "46-51",
+     "url": "https://drive.google.com/file/d/1oNF14j_lnplyjLDR9yy-2IpWBwni6VQA/view",
+     "file": null
+    },
+    {
+     "module": 3,
+     "pages": "28-31",
+     "url": "https://drive.google.com/file/d/1oNF14j_lnplyjLDR9yy-2IpWBwni6VQA/view",
+     "file": null
+    }
+   ],
+   "marks": 20.5,
+   "past": [
+    {
+     "session": "Jun 2026",
+     "marks": 3,
+     "text": "Write the verilog code to implement the following boolean function using structural method. F(A,B,C) = AB + BC"
+    },
+    {
+     "session": "May 2026",
+     "marks": 4,
+     "text": "Design a full subtractor circuit and write the Verilog code for it using gate level primitives."
+    },
+    {
+     "session": "Dec 2025",
+     "marks": 8,
+     "text": "Draw the logic diagram of a 2-input XOR gate using NOR gate and implement it using Verilog code. Use gate-level modeling."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 3,
+     "text": "Using gate-level primitives, write the Verilog code segment to implement an XOR gate using only NAND gates."
+    },
+    {
+     "session": "May 2025",
+     "marks": 4,
+     "text": "Write a Verilog code to implement an AND gate."
+    },
+    {
+     "session": "May 2025",
+     "marks": 4,
+     "text": "Write a Verilog description for a single half adder."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 3,
+     "text": "Explain the gate level modelling in Verilog with the aid of a suitable example."
+    },
+    {
+     "session": "Dec 2023",
+     "marks": 6,
+     "text": "Write the verilog code to implement the boolean function F(A,B,C,D) = Σm(0,1,2,3,6,10,11,14) using an 8X1 mux. (Code should contain separate modules for implementing the mux and the function)"
+    }
+   ]
+  },
+  {
+   "rank": 21,
+   "name": "Fixed-point & floating-point number systems (IEEE 754)",
+   "module": 1,
+   "tier": "quick",
+   "asked": 13,
+   "papers": 14,
+   "notes": [
+    {
+     "module": 1,
+     "pages": "6-9",
+     "url": "https://drive.google.com/file/d/1_JQ6P4VYaeQbM1Xr9GzVhxQGZpolzT87/view",
+     "file": null
+    }
+   ],
+   "marks": 82,
+   "past": [
+    {
+     "session": "Model paper",
+     "marks": 5,
+     "text": "You are using an 8-bit signed fixed-point number system with a Q3.4 format (3 integer bits, 4 fractional bits, 1 sign bit). a. What is the largest positive decimal number that can be represented in this Q3.4 format? b. What is the smallest (most negative) decimal number that can be represented in this Q3.4 format? c. Represent the decimal number 5.75 in this 8-bit Q3.4 format. Show your steps."
+    },
+    {
+     "session": "Jun 2026",
+     "marks": 8,
+     "text": "Explain fixed and floating point representation of numbers with examples"
+    },
+    {
+     "session": "Jun 2026",
+     "marks": 3,
+     "text": "How to represent (85.125) in Single precision floating point."
+    },
+    {
+     "session": "May 2026",
+     "marks": 4,
+     "text": "How is fixed point number representation different from floating-point number representation? What are the typical applications of these number systems?"
+    },
+    {
+     "session": "Dec 2025",
+     "marks": 8,
+     "text": "Give the IEEE Single precision format for floating point number representation with explanation. Determine the floating-point binary number represented by the following single precision floating point representation: \"0100 0011 0101 0100 0000 0000 0000 0000\"."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 5,
+     "text": "Compare the fixed-point and floating-point number systems. Describe how the range and precision of numbers vary between them, and give one suitable example for each representation."
+    },
+    {
+     "session": "May 2025",
+     "marks": 4,
+     "text": "Express the following numbers in single precision floating point binary representation: a. (57.0625)10 b. (0.0000010101)2"
+    },
+    {
+     "session": "May 2025",
+     "marks": 3,
+     "text": "Represent -6.25 in single precision and double precision IEEE 754 binary floating point format."
+    },
+    {
+     "session": "May 2025",
+     "marks": 14,
+     "text": "Draw and explain the flow chart for addition and subtraction of binary floating point numbers."
+    },
+    {
+     "session": "May 2025",
+     "marks": 4,
+     "text": "Find the decimal equivalent of given floating point number expressed in IEEE 754 single precision format: (11000000111110110000000000000000)2."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 6,
+     "text": "Explain fixed and floating point representation of numbers."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 3,
+     "text": "Give the IEEE single precision and Double precision floating point representations."
+    },
+    {
+     "session": "Dec 2023",
+     "marks": 8,
+     "text": "Represent 543.125 using signed 32-bit floating point representation (8-bit exponent)."
+    },
+    {
+     "session": "Dec 2023",
+     "marks": 3,
+     "text": "Convert (17.5)10 to 32-bit single precision IEEE 754 binary floating point standard."
+    },
+    {
+     "session": "Dec 2022",
+     "marks": 6,
+     "text": "Explain the representation of floating point numbers. State the algorithm for floating point addition."
+    }
+   ]
+  },
+  {
+   "rank": 22,
+   "name": "Encoders and priority encoders",
+   "module": 3,
+   "tier": "quick",
+   "asked": 5,
+   "papers": 14,
+   "notes": [
+    {
+     "module": 3,
+     "pages": "39-41",
+     "url": "https://drive.google.com/file/d/1oNF14j_lnplyjLDR9yy-2IpWBwni6VQA/view",
+     "file": null
+    },
+    {
+     "module": 3,
+     "pages": "22-24",
+     "url": "https://drive.google.com/file/d/1xwrL0dq3eZEO1F13iOwHTyEaOjGfHXd4/view",
+     "file": null
+    }
+   ],
+   "marks": 19.5,
+   "past": [
+    {
+     "session": "Jun 2026",
+     "marks": 7,
+     "text": "Design 8:3 encoder and 3:8 decoder circuit."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 3,
+     "text": "Illustrate the working of a 4 to 2 binary encoder and derive the logic expression for its outputs."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 3,
+     "text": "Implement a 4-input binary encoder with truth table."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 7,
+     "text": "Design a 4x2 encoder circuit."
+    },
+    {
+     "session": "Dec 2022",
+     "marks": 3,
+     "text": "Design an octal-to-binary encoder circuit using OR gates."
+    }
+   ]
+  },
+  {
+   "rank": 23,
+   "name": "Verilog procedural assignment, if/case, loops, blocking vs non-blocking, test benches",
+   "module": 4,
+   "tier": "quick",
+   "asked": 7,
+   "papers": 14,
+   "notes": [],
+   "marks": 19,
+   "past": [
+    {
+     "session": "Jun 2026",
+     "marks": 6,
+     "text": "Write the verilog code for a 8:1 MUX"
+    },
+    {
+     "session": "May 2026",
+     "marks": 3,
+     "text": "Write two short Verilog modules to realize the logic, Y = A + B.C'; one using continuous assignment and another using a procedural block."
+    },
+    {
+     "session": "Dec 2025",
+     "marks": 3,
+     "text": "With the help of an example, differentiate the working of following Verilog HDL keywords. (a) Monitor (b) display"
+    },
+    {
+     "session": "Dec 2025",
+     "marks": 3,
+     "text": "A test bench is designed to test a Verilog description of a full subtractor with X, Y, Z as its inputs and D&B as its outputs. Draw the timing diagram that will be produced by the simulator for the following stimulus. initial begin X = 0; Y = 0; Z = 1; #2 X = 0; Y = 1; Z = 0; #4 X = 0; Y = 1; Z = 1; #3 end"
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 3,
+     "text": "Write a Verilog behavioural model using a procedural assignment to implement a 2-input AND gate. Draw the output waveform for all input combinations."
+    },
+    {
+     "session": "May 2025",
+     "marks": 4,
+     "text": "Write a Verilog code to implement a 8x1 Multiplexer."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 7,
+     "text": "Write the Verilog code for 1:8 demultiplexer."
+    },
+    {
+     "session": "Dec 2023",
+     "marks": 3,
+     "text": "Write verilog code for a 1x4 demux."
+    }
+   ]
+  },
+  {
+   "rank": 24,
+   "name": "Combinational design from a word problem (truth table -> minimise -> circuit)",
+   "module": 2,
+   "tier": "quick",
+   "asked": 5,
+   "papers": 14,
+   "notes": [
+    {
+     "module": 2,
+     "pages": "29-31",
+     "url": "https://drive.google.com/file/d/1nbT9kZPJSuYr5uf96RK6uQMsAs_qLjq9/view",
+     "file": null
+    }
+   ],
+   "marks": 16.5,
+   "past": [
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "You are given a task to design an industrial press machine's safety system. The press will operate (output F=1) only under the following safe conditions. i. The master switch M should be on with the emergency switch either on or off. ii. Two protective guards A and B must be either simultaneously on or either one of them should be on. Create the truth table describing the output F, based on the inputs M,E,A,B. Deduce the simplified Boolean expression in SOP form for the security system."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 3,
+     "text": "A security system activates an alarm (output = 1) only when exactly two of the three sensors - Door sensor (A), Window sensor (B), and Motion sensor (C) - are triggered. Derive the Boolean expression for the alarm output in terms of A, B, and C. Draw the logic circuit diagram for the same."
+    },
+    {
+     "session": "May 2025",
+     "marks": 7,
+     "text": "Design and implement a 4-bit odd parity checker, considering the receiver receives the 4-bits as x, y, z and p, where p is the parity bit generated at sender side."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 7,
+     "text": "Design a combinational circuit with 3 inputs and one output. The output of circuit is 1 when the decimal value of the inputs is greater than 2."
+    }
+   ]
+  },
+  {
+   "rank": 25,
+   "name": "Verilog constructs: data types, module, ports, operators",
+   "module": 1,
+   "tier": "quick",
+   "asked": 5,
+   "papers": 14,
+   "notes": [],
+   "marks": 30,
+   "past": [
+    {
+     "session": "Jun 2026",
+     "marks": 6,
+     "text": "Explain the types of operators in Verilog with examples."
+    },
+    {
+     "session": "Dec 2025",
+     "marks": 6,
+     "text": "With the help of suitable examples, explain the data types used in Verilog HDL."
+    },
+    {
+     "session": "May 2025",
+     "marks": 3,
+     "text": "Briefly explain identifiers in Verilog."
+    },
+    {
+     "session": "May 2025",
+     "marks": 4,
+     "text": "Give a brief description of Arithmetic & logical operators in Verilog."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 6,
+     "text": "Explain the various operators in Verilog."
+    },
+    {
+     "session": "Dec 2023",
+     "marks": 5,
+     "text": "Explain the operators in Verilog."
+    }
+   ]
+  },
+  {
+   "rank": 26,
+   "name": "Modelling a D flip-flop, counters and an FSM in Verilog",
+   "module": 4,
+   "tier": "quick",
+   "asked": 3,
+   "papers": 14,
+   "notes": [],
+   "marks": 17,
+   "past": [
+    {
+     "session": "Model paper",
+     "marks": 5,
+     "text": "Write the behavioural Verilog code to implement a negative edge triggered D flip-flop and hence develop the behavioural model to implement a 4 bit synchronous up counter by instantiating the D flip-flop."
+    },
+    {
+     "session": "May 2026",
+     "marks": 3,
+     "text": "Write a Verilog code to simulate a D flip-flop."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 4,
+     "text": "Model a D flip-flop with enable input using behavioural Verilog code. The output should change only when the clock edge occurs and enable = 1. Provide the Verilog code and a short timing explanation."
+    }
+   ],
+   "practice_questions": [
+    {
+     "session": "CET SAC Series 2 (2024 intake)",
+     "marks": 7,
+     "text": "Design and write the gate level model for a D flip-flop using Verilog HDL."
+    }
+   ]
+  },
+  {
+   "rank": 27,
+   "name": "HDL abstraction & modern digital design flow",
+   "module": 1,
+   "tier": "quick",
+   "asked": 5,
+   "papers": 14,
+   "notes": [],
+   "marks": 22,
+   "past": [
+    {
+     "session": "Model paper",
+     "marks": 4,
+     "text": "Design a simple digital circuit that implements a 4 bit unsigned adder with an overflow indicator. The design should adhere to the modern digital design flow using Verilog HDL emphasizing good abstraction."
+    },
+    {
+     "session": "May 2026",
+     "marks": 5,
+     "text": "Illustrate the steps involved in modern digital design flow with proper diagram."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 3,
+     "text": "Illustrate modern digital design flow used in Verilog-based system design with the help of a flowchart."
+    },
+    {
+     "session": "May 2025",
+     "marks": 4,
+     "text": "State the difference between Behavioral model & Data flow model in Verilog."
+    }
+   ]
+  },
+  {
+   "rank": 28,
+   "name": "Sequential logic timing: setup, hold, propagation delay, metastability, max clock frequency",
+   "module": 4,
+   "tier": "quick",
+   "asked": 1,
+   "papers": 14,
+   "notes": [
+    {
+     "module": 4,
+     "pages": "18-19",
+     "url": "https://drive.google.com/file/d/1yo6abHxhuh_2YwmUUqzwRN9vLswLeXV-/view",
+     "file": null
+    }
+   ],
+   "marks": 3,
+   "past": [
+    {
+     "session": "Dec 2025",
+     "marks": 3,
+     "text": "Explain the terms \"setup time\" & \"hold time\" of a digital integrated circuit."
+    }
+   ]
+  },
+  {
+   "rank": 29,
+   "name": "Digital abstraction; digital vs analog systems",
+   "module": 1,
+   "tier": "quick",
+   "asked": 1,
+   "papers": 14,
+   "notes": [
+    {
+     "module": 1,
+     "pages": "6-7",
+     "url": "https://drive.google.com/file/d/1_JQ6P4VYaeQbM1Xr9GzVhxQGZpolzT87/view",
+     "file": null
+    }
+   ],
+   "marks": 3
+  }
+ ],
+ "predicted": {
+  "A": [
+   {
+    "n": "1",
+    "text": "Using gate-level primitives, write the Verilog code segment to implement an XOR gate using only NAND gates.",
+    "marks": 3,
+    "seen": [
+     "Nov 2025 GAEST305"
+    ],
+    "topic_rank": 8
+   },
+   {
+    "n": "2",
+    "text": "Perform the following number conversions: i. Binary equivalent of the decimal number, 39.625. ii. Decimal equivalent of the hexadecimal number, A3.B2.",
+    "marks": 3,
+    "seen": [
+     "Nov 2025 GAEST305"
+    ],
+    "topic_rank": 9
+   },
+   {
+    "n": "3",
+    "text": "Simplify the given Boolean function and draw the circuit of the given expression using basic gates. F = AB+BC+BC'",
+    "marks": 3,
+    "seen": [
+     "May 2026 GAEST305"
+    ],
+    "topic_rank": 3
+   },
+   {
+    "n": "4",
+    "text": "Design a 3 bit code converter circuit with a mode control bit 'M', which converts the input binary code to gray code when M=0, and a gray code to its equivalent binary code when M=1. Draw the logic diagram.",
+    "marks": 3,
+    "seen": [
+     "Model paper"
+    ],
+    "topic_rank": 6
+   },
+   {
+    "n": "5",
+    "text": "Design a half subtractor and implement it using basic gates.",
+    "marks": 3,
+    "seen": [
+     "May 2026 GAEST305"
+    ],
+    "topic_rank": 4
+   },
+   {
+    "n": "6",
+    "text": "Design and realize an 8:1 multiplexer using two 4:1 multiplexers with necessary truth tables and explanations.",
+    "marks": 3,
+    "seen": [
+     "Model paper"
+    ],
+    "topic_rank": 7
+   },
+   {
+    "n": "7",
+    "text": "Design a toggle flip-flop using a JK flip-flop and show how it can be used to divide the clock frequency by two.",
+    "marks": 3,
+    "seen": [
+     "May 2026 GAEST305"
+    ],
+    "topic_rank": 2
+   },
+   {
+    "n": "8",
+    "text": "Design an asynchronous mod 5 up counter using JK flip-flop. Draw its timing diagram and explain.",
+    "marks": 3,
+    "seen": [
+     "Model paper"
+    ],
+    "topic_rank": 17
+   }
+  ],
+  "B": [
+   {
+    "module": 1,
+    "options": [
+     [
+      {
+       "n": "9a",
+       "text": "Explain the concept of noise margin in a logic circuit. Using the given DC specifications, calculate the low-level and high-level noise margin. VIL max = +2.0 V, VOL max = +1.5 V, VOH min = +2.5 V, VIH min = +2.5 V.",
+       "marks": 4,
+       "seen": [
+        "May 2026 GAEST305"
+       ],
+       "topic_rank": 15
+      },
+      {
+       "n": "9b",
+       "text": "Illustrate the steps involved in modern digital design flow with proper diagram.",
+       "marks": 5,
+       "seen": [
+        "May 2026 GAEST305"
+       ],
+       "topic_rank": 27
+      }
+     ],
+     [
+      {
+       "n": "10a",
+       "text": "A computer uses 8-bit 2's complement representation for signed numbers. Perform the following operations on A = 85 and B = 55 and express the final result in signed decimal form. a. Perform A - B using 2's complement arithmetic. b. Perform A + B using 2's complement arithmetic.",
+       "marks": 5,
+       "seen": [
+        "Nov 2025 GAEST305"
+       ],
+       "topic_rank": 1
+      },
+      {
+       "n": "10b",
+       "text": "Define the term \"fan-out\" in digital circuits. Interpret how driving resistive loads or driving other gates can affect the output performance of a logic gate.",
+       "marks": 4,
+       "seen": [
+        "Nov 2025 GAEST305"
+       ],
+       "topic_rank": 19
+      }
+     ]
+    ]
+   },
+   {
+    "module": 2,
+    "options": [
+     [
+      {
+       "n": "11a",
+       "text": "Simplify the expression by a) considering the don't care condition and b) ignoring the don't care condition. In each case, implement the minimum expression by using logic gates. Y = Σm(0,1,2,3,4,6,8,10,12,14) + Σd(5,7,10).",
+       "marks": 5,
+       "seen": [
+        "May 2026 GAEST305"
+       ],
+       "topic_rank": 3
+      },
+      {
+       "n": "11b",
+       "text": "Implement the following function using continuous assignment with logical operator in Verilog. F(A,B,C) = Σm(1,5,7).",
+       "marks": 4,
+       "seen": [
+        "May 2026 GAEST305"
+       ],
+       "topic_rank": 18
+      }
+     ],
+     [
+      {
+       "n": "12a",
+       "text": "Write a Verilog continuous assignment to convert a 4-bit binary input (b3,b2,b1,b0) into its Gray code output (g3,g2,g1,g0) using continuous assignment with logical or conditional operators.",
+       "marks": 4,
+       "seen": [
+        "Nov 2025 GAEST305"
+       ],
+       "topic_rank": 6
+      },
+      {
+       "n": "12b",
+       "text": "Simplify the following Boolean expressions to a minimum number of literals and draw the logic diagrams of the circuits that implement the simplified expressions. (a) A'BC + ABC' + ABC + A'BC'  (b) WXY'Z + W'XZ + WXYZ",
+       "marks": 5,
+       "seen": [
+        "Model paper"
+       ],
+       "topic_rank": 10
+      }
+     ]
+    ]
+   },
+   {
+    "module": 3,
+    "options": [
+     [
+      {
+       "n": "13a",
+       "text": "A 7-segment display is to show digits 0-7 using a BCD to 7-segment decoder. Show the input-output mapping for the display segments and derive the logic expression for the activation of each segment. Draw the logic diagram of the circuit.",
+       "marks": 5,
+       "seen": [
+        "Nov 2025 GAEST305"
+       ],
+       "topic_rank": 16
+      },
+      {
+       "n": "13b",
+       "text": "Demonstrate how a 4-to-1 multiplexer can be used to implement the function, F(A, B, C) = Σ(0,3,6,7) when A and B are used as select lines.",
+       "marks": 4,
+       "seen": [
+        "Nov 2025 GAEST305"
+       ],
+       "topic_rank": 7
+      }
+     ],
+     [
+      {
+       "n": "14a",
+       "text": "Implement a full adder using two half adders. Show all intermediate outputs and derive the final Boolean expressions for Sum and Carry.",
+       "marks": 4,
+       "seen": [
+        "Nov 2025 GAEST305"
+       ],
+       "topic_rank": 4
+      },
+      {
+       "n": "14b",
+       "text": "Two temperature sensors S1 and S2 generate 2-bit values representing measured temperatures. Design a circuit to compare the outputs of these sensors and generate the following control signals: If S1 > S2 : activate Cooling Fan. If S1 < S2 : activate Heater. Otherwise: Cooling fan and Heater are inactive. Derive the Boolean expressions for outputs and draw the logic diagram of the circuit.",
+       "marks": 5,
+       "seen": [
+        "Nov 2025 GAEST305"
+       ],
+       "topic_rank": 11
+      }
+     ]
+    ]
+   },
+   {
+    "module": 4,
+    "options": [
+     [
+      {
+       "n": "15a",
+       "text": "Design a mod 10 synchronous counter using JK flip-flop. Draw the circuit and its timing diagram.",
+       "marks": 6,
+       "seen": [
+        "Model paper"
+       ],
+       "topic_rank": 5
+      },
+      {
+       "n": "15b",
+       "text": "Design and develop the logic diagram to convert a D flip-flop into a JK flip-flop.",
+       "marks": 3,
+       "seen": [
+        "Model paper"
+       ],
+       "topic_rank": 2
+      }
+     ],
+     [
+      {
+       "n": "16a",
+       "text": "Explain the working of a serial in serial out (SISO) and a serial in parallel out (SIPO) shift register with the help of logic diagrams and timing diagrams for the input 1101.",
+       "marks": 4,
+       "seen": [
+        "Nov 2025 GAEST305"
+       ],
+       "topic_rank": 13
+      },
+      {
+       "n": "16b",
+       "text": "Design a Moore-type FSM that outputs logic HIGH when three consecutive 1's are detected on the input. Provide the state diagram, state transition table and logic expression for the next state logic.",
+       "marks": 5,
+       "seen": [
+        "Nov 2025 GAEST305"
+       ],
+       "topic_rank": 12
+      }
+     ]
+    ]
+   }
+  ]
+ },
+ "backup": {
+  "A": [
+   {
+    "n": "1",
+    "text": "Draw the universal gates equalization of XOR gate.",
+    "marks": 3,
+    "seen": [],
+    "source": "CET SAC Series 1 (2024 intake)",
+    "topic_rank": 8
+   },
+   {
+    "n": "2",
+    "text": "Perform conversion of the following numbers as provided: i) 13AF to Binary ii) (10110101.101)2 = (....)10 iii) (101101011101)2 = (...)16",
+    "marks": 3,
+    "seen": [
+     "May 2026 GAEST305"
+    ],
+    "topic_rank": 9
+   },
+   {
+    "n": "3",
+    "text": "You are given a task to design an industrial press machine's safety system. The press will operate (output F=1) only under the following safe conditions. i. The master switch M should be on with the emergency switch either on or off. ii. Two protective guards A and B must be either simultaneously on or either one of them should be on. Create the truth table describing the output F, based on the inputs M,E,A,B. Deduce the simplified Boolean expression in SOP form for the security system.",
+    "marks": 3,
+    "seen": [
+     "Model paper"
+    ],
+    "topic_rank": 3
+   },
+   {
+    "n": "4",
+    "text": "Simplify the Boolean function F = ABC + A' + AB'C and draw the NAND gate equalization of simplified function. (use the axioms and theorems of Boolean algebra for simplification)",
+    "marks": 3,
+    "seen": [],
+    "source": "CET SAC Series 1 (2024 intake)",
+    "topic_rank": 10
+   },
+   {
+    "n": "5",
+    "text": "Draw the implementation of a 4 bit binary parallel adder circuit. How can this be converted to a parallel subtractor circuit? (Block diagrams sufficient to represent the individual half/full adders)",
+    "marks": 3,
+    "seen": [],
+    "source": "CET SAC Series 2 (2024 intake)",
+    "topic_rank": 4
+   },
+   {
+    "n": "6",
+    "text": "Illustrate the working of a 4 to 2 binary encoder and derive the logic expression for its outputs.",
+    "marks": 3,
+    "seen": [
+     "Nov 2025 GAEST305"
+    ],
+    "topic_rank": 22
+   },
+   {
+    "n": "7",
+    "text": "Derive the characteristic table, characteristic equation, and excitation table for a JK flip-flop.",
+    "marks": 3,
+    "seen": [
+     "Model paper"
+    ],
+    "topic_rank": 2
+   },
+   {
+    "n": "8",
+    "text": "Draw the circuit of a SR flip-flop with NOR gates only, and derive its characteristic equation. Also, write down its excitation table.",
+    "marks": 3,
+    "seen": [],
+    "source": "CET SAC Series 2 (2024 intake)",
+    "topic_rank": 2
+   }
+  ],
+  "B": [
+   {
+    "module": 1,
+    "options": [
+     [
+      {
+       "n": "9a",
+       "text": "Convert (1B8C.5E)16 to octal. (ii) Convert (1011011.101)2 to decimal. (iii) Convert (38.8125)10 to binary.",
+       "marks": 3,
+       "seen": [],
+       "source": "CET SAC Series 1 (2024 intake)",
+       "topic_rank": 9
+      },
+      {
+       "n": "9b",
+       "text": "(292)10 = (1204)x in some number system. Find the value of x.",
+       "marks": 6,
+       "seen": [],
+       "source": "CET SAC Series 1 (2024 intake)",
+       "topic_rank": 9
+      }
+     ],
+     [
+      {
+       "n": "10a",
+       "text": "Implement AND gate using only NOR gates.",
+       "marks": 4,
+       "seen": [
+        "Dec 2023 CST203"
+       ],
+       "topic_rank": 8
+      },
+      {
+       "n": "10b",
+       "text": "Compare the fixed-point and floating-point number systems. Describe how the range and precision of numbers vary between them, and give one suitable example for each representation.",
+       "marks": 5,
+       "seen": [
+        "Nov 2025 GAEST305"
+       ],
+       "topic_rank": 21
+      }
+     ]
+    ]
+   },
+   {
+    "module": 2,
+    "options": [
+     [
+      {
+       "n": "11a",
+       "text": "Convert the following Boolean expression to standard or canonical SOP form without reducing: F = ABC + AC",
+       "marks": 2,
+       "seen": [
+        "May 2025 ECT203"
+       ],
+       "topic_rank": 14
+      },
+      {
+       "n": "11b",
+       "text": "Simplify the Boolean function F = Σ(0, 1, 2, 5, 8, 9, 10) in SOP form using Karnaugh map. Draw the logic circuit corresponding to the simplified expression.",
+       "marks": 7,
+       "seen": [],
+       "source": "CET SAC Series 1 (2024 intake)",
+       "topic_rank": 3
+      }
+     ],
+     [
+      {
+       "n": "12a",
+       "text": "Solve X+XY by using Boolean algebra laws.",
+       "marks": 2,
+       "seen": [
+        "Jun 2026 CST203"
+       ],
+       "topic_rank": 10
+      },
+      {
+       "n": "12b",
+       "text": "Obtain the canonical POS expression corresponding to the Boolean function F(A, B, C) = Σ (0, 1, 5, 6). Draw the logic circuit using gates corresponding to the simplified expression.",
+       "marks": 7,
+       "seen": [],
+       "source": "CET SAC Series 1 (2024 intake)",
+       "topic_rank": 3
+      }
+     ]
+    ]
+   },
+   {
+    "module": 3,
+    "options": [
+     [
+      {
+       "n": "13a",
+       "text": "Design and implement a two-bit comparator using basic gates.",
+       "marks": 5,
+       "seen": [
+        "May 2026 GAEST305"
+       ],
+       "topic_rank": 11
+      },
+      {
+       "n": "13b",
+       "text": "Design a full subtractor circuit and write the Verilog code for it using gate level primitives.",
+       "marks": 4,
+       "seen": [
+        "May 2026 GAEST305"
+       ],
+       "topic_rank": 4
+      }
+     ],
+     [
+      {
+       "n": "14a",
+       "text": "Differentiate between multiplexers and demultiplexers. Show how the boolean function F = Σ(1, 3, 5, 7) can be implemented with a 1 x 8 line demultiplexer. (Block diagram sufficient for representing the demultiplexer)",
+       "marks": 3,
+       "seen": [],
+       "source": "CET SAC Series 2 (2024 intake)",
+       "topic_rank": 7
+      },
+      {
+       "n": "14b",
+       "text": "Implement the Boolean function F = Σ(0, 1, 3, 4, 8, 9, 15) using a i. 16 x 1 multiplexer ii. 8 x 1 multiplexer. (Block diagrams sufficient to represent the multiplexers)",
+       "marks": 6,
+       "seen": [],
+       "source": "CET SAC Series 2 (2024 intake)",
+       "topic_rank": 7
+      }
+     ]
+    ]
+   },
+   {
+    "module": 4,
+    "options": [
+     [
+      {
+       "n": "15a",
+       "text": "How is a JK flip-flop different from an SR flip-flop? Illustrate the difference with the help of truth tables and logic circuits using universal gates.",
+       "marks": 4,
+       "seen": [
+        "May 2026 GAEST305"
+       ],
+       "topic_rank": 2
+      },
+      {
+       "n": "15b",
+       "text": "Write the behavioural Verilog code to implement a negative edge triggered D flip-flop and hence develop the behavioural model to implement a 4 bit synchronous up counter by instantiating the D flip-flop.",
+       "marks": 5,
+       "seen": [
+        "Model paper"
+       ],
+       "topic_rank": 26
+      }
+     ],
+     [
+      {
+       "n": "16a",
+       "text": "Derive the output Q(n+1) in terms of J, K and Q(n).",
+       "marks": 2,
+       "seen": [
+        "May 2025 ECT203"
+       ],
+       "topic_rank": 2
+      },
+      {
+       "n": "16b",
+       "text": "Draw the circuit of a master-slave JK flip-flop using NAND gates only. What issue associated with JK flip-flops is solved by the master-slave configuration? Explain.",
+       "marks": 7,
+       "seen": [],
+       "source": "CET SAC Series 2 (2024 intake)",
+       "topic_rank": 2
+      }
+     ]
+    ]
+   }
+  ]
+ },
+ "module_notes": [],
+ "confidence": {
+  "papers_used": [
+   "Dec 2022 CST203",
+   "Dec 2023 CST203",
+   "Dec 2023 ECT203",
+   "Nov 2024 CST203",
+   "Nov 2024 ECT203",
+   "May 2025 CST203",
+   "May 2025 ECT203",
+   "Nov 2025 GAEST305",
+   "Dec 2025 CST203",
+   "Dec 2025 ECT203",
+   "May 2026 GAEST305",
+   "Jun 2026 CST203",
+   "Jun 2026 ECT203",
+   "Model paper"
+  ],
+  "basis": "backtest",
+  "backtest": {
+   "20%": {
+    "mean": 0.43550830889540565,
+    "worst": 0.31666666666666665,
+    "random": 0.23684652981427176
+   },
+   "30%": {
+    "mean": 0.5687976539589443,
+    "worst": 0.36666666666666664,
+    "random": 0.34793521505376346
+   },
+   "40%": {
+    "mean": 0.6563734115347019,
+    "worst": 0.45,
+    "random": 0.4538359237536657
+   },
+   "50%": {
+    "mean": 0.7248778103616813,
+    "worst": 0.5666666666666667,
+    "random": 0.5554436950146627
+   },
+   "60%": {
+    "mean": 0.8131769305962854,
+    "worst": 0.65,
+    "random": 0.6639318914956012
+   },
+   "70%": {
+    "mean": 0.8656011730205279,
+    "worst": 0.75,
+    "random": 0.7607700879765396
+   },
+   "80%": {
+    "mean": 0.92,
+    "worst": 0.79,
+    "random": 0.8503552052785923
+   }
+  },
+  "counts": {
+   "papers": 14,
+   "questions": 407
+  }
+ },
+ "pdf": {
+  "set1": "/pdf/GAEST305-set1.pdf",
+  "set2": "/pdf/GAEST305-set2.pdf"
+ },
+ "practice": {
+  "basis": "same-course practice",
+  "sources": [
+   {
+    "label": "CET SAC Series 1 (2024 intake)",
+    "course": "GAEST305",
+    "kind": "internal"
+   },
+   {
+    "label": "CET SAC Series 2 (2024 intake)",
+    "course": "GAEST305",
+    "kind": "internal"
+   }
+  ],
+  "uncovered": [
+   {
+    "module": 1,
+    "topics": [
+     {
+      "rank": 25,
+      "name": "Verilog constructs: data types, module, ports, operators"
+     },
+     {
+      "rank": 29,
+      "name": "Digital abstraction; digital vs analog systems"
+     }
+    ]
+   },
+   {
+    "module": 4,
+    "topics": [
+     {
+      "rank": 28,
+      "name": "Sequential logic timing: setup, hold, propagation delay, metastability, max clock frequency"
+     }
+    ]
+   }
+  ]
+ }
+}
