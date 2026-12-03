@@ -28,7 +28,7 @@ const schemes = SCHEMES.map((sc) => ({ ...sc, tiles: tilesFor(sc.id) })).filter(
         </div>
         <div class="hero-search">
           <SearchBox picks={false} trending />
-          <NewsCard rows={siteRows().slice(0, 8)} />
+          <NewsCard rows={siteRows()} />
         </div>
       </section>
       <section class="continue" id="continue" aria-labelledby="continue-h" hidden>

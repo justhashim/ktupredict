@@ -742,10 +742,7 @@ test('home card ✕ dismisses what it shows; a newer item brings back only itsel
   await page.locator('.news-card [data-news-close]').click();
   assert.equal(await page.locator('.news-card').isVisible(), false);
   await page.reload();
-  assert.deepEqual(await cardTitles(page), ['Introduction to Artificial Intelligence and Data Science'], 'the 4th row was never shown, so not dismissed');
-  await page.locator('.news-card [data-news-close]').click();
-  await page.reload();
-  assert.equal(await page.locator('.news-card').isVisible(), false);
+  assert.equal(await page.locator('.news-card').isVisible(), false, 'one ✕ is enough: older rows do not take their place');
   await page.evaluate(() => localStorage.setItem('news-dismissed',
     JSON.stringify(JSON.parse(localStorage.getItem('news-dismissed') ?? '[]').filter((id: string) => id !== '2026-12-03-yng305'))));
   await page.reload();

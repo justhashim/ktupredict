@@ -2,6 +2,7 @@ import test, { before } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { chromium } from 'playwright';
 import { readPage, serveDist, textOf } from './helpers.ts';
@@ -30,9 +31,20 @@ const build = (outDir: string, news: string) => {
   });
 };
 
+const MANYNEWS = path.resolve('dist-test-manynews');
+/** A mixed-branch group (PBCST504 is CSE, PCEOT501 is EL in the catalogue) and more fresh items than any old cap. */
+const MANY = [
+  { id: '2026-12-03-pbcst504', date: '2026-12-03', kind: 'course', code: 'PBCST504', name: 'Microcontrollers', text: 'important topics', url: '/PBCST504/' },
+  { id: '2026-12-03-pceot501', date: '2026-12-03', kind: 'course', code: 'PCEOT501', name: 'Microcontrollers and Embedded Systems', text: 'important topics', url: '/PCEOT501/' },
+  ...Array.from({ length: 9 }, (_, i) => ({ id: `2026-12-02-x${i}`, date: '2026-12-02', kind: 'update', text: `Update ${i}`, url: '/' })),
+];
+
 before(() => {
   build(NONEWS, '/nonexistent/news.json');
   build(EXAMNEWS, 'site-fixtures/news-exam.json');
+  const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'news-')), 'news.json');
+  fs.writeFileSync(file, JSON.stringify(MANY));
+  build(MANYNEWS, file);
 });
 
 /** The home card's rows: title, meta and whether the HTML hides them. */
@@ -143,6 +155,34 @@ test('a past exam date drops out of the update in the browser', async () => {
     const text = await page.locator('aside.news-strip:visible').innerText();
     assert.match(text, /Microcontrollers: important topics/);
     assert.doesNotMatch(text, /Exam/);
+  } finally {
+    await browser.close();
+    server.close();
+  }
+});
+
+test('the home card renders every fresh item, so a saved branch never loses its own news to a cap', () => {
+  const html = fs.readFileSync(path.join(MANYNEWS, 'index.html'), 'utf8');
+  const card = html.slice(html.indexOf('<section class="news-card'));
+  assert.equal(card.slice(0, card.indexOf('</section>')).split('<li').length - 1, MANY.length);
+});
+
+test('a mixed-branch group names only the saved branch\'s course', async () => {
+  const { base, server } = await serveDist(MANYNEWS);
+  const browser = await chromium.launch();
+  try {
+    const page = await browser.newPage();
+    const strip = () => page.locator('aside.news-strip:visible').innerText();
+    await page.goto(`${base}/about/`);
+    assert.match(await strip(), /Microcontrollers, plus 1 more subject/);
+    await page.evaluate(() => localStorage.setItem('ktupredict-upcoming-filter', 'el'));
+    await page.reload();
+    assert.match(await strip(), /Microcontrollers and Embedded Systems: important topics\./);
+    assert.equal(await page.locator('aside.news-strip:visible a.news-msg').getAttribute('href'), '/PCEOT501/');
+    await page.evaluate(() => localStorage.setItem('ktupredict-upcoming-filter', 'cse'));
+    await page.reload();
+    assert.match(await strip(), /Microcontrollers: important topics\./);
+    assert.doesNotMatch(await strip(), /plus/);
   } finally {
     await browser.close();
     server.close();
