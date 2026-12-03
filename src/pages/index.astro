@@ -3,8 +3,8 @@ import Base from '../layouts/Base.astro';
 import SearchBox from '../components/SearchBox.astro';
 import UpcomingExams from '../components/UpcomingExams.astro';
 import BranchIcon from '../components/BranchIcon.astro';
-import NewsStrip from '../components/NewsStrip.astro';
-import { siteUpdates } from '../lib/news.ts';
+import NewsCard from '../components/NewsCard.astro';
+import { siteRows } from '../lib/news.ts';
 import { getArchiveCourses, getCatalogue, getLiveCourses } from '../lib/courses.ts';
 import { BRANCHES, SCHEMES } from '../lib/branches.ts';
 import { FORM } from '../site.config.ts';
@@ -21,7 +21,6 @@ const schemes = SCHEMES.map((sc) => ({ ...sc, tiles: tilesFor(sc.id) })).filter(
 <Base title="KTU Important Topics & Predicted Question Papers | KTUPredict" description="Find important topics, predicted question papers and notes for your KTU B.Tech exams. Search by course code or browse the 2024 and 2019 schemes by branch." news="off">
   <div class="home-cover">
     <div class="cover-in">
-      <NewsStrip updates={siteUpdates().slice(0, 4)} variant="pill" />
       <section class="hero" aria-labelledby="hero-h">
         <div class="hero-copy">
           <h1 id="hero-h" tabindex="-1">Important topics for KTU exams</h1>
@@ -29,6 +28,7 @@ const schemes = SCHEMES.map((sc) => ({ ...sc, tiles: tilesFor(sc.id) })).filter(
         </div>
         <div class="hero-search">
           <SearchBox picks={false} trending />
+          <NewsCard rows={siteRows().slice(0, 8)} />
         </div>
       </section>
       <section class="continue" id="continue" aria-labelledby="continue-h" hidden>

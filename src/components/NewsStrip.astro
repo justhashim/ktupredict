@@ -1,5 +1,5 @@
 ---
-// One site update: a strip under the header, or a pill above the home heading.
+// One site update: a strip under the header (the home page has NewsCard instead).
 // Every fresh candidate is rendered; the inline script right after them picks one before first paint
 // (by the saved branch filter, the dismissed items and today's date), so nothing shifts.
 import { BRANCHES } from '../lib/branches.ts';
@@ -7,18 +7,17 @@ import type { Update } from '../lib/news.ts';
 
 interface Props {
   updates: Update[];
-  variant?: 'strip' | 'pill';
   /** Course pages pass one already-relevant update: the saved branch filter must not hide it. */
   filter?: boolean;
 }
-const { updates, variant = 'strip', filter = true } = Astro.props;
+const { updates, filter = true } = Astro.props;
 /** The message without its trailing " Exam ..." text, which is rendered apart so the browser can drop it once the exam is past. */
 const lead = (text: string, u: Update): string => (u.examText ? text.slice(0, -(u.examText.length + 1)) : text);
 ---
 {updates.length > 0 && (
-  <div class:list={['news', variant]} data-news-filter={filter ? 'on' : 'off'} data-news-slugs={BRANCHES.map((b) => b.slug).join(' ')}>
+  <div class="news strip" data-news-filter={filter ? 'on' : 'off'} data-news-slugs={BRANCHES.map((b) => b.slug).join(' ')}>
     {updates.map((u, i) => (
-      <aside class={`news-${variant}`} aria-label="Site update" data-news-id={u.id} data-news-items={u.items.join(' ')}
+      <aside class="news-strip" aria-label="Site update" data-news-id={u.id} data-news-items={u.items.join(' ')}
         data-branches={u.branches.join(' ')} data-general={String(u.general)} data-until={u.until} data-exam={u.exam ?? undefined} hidden={i > 0}>
         <div class="in">
           <a class="news-msg" href={u.url}>
@@ -78,15 +77,7 @@ const lead = (text: string, u: Update): string => (u.examText ? text.slice(0, -(
   .news-close { flex: none; display: grid; place-items: center; width: 44px; height: 44px; margin-right: -10px; border: 0; border-radius: var(--r-ctl); background: transparent; color: var(--muted); cursor: pointer; }
   .news-close:hover, .news-close:focus-visible { background: color-mix(in srgb, currentColor 12%, transparent); color: inherit; }
   :global(html:not(.js)) .news-close { display: none; }
-  /* Home: a pill in the hero's own colours, above the heading. */
   /* Sits in the home cover's grid just above the hero; pulls the hero's 40px gap in a little. */
-  .pill { display: flex; justify-content: center; max-width: 100%; margin-bottom: -16px; }
-  .news-pill { max-width: 100%; border: 1px solid var(--ink-line); border-radius: 22px; background: var(--ink-raise); color: var(--ink-fg); text-align: start; }
-  .news-pill .in { padding-left: 6px; }
-  .news-pill .badge { background: var(--ink-fg); color: var(--ink-bg); }
-  .news-pill .news-all { color: var(--ink-fg); }
-  .news-pill .news-close { margin-right: 0; color: var(--ink-muted); }
-  .news-pill .news-close:hover, .news-pill .news-close:focus-visible { color: var(--ink-fg); }
   aside[hidden], .news[hidden] { display: none; }
   .short { display: none; }
   /* Phones: the short message keeps the update to about two lines. */

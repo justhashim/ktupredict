@@ -35,22 +35,50 @@ before(() => {
   build(EXAMNEWS, 'site-fixtures/news-exam.json');
 });
 
-test('home has the pill above the heading and no strip', () => {
+/** The home card's rows: title, meta and whether the HTML hides them. */
+const cardRows = (html: string) => {
+  const card = html.slice(html.indexOf('<section class="news-card'), html.indexOf('</section>', html.indexOf('<section class="news-card')));
+  return card.split('<li').slice(1).map((li) => ({
+    hidden: li.slice(0, li.indexOf('>')).includes(' hidden'),
+    title: textOf(li.slice(li.indexOf('class="title'), li.indexOf('class="meta'))).replace(/^class="title"[^>]*>/, ''),
+    meta: textOf(li.slice(li.indexOf('class="meta'))),
+  }));
+};
+
+test('home has the news card inside the hero, after the search, and no pill or strip', () => {
   const html = readPage('');
-  const pills = candidates(html, 'news-pill');
-  assert.ok(pills.length > 0);
-  assert.ok(pills[0].text.includes(GROUP), pills[0].text);
-  assert.equal(pills[0].hidden, false);
-  assert.ok(html.indexOf('class="news-pill') < html.indexOf('id="hero-h"'));
+  const at = html.indexOf('<section class="news-card');
+  const heroEnd = html.indexOf('</section>', html.indexOf('<section class="hero"'));
+  assert.ok(at > html.indexOf('id="search"'), 'after the search box');
+  assert.ok(at < html.indexOf('<section class="continue"'), 'inside the hero cover');
+  assert.ok(at > html.indexOf('<section class="hero"') && at < heroEnd + 2000, 'in the hero');
+  assert.ok(html.slice(at, at + 200).includes('aria-label="New on KTUPredict"'));
+  assert.ok(!html.includes('news-pill'));
   assert.equal(candidates(html).length, 0);
+});
+
+test('card rows name courses with semester and branch, never codes', () => {
+  const html = readPage('');
+  const rows = cardRows(html);
+  assert.ok(rows.some((r) => r.title.includes('Microcontrollers') && r.meta.includes('S5 · CSE')), JSON.stringify(rows));
+  assert.ok(rows.some((r) => r.title.includes('Young Course Fixture')));
+  assert.ok(rows.some((r) => r.title.includes('Results page updated') && r.meta.includes('Update')));
+  const card = html.slice(html.indexOf('<section class="news-card'));
+  assert.ok(!textOf(card.slice(0, card.indexOf('</section>'))).includes('PBCST504'));
+});
+
+test('card renders at most 3 visible rows without script', () => {
+  const rows = cardRows(readPage(''));
+  assert.equal(rows.length, 4);
+  assert.deepEqual(rows.map((r) => r.hidden), [false, false, false, true]);
 });
 
 test('about page strip lists fresh candidates newest first, only the first shown without script', () => {
   const c = candidates(readPage('about'));
-  assert.deepEqual(c.map((x) => x.id), ['2026-12-03-group-pbcst504-yng305', '2026-12-02-results']);
+  assert.deepEqual(c.map((x) => x.id), ['2026-12-03-group-pbcst504-yng305', '2026-12-02-results', '2026-12-02-gnest305']);
   assert.ok(c[0].text.includes(GROUP));
   assert.ok(c[1].text.includes('Results page updated'));
-  assert.deepEqual(c.map((x) => x.hidden), [false, true]);
+  assert.deepEqual(c.map((x) => x.hidden), [false, true, true]);
   assert.equal(c[0].branches, 'cse');
   assert.equal(c[0].general, 'false');
   assert.equal(c[1].general, 'true');
@@ -96,7 +124,7 @@ test('privacy mentions the dismissed update', () => {
 test('no strip or pill when the news file is missing', () => {
   const page = (route: string) => fs.readFileSync(path.join(NONEWS, route, 'index.html'), 'utf8');
   assert.equal(candidates(page('about')).length, 0);
-  assert.equal(candidates(page(''), 'news-pill').length, 0);
+  assert.ok(!page('').includes('class="news-card'));
   assert.ok(textOf(page('news')).includes('No updates yet'));
 });
 

@@ -601,6 +601,7 @@ test('upcoming exam filters are 44px and fade the edge that hides more pills', a
 });
 
 const visibleNews = (page: import('playwright').Page) => page.locator('aside.news-strip:visible');
+const cardTitles = (page: import('playwright').Page) => page.locator('.news-card li:visible .title').allInnerTexts();
 
 test('news dismiss persists and a newer update returns', async () => {
   const ctx = await browser.newContext();
@@ -626,8 +627,6 @@ test('the saved branch filter picks the relevant update', async () => {
   await page.evaluate(() => localStorage.setItem('ktupredict-upcoming-filter', 'cse'));
   await page.reload();
   assert.match(await visibleNews(page).innerText(), /Microcontrollers, plus 1 more subject/);
-  await page.goto(`${base}/`);
-  assert.match(await page.locator('aside.news-pill:visible').innerText(), /Microcontrollers, plus 1 more subject/);
   await ctx.close();
 });
 
@@ -645,9 +644,9 @@ test('with storage blocked the strip still shows and ✕ hides it', async () => 
   await ctx.close();
 });
 
-test('news dismiss buttons are at least 44x44 on the strip and the pill', async () => {
+test('news dismiss buttons are at least 44x44 on the strip and the card', async () => {
   const page = await browser.newPage({ viewport: { width: 375, height: 812 } });
-  for (const [route, sel] of [['/about/', 'aside.news-strip'], ['/', 'aside.news-pill']]) {
+  for (const [route, sel] of [['/about/', 'aside.news-strip'], ['/', 'section.news-card']]) {
     await page.goto(`${base}${route}`);
     const box = await page.locator(`${sel}:visible [data-news-close]`).boundingBox();
     assert.ok(box && box.width >= 44 && box.height >= 44, `${route}: ${JSON.stringify(box)}`);
@@ -657,7 +656,7 @@ test('news dismiss buttons are at least 44x44 on the strip and the pill', async 
 
 test('news text wraps without horizontal scroll at 320px and is never ellipsised', async () => {
   const page = await browser.newPage({ viewport: { width: 320, height: 700 } });
-  for (const route of ['/', '/about/', '/PBCST504/']) {
+  for (const route of ['/about/', '/PBCST504/']) {
     await page.goto(`${base}${route}`);
     // Course pages already overflow 320px by 1px elsewhere (.tprog), so there only the strip itself is measured.
     const w = await page.evaluate((isCourse) => [isCourse ? Math.ceil(document.querySelector('.news')!.getBoundingClientRect().right) : document.documentElement.scrollWidth, document.documentElement.clientWidth], route === '/PBCST504/');
@@ -692,8 +691,8 @@ test('a dismissal holds on every page: the same news on another page stays hidde
   await page.goto(`${base}/PCCST502/`);
   assert.equal(await visibleNews(page).count(), 0, 'the group dismissed on /about/ stays hidden on a course page');
   await page.goto(`${base}/`);
-  assert.equal(await page.locator('aside.news-pill:visible').count(), 0);
-  assert.equal(await page.locator('.news.pill').isVisible(), false, 'an empty pill leaves no gap');
+  assert.deepEqual(await cardTitles(page), ['Results page updated', 'Introduction to Artificial Intelligence and Data Science'],
+    'the home card keeps only what was not dismissed elsewhere');
   await ctx.close();
 });
 
@@ -705,13 +704,13 @@ test('news expires in the browser after 14 days even without a rebuild', async (
   assert.equal(await page.locator('aside.news-strip:visible').count(), 0);
   assert.equal(await page.locator('.news.strip').isVisible(), false);
   await page.goto(`${base}/`);
-  assert.equal(await page.locator('.news.pill').isVisible(), false);
+  assert.equal(await page.locator('.news-card').isVisible(), false);
   await ctx.close();
 });
 
 test('on a 320px phone the update is short and at most two lines', async () => {
   const page = await browser.newPage({ viewport: { width: 320, height: 700 } });
-  for (const route of ['/', '/about/', '/PBCST504/']) {
+  for (const route of ['/about/', '/PBCST504/']) {
     await page.goto(`${base}${route}`);
     const text = page.locator('.news-msg:visible .text').first();
     const [height, line] = await text.evaluate((el) => [el.getBoundingClientRect().height, parseFloat(getComputedStyle(el).lineHeight)]);
@@ -720,4 +719,80 @@ test('on a 320px phone the update is short and at most two lines', async () => {
   await page.goto(`${base}/PBCST504/`);
   assert.match(await page.locator('.news-msg:visible').innerText(), /Young Course Fixture is ready/);
   await page.close();
+});
+
+test('home card: a saved branch hides other rows, and the card goes when none are left', async () => {
+  const ctx = await browser.newContext();
+  const page = await ctx.newPage();
+  await page.goto(`${base}/`);
+  assert.deepEqual(await cardTitles(page), ['Microcontrollers', 'Young Course Fixture', 'Results page updated']);
+  await page.evaluate(() => localStorage.setItem('ktupredict-upcoming-filter', 'ece'));
+  await page.reload();
+  assert.deepEqual(await cardTitles(page), ['Results page updated']);
+  await page.evaluate(() => localStorage.setItem('news-dismissed', JSON.stringify(['2026-12-02-results'])));
+  await page.reload();
+  assert.equal(await page.locator('.news-card').isVisible(), false);
+  await ctx.close();
+});
+
+test('home card ✕ dismisses what it shows; a newer item brings back only itself', async () => {
+  const ctx = await browser.newContext();
+  const page = await ctx.newPage();
+  await page.goto(`${base}/`);
+  await page.locator('.news-card [data-news-close]').click();
+  assert.equal(await page.locator('.news-card').isVisible(), false);
+  await page.reload();
+  assert.deepEqual(await cardTitles(page), ['Introduction to Artificial Intelligence and Data Science'], 'the 4th row was never shown, so not dismissed');
+  await page.locator('.news-card [data-news-close]').click();
+  await page.reload();
+  assert.equal(await page.locator('.news-card').isVisible(), false);
+  await page.evaluate(() => localStorage.setItem('news-dismissed',
+    JSON.stringify(JSON.parse(localStorage.getItem('news-dismissed') ?? '[]').filter((id: string) => id !== '2026-12-03-yng305'))));
+  await page.reload();
+  assert.deepEqual(await cardTitles(page), ['Young Course Fixture']);
+  await ctx.close();
+});
+
+test('home card with storage blocked shows its rows and ✕ hides it', async () => {
+  const ctx = await browser.newContext();
+  await ctx.addInitScript(() => { Object.defineProperty(window, 'localStorage', { get() { throw new DOMException('denied', 'SecurityError'); } }); });
+  const page = await ctx.newPage();
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(String(e)));
+  await page.goto(`${base}/`);
+  assert.equal((await cardTitles(page)).length, 3);
+  await page.locator('.news-card [data-news-close]').click();
+  assert.equal(await page.locator('.news-card').isVisible(), false);
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+test('home card: meta stacks under the name on a 320px phone and sits beside it on desktop', async () => {
+  const ctx = await browser.newContext({ viewport: { width: 320, height: 900 } });
+  const page = await ctx.newPage();
+  await page.goto(`${base}/`);
+  await page.evaluate(() => localStorage.setItem('news-dismissed', JSON.stringify(['2026-12-03-pbcst504'])));
+  await page.reload();
+  const w = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
+  assert.ok(w[0] <= w[1], `scrollWidth ${w[0]} > ${w[1]}`);
+  assert.ok((await cardTitles(page)).includes('Introduction to Artificial Intelligence and Data Science'));
+  for (const sel of ['.badge', '.label', '.all']) {
+    const el = page.locator(`.news-card .head ${sel}`);
+    if (!(await el.isVisible())) continue;
+    // Lines the text occupies: one rect per line box.
+    const lines = await el.evaluate((e) => { const r = document.createRange(); r.selectNodeContents(e); return new Set([...r.getClientRects()].map((x) => Math.round(x.top))).size; });
+    assert.equal(lines, 1, `card header ${sel} wraps onto ${lines} lines`);
+  }
+  for (const row of await page.locator('.news-card li:visible').all()) {
+    const t = await row.locator('.title').boundingBox();
+    const m = await row.locator('.meta').boundingBox();
+    if (t && m && m.height > 0) assert.ok(m.y >= t.y + t.height - 1, `meta at ${m.y} overlaps title ending ${t.y + t.height}`);
+  }
+  const style = await page.locator('.news-card li:visible .title').first().evaluate((el) => getComputedStyle(el).textOverflow);
+  assert.notEqual(style, 'ellipsis');
+  await page.setViewportSize({ width: 1280, height: 800 });
+  const row = page.locator('.news-card li:visible').first();
+  const [t, m] = [await row.locator('.title').boundingBox(), await row.locator('.meta').boundingBox()];
+  assert.ok(t && m && Math.abs(m.y - t.y) <= 4, `desktop meta ${m?.y} vs title ${t?.y}`);
+  await ctx.close();
 });
