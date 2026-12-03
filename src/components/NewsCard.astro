@@ -1,0 +1,91 @@
+---
+// Home: what was added recently, by name, under the hero search. Each row names a course with its semester and branch.
+// All fresh rows are rendered; the inline script right after them keeps the first 3 that are current, not dismissed
+// and for the saved branch, before first paint, so nothing shifts.
+import { BRANCHES } from '../lib/branches.ts';
+import type { NewsRow } from '../lib/news.ts';
+
+interface Props { rows: NewsRow[] }
+const { rows } = Astro.props;
+const SHOWN = 3;
+---
+{rows.length > 0 && (
+  <section class="news-card" aria-label="New on KTUPredict" data-news-slugs={BRANCHES.map((b) => b.slug).join(' ')} data-news-shown={SHOWN}>
+    <div class="head">
+      <span class="badge">New</span>
+      <span class="label">Added recently</span>
+      <a class="all" href="/news/">All updates</a>
+      <button class="news-close" type="button" data-news-close aria-label="Dismiss these updates">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg>
+      </button>
+    </div>
+    <ul>
+      {rows.map((r, i) => (
+        <li data-news-id={r.id} data-branches={r.branches.join(' ')} data-general={String(r.general)} data-until={r.until}
+          data-exam={r.exam ?? undefined} hidden={i >= SHOWN}>
+          <a class="news-row" href={r.url}>
+            <span class="title">{r.title}</span>
+            <span class="meta">{r.meta}{r.examText && <span class="news-exam">{r.meta ? ' · ' : ''}{r.examText}</span>}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <script is:inline>
+      (() => {
+        const card = document.currentScript.parentElement;
+        const rows = [...card.querySelectorAll('li[data-news-id]')];
+        const read = (key) => { try { return localStorage.getItem(key); } catch { return null; } };
+        const raw = read('news-dismissed');
+        let dismissed = [];
+        try {
+          const list = JSON.parse(raw);
+          if (Array.isArray(list)) dismissed = list.filter((id) => typeof id === 'string');
+        } catch { if (raw) dismissed = [raw]; }
+        const saved = read('ktupredict-upcoming-filter');
+        // Only a branch narrows the list; "all", "ready" or anything else shows every row.
+        const branch = card.dataset.newsSlugs.split(' ').includes(saved) ? saved : null;
+        const today = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' });
+        const fits = (li) => li.dataset.until >= today && !dismissed.includes(li.dataset.newsId)
+          && (!branch || li.dataset.general === 'true' || li.dataset.branches.split(' ').includes(branch));
+        for (const li of rows) if (li.dataset.exam && li.dataset.exam < today) li.querySelector('.news-exam')?.remove();
+        const shown = rows.filter(fits).slice(0, Number(card.dataset.newsShown));
+        for (const li of rows) li.hidden = !shown.includes(li);
+        card.hidden = shown.length === 0;
+        card.querySelector('[data-news-close]').addEventListener('click', () => {
+          card.hidden = true;
+          dismissed = [...new Set([...shown.map((li) => li.dataset.newsId), ...dismissed])].slice(0, 40);
+          try { localStorage.setItem('news-dismissed', JSON.stringify(dismissed)); } catch { /* storage blocked: hidden for this view only */ }
+        });
+      })();
+    </script>
+  </section>
+)}
+<style>
+  .news-card { margin-top: 20px; border: 1px solid var(--ink-line); border-radius: var(--r-ctl); background: var(--ink-raise); color: var(--ink-fg); text-align: start; font-size: 0.9rem; }
+  .news-card[hidden] { display: none; }
+  .head { display: flex; align-items: center; gap: 10px; padding: 0 4px 0 14px; min-height: 44px; border-bottom: 1px solid var(--ink-line); color: var(--ink-muted); font-size: 0.8125rem; }
+  .badge { padding: 1px 7px; border-radius: 999px; background: var(--ink-fg); color: var(--ink-bg); font-size: 0.6875rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+  .badge, .label, .all { flex: none; white-space: nowrap; }
+  .label { flex: 1 1 auto; }
+  .all { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink-fg); font-weight: 600; text-decoration: underline; text-decoration-color: var(--ink-line); text-underline-offset: 3px; }
+  .all:hover, .all:focus-visible { text-decoration-color: currentColor; }
+  .news-close { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: var(--r-ctl); background: transparent; color: var(--ink-muted); cursor: pointer; }
+  .news-close:hover, .news-close:focus-visible { background: color-mix(in srgb, var(--ink-fg) 10%, transparent); color: var(--ink-fg); }
+  :global(html:not(.js)) .news-close { display: none; }
+  ul { list-style: none; margin: 0; padding: 4px 0; }
+  li[hidden] { display: none; }
+  .news-row { display: flex; align-items: baseline; justify-content: space-between; gap: 4px 16px; padding: 10px 14px; color: inherit; text-decoration: none; }
+  .news-row:hover .title, .news-row:focus-visible .title { text-decoration: underline; text-underline-offset: 3px; }
+  .title { font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
+  .meta { flex: none; color: var(--ink-muted); font-size: 0.8125rem; white-space: nowrap; }
+  /* Phones: the meta goes under the name so long names keep the full width. */
+  @media (max-width: 480px) {
+    .news-row { display: grid; gap: 2px; }
+    .meta { white-space: normal; }
+  }
+  /* The smallest phones: the badge says enough, so the label makes room for the link and the ✕. */
+  @media (max-width: 360px) {
+    .label { display: none; }
+    .all { margin-left: auto; }
+  }
+</style>
