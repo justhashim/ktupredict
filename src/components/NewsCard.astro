@@ -53,7 +53,8 @@ const SHOWN = 3;
         card.hidden = shown.length === 0;
         card.querySelector('[data-news-close]').addEventListener('click', () => {
           card.hidden = true;
-          dismissed = [...new Set([...shown.map((li) => li.dataset.newsId), ...dismissed])].slice(0, 40);
+          // Everything that fits this student now, not only the 3 shown, or older rows would take their place.
+          dismissed = [...new Set([...rows.filter(fits).map((li) => li.dataset.newsId), ...dismissed])].slice(0, 60);
           try { localStorage.setItem('news-dismissed', JSON.stringify(dismissed)); } catch { /* storage blocked: hidden for this view only */ }
         });
       })();

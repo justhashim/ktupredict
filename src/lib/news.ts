@@ -18,7 +18,10 @@ export interface Update {
   /** last day (IST) it may show, and the exam day (IST) its "Exam ..." text refers to */
   until: string; exam: string | null; examText: string;
   codes: string[]; branches: string[]; semesters: string[]; general: boolean;
+  /** For a group whose courses differ by branch: the same update told for one branch (keyed by slug), naming only its courses. */
+  variants: Record<string, UpdateVariant>;
 }
+export interface UpdateVariant { message: string; short: string; url: string; exam: string | null; examText: string }
 /** One line in the home card: a news item named for students (no course codes). */
 export interface NewsRow {
   id: string; date: string; until: string;
@@ -85,7 +88,7 @@ export function freshUpdates(items: NewsItem[], today: string, info: Info, examD
   const fresh = items.filter((i) => keep(i) && daysBetween(i.date, today) >= 0 && daysBetween(i.date, today) <= FRESH_DAYS);
   const general: Update[] = fresh.filter((i) => i.kind !== 'course' || !i.code).map((item) => ({
     id: item.id, date: item.date, message: item.text, short: item.text, url: item.url, items: [item.id],
-    until: addDays(item.date, FRESH_DAYS), exam: null, examText: '', codes: [], branches: [], semesters: [], general: true,
+    until: addDays(item.date, FRESH_DAYS), exam: null, examText: '', codes: [], branches: [], semesters: [], general: true, variants: {},
   }));
   const courseItems = fresh.filter((i) => i.kind === 'course' && !!i.code);
   const days = [...new Set(courseItems.map((i) => i.date))];
@@ -110,13 +113,20 @@ function dayUpdate(group: NewsItem[], date: string, today: string, info: Info, e
   if (sorted.length > 1) {
     const more = sorted.length - 1;
     const message = `${name}, plus ${more} more subject${more === 1 ? '' : 's'}`;
+    // A student of one branch should hear only about that branch's courses.
+    const variants = Object.fromEntries(branches.flatMap((slug): [string, UpdateVariant][] => {
+      const own = sorted.filter((i) => info(i.code ?? '')?.branches.includes(slug));
+      if (own.length === sorted.length) return [];
+      const v = dayUpdate(own, date, today, info, examDate);
+      return [[slug, { message: v.message, short: v.short, url: v.url, exam: v.exam, examText: v.examText }]];
+    }));
     return { ...base, id: `${date}-group-${codes.map((c) => c.toLowerCase()).join('-')}`, message,
-      short: message, url: '/news/', exam: null, examText: '' };
+      short: message, url: '/news/', exam: null, examText: '', variants };
   }
   const [item] = sorted;
   const exam = soonExam(codes[0], today, examDate);
   const suffix = exam ? ` ${exam.text}` : '';
-  return { ...base, id: item.id, url: item.url, exam: exam?.day ?? null, examText: exam?.text ?? '',
+  return { ...base, id: item.id, url: item.url, exam: exam?.day ?? null, examText: exam?.text ?? '', variants: {},
     message: `${name}: ${item.text}.${suffix}`, short: `${name} is ready.${suffix}` };
 }
 

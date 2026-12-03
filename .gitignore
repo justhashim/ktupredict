@@ -3,6 +3,7 @@ dist/
 dist-test/
 dist-test-nonews/
 dist-test-examnews/
+dist-test-manynews/
 .astro/
 courses-preview/
 __pycache__/

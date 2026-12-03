@@ -12,13 +12,17 @@ interface Props {
 }
 const { updates, filter = true } = Astro.props;
 /** The message without its trailing " Exam ..." text, which is rendered apart so the browser can drop it once the exam is past. */
-const lead = (text: string, u: Update): string => (u.examText ? text.slice(0, -(u.examText.length + 1)) : text);
+const lead = (text: string, u: { examText: string }): string => (u.examText ? text.slice(0, -(u.examText.length + 1)) : text);
+/** Per-branch wording for a group, as the inline script applies it. */
+const variantsOf = (u: Update): string => JSON.stringify(Object.fromEntries(Object.entries(u.variants).map(([slug, v]) => [slug,
+  { long: lead(v.message, v), short: lead(v.short, v), url: v.url, exam: v.exam, examText: v.examText }])));
 ---
 {updates.length > 0 && (
   <div class="news strip" data-news-filter={filter ? 'on' : 'off'} data-news-slugs={BRANCHES.map((b) => b.slug).join(' ')}>
     {updates.map((u, i) => (
       <aside class="news-strip" aria-label="Site update" data-news-id={u.id} data-news-items={u.items.join(' ')}
-        data-branches={u.branches.join(' ')} data-general={String(u.general)} data-until={u.until} data-exam={u.exam ?? undefined} hidden={i > 0}>
+        data-branches={u.branches.join(' ')} data-general={String(u.general)} data-until={u.until} data-exam={u.exam ?? undefined}
+        data-variants={Object.keys(u.variants).length ? variantsOf(u) : undefined} hidden={i > 0}>
         <div class="in">
           <a class="news-msg" href={u.url}>
             <span class="badge">{u.general ? 'Update' : 'New'}</span>
@@ -48,6 +52,23 @@ const lead = (text: string, u: Update): string => (u.examText ? text.slice(0, -(
         const today = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' });
         const ids = (el) => el.dataset.newsItems.split(' ');
         const fits = (el) => !branch || el.dataset.general === 'true' || el.dataset.branches.split(' ').includes(branch);
+        // A group of mixed branches is retold for the saved branch, naming only its courses.
+        for (const el of items) {
+          let variant = null;
+          try { variant = branch && el.dataset.variants ? JSON.parse(el.dataset.variants)[branch] : null; } catch { variant = null; }
+          if (!variant) continue;
+          el.querySelector('.long').textContent = variant.long;
+          el.querySelector('.short').textContent = variant.short;
+          el.querySelector('.news-msg').href = variant.url;
+          el.querySelector('.news-exam')?.remove();
+          if (variant.examText) {
+            const exam = document.createElement('span');
+            exam.className = 'news-exam';
+            exam.textContent = ` ${variant.examText}`;
+            el.querySelector('.short').after(exam);
+            el.dataset.exam = variant.exam;
+          }
+        }
         for (const el of items) if (el.dataset.exam && el.dataset.exam < today) el.querySelector('.news-exam')?.remove();
         const pick = items.find((el) => el.dataset.until >= today && fits(el));
         for (const el of items) el.hidden = el !== pick || ids(el).every((id) => dismissed.includes(id));
@@ -58,7 +79,7 @@ const lead = (text: string, u: Update): string => (u.examText ? text.slice(0, -(
           const item = close.closest('[data-news-id]');
           item.hidden = true;
           box.hidden = true;
-          dismissed = [...new Set([...ids(item), ...dismissed])].slice(0, 40);
+          dismissed = [...new Set([...ids(item), ...dismissed])].slice(0, 60);
           try { localStorage.setItem('news-dismissed', JSON.stringify(dismissed)); } catch { /* storage blocked: hidden for this view only */ }
         });
       })();

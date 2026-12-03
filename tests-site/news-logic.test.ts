@@ -176,3 +176,15 @@ test('a row for a removed course uses the stored name and empty meta', () => {
   assert.equal(row.title, 'Removed Course');
   assert.equal(row.meta, '');
 });
+
+test('a mixed-branch group carries a message per branch, naming only that branch\'s courses', () => {
+  const [g] = freshUpdates([course('PBCST504', '2026-12-03'), course('ECE501', '2026-12-03'), course('YNG305', '2026-12-03')], '2026-12-03', info, noExam);
+  assert.equal(g.message, 'Signals, plus 2 more subjects');
+  assert.deepEqual(Object.keys(g.variants).sort(), [CSE, 'ece']);
+  assert.equal(g.variants.ece.message, 'Signals: important topics.');
+  assert.equal(g.variants.ece.url, '/ECE501/');
+  assert.equal(g.variants[CSE].message, 'Microcontrollers, plus 1 more subject');
+  assert.equal(g.variants[CSE].url, '/news/');
+  const [same] = freshUpdates([course('PBCST504', '2026-12-03'), course('YNG305', '2026-12-03')], '2026-12-03', info, noExam);
+  assert.deepEqual(same.variants, {}, 'no variant when every course shares the branch');
+});
