@@ -625,9 +625,9 @@ test('the saved branch filter picks the relevant update', async () => {
   assert.match(await visibleNews(page).innerText(), /Results page updated/);
   await page.evaluate(() => localStorage.setItem('ktupredict-upcoming-filter', 'cse'));
   await page.reload();
-  assert.match(await visibleNews(page).innerText(), /2 new courses: PBCST504, YNG305/);
+  assert.match(await visibleNews(page).innerText(), /Microcontrollers, plus 1 more subject/);
   await page.goto(`${base}/`);
-  assert.match(await page.locator('aside.news-pill:visible').innerText(), /2 new courses/);
+  assert.match(await page.locator('aside.news-pill:visible').innerText(), /Microcontrollers, plus 1 more subject/);
   await ctx.close();
 });
 
@@ -676,7 +676,7 @@ test('the "Forecasts ready" filter is not a branch: course news still shows', as
   await page.goto(`${base}/about/`);
   await page.evaluate(() => localStorage.setItem('ktupredict-upcoming-filter', 'ready'));
   await page.reload();
-  assert.match(await visibleNews(page).innerText(), /2 new courses: PBCST504, YNG305/);
+  assert.match(await visibleNews(page).innerText(), /Microcontrollers, plus 1 more subject/);
   await ctx.close();
 });
 
@@ -718,6 +718,6 @@ test('on a 320px phone the update is short and at most two lines', async () => {
     assert.ok(height <= line * 2 + 1, `${route}: ${height}px is more than two ${line}px lines`);
   }
   await page.goto(`${base}/PBCST504/`);
-  assert.match(await page.locator('.news-msg:visible').innerText(), /YNG305 forecast is live/);
+  assert.match(await page.locator('.news-msg:visible').innerText(), /Young Course Fixture is ready/);
   await page.close();
 });

@@ -19,6 +19,13 @@ export interface Update {
   until: string; exam: string | null; examText: string;
   codes: string[]; branches: string[]; semesters: string[]; general: boolean;
 }
+/** One line in the home card: a news item named for students (no course codes). */
+export interface NewsRow {
+  id: string; date: string; until: string;
+  /** exam day (IST) and its label when the exam is within a week; rendered apart so the browser can drop it once past */
+  exam: string | null; examText: string;
+  title: string; meta: string; url: string; branches: string[]; general: boolean;
+}
 /** Branches are slugs (cse, ece, ...). */
 export interface CourseInfo { name: string; branches: string[]; semester: string; scheme?: string }
 export interface CoursePlace { code: string; semester: string; branches: string[]; scheme?: string | null }
@@ -88,6 +95,9 @@ export function freshUpdates(items: NewsItem[], today: string, info: Info, examD
   return [...courses, ...general].sort((a, b) => b.date.localeCompare(a.date) || position(a) - position(b));
 }
 
+/** What students call a course: its name, never its code unless nothing else is known. */
+const nameOf = (item: NewsItem, info: CourseInfo | undefined): string => info?.name || item.name || item.code || '';
+
 /** One course item as its own update, or several same-day items as a group linking to /news/. */
 function dayUpdate(group: NewsItem[], date: string, today: string, info: Info, examDate: ExamDate): Update {
   const sorted = [...group].sort((a, b) => (a.code ?? '').localeCompare(b.code ?? ''));
@@ -96,17 +106,18 @@ function dayUpdate(group: NewsItem[], date: string, today: string, info: Info, e
   const branches = [...new Set(infos.flatMap((c) => c?.branches ?? []))];
   const semesters = [...new Set(infos.flatMap((c) => (c?.semester ? [c.semester] : [])))];
   const base = { date, codes, branches, semesters, general: false, items: sorted.map((i) => i.id), until: addDays(date, FRESH_DAYS) };
+  const name = nameOf(sorted[0], infos[0]);
   if (sorted.length > 1) {
-    const message = `${codes.length} new courses: ${codes.join(', ')}`;
+    const more = sorted.length - 1;
+    const message = `${name}, plus ${more} more subject${more === 1 ? '' : 's'}`;
     return { ...base, id: `${date}-group-${codes.map((c) => c.toLowerCase()).join('-')}`, message,
-      short: codes.length > 2 ? `${codes.length} new courses` : message, url: '/news/', exam: null, examText: '' };
+      short: message, url: '/news/', exam: null, examText: '' };
   }
   const [item] = sorted;
-  const title = [item.code, infos[0]?.name ?? item.name].filter(Boolean).join(' ');
   const exam = soonExam(codes[0], today, examDate);
   const suffix = exam ? ` ${exam.text}` : '';
   return { ...base, id: item.id, url: item.url, exam: exam?.day ?? null, examText: exam?.text ?? '',
-    message: `${title}: ${item.text}.${suffix}`, short: `${item.code} forecast is live.${suffix}` };
+    message: `${name}: ${item.text}.${suffix}`, short: `${name} is ready.${suffix}` };
 }
 
 /** The one update to show on a course page: another course for the same semester and a shared branch. */
@@ -118,6 +129,31 @@ export function forCourse(items: NewsItem[], today: string, info: Info, examDate
     return !!c && sameScheme && c.semester === course.semester && c.branches.some((b) => course.branches.includes(b));
   };
   return freshUpdates(items, today, info, examDate, keep)[0] ?? null;
+}
+
+/** "CSE", "CSE, ECE", "3 branches" or "All branches". */
+export function branchLabel(slugs: string[]): string {
+  if (slugs.length >= BRANCHES.length) return 'All branches';
+  return slugs.length > 2 ? `${slugs.length} branches` : slugs.map((s) => s.toUpperCase()).join(', ');
+}
+
+/** One row per fresh item, newest first (file order within a date): the home card's list. */
+export function freshRows(items: NewsItem[], today: string, info: Info, examDate: ExamDate): NewsRow[] {
+  return items
+    .filter((i) => daysBetween(i.date, today) >= 0 && daysBetween(i.date, today) <= FRESH_DAYS)
+    .map((item, position) => ({ item, position }))
+    .sort((a, b) => b.item.date.localeCompare(a.item.date) || a.position - b.position)
+    .map(({ item }): NewsRow => {
+      const base = { id: item.id, date: item.date, until: addDays(item.date, FRESH_DAYS), url: item.url };
+      if (item.kind !== 'course' || !item.code) {
+        return { ...base, exam: null, examText: '', title: item.text, meta: 'Update', branches: [], general: true };
+      }
+      const c = info(item.code);
+      const exam = soonExam(item.code, today, examDate);
+      return { ...base, exam: exam?.day ?? null, examText: exam?.text ?? '', title: nameOf(item, c),
+        meta: [c?.semester ?? '', branchLabel(c?.branches ?? [])].filter(Boolean).join(' · '),
+        branches: c?.branches ?? [], general: false };
+    });
 }
 
 const slugsOf = (names: string[]): string[] =>
@@ -145,6 +181,11 @@ export function courseInfoMap(catalogue: CatalogueEntry[], courses: Course[]): M
 function siteInfo(): Info {
   const map = courseInfoMap(getCatalogue(), getCourses());
   return (code) => map.get(code);
+}
+
+/** Rows for the home card. */
+export function siteRows(): NewsRow[] {
+  return freshRows(getNews(), buildDate(), siteInfo(), getExamDate);
 }
 
 /** Fresh updates for any page but a course page. */
