@@ -7,7 +7,12 @@
  },
  "PBCST504": {
   "first_exam": true,
-  "reason": "First exam of this 2024-scheme course (Dec 2026). The older course CST307 (8085/8086/8051) was not used: its syllabus is entirely different."
+  "reason": "First exam of this 2024-scheme course (Dec 2026). The older course CST307 (8085/8086/8051) was not used: its syllabus is entirely different.",
+  "priority": [
+   "teacher",
+   "doc",
+   "model"
+  ]
  },
  "PBEOT504": {
   "waive": [
