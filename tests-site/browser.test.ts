@@ -192,6 +192,44 @@ test('palette: Ctrl+K opens, groups, arrows move, Escape closes and returns focu
   await page.close();
 });
 
+test('Continue revising: × removes a course, keeps its ticks, and opening the course brings it back', async () => {
+  const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  // Before the fixture exams, so the home page doesn't drop the courses as finished.
+  await page.clock.setFixedTime(new Date('2026-11-20T09:00:00+05:30'));
+  await page.goto(`${base}/PCCST503/`);
+  await page.locator('[data-progress]:not([hidden])').waitFor();
+  await page.clock.setFixedTime(new Date('2026-11-20T09:05:00+05:30'));
+  await page.goto(`${base}/PCCST502/`);
+  await page.locator('[data-progress]:not([hidden])').waitFor();
+  await page.goto(`${base}/`);
+  const section = page.locator('#continue');
+  await section.waitFor({ state: 'visible' });
+  const cards = section.locator('li[data-code]');
+  assert.deepEqual(await cards.evaluateAll((els) => els.map((e) => (e as HTMLElement).dataset.code)), ['PCCST502', 'PCCST503']);
+  const rm = section.getByRole('button', { name: /^Remove PCCST502 .* from Continue revising$/ });
+  const box = await rm.boundingBox();
+  assert.ok(box && box.width >= 36 && box.height >= 36, 'remove is a 36px-or-more target');
+  await rm.focus();
+  await page.keyboard.press('Enter');
+  assert.deepEqual(await cards.evaluateAll((els) => els.map((e) => (e as HTMLElement).dataset.code)), ['PCCST503']);
+  assert.equal(await page.evaluate(() => document.activeElement?.getAttribute('data-remove')), 'PCCST503');
+  // The entry is hidden, not deleted, and stays hidden after a reload.
+  assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem('ktupredict-progress') ?? '{}').PCCST502?.hidden), true);
+  await page.reload();
+  await section.waitFor({ state: 'visible' });
+  assert.equal(await cards.count(), 1);
+  await section.getByRole('button', { name: /^Remove PCCST503 / }).click();
+  assert.equal(await section.isHidden(), true);
+  assert.equal(await page.evaluate(() => document.activeElement?.id), 'hero-h');
+  // Opening a removed course is a new visit, so it shows again.
+  await page.goto(`${base}/PCCST502/`);
+  await page.locator('[data-progress]:not([hidden])').waitFor();
+  await page.goto(`${base}/`);
+  await section.waitFor({ state: 'visible' });
+  assert.deepEqual(await cards.evaluateAll((els) => els.map((e) => (e as HTMLElement).dataset.code)), ['PCCST502']);
+  await page.close();
+});
+
 test('palette: focus returns to whatever opened it, and the trigger reports expanded state', async () => {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
   await page.goto(`${base}/PCCST503/`);
