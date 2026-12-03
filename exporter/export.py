@@ -49,6 +49,11 @@ def load_overrides(path: Path | None) -> dict[str, dict]:
             raise OverrideError(f"override for {code}: 'young_course' and 'first_exam' cannot both be set")
         if young and not (isinstance(o.get("reason"), str) and o["reason"].strip()):
             raise OverrideError(f"override for {code}: 'young_course' needs a non-empty 'reason'")
+        priority = o.get("priority")
+        if priority is not None and not (isinstance(priority, list) and priority
+                                         and all(isinstance(x, str) and x.strip() for x in priority)
+                                         and len(set(priority)) == len(priority)):
+            raise OverrideError(f"override for {code}: 'priority' must be a non-empty list of distinct source names")
         waive = o.get("waive", [] if (first or young) else None)
         if not isinstance(waive, list):
             raise OverrideError(f"override for {code}: 'waive' must be a list")

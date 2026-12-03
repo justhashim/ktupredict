@@ -1,6 +1,7 @@
 """Assemble one course's JSON (the data contract the site reads)."""
 from __future__ import annotations
 
+import dataclasses
 import math
 import re
 
@@ -23,6 +24,24 @@ def tier_for(rank: int, n: int) -> str:
     if rank <= must:
         return "must"
     return "high" if rank <= must + high else "quick"
+
+
+MODEL_SOURCE = "model"  # a priority source meaning "asked in a paper the forecast used" (for a first exam, the model paper)
+
+
+def apply_priority(ci: CourseInput, priority: list[str]) -> CourseInput:
+    """Reorder the forecast in tiers: topics the first source names, then those only a later source names, and
+    so on, then the rest. Sources are important-topics lists (a topic's `hints`) or "model" (asked > 0). Within a
+    tier topics keep the forecast's score order (`p`, then the predictor's rank); ranks are renumbered from 1."""
+    def tier(t: dict) -> int:
+        for i, src in enumerate(priority):
+            if ((t.get("asked") or 0) > 0) if src == MODEL_SOURCE else src in (t.get("hints") or []):
+                return i
+        return len(priority)
+
+    ordered = sorted(ci.results["topics"], key=lambda t: (tier(t), -float(t.get("p") or 0), t["rank"]))
+    topics = [dict(t, rank=i) for i, t in enumerate(ordered, 1)]
+    return dataclasses.replace(ci, results={**ci.results, "topics": topics})
 
 
 def _scheme(ci: CourseInput) -> str:
@@ -227,6 +246,8 @@ def build_course(ci: CourseInput, catalogue_entry: dict | None,
                  notes_drive=None) -> tuple[dict, GateResult]:
     """`archive` ({"exam": ..., "actual": tagged real paper}) turns this into an archive course: `ci` is then the
     snapshot, the forecast gate does not apply, and the text checks still do (including on the real paper)."""
+    if archive is None and (override or {}).get("priority"):
+        ci = apply_priority(ci, override["priority"])
     res = ci.results
     vocab = build_vocab(ci)
     first = archive is None and bool((override or {}).get("first_exam"))
