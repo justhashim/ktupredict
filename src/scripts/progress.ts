@@ -17,6 +17,8 @@ export interface CourseProgress {
   readonly doneAt?: Readonly<Record<string, number>>;
   /** legacy rank-based entries only: fingerprint of the topic order those ranks refer to (orderKey) */
   readonly order?: string;
+  /** removed from "Continue revising" by the student; the ticks stay, and the next visit clears it */
+  readonly hidden?: boolean;
 }
 type Store = Record<string, CourseProgress>;
 
@@ -27,6 +29,7 @@ const isProgress = (v: unknown): v is CourseProgress => {
     && Array.isArray(p.done) && (p.done.every((n) => Number.isInteger(n)) || p.done.every((n) => typeof n === 'string'))
     && (p.exam === undefined || typeof p.exam === 'string')
     && (p.order === undefined || typeof p.order === 'string')
+    && (p.hidden === undefined || typeof p.hidden === 'boolean')
     && (p.doneAt === undefined || (typeof p.doneAt === 'object' && p.doneAt !== null
       && Object.values(p.doneAt).every((t) => typeof t === 'number')))
     && (p.next === undefined || (typeof p.next === 'object' && p.next !== null
@@ -55,8 +58,18 @@ export const save = (code: string, entry: CourseProgress): void => {
   try { localStorage.setItem(KEY, JSON.stringify(Object.fromEntries(kept))); } catch { /* storage blocked: progress lasts for this visit only */ }
 };
 
+/** Take a course off "Continue revising" without losing its ticks. Opening the course saves a fresh
+ * entry without the flag, so it comes back on its own. */
+export const hide = (code: string): void => {
+  const all = readAll();
+  const entry = all[code];
+  if (!entry) return;
+  try { localStorage.setItem(KEY, JSON.stringify({ ...all, [code]: { ...entry, hidden: true } })); } catch { /* storage blocked */ }
+};
+
 export const recent = (n: number): readonly (CourseProgress & { readonly code: string })[] =>
   Object.entries(readAll())
+    .filter(([, p]) => !p.hidden)
     .map(([code, p]) => ({ code, ...p }))
     .sort((a, b) => b.at - a.at)
     .slice(0, n);

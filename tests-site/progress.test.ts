@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { isStale, migrate, orderKey, topicIds, type CourseProgress, type PageTopic } from '../src/scripts/progress.ts';
+import { hide, isStale, migrate, readAll, recent, save, orderKey, topicIds, type CourseProgress, type PageTopic } from '../src/scripts/progress.ts';
 
 const base: CourseProgress = { name: 'MC', total: 3, done: [1, 2], at: 0 };
 const names = ['USART', 'Bus', 'LED'];
@@ -79,4 +79,23 @@ test('rank-based ticks saved against another order are cleared once, not misplac
   assert.equal(cleared, true);
   assert.equal(doneAt.size, 0);
   assert.deepEqual(migrate(undefined, topics, undefined), { doneAt: new Map(), cleared: false });
+});
+
+test('hide takes a course off recent() but keeps its ticks; saving it again shows it', () => {
+  const mem = new Map<string, string>();
+  const ls = { getItem: (k: string) => mem.get(k) ?? null, setItem: (k: string, v: string) => { mem.set(k, v); } };
+  Object.defineProperty(globalThis, 'localStorage', { value: ls, configurable: true });
+  try {
+    save('PCCST503', { ...base, done: ['a', 'b'], at: 2 });
+    save('PCCST502', { ...base, done: ['c'], at: 1 });
+    hide('PCCST503');
+    hide('NOPE999');
+    assert.deepEqual(recent(4).map((c) => c.code), ['PCCST502']);
+    assert.deepEqual(readAll().PCCST503?.done, ['a', 'b']);
+    assert.equal(readAll().NOPE999, undefined);
+    save('PCCST503', { ...base, done: ['a', 'b'], at: 3 });
+    assert.deepEqual(recent(4).map((c) => c.code), ['PCCST503', 'PCCST502']);
+  } finally {
+    delete (globalThis as { localStorage?: unknown }).localStorage;
+  }
 });
