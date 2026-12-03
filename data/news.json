@@ -1,0 +1,74 @@
+[
+ {
+  "id": "2026-12-03-gaest305",
+  "date": "2026-12-03",
+  "kind": "course",
+  "code": "GAEST305",
+  "name": "Digital Electronics and Logic Design",
+  "text": "important topics and 2 practice papers",
+  "url": "/GAEST305/"
+ },
+ {
+  "id": "2026-12-03-gnest305",
+  "date": "2026-12-03",
+  "kind": "course",
+  "code": "GNEST305",
+  "name": "Introduction to Artificial Intelligence and Data Science",
+  "text": "important topics and 1 practice paper",
+  "url": "/GNEST305/"
+ },
+ {
+  "id": "2026-12-02-pbeot504",
+  "date": "2026-12-02",
+  "kind": "course",
+  "code": "PBEOT504",
+  "name": "Database Management System",
+  "text": "important topics and 1 practice paper",
+  "url": "/PBEOT504/"
+ },
+ {
+  "id": "2026-12-01-pcect503",
+  "date": "2026-12-01",
+  "kind": "course",
+  "code": "PCECT503",
+  "name": "Control Systems",
+  "text": "important topics and 2 practice papers",
+  "url": "/PCECT503/"
+ },
+ {
+  "id": "2026-11-29-pbcst504",
+  "date": "2026-11-29",
+  "kind": "course",
+  "code": "PBCST504",
+  "name": "Microcontrollers",
+  "text": "important topics and 2 practice papers",
+  "url": "/PBCST504/"
+ },
+ {
+  "id": "2026-11-29-pccst501",
+  "date": "2026-11-29",
+  "kind": "course",
+  "code": "PCCST501",
+  "name": "Computer Networks",
+  "text": "important topics and 2 practice papers",
+  "url": "/PCCST501/"
+ },
+ {
+  "id": "2026-11-29-pccst503",
+  "date": "2026-11-29",
+  "kind": "course",
+  "code": "PCCST503",
+  "name": "Machine Learning",
+  "text": "important topics and 2 practice papers",
+  "url": "/PCCST503/"
+ },
+ {
+  "id": "2026-11-29-pceot501",
+  "date": "2026-11-29",
+  "kind": "course",
+  "code": "PCEOT501",
+  "name": "Microcontrollers and Embedded Systems",
+  "text": "important topics and 1 practice paper",
+  "url": "/PCEOT501/"
+ }
+]
