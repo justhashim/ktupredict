@@ -54,13 +54,21 @@ The site tests build [fixture pages](site-fixtures/) before running. The exporte
    python3 -m exporter export --study "$HOME/Documents/Study Materials"
    ```
 
-   Look for `LIVE`, `LIVE*` (released below the usual bar), or `SKIP` with a reason.
+   Look for `LIVE`, `LIVE*` (released below the usual bar), or `SKIP` with a reason. A `NEWS <code>` line means the course went live for the first time and was added to [`data/news.json`](data/news.json); the site shows it for 14 days in the strip under the header and the pill on the home page, and keeps it on `/news/`. Preview exports never add news.
 
    > [!TIP]
    > To see why a skipped course didn't pass, add `--preview` to the export command and start Astro with `COURSES_DIR=courses-preview pnpm run dev`.
 
 3. Run `pnpm run pdf` to regenerate the practice papers in `public/pdf/`. Install Playwright's Chromium first if you haven't already. Each paper begins with `data/pdf/KTUPredict-A4-Cover.pdf` and ends with `data/pdf/KTUPredict-A4-Back-Page.pdf`. The script removes PDFs no longer listed in the course data.
 4. Run both test suites, then open a pull request with the course JSON, PDFs, and any catalogue changes. GitHub Actions runs the suites on the PR.
+
+To post any other update, add an item to the top of `data/news.json` (newest first) with a unique `id`:
+
+```json
+{"id": "2026-12-05-results", "date": "2026-12-05", "kind": "update", "text": "Results page now shows the November papers", "url": "/results/"}
+```
+
+Course items look the same with `"kind": "course"`, plus `code` and `name`; the exporter writes those. Dismissing hides only that one update; the next new item shows again.
 
 Check the Google Form responses to see which courses people are asking for. The form is configured in [`src/site.config.ts`](src/site.config.ts).
 
