@@ -97,12 +97,12 @@ function buildSession(session: UpcomingSession, rows: readonly UpcomingExamItem[
   return sec;
 }
 
-const readFilter = (): string => {
-  try { return localStorage.getItem(FILTER_KEY) ?? 'all'; } catch { return 'all'; }
+const readFilter = (): string | null => {
+  try { return localStorage.getItem(FILTER_KEY); } catch { return null; }
 };
 const writeFilter = (id: string): void => {
   try {
-    if (id === 'all') localStorage.removeItem(FILTER_KEY); else localStorage.setItem(FILTER_KEY, id);
+    localStorage.setItem(FILTER_KEY, id);
   } catch { /* storage blocked: the filter lasts for this visit */ }
 };
 
@@ -143,7 +143,8 @@ export function initUpcomingExams(): void {
   filtersEl.addEventListener('scroll', markEdges, { passive: true });
   window.addEventListener('resize', markEdges, { passive: true });
 
-  let activeFilter = readFilter();
+  let savedFilter = readFilter();
+  let activeFilter = savedFilter ?? 'all';
   let expanded = false;
   let lastStructureKey = '';
 
@@ -168,8 +169,10 @@ export function initUpcomingExams(): void {
       return m;
     }, new Map<string, { label: string; count: number }>());
 
-    const known = activeFilter === 'all' || (activeFilter === 'ready' ? readyCount > 0 : branchCounts.has(activeFilter));
-    if (!known) activeFilter = 'all';
+    const hasReadySplit = readyCount > 0 && readyCount < active.length;
+    const defaultFilter = hasReadySplit ? 'ready' : 'all';
+    const known = savedFilter !== null && (savedFilter === 'all' || (savedFilter === 'ready' ? readyCount > 0 : branchCounts.has(savedFilter)));
+    activeFilter = known && savedFilter !== null ? savedFilter : defaultFilter;
 
     const filtered = active.filter(matches);
     const limit = expanded ? filtered.length : DEFAULT_VISIBLE_CAP;
@@ -179,14 +182,23 @@ export function initUpcomingExams(): void {
     if (summaryEl) {
       const noun = active.length === 1 ? 'exam' : 'exams';
       const sittings = groupBySession(active).length;
-      summaryEl.replaceChildren(`${active.length} ${noun} over ${sittings} ${sittings === 1 ? 'sitting' : 'sittings'} in the next 7 days${readyCount > 0 ? `, ${readyCount} with forecasts` : ''}`);
+      if (activeFilter === 'ready') {
+        summaryEl.replaceChildren(`${readyCount} upcoming ${readyCount === 1 ? 'exam' : 'exams'} with forecasts ready · ${active.length} total in the next 7 days`);
+      } else if (activeFilter === 'all') {
+        summaryEl.replaceChildren(`${active.length} ${noun} over ${sittings} ${sittings === 1 ? 'sitting' : 'sittings'} in the next 7 days${readyCount > 0 ? `, ${readyCount} with forecasts` : ''}`);
+      } else {
+        const info = branchCounts.get(activeFilter);
+        const label = SHORT_BRANCH_PILL[activeFilter] ?? info?.label ?? activeFilter.toUpperCase();
+        const filteredReady = filtered.filter((item) => Boolean(item.st)).length;
+        summaryEl.replaceChildren(`${filtered.length} ${label} ${filtered.length === 1 ? 'exam' : 'exams'} in the next 7 days${filteredReady > 0 ? `, ${filteredReady} with forecasts` : ''}`);
+      }
     }
 
     if (force || structureKey !== lastStructureKey) {
       lastStructureKey = structureKey;
       const pills = [
+        ...(hasReadySplit ? [{ id: 'ready', label: 'Forecasts ready', count: readyCount }] : []),
         { id: 'all', label: 'All', count: active.length },
-        ...(readyCount > 0 && readyCount < active.length ? [{ id: 'ready', label: 'Forecasts ready', count: readyCount }] : []),
         ...[...branchCounts].map(([slug, info]) => ({ id: slug, label: SHORT_BRANCH_PILL[slug] ?? info.label, count: info.count })),
       ];
       filtersEl.replaceChildren(...pills.map((pill) => {
@@ -196,6 +208,7 @@ export function initUpcomingExams(): void {
         btn.setAttribute('aria-pressed', String(activeFilter === pill.id));
         btn.addEventListener('click', () => {
           if (activeFilter === pill.id) return;
+          savedFilter = pill.id;
           activeFilter = pill.id;
           writeFilter(pill.id);
           expanded = false;
