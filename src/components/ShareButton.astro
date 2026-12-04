@@ -61,14 +61,14 @@ const {
   .share.ink:focus-visible { outline-color: var(--hl); }
 
   .share.page {
-    background: light-dark(#e9f8ef, color-mix(in srgb, #25d366 16%, var(--surface)));
-    border: 1px solid light-dark(#95dfb1, color-mix(in srgb, #25d366 48%, var(--line)));
-    color: light-dark(#0f4d27, var(--fg));
+    background: var(--wa-bg);
+    border: 1px solid var(--wa-line);
+    color: var(--wa-fg);
   }
-  .share.page :global(.wa-icon) { color: light-dark(#15803d, #25d366); }
+  .share.page :global(.wa-icon) { color: var(--wa-icon); }
   .share.page:hover {
-    background: light-dark(#d7f3e2, color-mix(in srgb, #25d366 24%, var(--surface)));
-    border-color: light-dark(#15803d, #25d366);
-    color: light-dark(#0a381b, var(--fg));
+    background: var(--wa-hover-bg);
+    border-color: var(--wa-hover-line);
+    color: var(--wa-hover-fg);
   }
 </style>

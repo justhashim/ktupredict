@@ -54,7 +54,7 @@ const statusCounts = (methodKey: typeof methods[number]['key']) => {
 const combinedCounts = statusCounts('combined');
 const pct = (part: number, whole: number) => (whole > 0 ? Math.round((part / whole) * 100) : 0);
 ---
-<Base title={`${headline} | KTUPredict`} description={description}>
+<Base title={`${headline} | KTUPredict`} description={description} ogType="article">
   <script slot="head" type="application/ld+json" is:inline set:html={article} />
   <article class="wrap results">
     <header class="hero">

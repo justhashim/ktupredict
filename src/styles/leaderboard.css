@@ -79,7 +79,7 @@
 /* phones: one compact row that stays in view while the topic list scrolls (it stops at the end of the list) */
 @media (max-width: 1023px) {
   .tools { position: sticky; top: 0; z-index: 5; background: var(--bg); padding: var(--s1) 0; margin: 0; border-bottom: 1px solid var(--line); flex-wrap: nowrap; gap: var(--s2); align-items: center; }
-  .tlabel, .by { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  .tlabel, .by { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
   .seg { grid-auto-columns: minmax(40px, 1fr); }
   .seg button { padding: 0 var(--s2); }
   .topic { scroll-margin-top: 64px; }
