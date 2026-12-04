@@ -34,7 +34,7 @@ async function trending(request, env, ctx) {
   const hit = await cache?.match(cacheKey);
   if (hit) return hit;
   const fail = () => new Response(JSON.stringify({ courses: [] }), {
-    status: 503, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' },
+    status: 503, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex', 'X-Content-Type-Options': 'nosniff' },
   });
   const { POSTHOG_PROJECT_ID, POSTHOG_PERSONAL_API_KEY } = env;
   if (!/^\d+$/.test(String(POSTHOG_PROJECT_ID ?? '')) || !POSTHOG_PERSONAL_API_KEY) return fail();
@@ -51,7 +51,13 @@ async function trending(request, env, ctx) {
     courses = pickTrending((await r.json())?.results);
   } catch { return fail(); }
   const res = new Response(JSON.stringify({ courses }), {
-    headers: { 'Content-Type': 'application/json', 'Cache-Control': `public, max-age=${TRENDING_TTL}`, 'X-Robots-Tag': 'noindex' },
+    headers: {
+      'Content-Type': 'application/json',
+      'Cache-Control': `public, max-age=${TRENDING_TTL}`,
+      'X-Robots-Tag': 'noindex',
+      'X-Content-Type-Options': 'nosniff',
+      'Referrer-Policy': 'strict-origin-when-cross-origin',
+    },
   });
   if (cache) {
     const put = cache.put(cacheKey, res.clone());
