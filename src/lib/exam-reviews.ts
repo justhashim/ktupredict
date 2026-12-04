@@ -1,6 +1,7 @@
 // Exam reviews: each published forecast scored question by question against the real university paper.
 // Every review uses the same study cut, the top 60% of the ranked topic list.
 import { pccst503 } from './reviews/pccst503.ts';
+import { pbcst504 } from './reviews/pbcst504.ts';
 
 export type Match = { refs: string; related?: true };
 export type Question = {
@@ -116,5 +117,5 @@ export function resultsDescription(review: Review): string {
   return `${examName(review)} coverage: top ${review.topicCut} topics ${topics.total}${of} (${topics.percent}%), both ${review.papers} papers ${sets.total}${of} (${sets.percent}%), combined ${combined.total}${of} (${combined.percent}%).`;
 }
 
-export const REVIEWS: readonly Review[] = [pccst503];
+export const REVIEWS: readonly Review[] = [pccst503, pbcst504];
 export const getReview = (code: string): Review | undefined => REVIEWS.find((review) => review.code === code);

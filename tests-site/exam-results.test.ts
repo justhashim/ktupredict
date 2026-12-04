@@ -11,9 +11,11 @@ test('the site menu links to all published forecast results and separates eviden
   const text = textOf(html);
   assert.match(html, /href="\/results\/" aria-current="page"[^>]*>Results/);
   assert.match(text, /Exam reviews.*PCCST503.*Top 15 topics only 48\/60.*29\/60.*51\/60/);
+  assert.match(text, /Exam reviews.*PBCST504.*Top 32 topics only 29\/40.*28\/40.*33\/40.*Past-paper tests/);
   assert.match(html, /href="\/ARC502\/#how-we-did"/);
   assert.match(text, /Past-paper tests.*PCCST502.*Top \d+ topics on past papers/);
-  assert.match(text, /Unscored forecasts.*PBCST504.*First-exam forecast.*PCEOT503.*Syllabus-led practice forecast/);
+  assert.match(text, /Unscored forecasts.*PCEOT503.*Syllabus-led practice forecast/);
+  assert.doesNotMatch(text.slice(text.indexOf('Unscored forecasts')), /PBCST504/);
   assert.doesNotMatch(text, /PCCST501/);
   assert.doesNotMatch(html, /<script>alert\(1\)<\/script>/);
 });
@@ -33,6 +35,22 @@ test('PCCST503 coverage at the top-60% cut counts Part B alternatives once and c
   assert.equal(coverage(q6, 'combined'), 'Full');
 });
 
+test('PBCST504 is scored at its own top-60% cut, with no credit for topics below it', () => {
+  const mc = getReview('PBCST504')!;
+  const { questions } = mc;
+  assert.equal(mc.topicCut, 32);
+  assert.equal(questions.length, 23);
+  assert.equal(new Set(questions.map((question) => question.id)).size, 23);
+  assert.deepEqual(score(mc, 'topics'), { compulsory: 8, modules: [6, 6, 6, 3], total: 29 });
+  assert.deepEqual(score(mc, 'sets'), { compulsory: 10, modules: [3, 6, 6, 3], total: 28 });
+  assert.deepEqual(score(mc, 'combined'), { compulsory: 12, modules: [6, 6, 6, 3], total: 33 });
+  const ranks = questions.flatMap((question) => question.topic && !question.topic.related ? [Number(question.topic.refs.slice(1))] : []);
+  assert.ok(ranks.every((rank) => rank <= mc.topicCut), `full topic matches must sit inside the cut: ${ranks}`);
+  const q12 = questions.find((question) => question.id === '12')!;
+  assert.equal(q12.marks, 6);
+  assert.equal(coverage(q12, 'combined'), 'Full');
+});
+
 test('Machine Learning forecast links to the exam results with all three published scores', () => {
   assert.match(readPage('PCCST503'), /href="\/PCCST503\/results\/"[^>]*>Nov 2026 exam results/);
   assert.doesNotMatch(readPage('PCCST502'), /href="\/PCCST503\/results\/"/);
@@ -44,6 +62,25 @@ test('Machine Learning forecast links to the exam results with all three publish
   assert.match(text, /Topics \+ predicted sets 51 \/60 85%/);
   assert.match(text, /top 15 of 26 ranked topics, the top 60% of the list/);
   assert.match(text, /Updated 4 December 2026/);
+});
+
+test('Microcontrollers forecast links to its own exam review', () => {
+  assert.match(readPage('PBCST504'), /href="\/PBCST504\/results\/"[^>]*>Nov 2026 exam results/);
+  const forecastText = textOf(readPage('PBCST504'));
+  assert.match(forecastText, /Top 32 topics only 29\/40 \(72\.5%\)/);
+  const results = readPage('PBCST504/results');
+  assert.match(results, /href="\/PBCST504\/"[^>]*>.*Back to the forecast/);
+  assert.match(results, /href="\/PBCST504\/#t26"/);
+  const text = textOf(results);
+  assert.match(text, /PBCST504 Microcontrollers forecast accuracy: November 2026 KTU exam/);
+  assert.match(text, /Important topics only 29 \/40 72\.5%/);
+  assert.match(text, /Both practice papers only 28 \/40 70%/);
+  assert.match(text, /Topics \+ practice papers 33 \/40 82\.5%/);
+  assert.match(text, /first university exam/);
+  assert.match(text, /Part A counts all 8 compulsory questions \(16 marks\).*up to 24 marks/);
+  assert.match(text, /4 more marks ?, all from the I2C addressing \(Q6\) and IoT security \(Q7\) questions/);
+  assert.match(results, /commit\/370b236/);
+  assert.doesNotMatch(text, /predicted/i);
 });
 
 test('exam coverage is visible on the forecast and reflected in the results metadata', () => {
