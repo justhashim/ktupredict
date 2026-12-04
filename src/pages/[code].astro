@@ -9,6 +9,7 @@ import CourseRail from '../components/CourseRail.astro';
 import CourseDocs from '../components/CourseDocs.astro';
 import { getCourseDocs } from '../lib/docs.ts';
 import RequestButton from '../components/RequestButton.astro';
+import ShareButton from '../components/ShareButton.astro';
 import SupportCard from '../components/SupportCard.astro';
 import { FORM } from '../site.config.ts';
 import { BRANCHES } from '../lib/branches.ts';
@@ -52,7 +53,7 @@ const pastOrderJson = course ? JSON.stringify(pastOrders(course.code, topicOrder
 const firstTopic = (course?.topics ?? []).reduce<NonNullable<typeof course>['topics'][number] | undefined>((a, t) => (!a || t.rank < a.rank ? t : a), undefined);
 const branches = (entry ?? course)!.branches;
 const branch = BRANCHES.find((b) => branches.includes(b.name))?.slug;
-const shareName = `${name} exam forecast`.replace(/[<>]/g, '');
+const shareName = (course ? `${code} ${name} exam forecast` : `${code} ${name} on KTUPredict`).replace(/[<>]/g, '');
 const pageUrl = new URL(`/${code}/`, Astro.site).href;
 const waHref = `https://wa.me/?text=${encodeURIComponent(`${shareName}: ${pageUrl}`)}`;
 const jumps = [
@@ -140,6 +141,9 @@ const description = course && hasMlResults
             : course.status === 'live'
             ? <p class="badge">Passed quality check</p>
             : <p class="preview">PREVIEW: failed gate because {(course.preview_reasons ?? []).join('; ')}</p>}
+          <div class="cover-actions">
+            <ShareButton href={waHref} title={shareName} url={pageUrl} surface="ink" />
+          </div>
           </div>
           {!archive && course.topics.length > 0 && (
             <div class="revise" data-progress data-total={course.topics.length} data-name={course.name.replace(/[<>]/g, "")} data-exam={examAt ?? undefined} data-order={topicOrder} data-past-orders={pastOrderJson === '[]' ? undefined : pastOrderJson}
@@ -232,7 +236,7 @@ const description = course && hasMlResults
         )}
         {!archive && <Confidence c={course} />}
         <nav class="course-links" aria-label="Course actions">
-          <a class="share" href={waHref} rel="noopener noreferrer" target="_blank" data-share data-share-title={shareName} data-share-url={pageUrl}>Share with your class<span class="sr-only"> (opens in a new tab)</span></a>
+          <ShareButton href={waHref} title={shareName} url={pageUrl} surface="page" />
           {!archive && <a href={FORM.url} rel="noopener noreferrer" target="_blank">Request another course<span class="sr-only"> (opens in a new tab)</span></a>}
         </nav>
         {!archive && course.topics.length > 0 && (
@@ -271,7 +275,10 @@ const description = course && hasMlResults
         )}
         <p class="lede">Forecast not available yet</p>
         <p class="sub">Request this course to help us decide what to publish next.</p>
-        <RequestButton code={code} name={name} branches={branches} />
+        <div class="nr-actions">
+          <RequestButton code={code} name={name} branches={branches} />
+          <ShareButton href={waHref} title={shareName} url={pageUrl} surface="page" />
+        </div>
       </header>
       {hasDocs && <div class="nr-docs"><CourseDocs code={code} /></div>}
       </>
@@ -279,7 +286,6 @@ const description = course && hasMlResults
   </div>
 </Base>
 <script>
-  import '../scripts/share.ts';
   import '../scripts/focus.ts';
 
   const details = document.querySelector<HTMLDetailsElement>('#confidence');
@@ -404,8 +410,9 @@ const description = course && hasMlResults
   .revise-reset:hover { color: var(--ink-fg); background: var(--ink-raise); }
   .revise-reset[hidden] { display: none; }
   .cover-copy { display: grid; gap: 8px; justify-items: start; min-width: 0; width: 100%; }
+  .cover-actions { display: flex; flex-wrap: wrap; gap: 10px 12px; margin-top: 6px; }
   .top.not-ready { max-width: 46rem; }
-  .not-ready :global(.btn) { margin-top: 12px; }
+  .nr-actions { display: flex; flex-wrap: wrap; gap: 10px 12px; align-items: center; margin-top: 12px; }
   .top .crumb { color: var(--fg); }
   .crumb { margin: 0; display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; font: 500 .875rem/1.4 var(--body); }
   .crumb .code { color: var(--fg); font-family: var(--mono); }
@@ -445,8 +452,8 @@ const description = course && hasMlResults
   .study-plan p { margin: 0; }
   .guide-link { justify-self: start; display: inline-flex; gap: 8px; align-items: center; min-height: 44px; font-weight: 600; }
   .guide-link:hover { color: var(--fg); }
-  .course-links { display: flex; flex-wrap: wrap; column-gap: 24px; border-top: 1px solid var(--line); padding-top: 8px; }
-  .course-links a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+  .course-links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; border-top: 1px solid var(--line); padding-top: 16px; }
+  .course-links a:not(.share) { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
   .mnotes { margin: 0; padding-left: 1.2rem; max-width: 66ch; }
   .plan-block { display: grid; gap: 8px; padding-top: 12px; border-top: 1px solid var(--line); }
   .plan-block h3 { font-size: var(--fs-base); }

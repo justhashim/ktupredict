@@ -4,7 +4,7 @@ main:has(> .course-page) { min-height: 70vh; }
 .course-page .topics, .course-page #papers, .course-page #plan { scroll-margin-block: var(--s2); }
 .course-page li a { font-weight: 600; }
 .course-page :is(p, li) a:hover { background: var(--accent-soft); }
-.course-page .course-links a:hover { color: var(--fg); }
+.course-page .course-links a:not(.share):hover { color: var(--fg); }
 
 .course-page .board {
   border-block: 1px solid var(--line);
