@@ -86,3 +86,39 @@ Split your changes into logical, self-contained commits instead of a single catc
    git checkout main
    git pull --ff-only
    ```
+
+# Writing an Exam Review
+
+An exam review scores a published forecast against the real KTU paper, question by question. It appears at `/<code>/results/`, on the Results page under "Exam reviews", and as a summary card on the course page.
+
+## What every review reports
+
+Every review reports these three results, each as marks out of the paper's total and as a percentage:
+
+1. **Top 60% of topics**: the important topics only, cut at the top 60% of the ranked list (rounded down, e.g. 15 of 26, 32 of 54). The same rule applies to every course, so reviews compare the same way however long the list is. A topic below the cut earns nothing, even when it covers the question.
+2. **Predicted papers only**: Set 1 and Set 2 alone, with no credit from the ranked topics. Courses that sit their first exam call these "practice papers"; their pages must never say "predicted".
+3. **Together**: topics and papers combined, taking the better verdict for each sub-question before picking options.
+
+## How to score it
+
+- **Baseline**: score the forecast as published *before* the exam. Check the course JSON's git history against the exam date and time, and record that commit in the review. Never score a post-exam export.
+- **Verdicts per sub-question, per source**:
+  - **Full**: the source covers the explanation or worked method asked for. All the printed marks. A new dataset or wording can still be Full.
+  - **Partial**: the source covers about half of what is asked, such as one part of a two-part question or the right method on a different case. Half the printed marks, so totals can end in `.5`.
+  - **Related**: the same area, but a different question. Zero.
+  - **Miss**: nothing similar. Zero.
+- **Part A**: every question counts.
+- **Part B**: add the sub-part marks within each option, then take the better option in each module, the way a student picks in the exam.
+- **Strictness**: when a call is borderline, take the stricter verdict, and say why in the question's `evidence`.
+
+## Where it lives
+
+- Add a data file in `src/lib/reviews/<code>.ts` and register it in `REVIEWS` in `src/lib/exam-reviews.ts`. The page, the scoring, the Results listing, the course-page card and the sitemap all come from that data.
+- Give each sub-question its `marks`, a short `prompt`, a `topic` match (only for topics inside the cut), a `sets` match, and one plain sentence of `evidence`. Mark the match `partial: true` or `related: true` when it isn't Full. When the best topic is below the cut, leave `topic` out and name it in the evidence.
+- Set `papers: 'practice'` for first-exam courses and `'predicted'` for the rest.
+
+## Before publishing
+
+- Transcribe every sub-question from the scanned paper, both Part B options included, and check the transcription against the scan.
+- Have two scorers judge the paper independently (e.g. two subagents that can't see each other's output). Settle every disagreement against the topic notes and the actual set questions.
+- Pin the per-section scores for all three results in `tests-site/exam-results.test.ts`, then run the full verification suite.
