@@ -18,27 +18,54 @@ const describe = (d: CourseDoc): string => {
 ---
 {docs.length > 0 && (
   <aside class="docs" id="course-docs" aria-labelledby="docs-h">
-    <h2 id="docs-h" class="docs-h">Syllabus and papers</h2>
-    <ul class="docs-list">
-      {docs.map((d) => (
-        <li>
-          <a class="doc-link" href={d.href} target="_blank" rel="noopener noreferrer" data-doc={d.kind}>
-            <svg class="doc-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /><path d="M14 2v4a2 2 0 0 0 2 2h4" /><path d="M8 13h8M8 17h5" /></svg>
-            <span>
-              <span class="doc-title">{d.label} <span class="pdf">PDF</span><span class="sr-only"> (opens in a new tab)</span></span>
-              <span class="doc-desc">{describe(d)}</span>
-            </span>
-            <svg class="doc-arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg>
-          </a>
-        </li>
-      ))}
-    </ul>
-    <p class="docs-src">From <a href={SOURCE_URL} target="_blank" rel="noopener noreferrer">{SOURCE_NAME}<span class="sr-only"> (opens in a new tab)</span></a></p>
+    <h2 id="docs-h" class="sr-only">Syllabus and papers</h2>
+    <details class="docs-fold" open>
+      <summary class="docs-sum">
+        <span class="docs-title">Syllabus and papers</span>
+        <span class="docs-count">{docs.length} PDF{docs.length === 1 ? '' : 's'}</span>
+      </summary>
+      <ul class="docs-list">
+        {docs.map((d) => (
+          <li>
+            <a class="doc-link" href={d.href} target="_blank" rel="noopener noreferrer" data-doc={d.kind}>
+              <svg class="doc-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /><path d="M14 2v4a2 2 0 0 0 2 2h4" /><path d="M8 13h8M8 17h5" /></svg>
+              <span>
+                <span class="doc-title">{d.label} <span class="pdf">PDF</span><span class="sr-only"> (opens in a new tab)</span></span>
+                <span class="doc-desc">{describe(d)}</span>
+              </span>
+              <svg class="doc-arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p class="docs-src">From <a href={SOURCE_URL} target="_blank" rel="noopener noreferrer">{SOURCE_NAME}<span class="sr-only"> (opens in a new tab)</span></a></p>
+    </details>
+    <script is:inline>
+      (() => {
+        const el = document.currentScript?.previousElementSibling;
+        if (el?.matches('details.docs-fold') && el.closest('.c-rail') && window.matchMedia('(max-width: 1023px)').matches) {
+          el.open = false;
+        }
+      })();
+    </script>
   </aside>
 )}
 <style>
-  .docs { padding: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-sheet); }
-  .docs-h { margin: 0 0 8px; font: 600 .875rem/1.4 var(--font); letter-spacing: 0; color: var(--muted); }
+  .docs { padding: 12px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-sheet); }
+  .docs-fold { display: grid; }
+  .docs-sum { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; margin: -6px 0; cursor: pointer; }
+  .docs-sum::-webkit-details-marker { display: none; }
+  .docs-title { font: 600 .875rem/1.4 var(--font); color: var(--fg); }
+  .docs-count { display: inline-flex; align-items: center; gap: 8px; font: 500 var(--fs-xs)/1 var(--font); color: var(--muted); }
+  .docs-count::after { content: ""; width: 6px; height: 6px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg); margin-top: -2px; transition: transform var(--t-fast) var(--ease); }
+  .docs-fold:not([open]) .docs-count::after { transform: rotate(-45deg); margin-top: 0; }
+  .docs-fold[open] .docs-sum { margin-bottom: 4px; }
+  @media (min-width: 1024px) {
+    .docs { padding: 16px; }
+    .docs-sum { min-height: 0; margin: 0 0 8px; cursor: default; }
+    .docs-title { color: var(--muted); }
+    .docs-count { display: none; }
+  }
   .docs-list { list-style: none; margin: 0; padding: 0; display: grid; }
   .doc-link { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 8px; min-height: 52px; padding: 12px 8px; border-top: 1px solid var(--line); color: var(--fg); text-decoration: none; transition: background-color var(--t-fast) var(--ease); }
   .doc-link:hover { background: var(--accent-soft); }

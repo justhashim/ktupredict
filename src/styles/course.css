@@ -61,13 +61,15 @@ main:has(> .course-page) { min-height: 70vh; }
 .course-page .topic .meta .asked { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
 .course-page .topic .meta .wbar { width: 48px; height: 4px; margin: 0; background: var(--surface-2); }
 .course-page .topic :is(.short, .past, .practice-qs) { margin-top: 0; }
-.course-page .topic :is(.short, .past, .practice-qs) summary { margin-left: 0; gap: 8px; padding-inline: 8px; color: var(--fg); border: 1px solid var(--line); border-radius: var(--r-ctl); }
+.course-page .topic :is(.short, .past, .practice-qs) summary { margin-left: 0; gap: 6px; padding-inline: 10px; color: var(--accent); border: 1px solid transparent; border-radius: var(--r-ctl); }
 .course-page .topic :is(.short, .past, .practice-qs) summary::before { flex: 0 0 6px; }
-.course-page .topic :is(.short, .past, .practice-qs) summary:hover,
+.course-page .topic :is(.short, .past, .practice-qs) summary:hover { background: var(--surface-2); text-decoration: none; }
 .course-page .topics .topic .meta .notes a:hover { background: var(--accent-soft); text-decoration: none; }
-.course-page .topic :is(.short, .past, .practice-qs)[open] summary { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.course-page .topic :is(.short, .past, .practice-qs)[open] summary { background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); color: var(--accent); }
 .course-page .topic :is(.sbody, .past ol, .practice-qs ol) { margin: 8px 0 0; background: var(--surface-2); border-color: transparent; border-radius: var(--r-sheet); }
-.course-page .cut { padding: 12px 16px; background: var(--accent-soft); color: var(--accent); border-bottom-color: var(--line); }
+.course-page .cut { margin-top: 8px; padding: 12px 16px; border-top: 2px solid var(--accent); border-bottom-color: var(--line); border-radius: var(--r-ctl) var(--r-ctl) 0 0; background: var(--accent-soft); color: var(--accent); }
+.course-page .topic.after { opacity: 0.88; }
+.course-page .topic.after:is(:hover, :focus-within, :has(details[open])) { opacity: 1; }
 
 .course-page .tools { margin: 0; min-width: 0; }
 .course-page .tgroup { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
@@ -78,23 +80,15 @@ main:has(> .course-page) { min-height: 70vh; }
   grid-auto-columns: var(--filter-size);
   padding: 4px;
   gap: var(--filter-gap);
+  border: 1px solid var(--line);
 }
-.course-page .seg::after {
-  content: "";
-  position: absolute;
-  box-sizing: border-box;
-  inset: 4px auto 4px 4px;
-  width: var(--filter-size);
-  border: 1px solid var(--accent);
-  border-radius: 6px;
-  transform: translateX(calc(var(--filter-index, 0) * (100% + var(--filter-gap))));
-  transition: transform var(--t-mid) var(--ease);
-  pointer-events: none;
-}
-.course-page .seg button { min-width: 0; padding: 0 4px; transition: none; border-radius: 6px; }
+.course-page .seg button { min-width: 0; padding: 0 4px; border: 1px solid transparent; border-radius: 6px; }
 .course-page .seg button[aria-pressed="true"] {
-  color: var(--accent-fill-fg);
-  background: var(--accent-fill);
+  color: var(--fg);
+  background: var(--surface);
+  border-color: color-mix(in srgb, var(--line) 85%, transparent);
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.08);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -112,7 +106,7 @@ main:has(> .course-page) { min-height: 70vh; }
   .course-page .topic-actions:has(details[open]) { display: grid; }
 }
 @media (max-width: 639px) {
-  .course-page .topic-actions { display: flex; flex-wrap: wrap; gap: var(--s2); }
+  .course-page .topic-actions { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s2); }
   .course-page .topic-actions:has(details[open]) { display: grid; }
   .course-page .topics .topic .meta .notes a { min-height: 44px; }
 }
@@ -158,7 +152,7 @@ main:has(> .course-page) { min-height: 70vh; }
 .course-page .done-toggle { position: relative; }
 .course-page .topic.is-done .tname { color: var(--muted); }
 .course-page .topic.is-done .rank { color: var(--muted); }
-@media (pointer: coarse) { .course-page .done-toggle { min-height: 44px; margin-top: -8px; } }
+@media (pointer: coarse), (max-width: 639px) { .course-page .done-toggle { min-height: 44px; margin-top: -8px; } }
 @media (max-width: 479px) {
   .course-page .done-toggle { padding: 0; width: 44px; justify-content: center; }
   .course-page .done-toggle .dl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
@@ -187,11 +181,12 @@ html.focus-on { scroll-padding-bottom: calc(140px + env(safe-area-inset-bottom, 
 .focus-on .course-page :is(.support, .course-links, .c-rail .rail-chai) { display: none; }
 .focus-on .site-header .support-link { visibility: hidden; }
 
-/* test yourself first: one real question before reading (practice testing over rereading) */
-.course-page .topic .quiz summary { cursor: pointer; list-style: none; display: inline-flex; gap: 8px; align-items: center; min-height: 44px; padding-inline: 10px 12px; border: 1px solid color-mix(in srgb, var(--caution) 45%, var(--line)); border-radius: var(--r-ctl); background: var(--hl-soft); color: var(--hl-soft-fg); font-size: var(--fs-xs); font-weight: 650; }
+/* test yourself first: one quiet prompt before reading (practice testing over rereading) */
+.course-page .topic .quiz summary { cursor: pointer; list-style: none; display: inline-flex; gap: 8px; align-items: center; min-height: 44px; padding-inline: 10px 12px; border: 1px solid color-mix(in srgb, var(--caution) 35%, var(--line)); border-radius: var(--r-ctl); background: var(--surface); color: var(--fg); font-size: var(--fs-xs); font-weight: 600; transition: background-color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease); }
+.course-page .topic .quiz summary:hover { background: var(--hl-soft); border-color: color-mix(in srgb, var(--caution) 55%, var(--line)); }
 .course-page .topic .quiz summary::-webkit-details-marker { display: none; }
-.course-page .topic .quiz summary::before { content: "?"; display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--hl); color: var(--hl-fg); font: 800 .75rem/1 var(--font); }
-.course-page .topic .quiz[open] summary { border-color: var(--caution); }
+.course-page .topic .quiz summary::before { content: "?"; display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--hl-soft); color: var(--hl-soft-fg); font: 800 .75rem/1 var(--font); }
+.course-page .topic .quiz[open] summary { background: var(--hl-soft); color: var(--hl-soft-fg); border-color: var(--caution); }
 .course-page .topic .quiz .qbody { margin: 8px 0 0; padding: 14px 16px; border-radius: var(--r-sheet); background: var(--surface-2); display: grid; gap: 6px; max-width: 68ch; }
 .course-page .topic .quiz p { margin: 0; }
 .course-page .topic .quiz .qq { font-size: var(--fs-base); line-height: 1.6; }

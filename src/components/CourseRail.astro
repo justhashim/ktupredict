@@ -98,7 +98,10 @@ const sheets = [
     .rail-chai:not([hidden]) { animation: note-in var(--t-mid) var(--ease) both; }
   }
   @media (max-width: 1023px) {
+    .rail { padding: 12px 14px; }
+    .paper-note { margin-bottom: 6px; font-size: var(--fs-xs); }
     .sheets { grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); column-gap: 12px; }
+    .paper-link { min-height: 44px; padding: 8px; }
   }
   @media (max-width: 479px) {
     .sheets { grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.5rem), 1fr)); }

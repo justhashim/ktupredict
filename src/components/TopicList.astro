@@ -18,12 +18,7 @@ const ids = topicIds(topics);
   ) : archive ? (
     <p class="sub">The forecast's topics in ranked order, each marked with whether it came in the real paper.</p>
   ) : (
-    <>
-      <div class="start">
-        <p><strong>Start here:</strong> On each topic, try the question first, then read the notes, then explain it from memory.</p>
-      </div>
-      {!firstExam && !practiceForecast && <p class="frequency">The bar shows how often each topic appeared in past papers.</p>}
-    </>
+    <p class="sub guide-line"><strong>How to study:</strong> On each topic, try the question first, then read the notes, then explain it from memory.{!firstExam && !practiceForecast && ' The bar shows how often each topic appeared in past papers.'}</p>
   )}
   {showTools && (
     <div class="tools" data-js data-tools>
@@ -56,8 +51,7 @@ const ids = topicIds(topics);
 </script>}
 <style>
   .topics { display: grid; gap: var(--s3); align-content: start; }
-  .topics .sub { margin-bottom: var(--s2); }
-  .start strong { padding: 1px 6px; margin-right: 2px; border-radius: 4px; background: var(--hl); color: var(--hl-fg); }
-  .start p { margin: 0; }
-  .frequency { margin: 0; color: var(--muted); font-size: .875rem; }
+  .topics .sub { margin-bottom: var(--s1); }
+  .guide-line { font-size: 0.9375rem; line-height: 1.5; max-width: 68ch; }
+  .guide-line strong { color: var(--fg); font-weight: 650; }
 </style>

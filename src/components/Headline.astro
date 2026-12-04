@@ -35,10 +35,9 @@ const isModel = !!ho && /model/i.test(ho.paper ?? '');
   .l3 { font: 500 var(--fs-base)/1.4 var(--body); color: var(--muted); }
   .holdout, .bar, .caveat { max-width: 68ch; }
   .holdout { font-size: var(--fs-xs); color: var(--muted); }
-  /* the two warnings: loud, never collapsed */
-  /* guidance, not an error: a caution tone that still can't be missed */
-  .bar, .caveat { padding: var(--s4) var(--s5); border: 1px solid color-mix(in srgb, var(--caution) 30%, var(--line)); background: var(--hl-soft); color: var(--fg); font-size: var(--fs-base); border-radius: var(--r-sheet); position: relative; padding-left: calc(var(--s5) + 14px); }
-  .bar::before, .caveat::before { content: ""; position: absolute; left: var(--s4); top: var(--s4); bottom: var(--s4); width: 4px; border-radius: 4px; background: var(--caution); }
+  /* the two warnings: clear guidance without heavy stacked yellow blocks */
+  .bar, .caveat { padding: var(--s3) var(--s4); border: 1px solid var(--line); border-inline-start: 3px solid var(--caution); background: var(--surface); color: var(--fg); font-size: 0.9375rem; border-radius: var(--r-ctl); }
+  .bar { background: var(--hl-soft); border-color: color-mix(in srgb, var(--caution) 30%, var(--line)); }
   .bar strong { color: var(--hl-soft-fg); font-weight: 700; }
   .caveat { font-weight: 600; }
 </style>
