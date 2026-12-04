@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { sessionLabels, weightOf } from '../src/lib/links.ts';
+import { safeHref, sessionLabels, weightOf } from '../src/lib/links.ts';
 import { builtBeforeExam } from '../src/lib/courses.ts';
 import { isUpcomingWithinWindow } from '../src/lib/countdown.ts';
 import { groupBySession, selectUpcomingExams, sessionDayLabel, type UpcomingExamItem } from '../src/lib/upcoming.ts';
@@ -121,4 +121,16 @@ test('buildSharePayload builds tailored WhatsApp copy for live, archive, practic
 
   const nr = buildSharePayload({ code: 'PCCST501', name: 'DBMS <script>', course: null, pageUrl: 'https://ktupredict.live/PCCST501/' });
   assert.equal(new URL(nr.waHref).searchParams.get('text'), 'Request PCCST501 DBMS script on KTUPredict so it gets forecast next: https://ktupredict.live/PCCST501/');
+});
+
+test('safeHref permits local paths and https URLs while rejecting unsafe schemes', () => {
+  assert.equal(safeHref('/pdf/PCCST502-set1.pdf'), '/pdf/PCCST502-set1.pdf');
+  assert.equal(safeHref('/study/PCEOT503/'), '/study/PCEOT503/');
+  assert.equal(safeHref('https://ktunotes.live/notes'), 'https://ktunotes.live/notes');
+  assert.equal(safeHref('javascript:alert(1)'), null);
+  assert.equal(safeHref('data:text/html,<script>alert(1)</script>'), null);
+  assert.equal(safeHref('http://example.com'), null);
+  assert.equal(safeHref('//evil.example/x'), null);
+  assert.equal(safeHref('https://user:pass@example.com'), null);
+  assert.equal(safeHref(''), null);
 });

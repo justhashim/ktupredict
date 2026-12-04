@@ -14,6 +14,15 @@ test('hashed /_astro/ files are cached for a year; other files are not', () => {
   assert.equal(headers.match(/immutable/g)?.length, 1, 'only /_astro/ is immutable');
   // Every file in that folder must carry a content hash, or a year-long cache would serve stale copies.
   for (const f of fs.readdirSync(path.join(DIST, '_astro'))) assert.match(f, /\.[\w-]{8}\.\w+$/, f);
+
+  const globalRule = headers.match(/^\/\*\n((?:[ \t]+.+\n)+)/m);
+  assert.ok(globalRule, '/* security headers rule present');
+  assert.match(globalRule[1], /X-Content-Type-Options: nosniff/);
+  assert.match(globalRule[1], /Referrer-Policy: strict-origin-when-cross-origin/);
+  assert.match(globalRule[1], /X-Frame-Options: SAMEORIGIN/);
+  assert.match(globalRule[1], /Permissions-Policy:/);
+  assert.match(globalRule[1], /Cross-Origin-Opener-Policy: same-origin-allow-popups/);
+  assert.match(globalRule[1], /Content-Security-Policy-Report-Only:/);
 });
 
 test('pages carry their CSS inline: no render-blocking stylesheet request after the HTML', () => {
