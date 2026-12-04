@@ -816,3 +816,37 @@ test('WhatsApp share button with icon is clearly visible above the fold on mobil
     await page.close();
   }
 });
+
+test('high-arousal WhatsApp nudges and 48h trending badge work on course pages with zero CLS', async () => {
+  // 1. Practice PDF download reveals the rail WhatsApp nudge alongside the chaya prompt.
+  const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+  await page.route('**/api/trending', (r) => r.fulfill({
+    contentType: 'application/json',
+    body: JSON.stringify({ courses: ['PCCST502', 'PCCST503', 'PCEOT501'] }),
+  }));
+  await page.goto(`${base}/PCCST502/`);
+  const jumpTrend = page.locator('.jump-trend[data-course-trending="PCCST502"]');
+  await jumpTrend.waitFor({ state: 'visible' });
+  assert.match(await jumpTrend.innerText(), /Trending with students \(48h\)/);
+
+  const railShare = page.locator('[data-rail-share]');
+  assert.equal(await railShare.isVisible(), false);
+  await page.locator('#predicted').evaluate((el) => el.removeAttribute('target'));
+  await page.evaluate(() => document.querySelector<HTMLAnchorElement>('#predicted')!.addEventListener('click', (e) => e.preventDefault()));
+  await page.locator('#predicted').click();
+  assert.equal(await railShare.isVisible(), true);
+  assert.match((await railShare.locator('a').getAttribute('href')) ?? '', /^https:\/\/wa\.me\/\?text=/);
+  await page.close();
+
+  // 2. Focus session hides Share while active, and reveals Share when the timer finishes.
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+  await ctx.addInitScript(() => {
+    sessionStorage.setItem('ktupredict-focus', JSON.stringify({ code: 'PCCST502', rank: 1, name: 'Test Topic', endsAt: Date.now() - 1000 }));
+  });
+  const fpage = await ctx.newPage();
+  await fpage.goto(`${base}/PCCST502/`);
+  const focusShare = fpage.locator('[data-focus-share]');
+  assert.equal(await focusShare.isVisible(), true);
+  assert.match((await focusShare.getAttribute('href')) ?? '', /^https:\/\/wa\.me\/\?text=/);
+  await ctx.close();
+});

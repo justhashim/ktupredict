@@ -114,13 +114,17 @@ test('only allowed hrefs in main', () => {
 });
 
 test('every course page has WhatsApp share links with https wa.me/?text=... and icon', () => {
-  for (const [page, code] of [[html, 'PCCST502'], [xss, 'XSS999']] as const) {
+  for (const [page, code, expectedCount, hasPdfs] of [[html, 'PCCST502', 4, true], [xss, 'XSS999', 3, false]] as const) {
     const links = [...main(page).matchAll(/href="(https?:\/\/wa\.me[^"]*)"/g)].map((m) => m[1].replace(/&amp;/g, '&'));
-    assert.equal(links.length, 2);
+    assert.equal(links.length, expectedCount);
     for (const raw of links) {
       const u = new URL(raw);
       assert.deepEqual([u.protocol, u.hostname, u.pathname, [...u.searchParams.keys()]], ['https:', 'wa.me', '/', ['text']]);
-      assert.ok(u.searchParams.get('text')!.endsWith(`exam forecast: https://ktupredict.live/${code}/`), u.search);
+      const txt = u.searchParams.get('text')!;
+      assert.ok(txt.startsWith(`${code} `), txt);
+      assert.ok(txt.includes('Top '), txt);
+      if (hasPdfs) assert.ok(txt.includes('2 practice PDFs'), txt);
+      assert.ok(txt.endsWith(`: https://ktupredict.live/${code}/`), txt);
     }
     const topStart = page.indexOf('<header class="top"');
     const header = page.slice(topStart, page.indexOf('</header>', topStart));
@@ -133,7 +137,7 @@ test('every course page has WhatsApp share links with https wa.me/?text=... and 
   assert.equal(nrLinks.length, 1);
   const nrUrl = new URL(nrLinks[0]);
   assert.deepEqual([nrUrl.protocol, nrUrl.hostname, nrUrl.pathname, [...nrUrl.searchParams.keys()]], ['https:', 'wa.me', '/', ['text']]);
-  assert.ok(nrUrl.searchParams.get('text')!.endsWith('https://ktupredict.live/PCCST501/'), nrUrl.search);
+  assert.match(nrUrl.searchParams.get('text')!, /^Request PCCST501 .*https:\/\/ktupredict\.live\/PCCST501\/$/);
   assert.match(textOf(notReady), /Share with your friends/);
 });
 

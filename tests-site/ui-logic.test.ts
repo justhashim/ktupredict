@@ -97,3 +97,28 @@ test('trendingEntries keeps rank order, drops unknown, unready or past courses, 
   assert.deepEqual(trendingEntries(index, ['A', 'A', 'B']), []);
   assert.deepEqual(trendingEntries(index, []), []);
 });
+
+test('buildSharePayload builds tailored WhatsApp copy for live, archive, practice, and not-ready courses', async () => {
+  const { buildSharePayload } = await import('../src/lib/share.ts');
+  const url = 'https://ktupredict.live/PCCST502/';
+  const baseCourse: any = {
+    code: 'PCCST502',
+    name: 'Design and Analysis of Algorithms',
+    status: 'live',
+    headline: { n: 12, of: 25, score: 48, random: 30, total: 60, basis: 'backtest', share: '48%', holdout: null },
+    pdf: { set1: '/pdf/PCCST502-set1.pdf', set2: '/pdf/PCCST502-set2.pdf' },
+  };
+  const live = buildSharePayload({ code: 'PCCST502', name: 'Design and Analysis of Algorithms', course: baseCourse, pageUrl: url });
+  assert.equal(new URL(live.waHref).searchParams.get('text'), 'PCCST502 Design and Analysis of Algorithms — Top 12 topics (~48/60 on past papers) + 2 practice PDFs: https://ktupredict.live/PCCST502/');
+
+  const arch = buildSharePayload({
+    code: 'ARC502',
+    name: 'Archive Course',
+    course: { ...baseCourse, status: 'archive', archive: { exam: 'May 2026', n: 10, score: 44, total: 60 } },
+    pageUrl: 'https://ktupredict.live/ARC502/',
+  });
+  assert.equal(new URL(arch.waHref).searchParams.get('text'), 'ARC502 Archive Course — Top 10 topics covered 44/60 on May 2026: https://ktupredict.live/ARC502/');
+
+  const nr = buildSharePayload({ code: 'PCCST501', name: 'DBMS <script>', course: null, pageUrl: 'https://ktupredict.live/PCCST501/' });
+  assert.equal(new URL(nr.waHref).searchParams.get('text'), 'Request PCCST501 DBMS script on KTUPredict so it gets forecast next: https://ktupredict.live/PCCST501/');
+});
