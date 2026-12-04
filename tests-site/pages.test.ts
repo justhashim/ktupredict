@@ -260,6 +260,13 @@ test('chai links point to the local UPI support page and stay in the same tab', 
   assert.match(textOf(readPage('PCCST502')), /digging through \d+ past papers/);
   assert.doesNotMatch(textOf(readPage('PBCST504')), /digging through \d+ past papers/);
   assert.doesNotMatch(textOf(readPage('PCEOT503')), /digging through \d+ past papers/);
+  for (const route of ['about', 'PCCST502', 'study/PCEOT503', 'ARC502']) {
+    assert.doesNotMatch(textOf(readPage(route)), /\bno ads\b|without ads/i, route);
+  }
+  const support = readPage('support');
+  assert.match(support, /value="20\.00"[^>]*checked/);
+  assert.match(support, /am=20\.00/);
+  assert.doesNotMatch(support, /class="desktop-payment"[\s\S]*id="copy-upi"/);
 });
 
 test('request and share links that open a new tab say so to screen readers', () => {
