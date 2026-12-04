@@ -95,4 +95,14 @@ const picksList = showPicks ? getCourses().map((c) => ({ code: c.code, name: c.n
   .results :global(.req-chip) { color: var(--fg); font-weight: 650; }
   .results :global(.req-chip::before) { display: none; }
   .results :global(.opt), .results :global(.req) { min-height: 44px; }
+  .results :global(.opt-skel) { display: grid; gap: 7px; padding: 11px 12px; min-height: 54px; align-content: center; }
+  .results :global(.opt-skel .sk-line) { display: block; height: 11px; border-radius: 5px; background: var(--surface-2); }
+  .results :global(.opt-skel .sk-title) { width: 64%; height: 13px; }
+  .results :global(.opt-skel .sk-sub) { width: 38%; }
+  .results :global(.opt-skel:nth-child(2) .sk-title) { width: 76%; }
+  .results :global(.opt-skel:nth-child(3) .sk-title) { width: 52%; }
+  @media (prefers-reduced-motion: no-preference) {
+    .results :global(.opt-skel .sk-line) { animation: sk-pulse 1.2s ease-in-out infinite; }
+    @keyframes sk-pulse { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+  }
 </style>

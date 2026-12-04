@@ -1,33 +1,19 @@
 // The hero search: an ARIA combobox with a dropdown of course options.
 // Arrow keys move, Enter opens, Escape closes. "/" focuses it from anywhere on the page.
 // Results come from /search-index.json and are rendered with textContent only (course text is untrusted).
-import { filterIndex, groupHits, isReady, type IndexEntry } from './search.ts';
+import { filterIndex, getSearchIndex, groupHits, isReady, loadSearchIndex, type IndexEntry } from './search.ts';
 import { formatExamCountdown } from '../lib/countdown.ts';
 import { requestUrl } from '../lib/form.ts';
 import { loadTrending, trendingEntries } from './trending.ts';
 
-let index: IndexEntry[] | null = null;
+let index: IndexEntry[] | null = getSearchIndex();
 let trending: string[] = [];
-let loading: Promise<void> | null = null;
 
 const MAX_BRANCHES_SHOWN = 3;
 const MAX_OLD_CODES_SHOWN = 2;
 const ALL_RESULTS = 99;
 const MAX_TYPED = 100;
 const MAX_TREND_CHIPS = 4;
-
-const fetchIndex = async (): Promise<void> => {
-  try {
-    const r = await fetch('/search-index.json');
-    index = (await r.json()) as IndexEntry[];
-  } catch {
-    loading = null;
-  }
-};
-const load = (): Promise<void> => {
-  loading ??= fetchIndex();
-  return loading;
-};
 
 const BRANCH_SHORT: Readonly<Record<string, string>> = {
   'Computer Science and Engineering': 'CSE',
@@ -230,18 +216,51 @@ document.querySelectorAll<HTMLElement>('[data-search]').forEach((box) => {
     setActive(0);
   };
 
-  const run = async (): Promise<void> => { await load(); render(); };
+  const showSkeleton = (): void => {
+    list.setAttribute('aria-busy', 'true');
+    const frag = document.createDocumentFragment();
+    for (let i = 0; i < 3; i++) {
+      const li = document.createElement('li');
+      li.className = 'opt-skel';
+      li.setAttribute('aria-hidden', 'true');
+      const t = document.createElement('span');
+      t.className = 'sk-line sk-title';
+      const m = document.createElement('span');
+      m.className = 'sk-line sk-sub';
+      li.append(t, m);
+      frag.append(li);
+    }
+    list.replaceChildren(frag);
+    status.textContent = 'Loading courses…';
+    open(true);
+  };
+
+  const run = async (): Promise<void> => {
+    index = getSearchIndex();
+    if (index) {
+      list.removeAttribute('aria-busy');
+      render();
+      return;
+    }
+    if (!list.querySelector('.opt-skel')) showSkeleton();
+    index = await loadSearchIndex();
+    list.removeAttribute('aria-busy');
+    if (!box.contains(document.activeElement)) return;
+    if (index) render();
+    else open(false);
+  };
   // Trending never holds up the dropdown: when it lands while the box is open and still empty, redraw.
   if (mode === 'course') void loadTrending().then((codes) => {
     trending = codes;
     if (!panel.hidden && !input.value.trim()) render();
   });
 
-  // Chips under the box (home hero): filled once the index and trending list are in, otherwise the row stays hidden.
+  // Chips under the box (home hero): fill immediately after DOM ready without an artificial idle wait.
   const chips = box.querySelector<HTMLElement>('[data-trend]');
   if (chips) {
     const fill = async (): Promise<void> => {
-      const [, codes] = await Promise.all([load(), loadTrending()]);
+      const [loadedIndex, codes] = await Promise.all([loadSearchIndex(), loadTrending()]);
+      index = loadedIndex;
       const top = index ? trendingEntries(index, codes).slice(0, MAX_TREND_CHIPS) : [];
       if (top.length === 0) return;
       chips.append(...top.map((e) => {
@@ -255,10 +274,12 @@ document.querySelectorAll<HTMLElement>('[data-search]').forEach((box) => {
       }));
       chips.hidden = false;
     };
-    const idle = (cb: () => void): void => { if ('requestIdleCallback' in window) window.requestIdleCallback(cb, { timeout: 2000 }); else window.setTimeout(cb, 300); };
-    idle(() => { void fill(); });
+    void fill();
   }
   const runNow = (): void => { void run(); };
+  const warm = (): void => { void loadSearchIndex(); };
+  input.addEventListener('pointerenter', warm, { passive: true, once: true });
+  input.addEventListener('touchstart', warm, { passive: true, once: true });
   input.addEventListener('focus', runNow);
   input.addEventListener('input', runNow);
   input.addEventListener('keydown', (e) => {
