@@ -11,6 +11,7 @@
     "astro": "astro",
     "test:site": "pnpm run build:test && node --test --test-concurrency=1 \"tests-site/*.test.ts\"",
     "build:test": "PUBLIC_ADSENSE_CLIENT=ca-pub-0000000000000000 COURSES_DIR=site-fixtures/courses CATALOGUE=site-fixtures/catalogue.json COURSE_DOCS=site-fixtures/course-docs.json NEWS=site-fixtures/news.json BUILD_DATE=2026-12-03 astro build --outDir dist-test",
+    "og": "node scripts/build_og.mjs",
     "pdf": "node scripts/pdf.mjs"
   },
   "dependencies": {

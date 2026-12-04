@@ -16,12 +16,24 @@ import { AUTHOR, SITE } from '../site.config.ts';
 
 interface Props {
   title: string; description: string; noindex?: boolean; ads?: boolean; pageType?: 'WebPage' | 'AboutPage';
+  ogImage?: string;
+  ogAlt?: string;
   /** 'off' for pages that show news themselves (home pill, /news/). */
   news?: 'strip' | 'off';
   /** On a course page: show only news for the same semester and branch, never this course. */
   newsCourse?: { code: string; semester: string | null; branches: string[]; scheme?: string | null };
 }
-const { title: rawTitle, description: rawDescription, noindex = false, ads = true, pageType = 'WebPage', news = 'strip', newsCourse } = Astro.props;
+const {
+  title: rawTitle,
+  description: rawDescription,
+  noindex = false,
+  ads = true,
+  pageType = 'WebPage',
+  ogImage: rawOgImage,
+  ogAlt: rawOgAlt,
+  news = 'strip',
+  newsCourse,
+} = Astro.props;
 const newsUpdates = news === 'off' ? [] : newsCourse ? [courseUpdate(newsCourse)].filter((u) => u !== null) : siteUpdates().slice(0, 4);
 // Ads only on pages meant for search: never on noindex pages (support, 404, not-ready courses).
 const adsense = ads && !noindex ? siteAdsConfig() : null;
@@ -29,7 +41,8 @@ const adsense = ads && !noindex ? siteAdsConfig() : null;
 const title = rawTitle.replace(/[<>]/g, '');
 const description = rawDescription.replace(/[<>]/g, '');
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const ogImage = new URL('/og.png', Astro.site).href;
+const ogImage = new URL(rawOgImage ?? '/og.png', Astro.site).href;
+const ogAlt = (rawOgAlt ?? 'KTUPredict: see what to study for your KTU exam').replace(/[<>]/g, '');
 const analyticsToken = import.meta.env.PUBLIC_CLOUDFLARE_ANALYTICS_TOKEN;
 const posthogKey = import.meta.env.PUBLIC_POSTHOG_KEY;
 const posthogRegion = import.meta.env.PUBLIC_POSTHOG_REGION || 'eu';
@@ -96,7 +109,7 @@ const ldJson = JSON.stringify({
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="KTUPredict: see what to study for your KTU exam" />
+    <meta property="og:image:alt" content={ogAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
