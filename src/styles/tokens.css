@@ -1,5 +1,6 @@
-/* metric-matched stand-in while Geist loads, so the swap does not move the page */
+/* metric-matched stand-ins while web fonts load, so the swap does not move the page */
 @font-face { font-family: "Geist Fallback"; src: local("Arial"), local("Liberation Sans"), local("Helvetica"); size-adjust: 104%; }
+@font-face { font-family: "Archivo Fallback"; src: local("Arial"), local("Liberation Sans"), local("Helvetica"); size-adjust: 105%; }
 
 /* Neutral reading surfaces; Serenity blue (#B3CEE5, Canva) marks selections. */
 :root {
@@ -50,7 +51,7 @@
   --sheet-fg: var(--fg); --sheet-muted: var(--muted); --sheet-line: var(--line);
   --track: var(--surface-2); --bar: var(--accent);
   --font: "Geist Variable", "Geist Fallback", system-ui, sans-serif;
-  --display: "Archivo Variable", var(--font); --body: var(--font);
+  --display: "Archivo Variable", "Archivo Fallback", var(--font); --body: var(--font);
   --mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
   --gutter: clamp(16px, 4vw, 32px);
   /* fluid type: scales smoothly from a 360px phone to a 1280px desktop (ratio about 1.2 on phones, 1.25 on desktop) */
@@ -160,8 +161,8 @@ html { scrollbar-color: var(--sb-thumb) var(--sb-track); }
   ::-webkit-scrollbar-thumb:active { background: var(--accent); }
   ::-webkit-scrollbar-corner { background: var(--sb-track); }
 }
-body { margin: 0; background: var(--bg); color: var(--fg); overflow-wrap: anywhere; font: 400 var(--fs-base)/1.6 var(--font); font-variant-numeric: tabular-nums; min-height: 100vh; }
-h1, h2, h3 { font-family: var(--display); font-weight: 700; color: var(--fg); text-wrap: balance; margin: 0; line-height: 1.12; letter-spacing: -0.025em; }
+body { margin: 0; background: var(--bg); color: var(--fg); overflow-wrap: anywhere; font: 400 var(--fs-base)/1.6 var(--font); font-variant-numeric: tabular-nums; font-size-adjust: from-font; min-height: 100vh; }
+h1, h2, h3 { font-family: var(--display); font-weight: 700; color: var(--fg); text-wrap: balance; margin: 0; line-height: 1.12; letter-spacing: -0.025em; font-size-adjust: from-font; }
 h2 { font-size: var(--fs-xl); }
 h3 { font-size: var(--fs-md); letter-spacing: 0; }
 h1 { font-size: var(--fs-3xl); }
