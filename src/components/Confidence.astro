@@ -1,5 +1,6 @@
 ---
 import type { Course } from '../lib/courses.ts';
+import { safeHref } from '../lib/links.ts';
 interface Props { c: Course }
 const { c } = Astro.props;
 const bt = Object.entries(c.confidence.backtest ?? {});
@@ -12,7 +13,10 @@ const ho = c.headline?.holdout ?? null;
     {c.practice_forecast ? (
       <>
         <p>There are no same-course university past papers or an official model paper in the sources checked, so this forecast has no accuracy score.</p>
-        <ul>{c.practice_forecast.evidence.map((source) => <li><a href={source.url}>{source.label}</a></li>)}</ul>
+        <ul>{c.practice_forecast.evidence.map((source) => {
+          const href = safeHref(source.url);
+          return <li>{href ? <a href={href}>{source.label}</a> : source.label}</li>;
+        })}</ul>
         <p class="sub">Use the two practice papers to prepare across all four modules.</p>
       </>
     ) : (

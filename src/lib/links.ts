@@ -12,6 +12,18 @@ export function isAllowedUrl(url: unknown): url is string {
   return u.hostname === 'ktunotes.in' || u.hostname === 'ktunotes.live' || u.hostname.endsWith('.ktunotes.live');
 }
 
+/** Allow relative site paths (/...) or credential-free https: URLs so untrusted JSON cannot inject javascript: or data: hrefs. */
+export function safeHref(url: unknown): string | null {
+  if (typeof url !== 'string' || !url) return null;
+  if (url.startsWith('/') && !url.startsWith('//')) return url;
+  try {
+    const u = new URL(url);
+    return u.protocol === 'https:' && !u.username && !u.password ? url : null;
+  } catch {
+    return null;
+  }
+}
+
 export function pagesText(pages: string): string {
   const [a, b] = pages.split('-');
   return b && b !== a ? `p. ${a}–${b}` : `p. ${a}`;

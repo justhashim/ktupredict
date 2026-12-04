@@ -2,6 +2,7 @@
 import ChaiIcon from './ChaiIcon.astro';
 import WhatsAppIcon from './WhatsAppIcon.astro';
 import type { Course } from '../lib/courses.ts';
+import { safeHref } from '../lib/links.ts';
 import { SUPPORT } from '../site.config.ts';
 
 interface Props {
@@ -11,9 +12,11 @@ interface Props {
   share?: { href: string; title: string; url: string };
 }
 const { c, archive = false, asOf = 'as predicted', share } = Astro.props;
+const set1 = safeHref(c.pdf.set1);
+const set2 = safeHref(c.pdf.set2);
 const sheets = [
-  c.pdf.set1 && { href: c.pdf.set1, id: 'predicted', n: 1, desc: c.practice_forecast ? 'Priority topics' : c.first_exam ? 'Adapted model paper' : 'Most repeated past questions' },
-  c.pdf.set2 && { href: c.pdf.set2, id: 'backup', n: 2, desc: 'More practice questions' },
+  set1 && { href: set1, id: 'predicted', n: 1, desc: c.practice_forecast ? 'Priority topics' : c.first_exam ? 'Adapted model paper' : 'Most repeated past questions' },
+  set2 && { href: set2, id: 'backup', n: 2, desc: 'More practice questions' },
 ];
 ---
 <aside class="rail" id="papers" aria-label="Practice papers">
@@ -78,7 +81,7 @@ const sheets = [
     color: var(--muted);
   }
   .rail-chai :global(.chai-icon) { flex: none; color: var(--caution); }
-  .rail-chai :global(.wa-icon) { flex: none; color: light-dark(#15803d, #25d366); }
+  .rail-chai :global(.wa-icon) { flex: none; color: var(--wa-icon); }
   .rail-share:not([hidden]) { margin-top: 0; border-top-style: dashed; }
   .rail-chai a {
     display: inline-flex;
