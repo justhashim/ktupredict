@@ -1,7 +1,7 @@
 ---
 import ChaiIcon from './ChaiIcon.astro';
 import StarIcon from './StarIcon.astro';
-import { REPO_URL, SUPPORT } from '../site.config.ts';
+import { AUTHOR, REPO_URL, SUPPORT } from '../site.config.ts';
 
 interface Props {
   variant?: 'end' | 'result' | 'guide' | 'about';
@@ -19,10 +19,10 @@ const lead = {
 
 const effort = papers > 1 ? `digging through ${papers} past papers` : 'figuring out what to revise first';
 const why = {
-  end: `I built KTUPredict so you don’t spend the night ${effort} — free, no ads, no sign-up. If it saved you an hour, a cup of chaya keeps new courses coming.`,
-  result: 'I built KTUPredict to keep exam prep focused — free, no ads, no sign-up. If the forecast helped you pass or save time, a cup of chaya keeps new courses coming.',
-  guide: 'I put these worked checks together so you can revise faster — free, no ads, no sign-up. If this guide saved you time tonight, a cup of chaya keeps more coming.',
-  about: 'I run KTUPredict without ads, paywalls, or accounts. If the forecasts saved you time before an exam, a cup of chaya helps keep new courses coming.',
+  end: `Built solo by ${AUTHOR.name} so you don’t spend the night ${effort} — free, no paywalls, no sign-up. If it saved you an hour, a ₹20 chaya helps cover hosting and keeps new courses coming.`,
+  result: `Built solo by ${AUTHOR.name} to keep exam prep focused — free, no paywalls, no sign-up. Most students move on right after the exam; if the forecast helped you pass or save time, a ₹20 chaya keeps next semester’s courses coming.`,
+  guide: `I put these worked checks together solo so you can revise faster — free, no paywalls, no sign-up. If this guide saved you time tonight, a ₹20 chaya keeps more coming.`,
+  about: 'I run KTUPredict solo without paywalls or accounts. If the forecasts saved you time before an exam, a ₹20 chaya helps cover hosting and keep new courses coming.',
 }[variant];
 ---
 <aside class:list={['support', variant]} aria-label="Support KTUPredict">
@@ -39,7 +39,7 @@ const why = {
         Star on GitHub<span class="sr-only"> (opens in a new tab)</span>
       </a>
     </div>
-    <span class="reassure">Free forever · No sign-up needed</span>
+    <span class="reassure">Starts at ₹20 via UPI · Free forever</span>
   </div>
 </aside>
 <style>
@@ -74,19 +74,19 @@ const why = {
   .star {
     display: inline-flex;
     align-items: center;
-    gap: 7px;
+    gap: 6px;
     min-height: 44px;
-    padding: 0 14px;
+    padding: 0 10px;
     border-radius: var(--r-ctl);
-    border: 1px solid var(--line);
-    background: var(--bg);
-    color: var(--fg);
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--muted);
     font-size: var(--fs-xs);
-    font-weight: 600;
+    font-weight: 500;
     white-space: nowrap;
-    transition: transform var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease);
+    transition: transform var(--t-fast) var(--ease), color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease);
   }
-  .star:hover { border-color: var(--fg); background: var(--surface-2); }
+  .star:hover { color: var(--fg); border-color: var(--line); background: var(--surface-2); }
   .star :global(.star-icon) { color: var(--caution); flex: none; }
   .reassure { font-size: var(--fs-xs); color: var(--muted); }
   @media (min-width: 720px) {
