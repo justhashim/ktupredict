@@ -161,7 +161,7 @@ main:has(> .course-page) { min-height: 70vh; }
 @media (pointer: coarse) { .course-page .done-toggle { min-height: 44px; margin-top: -8px; } }
 @media (max-width: 479px) {
   .course-page .done-toggle { padding: 0; width: 44px; justify-content: center; }
-  .course-page .done-toggle .dl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .course-page .done-toggle .dl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
   .course-page .done-toggle svg { width: 18px; height: 18px; }
 }
 
@@ -178,6 +178,7 @@ main:has(> .course-page) { min-height: 70vh; }
 .course-page .tprog span { color: var(--fg); }
 
 /* focus session: the current topic stays bright, everything competing for attention steps back */
+html.focus-on { scroll-padding-bottom: calc(140px + env(safe-area-inset-bottom, 0px)); }
 .focus-on main:has(.course-page) { padding-bottom: 160px; }
 .focus-on .course-page .topic:not(.focus-current) { opacity: .35; transition: opacity var(--t-mid) var(--ease); }
 .focus-on .course-page .topic:not(.focus-current):hover,

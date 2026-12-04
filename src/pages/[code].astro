@@ -18,6 +18,7 @@ import { FORM } from '../site.config.ts';
 import { BRANCHES } from '../lib/branches.ts';
 import '../styles/course.css';
 import { builtBeforeExam, getCatalogue, getCourses, getExamDate, pctOf } from '../lib/courses.ts';
+import { safeHref } from '../lib/links.ts';
 import { examStatusKind, formatExamCountdown, formatExamDateTime, getCountdownBreakdown } from '../lib/countdown.ts';
 import { formatMarks, getReview, results, resultsPath } from '../lib/exam-reviews.ts';
 import type { Course, CatalogueEntry } from '../lib/courses.ts';
@@ -46,6 +47,7 @@ const clock = examAt ? getCountdownBreakdown(examAt) : null;
 const pad2 = (n: number): string => String(n).padStart(2, '0');
 const practice = course?.practice_forecast;
 const practicePapers = !!(course?.first_exam || practice);
+const practiceGuide = safeHref(practice?.guide);
 const asOf = archive && builtBeforeExam(archive) ? 'as predicted' : 'as rebuilt without the real paper';
 const hasPapers = !!(course?.pdf.set1 || course?.pdf.set2);
 const hasDocs = getCourseDocs(code).length > 0;
@@ -191,7 +193,7 @@ const description = course && review && reviewCombined
           {practice
             ? <p>Practise one full Part B answer per module, then cover the short questions from all four modules.</p>
             : <p>Pick one Part B question in each module and get solid on it: that covers {course.pattern.modules * course.pattern.part_b_marks} marks. Then learn the Part A definitions and comparisons, which are short and worth {course.pattern.part_a_marks} marks each. Use the notes pages next to each question.</p>}
-          {practice && <a class="guide-link" href={practice.guide}>Worked answers and study priorities <span aria-hidden="true">→</span></a>}
+          {practice && practiceGuide && <a class="guide-link" href={practiceGuide}>Worked answers and study priorities <span aria-hidden="true">→</span></a>}
           {course.module_notes.length > 0 && (
             <ul class="mnotes">{course.module_notes.map((m) => <li><strong>Module {m.module}:</strong> {m.text}</li>)}</ul>
           )}
@@ -427,7 +429,7 @@ const description = course && review && reviewCombined
   .fb-quiet { background: transparent; border-color: transparent; color: var(--ink-muted); }
   .focus-bar.is-finished .fb-msg { color: var(--ink-fg); }
   @media (max-width: 599px) {
-    .focus-bar { grid-template-columns: minmax(0, 1fr); bottom: 8px; width: calc(100vw - 16px); }
+    .focus-bar { grid-template-columns: minmax(0, 1fr); bottom: max(8px, env(safe-area-inset-bottom)); width: calc(100vw - 16px); }
     .fb-actions { grid-column: 1; grid-row: 3; }
     .fb-btn { flex: 1; min-height: 44px; }
   }

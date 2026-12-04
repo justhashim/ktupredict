@@ -40,6 +40,13 @@
   --warn-bg: light-dark(#fbede7, #2b1a19);
   --warn-text: var(--warn);
   --warn-line: color-mix(in srgb, var(--warn) 30%, var(--line));
+  --wa-bg: light-dark(#e9f8ef, color-mix(in srgb, #25d366 16%, var(--surface)));
+  --wa-line: light-dark(#95dfb1, color-mix(in srgb, #25d366 48%, var(--line)));
+  --wa-fg: light-dark(#0f4d27, var(--fg));
+  --wa-icon: light-dark(#15803d, #25d366);
+  --wa-hover-bg: light-dark(#d7f3e2, color-mix(in srgb, #25d366 24%, var(--surface)));
+  --wa-hover-line: light-dark(#15803d, #25d366);
+  --wa-hover-fg: light-dark(#0a381b, var(--fg));
   --sheet-fg: var(--fg); --sheet-muted: var(--muted); --sheet-line: var(--line);
   --track: var(--surface-2); --bar: var(--accent);
   --font: "Geist Variable", "Geist Fallback", system-ui, sans-serif;
@@ -68,6 +75,49 @@
   :root:not([data-theme]) { color-scheme: dark; }
 }
 :root:is([data-theme="blue"], [data-theme="dark"], [data-theme="black"]) { color-scheme: dark; }
+/* Fallback for browsers without light-dark() (pre-2024): light defaults plus dark overrides before blue-theme overrides. */
+@supports not (color: light-dark(white, black)) {
+  :root {
+    --bg: #f7f8fa; --surface: #fdfdfe; --surface-2: #edf0f3; --fg: #202630; --muted: #535f6e; --line: #d9dee5;
+    --accent: #2d587d; --accent-fg: #fdfdfe; --accent-soft: #e8eff6;
+    --accent-panel: var(--accent-fill); --accent-panel-fg: var(--accent-fill-fg); --accent-panel-edge: transparent;
+    --ink-bg: #15233a; --ink-line: #2c3d58; --ink-raise: #1d2e4a;
+    --hl-soft: #fff3c2; --hl-soft-fg: #4f3e00;
+    --success: #365a77; --success-bg: #e5eef7; --caution: #795417;
+    --chai: #f6c445; --chai-hover: #eab42d; --warn: #953d30; --warn-bg: #fbede7;
+    --elev-2: 0 12px 28px -14px rgb(0 0 0 / 0.24);
+    --wa-bg: #e9f8ef; --wa-line: #95dfb1; --wa-fg: #0f4d27; --wa-icon: #15803d;
+    --wa-hover-bg: #d7f3e2; --wa-hover-line: #15803d; --wa-hover-fg: #0a381b;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) {
+      --bg: #0b0d11; --surface: #13161d; --surface-2: #1b1f29; --fg: #eef1f6; --muted: #9ca6b8; --line: #272c38;
+      --accent: var(--accent-fill); --accent-fg: var(--accent-fill-fg); --accent-soft: #1d2533;
+      --accent-panel: #161c26; --accent-panel-fg: #e2ebf5; --accent-panel-edge: #2c3547;
+      --ink-bg: #111a29; --ink-line: #26344b; --ink-raise: #182337;
+      --hl-soft: #3a3213; --hl-soft-fg: #f6dc7c;
+      --success: #bdd3ec; --success-bg: #1b2838; --caution: #eab96e;
+      --chai: #f0bc3d; --chai-hover: #f7cb58; --warn: #f29d8d; --warn-bg: #2b1a19;
+      --elev-2: 0 16px 36px -10px rgb(0 0 0 / 0.65);
+      --wa-bg: color-mix(in srgb, #25d366 16%, var(--surface)); --wa-line: color-mix(in srgb, #25d366 48%, var(--line));
+      --wa-fg: var(--fg); --wa-icon: #25d366;
+      --wa-hover-bg: color-mix(in srgb, #25d366 24%, var(--surface)); --wa-hover-line: #25d366; --wa-hover-fg: var(--fg);
+    }
+  }
+  :root:is([data-theme="blue"], [data-theme="dark"], [data-theme="black"]) {
+    --bg: #0b0d11; --surface: #13161d; --surface-2: #1b1f29; --fg: #eef1f6; --muted: #9ca6b8; --line: #272c38;
+    --accent: var(--accent-fill); --accent-fg: var(--accent-fill-fg); --accent-soft: #1d2533;
+    --accent-panel: #161c26; --accent-panel-fg: #e2ebf5; --accent-panel-edge: #2c3547;
+    --ink-bg: #111a29; --ink-line: #26344b; --ink-raise: #182337;
+    --hl-soft: #3a3213; --hl-soft-fg: #f6dc7c;
+    --success: #bdd3ec; --success-bg: #1b2838; --caution: #eab96e;
+    --chai: #f0bc3d; --chai-hover: #f7cb58; --warn: #f29d8d; --warn-bg: #2b1a19;
+    --elev-2: 0 16px 36px -10px rgb(0 0 0 / 0.65);
+    --wa-bg: color-mix(in srgb, #25d366 16%, var(--surface)); --wa-line: color-mix(in srgb, #25d366 48%, var(--line));
+    --wa-fg: var(--fg); --wa-icon: #25d366;
+    --wa-hover-bg: color-mix(in srgb, #25d366 24%, var(--surface)); --wa-hover-line: #25d366; --wa-hover-fg: var(--fg);
+  }
+}
 :root[data-theme="blue"] {
   --bg: #161c25;
   --surface: #202834;
@@ -101,15 +151,15 @@ html { -webkit-text-size-adjust: 100%; scroll-padding-top: 72px; }
   --sb-thumb-hover: color-mix(in srgb, var(--fg) 70%, var(--bg));
   --sb-track: var(--bg);
 }
-@supports not selector(::-webkit-scrollbar) {
-  html { scrollbar-width: thin; scrollbar-color: var(--sb-thumb) var(--sb-track); }
+html { scrollbar-color: var(--sb-thumb) var(--sb-track); }
+@supports not (scrollbar-color: auto) {
+  ::-webkit-scrollbar { width: 12px; height: 12px; }
+  ::-webkit-scrollbar-track { background: var(--sb-track); }
+  ::-webkit-scrollbar-thumb { background: var(--sb-thumb); border: 3px solid var(--sb-track); border-radius: 999px; min-height: 48px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--sb-thumb-hover); }
+  ::-webkit-scrollbar-thumb:active { background: var(--accent); }
+  ::-webkit-scrollbar-corner { background: var(--sb-track); }
 }
-::-webkit-scrollbar { width: 12px; height: 12px; }
-::-webkit-scrollbar-track { background: var(--sb-track); }
-::-webkit-scrollbar-thumb { background: var(--sb-thumb); border: 3px solid var(--sb-track); border-radius: 999px; min-height: 48px; }
-::-webkit-scrollbar-thumb:hover { background: var(--sb-thumb-hover); }
-::-webkit-scrollbar-thumb:active { background: var(--accent); }
-::-webkit-scrollbar-corner { background: var(--sb-track); }
 body { margin: 0; background: var(--bg); color: var(--fg); overflow-wrap: anywhere; font: 400 var(--fs-base)/1.6 var(--font); font-variant-numeric: tabular-nums; min-height: 100vh; }
 h1, h2, h3 { font-family: var(--display); font-weight: 700; color: var(--fg); text-wrap: balance; margin: 0; line-height: 1.12; letter-spacing: -0.025em; }
 h2 { font-size: var(--fs-xl); }
@@ -123,7 +173,7 @@ p a:hover, td a:hover { background: var(--accent-soft); }
 a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible, .sheet:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
 .skip { position: absolute; left: 8px; top: -60px; display: inline-flex; align-items: center; min-height: 44px; background: var(--blue); color: var(--accent-fg); padding: 0 14px; z-index: 60; font-weight: 700; border-radius: var(--r-ctl); }
 .skip:focus { top: 8px; }
-.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
 .wrap { position: relative; max-width: calc(1160px + 2 * var(--gutter)); margin: 0 auto; padding: 32px var(--gutter) 64px; display: grid; gap: 36px; }
 .wrap > * { min-width: 0; }
 .sub { font-size: var(--fs-base); color: var(--muted); margin: 0; }
