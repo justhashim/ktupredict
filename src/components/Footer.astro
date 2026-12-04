@@ -1,5 +1,5 @@
 ---
-import { AUTHOR, NOT_AFFILIATED } from '../site.config.ts';
+import { AUTHOR, NOT_AFFILIATED, REPO_URL } from '../site.config.ts';
 ---
 <footer class="site-footer">
   <div class="in">
@@ -10,6 +10,7 @@ import { AUTHOR, NOT_AFFILIATED } from '../site.config.ts';
         <li><a href="/privacy/">Privacy</a></li>
         <li><a href="/contact/">Contact</a></li>
         <li><a href={AUTHOR.url} rel="noopener noreferrer" target="_blank">Portfolio<span class="sr-only"> (opens in a new tab)</span></a></li>
+        <li><a href={REPO_URL} rel="noopener noreferrer" target="_blank">Star on GitHub<span class="sr-only"> (opens in a new tab)</span></a></li>
       </ul>
     </nav>
     <p>Built by <a href="/about/#creator" rel="author">{AUTHOR.name}</a> ({AUTHOR.fullName}). {NOT_AFFILIATED}.</p>
