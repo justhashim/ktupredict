@@ -113,6 +113,7 @@ test('sitemap lists main pages, public exam results, and published courses', () 
   assert.ok(xml.includes('https://ktupredict.live/about/'));
   assert.ok(xml.includes('<loc>https://ktupredict.live/results/</loc>'));
   assert.ok(xml.includes('<loc>https://ktupredict.live/PCCST503/results/</loc>'));
+  assert.ok(xml.includes('<loc>https://ktupredict.live/PBCST504/results/</loc>'));
   // PCCST501 is a not-ready page in the fixtures: it exists but is not advertised
   assert.ok(!xml.includes('/PCCST501/'));
   assert.ok(xml.includes('https://ktupredict.live/PCEOT503/'));
@@ -122,7 +123,7 @@ test('sitemap lists main pages, public exam results, and published courses', () 
 });
 
 test('every page has canonical, Open Graph, Twitter and theme-color metadata', () => {
-  for (const r of ['', 'about', 'PCCST502', 'PCCST501', 'PCCST503/results']) {
+  for (const r of ['', 'about', 'PCCST502', 'PCCST501', 'PCCST503/results', 'PBCST504/results']) {
     const h = readPage(r);
     const url = `https://ktupredict.live/${r ? r + '/' : ''}`;
     const expectedOg = r === 'PCCST502' ? 'https://ktupredict.live/og/PCCST502.png' : 'https://ktupredict.live/og.png';
