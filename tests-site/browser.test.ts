@@ -793,3 +793,26 @@ test('home card: meta stacks under the name on a 320px phone and sits beside it 
   assert.ok(t && m && Math.abs(m.y - t.y) <= 4, `desktop meta ${m?.y} vs title ${t?.y}`);
   await ctx.close();
 });
+
+test('WhatsApp share button with icon is clearly visible above the fold on mobile and desktop for ready, archive, and not-ready courses', async () => {
+  for (const [route, vp] of [
+    ['PCCST502', { width: 360, height: 800 }],
+    ['PCCST502', { width: 1280, height: 800 }],
+    ['ARC502', { width: 375, height: 812 }],
+    ['PCCST501', { width: 375, height: 812 }],
+  ] as const) {
+    const page = await browser.newPage({ viewport: vp });
+    await page.goto(`${base}/${route}/`);
+    const btn = page.locator('header.top a.share[data-share]');
+    assert.equal(await btn.isVisible(), true, `${route} ${vp.width}px share visible`);
+    assert.match(await btn.innerText(), /Share with your friends/);
+    assert.match((await btn.getAttribute('href')) ?? '', /^https:\/\/wa\.me\/\?text=/);
+    const box = await btn.boundingBox();
+    assert.ok(box && box.height >= 44 && box.y + box.height <= vp.height, `${route} ${vp.width}px box ${JSON.stringify(box)}`);
+    const iconBox = await btn.locator('svg.wa-icon').boundingBox();
+    assert.ok(iconBox && iconBox.width >= 16 && iconBox.height >= 16, `${route} icon ${JSON.stringify(iconBox)}`);
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth);
+    assert.equal(overflow, false, `${route} ${vp.width}px horizontal overflow`);
+    await page.close();
+  }
+});
