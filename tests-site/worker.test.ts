@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import worker, { pickTrending, TRENDING_QUERY } from '../worker/index.js';
 
-const origin = 'https://www.ktupredict.live';
+const origin = 'https://ktupredict.live';
 const env = {
   ASSETS: { fetch: async (request: Request) => new Response('asset', { status: new URL(request.url).pathname === '/' ? 200 : 404 }) },
 };

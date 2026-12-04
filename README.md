@@ -5,7 +5,7 @@
 # KTUPredict
 
 [![tests](https://github.com/justhashim/ktupredict/actions/workflows/tests.yml/badge.svg)](https://github.com/justhashim/ktupredict/actions/workflows/tests.yml)
-[![Live site](https://img.shields.io/badge/live-ktupredict.live-111?style=flat-square)](https://www.ktupredict.live)
+[![Live site](https://img.shields.io/badge/live-ktupredict.live-111?style=flat-square)](https://ktupredict.live)
 ![Node.js](https://img.shields.io/badge/Node.js-%3E%3D22.22-3c873a?style=flat-square)
 
 [Run locally](#run-locally) · [Publish a course](#publish-a-course) · [How forecasts work](#how-forecasts-work)
@@ -14,7 +14,7 @@
 
 </div>
 
-I built [KTUPredict](https://www.ktupredict.live) to answer a question before a KTU exam: what should I study first?
+I built [KTUPredict](https://ktupredict.live) to answer a question before a KTU exam: what should I study first?
 
 Search for a course code or browse by branch and semester. If a forecast is ready, you'll see the topics I'd start with, the notes pages to read, and practice papers when available. If the course isn't ready yet, you can request it from its page.
 
@@ -87,9 +87,9 @@ pnpm exec wrangler secret put POSTHOG_PERSONAL_API_KEY   # personal key scoped t
 PUBLIC_POSTHOG_KEY=phc_your_project_key pnpm exec wrangler deploy
 ```
 
-Use `PUBLIC_POSTHOG_KEY` to enable PostHog EU Cloud via the first-party `/ph/*` proxy while respecting Do Not Track and Global Privacy Control (`POSTHOG_REGION` defaults to `eu`; set `PUBLIC_POSTHOG_REGION=us` and `POSTHOG_REGION=us` if using US Cloud). Set `PUBLIC_CLOUDFLARE_ANALYTICS_TOKEN` for Cloudflare Web Analytics. The "Trending now" list reads PostHog page views through `/api/trending`, which needs `POSTHOG_PROJECT_ID` (set in `vars` in `wrangler.jsonc`: a variable added in the Cloudflare dashboard is dropped by the next deploy) and a `POSTHOG_PERSONAL_API_KEY` secret scoped to Query: read. Set up [Cloudflare Web Analytics](https://developers.cloudflare.com/web-analytics/get-started/) for `www.ktupredict.live` in manual snippet mode, then use its public site token in the build. Manual mode lets the site respect Do Not Track and Global Privacy Control. For automatic deployments, connect `main` in Workers Builds, use `pnpm exec wrangler deploy` as the deploy command, and set the same public build variables there.
+Use `PUBLIC_POSTHOG_KEY` to enable PostHog EU Cloud via the first-party `/ph/*` proxy while respecting Do Not Track and Global Privacy Control (`POSTHOG_REGION` defaults to `eu`; set `PUBLIC_POSTHOG_REGION=us` and `POSTHOG_REGION=us` if using US Cloud). Set `PUBLIC_CLOUDFLARE_ANALYTICS_TOKEN` for Cloudflare Web Analytics. The "Trending now" list reads PostHog page views through `/api/trending`, which needs `POSTHOG_PROJECT_ID` (set in `vars` in `wrangler.jsonc`: a variable added in the Cloudflare dashboard is dropped by the next deploy) and a `POSTHOG_PERSONAL_API_KEY` secret scoped to Query: read. Set up [Cloudflare Web Analytics](https://developers.cloudflare.com/web-analytics/get-started/) for `ktupredict.live` in manual snippet mode, then use its public site token in the build. Manual mode lets the site respect Do Not Track and Global Privacy Control. For automatic deployments, connect `main` in Workers Builds, use `pnpm exec wrangler deploy` as the deploy command, and set the same public build variables there.
 
-Before cutover, use the `workers.dev` URL to verify the pages, PDF downloads, sitemap, and `X-Robots-Tag: noindex`. To cut over, activate the `ktupredict.live` Cloudflare zone with the existing DNS records, attach `www.ktupredict.live` as the Worker's Custom Domain, and set an apex-to-`www` permanent redirect preserving the path and query string. Test HTTPS and both hostnames before detaching Vercel. After cutover, check the `www` sitemap in Google Search Console and inspect a published course URL.
+Attach `ktupredict.live` as the Worker's Custom Domain and redirect `www.ktupredict.live` to the apex, then verify the pages, PDF downloads, sitemap (`https://ktupredict.live/sitemap-index.xml`), and `X-Robots-Tag: noindex` headers.
 
 ### Ads
 
@@ -97,7 +97,7 @@ Google AdSense Auto ads load on indexable pages (never on `/print/`, `/support/`
 
 ## How forecasts work
 
-The predictor gathers past papers and module notes, maps questions to syllabus topics, and ranks the topics. The Python exporter checks those results and writes [course JSON](courses/). Astro turns the JSON into the course pages. The [About page](https://www.ktupredict.live/about/) explains the numbers students see.
+The predictor gathers past papers and module notes, maps questions to syllabus topics, and ranks the topics. The Python exporter checks those results and writes [course JSON](courses/). Astro turns the JSON into the course pages. The [About page](https://ktupredict.live/about/) explains the numbers students see.
 
 The headline estimates how many marks the top topics covered in rolling tests on past papers. It uses the smallest tested study share that reached 75% of marks, up to 60% of the syllabus. If no share reached 75%, it uses the 60% result. When we have a newer paper that was kept out of the ranking, the page shows that result separately.
 
