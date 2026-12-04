@@ -1,59 +1,491 @@
 ---
 import Base from '../layouts/Base.astro';
 import SupportCard from '../components/SupportCard.astro';
-import { AUTHOR, NOT_AFFILIATED } from '../site.config.ts';
+import { getCourses } from '../lib/courses.ts';
+import { REVIEWS } from '../lib/exam-reviews.ts';
+import { AUTHOR, NOT_AFFILIATED, RESULTS_URL } from '../site.config.ts';
+
+const publishedCount = getCourses().length;
+const reviewedCount = REVIEWS.length + getCourses().filter((c) => !REVIEWS.some((r) => r.code === c.code) && c.archive).length;
+
+const steps = [
+  {
+    num: '01',
+    title: 'Collect papers and notes',
+    body: 'For each course we gather about ten past papers (the current course plus older-scheme versions) and the module notes from ktunotes.',
+  },
+  {
+    num: '02',
+    title: 'Tag and rank every topic',
+    body: 'Every question is mapped to a syllabus topic, then topics are ranked by how often and how heavily they were asked, and how much of the notes they cover.',
+  },
+  {
+    num: '03',
+    title: 'Assemble exam-pattern sets',
+    body: 'The predicted paper is built from the most repeated questions, laid out like the real exam so you can practise under real mark weights.',
+  },
+];
+
+const checks = [
+  { num: '01', title: 'Enough past papers', detail: 'At least four usable past papers are available for the course.' },
+  { num: '02', title: 'Beats random by 10+ points', detail: 'In the rolling test, the ranking beats random picks by an average of at least 10 points across studying 30%, 40%, 50% and 60% of the syllabus.' },
+  { num: '03', title: 'Newest paper holds up', detail: 'Where a newest paper was kept apart, the ranking on it is not worse than random picks, averaged over the same four shares.' },
+  { num: '04', title: 'Readable source questions', detail: 'At most a fifth of the extracted questions look garbled.' },
+  { num: '05', title: 'Clean diagnostic run', detail: 'None of the predictor’s serious warnings are triggered.' },
+  { num: '06', title: 'Full Set 1 coverage', detail: 'Set 1 can be filled cleanly with questions that read well without gaps.' },
+];
+
+const initials = AUTHOR.name.split(' ').map((part) => part[0]).join('').slice(0, 2);
 ---
 <Base
   title={`About KTUPredict by ${AUTHOR.name} (${AUTHOR.fullName})`}
   description={`How KTUPredict builds exam forecasts from past KTU papers, quality checks, and its creator ${AUTHOR.name} (${AUTHOR.fullName}).`}
   pageType="AboutPage"
 >
-  <div class="wrap prose">
-    <h1>About KTUPredict</h1>
-    <section>
-      <h2>How a forecast is made</h2>
-      <p>For each course we collect about ten past papers (the current course plus older-scheme versions) and the module notes from ktunotes. Every question is tagged to a syllabus topic, and topics are ranked by how often and how heavily they were asked, and by how much of the notes they cover. The predicted paper is built from the most repeated questions, laid out like the real exam.</p>
-    </section>
-    <section>
-      <h2>What the headline score means</h2>
-      <p>"Study these N topics → about X/60 on past papers" comes from a rolling test on past papers: for each past paper in turn, predict it from the papers before it, study the top-ranked topics up to a share of the syllabus, and count how many marks those topics carried. X is the average of those tests, at the smallest share of the syllabus (up to 60%) where the average reaches 75% of the marks. The "random picks" figure is what the same amount of studying scores on average if topics were chosen by chance.</p>
-      <p>When a course has a newest paper that was kept apart and not used to rank topics, the page shows how the ranking did on that one paper too. One paper is a small sample, so it is shown as a second line, never as the headline. If the ranking is about even with random picks there, the page says so and tells you to cover every module. Either way it is a forecast, not a promise.</p>
-    </section>
-    <section>
-      <h2>The quality check</h2>
-      <p>A course goes live only if it passes automatic checks. First, at least four usable past papers. Second, in the rolling test the ranking beats random picks by an average of at least 10 points across studying 30%, 40%, 50% and 60% of the syllabus. Third, where a newest paper was kept apart, the ranking on it is not worse than random picks, averaged over the same four shares. Fourth, at most a fifth of the questions look garbled. Fifth, none of the predictor's serious warnings. Last, Set 1 can be filled with questions that read cleanly. The site owner can release a course that misses the second check, and its page then says so in a notice under the headline. Courses that fail stay as "not ready" pages, and you can request them with one tap.</p>
-    </section>
-    <section>
-      <h2>What this site does not do</h2>
-      <p>No worked answers: a wrong answer is worse than none. No accounts. Practice papers are not official KTU papers and are not leaked papers.</p>
-    </section>
-    <section>
-      <h2>Credit and affiliation</h2>
-      <p>{NOT_AFFILIATED}. Notes and past papers are hosted by <a href="https://ktunotes.live">ktunotes</a>; we only link to them. Thanks to them for making these available.</p>
-    </section>
-    <section id="creator">
-      <h2>Built by {AUTHOR.name}</h2>
-      <p>KTUPredict is built and maintained by <strong>{AUTHOR.name}</strong> ({AUTHOR.fullName}) to help KTU students figure out what to revise first before an exam.</p>
-      <p class="creator-links">
-        {AUTHOR.profiles.map((p, i) => (
-          <>
-            {i > 0 && ' · '}
-            <a href={p.url} rel="me noopener noreferrer" target="_blank">{p.label}<span class="sr-only"> (opens in a new tab)</span></a>
-          </>
+  <div class="wrap about-page">
+    <header class="about-hero">
+      <p class="eyebrow">Methodology &amp; transparency</p>
+      <h1>About KTUPredict</h1>
+      <p class="lede">KTU students shouldn’t have to guess what to revise first the night before an exam. KTUPredict turns past question papers into ranked study priorities — and shows you the math behind every score.</p>
+      <div class="proof-strip" aria-label="Site overview">
+        <div class="proof-item">
+          <span class="proof-val">{publishedCount}</span>
+          <span class="proof-lbl">Published courses</span>
+        </div>
+        <div class="proof-item">
+          <span class="proof-val">{reviewedCount}</span>
+          <span class="proof-lbl">Real exams reviewed</span>
+        </div>
+        <div class="proof-item">
+          <span class="proof-val">6</span>
+          <span class="proof-lbl">Automatic quality checks</span>
+        </div>
+        <div class="proof-item">
+          <span class="proof-val">Free</span>
+          <span class="proof-lbl">No sign-up or paywall</span>
+        </div>
+      </div>
+      <nav class="jump-nav" aria-label="On this page">
+        <a href="#how-it-works">How it works</a>
+        <a href="#headline-score">Headline score</a>
+        <a href="#quality-check">Quality check</a>
+        <a href="#boundaries">What it does not do</a>
+        <a href="#creator">Creator</a>
+      </nav>
+    </header>
+
+    <section id="how-it-works" aria-labelledby="how-h">
+      <div class="sec-head">
+        <h2 id="how-h">How a forecast is made</h2>
+        <p>For each course we collect about ten past papers (the current course plus older-scheme versions) and the module notes from <a href="https://ktunotes.live">ktunotes</a>. Every question is tagged to a syllabus topic, and topics are ranked by how often and how heavily they were asked, and by how much of the notes they cover. The predicted paper is built from the most repeated questions, laid out like the real exam.</p>
+      </div>
+      <ol class="pipeline">
+        {steps.map((step) => (
+          <li class="pipe-card">
+            <span class="step-num" aria-hidden="true">{step.num}</span>
+            <h3>{step.title}</h3>
+            <p>{step.body}</p>
+          </li>
         ))}
-      </p>
+      </ol>
     </section>
-    <section>
-      <h2>Privacy and ads</h2>
-      <p>KTUPredict uses analytics and shows ads through Google AdSense. Our <a href="/privacy/">privacy policy</a> explains what is collected and how to opt out. To reach us, see <a href="/contact/">Contact</a>.</p>
+
+    <section id="headline-score" aria-labelledby="score-h">
+      <div class="sec-head">
+        <h2 id="score-h">What the headline score means</h2>
+        <p>Every forecast is tested before you see it. Instead of quoting an unverified confidence number, KTUPredict measures how well past-paper rankings would have covered earlier exams — and compares that against picking topics at random.</p>
+      </div>
+      <div class="signal-grid">
+        <article class="signal-card primary">
+          <span class="signal-tag">Primary headline</span>
+          <h3>Rolling test on past papers</h3>
+          <p>"Study these N topics → about X/60 on past papers" comes from a rolling test on past papers: for each past paper in turn, predict it from the papers before it, study the top-ranked topics up to a share of the syllabus, and count how many marks those topics carried.</p>
+          <p>X is the average of those tests, at the smallest share of the syllabus (up to 60%) where the average reaches 75% of the marks. The "random picks" figure is what the same amount of studying scores on average if topics were chosen by chance.</p>
+        </article>
+        <article class="signal-card">
+          <span class="signal-tag">Secondary check</span>
+          <h3>Separate newest-paper check</h3>
+          <p>When a course has a newest paper that was kept apart and not used to rank topics, the page shows how the ranking did on that one paper too. One paper is a small sample, so it is shown as a second line, never as the headline.</p>
+          <p>If the ranking is about even with random picks there, the page says so and tells you to cover every module. Either way it is a forecast, not a promise.</p>
+        </article>
+      </div>
     </section>
+
+    <section id="quality-check" aria-labelledby="check-h">
+      <div class="sec-head">
+        <h2 id="check-h">The quality check</h2>
+        <p>A course goes live only if it passes automatic checks before publication:</p>
+      </div>
+      <ol class="checks-grid">
+        {checks.map((c) => (
+          <li class="check-card">
+            <div class="check-top">
+              <span class="check-num" aria-hidden="true">{c.num}</span>
+              <h3>{c.title}</h3>
+            </div>
+            <p>{c.detail}</p>
+          </li>
+        ))}
+      </ol>
+      <div class="callout-note">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M12 16v-4" /><path d="M12 8h.01" /></svg>
+        <p>The site owner can release a course that misses the second check, and its page then says so in a notice under the headline. Courses that fail stay as "not ready" pages, and you can request them with one tap.</p>
+      </div>
+    </section>
+
+    <section id="boundaries" aria-labelledby="bound-h">
+      <div class="sec-head">
+        <h2 id="bound-h">What this site does not do</h2>
+      </div>
+      <div class="bounds-grid">
+        <div class="bound-card">
+          <span class="bound-ico" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9" /><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z" /></svg>
+          </span>
+          <h3>No worked answers</h3>
+          <p>A wrong answer is worse than none. Use the linked module notes and textbooks to study the ranked topics accurately.</p>
+        </div>
+        <div class="bound-card">
+          <span class="bound-ico" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" /></svg>
+          </span>
+          <h3>No accounts</h3>
+          <p>No sign-ups, logins, or paywalls. Revision ticks and theme preferences stay locally in your browser.</p>
+        </div>
+        <div class="bound-card">
+          <span class="bound-ico" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /><path d="M14 2v4a2 2 0 0 0 2 2h4" /><path d="M9 15h6" /></svg>
+          </span>
+          <h3>No official or leaked papers</h3>
+          <p>Practice papers are not official KTU papers and are not leaked papers. They are built strictly from past patterns and syllabus weights.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="creator" class="creator-section" aria-labelledby="creator-h">
+      <div class="creator-card">
+        <div class="creator-head">
+          <span class="avatar" aria-hidden="true">{initials}</span>
+          <div>
+            <p class="eyebrow">Creator &amp; maintainer</p>
+            <h2 id="creator-h">Built by {AUTHOR.name}</h2>
+          </div>
+        </div>
+        <p class="creator-bio">KTUPredict is built and maintained by <strong>{AUTHOR.name}</strong> ({AUTHOR.fullName}) to help KTU students figure out what to revise first before an exam.</p>
+        <ul class="creator-links" aria-label="Creator profiles">
+          {AUTHOR.profiles.map((p) => (
+            <li>
+              <a href={p.url} rel="me noopener noreferrer" target="_blank">
+                {p.label}
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg>
+                <span class="sr-only"> (opens in a new tab)</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="trust-pair">
+        <div class="trust-box">
+          <h2>Credit and affiliation</h2>
+          <p>{NOT_AFFILIATED}. Notes and past papers are hosted by <a href="https://ktunotes.live">ktunotes</a>; we only link to them. Thanks to them for making these available.</p>
+        </div>
+        <div class="trust-box">
+          <h2>Privacy and ads</h2>
+          <p>KTUPredict uses analytics and shows ads through Google AdSense. Our <a href="/privacy/">privacy policy</a> explains what is collected and how to opt out. To reach us, see <a href="/contact/">Contact</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="next-actions">
+      <a class="btn" href="/#search">Browse course forecasts</a>
+      <a class="btn-secondary" href={RESULTS_URL}>See exam results <span aria-hidden="true">→</span></a>
+    </div>
+
     <SupportCard variant="about" />
   </div>
 </Base>
+
 <style>
-  .prose { max-width: 56rem; gap: 24px; }
-  .prose section { display: grid; gap: 12px; padding-top: 20px; border-top: 1px solid var(--line); }
-  .prose h1 { font-size: var(--fs-xl); font-weight: 600; }
-  .prose h2 { font-size: var(--fs-l); font-weight: 600; }
-  .prose p { margin: 0; max-width: 66ch; }
+  .about-page { max-width: 62rem; gap: var(--s7); padding-block: var(--s5) var(--s8); }
+  h1, h2, h3, p { margin: 0; }
+
+  .about-hero {
+    display: grid;
+    gap: var(--s4);
+    padding-bottom: var(--s6);
+    border-bottom: 1px solid var(--line);
+  }
+  .eyebrow {
+    font: 600 var(--fs-xs)/1.3 var(--mono);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .about-hero h1 { font-size: var(--fs-3xl); letter-spacing: -0.03em; }
+  .about-hero .lede { margin: 0; max-width: 58ch; color: var(--muted); font-size: var(--fs-md); line-height: 1.55; }
+
+  .proof-strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: var(--s2);
+  }
+  .proof-item {
+    display: grid;
+    gap: 2px;
+    padding: 14px 16px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r-sheet);
+  }
+  .proof-val { font: 700 var(--fs-lg)/1.2 var(--display); color: var(--fg); font-variant-numeric: tabular-nums; }
+  .proof-lbl { font-size: var(--fs-xs); color: var(--muted); }
+
+  .jump-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: var(--s1); }
+  .jump-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 14px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--fg);
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    transition: border-color var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+  }
+  .jump-nav a:hover { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+
+  section { display: grid; gap: var(--s4); scroll-margin-top: 24px; }
+  .sec-head { display: grid; gap: var(--s2); }
+  .sec-head h2 { font-size: var(--fs-xl); }
+  .sec-head p { color: var(--muted); max-width: 66ch; }
+
+  /* 3-step pipeline */
+  .pipeline {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .pipe-card {
+    display: grid;
+    align-content: start;
+    gap: 8px;
+    padding: 20px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r-sheet);
+  }
+  .step-num {
+    display: inline-grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: var(--r-ctl);
+    background: var(--accent-soft);
+    color: var(--accent);
+    font: 700 var(--fs-xs)/1 var(--mono);
+  }
+  .pipe-card h3 { font-size: 1rem; font-weight: 650; }
+  .pipe-card p { font-size: 0.9375rem; color: var(--muted); line-height: 1.55; }
+
+  /* Headline score comparison */
+  .signal-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .signal-card {
+    display: grid;
+    align-content: start;
+    gap: 10px;
+    padding: 20px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r-sheet);
+  }
+  .signal-card.primary { border-inline-start: 3px solid var(--accent); }
+  .signal-tag {
+    justify-self: start;
+    padding: 3px 8px;
+    border-radius: var(--r-pill);
+    background: var(--surface-2);
+    color: var(--muted);
+    font: 600 var(--fs-xs)/1.3 var(--font);
+  }
+  .signal-card.primary .signal-tag { background: var(--accent-soft); color: var(--accent); }
+  .signal-card h3 { font-size: var(--fs-md); }
+  .signal-card p { font-size: 0.9375rem; color: var(--muted); line-height: 1.6; }
+
+  /* 6-gate quality checks */
+  .checks-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .check-card {
+    display: grid;
+    align-content: start;
+    gap: 8px;
+    padding: 16px 20px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r-sheet);
+  }
+  .check-top { display: flex; align-items: center; gap: 10px; }
+  .check-num {
+    flex: none;
+    padding: 4px 8px;
+    border-radius: var(--r-pill);
+    background: var(--success-bg);
+    color: var(--success);
+    font: 700 var(--fs-xs)/1 var(--mono);
+  }
+  .check-card h3 { font-size: 1rem; font-weight: 650; }
+  .check-card p { font-size: 0.9375rem; color: var(--muted); line-height: 1.55; }
+
+  .callout-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px 20px;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-inline-start: 3px solid var(--caution);
+    border-radius: var(--r-sheet);
+  }
+  .callout-note svg { flex: none; margin-top: 3px; color: var(--caution); }
+  .callout-note p { font-size: 0.9375rem; color: var(--fg); line-height: 1.55; max-width: 70ch; }
+
+  /* Boundaries */
+  .bounds-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .bound-card {
+    display: grid;
+    align-content: start;
+    gap: 8px;
+    padding: 20px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r-sheet);
+  }
+  .bound-ico {
+    display: inline-grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: var(--r-ctl);
+    background: var(--surface-2);
+    color: var(--fg);
+  }
+  .bound-card h3 { font-size: 1rem; font-weight: 650; }
+  .bound-card p { font-size: 0.9375rem; color: var(--muted); line-height: 1.55; }
+
+  /* Creator & Trust */
+  .creator-section { gap: 16px; }
+  .creator-card {
+    display: grid;
+    gap: 14px;
+    padding: 24px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r-sheet);
+  }
+  .creator-head { display: flex; align-items: center; gap: 14px; }
+  .avatar {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 48px;
+    height: 48px;
+    border-radius: var(--r-sheet);
+    background: var(--ink-bg);
+    color: var(--hl);
+    font: 700 1.0625rem/1 var(--display);
+    letter-spacing: -0.02em;
+  }
+  .creator-head h2 { font-size: var(--fs-lg); }
+  .creator-bio { color: var(--muted); line-height: 1.6; max-width: 62ch; }
+  .creator-links {
+    list-style: none;
+    margin: 4px 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .creator-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 0 14px;
+    border: 1px solid var(--line);
+    border-radius: var(--r-ctl);
+    background: var(--bg);
+    color: var(--fg);
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    transition: border-color var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease);
+  }
+  .creator-links a:hover { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+  .creator-links svg { opacity: 0.7; }
+
+  .trust-pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .trust-box {
+    display: grid;
+    align-content: start;
+    gap: 8px;
+    padding: 20px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r-sheet);
+  }
+  .trust-box h2 { font-size: var(--fs-md); }
+  .trust-box p { font-size: 0.9375rem; color: var(--muted); line-height: 1.6; }
+
+  .next-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+  }
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 18px;
+    border: 1px solid var(--line);
+    border-radius: var(--r-ctl);
+    background: var(--surface);
+    color: var(--fg);
+    font: 600 1rem var(--font);
+    transition: border-color var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
+  }
+  .btn-secondary:hover { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+  .btn-secondary:active { transform: scale(0.98); }
+
+  @media (max-width: 839px) {
+    .proof-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pipeline, .bounds-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 679px) {
+    .signal-grid, .checks-grid, .trust-pair { grid-template-columns: 1fr; }
+  }
 </style>
