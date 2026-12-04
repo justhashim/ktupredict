@@ -46,6 +46,7 @@ if (root && code && startBtn && bar) {
   const endBtn = bar.querySelector<HTMLButtonElement>('[data-focus-end]');
   const msgEl = bar.querySelector<HTMLElement>('[data-focus-msg]');
   const doneBtn = bar.querySelector<HTMLButtonElement>('[data-focus-done]');
+  const shareLink = bar.querySelector<HTMLAnchorElement>('[data-focus-share]');
   let session = read();
   let timer: number | undefined;
 
@@ -77,6 +78,7 @@ if (root && code && startBtn && bar) {
     pauseBtn?.toggleAttribute('hidden', finished);
     pauseBtn?.replaceChildren(s.pausedLeft === undefined ? 'Pause' : 'Resume');
     doneBtn?.toggleAttribute('hidden', !finished);
+    shareLink?.toggleAttribute('hidden', !finished);
     bar.classList.toggle('is-finished', finished);
     document.title = finished ? `Done · ${baseTitle}` : `${mmss(left)} · Focus · ${baseTitle}`;
     if (finished) say('Time. Close the notes and explain this topic out loud from memory for two minutes, then take a five-minute break.');
