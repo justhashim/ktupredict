@@ -113,15 +113,28 @@ test('only allowed hrefs in main', () => {
   }
 });
 
-test('the only wa.me link is the course share link: https, root path, one encoded text parameter naming this page', () => {
+test('every course page has WhatsApp share links with https wa.me/?text=... and icon', () => {
   for (const [page, code] of [[html, 'PCCST502'], [xss, 'XSS999']] as const) {
     const links = [...main(page).matchAll(/href="(https?:\/\/wa\.me[^"]*)"/g)].map((m) => m[1].replace(/&amp;/g, '&'));
-    assert.equal(links.length, 1);
-    const u = new URL(links[0]);
-    assert.deepEqual([u.protocol, u.hostname, u.pathname, [...u.searchParams.keys()]], ['https:', 'wa.me', '/', ['text']]);
-    assert.ok(u.searchParams.get('text')!.endsWith(`exam forecast: https://ktupredict.live/${code}/`), u.search);
+    assert.equal(links.length, 2);
+    for (const raw of links) {
+      const u = new URL(raw);
+      assert.deepEqual([u.protocol, u.hostname, u.pathname, [...u.searchParams.keys()]], ['https:', 'wa.me', '/', ['text']]);
+      assert.ok(u.searchParams.get('text')!.endsWith(`exam forecast: https://ktupredict.live/${code}/`), u.search);
+    }
+    const topStart = page.indexOf('<header class="top"');
+    const header = page.slice(topStart, page.indexOf('</header>', topStart));
+    assert.match(header, /class="share[^"]*"[^>]*href="https:\/\/wa\.me\//);
+    assert.match(header, /<svg[^>]*class="wa-icon/);
+    assert.match(textOf(header), /Share with your friends/);
   }
-  assert.match(textOf(main(html)), /Share with your class/);
+  const notReady = main(readPage('PCCST501'));
+  const nrLinks = [...notReady.matchAll(/href="(https?:\/\/wa\.me[^"]*)"/g)].map((m) => m[1].replace(/&amp;/g, '&'));
+  assert.equal(nrLinks.length, 1);
+  const nrUrl = new URL(nrLinks[0]);
+  assert.deepEqual([nrUrl.protocol, nrUrl.hostname, nrUrl.pathname, [...nrUrl.searchParams.keys()]], ['https:', 'wa.me', '/', ['text']]);
+  assert.ok(nrUrl.searchParams.get('text')!.endsWith('https://ktupredict.live/PCCST501/'), nrUrl.search);
+  assert.match(textOf(notReady), /Share with your friends/);
 });
 
 test('xss text is escaped', () => {
