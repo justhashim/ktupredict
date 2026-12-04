@@ -885,3 +885,50 @@ test('about and results pages fit cleanly at 320px and filter exam questions pro
   assert.equal(await noJsPage.locator('.q-tools').isVisible(), false);
   await noJsCtx.close();
 });
+
+test('upcoming exams defaults to Forecasts ready when both ready and unready exist, and persists All', async () => {
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+  const page = await ctx.newPage();
+  try {
+    // At Dec 2 09:00 IST, fixtures include ready (PBCST504) and unready upcoming exams in the next 7 days
+    await page.clock.install({ time: new Date('2026-12-02T09:00:00+05:30') });
+    await page.clock.pauseAt(new Date('2026-12-02T09:00:00+05:30'));
+    await page.goto(`${base}/`);
+    const readyBtn = page.locator('[data-upcoming-filters] button[data-filter="ready"]');
+    const allBtn = page.locator('[data-upcoming-filters] button[data-filter="all"]');
+    if (await readyBtn.count()) {
+      assert.equal(await readyBtn.getAttribute('aria-pressed'), 'true');
+      assert.equal(await allBtn.getAttribute('aria-pressed'), 'false');
+      const items = await page.locator('#upcoming .up-item').evaluateAll((els) => els.map((e) => e.classList.contains('has-forecast')));
+      assert.ok(items.length > 0 && items.every(Boolean), 'default upcoming view shows only forecast-ready courses');
+      await allBtn.click();
+      assert.equal(await allBtn.getAttribute('aria-pressed'), 'true');
+      await page.reload();
+      assert.equal(await allBtn.getAttribute('aria-pressed'), 'true', 'explicit All choice persists across reloads');
+    }
+  } finally {
+    await ctx.close();
+  }
+});
+
+test('course page crumbs, mobile CourseDocs auto-collapse, and 44px done-toggle target', async () => {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  try {
+    await page.goto(`${base}/PBCST504/`);
+    const crumbs = await page.locator('.course-crumbs .crumbs a').allInnerTexts();
+    assert.deepEqual(crumbs, ['Home', 'Computer Science', 'Semester 5']);
+    const fold = page.locator('#course-docs details.docs-fold');
+    assert.equal(await fold.evaluate((el) => (el as HTMLDetailsElement).open), false, 'CourseDocs collapses on mobile inside .c-rail');
+    await fold.locator('summary').click();
+    assert.equal(await fold.evaluate((el) => (el as HTMLDetailsElement).open), true);
+
+    const toggleBox = await page.locator('.done-toggle').first().boundingBox();
+    assert.ok(toggleBox && toggleBox.height >= 44, `done-toggle height ${toggleBox?.height} < 44`);
+
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto(`${base}/PBCST504/`);
+    assert.equal(await fold.evaluate((el) => (el as HTMLDetailsElement).open), true, 'CourseDocs stays open on desktop');
+  } finally {
+    await page.close();
+  }
+});
