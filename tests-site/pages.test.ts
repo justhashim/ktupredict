@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { main, pageExists, readPage, textOf, DIST } from './helpers.ts';
 import { requestUrl } from '../src/lib/form.ts';
-import { AUTHOR, SUPPORT } from '../src/site.config.ts';
+import { AUTHOR, SITE, SUPPORT } from '../src/site.config.ts';
 import { filterIndex } from '../src/scripts/search.ts';
 
 const catalogue = JSON.parse(fs.readFileSync('site-fixtures/catalogue.json', 'utf8'));
@@ -133,11 +133,18 @@ test('every page has canonical, Open Graph, Twitter and theme-color metadata', (
     assert.match(h, /<meta property="og:description" content="[^"]+"/);
     assert.ok(h.includes(`<meta property="og:image" content="${expectedOg}"`), r);
     assert.ok(h.includes('<meta name="twitter:card" content="summary_large_image"'));
+    assert.match(h, /<meta name="color-scheme" content="light dark"/, r);
+    assert.match(h, /<meta property="og:type" content="(website|article)"/, r);
     assert.ok(h.includes(`<meta name="twitter:image" content="${expectedOg}"`), r);
+    assert.match(h, /<meta name="twitter:image:alt" content="[^"]+"/, r);
     assert.match(h, /<meta name="theme-color" content="#f7f8fa"[^>]*light/);
     assert.match(h, /<meta name="theme-color" content="#0b0d11"[^>]*dark/);
     assert.ok(h.includes('href="/favicon.svg"') && h.includes('href="/apple-touch-icon.png"') && h.includes('href="/site.webmanifest"'));
   }
+  assert.equal(SITE.url, 'https://ktupredict.live');
+  assert.match(readPage(''), /<meta property="og:type" content="website"/);
+  assert.match(readPage('PCCST503/results'), /<meta property="og:type" content="article"/);
+  assert.match(readPage(''), /<search class="search"/);
 });
 
 test('course descriptions come from the data and say two or one predicted papers', () => {
