@@ -108,14 +108,24 @@ const cardBranchLabel = (slug: string, fallback: string): string => {
   };
   return map[slug] ?? fallback;
 };
+const upcomingJson = JSON.stringify(
+  scheduledExams.map((e) => ({
+    code: e.code,
+    name: e.name,
+    examAt: e.examAt,
+    semester: e.semester,
+    branchSlugs: e.branchSlugs,
+    ...(e.st ? { st: e.st, stKind: e.stKind } : {}),
+  })),
+).replace(/</g, '\\u003c');
 ---
 <section
   id="upcoming"
   class="upcomingsec"
   aria-labelledby="upcoming-h"
-  data-upcoming-exams={JSON.stringify(scheduledExams)}
   hidden={initialActive.length === 0}
 >
+  <script type="application/json" data-upcoming-exams set:html={upcomingJson} />
   <div class="up-head">
     <div class="up-titles">
       <h2 id="upcoming-h">Upcoming exams</h2>

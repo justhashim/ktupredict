@@ -1,7 +1,7 @@
 // Home timetable: upcoming exams grouped by sitting. Students in a semester sit most papers at the
 // same time, so the next sitting gets one live clock (driven by countdown.ts via [data-exam-clock])
 // and every exam in it is listed underneath; later sittings show just their day and time.
-import { examStatusKind, formatExamCountdown, getCountdownBreakdown } from '../lib/countdown.ts';
+import { examStatusKind, formatExamCountdown, getCountdownBreakdown, getExamSlot } from '../lib/countdown.ts';
 import {
   groupBySession,
   selectUpcomingExams,
@@ -106,13 +106,41 @@ const writeFilter = (id: string): void => {
   } catch { /* storage blocked: the filter lasts for this visit */ }
 };
 
+interface RawUpcomingExamItem {
+  code: string;
+  name: string;
+  examAt: string;
+  semester: string;
+  scheme?: string;
+  slot?: string | null;
+  branchSlugs: string[];
+  branchLabels?: string[];
+  st?: string | null;
+  stKind?: UpcomingExamItem['stKind'];
+}
+
 export function initUpcomingExams(): void {
-  const section = document.querySelector<HTMLElement>('#upcoming[data-upcoming-exams]');
-  const raw = section?.dataset.upcomingExams;
+  const section = document.querySelector<HTMLElement>('#upcoming');
+  const dataEl = section?.querySelector<HTMLScriptElement>('script[data-upcoming-exams]');
+  const raw = dataEl?.textContent ?? section?.dataset.upcomingExams;
   if (!section || !raw) return;
 
   const parsed = ((): UpcomingExamItem[] | null => {
-    try { return JSON.parse(raw) as UpcomingExamItem[]; } catch { return null; }
+    try {
+      const list = JSON.parse(raw) as RawUpcomingExamItem[];
+      return list.map((item) => ({
+        code: item.code,
+        name: item.name,
+        examAt: item.examAt,
+        semester: item.semester,
+        scheme: item.scheme ?? '',
+        slot: item.slot !== undefined ? item.slot : getExamSlot(item.code),
+        branchSlugs: item.branchSlugs,
+        branchLabels: item.branchLabels ?? item.branchSlugs.map((slug) => CARD_BRANCH_LABEL[slug] ?? slug.toUpperCase()),
+        st: item.st ?? null,
+        stKind: item.stKind ?? 'none',
+      }));
+    } catch { return null; }
   })();
   if (!parsed) return;
   const allItems = parsed;
