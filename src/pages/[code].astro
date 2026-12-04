@@ -19,7 +19,7 @@ import { BRANCHES } from '../lib/branches.ts';
 import '../styles/course.css';
 import { builtBeforeExam, getCatalogue, getCourses, getExamDate, pctOf } from '../lib/courses.ts';
 import { examStatusKind, formatExamCountdown, formatExamDateTime, getCountdownBreakdown } from '../lib/countdown.ts';
-import { getReview, results, resultsPath } from '../lib/exam-reviews.ts';
+import { formatMarks, getReview, results, resultsPath } from '../lib/exam-reviews.ts';
 import type { Course, CatalogueEntry } from '../lib/courses.ts';
 import { orderKey } from '../scripts/progress.ts';
 import { pastOrders } from '../lib/topic-orders.ts';
@@ -75,7 +75,7 @@ const title = practicePapers
   ? `${code} ${name}: exam over, how the forecast did | KTUPredict`
   : `${code} ${name}: important topics and predicted paper | KTUPredict`;
 const description = course && review && reviewCombined
-  ? `${name} (${code}): ranked topics and two ${review.papers} papers. Together they covered ${reviewCombined.total}/${review.maxMarks} marks (${reviewCombined.percent}%) on the ${review.session} KTU exam.`
+  ? `${name} (${code}): ranked topics and two ${review.papers} papers. Together they covered ${formatMarks(reviewCombined.total)}/${review.maxMarks} marks (${reviewCombined.percent}%) on the ${review.session} KTU exam.`
   : course && practice
   ? `${name} (${code}): ranked topics, questions by topic, and two ${course.pattern.total}-mark practice papers based on the syllabus and CET internals.`
   : course?.first_exam

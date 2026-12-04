@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { builtBeforeExam, getCourses } from '../lib/courses.ts';
-import { REVIEWS, examName, results, resultsPath } from '../lib/exam-reviews.ts';
+import { REVIEWS, examName, formatMarks, results, resultsPath } from '../lib/exam-reviews.ts';
 
 const courses = getCourses();
 const reviews = REVIEWS.filter((review) => courses.some((course) => course.code === review.code));
@@ -30,7 +30,7 @@ const unscored = courses.filter((course) => !reviewedCodes.has(course.code) && !
                 {results(review).map((result) => (
                   <div>
                     <dt>{result.key === 'topics' ? `Top ${review.topicCut} topics only` : result.label}</dt>
-                    <dd><strong>{result.total}/{review.maxMarks}</strong> ({result.percent}%)</dd>
+                    <dd><strong>{formatMarks(result.total)}/{review.maxMarks}</strong> ({result.percent}%)</dd>
                   </div>
                 ))}
               </dl>

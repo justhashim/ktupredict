@@ -1,5 +1,5 @@
 ---
-import { examName, results, resultsPath } from '../lib/exam-reviews.ts';
+import { examName, formatMarks, results, resultsPath } from '../lib/exam-reviews.ts';
 import type { Review } from '../lib/exam-reviews.ts';
 
 interface Props { review: Review }
@@ -13,11 +13,11 @@ const { maxMarks, topicCut } = review;
     {results(review).map((result) => (
       <div>
         <dt>{result.key === 'topics' ? `Top ${topicCut} topics only` : result.label}</dt>
-        <dd><strong>{result.total}/{maxMarks}</strong> ({result.percent}%)</dd>
+        <dd><strong>{formatMarks(result.total)}/{maxMarks}</strong> ({result.percent}%)</dd>
       </div>
     ))}
   </dl>
-  <p class="note">Marks covered on this exam, based on full matches to the published forecast.</p>
+  <p class="note">Marks covered on this exam by the published forecast: full matches earn all their marks, partial matches half.</p>
   <a href={resultsPath(review)}>See the scoring breakdown <span aria-hidden="true">→</span></a>
 </section>
 
