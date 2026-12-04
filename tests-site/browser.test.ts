@@ -850,3 +850,38 @@ test('high-arousal WhatsApp nudges and 48h trending badge work on course pages w
   assert.match((await focusShare.getAttribute('href')) ?? '', /^https:\/\/wa\.me\/\?text=/);
   await ctx.close();
 });
+
+test('about and results pages fit cleanly at 320px and filter exam questions progressively', async () => {
+  for (const route of ['about', 'results', 'PCCST503/results']) {
+    for (const width of [320, 1280]) {
+      const page = await browser.newPage({ viewport: { width, height: 800 } });
+      await page.goto(`${base}/${route}/`);
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth);
+      assert.equal(overflow, false, `${route} at ${width}px overflows horizontally`);
+      await page.close();
+    }
+  }
+
+  const page = await browser.newPage({ viewport: { width: 375, height: 812 } });
+  await page.goto(`${base}/PCCST503/results/`);
+  const allBtn = page.locator('.q-tools button[data-filter="all"]');
+  const partialBtn = page.locator('.q-tools button[data-filter="Partial"]');
+  assert.ok(((await partialBtn.boundingBox())?.height ?? 0) >= 44, 'filter button >= 44px');
+  assert.equal(await page.locator('[data-questions] > li:visible').count(), 24);
+  await partialBtn.click();
+  assert.equal(await partialBtn.getAttribute('aria-pressed'), 'true');
+  assert.equal(await allBtn.getAttribute('aria-pressed'), 'false');
+  const shown = await page.locator('[data-questions] > li:visible').count();
+  assert.ok(shown > 0 && shown < 24, `expected filtered partials, got ${shown}`);
+  assert.match(await page.locator('[data-filter-status]').innerText(), /Showing \d+ of 24 questions/);
+  await allBtn.click();
+  assert.equal(await page.locator('[data-questions] > li:visible').count(), 24);
+  await page.close();
+
+  const noJsCtx = await browser.newContext({ javaScriptEnabled: false });
+  const noJsPage = await noJsCtx.newPage();
+  await noJsPage.goto(`${base}/PCCST503/results/`);
+  assert.equal(await noJsPage.locator('[data-questions] > li:visible').count(), 24);
+  assert.equal(await noJsPage.locator('.q-tools').isVisible(), false);
+  await noJsCtx.close();
+});
