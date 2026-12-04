@@ -125,13 +125,14 @@ test('every page has canonical, Open Graph, Twitter and theme-color metadata', (
   for (const r of ['', 'about', 'PCCST502', 'PCCST501', 'PCCST503/results']) {
     const h = readPage(r);
     const url = `https://ktupredict.live/${r ? r + '/' : ''}`;
+    const expectedOg = r === 'PCCST502' ? 'https://ktupredict.live/og/PCCST502.png' : 'https://ktupredict.live/og.png';
     assert.ok(h.includes(`<link rel="canonical" href="${url}"`), r);
     assert.ok(h.includes(`<meta property="og:url" content="${url}"`), r);
     assert.match(h, /<meta property="og:title" content="[^"]+"/);
     assert.match(h, /<meta property="og:description" content="[^"]+"/);
-    assert.ok(h.includes('<meta property="og:image" content="https://ktupredict.live/og.png"'));
+    assert.ok(h.includes(`<meta property="og:image" content="${expectedOg}"`), r);
     assert.ok(h.includes('<meta name="twitter:card" content="summary_large_image"'));
-    assert.match(h, /<meta name="twitter:image" content="https:\/\/ktupredict\.live\/og\.png"/);
+    assert.ok(h.includes(`<meta name="twitter:image" content="${expectedOg}"`), r);
     assert.match(h, /<meta name="theme-color" content="#f7f8fa"[^>]*light/);
     assert.match(h, /<meta name="theme-color" content="#0b0d11"[^>]*dark/);
     assert.ok(h.includes('href="/favicon.svg"') && h.includes('href="/apple-touch-icon.png"') && h.includes('href="/site.webmanifest"'));
@@ -150,6 +151,12 @@ test('no runtime font or third-party requests', () => {
 test('brand files exist at the sizes promised', () => {
   const png = (f: string) => { const b = fs.readFileSync(path.join(DIST, f)); return [b.readUInt32BE(16), b.readUInt32BE(20)]; };
   assert.deepEqual(png('og.png'), [1200, 630]);
+  for (const f of fs.readdirSync(path.resolve('courses')).filter((x) => x.endsWith('.json'))) {
+    const c = JSON.parse(fs.readFileSync(path.resolve('courses', f), 'utf8'));
+    if (c.status === 'live' || c.status === 'archive') {
+      assert.deepEqual(png(path.join('og', `${c.code}.png`)), [1200, 630], c.code);
+    }
+  }
   assert.deepEqual(png('favicon-32.png'), [32, 32]);
   assert.deepEqual(png('apple-touch-icon.png'), [180, 180]);
   const m = JSON.parse(fs.readFileSync(path.join(DIST, 'site.webmanifest'), 'utf8'));
