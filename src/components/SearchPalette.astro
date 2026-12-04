@@ -70,6 +70,17 @@
   .p-row.active .go { opacity: 1; background: var(--surface); }
 
   .p-empty { margin: 0; padding: 28px 16px; color: var(--muted); text-align: center; }
+  .p-skel { display: grid; gap: 8px; padding: 12px 14px; min-height: 56px; align-content: center; border-radius: 10px; }
+  .p-skel .sk-line { display: block; height: 12px; border-radius: 6px; background: var(--surface-2); }
+  .p-skel .sk-title { width: 62%; height: 14px; }
+  .p-skel .sk-sub { width: 38%; }
+  .p-skel:nth-child(2) .sk-title { width: 74%; }
+  .p-skel:nth-child(3) .sk-title { width: 54%; }
+  .p-skel:nth-child(4) .sk-title { width: 68%; }
+  @media (prefers-reduced-motion: no-preference) {
+    .p-skel .sk-line { animation: sk-pulse 1.2s ease-in-out infinite; }
+    @keyframes sk-pulse { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+  }
   .p-hint { margin: 0; display: flex; gap: 16px; padding: 10px 16px; border-top: 1px solid var(--line); background: var(--bg); font-size: var(--fs-xs); color: var(--muted); }
   .p-hint kbd { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 5px; margin-right: 4px; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; background: var(--surface); font: 600 .6875rem/1 var(--font); color: var(--fg); }
 

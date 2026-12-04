@@ -13,6 +13,57 @@ export interface IndexEntry {
   exam_date?: string;
 }
 
+const INDEX_CACHE_KEY = 'ktupredict-search-index-v1';
+const INDEX_CACHE_TTL_MS = 5 * 60 * 1000;
+
+let cachedIndex: IndexEntry[] | null = null;
+let inflightIndex: Promise<IndexEntry[] | null> | null = null;
+
+const readCachedIndex = (): IndexEntry[] | null => {
+  try {
+    const raw = sessionStorage.getItem(INDEX_CACHE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as { at?: unknown; items?: unknown };
+    if (typeof parsed.at !== 'number' || Date.now() - parsed.at > INDEX_CACHE_TTL_MS) return null;
+    if (!Array.isArray(parsed.items)) return null;
+    cachedIndex = parsed.items as IndexEntry[];
+    return cachedIndex;
+  } catch {
+    return null;
+  }
+};
+
+const writeCachedIndex = (items: IndexEntry[]): void => {
+  try {
+    sessionStorage.setItem(INDEX_CACHE_KEY, JSON.stringify({ at: Date.now(), items }));
+  } catch { /* storage blocked: memory cache still works for this page */ }
+};
+
+/** Synchronously return the search index if already in memory or warm in sessionStorage. */
+export function getSearchIndex(): IndexEntry[] | null {
+  return cachedIndex ?? readCachedIndex();
+}
+
+/** Shared search-index loader across SearchBox and SearchPalette so the JSON is fetched at most once. */
+export function loadSearchIndex(): Promise<IndexEntry[] | null> {
+  const warm = getSearchIndex();
+  if (warm) return Promise.resolve(warm);
+  inflightIndex ??= (async () => {
+    try {
+      const r = await fetch('/search-index.json');
+      if (!r.ok) { inflightIndex = null; return null; }
+      const data = (await r.json()) as IndexEntry[];
+      cachedIndex = data;
+      writeCachedIndex(data);
+      return data;
+    } catch {
+      inflightIndex = null;
+      return null;
+    }
+  })();
+  return inflightIndex;
+}
+
 const MAX = 20;
 
 /** Case-insensitive match on code, old codes and name words; live courses first; at most 20. */

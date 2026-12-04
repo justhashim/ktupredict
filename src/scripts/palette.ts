@@ -1,4 +1,4 @@
-import { groupHits, isReady, type IndexEntry } from './search.ts';
+import { getSearchIndex, groupHits, isReady, loadSearchIndex, type IndexEntry } from './search.ts';
 import { examStatusKind, formatExamCountdown, isExamFinished } from '../lib/countdown.ts';
 import { BRANCHES } from '../lib/branches.ts';
 import { recent } from './progress.ts';
@@ -51,20 +51,7 @@ const STATUS: Readonly<Record<Kind, string>> = { past: 'Exam over', first: 'Firs
 const kindOf = (e: IndexEntry): Kind =>
   (([['past', e.archive === true], ['first', e.first_exam === true], ['ok', e.live]] as const).find(([, on]) => on)?.[0]) ?? 'none';
 
-let index: IndexEntry[] | null = null;
-let loading: Promise<void> | null = null;
-const fetchIndex = async (): Promise<void> => {
-  try {
-    const r = await fetch('/search-index.json');
-    index = (await r.json()) as IndexEntry[];
-  } catch {
-    loading = null;
-  }
-};
-const load = (): Promise<void> => {
-  loading ??= fetchIndex();
-  return loading;
-};
+let index: IndexEntry[] | null = getSearchIndex();
 
 if (dlg && input && list && typeof dlg.showModal === 'function') {
   let active = -1;
@@ -162,9 +149,28 @@ if (dlg && input && list && typeof dlg.showModal === 'function') {
   const setExpanded = (on: boolean): void => { triggers.forEach((t) => t.setAttribute('aria-expanded', String(on))); };
   setExpanded(false);
 
+  const showSkeleton = (): void => {
+    list.setAttribute('aria-busy', 'true');
+    const frag = document.createDocumentFragment();
+    for (let i = 0; i < 4; i++) {
+      const sk = el('div', 'p-skel', el('span', 'sk-line sk-title'), el('span', 'sk-line sk-sub'));
+      sk.setAttribute('aria-hidden', 'true');
+      frag.append(sk);
+    }
+    list.replaceChildren(frag);
+  };
+
   const refresh = async (): Promise<void> => {
-    await load();
-    render();
+    index = getSearchIndex();
+    if (index) {
+      list.removeAttribute('aria-busy');
+      render();
+      return;
+    }
+    if (!list.querySelector('.p-skel')) showSkeleton();
+    index = await loadSearchIndex();
+    list.removeAttribute('aria-busy');
+    if (dlg.open) render();
   };
   // The on-screen keyboard shrinks the visual viewport, not the layout one: size the list to what is
   // actually visible so the last results can scroll above the keyboard instead of hiding under it.
@@ -207,6 +213,9 @@ if (dlg && input && list && typeof dlg.showModal === 'function') {
   triggers.forEach((t) => {
     t.setAttribute('role', 'button');
     t.setAttribute('aria-haspopup', 'dialog');
+    const warm = (): void => { void loadSearchIndex(); };
+    t.addEventListener('pointerenter', warm, { passive: true, once: true });
+    t.addEventListener('focusin', warm, { passive: true, once: true });
     t.addEventListener('click', (e) => { e.preventDefault(); open(); });
   });
   document.addEventListener('keydown', (e) => {
