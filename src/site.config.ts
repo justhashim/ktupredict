@@ -1,4 +1,4 @@
-export const SITE = { url: 'https://www.ktupredict.live', name: 'KTUPredict' } as const;
+export const SITE = { url: 'https://ktupredict.live', name: 'KTUPredict' } as const;
 export const RESULTS_URL = '/results/';
 
 export const AUTHOR = {
