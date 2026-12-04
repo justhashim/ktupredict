@@ -15,6 +15,10 @@ test('hashed /_astro/ files are cached for a year; other files are not', () => {
   // Every file in that folder must carry a content hash, or a year-long cache would serve stale copies.
   for (const f of fs.readdirSync(path.join(DIST, '_astro'))) assert.match(f, /\.[\w-]{8}\.\w+$/, f);
 
+  const searchRule = headers.match(/^\/search-index\.json\n((?:[ \t]+.+\n)+)/m);
+  assert.ok(searchRule, '/search-index.json rule present');
+  assert.match(searchRule[1], /Cache-Control: public, max-age=300, stale-while-revalidate=86400/);
+
   const globalRule = headers.match(/^\/\*\n((?:[ \t]+.+\n)+)/m);
   assert.ok(globalRule, '/* security headers rule present');
   assert.match(globalRule[1], /X-Content-Type-Options: nosniff/);
@@ -135,4 +139,60 @@ test('PostHog stays off under Global Privacy Control', async () => {
   } finally {
     await page.close();
   }
+});
+
+test('returning-user Continue revising renders before first paint with zero CLS', async () => {
+  const ctx = await browser.newContext({ viewport: { width: 412, height: 915 } });
+  try {
+    await ctx.addInitScript(() => {
+      localStorage.setItem('ktupredict-progress', JSON.stringify({
+        PCCST502: { name: 'Data Structures', total: 20, done: ['t1', 't2'], at: Date.now(), next: { rank: 3, name: 'Trees' } },
+      }));
+      (window as any).__cls = 0;
+      new PerformanceObserver((list) => {
+        for (const e of list.getEntries() as any[]) if (!e.hadRecentInput) (window as any).__cls += e.value;
+      }).observe({ type: 'layout-shift', buffered: true });
+    });
+    const page = await ctx.newPage();
+    await page.route('**/_astro/*.js', async (r) => { await new Promise((res) => setTimeout(res, 300)); await r.continue(); });
+    await page.goto(`${base}/`, { waitUntil: 'load' });
+    await page.locator('#continue:not([hidden])').waitFor();
+    await page.waitForTimeout(300);
+    const cls = await page.evaluate(() => (window as any).__cls as number);
+    assert.ok(cls < 0.02, `home returning CLS ${cls}`);
+  } finally {
+    await ctx.close();
+  }
+});
+
+test('SearchPalette and SearchBox show immediate skeletons while search-index.json loads', async () => {
+  const page = await browser.newPage({ viewport: { width: 412, height: 915 } });
+  try {
+    await page.route('**/search-index.json', async (r) => {
+      await new Promise((res) => setTimeout(res, 350));
+      await r.continue();
+    });
+    await page.goto(`${base}/about/`, { waitUntil: 'domcontentloaded' });
+    await page.click('[data-search-open]');
+    assert.ok((await page.locator('#palette-list .p-skel').count()) >= 3, 'palette shows skeleton rows immediately');
+    await page.locator('#palette-list a.p-row').first().waitFor();
+    assert.equal(await page.locator('#palette-list .p-skel').count(), 0);
+
+    // Fresh page for SearchBox (separate navigation without sessionStorage warm cache? clear first)
+    await page.evaluate(() => sessionStorage.clear());
+    await page.goto(`${base}/`, { waitUntil: 'domcontentloaded' });
+    await page.locator('#search').focus();
+    assert.ok((await page.locator('.search .opt-skel').count()) >= 2, 'search box shows skeleton rows immediately');
+    await page.locator('.search .opt').first().waitFor();
+    assert.equal(await page.locator('.search .opt-skel').count(), 0);
+  } finally {
+    await page.close();
+  }
+});
+
+test('pages preload both body and display fonts and deprioritize AdSense', () => {
+  const html = readPage('');
+  assert.match(html, /geist-latin-wght-normal\.[^"]+\.woff2"[^>]*as="font"/);
+  assert.match(html, /archivo-latin-wght-normal\.[^"]+\.woff2"[^>]*as="font"/);
+  assert.match(html, /<script[^>]+fetchpriority="low"[^>]+adsbygoogle\.js/);
 });
