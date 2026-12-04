@@ -17,7 +17,6 @@ export const pbcst504: Review = {
   published: '2026-12-04',
   note: 'This was the course’s first university exam, so there were no past papers to rank topics from. The forecast was built from the syllabus, the notes, the official model paper and important-topic lists.',
   papers: 'practice',
-  takeaway: 'all from the I2C addressing (Q6) and IoT security (Q7) questions in Part A',
   questions: [
     { id: '1', marks: 2, prompt: 'Describe the concept of an embedded system with examples.', topic: { refs: '#9' }, sets: { refs: 'Set 1 Q2' }, evidence: 'The topic gives the definition, characteristics and applications. The set asks for embedded versus general-purpose computers with applications, the same answer framed as a contrast.' },
     { id: '2', marks: 2, prompt: 'Summarise any four registers used in the ARM Cortex-M processor.', topic: { refs: '#26' }, sets: { refs: 'Set 2 Q2' }, evidence: 'The topic lists R0–R12, SP, LR, PC and xPSR, and the set asks for the roles of R13, R14, R15 and xPSR: exactly four registers.' },

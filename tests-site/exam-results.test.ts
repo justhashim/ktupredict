@@ -61,6 +61,8 @@ test('Machine Learning forecast links to the exam results with all three publish
   assert.match(text, /Both predicted sets only 29 \/60 48\.3%/);
   assert.match(text, /Topics \+ predicted sets 51 \/60 85%/);
   assert.match(text, /top 15 of 26 ranked topics, the top 60% of the list/);
+  assert.match(text, /Partial gets half the marks/);
+  assert.match(text, /picked up 3 more marks ?, from Q6\./);
   assert.match(text, /Updated 4 December 2026/);
 });
 
@@ -78,7 +80,7 @@ test('Microcontrollers forecast links to its own exam review', () => {
   assert.match(text, /Topics \+ practice papers 33 \/40 82\.5%/);
   assert.match(text, /first university exam/);
   assert.match(text, /Part A counts all 8 compulsory questions \(16 marks\).*up to 24 marks/);
-  assert.match(text, /4 more marks ?, all from the I2C addressing \(Q6\) and IoT security \(Q7\) questions/);
+  assert.match(text, /4 more marks ?, from Q6 and Q7/);
   assert.match(results, /commit\/370b236/);
   assert.doesNotMatch(text, /predicted/i);
 });
@@ -87,13 +89,14 @@ test('exam coverage is visible on the forecast and reflected in the results meta
   const forecast = readPage('PCCST503');
   const text = textOf(forecast);
   assert.match(text, /Top 15 topics only 48\/60 \(80%\)/);
+  assert.match(text, /partial matches half/);
   assert.match(text, /Both predicted sets only 29\/60 \(48\.3%\)/);
   assert.match(text, /Topics \+ predicted sets 51\/60 \(85%\)/);
   assert.match(forecast, /href="\/PCCST503\/results\/"[^>]*>See the scoring breakdown/);
   const html = readPage('PCCST503/results');
   assert.doesNotMatch(html, /content="noindex"/);
   const description = html.match(/<meta name="description" content="([^"]+)"/)?.[1];
-  assert.match(description ?? '', /top 15 topics 48\/60 \(80%\).*29\/60 \(48\.3%\).*51\/60 \(85%\)/);
+  assert.match(description ?? '', /half marks for partly covered questions: top 15 topics 48\/60 \(80%\).*29\/60 \(48\.3%\).*51\/60 \(85%\)/);
   const structured = [...html.matchAll(/<script type="application\/ld\+json">([^<]+)<\/script>/g)]
     .map((match) => JSON.parse(match[1]));
   const article = structured.find((item) => item['@type'] === 'Article');

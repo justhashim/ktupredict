@@ -17,7 +17,6 @@ export const pccst503: Review = {
   published: '2026-12-02',
   updated: '2026-12-04',
   papers: 'predicted',
-  takeaway: 'all from the single-layer perceptron question (Q6)',
   questions: [
     { id: '1', marks: 3, prompt: 'Choose a learning approach for a partly labelled diabetes dataset.', topic: { refs: '#8' }, sets: { refs: 'Set 2 Q2', related: true }, evidence: 'The topic explains semi-supervised learning. The set asks about supervised learning only.' },
     { id: '2', marks: 3, prompt: 'Compare model parameters and hyperparameters, with examples and how they are determined.', topic: { refs: '#3', related: true }, sets: { refs: 'Set 2 Q3', related: true }, evidence: 'Parameter estimation and the role of validation appear separately. Neither source asks for the full distinction. Ranked topic #24 directly addresses it, below the cut.' },
