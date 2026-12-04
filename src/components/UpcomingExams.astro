@@ -52,12 +52,15 @@ for (const entry of getCatalogue()) {
 
 const initialActive = selectUpcomingExams(scheduledExams, nowMs);
 const initialReadyCount = initialActive.filter((item) => Boolean(item.st)).length;
-const initialVisible = initialActive.slice(0, DEFAULT_VISIBLE_CAP);
+const hasReadySplit = initialReadyCount > 0 && initialReadyCount < initialActive.length;
+const initialFilter = hasReadySplit ? 'ready' : 'all';
+const initialFiltered = initialFilter === 'ready' ? initialActive.filter((item) => Boolean(item.st)) : initialActive;
+const initialVisible = initialFiltered.slice(0, DEFAULT_VISIBLE_CAP);
 const shownCodes = new Set(initialVisible.map((i) => i.code));
-const initialSessions = groupBySession(initialActive)
+const initialSessions = groupBySession(initialFiltered)
   .map((session, i) => ({ session, isNext: i === 0, rows: session.items.filter((item) => shownCodes.has(item.code)) }))
   .filter(({ rows }) => rows.length > 0);
-const sittings = groupBySession(initialActive).length;
+const sittings = groupBySession(initialFiltered).length;
 const whenOf = (iso: string, slot: string | null): string => {
   const day = sessionDayLabel(iso, nowMs);
   return [day === sessionDate(iso) ? '' : sessionDate(iso), sessionTime(iso), slot ?? ''].filter(Boolean).join(' · ');
@@ -117,20 +120,22 @@ const cardBranchLabel = (slug: string, fallback: string): string => {
     <div class="up-titles">
       <h2 id="upcoming-h">Upcoming exams</h2>
       <p class="up-sub" data-upcoming-summary>
-        {initialActive.length > 0 && `${initialActive.length} ${initialActive.length === 1 ? 'exam' : 'exams'} over ${sittings} ${sittings === 1 ? 'sitting' : 'sittings'} in the next 7 days${initialReadyCount > 0 ? `, ${initialReadyCount} with forecasts` : ''}`}
+        {initialActive.length > 0 && (hasReadySplit
+          ? `${initialReadyCount} upcoming ${initialReadyCount === 1 ? 'exam' : 'exams'} with forecasts ready · ${initialActive.length} total in the next 7 days`
+          : `${initialActive.length} ${initialActive.length === 1 ? 'exam' : 'exams'} over ${sittings} ${sittings === 1 ? 'sitting' : 'sittings'} in the next 7 days${initialReadyCount > 0 ? `, ${initialReadyCount} with forecasts` : ''}`)}
       </p>
     </div>
     <div class="up-filters" role="group" aria-label="Filter upcoming exams" data-upcoming-filters>
       {initialActive.length > 0 && (
         <>
-          <button type="button" class="up-pill" data-filter="all" aria-pressed="true">
-            All <span class="n">{initialActive.length}</span>
-          </button>
-          {initialReadyCount > 0 && initialReadyCount < initialActive.length && (
-            <button type="button" class="up-pill" data-filter="ready" aria-pressed="false">
+          {hasReadySplit && (
+            <button type="button" class="up-pill" data-filter="ready" aria-pressed="true">
               Forecasts ready <span class="n">{initialReadyCount}</span>
             </button>
           )}
+          <button type="button" class="up-pill" data-filter="all" aria-pressed={String(!hasReadySplit)}>
+            All <span class="n">{initialActive.length}</span>
+          </button>
           {[...branchCounts.entries()].map(([slug, info]) => (
             <button type="button" class="up-pill" data-filter={slug} aria-pressed="false">
               {shortBranchPill(slug, info.label)} <span class="n">{info.count}</span>
@@ -182,9 +187,9 @@ const cardBranchLabel = (slug: string, fallback: string): string => {
     })}
   </div>
 
-  <div class="up-more-wrap" data-upcoming-more-wrap hidden={initialActive.length <= DEFAULT_VISIBLE_CAP}>
+  <div class="up-more-wrap" data-upcoming-more-wrap hidden={initialFiltered.length <= DEFAULT_VISIBLE_CAP}>
     <button type="button" class="up-more-btn" data-upcoming-more aria-expanded="false">
-      Show all {initialActive.length} exams
+      Show all {initialFiltered.length} exams
     </button>
   </div>
 </section>
@@ -229,6 +234,7 @@ const cardBranchLabel = (slug: string, fallback: string): string => {
     flex-wrap: wrap;
     gap: 4px;
     padding: 4px;
+    border: 1px solid var(--line);
     border-radius: var(--r-ctl);
     background: var(--surface-2);
     max-width: 100%;
@@ -239,7 +245,7 @@ const cardBranchLabel = (slug: string, fallback: string): string => {
     align-items: center;
     min-height: 36px;
     padding: 0 12px;
-    border: 0;
+    border: 1px solid transparent;
     border-radius: 6px;
     background: transparent;
     color: var(--muted);
@@ -247,12 +253,15 @@ const cardBranchLabel = (slug: string, fallback: string): string => {
     font-variant-numeric: tabular-nums;
     cursor: pointer;
     white-space: nowrap;
-    transition: background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+    transition: background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease);
   }
   :global(.up-pill:hover) { color: var(--fg); }
   :global(.up-pill[aria-pressed="true"]) {
     background: var(--surface);
+    border-color: color-mix(in srgb, var(--line) 85%, transparent);
     color: var(--fg);
+    font-weight: 600;
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.08);
   }
 
   /* the timetable: one block per sitting, the next one with a single live clock */

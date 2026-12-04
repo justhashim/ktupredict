@@ -38,30 +38,21 @@ const schemes = SCHEMES.map((sc) => ({ ...sc, tiles: tilesFor(sc.id) })).filter(
     </div>
   </div>
   <div class="wrap home-stage">
-    <div class="reqstrip" id="request">
-      <details>
-        <summary>Can't find your course? <span class="rq">Request it</span></summary>
-        <div class="reqbody">
-          <p class="sub">Pick it and the request form opens with the course filled in.</p>
-          <SearchBox id="request-search" mode="request" />
-          <noscript><p class="sub"><a href={FORM.url} rel="noopener noreferrer" target="_blank">Open the request form<span class="sr-only"> (opens in a new tab)</span></a></p></noscript>
-        </div>
-      </details>
-    </div>
-
     <UpcomingExams />
 
     <section id="browse" aria-labelledby="browse-h">
-      <h2 id="browse-h">Browse by branch</h2>
-      <fieldset class="schemepick" style={`--scheme-count: ${schemes.length}`}>
-        <legend class="sr-only">Scheme</legend>
-        {schemes.map((sc, i) => (
-          <label class="opt">
-            <input type="radio" name="scheme" value={sc.id} id={`sc-${sc.id}`} checked={i === 0} />
-            <span class="otext">{sc.label}</span>
-          </label>
-        ))}
-      </fieldset>
+      <div class="browse-head">
+        <h2 id="browse-h">Browse by branch</h2>
+        <fieldset class="schemepick" style={`--scheme-count: ${schemes.length}`}>
+          <legend class="sr-only">Scheme</legend>
+          {schemes.map((sc, i) => (
+            <label class="opt">
+              <input type="radio" name="scheme" value={sc.id} id={`sc-${sc.id}`} checked={i === 0} />
+              <span class="otext">{sc.label}</span>
+            </label>
+          ))}
+        </fieldset>
+      </div>
 
       {schemes.map((sc) => (
         <>
@@ -80,7 +71,16 @@ const schemes = SCHEMES.map((sc) => ({ ...sc, tiles: tilesFor(sc.id) })).filter(
           </ul>
         </>
       ))}
-      <p class="sub">Don't see your branch or course? <a href="#request">Request it</a></p>
+      <div class="reqstrip" id="request">
+        <details>
+          <summary>Can't find your course? <span class="rq">Request it</span></summary>
+          <div class="reqbody">
+            <p class="sub">Pick it and the request form opens with the course filled in.</p>
+            <SearchBox id="request-search" mode="request" />
+            <noscript><p class="sub"><a href={FORM.url} rel="noopener noreferrer" target="_blank">Open the request form<span class="sr-only"> (opens in a new tab)</span></a></p></noscript>
+          </div>
+        </details>
+      </div>
     </section>
   </div>
 </Base>
@@ -153,17 +153,15 @@ const schemes = SCHEMES.map((sc) => ({ ...sc, tiles: tilesFor(sc.id) })).filter(
 </script>
 
 <style>
-  .home-stage { gap: 32px; padding-top: 16px; }
+  .home-stage { gap: 36px; padding-top: 28px; }
   section { display: grid; gap: 16px; align-content: start; }
 
   /* the cover: one ink band that holds the search and, for returning students, where they left off */
   .home-cover { background: var(--ink-bg); color: var(--ink-fg); border-bottom: 1px solid var(--ink-line); position: relative; z-index: 5; }
-  /* fill the first screen, minus the header (about 53px) and a peek of the next section so it's clear there's more below */
-  .home-cover { --peek: clamp(120px, 16svh, 160px); }
-  .cover-in { max-width: calc(1160px + 2 * var(--gutter)); min-height: calc(100vh - 53px - var(--peek)); min-height: calc(100svh - 53px - var(--peek)); margin: 0 auto; padding: clamp(40px, 6vw, 72px) var(--gutter) clamp(32px, 5vw, 56px); display: grid; gap: 40px; align-content: center; }
-  .hero { position: relative; z-index: 5; justify-items: center; gap: 28px; text-align: center; }
-  .hero-copy { display: grid; justify-items: center; gap: 16px; max-width: 46rem; }
-  .hero h1 { color: var(--ink-fg); font-size: clamp(2.4rem, 1.5rem + 3.6vw, 4.5rem); line-height: 1.02; font-weight: 800; letter-spacing: -0.035em; text-wrap: balance; }
+  .cover-in { max-width: calc(1160px + 2 * var(--gutter)); margin: 0 auto; padding: clamp(28px, 4.5vw, 52px) var(--gutter) clamp(24px, 4vw, 40px); display: grid; gap: 28px; align-content: center; }
+  .hero { position: relative; z-index: 5; justify-items: center; gap: 22px; text-align: center; }
+  .hero-copy { display: grid; justify-items: center; gap: 12px; max-width: 46rem; }
+  .hero h1 { color: var(--ink-fg); font-size: clamp(2.15rem, 1.4rem + 3.2vw, 3.8rem); line-height: 1.04; font-weight: 800; letter-spacing: -0.035em; text-wrap: balance; }
   .hero .lede { margin: 0; max-width: 46ch; color: var(--ink-muted); }
   .hero-search { width: min(100%, 40rem); text-align: start; }
   .hero-search :global(.search) { max-width: none; }
@@ -175,9 +173,8 @@ const schemes = SCHEMES.map((sc) => ({ ...sc, tiles: tilesFor(sc.id) })).filter(
   .hero-search :global(.tpick) { background: transparent; border-color: var(--ink-line); color: var(--ink-fg); }
   .hero-search :global(.tpick:hover) { border-color: var(--ink-fg); background: color-mix(in srgb, var(--ink-fg) 8%, transparent); }
   @media (max-width: 599px) {
-    .home-cover { --peek: 112px; }
-    .cover-in { padding-block: 32px 28px; gap: 28px; }
-    .hero { gap: 20px; }
+    .cover-in { padding-block: 24px 24px; gap: 24px; }
+    .hero { gap: 18px; }
   }
 
   .continue { gap: 12px; justify-items: center; width: min(100%, 52rem); justify-self: center; }
@@ -213,27 +210,28 @@ const schemes = SCHEMES.map((sc) => ({ ...sc, tiles: tilesFor(sc.id) })).filter(
   .reqbody { display: grid; gap: 12px; padding: 8px 0 12px; }
   .reqbody .sub { margin: 0; }
 
+  .browse-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; }
   #browse h2 { font-size: var(--fs-xl); }
   .schemepick {
     position: relative;
-    justify-self: center;
     border: 1px solid var(--line);
     margin: 0;
     padding: 4px;
     display: inline-grid;
     grid-auto-flow: column;
     grid-auto-columns: 1fr;
-    border-radius: var(--r-sheet);
-    background: var(--bg);
+    border-radius: var(--r-ctl);
+    background: var(--surface-2);
   }
   .schemepick::before {
     content: "";
     position: absolute;
     inset: 4px auto 4px 4px;
     width: calc((100% - 8px) / var(--scheme-count, 2));
-    border-radius: var(--r-ctl);
-    background: var(--accent-soft);
-    border: 1px solid color-mix(in srgb, var(--accent) 25%, var(--line));
+    border-radius: 6px;
+    background: var(--surface);
+    border: 1px solid color-mix(in srgb, var(--line) 85%, transparent);
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.08);
     transition: transform var(--t-mid) var(--ease);
     pointer-events: none;
   }
