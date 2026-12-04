@@ -6,12 +6,10 @@ import Base from '../layouts/Base.astro';
 import { AUTHOR, REPO_URL, SUPPORT } from '../site.config.ts';
 
 const defaultAmount = 20;
-const defaultNote = 'KTUPredict chaya';
+const defaultNote = 'KTUPredict Chaya';
 const tips = [
   { label: 'Chaya', amount: 20 },
-  { label: 'Shake', amount: 60 },
-  { label: 'Biriyani', amount: 100 },
-  { label: 'Mandhi', amount: 250 },
+  { label: '2 Chayas', amount: 40 },
 ];
 const paymentUrl = `upi://pay?pa=${encodeURIComponent(SUPPORT.upiId)}&pn=${encodeURIComponent(AUTHOR.name)}&am=${defaultAmount.toFixed(2)}&tn=${encodeURIComponent(defaultNote)}&cu=INR`;
 const qr = `data:image/svg+xml,${encodeURIComponent(renderSVG(paymentUrl, { border: 4, ecc: 'M' }))}`;
@@ -174,6 +172,11 @@ const qr = `data:image/svg+xml,${encodeURIComponent(renderSVG(paymentUrl, { bord
   .amount-options label:hover .amount-option { background: var(--surface-2); }
   .amount-options input:checked + .amount-option { border-color: var(--accent); background: var(--accent-soft); }
   .amount-options input:focus-visible + .amount-option { outline: 3px solid var(--focus); outline-offset: 2px; }
+  @media (min-width: 480px) {
+    .amount-options { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .any-amount { grid-column: auto; justify-self: stretch; }
+    .any-amount .amount-option { justify-content: center; }
+  }
   .note-field { display: grid; gap: 8px; margin-top: 16px; }
   .note-field label { font-size: var(--fs-xs); font-weight: 600; }
   .note-field label span { color: var(--muted); font-weight: 400; }
