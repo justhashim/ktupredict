@@ -15,7 +15,8 @@ import ShareButton from '../components/ShareButton.astro';
 import WhatsAppIcon from '../components/WhatsAppIcon.astro';
 import SupportCard from '../components/SupportCard.astro';
 import { FORM } from '../site.config.ts';
-import { BRANCHES } from '../lib/branches.ts';
+import { BRANCHES, SCHEMES } from '../lib/branches.ts';
+import Crumbs from '../components/Crumbs.astro';
 import '../styles/course.css';
 import { builtBeforeExam, getCatalogue, getCourses, getExamDate, pctOf } from '../lib/courses.ts';
 import { safeHref } from '../lib/links.ts';
@@ -58,7 +59,21 @@ const topicOrder = course ? orderKey([...course.topics].sort((a, b) => a.rank - 
 const pastOrderJson = course ? JSON.stringify(pastOrders(course.code, topicOrder)) : undefined;
 const firstTopic = (course?.topics ?? []).reduce<NonNullable<typeof course>['topics'][number] | undefined>((a, t) => (!a || t.rank < a.rank ? t : a), undefined);
 const branches = (entry ?? course)!.branches;
-const branch = BRANCHES.find((b) => branches.includes(b.name))?.slug;
+const primaryBranch = BRANCHES.find((b) => branches.includes(b.name)) ?? null;
+const branch = primaryBranch?.slug;
+const schemeId = (course ?? entry)!.scheme ?? null;
+const schemeObj = schemeId ? SCHEMES.find((s) => s.id === schemeId) ?? null : null;
+const sem = (course ?? entry)!.semester ?? null;
+const crumbItems = [
+  { href: '/', label: 'Home' },
+  ...(primaryBranch
+    ? [{ href: schemeObj ? `/branch/${primaryBranch.slug}/${schemeObj.id}/` : `/branch/${primaryBranch.slug}/`, label: primaryBranch.short }]
+    : []),
+  ...(primaryBranch && schemeObj && sem
+    ? [{ href: `/branch/${primaryBranch.slug}/${schemeObj.id}/${sem.toLowerCase()}/`, label: `Semester ${sem.replace('S', '')}` }]
+    : []),
+  { label: code },
+];
 const pageUrl = new URL(`/${code}/`, Astro.site).href;
 const { title: shareName, summary: shareSummary, waHref } = buildSharePayload({ code, name, course, pageUrl });
 const hasCourseOg = !!course && fs.existsSync(path.resolve('public', 'og', `${code}.png`));
@@ -90,10 +105,9 @@ const description = course && review && reviewCombined
 ---
 <Base title={title} description={description} noindex={!course} ogImage={ogImage} ogAlt={ogAlt} newsCourse={{ code, semester: (course ?? entry)!.semester, branches, scheme: (course ?? entry)!.scheme }}>
   <div class:list={['wrap', 'course-page', { course: !!course }]}>
-    <a class="courses-back" href="/#search">
-      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7" /><path d="M19 12H5" /></svg>
-      All courses
-    </a>
+    <div class="course-crumbs">
+      <Crumbs items={crumbItems} />
+    </div>
     {course ? (
       <>
         <div class="c-top">
@@ -323,9 +337,8 @@ const description = course && review && reviewCombined
   }
 </script>
 <style>
-  .course-page { gap: 24px; padding-top: 12px; }
-  .courses-back { grid-column: 1 / -1; justify-self: start; display: inline-flex; gap: 8px; align-items: center; min-height: 44px; margin-bottom: -8px; font-weight: 600; font-size: .875rem; color: var(--muted); text-decoration: none; transition: color var(--t-fast) var(--ease); }
-  .courses-back:hover { color: var(--accent); }
+  .course-page { gap: 20px; padding-top: 10px; }
+  .course-crumbs { grid-column: 1 / -1; margin-bottom: -8px; }
   .c-top, .c-rest { display: grid; align-content: start; min-width: 0; }
   .c-rest { gap: 32px; }
   .c-top { gap: 16px; grid-column: 1 / -1; }
@@ -354,7 +367,7 @@ const description = course && review && reviewCombined
   }
   .top { display: grid; gap: 8px; justify-items: start; padding-block: 8px 16px; }
   /* the cover: the course's identity, exam time and revision progress on one ink block */
-  .course .top { grid-template-columns: minmax(0, 1fr); gap: 20px; padding: clamp(20px, 3vw, 36px); background: var(--ink-bg); color: var(--ink-fg); border-radius: var(--r-sheet); }
+  .course .top { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: clamp(18px, 2.5vw, 28px); background: var(--ink-bg); color: var(--ink-fg); border-radius: var(--r-sheet); }
   .course .top :is(h1, .crumb, .crumb .code) { color: var(--ink-fg); }
   .course .top :is(.sub, .crumb .sem, .exam-when, .badge) { color: var(--ink-muted); }
   .course .top .crumb .sem { border-color: var(--ink-line); }
