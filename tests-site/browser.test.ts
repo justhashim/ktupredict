@@ -461,34 +461,37 @@ test('header chai link fits 360px phones in one row and post-PDF chai nudge appe
   assert.equal(payment.searchParams.get('pa'), SUPPORT.upiId);
   assert.equal(payment.searchParams.get('cu'), 'INR');
   assert.equal(payment.searchParams.get('am'), '20.00');
+  assert.equal(payment.searchParams.get('tn'), 'KTUPredict Chaya');
   const qr = page.locator('#pay-qr');
   assert.equal(await qr.isVisible(), false);
   assert.equal(await page.locator('#copy-upi').isVisible(), true);
   assert.equal(await page.locator('.mobile-fallback').isVisible(), true);
   const originalQr = await qr.getAttribute('src');
   const payLink = page.getByRole('link', { name: 'Open UPI app' });
-  for (const amount of [60, 100, 250, 20]) {
+  for (const amount of [40, 20]) {
     await page.getByText(`₹${amount}`, { exact: true }).click();
     const preset = new URL((await payLink.getAttribute('href'))!);
     assert.equal(preset.searchParams.get('am'), amount.toFixed(2));
     assert.equal(preset.searchParams.get('pa'), SUPPORT.upiId);
+    assert.equal(preset.searchParams.get('tn'), 'KTUPredict Chaya');
     if (amount === 20) assert.equal(await qr.getAttribute('src'), originalQr);
     else assert.notEqual(await qr.getAttribute('src'), originalQr);
   }
   await page.getByText('Any amount', { exact: true }).click();
   const anyPay = new URL((await payLink.getAttribute('href'))!);
   assert.equal(anyPay.searchParams.has('am'), false);
+  assert.equal(anyPay.searchParams.get('tn'), 'KTUPredict Chaya');
   assert.notEqual(await qr.getAttribute('src'), originalQr);
 
   const note = page.getByRole('textbox', { name: /Payment note/ });
-  assert.equal(await note.inputValue(), 'KTUPredict chaya');
-  await page.getByText('₹60', { exact: true }).click();
+  assert.equal(await note.inputValue(), 'KTUPredict Chaya');
+  await page.getByText('₹40', { exact: true }).click();
   const presetQr = await qr.getAttribute('src');
   const message = 'Thanks for the notes & papers! ☕';
   await note.fill(message);
   const withNote = new URL((await payLink.getAttribute('href'))!);
   assert.equal(withNote.searchParams.get('tn'), message);
-  assert.equal(withNote.searchParams.get('am'), '60.00');
+  assert.equal(withNote.searchParams.get('am'), '40.00');
   assert.notEqual(await qr.getAttribute('src'), presetQr);
   await note.clear();
   assert.equal(new URL((await payLink.getAttribute('href'))!).searchParams.has('tn'), false);
@@ -510,12 +513,12 @@ test('iPhone uses the Google Pay iOS link with the selected amount and note', as
   try {
     await page.goto(`${base}${SUPPORT.url}`);
     const pay = page.getByRole('link', { name: 'Open UPI app' });
-    await page.getByText('₹250', { exact: true }).click();
+    await page.getByText('₹40', { exact: true }).click();
     await page.getByLabel(/Payment note/).fill('Thanks!');
     const url = new URL((await pay.getAttribute('href'))!);
     assert.equal(`${url.protocol}//${url.hostname}${url.pathname}`, 'gpay://upi/pay');
     assert.equal(url.searchParams.get('pa'), SUPPORT.upiId);
-    assert.equal(url.searchParams.get('am'), '250.00');
+    assert.equal(url.searchParams.get('am'), '40.00');
     assert.equal(url.searchParams.get('tn'), 'Thanks!');
     assert.equal(await page.getByText('Opens Google Pay on iPhone or iPad — or copy the UPI ID below for PhonePe, Paytm, or any UPI app.').isVisible(), true);
     assert.equal(await page.locator('.mobile-fallback').isVisible(), false);

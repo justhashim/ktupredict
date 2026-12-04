@@ -266,6 +266,9 @@ test('chai links point to the local UPI support page and stay in the same tab', 
   const support = readPage('support');
   assert.match(support, /value="20\.00"[^>]*checked/);
   assert.match(support, /am=20\.00/);
+  assert.match(support, /tn=KTUPredict%20Chaya/);
+  assert.equal((support.match(/name="tip-amount"/g) ?? []).length, 3);
+  assert.match(support, /id="tip-note"[^>]*value="KTUPredict Chaya"/);
   assert.doesNotMatch(support, /class="desktop-payment"[\s\S]*id="copy-upi"/);
 });
 
