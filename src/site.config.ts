@@ -1,5 +1,6 @@
 export const SITE = { url: 'https://ktupredict.live', name: 'KTUPredict' } as const;
 export const RESULTS_URL = '/results/';
+export const REPO_URL = 'https://github.com/justhashim/ktupredict';
 
 export const AUTHOR = {
   name: 'Hashim Mohamed',

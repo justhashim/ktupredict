@@ -1,9 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
+import StarIcon from '../components/StarIcon.astro';
 import SupportCard from '../components/SupportCard.astro';
 import { getCourses } from '../lib/courses.ts';
 import { REVIEWS } from '../lib/exam-reviews.ts';
-import { AUTHOR, NOT_AFFILIATED, RESULTS_URL } from '../site.config.ts';
+import { AUTHOR, NOT_AFFILIATED, REPO_URL, RESULTS_URL } from '../site.config.ts';
 
 const publishedCount = getCourses().length;
 const reviewedCount = REVIEWS.length + getCourses().filter((c) => !REVIEWS.some((r) => r.code === c.code) && c.archive).length;
@@ -200,6 +201,7 @@ const initials = AUTHOR.name.split(' ').map((part) => part[0]).join('').slice(0,
     <div class="next-actions">
       <a class="btn" href="/#search">Browse course forecasts</a>
       <a class="btn-secondary" href={RESULTS_URL}>See exam results <span aria-hidden="true">→</span></a>
+      <a class="btn-secondary" href={REPO_URL} rel="noopener noreferrer" target="_blank"><StarIcon size={16} /> Star on GitHub<span class="sr-only"> (opens in a new tab)</span></a>
     </div>
 
     <SupportCard variant="about" />
