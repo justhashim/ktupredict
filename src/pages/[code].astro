@@ -19,7 +19,7 @@ import { BRANCHES } from '../lib/branches.ts';
 import '../styles/course.css';
 import { builtBeforeExam, getCatalogue, getCourses, getExamDate, pctOf } from '../lib/courses.ts';
 import { examStatusKind, formatExamCountdown, formatExamDateTime, getCountdownBreakdown } from '../lib/countdown.ts';
-import { maxMarks as mlMaxMarks, results as mlResults, resultsPath as mlResultsPath } from '../lib/pccst503-results.ts';
+import { getReview, results, resultsPath } from '../lib/exam-reviews.ts';
 import type { Course, CatalogueEntry } from '../lib/courses.ts';
 import { orderKey } from '../scripts/progress.ts';
 import { pastOrders } from '../lib/topic-orders.ts';
@@ -38,8 +38,8 @@ const { course, entry } = Astro.props;
 const code = (course ?? entry)!.code;
 const name = (course ?? entry)!.name;
 const examAt = getExamDate(code);
-const hasMlResults = code === 'PCCST503';
-const mlCombined = mlResults.find((result) => result.key === 'combined')!;
+const review = course ? getReview(code) : undefined;
+const reviewCombined = review && results(review).find((result) => result.key === 'combined')!;
 const archive = course?.status === 'archive' ? course : null;
 // Build-time values for the live clock; the script corrects them on load and ticks every second.
 const clock = examAt ? getCountdownBreakdown(examAt) : null;
@@ -74,8 +74,8 @@ const title = practicePapers
   : archive
   ? `${code} ${name}: exam over, how the forecast did | KTUPredict`
   : `${code} ${name}: important topics and predicted paper | KTUPredict`;
-const description = course && hasMlResults
-  ? `${name} (${code}): ranked topics and two predicted papers. Together they covered ${mlCombined.total}/${mlMaxMarks} marks (${mlCombined.percent}%) on the November 2026 KTU exam.`
+const description = course && review && reviewCombined
+  ? `${name} (${code}): ranked topics and two ${review.papers} papers. Together they covered ${reviewCombined.total}/${review.maxMarks} marks (${reviewCombined.percent}%) on the ${review.session} KTU exam.`
   : course && practice
   ? `${name} (${code}): ranked topics, questions by topic, and two ${course.pattern.total}-mark practice papers based on the syllabus and CET internals.`
   : course?.first_exam
@@ -170,7 +170,7 @@ const description = course && hasMlResults
           )}
         </header>
         <nav class="jump" aria-label="Jump to section">
-          {hasMlResults && <a class="exam-results-link" href={mlResultsPath}>Nov 2026 exam results <span aria-hidden="true">↗</span></a>}
+          {review && <a class="exam-results-link" href={resultsPath(review)}>{review.sessionShort} exam results <span aria-hidden="true">↗</span></a>}
           {jumps.map((jump) => jump && <a href={`#${jump.id}`}>{jump.label}</a>)}
           {!archive && <span class="jump-trend" data-course-trending={code} hidden>Trending with students (48h)</span>}
         </nav>
@@ -182,7 +182,7 @@ const description = course && hasMlResults
           </div></div>
         )}
         <div class="c-rest">
-        {hasMlResults && <ExamResultsSummary />}
+        {review && <ExamResultsSummary review={review} />}
         {archive?.archive && <ArchiveScore a={archive.archive} generated={archive.generated} />}
         {!archive && course.headline && <Headline h={course.headline} bar={course.released_under_bar} />}
         <TopicList topics={course.topics} code={course.code} archive={!!archive} exam={archive?.archive?.exam} firstExam={!!course.first_exam} practiceForecast={!!practice} modules={course.pattern.modules} cut={archive?.archive ? { n: archive.archive.n, score: archive.archive.score, total: archive.archive.total } : course.headline ? { n: course.headline.n, score: course.headline.score, total: course.headline.total } : null} />
