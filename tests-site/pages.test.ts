@@ -308,3 +308,15 @@ test('author SEO metadata, structured data, rel=me links and footer credit', () 
   assert.doesNotMatch(readPage('PCCST501'), /application\/ld\+json/);
   assert.doesNotMatch(fs.readFileSync(path.join(DIST, '404.html'), 'utf8'), /application\/ld\+json/);
 });
+
+test('branch scheme page omits scheme switcher when only one scheme exists in fixtures and header shows main links', () => {
+  const cse2024 = readPage('branch/cse/2024');
+  assert.doesNotMatch(cse2024, /aria-label="Scheme"|Change scheme/);
+  assert.doesNotMatch(readPage('branch/el/2024'), /aria-label="Scheme"|Change scheme/);
+  const home = readPage('');
+  const header = home.slice(home.indexOf('<header'), home.indexOf('</header>'));
+  for (const label of ['Results', 'Branches', "What's new", 'About']) {
+    assert.ok(textOf(header).includes(label), `missing ${label} in header`);
+  }
+  assert.equal((home.match(/id="request"/g) ?? []).length, 1);
+});
