@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { main, pageExists, readPage, textOf, DIST } from './helpers.ts';
 import { requestUrl } from '../src/lib/form.ts';
-import { AUTHOR, SITE, SUPPORT } from '../src/site.config.ts';
+import { AUTHOR, REPO_URL, SITE, SUPPORT } from '../src/site.config.ts';
 import { filterIndex } from '../src/scripts/search.ts';
 
 const catalogue = JSON.parse(fs.readFileSync('site-fixtures/catalogue.json', 'utf8'));
@@ -319,4 +319,15 @@ test('branch scheme page omits scheme switcher when only one scheme exists in fi
     assert.ok(textOf(header).includes(label), `missing ${label} in header`);
   }
   assert.equal((home.match(/id="request"/g) ?? []).length, 1);
+});
+
+test('Star on GitHub links point to the repository in footer, support card, support, and about pages', () => {
+  const escaped = REPO_URL.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const linkRe = new RegExp(`<a\\b[^>]*href="${escaped}"[^>]*target="_blank"[^>]*>[\\s\\S]*?Star on GitHub[\\s\\S]*?\\(opens in a new tab\\)[\\s\\S]*?<\\/a>`, 'g');
+  for (const route of ['', 'about', 'support', 'PCCST502']) {
+    const html = readPage(route);
+    const matches = html.match(linkRe) ?? [];
+    assert.ok(matches.length >= (route === '' ? 1 : 2), `${route}: expected star links, found ${matches.length}`);
+    for (const tag of matches) assert.match(tag, /rel="noopener noreferrer"/, `${route}: ${tag}`);
+  }
 });

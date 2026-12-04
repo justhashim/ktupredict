@@ -105,6 +105,7 @@ test('notes with an allowed url are links', () => {
 
 test('only allowed hrefs in main', () => {
   const ok = (u: string) => {
+    if (u === 'https://github.com/justhashim/ktupredict') return true;
     const x = new URL(u);
     return x.protocol === 'https:' && (x.hostname === 'drive.google.com' || x.hostname === 'ktunotes.in' || x.hostname === 'ktunotes.live' || x.hostname.endsWith('.ktunotes.live') || x.hostname === 'docs.google.com' || (x.hostname === 'wa.me' && x.pathname === '/'));
   };
