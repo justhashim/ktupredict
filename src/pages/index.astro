@@ -35,6 +35,66 @@ const schemes = SCHEMES.map((sc) => ({ ...sc, tiles: tilesFor(sc.id) })).filter(
         <h2 id="continue-h">Continue revising</h2>
         <ul class="clist" data-continue></ul>
       </section>
+      <script is:inline>
+        // Render "Continue revising" synchronously before first paint so returning students get zero CLS.
+        (() => {
+          const sec = document.getElementById('continue');
+          const list = sec?.querySelector('[data-continue]');
+          if (!sec || !list) return;
+          let raw = null;
+          try { raw = JSON.parse(localStorage.getItem('ktupredict-progress') || 'null'); } catch { return; }
+          if (!raw || typeof raw !== 'object') return;
+          const now = Date.now();
+          const EXAM_MS = 2.5 * 3600 * 1000;
+          const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+          const countdown = (iso) => {
+            const ms = Date.parse(iso) - now;
+            if (Number.isNaN(ms)) return '';
+            if (ms <= -EXAM_MS) return null;
+            if (ms <= 0) return 'Exam in progress';
+            const mins = Math.floor(ms / 60000);
+            const d = Math.floor(mins / 1440), h = Math.floor((mins % 1440) / 60), m = mins % 60;
+            if (d === 0 && h === 0 && m === 0) return 'Starting now';
+            if (d >= 14) return `Exam in ${plural(d, 'day')}`;
+            if (d >= 1) return h > 0 ? `Exam in ${plural(d, 'day')}, ${plural(h, 'hour')}` : `Exam in ${plural(d, 'day')}`;
+            if (h >= 1) return m > 0 ? `Exam in ${plural(h, 'hour')}, ${plural(m, 'minute')}` : `Exam in ${plural(h, 'hour')}`;
+            return `Exam in ${plural(m, 'minute')}`;
+          };
+          const items = Object.entries(raw)
+            .filter(([code, p]) => /^[A-Z0-9]{3,12}$/.test(code) && p && !p.hidden && typeof p.name === 'string' && typeof p.total === 'number' && Array.isArray(p.done) && typeof p.at === 'number')
+            .map(([code, p]) => ({ code, ...p, cd: p.exam ? countdown(p.exam) : '' }))
+            .filter((c) => c.cd !== null)
+            .sort((a, b) => b.at - a.at)
+            .slice(0, 4);
+          if (items.length === 0) return;
+          const span = (cls, text) => { const el = document.createElement('span'); el.className = cls; if (text) el.textContent = text; return el; };
+          list.replaceChildren(...items.map((c) => {
+            const li = document.createElement('li');
+            li.dataset.code = c.code;
+            const a = document.createElement('a');
+            a.className = 'citem';
+            const done = Math.min(c.done.length, c.total);
+            a.href = c.next && done > 0 ? `/${c.code}/#t${c.next.rank}` : `/${c.code}/`;
+            const top = span('ctop', '');
+            top.append(span('ccode', c.code));
+            if (c.cd) top.append(span('cexam', c.cd));
+            const meter = span('cmeter', '');
+            meter.style.setProperty('--p', String(c.total > 0 ? done / c.total : 0));
+            meter.setAttribute('aria-hidden', 'true');
+            const count = done === 0 ? 'Not started' : done >= c.total ? 'All topics revised' : `${done} of ${c.total} topics revised`;
+            a.append(top, span('cname', c.name), meter, span('ccount', count));
+            if (c.next && done < c.total) a.append(span('cnext', `${done === 0 ? 'Start with' : 'Next up'}: #${c.next.rank} ${c.next.name}`));
+            const rm = document.createElement('button');
+            rm.type = 'button'; rm.className = 'cremove'; rm.dataset.remove = c.code;
+            rm.setAttribute('aria-label', `Remove ${c.code} ${c.name} from Continue revising`);
+            rm.title = 'Remove from Continue revising';
+            li.append(a, rm);
+            return li;
+          }));
+          sec.hidden = false;
+          list.dataset.hydrated = '1';
+        })();
+      </script>
     </div>
   </div>
   <div class="wrap home-stage">
@@ -138,7 +198,7 @@ const schemes = SCHEMES.map((sc) => ({ ...sc, tiles: tilesFor(sc.id) })).filter(
     }));
     list.closest('#continue')?.toggleAttribute('hidden', items.length === 0);
   };
-  renderContinue();
+  if (list && !list.dataset.hydrated) renderContinue();
   list?.addEventListener('click', (e) => {
     const rm = (e.target as Element | null)?.closest<HTMLButtonElement>('[data-remove]');
     if (!rm?.dataset.remove) return;
