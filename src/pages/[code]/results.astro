@@ -2,12 +2,23 @@
 import '@fontsource-variable/archivo/wght.css';
 import Base from '../../layouts/Base.astro';
 import { SITE } from '../../site.config.ts';
-import { coverage, examName, forecastCommit, maxMarks, methods, paperLinks, questions, results, resultsDescription, resultsPath, topicCut } from '../../lib/pccst503-results.ts';
+import { REVIEWS, coverage, examName, methods, results, resultsDescription, resultsPath } from '../../lib/exam-reviews.ts';
+import type { Review } from '../../lib/exam-reviews.ts';
 
-const [topics, sets, combined] = results;
-const headline = 'PCCST503 Machine Learning forecast accuracy: November 2026 KTU exam';
-const published = '2026-12-02';
-const url = new URL(resultsPath, Astro.site).href;
+export function getStaticPaths() {
+  return REVIEWS.map((review) => ({ params: { code: review.code }, props: { review } }));
+}
+
+interface Props { review: Review }
+const { review } = Astro.props;
+const { code, maxMarks, topicCut, paperLinks, published, updated, questions } = review;
+const exam = examName(review);
+const description = resultsDescription(review);
+const scores = results(review);
+const [topics, sets, combined] = scores;
+const headline = `${code} ${review.name} forecast accuracy: ${review.session} KTU exam`;
+const longDate = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const url = new URL(resultsPath(review), Astro.site).href;
 const authorUrl = new URL('/about/', Astro.site).href;
 const article = JSON.stringify({
   '@context': 'https://schema.org',
@@ -15,33 +26,37 @@ const article = JSON.stringify({
   '@id': `${url}#review`,
   mainEntityOfPage: { '@id': url },
   headline,
-  description: resultsDescription,
+  description,
   datePublished: published,
+  ...(updated && { dateModified: updated }),
   author: { '@type': 'Organization', name: SITE.name, url: authorUrl },
-  about: { '@type': 'Thing', name: examName },
+  about: { '@type': 'Thing', name: exam },
 }).replace(/</g, '\\u003c');
+const partAMax = review.partA.count * review.partA.marks;
+const partBMax = combined.modules.length * review.moduleMarks;
 const sections = [
-  { label: 'Part A', max: 24, marks: results.map((result) => result.compulsory) },
+  { label: 'Part A', max: partAMax, marks: scores.map((result) => result.compulsory) },
   ...combined.modules.map((_, index) => ({
-    label: `Part B · Module ${index + 1}`, max: 9, marks: results.map((result) => result.modules[index]),
+    label: `Part B · Module ${index + 1}`, max: review.moduleMarks, marks: scores.map((result) => result.modules[index]),
   })),
 ];
 ---
-<Base title={`${headline} | KTUPredict`} description={resultsDescription}>
+<Base title={`${headline} | KTUPredict`} description={description}>
   <script slot="head" type="application/ld+json" is:inline set:html={article} />
   <article class="wrap results">
     <header>
-      <a class="back" href="/PCCST503/"><span aria-hidden="true">←</span> Back to the forecast</a>
-      <p class="context">PCCST503 · November 2026 · 2024 Scheme</p>
+      <a class="back" href={`/${code}/`}><span aria-hidden="true">←</span> Back to the forecast</a>
+      <p class="context">{code} · {review.session} · 2024 Scheme</p>
       <h1>{headline}</h1>
-      <p class="intro">On the actual {examName}, KTUPredict’s top {topicCut} topics covered <strong>{topics.total}/{maxMarks} ({topics.percent}%)</strong> of the marks. The two predicted papers alone covered <strong>{sets.total}/{maxMarks} ({sets.percent}%)</strong>. Together, they covered <strong>{combined.total}/{maxMarks} ({combined.percent}%)</strong>.</p>
-      <p class="byline">Reviewed by <a href="/about/">{SITE.name}</a> · Published <time datetime={published}>2 December 2026</time></p>
+      <p class="intro">On the actual {exam}, KTUPredict’s top {topicCut} topics covered <strong>{topics.total}/{maxMarks} ({topics.percent}%)</strong> of the marks. The two {review.papers} papers alone covered <strong>{sets.total}/{maxMarks} ({sets.percent}%)</strong>. Together, they covered <strong>{combined.total}/{maxMarks} ({combined.percent}%)</strong>.</p>
+      {review.note && <p class="intro">{review.note}</p>}
+      <p class="byline">Reviewed by <a href="/about/">{SITE.name}</a> · Published <time datetime={published}>{longDate(published)}</time>{updated && <> · Updated <time datetime={updated}>{longDate(updated)}</time></>}</p>
     </header>
 
     <section aria-labelledby="coverage-heading">
       <h2 id="coverage-heading">Marks covered out of {maxMarks}</h2>
       <div class="scores">
-        {results.map((result) => (
+        {scores.map((result) => (
           <div class:list={['score', { combined: result.key === 'combined' }]}>
             <h3>{result.label}</h3>
             <p class="figure"><strong>{result.total}<span>/{maxMarks}</span></strong><span>{result.percent}%</span></p>
@@ -50,7 +65,7 @@ const sections = [
           </div>
         ))}
       </div>
-      <p class="takeaway">Adding the predicted sets to the ranked topics picked up <strong>{combined.total - topics.total} more marks</strong>, all from the single-layer perceptron question (Q6).</p>
+      <p class="takeaway">Adding the {review.papers} papers to the ranked topics picked up <strong>{combined.total - topics.total} more marks</strong>, {review.takeaway}.</p>
     </section>
 
     <section aria-labelledby="sections-heading">
@@ -68,8 +83,8 @@ const sections = [
     <section aria-labelledby="method-heading" class="method">
       <h2 id="method-heading">How we scored it</h2>
       <p><strong>Full</strong> gets the entire printed mark value when the source covers the requested explanation or worked method. A new dataset or wording can still be a full match. <strong>Related</strong> means some relevant material was present, but a required step or concept was missing; it gets zero. <strong>Miss</strong> means no qualifying match in that source.</p>
-      <p>Part A counts all eight compulsory questions (24 marks). For Part B, we add the covered sub-question marks within each option and take the better option in each module (up to 36 marks). The combined score joins the sources question by question before picking the better options. The result is coverage estimated from the published material, with no credit for partial answers.</p>
-      <p>Sources: the <a href="/PCCST503/#topics">ranked list</a>, <a href={paperLinks[0]}>Set 1 PDF</a>, <a href={paperLinks[1]}>Set 2 PDF</a> and the five-page university paper (02PCCST503112602). We used the <a href={`https://github.com/justhashim/ktupredict/commit/${forecastCommit}`}>original forecast release</a> as the baseline.</p>
+      <p>Part A counts all {review.partA.count} compulsory questions ({partAMax} marks). For Part B, we add the covered sub-question marks within each option and take the better option in each module (up to {partBMax} marks). The topic score uses the top {topicCut} of {review.topicCount} ranked topics, the top 60% of the list; a topic below that cut earns nothing even when it covers the question. The combined score joins the sources question by question before picking the better options. The result is coverage estimated from the published material, with no credit for partial answers.</p>
+      <p>Sources: the <a href={`/${code}/#topics`}>ranked list</a>, <a href={paperLinks[0]}>Set 1 PDF</a>, <a href={paperLinks[1]}>Set 2 PDF</a> and {review.paper}. We used the <a href={`https://github.com/justhashim/ktupredict/commit/${review.forecastCommit}`}>forecast as published before the exam</a> as the baseline.</p>
     </section>
 
     <section aria-labelledby="questions-heading">
@@ -87,7 +102,7 @@ const sections = [
                     <dt>{method.short}</dt>
                     <dd data-status={status}>
                       <strong>{status}</strong>
-                      {method.key === 'topics' && question.topic && <a href={`/PCCST503/#t${question.topic.refs.slice(1)}`}> Topic {question.topic.refs}</a>}
+                      {method.key === 'topics' && question.topic && <a href={`/${code}/#t${question.topic.refs.slice(1)}`}> Topic {question.topic.refs}</a>}
                       {method.key === 'sets' && question.sets && <span> · {question.sets.refs}</span>}
                     </dd>
                   </div>
