@@ -5,6 +5,7 @@ import StarIcon from '../components/StarIcon.astro';
 import Base from '../layouts/Base.astro';
 import { AUTHOR, REPO_URL, SUPPORT } from '../site.config.ts';
 
+const defaultAmount = 20;
 const defaultNote = 'KTUPredict chaya';
 const tips = [
   { label: 'Chaya', amount: 20 },
@@ -12,7 +13,7 @@ const tips = [
   { label: 'Biriyani', amount: 100 },
   { label: 'Mandhi', amount: 250 },
 ];
-const paymentUrl = `upi://pay?pa=${encodeURIComponent(SUPPORT.upiId)}&pn=${encodeURIComponent(AUTHOR.name)}&tn=${encodeURIComponent(defaultNote)}&cu=INR`;
+const paymentUrl = `upi://pay?pa=${encodeURIComponent(SUPPORT.upiId)}&pn=${encodeURIComponent(AUTHOR.name)}&am=${defaultAmount.toFixed(2)}&tn=${encodeURIComponent(defaultNote)}&cu=INR`;
 const qr = `data:image/svg+xml,${encodeURIComponent(renderSVG(paymentUrl, { border: 4, ecc: 'M' }))}`;
 ---
 <Base title="Buy me a chaya | KTUPredict" description="Support KTUPredict with an optional tip via UPI." noindex ads={false}>
@@ -20,39 +21,40 @@ const qr = `data:image/svg+xml,${encodeURIComponent(renderSVG(paymentUrl, { bord
     <header>
       <span class="chai-mark"><ChaiIcon size={28} /></span>
       <h1>Buy me a chaya</h1>
-      <p class="lede">If KTUPredict saved you time before an exam, a chaya helps me keep new forecasts coming</p>
+      <p class="lede">Built solo by {AUTHOR.name} for KTU students — free, no paywalls, no sign-up. Hosting and exam-week traffic cost money; if KTUPredict saved you time, a ₹20 chaya helps keep new forecasts coming.</p>
     </header>
 
     <section class="payment" aria-labelledby="pay-heading">
       <div class="payment-details">
         <h2 id="pay-heading">Send a tip via UPI</h2>
-        <p>Send an optional tip to {AUTHOR.name}.</p>
+        <p>Even ₹20 from a few students each exam covers server and build costs for the semester.</p>
         <div id="tip-options" hidden>
           <fieldset>
             <legend>Suggested amounts</legend>
             <div class="amount-options">
               {tips.map(({ label, amount }) => (
                 <label>
-                  <input class="sr-only" type="radio" name="tip-amount" value={amount.toFixed(2)} />
+                  <input class="sr-only" type="radio" name="tip-amount" value={amount.toFixed(2)} checked={amount === defaultAmount} />
                   <span class="amount-option"><span>{label}</span> <span>₹{amount}</span></span>
                 </label>
               ))}
               <label class="any-amount">
-                <input class="sr-only" type="radio" name="tip-amount" value="" checked />
+                <input class="sr-only" type="radio" name="tip-amount" value="" />
                 <span class="amount-option">Any amount</span>
               </label>
             </div>
           </fieldset>
           <div class="note-field">
-            <label for="tip-note">Payment note <span>(optional)</span></label>
+            <label for="tip-note">Payment note <span>(optional — add your course or college)</span></label>
             <input id="tip-note" type="text" value={defaultNote} maxlength="50" autocomplete="off" />
           </div>
         </div>
         <div class="mobile-payment">
           <a id="pay-link" class="btn pay" href={paymentUrl}>Open UPI app</a>
-          <p id="ios-payment-note" hidden>Requires Google Pay on iPhone or iPad.</p>
+          <p id="ios-payment-note" hidden>Opens Google Pay on iPhone or iPad — or copy the UPI ID below for PhonePe, Paytm, or any UPI app.</p>
+          <p class="mobile-fallback">If the button fails or shows a bank limit error, copy the UPI ID below and paste it in your UPI app.</p>
         </div>
-        <div class="desktop-payment">
+        <div class="upi-fallback">
           <div class="upi">
             <p><strong>UPI ID</strong><br /><code id="support-upi-id">{SUPPORT.upiId}</code></p>
             <button id="copy-upi" type="button" hidden>Copy UPI ID</button>
@@ -89,6 +91,7 @@ const qr = `data:image/svg+xml,${encodeURIComponent(renderSVG(paymentUrl, { bord
       || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
     if (isIOS) {
       document.getElementById('ios-payment-note')?.removeAttribute('hidden');
+      document.querySelector('.mobile-fallback')?.setAttribute('hidden', '');
       payLink.setAttribute('aria-describedby', 'ios-payment-note');
     }
     const updatePayment = () => {
