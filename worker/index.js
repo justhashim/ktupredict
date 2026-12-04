@@ -53,7 +53,7 @@ async function trending(request, env, ctx) {
   const res = new Response(JSON.stringify({ courses }), {
     headers: {
       'Content-Type': 'application/json',
-      'Cache-Control': `public, max-age=${TRENDING_TTL}`,
+      'Cache-Control': `public, max-age=${TRENDING_TTL}, stale-while-revalidate=${TRENDING_TTL * 4}`,
       'X-Robots-Tag': 'noindex',
       'X-Content-Type-Options': 'nosniff',
       'Referrer-Policy': 'strict-origin-when-cross-origin',

@@ -200,3 +200,9 @@ html.focus-on { scroll-padding-bottom: calc(140px + env(safe-area-inset-bottom, 
 /* spaced review: a topic revised two or more days ago asks to be looked at again */
 .course-page .done-toggle.is-due { background: var(--surface); border-color: var(--caution); color: var(--caution); }
 .course-page .topic.is-done.is-due .tname { color: var(--fg); }
+
+/* Defer layout and paint for off-screen topic rows on long course pages */
+.course-page .board > .topic:nth-child(n + 8) {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 9rem;
+}

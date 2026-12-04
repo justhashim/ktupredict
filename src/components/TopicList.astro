@@ -2,6 +2,7 @@
 import type { Topic } from '../lib/courses.ts';
 import TopicRow from './TopicRow.astro';
 import { topicIds } from '../scripts/progress.ts';
+import '../styles/leaderboard.css';
 interface Props { topics: Topic[]; code: string; archive?: boolean; exam?: string; cut?: { n: number; score: number; total: number } | null; firstExam?: boolean; practiceForecast?: boolean; modules?: number }
 const { topics, code, archive = false, exam = '', cut = null, firstExam = false, practiceForecast = false, modules = 0 } = Astro.props;
 const availableModules = Array.from({ length: modules }, (_, i) => i + 1)
