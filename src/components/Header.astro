@@ -4,6 +4,8 @@ import Logo from './Logo.astro';
 import { RESULTS_URL, SUPPORT } from '../site.config.ts';
 const navLinks = [
   { href: RESULTS_URL, label: 'Results' },
+  { href: '/#browse', label: 'Branches' },
+  { href: '/news/', label: "What's new" },
   { href: '/about/', label: 'About' },
 ];
 const themes = [
@@ -278,11 +280,11 @@ const themes = [
   .dark { --swatch-bg: #0b0d11; --swatch-foot: #272c38; }
   .system { background: linear-gradient(90deg, #f7f8fa 50%, #0b0d11 50%); box-shadow: none; }
 
-  @media (min-width: 840px) {
+  @media (min-width: 960px) {
     .desktop-nav { display: flex; gap: 4px; }
     .nav-trigger, .site-menu:popover-open { display: none; }
   }
-  @media (max-width: 839px) {
+  @media (max-width: 959px) {
     .search-trigger { min-width: 0; padding-inline: 12px; }
     .search-trigger .long, .search-trigger kbd { display: none; }
     .search-trigger .short { display: inline; }
