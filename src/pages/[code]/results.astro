@@ -498,20 +498,20 @@ const pct = (part: number, whole: number) => (whole > 0 ? Math.round((part / who
   .q-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
   .q-tools[data-js] { visibility: hidden; }
   .q-tools[data-js][data-ready] { visibility: visible; }
-  .seg { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; background: var(--surface-2); border-radius: var(--r-ctl); }
+  .seg { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; border: 1px solid var(--line); background: var(--surface-2); border-radius: var(--r-ctl); }
   .seg button {
     min-height: 44px;
     padding: 0 12px;
-    border: 0;
+    border: 1px solid transparent;
     border-radius: 6px;
     background: transparent;
     color: var(--muted);
-    font: 600 var(--fs-xs)/1 var(--font);
+    font: 500 var(--fs-xs)/1 var(--font);
     cursor: pointer;
-    transition: background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+    transition: background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease);
   }
   .seg button:hover { color: var(--fg); }
-  .seg button[aria-pressed="true"] { background: var(--surface); color: var(--fg); box-shadow: 0 1px 2px rgb(0 0 0 / 0.08); }
+  .seg button[aria-pressed="true"] { background: var(--surface); border-color: color-mix(in srgb, var(--line) 85%, transparent); color: var(--fg); font-weight: 600; box-shadow: 0 1px 2px rgb(0 0 0 / 0.08); }
   .filter-status { font-size: var(--fs-xs); color: var(--muted); }
 
   .questions { list-style: none; display: grid; gap: 12px; margin: 0; padding: 0; }

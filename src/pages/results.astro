@@ -23,21 +23,21 @@ const pct = (score: number, total: number) => (total > 0 ? Math.round((score / t
         <nav class="tier-stats" aria-label="Evidence tiers">
           {reviewCount > 0 && (
             <a class="tier-stat primary" href="#exam-results">
-              <span class="tier-val">{reviewCount}</span>
+              <span class="tier-top"><span class="tier-val">{reviewCount}</span><span class="tier-go" aria-hidden="true">↓</span></span>
               <span class="tier-lbl">Exam reviews</span>
               <span class="tier-sub">Checked on real KTU papers</span>
             </a>
           )}
           {tested.length > 0 && (
             <a class="tier-stat" href="#past-paper-tests">
-              <span class="tier-val">{tested.length}</span>
+              <span class="tier-top"><span class="tier-val">{tested.length}</span><span class="tier-go" aria-hidden="true">↓</span></span>
               <span class="tier-lbl">Past-paper tests</span>
               <span class="tier-sub">Rolling backtest averages</span>
             </a>
           )}
           {unscored.length > 0 && (
             <a class="tier-stat" href="#unscored">
-              <span class="tier-val">{unscored.length}</span>
+              <span class="tier-top"><span class="tier-val">{unscored.length}</span><span class="tier-go" aria-hidden="true">↓</span></span>
               <span class="tier-lbl">No score yet</span>
               <span class="tier-sub">First-exam or syllabus-led</span>
             </a>
@@ -86,10 +86,10 @@ const pct = (score: number, total: number) => (total > 0 ? Math.round((score / t
             const randomPct = pct(archive.random, archive.total);
             const delta = archive.score - archive.random;
             return (
-              <li class="card featured">
+              <li class="card">
                 <div class="card-top">
                   <span class="code">{course.code}</span>
-                  <span class="badge">{archive.exam}</span>
+                  <span class="badge">{archive.exam} · Topics only</span>
                 </div>
                 <h3><a href={`/${course.code}/#how-we-did`}>{course.name}</a></h3>
                 <p class="meta">{archive.exam} KTU exam · {builtBeforeExam(course) ? 'Pre-exam forecast' : 'Forecast rebuilt without the exam paper'}</p>
@@ -133,7 +133,7 @@ const pct = (score: number, total: number) => (total > 0 ? Math.round((score / t
               <li class="card">
                 <div class="card-top">
                   <span class="code">{course.code}</span>
-                  {delta > 0 && <span class="badge gain">+{delta} marks vs random</span>}
+                  {delta > 0 && <span class="badge gain">+{delta} {delta === 1 ? 'mark' : 'marks'} vs random</span>}
                 </div>
                 <h3><a href={`/${course.code}/#confidence`}>{course.name}</a></h3>
                 <dl class="bars">
@@ -231,7 +231,10 @@ const pct = (score: number, total: number) => (total > 0 ? Math.round((score / t
   .tier-stat.primary { border-inline-start: 3px solid var(--accent); }
   .tier-stat:hover { border-color: var(--accent); background: var(--surface-2); }
   .tier-stat:active { transform: scale(0.99); }
+  .tier-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
   .tier-val { font: 700 var(--fs-xl)/1.1 var(--display); color: var(--fg); font-variant-numeric: tabular-nums; }
+  .tier-go { font-size: var(--fs-xs); font-weight: 600; color: var(--muted); transition: transform var(--t-fast) var(--ease), color var(--t-fast) var(--ease); }
+  .tier-stat:hover .tier-go { color: var(--accent); transform: translateY(2px); }
   .tier-lbl { font: 600 0.9375rem/1.3 var(--font); color: var(--fg); margin-top: 2px; }
   .tier-sub { font-size: var(--fs-xs); color: var(--muted); }
 

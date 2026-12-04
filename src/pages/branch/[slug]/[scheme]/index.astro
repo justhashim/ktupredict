@@ -14,7 +14,9 @@ export function getStaticPaths() {
 const b = branchBySlug(Astro.params.slug!)!;
 const sc = schemeById(Astro.params.scheme!)!;
 const ready = new Set([...getLiveCourses(), ...getArchiveCourses()].map((c) => c.code));
-const entries = getCatalogue().filter((e) => e.branches.includes(b.name) && e.scheme === sc.id);
+const cat = getCatalogue().filter((e) => e.branches.includes(b.name));
+const availableSchemes = SCHEMES.filter((s) => cat.some((e) => e.scheme === s.id));
+const entries = cat.filter((e) => e.scheme === sc.id);
 const sems = SEMESTERS.map((s) => {
   const list = entries.filter((e) => e.semester === s);
   return { sem: s, n: Number(s.slice(1)), count: list.length, ready: list.filter((e) => ready.has(e.code)).length };
@@ -28,9 +30,16 @@ const sems = SEMESTERS.map((s) => {
         <span class="icon"><BranchIcon icon={b.slug} size={20} /></span>
         <div>
           <h1>{b.name}</h1>
-          <p class="sub">{sc.label}: {entries.length} courses across {sems.length} semesters. Pick a semester. <a href={`/branch/${b.slug}/`}>Change scheme</a></p>
+          <p class="sub">{sc.label}: {entries.length} courses across {sems.length} semesters. Pick a semester.</p>
         </div>
       </div>
+      {availableSchemes.length > 1 && (
+        <nav class="seg-track scheme-switch" aria-label="Scheme">
+          {availableSchemes.map((s) => (
+            <a class="seg-item" href={`/branch/${b.slug}/${s.id}/`} aria-current={s.id === sc.id ? 'page' : undefined}>{s.label}</a>
+          ))}
+        </nav>
+      )}
     </header>
     <ul class="semgrid">
       {sems.map((s) => (
@@ -47,7 +56,8 @@ const sems = SEMESTERS.map((s) => {
 </Base>
 <style>
   @media (max-width: 479px) { .title > .icon { display: none; } }
-  .bhead { display: grid; gap: 16px; }
+  .bhead { display: grid; gap: 16px; justify-items: start; }
+  .scheme-switch { margin-top: 4px; }
   .title { display: flex; gap: 16px; align-items: center; }
   .icon { flex: none; display: grid; place-items: center; width: 36px; height: 36px; color: var(--muted); align-self: start; }
   .title h1 { margin-bottom: 4px; font-weight: 600; }
