@@ -1,4 +1,6 @@
 ---
+import fs from 'node:fs';
+import path from 'node:path';
 import Base from '../layouts/Base.astro';
 import ExamResultsSummary from '../components/ExamResultsSummary.astro';
 import Headline from '../components/Headline.astro';
@@ -10,6 +12,7 @@ import CourseDocs from '../components/CourseDocs.astro';
 import { getCourseDocs } from '../lib/docs.ts';
 import RequestButton from '../components/RequestButton.astro';
 import ShareButton from '../components/ShareButton.astro';
+import WhatsAppIcon from '../components/WhatsAppIcon.astro';
 import SupportCard from '../components/SupportCard.astro';
 import { FORM } from '../site.config.ts';
 import { BRANCHES } from '../lib/branches.ts';
@@ -20,6 +23,7 @@ import { maxMarks as mlMaxMarks, results as mlResults, resultsPath as mlResultsP
 import type { Course, CatalogueEntry } from '../lib/courses.ts';
 import { orderKey } from '../scripts/progress.ts';
 import { pastOrders } from '../lib/topic-orders.ts';
+import { buildSharePayload } from '../lib/share.ts';
 
 export function getStaticPaths() {
   const courses = getCourses();
@@ -53,9 +57,11 @@ const pastOrderJson = course ? JSON.stringify(pastOrders(course.code, topicOrder
 const firstTopic = (course?.topics ?? []).reduce<NonNullable<typeof course>['topics'][number] | undefined>((a, t) => (!a || t.rank < a.rank ? t : a), undefined);
 const branches = (entry ?? course)!.branches;
 const branch = BRANCHES.find((b) => branches.includes(b.name))?.slug;
-const shareName = (course ? `${code} ${name} exam forecast` : `${code} ${name} on KTUPredict`).replace(/[<>]/g, '');
 const pageUrl = new URL(`/${code}/`, Astro.site).href;
-const waHref = `https://wa.me/?text=${encodeURIComponent(`${shareName}: ${pageUrl}`)}`;
+const { title: shareName, summary: shareSummary, waHref } = buildSharePayload({ code, name, course, pageUrl });
+const hasCourseOg = !!course && fs.existsSync(path.resolve('public', 'og', `${code}.png`));
+const ogImage = hasCourseOg ? `/og/${code}.png` : undefined;
+const ogAlt = hasCourseOg ? `${code} ${name}: ${shareSummary}` : undefined;
 const jumps = [
   archive?.archive && { id: 'how-we-did', label: 'Exam results' },
   { id: 'topics', label: 'Ranked topics' },
@@ -80,7 +86,7 @@ const description = course && hasMlResults
   ? `${name} (${code}): ranked topics, notes pages and ${course.backup ? 'two predicted papers' : 'a predicted paper'} for the KTU exam.`
   : `${name} (${code}): not ready yet. Request it and the most-requested KTU courses get forecast next.`;
 ---
-<Base title={title} description={description} noindex={!course} newsCourse={{ code, semester: (course ?? entry)!.semester, branches, scheme: (course ?? entry)!.scheme }}>
+<Base title={title} description={description} noindex={!course} ogImage={ogImage} ogAlt={ogAlt} newsCourse={{ code, semester: (course ?? entry)!.semester, branches, scheme: (course ?? entry)!.scheme }}>
   <div class:list={['wrap', 'course-page', { course: !!course }]}>
     <a class="courses-back" href="/#search">
       <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7" /><path d="M19 12H5" /></svg>
@@ -166,11 +172,12 @@ const description = course && hasMlResults
         <nav class="jump" aria-label="Jump to section">
           {hasMlResults && <a class="exam-results-link" href={mlResultsPath}>Nov 2026 exam results <span aria-hidden="true">↗</span></a>}
           {jumps.map((jump) => jump && <a href={`#${jump.id}`}>{jump.label}</a>)}
+          {!archive && <span class="jump-trend" data-course-trending={code} hidden>Trending with students (48h)</span>}
         </nav>
         </div>
         {(hasPapers || hasDocs) && (
           <div class="c-rail"><div class="rail-stack">
-            {hasPapers && <CourseRail c={course} archive={!!archive} asOf={asOf} />}
+            {hasPapers && <CourseRail c={course} archive={!!archive} asOf={asOf} share={{ href: waHref, title: shareName, url: pageUrl }} />}
             <CourseDocs code={code} />
           </div></div>
         )}
@@ -238,6 +245,7 @@ const description = course && hasMlResults
         <nav class="course-links" aria-label="Course actions">
           <ShareButton href={waHref} title={shareName} url={pageUrl} surface="page" />
           {!archive && <a href={FORM.url} rel="noopener noreferrer" target="_blank">Request another course<span class="sr-only"> (opens in a new tab)</span></a>}
+          {!archive && <span class="course-trend" data-course-trending={code} hidden>Trending with students (48h)</span>}
         </nav>
         {!archive && course.topics.length > 0 && (
           <div class="focus-bar" data-focus-bar role="region" aria-label="Focus session" hidden>
@@ -251,6 +259,11 @@ const description = course && hasMlResults
             <p class="fb-msg" data-focus-msg aria-live="polite"></p>
             <div class="fb-actions">
               <button type="button" class="fb-btn fb-primary" data-focus-done hidden>Mark revised</button>
+              <a class="fb-btn fb-share" data-focus-share data-share data-share-title={shareName} data-share-url={pageUrl} href={waHref} rel="noopener noreferrer" target="_blank" hidden>
+                <WhatsAppIcon size={15} />
+                <span>Share<span class="sr-only"> with your friends</span></span>
+                <span class="sr-only"> (opens in a new tab)</span>
+              </a>
               <button type="button" class="fb-btn" data-focus-pause>Pause</button>
               <button type="button" class="fb-btn fb-quiet" data-focus-end>End</button>
             </div>
@@ -287,6 +300,7 @@ const description = course && hasMlResults
 </Base>
 <script>
   import '../scripts/focus.ts';
+  import { loadTrending } from '../scripts/trending.ts';
 
   const details = document.querySelector<HTMLDetailsElement>('#confidence');
   if (details) {
@@ -296,6 +310,14 @@ const description = course && hasMlResults
     document.querySelector('.jump [href="#confidence"]')?.addEventListener('click', () => { details.open = true; });
     window.addEventListener('hashchange', reveal);
     reveal();
+  }
+
+  const trendEls = [...document.querySelectorAll<HTMLElement>('[data-course-trending]')];
+  const trendCode = trendEls[0]?.dataset.courseTrending;
+  if (trendCode) {
+    loadTrending().then((codes) => {
+      if (codes.includes(trendCode)) trendEls.forEach((el) => { el.hidden = false; });
+    });
   }
 </script>
 <style>
@@ -398,6 +420,9 @@ const description = course && hasMlResults
   .fb-btn { min-height: 40px; padding: 0 14px; border: 1px solid var(--ink-line); border-radius: var(--r-ctl); background: var(--ink-raise); color: var(--ink-fg); font: 600 .875rem var(--font); cursor: pointer; }
   .fb-btn:hover { border-color: var(--ink-muted); }
   .fb-btn[hidden] { display: none; }
+  .fb-share { display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none; border-color: color-mix(in srgb, #25d366 48%, var(--ink-line)); }
+  .fb-share:hover { border-color: #25d366; color: var(--ink-fg); }
+  .fb-share :global(.wa-icon) { color: #25d366; flex: none; }
   .fb-primary { background: var(--hl); border-color: var(--hl); color: var(--hl-fg); }
   .fb-quiet { background: transparent; border-color: transparent; color: var(--ink-muted); }
   .focus-bar.is-finished .fb-msg { color: var(--ink-fg); }
@@ -428,6 +453,11 @@ const description = course && hasMlResults
   .jump a:hover { background: var(--surface-2); color: var(--fg); }
   .jump a.exam-results-link { gap: 8px; background: var(--surface-2); color: var(--accent); }
   .jump a.exam-results-link:hover { color: var(--fg); }
+  .jump-trend { display: none; }
+  @media (min-width: 720px) {
+    .jump-trend:not([hidden]) { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin-inline-start: auto; font: 600 .8125rem/1 var(--font); color: var(--muted); white-space: nowrap; }
+    .jump-trend::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--success); }
+  }
   @media (max-width: 599px) {
     .course-page { gap: 16px; }
     .jump { gap: 0; }
@@ -454,6 +484,9 @@ const description = course && hasMlResults
   .guide-link:hover { color: var(--fg); }
   .course-links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; border-top: 1px solid var(--line); padding-top: 16px; }
   .course-links a:not(.share) { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+  .course-trend:not([hidden]) { display: inline-flex; align-items: center; gap: 6px; font: 600 .8125rem/1.3 var(--font); color: var(--muted); }
+  .course-trend::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--success); }
+  @media (min-width: 720px) { .course-trend { display: none; } }
   .mnotes { margin: 0; padding-left: 1.2rem; max-width: 66ch; }
   .plan-block { display: grid; gap: 8px; padding-top: 12px; border-top: 1px solid var(--line); }
   .plan-block h3 { font-size: var(--fs-base); }

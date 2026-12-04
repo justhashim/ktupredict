@@ -1,10 +1,16 @@
 ---
 import ChaiIcon from './ChaiIcon.astro';
+import WhatsAppIcon from './WhatsAppIcon.astro';
 import type { Course } from '../lib/courses.ts';
 import { SUPPORT } from '../site.config.ts';
 
-interface Props { c: Course; archive?: boolean; asOf?: string }
-const { c, archive = false, asOf = 'as predicted' } = Astro.props;
+interface Props {
+  c: Course;
+  archive?: boolean;
+  asOf?: string;
+  share?: { href: string; title: string; url: string };
+}
+const { c, archive = false, asOf = 'as predicted', share } = Astro.props;
 const sheets = [
   c.pdf.set1 && { href: c.pdf.set1, id: 'predicted', n: 1, desc: c.practice_forecast ? 'Priority topics' : c.first_exam ? 'Adapted model paper' : 'Most repeated past questions' },
   c.pdf.set2 && { href: c.pdf.set2, id: 'backup', n: 2, desc: 'More practice questions' },
@@ -25,19 +31,27 @@ const sheets = [
     ))}
   </div>
   {!archive && (
-    <p class="rail-chai" data-rail-chai hidden>
-      <ChaiIcon size={15} />
-      <span>Got your paper? <a href={SUPPORT.url}>Buy me a chaya</a></span>
-    </p>
+    <>
+      <p class="rail-chai" data-rail-chai hidden>
+        <ChaiIcon size={15} />
+        <span>Got your paper? <a href={SUPPORT.url}>Buy me a chaya</a></span>
+      </p>
+      {share && (
+        <p class="rail-chai rail-share" data-rail-share hidden>
+          <WhatsAppIcon size={15} />
+          <span>Helping a friend? <a href={share.href} rel="noopener noreferrer" target="_blank" data-share data-share-title={share.title} data-share-url={share.url}>Send papers on WhatsApp<span class="sr-only"> (opens in a new tab)</span></a></span>
+        </p>
+      )}
+    </>
   )}
 </aside>
 {!archive && <script>
   const rail = document.querySelector<HTMLElement>('#papers');
-  const prompt = rail?.querySelector<HTMLElement>('[data-rail-chai]');
-  if (rail && prompt) {
+  const prompts = rail?.querySelectorAll<HTMLElement>('[data-rail-chai], [data-rail-share]');
+  if (rail && prompts && prompts.length > 0) {
     rail.addEventListener('click', (event) => {
       if ((event.target as Element | null)?.closest('a.paper-link[data-set]')) {
-        prompt.hidden = false;
+        prompts.forEach((el) => { el.hidden = false; });
       }
     });
   }
@@ -64,6 +78,8 @@ const sheets = [
     color: var(--muted);
   }
   .rail-chai :global(.chai-icon) { flex: none; color: var(--caution); }
+  .rail-chai :global(.wa-icon) { flex: none; color: light-dark(#15803d, #25d366); }
+  .rail-share:not([hidden]) { margin-top: 0; border-top-style: dashed; }
   .rail-chai a {
     display: inline-flex;
     align-items: center;
