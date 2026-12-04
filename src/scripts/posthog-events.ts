@@ -28,7 +28,8 @@ export function trackPostHogEvents(): void {
     if (!(event.target instanceof Element)) return;
     const button = event.target.closest<HTMLButtonElement>('button#copy-upi');
     if (button) {
-      capture('upi_copied', { path });
+      const amount = document.querySelector<HTMLInputElement>('input[name="tip-amount"]:checked')?.value || 'any';
+      capture('upi_copied', { path, amount });
       return;
     }
 
@@ -40,7 +41,8 @@ export function trackPostHogEvents(): void {
       try { requested = new URL(link.href).searchParams.get(FORM.code) || course; } catch {}
       capture('course_requested', { course: requested, path });
     } else if (link.matches('#pay-link')) {
-      capture('upi_opened', { path });
+      const amount = document.querySelector<HTMLInputElement>('input[name="tip-amount"]:checked')?.value || 'any';
+      capture('upi_opened', { path, amount });
     } else if (link.matches('[data-share]')) {
       capture('course_shared', { course, path });
     } else if (link.origin === location.origin && link.pathname === SUPPORT.url) {
