@@ -1,5 +1,14 @@
 [
  {
+  "id": "2026-12-05-pecst522",
+  "date": "2026-12-05",
+  "kind": "course",
+  "code": "PECST522",
+  "name": "Artificial Intelligence",
+  "text": "important topics and 1 practice paper",
+  "url": "/PECST522/"
+ },
+ {
   "id": "2026-12-03-gaest305",
   "date": "2026-12-03",
   "kind": "course",
