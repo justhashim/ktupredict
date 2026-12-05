@@ -1,0 +1,2328 @@
+{
+ "code": "PECST525",
+ "name": "Data Mining",
+ "old_codes": [
+  "CST466"
+ ],
+ "branches": [
+  "Computer Science and Engineering"
+ ],
+ "semester": "S5",
+ "scheme": "2024",
+ "status": "live",
+ "generated": "2026-12-05",
+ "skill_version": null,
+ "pattern": {
+  "part_a": 8,
+  "part_a_marks": 3,
+  "part_b_marks": 9,
+  "modules": 4,
+  "total": 60
+ },
+ "headline": {
+  "n": 15,
+  "of": 29,
+  "score": 48,
+  "random": 43,
+  "total": 60,
+  "basis": "backtest",
+  "share": "60%",
+  "holdout": {
+   "paper": "Model Paper Nov 2026",
+   "share": "60%",
+   "pct": 73.33333333333333,
+   "random_pct": 69.08333333333333,
+   "gain_pp": 3.295833333333335,
+   "optimistic": false
+  }
+ },
+ "topics": [
+  {
+   "rank": 1,
+   "name": "Apriori Algorithm, Efficiency Improvements, Partitioning, DIC and Pincer Search",
+   "module": 4,
+   "tier": "must",
+   "asked": 8,
+   "papers": 8,
+   "notes": [
+    {
+     "module": 4,
+     "pages": "5-8",
+     "url": "https://drive.google.com/file/d/1ocH8o3g2IDp4KLyrCsiCKlYwOdhXgIDx/view",
+     "file": null
+    }
+   ],
+   "marks": 184,
+   "past": [
+    {
+     "session": "Model Paper Nov 2026",
+     "marks": 5,
+     "text": "A database has six transactions. Let minimum support be 33.33% and minimum confidence be 60% .\n\n| Transaction ID | Items |\n| --- | --- |\n| T1 | Cake,Bread,Jam |\n| T2 | Cake,Bread |\n| T3 | Cake,Coke,Chi[CLIPPED] | (Figure: Note: T3 is clipped at the bottom of page 4 (PECST525_model-5.jpg) and T4–T6 are blank/missing in the scan at the top of page 5 (PECST525_model-6.jpg).)\n\nFind frequent item set using Apriori algorithm and generate strong association rules from the dataset."
+    },
+    {
+     "session": "Sep 2026",
+     "marks": 6,
+     "text": "Demonstrate how the Pincer Search Algorithm works with an example."
+    },
+    {
+     "session": "Sep 2026",
+     "marks": 6,
+     "text": "Discuss the partitioning algorithm for finding large itemset and compare its performance with Apriori algorithm."
+    },
+    {
+     "session": "Sep 2026",
+     "marks": 8,
+     "text": "Describe the working of dynamic itemset counting technique with suitable example. Specify when to move an itemset from dashed structures to solid structures."
+    },
+    {
+     "session": "Apr 2026",
+     "marks": 3,
+     "text": "What is the purpose of Apriori Algorithm?"
+    },
+    {
+     "session": "Apr 2026",
+     "marks": 7,
+     "text": "A database has five transactions. Let min sup = 60% and min conf = 80%.\nTID and Items:\n- T100 = {M, O, N, K, E, Y}\n- T200 = {D, O, N, K, E, Y}\n- T300 = {M, A, K, E}\n- T400 = {M, U, C, K, Y}\n- T500 = {C, O, O, K, I, E}\nFind all frequent itemsets of a single item using the Apriori algorithm."
+    },
+    {
+     "session": "Apr 2026",
+     "marks": 7,
+     "text": "Explain dynamic item set counting technique in association rule mining?"
+    },
+    {
+     "session": "Sep 2025",
+     "marks": 3,
+     "text": "Describe any three methods to improve the efficiency of the Apriori algorithm."
+    },
+    {
+     "session": "Sep 2025",
+     "marks": 3,
+     "text": "Explain dynamic item set counting technique."
+    },
+    {
+     "session": "Sep 2025",
+     "marks": 8,
+     "text": "Illustrate the working of Pincer Search algorithm with an example."
+    },
+    {
+     "session": "Sep 2025",
+     "marks": 6,
+     "text": "Describe partition algorithm."
+    },
+    {
+     "session": "Sep 2025",
+     "marks": 8,
+     "text": "State the Apriori principle in candidate generation. Find out the frequent item sets with minimum support of 2 using Apriori for the following data. Transactions: T1: {A, B}; T2: {B, D}; T3: {B, C}; T4: {A, B, D}; T5: {A, C}; T6: {B, C}; T7: {A, C}; T8: {A, B, C, E}; T9: {A, B, C}."
+    },
+    {
+     "session": "Sep 2025",
+     "marks": 6,
+     "text": "Describe the working of dynamic item set counting technique with suitable example."
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 3,
+     "text": "Describe any three methods to improve the efficiency of Apriori algorithm."
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 6,
+     "text": "Explain partition algorithm with a suitable example."
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 6,
+     "text": "Illustrate the working of Pincer Search Algorithm with an example."
+    },
+    {
+     "session": "May 2024",
+     "marks": 3,
+     "text": "List the modification methods to improve the efficiency of Apriori algorithm."
+    },
+    {
+     "session": "May 2024",
+     "marks": 6,
+     "text": "Illustrate the working of Pincer Search algorithm with an example."
+    },
+    {
+     "session": "May 2024",
+     "marks": 8,
+     "text": "State the Apriori principle in candidate generation. Find out the frequent item sets with minimum support of 2 using Apriori for the following data.\nTID | ITEMSETS\nT1 | A, B\nT2 | B, D\nT3 | B, C\nT4 | A, B, D\nT5 | A, C\nT6 | B, C\nT7 | A, C\nT8 | A, B, C, E\nT9 | A, B, C"
+    },
+    {
+     "session": "May 2024",
+     "marks": 6,
+     "text": "Discuss the partitioning algorithm for finding large itemset and compare its performance with Apriori algorithm."
+    },
+    {
+     "session": "Oct 2023",
+     "marks": 3,
+     "text": "Describe any three methods to improve the efficiency of the Apriori algorithm."
+    },
+    {
+     "session": "Oct 2023",
+     "marks": 8,
+     "text": "A database has six transactions. Let minimum support be 60% and minimum confidence be 80%.\n\n| TID | items bought |\n| --- | --- |\n| T1 | I1, I2, I3 |\n| T2 | I2, I3, I4 |\n| T3 | I4, I5 |\n| T4 | I1, I2, I4 |\n| T5 | I1, I2, I3, I5 |\n| T6 | I1, I2, I3, I4 |\n\nFind frequent itemsets using Apriori algorithm and generate strong association rules from a three-item dataset."
+    },
+    {
+     "session": "Oct 2023",
+     "marks": 6,
+     "text": "Illustrate the working of Pincer Search Algorithm with an example."
+    },
+    {
+     "session": "Oct 2023",
+     "marks": 8,
+     "text": "Describe the working of dynamic itemset counting technique with suitable example. Specify when to move an itemset from dashed structures to solid structures."
+    },
+    {
+     "session": "Oct 2023",
+     "marks": 6,
+     "text": "Explain the partitioning algorithm for finding large itemset and explain how it removes the disadvantage of Apriori algorithm."
+    },
+    {
+     "session": "Jun 2023",
+     "marks": 3,
+     "text": "Describe any three methods to improve the efficiency of Apriori algorithm."
+    },
+    {
+     "session": "Jun 2023",
+     "marks": 3,
+     "text": "Write about the bi-directional searching technique for pruning in pincer search algorithm."
+    },
+    {
+     "session": "Jun 2023",
+     "marks": 6,
+     "text": "Illustrate the working of Pincer Search Algorithm with an example."
+    },
+    {
+     "session": "Jun 2023",
+     "marks": 6,
+     "text": "Describe the working of dynamic itemset counting technique with suitable example. Specify when to move an itemset from dashed structures to solid structures."
+    }
+   ],
+   "past_total": 31,
+   "practice_questions": [
+    {
+     "session": "CET SAC Series 1 (Oct 2026)",
+     "marks": 7,
+     "text": "A university bookstore wants to analyze purchasing patterns of students to improve product placement and promotional offers. The following transactions record the items purchased by students during a particular semester:\n\n| Transaction | Items Purchased |\n| --- | --- |\n| T1 | Textbook, Notebook, Pen |\n| T2 | Textbook, Notebook, Calculator |\n| T3 | Textbook, Pen, Calculator |\n| T4 | Notebook, Pen, Calculator |\n| T5 | Textbook, Notebook, Pen, Calculator |\n| T6 | Textbook, Notebook |\n| T7 | Notebook, Pen |\n| T8 | Textbook, Pen, Calculator |\n\nThe bookstore wants to identify frequent combinations of products and meaningful purchasing associations.\n- An itemset is considered frequent if its support is at least 50%, and an association rule is considered significant if its confidence is at least 75%.\nUsing the Apriori algorithm, analyze the transaction database and determine the product associations that satisfy the given thresholds. Show the candidate and frequent itemsets generated at each relevant stage, and derive the qualifying association rules along with their support and confidence."
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "name": "Data Preprocessing and Data Cleaning (Missing Values, Noisy Data, Smoothing by Binning)",
+   "module": 2,
+   "tier": "must",
+   "asked": 8,
+   "papers": 8,
+   "notes": [
+    {
+     "module": 2,
+     "pages": "6-10",
+     "url": "https://drive.google.com/file/d/1936adrXThge33IL4PHR7RCAS1SdJBVQr/view",
+     "file": null
+    },
+    {
+     "module": 2,
+     "pages": "22",
+     "url": "https://drive.google.com/file/d/1936adrXThge33IL4PHR7RCAS1SdJBVQr/view",
+     "file": null
+    },
+    {
+     "module": 2,
+     "pages": "24-25",
+     "url": "https://drive.google.com/file/d/1936adrXThge33IL4PHR7RCAS1SdJBVQr/view",
+     "file": null
+    }
+   ],
+   "marks": 90,
+   "past": [
+    {
+     "session": "Model Paper Nov 2026",
+     "marks": 6,
+     "text": "Suppose that the data for analysis includes the attribute age. The age values for the data tuples are (in increasing order) 4,8,9,15,21,21,24,25,26,28,29,34. Use smooth by bin means and bin boundaries to smooth the above data where the number of bins are 3."
+    },
+    {
+     "session": "Sep 2026",
+     "marks": 6,
+     "text": "Suppose that the data for analysis includes the attribute age. The age values For the data tuples are (in increasing order): 8, 9, 15, 16, 21, 21, 24, 26, 27, 30, 30, 34. Use smooth by bin means and bin boundaries to smooth the above data where number of bins are 4."
+    },
+    {
+     "session": "Apr 2026",
+     "marks": 3,
+     "text": "What do you mean by Data Preprocessing? Why is data preprocessing essential in data mining."
+    },
+    {
+     "session": "Apr 2026",
+     "marks": 3,
+     "text": "Perform data smoothing by bin means on 3 equi-width bins.\nData: (Figure: 9, 8, 16, 21, 15, 21, 24, 30, 26, 27, 34, 30)"
+    },
+    {
+     "session": "Apr 2026",
+     "marks": 7,
+     "text": "What do you mean by cleaning of data? Explain various methods of data cleaning in detail."
+    },
+    {
+     "session": "Apr 2026",
+     "marks": 7,
+     "text": "How to handle missing values in datamining process?"
+    },
+    {
+     "session": "Sep 2025",
+     "marks": 3,
+     "text": "Perform data smoothing by bin boundaries on 3 equi-width bins. Data: (Figure: 24, 27, 29, 16, 17, 31, 33, 29, 36, 37, 35, 44)"
+    },
+    {
+     "session": "Sep 2025",
+     "marks": 6,
+     "text": "Explain the various techniques used for handling missing data."
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 8,
+     "text": "Explain any two data preprocessing steps in detail."
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 6,
+     "text": "Suppose that the data for analysis includes the attribute age. The age values for the data tuples are (in increasing order) 4, 8, 9, 15, 21, 21, 24, 25, 26, 28, 29, 34. Use smooth by bin means and bin boundaries to smooth the above data where number of bins are 3."
+    },
+    {
+     "session": "May 2024",
+     "marks": 3,
+     "text": "Justify the significance of pre-processing the data before mining."
+    },
+    {
+     "session": "May 2024",
+     "marks": 6,
+     "text": "Explain various methods for dealing with missing data. Justify its significance."
+    },
+    {
+     "session": "Oct 2023",
+     "marks": 3,
+     "text": "Perform data smoothing by bin means on 3 equi-width bins. Data: (Figure: 24, 27, 29, 16, 17, 31, 33, 29, 36, 37, 35, 44)"
+    },
+    {
+     "session": "Oct 2023",
+     "marks": 6,
+     "text": "Real-world data tend to be incomplete, noisy and inconsistent. What are the various approaches adopted to clean the data?"
+    },
+    {
+     "session": "Jun 2023",
+     "marks": 3,
+     "text": "Perform data smoothing by bin means on 3 equi-width bins. Data: (Figure: 20, 24, 23, 12, 15, 20, 31, 29, 35, 36, 32, 40)"
+    },
+    {
+     "session": "Jun 2023",
+     "marks": 8,
+     "text": "Real-world data tend to be incomplete, noisy and inconsistent. What are the various approaches adopted to clean the data?"
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "name": "Decision Tree Construction Algorithms (ID3 and SLIQ)",
+   "module": 3,
+   "tier": "must",
+   "asked": 7,
+   "papers": 8,
+   "notes": [
+    {
+     "module": 3,
+     "pages": "17-28",
+     "url": "https://drive.google.com/file/d/1f_YZmtBlgV4SWw1felaBWABd0KAYkuCn/view",
+     "file": null
+    }
+   ],
+   "marks": 88,
+   "past": [
+    {
+     "session": "Model Paper Nov 2026",
+     "marks": 5,
+     "text": "Find the first splitting attribute for the decision tree by using the ID3 algorithm with the following dataset.\n\n| Age | Competition | Type | Class (Profit) |\n| --- | --- | --- | --- |\n| Old | Yes | Software | Down |\n| Old | No | Software | Down |\n| Old | No | Hardware | Down |\n| Mid | Yes | Software | Down |\n| Mid | Yes | Hardware | Down |\n| Mid | No | Hardware | Up |\n| Mid | No | Software | Up |\n| (Figure: CLIPPED: top of letters N... | Y... | S... | U...) | [CLIPPED] | [CLIPPED] | [CLIPPED] | (Figure: Note: Remaining row(s) of the dataset table are clipped/missing at the bottom of page 3 in PECST525_model-4.jpg.)"
+    },
+    {
+     "session": "Sep 2026",
+     "marks": 3,
+     "text": "Discuss the issues regarding the implementation of decision tree."
+    },
+    {
+     "session": "Sep 2026",
+     "marks": 8,
+     "text": "Find the first splitting attribute for the decision tree by using the ID3 algorithm with the following student performance dataset.\n| Student | Study hours | Attendance | Sleep | Internet Use | Result |\n| 1 | High | Good | Good | Low | Pass |\n| 2 | High | Poor | Poor | High | Fail |\n| 3 | Medium | Good | Good | Low | Pass |\n| 4 | Low | Poor | Good | High | Fail |\n| 5 | Medium | Good | Poor | Low | Pass |\n| 6 | Low | Poor | Poor | High | Fail |\n| 7 | High | Good | Good | Medium | Pass |\n| 8 | Medium | Poor | Good | High | Fail |\n| 9 | High | Good | Poor | Low | Pass |\n| 10 | Low | Good | Good | Medium | Pass |\n| 11 | Medium | Poor | Poor | High | Fail |\n| 12 | High | Good | Good | Low | Pass |"
+    },
+    {
+     "session": "Sep 2026",
+     "marks": 6,
+     "text": "Explain the working of SLIQ algorithm."
+    },
+    {
+     "session": "Apr 2026",
+     "marks": 7,
+     "text": "What is a Decision Tree? Explain the steps in creating decision tree using ID3 algorithm for the dataset given below, find the first splitting attribute for the decision tree by using the ID3 algorithm.\n| ID | Fever | Cough | Breathing issues | Infected |\n| 1 | NO | NO | NO | NO |\n| 2 | YES | YES | YES | YES |\n| 3 | YES | YES | NO | NO |\n| 4 | YES | NO | YES | YES |\n| 5 | YES | YES | YES | YES |\n| 6 | NO | YES | NO | NO |\n| 7 | YES | NO | YES | YES |\n| 8 | YES | NO | YES | YES |\n| 9 | NO | YES | YES | YES |\n| 10 | YES | YES | NO | YES |\n| 11 | NO | YES | NO | NO |\n| 12 | NO | YES | YES | YES |\n| 13 | NO | YES | YES | NO |\n| 14 | YES | YES | NO | NO |"
+    },
+    {
+     "session": "Sep 2025",
+     "marks": 8,
+     "text": "Find the first splitting attribute for the decision tree by using the ID3 algorithm with the following dataset. Table (Age, Competition, Type, Class (profit)): (Old, Yes, Software, Down), (Old, No, Software, Down), (Old, No, Hardware, Down), (Mid, Yes, Software, Down), (Mid, Yes, Hardware, Down), (Mid, No, Hardware, Up), (Mid, No, Software, Up), (New, Yes, Software, Up), (New, No, Hardware, Up), (New, No, Software, Up)."
+    },
+    {
+     "session": "Sep 2025",
+     "marks": 6,
+     "text": "Explain the working of SLIQ algorithm."
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 3,
+     "text": "Explain the importance of SLIQ algorithm."
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 7,
+     "text": "Explain SLIQ algorithm with a suitable example."
+    },
+    {
+     "session": "May 2024",
+     "marks": 8,
+     "text": "Explain the steps in creating decision tree using ID3 algorithm. For the dataset given below, find the first splitting attribute for the decision tree by using the ID3 algorithm.\nDay | Outlook | Temperature | Humidity | Wind | Play Tennis\n1 | Sunny | Hot | High | Weak | No\n2 | Sunny | Hot | High | Strong | No\n3 | Overcast | Hot | High | Weak | Yes\n4 | Rain | Mild | High | Weak | Yes\n5 | Rain | Cool | Normal | Weak | Yes\n6 | Rain | Cool | Normal | Strong | No\n7 | Overcast | Cool | Normal | Strong | Yes\n8 | Sunny | Mild | High | Weak | No\n9 | Sunny | Cool | Normal | Weak | Yes\n10 | Rain | Mild | Normal | Weak | Yes\n11 | Sunny | Mild | Normal | Strong | Yes\n12 | Overcast | Mild | High | Strong | Yes\n13 | Overcast | Hot | Normal | Weak | Yes\n14 | Rain | Mild | High | Strong | No"
+    },
+    {
+     "session": "May 2024",
+     "marks": 8,
+     "text": "Explain the construction of decision tree using SLIQ algorithm with an example."
+    },
+    {
+     "session": "Oct 2023",
+     "marks": 3,
+     "text": "Discuss the issues regarding the implementation of decision tree."
+    },
+    {
+     "session": "Oct 2023",
+     "marks": 8,
+     "text": "Find the first splitting attribute for the decision tree by using the ID3 algorithm with the following dataset.\n\n| Age | Competition | Type | Class (profit) |\n| --- | --- | --- | --- |\n| Old | Yes | Software | Down |\n| Old | No | Software | Down |\n| Old | No | Hardware | Down |\n| Mid | Yes | Software | Down |\n| Mid | Yes | Hardware | Down |\n| Mid | No | Hardware | Up |\n| Mid | No | Software | Up |\n| New | Yes | Software | Up |\n| New | No | Hardware | Up |\n| New | No | Software | Up |"
+    },
+    {
+     "session": "Oct 2023",
+     "marks": 6,
+     "text": "Explain the working of SLIQ algorithm."
+    }
+   ]
+  },
+  {
+   "rank": 4,
+   "name": "Multidimensional Data Model (Data Cube) and Warehouse Schemas (Star, Snowflake, Fact Constellation)",
+   "module": 1,
+   "tier": "must",
+   "asked": 8,
+   "papers": 8,
+   "notes": [
+    {
+     "module": 1,
+     "pages": "29-35",
+     "url": "https://drive.google.com/file/d/1DTbFnmMn2G9uZuHjkeF4hy62Ji_um6jd/view",
+     "file": null
+    }
+   ],
+   "marks": 70,
+   "past": [
+    {
+     "session": "Model Paper Nov 2026",
+     "marks": 6,
+     "text": "Suppose that a data warehouse consists of the three dimensions: time, doctor, and patient, and the two measures: count and charge, where charge is the fee that a doctor charges a patient for a visit. i. Draw a schema diagram for the above data warehouse using star schema ii. Starting with the base cuboid (Figure: day, doctor, patient), Explain specific OLAP operations that should be performed in order to list the total fee collected by each doctor in 2023?"
+    },
+    {
+     "session": "Model Paper Nov 2026",
+     "marks": 3,
+     "text": "Explain the differences between star schema and snowflake schema in a data warehouse with a suitable example."
+    },
+    {
+     "session": "Sep 2026",
+     "marks": 7,
+     "text": "Explain different OLAP operations on multidimensional data with suitable examples."
+    },
+    {
+     "session": "Sep 2026",
+     "marks": 7,
+     "text": "Suppose that a data warehouse consists of the four dimensions date, spectator, location, and game, and the two measures count and charge, where charge is the fare that a spectator pays when watching a game on a given date. Spectators may be students, adults, or seniors, with each category having its own charge rate.\n(a) Draw a star schema diagram for the data warehouse.\n(b) Starting with the base cuboids (Figure: date, spectator, location, game), what specific OLAP operations should you perform in order to list the total charge paid by student spectators at GM Place in 2010?"
+    },
+    {
+     "session": "Apr 2026",
+     "marks": 7,
+     "text": "Explain different OLAP operations on multidimensional data with suitable Examples."
+    },
+    {
+     "session": "Sep 2025",
+     "marks": 6,
+     "text": "Consider a data warehouse to represent sales data with dimensions customer, product, date and region and two measures quantity and sales amount. Draw snowflake schema diagram for the data warehouse."
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 6,
+     "text": "Explain the differences between star schema and snowflake schema in a data warehouse with a suitable example."
+    },
+    {
+     "session": "May 2024",
+     "marks": 3,
+     "text": "Illustrate the multi-dimensional data model with a neat figure."
+    },
+    {
+     "session": "May 2024",
+     "marks": 8,
+     "text": "List and illustrate the schemas used for the physical representation of the multi-dimensional data with examples."
+    },
+    {
+     "session": "Oct 2023",
+     "marks": 7,
+     "text": "Explain different OLAP operations on multidimensional data with suitable examples."
+    },
+    {
+     "session": "Oct 2023",
+     "marks": 6,
+     "text": "Explain the differences between star schema and snowflake schema in a data warehouse."
+    },
+    {
+     "session": "Oct 2023",
+     "marks": 8,
+     "text": "Suppose that a data warehouse consists of the three dimensions: time, doctor, and patient, and the two measures: count and charge, where charge is the fee that a doctor charges a patient for a visit. i. Draw a schema diagram for the above data warehouse using star schema ii. Starting with the base cuboid (Figure: day, doctor, patient), what specific OLAP operations should be performed in order to list the total fee collected by each doctor in 2023?"
+    },
+    {
+     "session": "Jun 2023",
+     "marks": 3,
+     "text": "Describe the similarities and the differences of star schema and snowflake schema."
+    },
+    {
+     "session": "Jun 2023",
+     "marks": 8,
+     "text": "Suppose that a data warehouse for a university consists of the following four dimensions: student, course, semester, and instructor, and two measures: count and avg_grade. (i) Draw a snowflake schema diagram for the data warehouse. (ii) Starting with the base cuboid, what specific OLAP operations should one perform in order to list the average grade of CS courses for each University student."
+    }
+   ]
+  },
+  {
+   "rank": 5,
+   "name": "Web Mining Taxonomy, Web Content Mining, Web Usage Mining and Crawling",
+   "module": 4,
+   "tier": "must",
+   "asked": 8,
+   "papers": 8,
+   "notes": [
+    {
+     "module": 4,
+     "pages": "13-14",
+     "url": "https://drive.google.com/file/d/1ocH8o3g2IDp4KLyrCsiCKlYwOdhXgIDx/view",
+     "file": null
+    },
+    {
+     "module": 4,
+     "pages": "18-20",
+     "url": "https://drive.google.com/file/d/1ocH8o3g2IDp4KLyrCsiCKlYwOdhXgIDx/view",
+     "file": null
+    },
+    {
+     "module": 4,
+     "pages": "34",
+     "url": "https://drive.google.com/file/d/1ocH8o3g2IDp4KLyrCsiCKlYwOdhXgIDx/view",
+     "file": null
+    }
+   ],
+   "marks": 104.5,
+   "past": [
+    {
+     "session": "Model Paper Nov 2026",
+     "marks": 3,
+     "text": "Distinguish between focused crawling and regular crawling."
+    },
+    {
+     "session": "Sep 2026",
+     "marks": 3,
+     "text": "Briefly explain web mining taxonomy."
+    },
+    {
+     "session": "Sep 2026",
+     "marks": 6,
+     "text": "Explain various data structures used for web usage mining process."
+    },
+    {
+     "session": "Apr 2026",
+     "marks": 7,
+     "text": "Explain briefly about Web mining."
+    },
+    {
+     "session": "Apr 2026",
+     "marks": 7,
+     "text": "Discuss the applications of web usage mining."
+    },
+    {
+     "session": "Sep 2025",
+     "marks": 3,
+     "text": "Explain any two web usage mining activities."
+    },
+    {
+     "session": "Sep 2025",
+     "marks": 3,
+     "text": "Illustrate the focused crawling and regular crawling techniques."
+    },
+    {
+     "session": "Sep 2025",
+     "marks": 8,
+     "text": "What are the various data structures used for web usage mining process? Explain."
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 3,
+     "text": "Briefly explain web mining taxonomy."
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 3,
+     "text": "Differentiate between web content mining and web structure mining."
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 7,
+     "text": "Explain web usage mining applications and activities."
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 7,
+     "text": "Explain context focused crawler and Personalization."
+    },
+    {
+     "session": "May 2024",
+     "marks": 3,
+     "text": "Compare web structure mining and web usage mining."
+    },
+    {
+     "session": "May 2024",
+     "marks": 3,
+     "text": "Distinguish between focused crawling and regular crawling."
+    },
+    {
+     "session": "May 2024",
+     "marks": 6,
+     "text": "Describe web content mining techniques."
+    },
+    {
+     "session": "Oct 2023",
+     "marks": 3,
+     "text": "Compare and contrast the focused crawling and regular crawling techniques."
+    },
+    {
+     "session": "Jun 2023",
+     "marks": 3,
+     "text": "Describe the following activities involved in the web usage mining: i) Pre-processing activity ii) Pattern analysis"
+    },
+    {
+     "session": "Jun 2023",
+     "marks": 3,
+     "text": "Differentiate between web content mining and web structure mining."
+    },
+    {
+     "session": "Jun 2023",
+     "marks": 8,
+     "text": "List and explain the different data structures used for web usage mining?"
+    },
+    {
+     "session": "Jun 2023",
+     "marks": 6,
+     "text": "Write any three applications of web usage mining and explain."
+    },
+    {
+     "session": "Jun 2023",
+     "marks": 8,
+     "text": "Explain the different traversal patterns and discovery methods in web usage data."
+    }
+   ]
+  },
+  {
+   "rank": 6,
+   "name": "Data Reduction (Data Cube Aggregation, Attribute Subset Selection, Sampling, Numerosity Reduction)",
+   "module": 2,
+   "tier": "must",
+   "asked": 8,
+   "papers": 8,
+   "notes": [
+    {
+     "module": 2,
+     "pages": "15-16",
+     "url": "https://drive.google.com/file/d/1936adrXThge33IL4PHR7RCAS1SdJBVQr/view",
+     "file": null
+    },
+    {
+     "module": 2,
+     "pages": "18-19",
+     "url": "https://drive.google.com/file/d/1936adrXThge33IL4PHR7RCAS1SdJBVQr/view",
+     "file": null
+    },
+    {
+     "module": 2,
+     "pages": "28-29",
+     "url": "https://drive.google.com/file/d/1936adrXThge33IL4PHR7RCAS1SdJBVQr/view",
+     "file": null
+    },
+    {
+     "module": 2,
+     "pages": "31",
+     "url": "https://drive.google.com/file/d/1936adrXThge33IL4PHR7RCAS1SdJBVQr/view",
+     "file": null
+    }
+   ],
+   "marks": 79.5,
+   "past": [
+    {
+     "session": "Model Paper Nov 2026",
+     "marks": 3,
+     "text": "Suppose a group of 12 sales price records has been sorted as follows: 5, 10, 11, 13, 15, 35, 50, 55, 72, 92, 204, 215. Sketch examples of each of the following sampling techniques: SRSWOR, SRSWR, cluster sampling, stratified sampling.Use samples of size 5 and the strata “youth,” “middle-aged,” and “senior.”"
+    },
+    {
+     "session": "Model Paper Nov 2026",
+     "marks": 3,
+     "text": "Explain the different attribute subset allocation methods."
+    },
+    {
+     "session": "Sep 2026",
+     "marks": 8,
+     "text": "Describe the various techniques for numerosity reduction in data mining."
+    },
+    {
+     "session": "Sep 2026",
+     "marks": 7,
+     "text": "Write about any two data reduction techniques."
+    },
+    {
+     "session": "Apr 2026",
+     "marks": 7,
+     "text": "Explain data reduction methods\na) Data cube aggregation\nb) Dimensionality Reduction"
+    },
+    {
+     "session": "Sep 2025",
+     "marks": 8,
+     "text": "Write about any two data reduction techniques."
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 3,
+     "text": "Explain the two sampling methods used in data reduction."
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 7,
+     "text": "Describe the various techniques for numerosity reduction in data mining."
+    },
+    {
+     "session": "May 2024",
+     "marks": 3,
+     "text": "Explain the two sampling methods used in data reduction."
+    },
+    {
+     "session": "Oct 2023",
+     "marks": 8,
+     "text": "Suppose a group of 12 sales price records has been sorted as follows: 5, 10, 11, 13, 15, 35, 50, 55, 72, 92, 204, 215. Sketch examples of each of the following sampling techniques: SRSWOR, SRSWR, cluster sampling, stratified sampling. Use samples of size 5 and the strata \"youth,\" \"middle-aged,\" and \"senior.\""
+    },
+    {
+     "session": "Oct 2023",
+     "marks": 6,
+     "text": "Describe the various techniques for numerosity reduction in data mining."
+    },
+    {
+     "session": "Jun 2023",
+     "marks": 8,
+     "text": "Describe the various techniques for numerosity reduction in data mining."
+    },
+    {
+     "session": "Jun 2023",
+     "marks": 6,
+     "text": "Suppose a group of 12 sales price records has been sorted as follows: 5, 10, 11, 13, 15, 35, 50, 55, 72, 92, 204, 215. Sketch examples of each of the following sampling techniques: SRSWOR, SRSWR, stratified sampling. Use samples of size 5 and the strata \"youth,\" \"middle-aged,\" and \"senior.\""
+    }
+   ]
+  },
+  {
+   "rank": 7,
+   "name": "OLAP Operations (Roll-Up, Drill-Down, Slice, Dice, Pivot)",
+   "module": 1,
+   "tier": "must",
+   "asked": 7,
+   "papers": 8,
+   "notes": [
+    {
+     "module": 1,
+     "pages": "36-39",
+     "url": "https://drive.google.com/file/d/1DTbFnmMn2G9uZuHjkeF4hy62Ji_um6jd/view",
+     "file": null
+    }
+   ],
+   "marks": 51,
+   "past": [
+    {
+     "session": "Model Paper Nov 2026",
+     "marks": 3,
+     "text": "List the different OLAP operations."
+    },
+    {
+     "session": "Model Paper Nov 2026",
+     "marks": 6,
+     "text": "Suppose that a data warehouse consists of the three dimensions: time, doctor, and patient, and the two measures: count and charge, where charge is the fee that a doctor charges a patient for a visit. i. Draw a schema diagram for the above data warehouse using star schema ii. Starting with the base cuboid (Figure: day, doctor, patient), Explain specific OLAP operations that should be performed in order to list the total fee collected by each doctor in 2023?"
+    },
+    {
+     "session": "Model Paper Nov 2026",
+     "marks": 6,
+     "text": "Illustrate different OLAP operations in multidimensional data model with examples. List the differences between ROLAP, MOLAP and HOLAP."
+    },
+    {
+     "session": "Sep 2026",
+     "marks": 7,
+     "text": "Explain different OLAP operations on multidimensional data with suitable examples."
+    },
+    {
+     "session": "Sep 2026",
+     "marks": 7,
+     "text": "Suppose that a data warehouse consists of the four dimensions date, spectator, location, and game, and the two measures count and charge, where charge is the fare that a spectator pays when watching a game on a given date. Spectators may be students, adults, or seniors, with each category having its own charge rate.\n(a) Draw a star schema diagram for the data warehouse.\n(b) Starting with the base cuboids (Figure: date, spectator, location, game), what specific OLAP operations should you perform in order to list the total charge paid by student spectators at GM Place in 2010?"
+    },
+    {
+     "session": "Apr 2026",
+     "marks": 7,
+     "text": "Explain different OLAP operations on multidimensional data with suitable Examples."
+    },
+    {
+     "session": "Sep 2025",
+     "marks": 3,
+     "text": "Explain Roll up and Drill down with suitable examples."
+    },
+    {
+     "session": "Sep 2025",
+     "marks": 8,
+     "text": "Illustrate different OLAP operations in multi-dimensional data model with examples."
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 8,
+     "text": "Illustrate different OLAP operations in multidimensional data model with examples. List the differences between ROLAP, MOLAP and HOLAP."
+    },
+    {
+     "session": "May 2024",
+     "marks": 8,
+     "text": "Illustrate different OLAP operations in multidimensional data model with examples. List the differences between ROLAP, MOLAP and HOLAP."
+    },
+    {
+     "session": "Oct 2023",
+     "marks": 7,
+     "text": "Explain different OLAP operations on multidimensional data with suitable examples."
+    }
+   ],
+   "practice_questions": [
+    {
+     "session": "CET SAC Series 1 (Oct 2026)",
+     "marks": 7,
+     "text": "A retail company maintains a multidimensional sales data cube with the following dimension hierarchies:\n- Time : Day -> Month -> Quarter -> Year\n- Location : City -> State -> Country\n- Product : Product Category -> Product\n- Customer : Customer Type\nThe sales manager wants to generate the following report:\nCompare the sales of Laptops and Mobiles for Premium and Regular customers in Kerala and Tamil Nadu during Q1 and Q2 of 2026.\nThe final report must be displayed as follows:\n- Product as rows: Laptops, Mobiles\n- Customer Type as columns: Premium, Regular\n- State as separate views: Kerala, Tamil Nadu\nInitially, the sales data is available at the Day–City–Product–Customer Type level.\nBefore generating the report, the manager performs the following transformations:\n1. Aggregates Day-level data to Quarter-level data.\n2. Aggregates City-level data to State-level data\n3. Restricts the data to:\n   - Q1 and Q2 of 2026\n   - Kerala and Tamil Nadu\n   - Laptops and Mobiles\n   - Premium and Regular customers\n4. Changes the presentation orientation of the resulting data so that Product is shown as rows, Customer Type as columns, and the two selected states are shown separately.\na). Analyze the four transformations performed by the manager and identify the appropriate OLAP operation for each transformation. Justify the choice of operation in each case based on the change being performed on the data cube.\nb). The third transformation restricts the cube using values from multiple dimensions. Analyze how this type of restriction differs from restricting the cube by fixing a single value of one dimension. Using the given scenario, explain the two approaches and state which approach is appropriate for Transformation 3."
+    }
+   ]
+  },
+  {
+   "rank": 8,
+   "name": "Classifier Evaluation Measures (Confusion Matrix, Accuracy, Precision, Recall, Specificity, F1 Score)",
+   "module": 3,
+   "tier": "must",
+   "asked": 6,
+   "papers": 8,
+   "notes": [
+    {
+     "module": 3,
+     "pages": "38-39",
+     "url": "https://drive.google.com/file/d/1f_YZmtBlgV4SWw1felaBWABd0KAYkuCn/view",
+     "file": null
+    }
+   ],
+   "marks": 43,
+   "past": [
+    {
+     "session": "Model Paper Nov 2026",
+     "marks": 3,
+     "text": "Draw the confusion matrix and calculate precision and recall of the given data.\n\n| Data | Target | Prediction |\n| --- | --- | --- |\n| 1 | cat | cat |\n| 2 | cat | dog |\n| 3 | dog | dog |\n| 4 | dog | dog |\n| 5 | dog | cat |"
+    },
+    {
+     "session": "Model Paper Nov 2026",
+     "marks": 5,
+     "text": "A database contains 80 records on a particular topic of which 55 are relevant to a certain investigation. A search was conducted on that topic and 50 records were retrieved. Of the 50 records retrieved, 40 were relevant. Construct the confusion matrix and calculate the precision, recall and specificity scores for the search."
+    },
+    {
+     "session": "Apr 2026",
+     "marks": 7,
+     "text": "classifying 100 people (which includes 40 pregnant women and the remaining 60 are not pregnant women) as pregnant or not pregnant. Out of 40 pregnant women 30 pregnant women are classified correctly and the remaining 10 pregnant women are classified as not pregnant by data mining algorithm. On the other hand, out of 60 people in the not pregnant category, 55 are classified as not pregnant and the remaining 5 are classified as pregnant. Construct the confusion matrix and calculate the precision and recall scores."
+    },
+    {
+     "session": "Sep 2025",
+     "marks": 3,
+     "text": "For a spam email classifier, is precision or recall more important evaluation measure. Justify your answer."
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 7,
+     "text": "A database contains 80 records on a particular topic of which 55 are relevant to a certain investigation. A search was conducted on that topic and 50 records were retrieved. Of the 50 records retrieved, 40 were relevant. Construct the confusion matrix and calculate the precision, recall and specificity scores for the search."
+    },
+    {
+     "session": "May 2024",
+     "marks": 3,
+     "text": "Draw the confusion matrix and calculate precision and recall of the given data.\nData | Target | Prediction\n1 | cat | cat\n2 | cat | dog\n3 | dog | dog\n4 | dog | dog\n5 | dog | cat"
+    },
+    {
+     "session": "Jun 2023",
+     "marks": 7,
+     "text": "A database contains 80 records on a particular topic of which 55 are relevant to a certain investigation. A search was conducted on that topic and 50 records were retrieved. Of the 50 records retrieved, 40 were relevant. Construct the confusion matrix and calculate the precision and recall scores for the search."
+    }
+   ]
+  },
+  {
+   "rank": 9,
+   "name": "Text Mining, Information Retrieval vs Extraction, Evaluation Measures and Retrieval Models (TF-IDF)",
+   "module": 4,
+   "tier": "must",
+   "asked": 8,
+   "papers": 8,
+   "notes": [
+    {
+     "module": 4,
+     "pages": "21-28",
+     "url": "https://drive.google.com/file/d/1ocH8o3g2IDp4KLyrCsiCKlYwOdhXgIDx/view",
+     "file": null
+    },
+    {
+     "module": 4,
+     "pages": "32",
+     "url": "https://drive.google.com/file/d/1ocH8o3g2IDp4KLyrCsiCKlYwOdhXgIDx/view",
+     "file": null
+    }
+   ],
+   "marks": 83,
+   "past": [
+    {
+     "session": "Model Paper Nov 2026",
+     "marks": 4,
+     "text": "Describe different Text retrieval methods. Explain the relationship between text mining, information retrieval and information extraction."
+    },
+    {
+     "session": "Sep 2026",
+     "marks": 3,
+     "text": "What are the basic measures for text retrieval?"
+    },
+    {
+     "session": "Sep 2026",
+     "marks": 8,
+     "text": "Describe different Text retrieval methods. Distinguish text mining, information retrieval and information extraction."
+    },
+    {
+     "session": "Sep 2026",
+     "marks": 8,
+     "text": "Term frequency matrix given in the table shows the frequency terms per document.\n| Document/ Terms | T1 | T2 | T3 | T4 | T5 | T6 | T7 |\n| d1 | 0 | 4 | 10 | 8 | 0 | 5 | 0 |\n| d2 | 5 | 19 | 7 | 16 | 0 | 0 | 32 |\n| d3 | 15 | 0 | 0 | 4 | 9 | 0 | 17 |\n| d4 | 22 | 3 | 12 | 0 | 5 | 15 | 0 |\n| d5 | 0 | 7 | 0 | 9 | 2 | 4 | 12 |\nCalculate the TF-IDF value for the term T6 in document d4."
+    },
+    {
+     "session": "Apr 2026",
+     "marks": 3,
+     "text": "Define text mining"
+    },
+    {
+     "session": "Apr 2026",
+     "marks": 7,
+     "text": "Discuss the basic measures for text retrieval."
+    },
+    {
+     "session": "Sep 2025",
+     "marks": 8,
+     "text": "Describe different Text retrieval methods. Explain the relationship between text mining, information retrieval and information extraction."
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 6,
+     "text": "Describe different Text retrieval methods. Explain the relationship between text mining, information retrieval and information extraction."
+    },
+    {
+     "session": "May 2024",
+     "marks": 8,
+     "text": "Discuss various text mining approaches and techniques in detail."
+    },
+    {
+     "session": "May 2024",
+     "marks": 6,
+     "text": "Describe different Text retrieval methods. Distinguish text mining, information retrieval and information extraction."
+    },
+    {
+     "session": "Oct 2023",
+     "marks": 8,
+     "text": "Describe different Text retrieval methods. Explain the relationship between text mining, information retrieval and information extraction."
+    },
+    {
+     "session": "Oct 2023",
+     "marks": 8,
+     "text": "Term frequency matrix given in the table shows the frequency terms per document.\n\n| Document/terms | T1 | T2 | T3 | T4 | T5 | T6 |\n| --- | --- | --- | --- | --- | --- | --- |\n| D1 | 5 | 9 | 4 | 0 | 5 | 6 |\n| D2 | 0 | 8 | 5 | 3 | 10 | 8 |\n| D3 | 3 | 5 | 6 | 6 | 5 | 0 |\n| D4 | 4 | 6 | 7 | 8 | 4 | 4 |\n\nCalculate the TF-IDF value for the term T4 in document 3."
+    },
+    {
+     "session": "Jun 2023",
+     "marks": 6,
+     "text": "Describe different Text retrieval methods. Explain the relationship between text mining, information retrieval and information extraction."
+    }
+   ],
+   "practice_questions": [
+    {
+     "session": "CET SAC Series 1 (Oct 2026)",
+     "marks": 3,
+     "text": "A digital library receives the query “data mining techniques”. Three retrieval approaches are being considered:\n- Method A: Retrieves documents using Boolean conditions on query terms.\n- Method B: Represents documents and the query as weighted vectors and ranks them based on similarity.\n- Method C: Identifies hidden semantic relationships among terms and documents.\nA relevant research paper uses the terms “knowledge discovery” and “pattern analysis” instead of the exact phrase “data mining techniques.”\nAnalyze how the three methods would handle this paper and compare the key reason for the difference in their retrieval behavior."
+    }
+   ]
+  },
+  {
+   "rank": 10,
+   "name": "Three-Tier Data Warehouse Architecture, ETL and OLAP Servers (ROLAP, MOLAP, HOLAP)",
+   "module": 1,
+   "tier": "must",
+   "asked": 6,
+   "papers": 8,
+   "notes": [
+    {
+     "module": 1,
+     "pages": "40-43",
+     "url": "https://drive.google.com/file/d/1DTbFnmMn2G9uZuHjkeF4hy62Ji_um6jd/view",
+     "file": null
+    }
+   ],
+   "marks": 48,
+   "past": [
+    {
+     "session": "Model Paper Nov 2026",
+     "marks": 6,
+     "text": "Illustrate different OLAP operations in multidimensional data model with examples. List the differences between ROLAP, MOLAP and HOLAP."
+    },
+    {
+     "session": "Sep 2026",
+     "marks": 7,
+     "text": "Explain three-tier data warehouse architecture with a neat diagram."
+    },
+    {
+     "session": "Apr 2026",
+     "marks": 7,
+     "text": "Explain three-tier data warehouse architecture with a neat diagram."
+    },
+    {
+     "session": "Sep 2025",
+     "marks": 7,
+     "text": "Explain the three-tier architecture of the data warehouse with a neat diagram."
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 7,
+     "text": "Explain three-tier data warehouse architecture with a neat diagram."
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 8,
+     "text": "Illustrate different OLAP operations in multidimensional data model with examples. List the differences between ROLAP, MOLAP and HOLAP."
+    },
+    {
+     "session": "May 2024",
+     "marks": 6,
+     "text": "Explain the three-tier architecture of the data warehouse with a neat figure."
+    },
+    {
+     "session": "May 2024",
+     "marks": 8,
+     "text": "Illustrate different OLAP operations in multidimensional data model with examples. List the differences between ROLAP, MOLAP and HOLAP."
+    }
+   ]
+  },
+  {
+   "rank": 11,
+   "name": "Data Transformation and Normalization (Min-Max, Z-Score, Decimal Scaling)",
+   "module": 2,
+   "tier": "high",
+   "asked": 7,
+   "papers": 8,
+   "notes": [
+    {
+     "module": 2,
+     "pages": "13-14",
+     "url": "https://drive.google.com/file/d/1936adrXThge33IL4PHR7RCAS1SdJBVQr/view",
+     "file": null
+    },
+    {
+     "module": 2,
+     "pages": "23",
+     "url": "https://drive.google.com/file/d/1936adrXThge33IL4PHR7RCAS1SdJBVQr/view",
+     "file": null
+    },
+    {
+     "module": 2,
+     "pages": "26-27",
+     "url": "https://drive.google.com/file/d/1936adrXThge33IL4PHR7RCAS1SdJBVQr/view",
+     "file": null
+    }
+   ],
+   "marks": 47,
+   "past": [
+    {
+     "session": "Model Paper Nov 2026",
+     "marks": 3,
+     "text": "Calculate the normalized value for 300 in the following set of data points using min-max and z-score normalization: 100, 200, 300, 500, 900."
+    },
+    {
+     "session": "Sep 2026",
+     "marks": 3,
+     "text": "Calculate the normalized value for 50 in the following set of data points using min-max and z-score normalization: 10, 20, 50, 80, 100"
+    },
+    {
+     "session": "Sep 2025",
+     "marks": 6,
+     "text": "Why do we need data transformation? What are the different ways of data transformation?"
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 3,
+     "text": "Calculate the normalized value for 300 in the following set of data points using min-max and z-score normalization: 100, 200, 300, 500, 900."
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 7,
+     "text": "Why do we need data transformation? What are the different ways of data transformation?"
+    },
+    {
+     "session": "May 2024",
+     "marks": 8,
+     "text": "Explain data normalization methods with necessary equations. Calculate the normalized value for 550 in the set of the data points 50, 150, 250, 350, 450, 550, 650, 700, 850, 950, 1000 using (a) min-max normalization by setting min = 0 and max = 1 (b) z-score normalization (c) Normalization by decimal scaling."
+    },
+    {
+     "session": "Oct 2023",
+     "marks": 8,
+     "text": "Why do we need data transformation? What are the different ways of data transformation?"
+    },
+    {
+     "session": "Jun 2023",
+     "marks": 6,
+     "text": "Suppose that the data for analysis includes the attribute cost price and the values for the data tuples are: 100, 150, 140, 115, 190, 120, 130, 125, 135, 145, 140, 150, 165, 160, 170. (i) Use min-max normalization to transform the value of 145 for cost price onto the range [0,1]. (ii) Use Z-Score normalization to transform the value 145 for cost price where the standard deviation of cost price is 120."
+    }
+   ]
+  },
+  {
+   "rank": 12,
+   "name": "Density-Based Clustering (DBSCAN: Core, Border, Noise Points, Eps and MinPts)",
+   "module": 3,
+   "tier": "high",
+   "asked": 6,
+   "papers": 8,
+   "notes": [
+    {
+     "module": 3,
+     "pages": "58-62",
+     "url": "https://drive.google.com/file/d/1f_YZmtBlgV4SWw1felaBWABd0KAYkuCn/view",
+     "file": null
+    }
+   ],
+   "marks": 41,
+   "past": [
+    {
+     "session": "Model Paper Nov 2026",
+     "marks": 4,
+     "text": "A police department wants to identify crime hotspots from the geographical locations of reported incidents. The number and shape of hotspots are unknown, and some incidents may be isolated.\nExplain how DBSCAN can be applied to this problem."
+    },
+    {
+     "session": "Sep 2026",
+     "marks": 8,
+     "text": "What are the key parameters used in DBSCAN? Explain each parameter in detail. Also write the advantages of DBSCAN compared to partition based clustering methods."
+    },
+    {
+     "session": "Apr 2026",
+     "marks": 7,
+     "text": "Explain DBSCAN hierarchical clustering. Write its advantages."
+    },
+    {
+     "session": "May 2024",
+     "marks": 6,
+     "text": "Illustrate the clustering technique using DBSCAN."
+    },
+    {
+     "session": "Oct 2023",
+     "marks": 6,
+     "text": "Explain the concept of DBSCAN algorithm along with its advantages."
+    },
+    {
+     "session": "Jun 2023",
+     "marks": 6,
+     "text": "Explain the concept of DBSCAN algorithm along with its advantages."
+    }
+   ]
+  },
+  {
+   "rank": 13,
+   "name": "Web Structure Mining (PageRank, HITS and CLEVER Algorithms)",
+   "module": 4,
+   "tier": "high",
+   "asked": 7,
+   "papers": 8,
+   "notes": [
+    {
+     "module": 4,
+     "pages": "15-17",
+     "url": "https://drive.google.com/file/d/1ocH8o3g2IDp4KLyrCsiCKlYwOdhXgIDx/view",
+     "file": null
+    },
+    {
+     "module": 4,
+     "pages": "33",
+     "url": "https://drive.google.com/file/d/1ocH8o3g2IDp4KLyrCsiCKlYwOdhXgIDx/view",
+     "file": null
+    }
+   ],
+   "marks": 62.5,
+   "past": [
+    {
+     "session": "Model Paper Nov 2026",
+     "marks": 4,
+     "text": "Explain how web structure mining is different from web usage mining and web content mining? Write a CLEVER algorithm for web structure mining."
+    },
+    {
+     "session": "Sep 2026",
+     "marks": 6,
+     "text": "Write and explain CLEVER algorithm for web structure mining."
+    },
+    {
+     "session": "Apr 2026",
+     "marks": 7,
+     "text": "Explain web structure mining with a suitable algorithm"
+    },
+    {
+     "session": "Sep 2025",
+     "marks": 6,
+     "text": "Explain HITS algorithm with an example."
+    },
+    {
+     "session": "Sep 2025",
+     "marks": 6,
+     "text": "Write and explain CLEVER algorithm for web structure mining."
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 8,
+     "text": "Explain how web structure mining is different from web usage mining and web content mining? Write a CLEVER algorithm for web structure mining."
+    },
+    {
+     "session": "May 2024",
+     "marks": 3,
+     "text": "Compare web structure mining and web usage mining."
+    },
+    {
+     "session": "May 2024",
+     "marks": 8,
+     "text": "Write and explain CLEVER algorithm for web structure mining."
+    },
+    {
+     "session": "Oct 2023",
+     "marks": 6,
+     "text": "Explain HITS algorithm with an example."
+    },
+    {
+     "session": "Oct 2023",
+     "marks": 6,
+     "text": "Explain how web structure mining is different from web usage mining and web content mining? Write a CLEVER algorithm for web structure mining."
+    }
+   ]
+  },
+  {
+   "rank": 14,
+   "name": "Knowledge Discovery in Databases (KDD) vs Data Mining",
+   "module": 1,
+   "tier": "high",
+   "asked": 5,
+   "papers": 8,
+   "notes": [
+    {
+     "module": 1,
+     "pages": "12-16",
+     "url": "https://drive.google.com/file/d/1DTbFnmMn2G9uZuHjkeF4hy62Ji_um6jd/view",
+     "file": null
+    }
+   ],
+   "marks": 41,
+   "past": [
+    {
+     "session": "Model Paper Nov 2026",
+     "marks": 3,
+     "text": "Explain the knowledge discovery process (KDD) in databases for finding useful information and patterns in data."
+    },
+    {
+     "session": "Apr 2026",
+     "marks": 7,
+     "text": "Illustrate the various stages in Knowledge discovery process with a diagram."
+    },
+    {
+     "session": "Sep 2025",
+     "marks": 7,
+     "text": "Explain the knowledge discovery process (KDD) in databases for finding useful information and patterns in data."
+    },
+    {
+     "session": "Oct 2023",
+     "marks": 7,
+     "text": "Illustrate the various stages in Knowledge discovery process with a diagram."
+    },
+    {
+     "session": "Jun 2023",
+     "marks": 7,
+     "text": "Explain the knowledge discovery process (KDD) in databases for finding useful information and patterns in data."
+    },
+    {
+     "session": "Jun 2023",
+     "marks": 7,
+     "text": "Illustrate the various stages of data mining in business intelligence with a diagram."
+    }
+   ],
+   "practice_questions": [
+    {
+     "session": "CET SAC Series 1 (Oct 2026)",
+     "marks": 3,
+     "text": "A large e-commerce company wants to discover patterns that can help reduce customer churn. It has collected customer information from multiple sources, including transaction records, website activity, customer reviews, and customer-service logs. The data contains missing values, duplicate records, inconsistent customer IDs, irrelevant attributes, and noisy transaction records.\nThe company wants to discover useful and previously unknown patterns from this data and present the results to the management.\na) Apply the KDD process to this scenario by identifying the appropriate activity at each stage: Data Selection -> Data Preprocessing/Cleaning -> Data Transformation -> Data Mining -> Pattern Evaluation -> Knowledge Presentation.\nb) Give one suitable example of an output/pattern that could be obtained at the final stage and explain how it could help the company."
+    }
+   ]
+  },
+  {
+   "rank": 15,
+   "name": "Partitioning Clustering Methods (K-Means and K-Medoids / PAM)",
+   "module": 3,
+   "tier": "high",
+   "asked": 6,
+   "papers": 8,
+   "notes": [
+    {
+     "module": 3,
+     "pages": "50-54",
+     "url": "https://drive.google.com/file/d/1f_YZmtBlgV4SWw1felaBWABd0KAYkuCn/view",
+     "file": null
+    }
+   ],
+   "marks": 40,
+   "past": [
+    {
+     "session": "Model Paper Nov 2026",
+     "marks": 4,
+     "text": "Use the k-means algorithm and Euclidean distance to cluster the following 8 examples into 3 clusters: A1=(2,10), A2=(2,5), A3=(8,4), A4=(5,8), A5=(7,5), A6=(6,4), A7=(1,2), A8=(4,9)."
+    },
+    {
+     "session": "Sep 2026",
+     "marks": 6,
+     "text": "Explain the working of PAM algorithm with an example."
+    },
+    {
+     "session": "Apr 2026",
+     "marks": 7,
+     "text": "Discuss PAM(K-Medoid) algorithm for clustering with an example"
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 6,
+     "text": "Explain partition clustering and the importance of PAM method."
+    },
+    {
+     "session": "May 2024",
+     "marks": 6,
+     "text": "Discuss PAM algorithm for clustering with an example."
+    },
+    {
+     "session": "Jun 2023",
+     "marks": 7,
+     "text": "Explain the working of PAM algorithm with an example."
+    }
+   ],
+   "practice_questions": [
+    {
+     "session": "CET SAC Series 1 (Oct 2026)",
+     "marks": 3,
+     "text": "A university is analyzing student academic performance to identify groups of students with similar learning outcomes. Each student is represented using two attributes: Assignment Score and Examination Score.\n\n| Student | Assignment | Exam |\n| --- | --- | --- |\n| S1 | 85 | 90 |\n| S2 | 80 | 85 |\n| S3 | 30 | 35 |\n| S4 | 25 | 30 |\n\nThe university decides to use K-Means clustering with K=2. At the beginning of the clustering process, two students are selected as the initial representatives: C1 = (85,90) and C2=(30,35)\nUsing Euclidean distance, perform one iteration of the clustering process and analyze the resulting groups. Based on the distance calculations, determine the group associated with each student and obtain the updated representative point for each group.\nThe university then receives the performance data of a new student S5=(75, 80). Using the updated representatives obtained from the first iteration, determine where S5 would be placed."
+    }
+   ]
+  },
+  {
+   "rank": 16,
+   "name": "Data Discretization and Concept Hierarchy Generation",
+   "module": 2,
+   "tier": "high",
+   "asked": 5,
+   "papers": 8,
+   "notes": [
+    {
+     "module": 2,
+     "pages": "20-21",
+     "url": "https://drive.google.com/file/d/1936adrXThge33IL4PHR7RCAS1SdJBVQr/view",
+     "file": null
+    },
+    {
+     "module": 2,
+     "pages": "30",
+     "url": "https://drive.google.com/file/d/1936adrXThge33IL4PHR7RCAS1SdJBVQr/view",
+     "file": null
+    }
+   ],
+   "marks": 33,
+   "past": [
+    {
+     "session": "Sep 2026",
+     "marks": 3,
+     "text": "Explain concept hierarchy with an example."
+    },
+    {
+     "session": "Sep 2026",
+     "marks": 7,
+     "text": "Discuss the significance of data discretization in data mining. List and explain any two data discretization strategies."
+    },
+    {
+     "session": "Sep 2025",
+     "marks": 3,
+     "text": "Explain the role of concept hierarchy."
+    },
+    {
+     "session": "Sep 2025",
+     "marks": 8,
+     "text": "Discuss the significance of data discretization in data mining. List and explain any two data discretization strategies."
+    },
+    {
+     "session": "May 2024",
+     "marks": 6,
+     "text": "Discuss the significance of data discretization in data mining. List and explain any four data discretization strategies."
+    },
+    {
+     "session": "Oct 2023",
+     "marks": 3,
+     "text": "Explain concept hierarchy with an example."
+    },
+    {
+     "session": "Jun 2023",
+     "marks": 3,
+     "text": "What is the purpose of data discretization? List any two data discretization strategies."
+    }
+   ]
+  },
+  {
+   "rank": 17,
+   "name": "FP-Growth Algorithm (FP-Tree Construction and Mining Frequent Patterns)",
+   "module": 4,
+   "tier": "high",
+   "asked": 6,
+   "papers": 8,
+   "notes": [
+    {
+     "module": 4,
+     "pages": "9-12",
+     "url": "https://drive.google.com/file/d/1ocH8o3g2IDp4KLyrCsiCKlYwOdhXgIDx/view",
+     "file": null
+    }
+   ],
+   "marks": 49,
+   "past": [
+    {
+     "session": "Model Paper Nov 2026",
+     "marks": 5,
+     "text": "Consider a dataset containing transactions from a retail store.The dataset Consists of the following transactions: Transaction1:{milk, bread, eggs} Transaction2:{milk, bread, butter} Transaction3:{bread, butter} Transaction4:{milk, bread} Transaction5:{bread, eggs}.\nUsing the Frequent Pattern Growth Algorithm, find all frequent item sets with a minimum support of 40%. Then, determine the association rules with a Minimum confidence of 60%."
+    },
+    {
+     "session": "Sep 2026",
+     "marks": 8,
+     "text": "Consider a dataset containing transactions from a retail store. The dataset consists of the following transactions:\nTransaction 1: {milk, bread, eggs}\nTransaction 2: {milk, bread, butter}\nTransaction 3: {bread, butter}\nTransaction 4: {milk, bread}\nTransaction 5: {bread, eggs}\nUsing the Frequent Pattern Growth Algorithm, find all frequent itemsets, with a minimum support of 40%. Then, determine the association rules with a minimum confidence of 60%."
+    },
+    {
+     "session": "Apr 2026",
+     "marks": 7,
+     "text": "Generate the frequent pattern from the following data set using FP growth, where minimum support = 2 and minimum confidence threshold as 70%\n| Transaction ID | List of items ids |\n| T100 | I1,I2,I5 |\n| T200 | I2,I4 |\n| T300 | I2,I3 |\n| T400 | I1,I2,I4 |\n| T500 | I1,I3 |\n| T600 | I2,I3 |\n| T700 | I1,I3 |\n| T800 | I1,I2,I3,I5 |\n| T900 | I1,I2,I3 |"
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 8,
+     "text": "Consider a dataset containing transactions from a retail store. The dataset consists of the following transactions: Transaction1: {milk, bread, eggs}; Transaction2: {milk, bread, butter}; Transaction3: {bread, butter}; Transaction4: {milk, bread}; Transaction5: {bread, eggs}. Using the Frequent Pattern Growth Algorithm, find all frequent item sets with a minimum support of 40%. Then, determine the association rules with a minimum confidence of 60%."
+    },
+    {
+     "session": "May 2024",
+     "marks": 8,
+     "text": "Mention the advantages of FP Growth algorithm. Find out the frequent item sets using FP Growth for the following data.\nTID | ITEMSETS\nT1 | A, B\nT2 | B, D\nT3 | B, C\nT4 | A, B, D\nT5 | A, C\nT6 | B, C\nT7 | A, C\nT8 | A, B, C, E\nT9 | A, B, C"
+    },
+    {
+     "session": "Jun 2023",
+     "marks": 8,
+     "text": "A database has six transactions. Let minimum support be 3.\n\n| TID | ITEMS |\n| --- | --- |\n| T1 | {f, a, c, d, m, p} |\n| T2 | {a, b, c, f, m} |\n| T3 | {b, f, j} |\n| T4 | {b, c, k, p} |\n| T5 | {a, f, c, e, p, m} |\n| T6 | {f, a, c, d, m, p} |\n\nFind frequent itemsets using FP growth algorithm."
+    }
+   ]
+  },
+  {
+   "rank": 18,
+   "name": "Data Warehouse Concepts, Data Marts and Operational DB (OLTP) vs Data Warehouse (OLAP)",
+   "module": 1,
+   "tier": "high",
+   "asked": 7,
+   "papers": 8,
+   "notes": [
+    {
+     "module": 1,
+     "pages": "25-28",
+     "url": "https://drive.google.com/file/d/1DTbFnmMn2G9uZuHjkeF4hy62Ji_um6jd/view",
+     "file": null
+    }
+   ],
+   "marks": 34,
+   "past": [
+    {
+     "session": "Model Paper Nov 2026",
+     "marks": 3,
+     "text": "Describe the similarities and the differences of OLTP and OLAP."
+    },
+    {
+     "session": "Sep 2026",
+     "marks": 3,
+     "text": "Differentiate between operational database systems and data warehouse."
+    },
+    {
+     "session": "Apr 2026",
+     "marks": 3,
+     "text": "What is data mart?"
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 3,
+     "text": "List and explain any two applications of data warehouse."
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 3,
+     "text": "Differentiate OLAP and OLTP."
+    },
+    {
+     "session": "May 2024",
+     "marks": 3,
+     "text": "List the differences between OLAP and OLTP."
+    },
+    {
+     "session": "Oct 2023",
+     "marks": 3,
+     "text": "List out the three major features of data warehouse."
+    },
+    {
+     "session": "Oct 2023",
+     "marks": 3,
+     "text": "Describe the similarities and the differences of OLTP and OLAP."
+    },
+    {
+     "session": "Jun 2023",
+     "marks": 3,
+     "text": "List and explain any two applications of data warehouse."
+    },
+    {
+     "session": "Jun 2023",
+     "marks": 8,
+     "text": "Suppose that a data warehouse for a university consists of the following four dimensions: student, course, semester, and instructor, and two measures: count and avg_grade. (i) Draw a snowflake schema diagram for the data warehouse. (ii) Starting with the base cuboid, what specific OLAP operations should one perform in order to list the average grade of CS courses for each University student."
+    }
+   ]
+  },
+  {
+   "rank": 19,
+   "name": "Decision Tree Splitting Metrics (Entropy, Information Gain, Gain Ratio, Gini Index) and Issues",
+   "module": 3,
+   "tier": "high",
+   "asked": 5,
+   "papers": 8,
+   "notes": [
+    {
+     "module": 3,
+     "pages": "11-16",
+     "url": "https://drive.google.com/file/d/1f_YZmtBlgV4SWw1felaBWABd0KAYkuCn/view",
+     "file": null
+    }
+   ],
+   "marks": 32,
+   "past": [
+    {
+     "session": "Sep 2026",
+     "marks": 3,
+     "text": "Discuss the issues regarding the implementation of decision tree."
+    },
+    {
+     "session": "Sep 2025",
+     "marks": 7,
+     "text": "Consider the following data set for a binary classification problem. Table (A, B, Class label): (T, F, +), (T, T, +), (T, T, +), (T, F, -), (T, T, +), (F, F, -), (F, F, -), (F, F, -), (T, T, -), (T, F, -). Calculate the gain of attributes A and B. Which attribute would be selected as root node while constructing the decision tree?"
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 3,
+     "text": "Explain splitting indices in a Decision tree. Give examples."
+    },
+    {
+     "session": "Oct 2023",
+     "marks": 3,
+     "text": "Discuss the issues regarding the implementation of decision tree."
+    },
+    {
+     "session": "Oct 2023",
+     "marks": 8,
+     "text": "Consider the following dataset for a binary classification problem with class label as C1 and C2.\n\n| A | B | Class Label |\n| --- | --- | --- |\n| T | F | C1 |\n| F | F | C2 |\n| T | T | C1 |\n| T | F | C2 |\n| F | F | C2 |\n| T | F | C2 |\n| T | T | C1 |\n| F | F | C2 |\n| T | T | C2 |\n| T | T | C1 |\n\ni) Calculate the gain in Gini index when splitting on A and B respectively. Which attribute would the decision tree induction algorithm choose? ii) Calculate the information gain when splitting on A and B. Which attribute would the decision tree induction algorithm choose?"
+    },
+    {
+     "session": "Jun 2023",
+     "marks": 3,
+     "text": "How is Gain Ratio calculated? What is the advantage of Gain Ratio over Information Gain?"
+    },
+    {
+     "session": "Jun 2023",
+     "marks": 8,
+     "text": "Consider the following dataset for a binary classification problem with class label \"yes\" and \"no\".\n\n| sl.no | age | income | student | credit_rating | Class: Risky |\n| --- | --- | --- | --- | --- | --- |\n| 1 | youth | high | no | fair | no |\n| 2 | youth | high | no | excellent | no |\n| 3 | middle aged | high | no | fair | yes |\n| 4 | senior | medium | no | fair | yes |\n| 5 | senior | low | yes | fair | yes |\n| 6 | senior | low | yes | excellent | no |\n| 7 | middle aged | low | yes | excellent | yes |\n| 8 | youth | medium | no | fair | no |\n| 9 | youth | low | yes | fair | yes |\n| 10 | senior | medium | yes | fair | yes |\n| 11 | youth | medium | yes | excellent | yes |\n| 12 | middle aged | medium | no | excellent | yes |\n| 13 | middle aged | high | yes | fair | yes |\n| 14 | senior | medium | no | excellent | no |\n\nThe above table shows class labeled dataset of customers in a bank. Explain information gain attribute selection measure, and find the information gain of the attribute \"age\"."
+    }
+   ]
+  },
+  {
+   "rank": 20,
+   "name": "Dimensionality Reduction and Principal Component Analysis (PCA)",
+   "module": 2,
+   "tier": "high",
+   "asked": 3,
+   "papers": 8,
+   "notes": [
+    {
+     "module": 2,
+     "pages": "17",
+     "url": "https://drive.google.com/file/d/1936adrXThge33IL4PHR7RCAS1SdJBVQr/view",
+     "file": null
+    }
+   ],
+   "marks": 23.5,
+   "past": [
+    {
+     "session": "Model Paper Nov 2026",
+     "marks": 6,
+     "text": "A data analytics team is developing a machine-learning model to predict customer behavior. The dataset contains several highly correlated features, resulting in increased computational complexity and redundant information. As a data scientist, how would you apply Principal Component Analysis (PCA) to transform these correlated features into a smaller set of uncorrelated principal components while retaining the maximum possible information?"
+    },
+    {
+     "session": "Apr 2026",
+     "marks": 7,
+     "text": "Explain data reduction methods\na) Data cube aggregation\nb) Dimensionality Reduction"
+    },
+    {
+     "session": "May 2024",
+     "marks": 8,
+     "text": "Illustrate PCA for dimensionality reduction with an example."
+    }
+   ]
+  },
+  {
+   "rank": 21,
+   "name": "Association Rule Mining Concepts (Market Basket Analysis, Support, Confidence, Frequent Itemsets)",
+   "module": 4,
+   "tier": "quick",
+   "asked": 6,
+   "papers": 8,
+   "notes": [
+    {
+     "module": 4,
+     "pages": "3-4",
+     "url": "https://drive.google.com/file/d/1ocH8o3g2IDp4KLyrCsiCKlYwOdhXgIDx/view",
+     "file": null
+    },
+    {
+     "module": 4,
+     "pages": "31",
+     "url": "https://drive.google.com/file/d/1ocH8o3g2IDp4KLyrCsiCKlYwOdhXgIDx/view",
+     "file": null
+    }
+   ],
+   "marks": 34,
+   "past": [
+    {
+     "session": "Model Paper Nov 2026",
+     "marks": 3,
+     "text": "Compare support and count in association in association rule mining."
+    },
+    {
+     "session": "Sep 2026",
+     "marks": 3,
+     "text": "Define support, confidence and frequent item set in Association rule mining context."
+    },
+    {
+     "session": "Sep 2026",
+     "marks": 3,
+     "text": "Discuss the significance of association rule mining in market basket analysis."
+    },
+    {
+     "session": "Apr 2026",
+     "marks": 3,
+     "text": "What do you mean by Market Basket analysis and how it can help in a supermarket?"
+    },
+    {
+     "session": "Apr 2026",
+     "marks": 3,
+     "text": "Define frequent sets, confidence, support and association rule."
+    },
+    {
+     "session": "Apr 2026",
+     "marks": 7,
+     "text": "Explain types of association rules in data mining."
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 3,
+     "text": "Define support, confidence and frequent item set in Association rule mining context."
+    },
+    {
+     "session": "May 2024",
+     "marks": 3,
+     "text": "Discuss the significance of association rule mining in market basket analysis."
+    },
+    {
+     "session": "Oct 2023",
+     "marks": 3,
+     "text": "Define support, confidence and frequent itemset in association rule mining context."
+    }
+   ]
+  },
+  {
+   "rank": 22,
+   "name": "Clustering Concepts, Requirements and Distance Measures (Euclidean, Manhattan, Minkowski)",
+   "module": 3,
+   "tier": "quick",
+   "asked": 7,
+   "papers": 8,
+   "notes": [
+    {
+     "module": 3,
+     "pages": "44-49",
+     "url": "https://drive.google.com/file/d/1f_YZmtBlgV4SWw1felaBWABd0KAYkuCn/view",
+     "file": null
+    }
+   ],
+   "marks": 24,
+   "past": [
+    {
+     "session": "Model Paper Nov 2026",
+     "marks": 3,
+     "text": "Given two objects that are represented by the tuples (22, 1, 42, 10) and (20, 0, 36, 8). Compute (i) Euclidean distance ii) Manhattan distance (iii) Minkowski distance of order 3."
+    },
+    {
+     "session": "Sep 2026",
+     "marks": 3,
+     "text": "What are the requirements for a good clustering algorithm?"
+    },
+    {
+     "session": "Apr 2026",
+     "marks": 3,
+     "text": "What is Clustering? What are the requirements for a good clustering algorithm?"
+    },
+    {
+     "session": "Sep 2025",
+     "marks": 3,
+     "text": "Given two objects are represented by the tuples (22, 1, 42, 10) and (20, 0, 36, 8). Compute (i) Euclidean distance (ii) Manhattan distance."
+    },
+    {
+     "session": "May 2024",
+     "marks": 3,
+     "text": "Given two objects are represented by the tuples (22, 1, 42, 10) and (20, 0, 36, 8). Compute (i) Euclidean distance (ii) Manhattan distance (iii) Minkowski distance of order 3."
+    },
+    {
+     "session": "Oct 2023",
+     "marks": 3,
+     "text": "What are the requirements for a good clustering algorithm?"
+    },
+    {
+     "session": "Jun 2023",
+     "marks": 3,
+     "text": "What are the requirements for a good clustering algorithm?"
+    }
+   ]
+  },
+  {
+   "rank": 23,
+   "name": "Data Mining Functionalities (Characterization, Association, Classification, Clustering, Outlier)",
+   "module": 1,
+   "tier": "quick",
+   "asked": 4,
+   "papers": 8,
+   "notes": [
+    {
+     "module": 1,
+     "pages": "19-24",
+     "url": "https://drive.google.com/file/d/1DTbFnmMn2G9uZuHjkeF4hy62Ji_um6jd/view",
+     "file": null
+    }
+   ],
+   "marks": 23.5,
+   "past": [
+    {
+     "session": "Sep 2026",
+     "marks": 7,
+     "text": "Explain the different data mining functions."
+    },
+    {
+     "session": "Apr 2026",
+     "marks": 7,
+     "text": "Write about various functionalities of data mining. Describe different issues in data mining."
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 7,
+     "text": "Explain the different data mining functions."
+    },
+    {
+     "session": "May 2024",
+     "marks": 6,
+     "text": "List and explain various data mining functionalities."
+    }
+   ]
+  },
+  {
+   "rank": 24,
+   "name": "Data Integration and Redundancy Analysis (Chi-Square, Covariance, Pearson Correlation)",
+   "module": 2,
+   "tier": "quick",
+   "asked": 1,
+   "papers": 8,
+   "notes": [
+    {
+     "module": 2,
+     "pages": "11-12",
+     "url": "https://drive.google.com/file/d/1936adrXThge33IL4PHR7RCAS1SdJBVQr/view",
+     "file": null
+    }
+   ],
+   "marks": 6,
+   "past": [
+    {
+     "session": "Model Paper Nov 2026",
+     "marks": 3,
+     "text": "Suppose two stocks A and B have the following values in one week: (2, 5), (3, 8), (5, 10), (4, 11), (6, 14).If the stocks are affected by the same industry trends, will their prices rise or fall together?"
+    }
+   ],
+   "practice_questions": [
+    {
+     "session": "CET SAC Series 1 (Oct 2026)",
+     "marks": 3,
+     "text": "A hospital is integrating patient information collected from two different monitoring systems. The data analyst wants to examine whether the Daily Physical Activity (minutes) recorded by one system and the Daily Calories Burned recorded by another system have a meaningful relationship before using both attributes in a combined dataset.\nThe following observations are obtained for 8 patients:\n\n| Patient | Physical Activity (X) | Calories Burned (Y) |\n| --- | --- | --- |\n| P1 | 20 | 180 |\n| P2 | 30 | 220 |\n| P3 | 35 | 250 |\n| P4 | 40 | 240 |\n| P5 | 50 | 310 |\n| P6 | 60 | 350 |\n| P7 | 70 | 390 |\n| P8 | 80 | 370 |\n\na). Calculate the covariance between Physical Activity and Calories Burned using the population covariance formula.\nb). Interpret the obtained covariance value and explain what it indicates about the relationship between the two attributes."
+    },
+    {
+     "session": "CET SAC Series 1 (Oct 2026)",
+     "marks": 7,
+     "text": "A university wants to investigate whether Department of each student is associated with their Gender before planning department-wise student support programs. A survey of 240 students produced the following observed frequencies:\n\n| Department | Male | Female | Total |\n| --- | --- | --- | --- |\n| CSE | 48 | 32 | 80 |\n| ECE | 36 | 44 | 80 |\n| ME | 42 | 38 | 80 |\n| Total | 126 | 114 | 240 |\n\nUsing the χ² (Chi-Square) Test of Independence, determine whether there is a significant association between Department and Gender at the 5% significance level .\nTasks:\na) State the null hypothesis and alternative hypothesis .\nb) Calculate the expected frequency for each cell.\nc) Calculate the χ² test statistic using the formula given below.\nχ² = Σ (O - E)² / E\nd) At significance level α=0.05 and degree of freedom df=2, the critical value is 5.991. Compare the calculated χ2 statistic with the critical value and conclude whether Department and Gender are significantly associated."
+    }
+   ]
+  },
+  {
+   "rank": 25,
+   "name": "Data Mining Concepts, Applications and Issues",
+   "module": 1,
+   "tier": "quick",
+   "asked": 4,
+   "papers": 8,
+   "notes": [
+    {
+     "module": 1,
+     "pages": "5-11",
+     "url": "https://drive.google.com/file/d/1DTbFnmMn2G9uZuHjkeF4hy62Ji_um6jd/view",
+     "file": null
+    }
+   ],
+   "marks": 18.5,
+   "past": [
+    {
+     "session": "Sep 2026",
+     "marks": 3,
+     "text": "List and explain any three applications of data mining."
+    },
+    {
+     "session": "Apr 2026",
+     "marks": 3,
+     "text": "Differentiate between Datamining and Data Warehousing."
+    },
+    {
+     "session": "Apr 2026",
+     "marks": 7,
+     "text": "Write about various functionalities of data mining. Describe different issues in data mining."
+    },
+    {
+     "session": "Sep 2025",
+     "marks": 3,
+     "text": "List out any three applications of data mining in day-to-day life."
+    },
+    {
+     "session": "Jun 2023",
+     "marks": 6,
+     "text": "Describe different issues in data mining."
+    }
+   ]
+  },
+  {
+   "rank": 26,
+   "name": "Hierarchical Clustering (Agglomerative, Divisive, Linkage Criteria and ROCK)",
+   "module": 3,
+   "tier": "quick",
+   "asked": 2,
+   "papers": 8,
+   "notes": [
+    {
+     "module": 3,
+     "pages": "55-57",
+     "url": "https://drive.google.com/file/d/1f_YZmtBlgV4SWw1felaBWABd0KAYkuCn/view",
+     "file": null
+    }
+   ],
+   "marks": 15,
+   "past": [
+    {
+     "session": "Sep 2025",
+     "marks": 7,
+     "text": "Explain categorical clustering algorithm or ROCK."
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 8,
+     "text": "Explain ROCK algorithm with a suitable example."
+    }
+   ]
+  },
+  {
+   "rank": 27,
+   "name": "Text Indexing Techniques (Inverted Index, Signature Files, Suffix Trees)",
+   "module": 4,
+   "tier": "quick",
+   "asked": 3,
+   "papers": 8,
+   "notes": [
+    {
+     "module": 4,
+     "pages": "29-30",
+     "url": "https://drive.google.com/file/d/1ocH8o3g2IDp4KLyrCsiCKlYwOdhXgIDx/view",
+     "file": null
+    }
+   ],
+   "marks": 10,
+   "past": [
+    {
+     "session": "Apr 2026",
+     "marks": 3,
+     "text": "Describe any two text indexing techniques"
+    },
+    {
+     "session": "May 2024",
+     "marks": 8,
+     "text": "Discuss various text mining approaches and techniques in detail."
+    },
+    {
+     "session": "Oct 2023",
+     "marks": 3,
+     "text": "Describe any two text retrieval indexing techniques."
+    }
+   ]
+  },
+  {
+   "rank": 28,
+   "name": "Architecture of a Typical Data Mining System and Integration with Data Warehouse",
+   "module": 1,
+   "tier": "quick",
+   "asked": 1,
+   "papers": 8,
+   "notes": [
+    {
+     "module": 1,
+     "pages": "17-18",
+     "url": "https://drive.google.com/file/d/1DTbFnmMn2G9uZuHjkeF4hy62Ji_um6jd/view",
+     "file": null
+    }
+   ],
+   "marks": 7,
+   "past": [
+    {
+     "session": "Apr 2026",
+     "marks": 7,
+     "text": "Explain Integration of datamining system with a data warehouse."
+    }
+   ]
+  },
+  {
+   "rank": 29,
+   "name": "Neural Networks and Backpropagation Algorithm",
+   "module": 3,
+   "tier": "quick",
+   "asked": 0,
+   "papers": 8,
+   "notes": [
+    {
+     "module": 3,
+     "pages": "29-37",
+     "url": "https://drive.google.com/file/d/1f_YZmtBlgV4SWw1felaBWABd0KAYkuCn/view",
+     "file": null
+    }
+   ],
+   "marks": 0,
+   "practice_questions": [
+    {
+     "session": "CET SAC Series 1 (Oct 2026)",
+     "marks": 7,
+     "text": "A neural-network-based classification system is being developed to classify input patterns into two classes. The multilayer feed-forward neural network shown in the given figure is used for this purpose. The network is trained using the Backpropagation algorithm with a learning rate of η = 0.9. The hidden layer and output layer use the sigmoid activation function.\n\n(Figure: Multilayer feed-forward neural network with input nodes 1 (x1), 2 (x2), 3 (x3); hidden nodes 4 (bias θ4), 5 (bias θ5); output node 6 (bias θ6); directed edges w14, w15, w24, w25, w34, w35, w46, w56.]\n\nThe initial weights and bias values of the network are given in the table below.\n\n| W14 | W15 | W24 | W25 | W34 | W35 | W46 | W56 | θ4 | θ5 | θ6 |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n| 0.2 | -0.3 | 0.4 | 0.1 | -0.5 | 0.2 | -0.3 | -0.2 | -0.4 | 0.2 | 0.1 |\n\nFor the first training iteration, the input pattern presented to the network is X = (1, 0, 1) with the desired class label T = 1.\nUsing the given network architecture and the initial weights and biases in the table, perform one complete Backpropagation training iteration.\na). Apply forward propagation to calculate the net input and output of each hidden neuron and the final output neuron.\nb). Calculate the output-layer error term using the desired class label T = 1 and the obtained output.\nc). Propagate the error backward and calculate the error term for each hidden neuron.\nd). Update all weights and bias values using the given learning rate.\ne). Explain how the weight updates obtained in this iteration help the network learn to classify the given input pattern as class 1."
+    }
+   ]
+  }
+ ],
+ "predicted": {
+  "A": [
+   {
+    "n": "1",
+    "text": "A large e-commerce company wants to discover patterns that can help reduce customer churn. It has collected customer information from multiple sources, including transaction records, website activity, customer reviews, and customer-service logs. The data contains missing values, duplicate records, inconsistent customer IDs, irrelevant attributes, and noisy transaction records.\nThe company wants to discover useful and previously unknown patterns from this data and present the results to the management.\na) Apply the KDD process to this scenario by identifying the appropriate activity at each stage: Data Selection -> Data Preprocessing/Cleaning -> Data Transformation -> Data Mining -> Pattern Evaluation -> Knowledge Presentation.\nb) Give one suitable example of an output/pattern that could be obtained at the final stage and explain how it could help the company.",
+    "marks": 3,
+    "seen": [],
+    "source": "CET SAC Series 1 (Oct 2026)",
+    "topic_rank": 14
+   },
+   {
+    "n": "2",
+    "text": "List the different OLAP operations.",
+    "marks": 3,
+    "seen": [
+     "Model Paper Nov 2026"
+    ],
+    "topic_rank": 7
+   },
+   {
+    "n": "3",
+    "text": "A hospital is integrating patient information collected from two different monitoring systems. The data analyst wants to examine whether the Daily Physical Activity (minutes) recorded by one system and the Daily Calories Burned recorded by another system have a meaningful relationship before using both attributes in a combined dataset.\nThe following observations are obtained for 8 patients:\n\n| Patient | Physical Activity (X) | Calories Burned (Y) |\n| --- | --- | --- |\n| P1 | 20 | 180 |\n| P2 | 30 | 220 |\n| P3 | 35 | 250 |\n| P4 | 40 | 240 |\n| P5 | 50 | 310 |\n| P6 | 60 | 350 |\n| P7 | 70 | 390 |\n| P8 | 80 | 370 |\n\na). Calculate the covariance between Physical Activity and Calories Burned using the population covariance formula.\nb). Interpret the obtained covariance value and explain what it indicates about the relationship between the two attributes.",
+    "marks": 3,
+    "seen": [],
+    "source": "CET SAC Series 1 (Oct 2026)",
+    "topic_rank": 24
+   },
+   {
+    "n": "4",
+    "text": "Calculate the normalized value for 300 in the following set of data points using min-max and z-score normalization: 100, 200, 300, 500, 900.",
+    "marks": 3,
+    "seen": [
+     "Model Paper Nov 2026"
+    ],
+    "topic_rank": 11
+   },
+   {
+    "n": "5",
+    "text": "Draw the confusion matrix and calculate precision and recall of the given data.\n\n| Data | Target | Prediction |\n| --- | --- | --- |\n| 1 | cat | cat |\n| 2 | cat | dog |\n| 3 | dog | dog |\n| 4 | dog | dog |\n| 5 | dog | cat |",
+    "marks": 3,
+    "seen": [
+     "Model Paper Nov 2026"
+    ],
+    "topic_rank": 8
+   },
+   {
+    "n": "6",
+    "text": "Given two objects that are represented by the tuples (22, 1, 42, 10) and (20, 0, 36, 8). Compute (i) Euclidean distance ii) Manhattan distance (iii) Minkowski distance of order 3.",
+    "marks": 3,
+    "seen": [
+     "Model Paper Nov 2026"
+    ],
+    "topic_rank": 22
+   },
+   {
+    "n": "7",
+    "text": "Compare support and count in association in association rule mining.",
+    "marks": 3,
+    "seen": [
+     "Model Paper Nov 2026"
+    ],
+    "topic_rank": 21
+   },
+   {
+    "n": "8",
+    "text": "Distinguish between focused crawling and regular crawling.",
+    "marks": 3,
+    "seen": [
+     "Model Paper Nov 2026"
+    ],
+    "topic_rank": 5
+   }
+  ],
+  "B": [
+   {
+    "module": 1,
+    "options": [
+     [
+      {
+       "n": "9a",
+       "text": "Illustrate different OLAP operations in multidimensional data model with examples. List the differences between ROLAP, MOLAP and HOLAP.",
+       "marks": 6,
+       "seen": [
+        "Model Paper Nov 2026"
+       ],
+       "topic_rank": 7
+      },
+      {
+       "n": "9b",
+       "text": "Explain the differences between star schema and snowflake schema in a data warehouse with a suitable example.",
+       "marks": 3,
+       "seen": [
+        "Model Paper Nov 2026"
+       ],
+       "topic_rank": 4
+      }
+     ],
+     [
+      {
+       "n": "10a",
+       "text": "Explain the three-tier architecture of the data warehouse with a neat figure.",
+       "marks": 6,
+       "seen": [
+        "May 2024 CST466"
+       ],
+       "topic_rank": 10
+      },
+      {
+       "n": "10b",
+       "text": "Explain the knowledge discovery process (KDD) in databases for finding useful information and patterns in data.",
+       "marks": 3,
+       "seen": [
+        "Model Paper Nov 2026"
+       ],
+       "topic_rank": 14
+      }
+     ]
+    ]
+   },
+   {
+    "module": 2,
+    "options": [
+     [
+      {
+       "n": "11a",
+       "text": "A data analytics team is developing a machine-learning model to predict customer behavior. The dataset contains several highly correlated features, resulting in increased computational complexity and redundant information. As a data scientist, how would you apply Principal Component Analysis (PCA) to transform these correlated features into a smaller set of uncorrelated principal components while retaining the maximum possible information?",
+       "marks": 6,
+       "seen": [
+        "Model Paper Nov 2026"
+       ],
+       "topic_rank": 20
+      },
+      {
+       "n": "11b",
+       "text": "Suppose two stocks A and B have the following values in one week: (2, 5), (3, 8), (5, 10), (4, 11), (6, 14).If the stocks are affected by the same industry trends, will their prices rise or fall together?",
+       "marks": 3,
+       "seen": [
+        "Model Paper Nov 2026"
+       ],
+       "topic_rank": 24
+      }
+     ],
+     [
+      {
+       "n": "12a",
+       "text": "Suppose that the data for analysis includes the attribute age. The age values for the data tuples are (in increasing order) 4,8,9,15,21,21,24,25,26,28,29,34. Use smooth by bin means and bin boundaries to smooth the above data where the number of bins are 3.",
+       "marks": 6,
+       "seen": [
+        "Model Paper Nov 2026"
+       ],
+       "topic_rank": 2
+      },
+      {
+       "n": "12b",
+       "text": "Explain the different attribute subset allocation methods.",
+       "marks": 3,
+       "seen": [
+        "Model Paper Nov 2026"
+       ],
+       "topic_rank": 6
+      }
+     ]
+    ]
+   },
+   {
+    "module": 3,
+    "options": [
+     [
+      {
+       "n": "13a",
+       "text": "A database contains 80 records on a particular topic of which 55 are relevant to a certain investigation. A search was conducted on that topic and 50 records were retrieved. Of the 50 records retrieved, 40 were relevant. Construct the confusion matrix and calculate the precision, recall and specificity scores for the search.",
+       "marks": 5,
+       "seen": [
+        "Model Paper Nov 2026"
+       ],
+       "topic_rank": 8
+      },
+      {
+       "n": "13b",
+       "text": "A police department wants to identify crime hotspots from the geographical locations of reported incidents. The number and shape of hotspots are unknown, and some incidents may be isolated.\nExplain how DBSCAN can be applied to this problem.",
+       "marks": 4,
+       "seen": [
+        "Model Paper Nov 2026"
+       ],
+       "topic_rank": 12
+      }
+     ],
+     [
+      {
+       "n": "14a",
+       "text": "A university is analyzing student academic performance to identify groups of students with similar learning outcomes. Each student is represented using two attributes: Assignment Score and Examination Score.\n\n| Student | Assignment | Exam |\n| --- | --- | --- |\n| S1 | 85 | 90 |\n| S2 | 80 | 85 |\n| S3 | 30 | 35 |\n| S4 | 25 | 30 |\n\nThe university decides to use K-Means clustering with K=2. At the beginning of the clustering process, two students are selected as the initial representatives: C1 = (85,90) and C2=(30,35)\nUsing Euclidean distance, perform one iteration of the clustering process and analyze the resulting groups. Based on the distance calculations, determine the group associated with each student and obtain the updated representative point for each group.\nThe university then receives the performance data of a new student S5=(75, 80). Using the updated representatives obtained from the first iteration, determine where S5 would be placed.",
+       "marks": 3,
+       "seen": [],
+       "source": "CET SAC Series 1 (Oct 2026)",
+       "topic_rank": 15
+      },
+      {
+       "n": "14b",
+       "text": "Explain the working of SLIQ algorithm.",
+       "marks": 6,
+       "seen": [
+        "Oct 2023 CST466"
+       ],
+       "topic_rank": 3
+      }
+     ]
+    ]
+   },
+   {
+    "module": 4,
+    "options": [
+     [
+      {
+       "n": "15a",
+       "text": "Consider a dataset containing transactions from a retail store.The dataset Consists of the following transactions: Transaction1:{milk, bread, eggs} Transaction2:{milk, bread, butter} Transaction3:{bread, butter} Transaction4:{milk, bread} Transaction5:{bread, eggs}.\nUsing the Frequent Pattern Growth Algorithm, find all frequent item sets with a minimum support of 40%. Then, determine the association rules with a Minimum confidence of 60%.",
+       "marks": 5,
+       "seen": [
+        "Model Paper Nov 2026"
+       ],
+       "topic_rank": 17
+      },
+      {
+       "n": "15b",
+       "text": "Explain how web structure mining is different from web usage mining and web content mining? Write a CLEVER algorithm for web structure mining.",
+       "marks": 4,
+       "seen": [
+        "Model Paper Nov 2026"
+       ],
+       "topic_rank": 13
+      }
+     ],
+     [
+      {
+       "n": "16a",
+       "text": "A digital library receives the query “data mining techniques”. Three retrieval approaches are being considered:\n- Method A: Retrieves documents using Boolean conditions on query terms.\n- Method B: Represents documents and the query as weighted vectors and ranks them based on similarity.\n- Method C: Identifies hidden semantic relationships among terms and documents.\nA relevant research paper uses the terms “knowledge discovery” and “pattern analysis” instead of the exact phrase “data mining techniques.”\nAnalyze how the three methods would handle this paper and compare the key reason for the difference in their retrieval behavior.",
+       "marks": 3,
+       "seen": [],
+       "source": "CET SAC Series 1 (Oct 2026)",
+       "topic_rank": 9
+      },
+      {
+       "n": "16b",
+       "text": "Discuss the partitioning algorithm for finding large itemset and compare its performance with Apriori algorithm.",
+       "marks": 6,
+       "seen": [
+        "May 2024 CST466"
+       ],
+       "topic_rank": 1
+      }
+     ]
+    ]
+   }
+  ]
+ },
+ "backup": null,
+ "module_notes": [],
+ "confidence": {
+  "papers_used": [
+   "Jun 2023 CST466",
+   "Oct 2023 CST466",
+   "May 2024 CST466",
+   "Apr 2025 CST466",
+   "Sep 2025 CST466",
+   "Apr 2026 CST466",
+   "Sep 2026 CST466",
+   "Model Paper Nov 2026"
+  ],
+  "basis": "backtest",
+  "backtest": {
+   "20%": {
+    "mean": 0.3893333333333333,
+    "worst": 0.31666666666666665,
+    "random": 0.2938266666666667
+   },
+   "30%": {
+    "mean": 0.5673333333333334,
+    "worst": 0.4666666666666667,
+    "random": 0.40981
+   },
+   "40%": {
+    "mean": 0.6346666666666667,
+    "worst": 0.5333333333333333,
+    "random": 0.52051
+   },
+   "50%": {
+    "mean": 0.6846666666666666,
+    "worst": 0.5833333333333334,
+    "random": 0.62279
+   },
+   "60%": {
+    "mean": 0.7946666666666666,
+    "worst": 0.7333333333333333,
+    "random": 0.7159066666666667
+   },
+   "70%": {
+    "mean": 0.878,
+    "worst": 0.78,
+    "random": 0.8085033333333334
+   },
+   "80%": {
+    "mean": 0.964,
+    "worst": 0.91,
+    "random": 0.8834133333333334
+   }
+  },
+  "counts": {
+   "papers": 8,
+   "questions": 234
+  }
+ },
+ "pdf": {
+  "set1": "/pdf/PECST525-set1.pdf",
+  "set2": null
+ },
+ "practice": {
+  "basis": "syllabus-led practice",
+  "sources": [
+   {
+    "label": "CET SAC Series 1 (Oct 2026)",
+    "course": "PECST525",
+    "kind": "internal"
+   }
+  ],
+  "study_plan": [
+   {
+    "module": 1,
+    "primary": "explain or recall; explain or recall",
+    "backup": "explain or recall; explain or recall"
+   },
+   {
+    "module": 2,
+    "primary": "calculate; explain or recall",
+    "backup": "explain or recall; explain or recall"
+   },
+   {
+    "module": 3,
+    "primary": "calculate; explain or recall",
+    "backup": "Perform K-Means clustering iteration using Euclidean distance and assign new point; explain or recall"
+   },
+   {
+    "module": 4,
+    "primary": "calculate; explain or recall",
+    "backup": "Compare Boolean, Vector Space, and LSI text retrieval on synonym mismatch; explain or recall"
+   }
+  ],
+  "uncovered": [
+   {
+    "module": 1,
+    "topics": [
+     {
+      "rank": 23,
+      "name": "Data Mining Functionalities (Characterization, Association, Classification, Clustering, Outlier)"
+     },
+     {
+      "rank": 28,
+      "name": "Architecture of a Typical Data Mining System and Integration with Data Warehouse"
+     }
+    ]
+   },
+   {
+    "module": 3,
+    "topics": [
+     {
+      "rank": 26,
+      "name": "Hierarchical Clustering (Agglomerative, Divisive, Linkage Criteria and ROCK)"
+     }
+    ]
+   }
+  ]
+ }
+}
