@@ -1,0 +1,2478 @@
+{
+ "code": "PECST522",
+ "name": "Artificial Intelligence",
+ "old_codes": [
+  "CST401",
+  "AIT307"
+ ],
+ "branches": [
+  "Computer Science and Engineering"
+ ],
+ "semester": "S5",
+ "scheme": "2024",
+ "status": "live",
+ "generated": "2026-12-05",
+ "skill_version": null,
+ "pattern": {
+  "part_a": 8,
+  "part_a_marks": 3,
+  "part_b_marks": 9,
+  "modules": 4,
+  "total": 60
+ },
+ "headline": {
+  "n": 19,
+  "of": 35,
+  "score": 40,
+  "random": 41,
+  "total": 60,
+  "basis": "backtest",
+  "share": "60%",
+  "holdout": {
+   "paper": "Model Paper Nov 2026",
+   "share": "60%",
+   "pct": 85.0,
+   "random_pct": 72.39999999999999,
+   "gain_pp": 8.058333333333335,
+   "optimistic": false
+  }
+ },
+ "topics": [
+  {
+   "rank": 1,
+   "name": "Informed Search: Greedy Best-First and A* Search",
+   "module": 2,
+   "tier": "must",
+   "asked": 10,
+   "papers": 10,
+   "notes": [
+    {
+     "module": 2,
+     "pages": "112-120",
+     "url": "https://drive.google.com/file/d/1SEA1m8MlanlbEM7VGPBcdXoXDS_0JTzI/view",
+     "file": null
+    }
+   ],
+   "marks": 94,
+   "past": [
+    {
+     "session": "Model Paper Nov 2026",
+     "marks": 9,
+     "text": "For the following figure S is the start state and G is the goal state. Show the order in which nodes are explored, solution path and path cost for the A* algorithm. Explain the A* algorithm (in case of tie use lexicographic order). (Figure: Undirected weighted graph with heuristic values S (H=2), A (H=2), B (H=2), C (H=1), D (H=8), E (H=3), F (H=9), G (H=0), H (H=2); edges S-A=10, S-B=4, A-C=9, A-D=15, B-C=8, C-D=7, C-E=9, D-H=6, E-F=8, E-G=5, F-G=10, F-H=6.)"
+    },
+    {
+     "session": "May 2026",
+     "marks": 3,
+     "text": "Compare informed and uninformed search."
+    },
+    {
+     "session": "May 2026",
+     "marks": 7,
+     "text": "Explain A* Algorithm. Is it optimal in all conditions?"
+    },
+    {
+     "session": "May 2026",
+     "marks": 7,
+     "text": "Explain Best First Search Algorithm with example."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 14,
+     "text": "State the advantage and disadvantage of A* algorithm and how it uses the heuristic function with an example. Also explain its evaluation strategies such as completeness, optimality, space and time complexities."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 3,
+     "text": "Differentiate between uninformed and informed search strategies in intelligent systems."
+    },
+    {
+     "session": "May 2025",
+     "marks": 3,
+     "text": "Differentiate between Breadth First Search and Best First Search."
+    },
+    {
+     "session": "May 2025",
+     "marks": 14,
+     "text": "State the advantage and disadvantage of A* algorithm and how it uses the heuristic function with an example. Also explain its evaluation strategies such as completeness, optimality, space and time complexities."
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 3,
+     "text": "How to evaluate the performance of a search algorithm?"
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 3,
+     "text": "Differentiate informed and uninformed search."
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 8,
+     "text": "Discuss the difference between Tree Search and Graph search strategies for finding solutions to AI problems. Write the pseudocodes for Tree Search and Graph Search."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 3,
+     "text": "Mention the conditions that made A* algorithm the optimal one."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 8,
+     "text": "Choose the appropriate search technique among BFS, DFS, A* for the following. Also mention the reason: i) GPS Navigation System (4 marks); ii) Network routing (4 marks)."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 6,
+     "text": "Explain the following Travelling salesman problem using Greedy BFS algorithm. Undirected complete graph on nodes {0, 1, 2, 3} with edge weights: (0, 2) = 10, (0, 3) = 12, (0, 1) = 20, (1, 2) = 15, (1, 3) = 11, (2, 3) = 17. Heuristic table h(n): State 0 = 0, State 1 = 3, State 2 = 5, State 3 = 4."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 8,
+     "text": "Illustrate A* algorithm with an example. Also explain the optimality of A* algorithm."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 8,
+     "text": "Explain the working of Best First Search with an example."
+    },
+    {
+     "session": "Jun 2024",
+     "marks": 14,
+     "text": "Compare Greedy Best First Search algorithm and A* search algorithm with performance measure with justification: completeness, optimality, time and space complexity."
+    },
+    {
+     "session": "May 2024",
+     "marks": 3,
+     "text": "List the differences between tree search algorithm and graph search algorithm."
+    },
+    {
+     "session": "May 2024",
+     "marks": 9,
+     "text": "For the following figure S is the start state and G is the goal state. Show the order in which nodes are explored, solution path and path cost for A* algorithm. Explain the A* algorithm (in case of tie use lexicographic order). (Figure: Undirected weighted graph with heuristic values H: S (H=2, start), A (H=2), B (H=2), C (H=1), D (H=8), E (H=3), F (H=9), G (H=0, goal), H (H=2); edges: S-A=10, S-B=4, A-C=9, A-D=15, B-C=8, C-D=7, C-E=9, D-H=6, E-G=5, E-F=8, F-G=10, F-H=6.)"
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "name": "First-Order Logic: Syntax, Predicates, Functions and Quantifiers",
+   "module": 3,
+   "tier": "must",
+   "asked": 10,
+   "papers": 10,
+   "notes": [
+    {
+     "module": 3,
+     "pages": "55-87",
+     "url": "https://drive.google.com/file/d/1HFOL_YRTVwZQaE-YPxvwZhVBbwAZPXEu/view",
+     "file": null
+    }
+   ],
+   "marks": 82,
+   "past": [
+    {
+     "session": "Model Paper Nov 2026",
+     "marks": 9,
+     "text": "Express the following statements as predicates: (1) All people who are not poor and are smart are happy. (2) Those people who read are not stupid. (3) John can read and is wealthy. (4) Happy people have exciting lives. Prove by resolution: \"Can anyone be found with an exciting life?\" (Assume not stupid = smart, wealthy = not poor.)"
+    },
+    {
+     "session": "May 2026",
+     "marks": 3,
+     "text": "Is the sentence there exists x, y such that x = y valid? Explain."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 3,
+     "text": "How does first order logic differ from propositional logic?"
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 3,
+     "text": "Differentiate Atomic and Complex sentences with an example."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 8,
+     "text": "1. All people who are graduating are happy. 2. All happy people smile. 3. Someone is graduating. Give a resolution proof to answer the question \"Is someone smiling?\""
+    },
+    {
+     "session": "May 2025",
+     "marks": 14,
+     "text": "Convert the following sentences into FOL: (1) If someone studies, they pass the exam. (2) There exists a student who takes both Math and Physics. (3) Everyone has at least one friend. (4) A student who studies hard passes the exam. (5) There is a cat that is black. (6) All passengers on a flight must have a ticket. (7) A mother is a female parent."
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 8,
+     "text": "Convert the following sentences into first order logic: i) Everyone who loves all animals is loved by someone. ii) Anyone who kills an animal is loved by no one. iii) Jack loves all animals. iv) Either Jack or Curiosity killed the cat, who is named Tuna. Convert to CNF and answer the following question using proof by resolution: \"Did Curiosity kill the cat?\""
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 6,
+     "text": "Represent the following sentences using first order logic: a) Some children play cricket. b) Not all students like both Mathematics and Science. c) A sibling is another child of one's parents."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 3,
+     "text": "What are the different types of quantifiers? Give examples for same."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 6,
+     "text": "Generate First Order Predicate Logic for: i) Every man respects his parent (2 marks); ii) Not all students like both Mathematics and Science (2 marks); iii) Only one student failed in Mathematics (2 marks)."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 10,
+     "text": "Consider the following facts in a Knowledge Base: a. John likes all kind of food. b. Apple and vegetable are food. c. Anything anyone eats and not killed is food. d. Anil eats peanuts and still alive. e. Harry eats everything that Anil eats. Prove by Resolution that: John likes Peanuts."
+    },
+    {
+     "session": "Jun 2024",
+     "marks": 10,
+     "text": "Discuss in detail about steps involved in the knowledge representation of propositional logic and first-order logic."
+    },
+    {
+     "session": "May 2024",
+     "marks": 6,
+     "text": "What is a quantifier in First Order Logic? Differentiate between the two types of quantifiers, giving examples for each."
+    },
+    {
+     "session": "May 2024",
+     "marks": 8,
+     "text": "Consider the following statements: a) Everyone who loves all animals is loved by someone. b) Anyone who kills an animal is loved by no one. c) Jack loves all animals. d) Either Jack or Curiosity killed the cat, who is named Tuna. Represent the sentences using First Order Logic. Answer the following question using proof by resolution: \"Did Curiosity kill the cat?\""
+    }
+   ],
+   "past_total": 16
+  },
+  {
+   "rank": 3,
+   "name": "Properties of Task Environments",
+   "module": 1,
+   "tier": "must",
+   "asked": 10,
+   "papers": 10,
+   "notes": [
+    {
+     "module": 1,
+     "pages": "55-63",
+     "url": "https://drive.google.com/file/d/1SxQG1E_1NxPL7yS3PUoKtpioqjUZu7VK/view",
+     "file": null
+    }
+   ],
+   "marks": 81.5,
+   "past": [
+    {
+     "session": "Model Paper Nov 2026",
+     "marks": 3,
+     "text": "Distinguish between deterministic and stochastic task environments, supporting your answer with one example of each."
+    },
+    {
+     "session": "Model Paper Nov 2026",
+     "marks": 9,
+     "text": "Develop the PEAS description for the following intelligent agents. Also, briefly classify the types of environment for each: (1) a soccer-playing agent, (2) a Netflix online recommendation system, (3) an interactive English tutor."
+    },
+    {
+     "session": "May 2026",
+     "marks": 3,
+     "text": "Distinguish between episodic and sequential environment."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 9,
+     "text": "Explain the properties of task environment."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 6,
+     "text": "For the following activities, give a PEAS description of the task environment and characterize it in terms of the task environment properties: a) Playing soccer, b) Bidding on an item at an auction."
+    },
+    {
+     "session": "May 2025",
+     "marks": 9,
+     "text": "For the following activities, give a PEAS description of the task environment and characterize it in terms of the task environment properties: i) Robot Vacuum Cleaner; ii) Driverless cars."
+    },
+    {
+     "session": "May 2025",
+     "marks": 6,
+     "text": "Explain the properties of task environment."
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 3,
+     "text": "For the following activities, give a PEAS description of the task environment and characterize it in terms of the task environment properties: a) Part picking robot."
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 8,
+     "text": "List and explain the different types of task environments."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 10,
+     "text": "Give the PEAS description for the following. Also explain the task environment and their characteristics: i) Robot Vacuum Cleaner (5 marks); ii) Soccer Game (5 marks)."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 8,
+     "text": "Explain the various task environment types with examples."
+    },
+    {
+     "session": "Jun 2024",
+     "marks": 7,
+     "text": "What do you mean by PEAS? Discuss the properties of the task environment."
+    },
+    {
+     "session": "Jun 2024",
+     "marks": 7,
+     "text": "Explain in detail how agents interact with the task environment."
+    },
+    {
+     "session": "May 2024",
+     "marks": 8,
+     "text": "Explain the various task environment types with examples."
+    }
+   ]
+  },
+  {
+   "rank": 4,
+   "name": "Generalization in RL: Function Approximation, DQN and State Abstraction",
+   "module": 4,
+   "tier": "must",
+   "asked": 1,
+   "papers": 10,
+   "notes": [
+    {
+     "module": 4,
+     "pages": "19-24",
+     "url": "https://drive.google.com/file/d/1fqHnGy0n7f2WfE_myXD7tRXCYo1q7-no/view",
+     "file": null
+    }
+   ],
+   "marks": 18,
+   "past": [
+    {
+     "session": "Model Paper Nov 2026",
+     "marks": 9,
+     "text": "Explain the need for generalization in reinforcement learning. Discuss feature-based representation, function approximation, and state abstraction."
+    }
+   ]
+  },
+  {
+   "rank": 5,
+   "name": "CSP Search: Backtracking, MRV, LCV, Forward Checking, Local Search and Tree CSPs",
+   "module": 2,
+   "tier": "must",
+   "asked": 8,
+   "papers": 10,
+   "notes": [
+    {
+     "module": 2,
+     "pages": "98-110",
+     "url": "https://drive.google.com/file/d/1SEA1m8MlanlbEM7VGPBcdXoXDS_0JTzI/view",
+     "file": null
+    }
+   ],
+   "marks": 93,
+   "past": [
+    {
+     "session": "May 2026",
+     "marks": 10,
+     "text": "Explain Backtracking Search in CSPs with the help of an example."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 7,
+     "text": "Solve the following cryptarithmetic problem using Minimum Remaining Value (MRV) and forward checking: SEND + MORE = MONEY."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 7,
+     "text": "Explain Backtracking Search in CSPs with the help of an example."
+    },
+    {
+     "session": "May 2025",
+     "marks": 10,
+     "text": "Solve the following cryptarithmetic problem by hand, using the strategy of backtracking with forward checking and the MRV (Minimum Remaining Value) and least-constraining-value heuristics: TWO + TWO = FOUR."
+    },
+    {
+     "session": "May 2025",
+     "marks": 10,
+     "text": "Explain backtracking search in CSP with an example of 4-queens problem."
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 8,
+     "text": "How will you construct a tree from a given CSP graph? List the steps for doing this and illustrate using an example."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 8,
+     "text": "Elucidate Local Search algorithm in CSP and perform backtracking search for the queens Q1, Q2, Q3, Q4 arranged on a 4x4 square board."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 6,
+     "text": "Briefly explain the inference techniques: i) Arc Consistency (3 marks); ii) Forward Checking (3 marks)."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 3,
+     "text": "Discuss Minimum Remaining Value (MRV) Heuristic in CSP."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 8,
+     "text": "Solve the following cryptarithmetic problem by hand, using the strategy of backtracking with forward checking and least-constraining-value heuristics: SEND + MORE = MONEY."
+    },
+    {
+     "session": "Jun 2024",
+     "marks": 4,
+     "text": "Discuss local search in CSPs using the example of the 4-queens problem."
+    },
+    {
+     "session": "Jun 2024",
+     "marks": 10,
+     "text": "Solve the following cryptarithmetic problem by hand, using the strategy of backtracking with forward checking and the MRV (Minimum Remaining Value) and least-constraining-value heuristics: SEND + MORE = MONEY."
+    },
+    {
+     "session": "May 2024",
+     "marks": 7,
+     "text": "Explain Backtracking Search in CSPs with the help of an example."
+    }
+   ]
+  },
+  {
+   "rank": 6,
+   "name": "Structure of Agents: Goal-Based, Utility-Based and Learning Agents",
+   "module": 1,
+   "tier": "must",
+   "asked": 9,
+   "papers": 10,
+   "notes": [
+    {
+     "module": 1,
+     "pages": "77-83",
+     "url": "https://drive.google.com/file/d/1SxQG1E_1NxPL7yS3PUoKtpioqjUZu7VK/view",
+     "file": null
+    }
+   ],
+   "marks": 73.5,
+   "past": [
+    {
+     "session": "May 2026",
+     "marks": 6,
+     "text": "Explain Utility-Based Agents."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 9,
+     "text": "Sketch and explain the structure of Learning agent."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 5,
+     "text": "Write a brief description about the structure of Utility-based agent."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 8,
+     "text": "Explain the structure of Goal-based agents and Utility-based agents with the help of diagrams."
+    },
+    {
+     "session": "May 2025",
+     "marks": 8,
+     "text": "Differentiate between Utility based agent and Goal based agent."
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 8,
+     "text": "With the help of diagrams, compare goal-based agent and utility-based agent programs in intelligent systems."
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 6,
+     "text": "Explain the working of a learning agent with help of a diagram."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 10,
+     "text": "Write a note on: i) Utility based agent programs (5 marks); ii) Goal based agent programs (5 marks)."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 4,
+     "text": "Explain the structure of Agent Program with diagrammatic representations."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 8,
+     "text": "With the help of diagram explain Goal-based reflex agent in Intelligent Systems."
+    },
+    {
+     "session": "Jun 2024",
+     "marks": 7,
+     "text": "Explain various types of intelligent agents. State the limitation of each, and how it is overcome in other types of agents."
+    },
+    {
+     "session": "May 2024",
+     "marks": 8,
+     "text": "Explain the various types of agents."
+    }
+   ]
+  },
+  {
+   "rank": 7,
+   "name": "Reasoning Patterns in Propositional Logic (Equivalence, CNF/DNF, Modus Ponens, Resolution)",
+   "module": 3,
+   "tier": "must",
+   "asked": 7,
+   "papers": 10,
+   "notes": [
+    {
+     "module": 3,
+     "pages": "36-54",
+     "url": "https://drive.google.com/file/d/1HFOL_YRTVwZQaE-YPxvwZhVBbwAZPXEu/view",
+     "file": null
+    }
+   ],
+   "marks": 55,
+   "past": [
+    {
+     "session": "Model Paper Nov 2026",
+     "marks": 9,
+     "text": "Express the following statements as predicates: (1) All people who are not poor and are smart are happy. (2) Those people who read are not stupid. (3) John can read and is wealthy. (4) Happy people have exciting lives. Prove by resolution: \"Can anyone be found with an exciting life?\" (Assume not stupid = smart, wealthy = not poor.)"
+    },
+    {
+     "session": "May 2026",
+     "marks": 6,
+     "text": "Illustrate the steps for converting First Order Logic (FOL) to Conjunctive Normal Form (CNF) with sentence: \"Thomas likes all kind of food.\""
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 8,
+     "text": "1. All people who are graduating are happy. 2. All happy people smile. 3. Someone is graduating. Give a resolution proof to answer the question \"Is someone smiling?\""
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 8,
+     "text": "Convert the following sentences into first order logic: i) Everyone who loves all animals is loved by someone. ii) Anyone who kills an animal is loved by no one. iii) Jack loves all animals. iv) Either Jack or Curiosity killed the cat, who is named Tuna. Convert to CNF and answer the following question using proof by resolution: \"Did Curiosity kill the cat?\""
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 3,
+     "text": "What do you mean by Conjunctive Normal Form?"
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 10,
+     "text": "Consider the following facts in a Knowledge Base: a. John likes all kind of food. b. Apple and vegetable are food. c. Anything anyone eats and not killed is food. d. Anil eats peanuts and still alive. e. Harry eats everything that Anil eats. Prove by Resolution that: John likes Peanuts."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 4,
+     "text": "Discuss Modus Ponens and Modus Tollens with examples."
+    },
+    {
+     "session": "May 2024",
+     "marks": 3,
+     "text": "Define Horn clause and definite clause."
+    },
+    {
+     "session": "May 2024",
+     "marks": 8,
+     "text": "Consider the following statements: a) Everyone who loves all animals is loved by someone. b) Anyone who kills an animal is loved by no one. c) Jack loves all animals. d) Either Jack or Curiosity killed the cat, who is named Tuna. Represent the sentences using First Order Logic. Answer the following question using proof by resolution: \"Did Curiosity kill the cat?\""
+    },
+    {
+     "session": "May 2024",
+     "marks": 6,
+     "text": "What do you mean by Conjunctive Normal Form? List the steps for converting a propositional logic statement to CNF. Convert (P -> Q) -> ((Q -> R) -> (P -> R)) to CNF using these rules."
+    }
+   ],
+   "past_total": 11
+  },
+  {
+   "rank": 8,
+   "name": "Passive Reinforcement Learning (Direct Utility Estimation, ADP and TD Learning)",
+   "module": 4,
+   "tier": "must",
+   "asked": 1,
+   "papers": 10,
+   "notes": [
+    {
+     "module": 4,
+     "pages": "8-14",
+     "url": "https://drive.google.com/file/d/1fqHnGy0n7f2WfE_myXD7tRXCYo1q7-no/view",
+     "file": null
+    }
+   ],
+   "marks": 15,
+   "past": [
+    {
+     "session": "Model Paper Nov 2026",
+     "marks": 3,
+     "text": "TD update: U(s) = 2.0, R = 1, U(s') = 3.0, gamma = 0.9, alpha = 0.1. Compute the TD target, TD error and the new U(s)."
+    },
+    {
+     "session": "Model Paper Nov 2026",
+     "marks": 9,
+     "text": "Differentiate passive reinforcement learning and active reinforcement learning with suitable examples. Explain exploration and exploitation in active RL."
+    }
+   ]
+  },
+  {
+   "rank": 9,
+   "name": "Alpha-Beta Pruning",
+   "module": 2,
+   "tier": "must",
+   "asked": 10,
+   "papers": 10,
+   "notes": [
+    {
+     "module": 2,
+     "pages": "27-41",
+     "url": "https://drive.google.com/file/d/1SEA1m8MlanlbEM7VGPBcdXoXDS_0JTzI/view",
+     "file": null
+    }
+   ],
+   "marks": 77.5,
+   "past": [
+    {
+     "session": "Model Paper Nov 2026",
+     "marks": 3,
+     "text": "State how move ordering affects the number of nodes explored by Alpha-Beta pruning."
+    },
+    {
+     "session": "Model Paper Nov 2026",
+     "marks": 9,
+     "text": "Apply alpha-beta pruning to this tree (searching left to right, with A as a MAX node). Which nodes or subtrees get pruned, and what is the final value returned at the root? (Figure: Game tree with MAX root A -> MIN (B, C); B -> MAX (D, E); C -> MAX (F, G); D -> MIN (H, I); E -> MIN (J, K); F -> MIN (L, M); G -> MIN (N, O, P); leaves H=[8, 7], I=[9, 2, 11], J=[8], K=[10, 3], L=[12, 4, 6], M=[9], N=[6], O=[14, 12], P=[20, 10, 2].)"
+    },
+    {
+     "session": "May 2026",
+     "marks": 7,
+     "text": "Explain Alpha-Beta Pruning with Example."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 14,
+     "text": "Compare the Minimax algorithm and alpha-beta pruning with an example."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 7,
+     "text": "Perform alpha beta pruning on the minimax tree given above. Move ordering from left to right. (Figure: Complete binary tree of depth 4, alternating MAX at root -> MIN -> MAX -> MIN -> leaves, left-to-right: Root MAX has children N1, N2 (MIN); N1 has N1a, N1b (MAX); N2 has N2a, N2b (MAX); N1a has M1, M2 (MIN); N1b has M3, M4 (MIN); N2a has M5, M6 (MIN); N2b has M7, M8 (MIN); leaves M1=[8, 5], M2=[3, 9], M3=[9, 7], M4=[2, 4], M5=[1, 8], M6=[6, 9], M7=[9, 9], M8=[3, 4].)"
+    },
+    {
+     "session": "May 2025",
+     "marks": 4,
+     "text": "Illustrate the working of Alpha-beta pruning."
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 8,
+     "text": "Discuss Alpha-beta pruning algorithm with an example."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 8,
+     "text": "Outline the algorithm for Minimax search procedure and solve the following example. For the same tree prune the nodes that accept the condition alpha >= beta. (Figure: Game tree levels MAX, MIN, MAX, MIN: Root A (MAX) has children B, C (MIN); B has left leaf 1 and right child D (MAX); C has left leaf 9 and right child E (MAX); D has leaf children 18, 10; E has leaf children 7, 11.)"
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 6,
+     "text": "Explain Alpha-Beta pruning with an example."
+    },
+    {
+     "session": "Jun 2024",
+     "marks": 10,
+     "text": "Explain the MINIMAX algorithm for two-player games using any tree, and for the same tree indicate Alpha-Beta pruning techniques."
+    },
+    {
+     "session": "May 2024",
+     "marks": 9,
+     "text": "Explain Alpha-Beta Pruning. Perform alpha beta pruning on the minimax tree given below. Move ordering from left to right. (Figure: Minimax tree, left to right: Root MAX has 3 MIN children; Left MIN has 2 MAX children with leaves (Figure: 4, 3) and (Figure: 6, 2); Middle MIN has 3 MAX children with leaves (Figure: 2, 1), (Figure: 9, 5), and (Figure: 3, 1); Right MIN has 2 MAX children with leaves (Figure: 5, 4) and (Figure: 7, 5).)"
+    }
+   ]
+  },
+  {
+   "rank": 10,
+   "name": "Definitions and Approaches to AI (Turing Test, thinking humanly, thinking rationally, acting rationally)",
+   "module": 1,
+   "tier": "must",
+   "asked": 9,
+   "papers": 10,
+   "notes": [
+    {
+     "module": 1,
+     "pages": "7-18",
+     "url": "https://drive.google.com/file/d/1SxQG1E_1NxPL7yS3PUoKtpioqjUZu7VK/view",
+     "file": null
+    }
+   ],
+   "marks": 72,
+   "past": [
+    {
+     "session": "Model Paper Nov 2026",
+     "marks": 9,
+     "text": "Explain the four approaches to defining Artificial Intelligence: Acting Humanly, Thinking Humanly, Thinking Rationally and Acting Rationally, with suitable examples for each approach."
+    },
+    {
+     "session": "May 2026",
+     "marks": 8,
+     "text": "How do we measure various approaches of Artificial Intelligence, if it is acting like a human?"
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 3,
+     "text": "What is Turing test approach?"
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 5,
+     "text": "List any five applications of Artificial Intelligence."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 10,
+     "text": "How do we analyze that Artificial Intelligence is acting like a human? Elaborate the four concepts used in AI."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 4,
+     "text": "Give any four applications of AI."
+    },
+    {
+     "session": "May 2025",
+     "marks": 5,
+     "text": "List any five applications of AI."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 3,
+     "text": "How are the definitions of Artificial Intelligence organized into three categories?"
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 3,
+     "text": "Explain the significance of Turing test in the field of Artificial Intelligence."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 3,
+     "text": "Discuss any three applications of Artificial Intelligence."
+    },
+    {
+     "session": "Jun 2024",
+     "marks": 7,
+     "text": "Briefly discuss different applications of AI."
+    },
+    {
+     "session": "May 2024",
+     "marks": 3,
+     "text": "Define artificial intelligence."
+    }
+   ]
+  },
+  {
+   "rank": 11,
+   "name": "Unification and Most General Unifier (MGU)",
+   "module": 3,
+   "tier": "must",
+   "asked": 9,
+   "papers": 10,
+   "notes": [
+    {
+     "module": 3,
+     "pages": "88-93",
+     "url": "https://drive.google.com/file/d/1HFOL_YRTVwZQaE-YPxvwZhVBbwAZPXEu/view",
+     "file": null
+    }
+   ],
+   "marks": 46,
+   "past": [
+    {
+     "session": "Model Paper Nov 2026",
+     "marks": 3,
+     "text": "Find the MGU of (knows(Richard, x), knows(Richard, John))."
+    },
+    {
+     "session": "May 2026",
+     "marks": 8,
+     "text": "Explain Unification Algorithm with an example."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 7,
+     "text": "Explain Unification Algorithm with an example."
+    },
+    {
+     "session": "May 2025",
+     "marks": 6,
+     "text": "Explain unification algorithm with an example."
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 3,
+     "text": "For each of the following pairs of atomic sentences, give the most general unifier, if it exists: Older(Father(y), y), Older(Father(x), John)."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 3,
+     "text": "Define Unification with an example."
+    },
+    {
+     "session": "Jun 2024",
+     "marks": 4,
+     "text": "What do you mean by unification? How is it useful in logic?"
+    },
+    {
+     "session": "May 2024",
+     "marks": 3,
+     "text": "Find a most general unifier for the set W = {P(a, x, f(g(y))), P(z, f(z), f(u))}."
+    }
+   ],
+   "past_total": 9
+  },
+  {
+   "rank": 12,
+   "name": "Learning from Rewards and RL Framework (States, Actions, Transitions, Rewards, Policy)",
+   "module": 4,
+   "tier": "must",
+   "asked": 4,
+   "papers": 10,
+   "notes": [
+    {
+     "module": 4,
+     "pages": "2-7",
+     "url": "https://drive.google.com/file/d/1fqHnGy0n7f2WfE_myXD7tRXCYo1q7-no/view",
+     "file": null
+    }
+   ],
+   "marks": 12,
+   "past": [
+    {
+     "session": "May 2026",
+     "marks": 3,
+     "text": "Explain Reinforcement Learning."
+    },
+    {
+     "session": "May 2025",
+     "marks": 3,
+     "text": "Explain about reinforcement learning."
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 3,
+     "text": "Differentiate between unsupervised learning and reinforcement learning."
+    },
+    {
+     "session": "Jun 2024",
+     "marks": 3,
+     "text": "What is meant by reinforcement learning? Give an example."
+    }
+   ]
+  },
+  {
+   "rank": 13,
+   "name": "CSP Constraint Propagation: Node, Arc (AC-3), Path, K-Consistency and Global Constraints",
+   "module": 2,
+   "tier": "high",
+   "asked": 9,
+   "papers": 10,
+   "notes": [
+    {
+     "module": 2,
+     "pages": "71-97",
+     "url": "https://drive.google.com/file/d/1SEA1m8MlanlbEM7VGPBcdXoXDS_0JTzI/view",
+     "file": null
+    }
+   ],
+   "marks": 69,
+   "past": [
+    {
+     "session": "May 2026",
+     "marks": 7,
+     "text": "Explain AC-3 Algorithm."
+    },
+    {
+     "session": "May 2026",
+     "marks": 7,
+     "text": "What is local consistency in CSP constraint propagation? Explain different types of local consistencies."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 8,
+     "text": "Explain the complexity of Arc consistency algorithm with an example."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 6,
+     "text": "Explain the terms Hyperarc consistency, Path consistency and K-Path consistency."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 7,
+     "text": "Explain Arc-Consistency algorithm (AC-3) with example."
+    },
+    {
+     "session": "May 2025",
+     "marks": 3,
+     "text": "Define path consistency with an example."
+    },
+    {
+     "session": "May 2025",
+     "marks": 4,
+     "text": "What is node consistency? How does it differ from Arc consistency?"
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 6,
+     "text": "What is local consistency in CSP constraint propagation? Explain the different types of local consistencies."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 6,
+     "text": "Briefly explain the inference techniques: i) Arc Consistency (3 marks); ii) Forward Checking (3 marks)."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 3,
+     "text": "Explain node consistency in CSP."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 8,
+     "text": "Discuss AC-3 algorithm with example."
+    },
+    {
+     "session": "Jun 2024",
+     "marks": 4,
+     "text": "Formulate the algorithm for Arc-Consistency. Explain with suitable examples."
+    },
+    {
+     "session": "May 2024",
+     "marks": 3,
+     "text": "How can you use arc consistency to reduce domain size? Explain with an example."
+    }
+   ]
+  },
+  {
+   "rank": 14,
+   "name": "PEAS Description (Performance measure, Environment, Actuators, Sensors)",
+   "module": 1,
+   "tier": "high",
+   "asked": 9,
+   "papers": 10,
+   "notes": [
+    {
+     "module": 1,
+     "pages": "52-54",
+     "url": "https://drive.google.com/file/d/1SxQG1E_1NxPL7yS3PUoKtpioqjUZu7VK/view",
+     "file": null
+    }
+   ],
+   "marks": 51.5,
+   "past": [
+    {
+     "session": "Model Paper Nov 2026",
+     "marks": 9,
+     "text": "Develop the PEAS description for the following intelligent agents. Also, briefly classify the types of environment for each: (1) a soccer-playing agent, (2) a Netflix online recommendation system, (3) an interactive English tutor."
+    },
+    {
+     "session": "May 2026",
+     "marks": 7,
+     "text": "Explain the task environment PEAS for the following agents: a) Robots play soccer, b) Netflix online recommendation system, c) Expert system for medical diagnosis."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 3,
+     "text": "What is PEAS? Explain the PEAS description of an automated taxi driver."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 6,
+     "text": "For the following activities, give a PEAS description of the task environment and characterize it in terms of the task environment properties: a) Playing soccer, b) Bidding on an item at an auction."
+    },
+    {
+     "session": "May 2025",
+     "marks": 3,
+     "text": "Define PEAS and explain with an example."
+    },
+    {
+     "session": "May 2025",
+     "marks": 9,
+     "text": "For the following activities, give a PEAS description of the task environment and characterize it in terms of the task environment properties: i) Robot Vacuum Cleaner; ii) Driverless cars."
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 3,
+     "text": "For the following activities, give a PEAS description of the task environment and characterize it in terms of the task environment properties: a) Part picking robot."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 10,
+     "text": "Give the PEAS description for the following. Also explain the task environment and their characteristics: i) Robot Vacuum Cleaner (5 marks); ii) Soccer Game (5 marks)."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 6,
+     "text": "Define PEAS representation. Illustrate the PEAS representation of the following agent types: (i) Part Picking Robot (ii) Interactive English tutor."
+    },
+    {
+     "session": "Jun 2024",
+     "marks": 7,
+     "text": "What do you mean by PEAS? Discuss the properties of the task environment."
+    },
+    {
+     "session": "May 2024",
+     "marks": 6,
+     "text": "Explain the task environment PEAS for the following agents: a) Robots play soccer, b) Netflix online recommendation system, c) Expert system for medical diagnosis."
+    }
+   ]
+  },
+  {
+   "rank": 15,
+   "name": "Logic, Entailment and Propositional Logic (Syntax, Semantics, Truth Tables)",
+   "module": 3,
+   "tier": "high",
+   "asked": 8,
+   "papers": 10,
+   "notes": [
+    {
+     "module": 3,
+     "pages": "11-23",
+     "url": "https://drive.google.com/file/d/1HFOL_YRTVwZQaE-YPxvwZhVBbwAZPXEu/view",
+     "file": null
+    },
+    {
+     "module": 3,
+     "pages": "27-38",
+     "url": "https://drive.google.com/file/d/1HFOL_YRTVwZQaE-YPxvwZhVBbwAZPXEu/view",
+     "file": null
+    }
+   ],
+   "marks": 42.5,
+   "past": [
+    {
+     "session": "Model Paper Nov 2026",
+     "marks": 3,
+     "text": "Define entailment in propositional logic."
+    },
+    {
+     "session": "May 2026",
+     "marks": 8,
+     "text": "Explain the Backus-Naur Form grammar of sentences in propositional logic."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 3,
+     "text": "How does first order logic differ from propositional logic?"
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 3,
+     "text": "Differentiate Atomic and Complex sentences with an example."
+    },
+    {
+     "session": "May 2025",
+     "marks": 3,
+     "text": "Define the term Logic and Entailment."
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 3,
+     "text": "Prove, or find a counter example to, the following assertion: If alpha |= gamma or beta |= gamma (or both) then (alpha AND beta) |= gamma."
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 6,
+     "text": "Discuss any three inference rules used in propositional logic."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 4,
+     "text": "Explain Entailment with an example."
+    },
+    {
+     "session": "Jun 2024",
+     "marks": 3,
+     "text": "What is an inference engine?"
+    },
+    {
+     "session": "Jun 2024",
+     "marks": 10,
+     "text": "Discuss in detail about steps involved in the knowledge representation of propositional logic and first-order logic."
+    }
+   ],
+   "past_total": 11
+  },
+  {
+   "rank": 16,
+   "name": "Active Reinforcement Learning (Exploration vs Exploitation, Q-Learning and SARSA)",
+   "module": 4,
+   "tier": "high",
+   "asked": 1,
+   "papers": 10,
+   "notes": [
+    {
+     "module": 4,
+     "pages": "14-18",
+     "url": "https://drive.google.com/file/d/1fqHnGy0n7f2WfE_myXD7tRXCYo1q7-no/view",
+     "file": null
+    }
+   ],
+   "marks": 9,
+   "past": [
+    {
+     "session": "Model Paper Nov 2026",
+     "marks": 9,
+     "text": "Differentiate passive reinforcement learning and active reinforcement learning with suitable examples. Explain exploration and exploitation in active RL."
+    }
+   ]
+  },
+  {
+   "rank": 17,
+   "name": "Uninformed Search: BFS and DFS (Tree vs Graph Search)",
+   "module": 2,
+   "tier": "high",
+   "asked": 9,
+   "papers": 10,
+   "notes": [
+    {
+     "module": 2,
+     "pages": "3",
+     "url": "https://drive.google.com/file/d/1SEA1m8MlanlbEM7VGPBcdXoXDS_0JTzI/view",
+     "file": null
+    }
+   ],
+   "marks": 68,
+   "past": [
+    {
+     "session": "May 2026",
+     "marks": 3,
+     "text": "Define state space, successor function and branching factor."
+    },
+    {
+     "session": "May 2026",
+     "marks": 3,
+     "text": "Compare informed and uninformed search."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 6,
+     "text": "Define Depth first search with the search evaluation strategies. Create a graph with the following nodes and search for GOAL node G: A -> (B, C), B -> (D, E), C -> (F, G), D -> (H), E -> (I, J), F -> (K), G -> none."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 3,
+     "text": "Differentiate between uninformed and informed search strategies in intelligent systems."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 7,
+     "text": "Explain and compare the Breadth first search and Uniform cost search with the uninformed search evaluation strategies such as completeness, optimality, space and time complexities."
+    },
+    {
+     "session": "May 2025",
+     "marks": 3,
+     "text": "State the searching process with an example."
+    },
+    {
+     "session": "May 2025",
+     "marks": 3,
+     "text": "Differentiate between Breadth First Search and Best First Search."
+    },
+    {
+     "session": "May 2025",
+     "marks": 7,
+     "text": "Compare Depth first search and iterative deepening search strategy with example."
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 3,
+     "text": "How to evaluate the performance of a search algorithm?"
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 3,
+     "text": "Differentiate informed and uninformed search."
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 8,
+     "text": "Discuss the difference between Tree Search and Graph search strategies for finding solutions to AI problems. Write the pseudocodes for Tree Search and Graph Search."
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 6,
+     "text": "List and explain the parameters for evaluating the performance of an AI search algorithm."
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 8,
+     "text": "How is Depth Limited Search different from Depth First Search? Explain the steps followed in both cases, using an example."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 8,
+     "text": "Choose the appropriate search technique among BFS, DFS, A* for the following. Also mention the reason: i) GPS Navigation System (4 marks); ii) Network routing (4 marks)."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 8,
+     "text": "Generate algorithm for the following uninformed search strategies: i) Breadth First Search (4 marks); ii) Depth Limited Search (4 marks)."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 3,
+     "text": "How do you evaluate the performance of a search algorithm?"
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 6,
+     "text": "Discuss any two uninformed search strategies."
+    },
+    {
+     "session": "Jun 2024",
+     "marks": 14,
+     "text": "With suitable examples explain Depth-first search and breadth-first search and state their advantages and disadvantages."
+    },
+    {
+     "session": "May 2024",
+     "marks": 3,
+     "text": "List the differences between tree search algorithm and graph search algorithm."
+    }
+   ],
+   "past_total": 20
+  },
+  {
+   "rank": 18,
+   "name": "Problem-Solving Agents and Well-Defined Problems",
+   "module": 1,
+   "tier": "high",
+   "asked": 8,
+   "papers": 10,
+   "notes": [
+    {
+     "module": 1,
+     "pages": "84-103",
+     "url": "https://drive.google.com/file/d/1SxQG1E_1NxPL7yS3PUoKtpioqjUZu7VK/view",
+     "file": null
+    }
+   ],
+   "marks": 42.5,
+   "past": [
+    {
+     "session": "Model Paper Nov 2026",
+     "marks": 3,
+     "text": "Formulate the 8-puzzle problem as a search problem by specifying its components, where the initial and goal states can be any valid configurations."
+    },
+    {
+     "session": "May 2026",
+     "marks": 3,
+     "text": "Define state space, successor function and branching factor."
+    },
+    {
+     "session": "May 2026",
+     "marks": 7,
+     "text": "Evaluate a problem as a state space search with an example."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 3,
+     "text": "State any three real-world problems of AI."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 8,
+     "text": "What are the components of a well-defined AI problem? Explain each component based on 16-puzzle problem."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 3,
+     "text": "Explain the terms a) Search b) Open Loop System c) Abstraction."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 7,
+     "text": "Explain any two real-world problems with all components."
+    },
+    {
+     "session": "May 2025",
+     "marks": 3,
+     "text": "State the searching process with an example."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 6,
+     "text": "Explain the components of a well-defined AI problem with an example."
+    },
+    {
+     "session": "Jun 2024",
+     "marks": 3,
+     "text": "Write a note on the transition model with respect to the 8-puzzle problem."
+    }
+   ],
+   "past_total": 11
+  },
+  {
+   "rank": 19,
+   "name": "Forward Chaining",
+   "module": 3,
+   "tier": "high",
+   "asked": 7,
+   "papers": 10,
+   "notes": [
+    {
+     "module": 3,
+     "pages": "95-103",
+     "url": "https://drive.google.com/file/d/1HFOL_YRTVwZQaE-YPxvwZhVBbwAZPXEu/view",
+     "file": null
+    }
+   ],
+   "marks": 41.5,
+   "past": [
+    {
+     "session": "May 2026",
+     "marks": 6,
+     "text": "List any six differences between Forward and Backward chaining."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 3,
+     "text": "Differentiate between forward chaining and backward chaining."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 6,
+     "text": "List any six differences between Forward and Backward chaining."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 7,
+     "text": "Explain Forward Chaining and Backward Chaining with example."
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 8,
+     "text": "Consider the following statements: The law says that it is a crime for an American to sell weapons to hostile nations. The country Nono, an enemy of America, has some missiles, and all of its missiles were sold to it by Colonel West, who is American. Represent this information using First Order Logic sentences. Use Forward Chaining Algorithm to prove that Colonel West is a Criminal."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 3,
+     "text": "Write a note on forward chaining with an example."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 6,
+     "text": "i) Define backward chaining (2 marks). ii) Differentiate between forward and backward chaining (2 marks). iii) Give examples for backward chaining (2 marks)."
+    },
+    {
+     "session": "Jun 2024",
+     "marks": 3,
+     "text": "Differentiate between forward and backward chaining."
+    }
+   ],
+   "past_total": 10
+  },
+  {
+   "rank": 20,
+   "name": "Applications of Reinforcement Learning (Game Playing, Robotics and Control)",
+   "module": 4,
+   "tier": "high",
+   "asked": 1,
+   "papers": 10,
+   "notes": [
+    {
+     "module": 4,
+     "pages": "30-31",
+     "url": "https://drive.google.com/file/d/1fqHnGy0n7f2WfE_myXD7tRXCYo1q7-no/view",
+     "file": null
+    }
+   ],
+   "marks": 6,
+   "past": [
+    {
+     "session": "Model Paper Nov 2026",
+     "marks": 3,
+     "text": "Name three real-world applications of Reinforcement Learning and the technique used in each."
+    }
+   ]
+  },
+  {
+   "rank": 21,
+   "name": "Uninformed Search: Uniform Cost, Depth-Limited and Iterative Deepening Search",
+   "module": 2,
+   "tier": "high",
+   "asked": 6,
+   "papers": 10,
+   "notes": [
+    {
+     "module": 2,
+     "pages": "3",
+     "url": "https://drive.google.com/file/d/1SEA1m8MlanlbEM7VGPBcdXoXDS_0JTzI/view",
+     "file": null
+    }
+   ],
+   "marks": 61,
+   "past": [
+    {
+     "session": "Nov 2025",
+     "marks": 7,
+     "text": "Explain the working of Depth Limited Search with an example."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 7,
+     "text": "Explain and compare the Breadth first search and Uniform cost search with the uninformed search evaluation strategies such as completeness, optimality, space and time complexities."
+    },
+    {
+     "session": "May 2025",
+     "marks": 7,
+     "text": "Explain Uniform cost search with the search evaluation strategies such as completeness, optimality, space and time complexities."
+    },
+    {
+     "session": "May 2025",
+     "marks": 7,
+     "text": "Compare Depth first search and iterative deepening search strategy with example."
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 3,
+     "text": "How to evaluate the performance of a search algorithm?"
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 8,
+     "text": "How is Depth Limited Search different from Depth First Search? Explain the steps followed in both cases, using an example."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 8,
+     "text": "Generate algorithm for the following uninformed search strategies: i) Breadth First Search (4 marks); ii) Depth Limited Search (4 marks)."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 3,
+     "text": "Explain the concept of Uniform cost search."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 6,
+     "text": "Discuss any two uninformed search strategies."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 6,
+     "text": "Discuss the iterative deepening search with an example."
+    },
+    {
+     "session": "May 2024",
+     "marks": 9,
+     "text": "For the following figure S is the start state, G is the goal state. Show the order in which nodes are explored, solution path and path cost for uniform cost search. Give an algorithm for uniform cost search. (Figure: Undirected weighted graph with nodes S (start), A, B, C, D, E, G (goal); edges: S-C=8, S-B=5, S-A=1, C-G=5, B-G=4, A-G=9, A-E=7, A-D=3.)"
+    },
+    {
+     "session": "May 2024",
+     "marks": 5,
+     "text": "Explain the algorithm for depth limited search with an example."
+    },
+    {
+     "session": "May 2024",
+     "marks": 5,
+     "text": "Explain the algorithm for iterative deepening search with an example."
+    }
+   ]
+  },
+  {
+   "rank": 22,
+   "name": "Structure of Agents: Simple Reflex and Model-Based Reflex Agents",
+   "module": 1,
+   "tier": "high",
+   "asked": 8,
+   "papers": 10,
+   "notes": [
+    {
+     "module": 1,
+     "pages": "64-76",
+     "url": "https://drive.google.com/file/d/1SxQG1E_1NxPL7yS3PUoKtpioqjUZu7VK/view",
+     "file": null
+    }
+   ],
+   "marks": 40.5,
+   "past": [
+    {
+     "session": "May 2026",
+     "marks": 7,
+     "text": "Explain Model-Based Reflex Agents."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 3,
+     "text": "Explain the structure of an agent."
+    },
+    {
+     "session": "May 2025",
+     "marks": 8,
+     "text": "State the architecture of knowledge-based agent and functions used in the agent."
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 3,
+     "text": "Describe any two ways to represent states and the transitions between components in agent programs."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 3,
+     "text": "What are the different methods used to represent states and the transitions between components in agent programs?"
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 4,
+     "text": "With diagrammatic representation explain Model-based reflex agent program."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 4,
+     "text": "Explain the structure of Agent Program with diagrammatic representations."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 8,
+     "text": "With the help of diagram explain Goal-based reflex agent in Intelligent Systems."
+    },
+    {
+     "session": "Jun 2024",
+     "marks": 7,
+     "text": "Explain various types of intelligent agents. State the limitation of each, and how it is overcome in other types of agents."
+    },
+    {
+     "session": "May 2024",
+     "marks": 3,
+     "text": "Explain the structure of an agent."
+    },
+    {
+     "session": "May 2024",
+     "marks": 8,
+     "text": "Explain the various types of agents."
+    }
+   ]
+  },
+  {
+   "rank": 23,
+   "name": "Wumpus World",
+   "module": 3,
+   "tier": "high",
+   "asked": 3,
+   "papers": 10,
+   "notes": [
+    {
+     "module": 3,
+     "pages": "24-26",
+     "url": "https://drive.google.com/file/d/1HFOL_YRTVwZQaE-YPxvwZhVBbwAZPXEu/view",
+     "file": null
+    }
+   ],
+   "marks": 30,
+   "past": [
+    {
+     "session": "Model Paper Nov 2026",
+     "marks": 9,
+     "text": "Consider a 4x4 cave with a Wumpus, a treasure and a player. (1) Give the diagrammatic representation of the cave environment. (2) List the PEAS description for Wumpus World. (3) Explain the task environment and characteristics of Wumpus World. (4) Derive the axiom on how the Wumpus world is designed."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 8,
+     "text": "Consider a 4x4 cave with a Wumpus, a treasure, a player. i) Give the diagrammatic representation of the cave environment (2 marks). ii) List the PEAS description for Wumpus World (2 marks). iii) Also explain the task environment and characteristics of Wumpus World (2 marks). iv) Derive the axiom on how the Wumpus world is designed (2 marks)."
+    },
+    {
+     "session": "Jun 2024",
+     "marks": 4,
+     "text": "Write the PEAS description of the Wumpus world."
+    }
+   ]
+  },
+  {
+   "rank": 24,
+   "name": "Policy Search (Parameterized Policies, Softmax and REINFORCE)",
+   "module": 4,
+   "tier": "high",
+   "asked": 0,
+   "papers": 10,
+   "notes": [
+    {
+     "module": 4,
+     "pages": "24-26",
+     "url": "https://drive.google.com/file/d/1fqHnGy0n7f2WfE_myXD7tRXCYo1q7-no/view",
+     "file": null
+    }
+   ],
+   "marks": 0
+  },
+  {
+   "rank": 25,
+   "name": "Constraint Satisfaction Problems: Formulation and Examples",
+   "module": 2,
+   "tier": "quick",
+   "asked": 9,
+   "papers": 10,
+   "notes": [
+    {
+     "module": 2,
+     "pages": "42-58",
+     "url": "https://drive.google.com/file/d/1SEA1m8MlanlbEM7VGPBcdXoXDS_0JTzI/view",
+     "file": null
+    },
+    {
+     "module": 2,
+     "pages": "111",
+     "url": "https://drive.google.com/file/d/1SEA1m8MlanlbEM7VGPBcdXoXDS_0JTzI/view",
+     "file": null
+    }
+   ],
+   "marks": 51,
+   "past": [
+    {
+     "session": "Model Paper Nov 2026",
+     "marks": 3,
+     "text": "Formulate the following problem as a CSP. Class scheduling: There is a fixed number of professors and classrooms, a list of classes to be offered, and a list of possible time slots for classes. Each professor has a set of classes that he or she can teach."
+    },
+    {
+     "session": "May 2026",
+     "marks": 3,
+     "text": "Define Constraint Satisfaction Problem with an example."
+    },
+    {
+     "session": "May 2026",
+     "marks": 3,
+     "text": "Define Precedence Constraints."
+    },
+    {
+     "session": "May 2026",
+     "marks": 4,
+     "text": "Give a precise formulation (components) of the following constraint satisfaction problem: Class scheduling: There is a fixed number of professors and classrooms, a list of classes to be offered, and a list of possible time slots for classes. Each professor has a set of classes that he or she can teach."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 3,
+     "text": "State the different types of constraints."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 3,
+     "text": "State global constraints with an algorithm."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 3,
+     "text": "What are the components in a Constraint Satisfaction Problem? Illustrate with an example."
+    },
+    {
+     "session": "May 2025",
+     "marks": 3,
+     "text": "State the components of a CSP problem."
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 3,
+     "text": "What are the components of a Constraint Satisfaction Problem? Illustrate with an example."
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 3,
+     "text": "Formulate the following problem as a CSP. Class scheduling: There is a fixed number of professors and classrooms, a list of classes to be offered, and a list of possible time slots for classes. Each professor has a set of classes that he or she can teach."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 3,
+     "text": "Explain the term Constraint Satisfaction Problem in terms of Graph Colouring Problem."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 6,
+     "text": "Solve the following cryptarithmetic problem and identify the digits corresponding to each letter in each of the given problems: i) YOUR + YOU = HEART (3 marks); ii) BASE + BALL = GAMES (3 marks)."
+    },
+    {
+     "session": "Jun 2024",
+     "marks": 3,
+     "text": "List the components of a Constraint Satisfaction Problem. Illustrate with an example."
+    },
+    {
+     "session": "May 2024",
+     "marks": 5,
+     "text": "Formulate the following problem as a CSP. Class scheduling: There is a fixed number of professors and classrooms, a list of classes to be offered, and a list of possible time slots for classes. Each professor has a set of classes that he or she can teach."
+    }
+   ]
+  },
+  {
+   "rank": 26,
+   "name": "Backward Chaining",
+   "module": 3,
+   "tier": "quick",
+   "asked": 7,
+   "papers": 10,
+   "notes": [
+    {
+     "module": 3,
+     "pages": "104-112",
+     "url": "https://drive.google.com/file/d/1HFOL_YRTVwZQaE-YPxvwZhVBbwAZPXEu/view",
+     "file": null
+    }
+   ],
+   "marks": 28.5,
+   "past": [
+    {
+     "session": "May 2026",
+     "marks": 6,
+     "text": "List any six differences between Forward and Backward chaining."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 3,
+     "text": "Differentiate between forward chaining and backward chaining."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 6,
+     "text": "List any six differences between Forward and Backward chaining."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 7,
+     "text": "Explain Forward Chaining and Backward Chaining with example."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 6,
+     "text": "i) Define backward chaining (2 marks). ii) Differentiate between forward and backward chaining (2 marks). iii) Give examples for backward chaining (2 marks)."
+    },
+    {
+     "session": "Jun 2024",
+     "marks": 3,
+     "text": "Differentiate between forward and backward chaining."
+    }
+   ],
+   "past_total": 8
+  },
+  {
+   "rank": 27,
+   "name": "Intelligent Agents and the Concept of Rationality",
+   "module": 1,
+   "tier": "quick",
+   "asked": 5,
+   "papers": 10,
+   "notes": [
+    {
+     "module": 1,
+     "pages": "38-50",
+     "url": "https://drive.google.com/file/d/1SxQG1E_1NxPL7yS3PUoKtpioqjUZu7VK/view",
+     "file": null
+    }
+   ],
+   "marks": 16.5,
+   "past": [
+    {
+     "session": "May 2026",
+     "marks": 3,
+     "text": "Define Rationality."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 3,
+     "text": "Explain the terms Rationality, Omniscience and Autonomous."
+    },
+    {
+     "session": "May 2025",
+     "marks": 3,
+     "text": "Define the term agent. Explain with an example."
+    },
+    {
+     "session": "Jun 2024",
+     "marks": 3,
+     "text": "Define Rational agent. Explain the same with the Vacuum cleaner problem."
+    },
+    {
+     "session": "May 2024",
+     "marks": 6,
+     "text": "Design a rational vacuum cleaner agent. Describe a rational agent function for the case in which each movement costs one point."
+    }
+   ]
+  },
+  {
+   "rank": 28,
+   "name": "Apprenticeship Learning, Imitation Learning and Inverse Reinforcement Learning",
+   "module": 4,
+   "tier": "quick",
+   "asked": 0,
+   "papers": 10,
+   "notes": [
+    {
+     "module": 4,
+     "pages": "27-29",
+     "url": "https://drive.google.com/file/d/1fqHnGy0n7f2WfE_myXD7tRXCYo1q7-no/view",
+     "file": null
+    }
+   ],
+   "marks": 0
+  },
+  {
+   "rank": 29,
+   "name": "Heuristics: Admissibility, Consistency, Quality and Performance",
+   "module": 2,
+   "tier": "quick",
+   "asked": 8,
+   "papers": 10,
+   "notes": [
+    {
+     "module": 2,
+     "pages": "112-119",
+     "url": "https://drive.google.com/file/d/1SEA1m8MlanlbEM7VGPBcdXoXDS_0JTzI/view",
+     "file": null
+    }
+   ],
+   "marks": 47,
+   "past": [
+    {
+     "session": "May 2026",
+     "marks": 7,
+     "text": "Explain A* Algorithm. Is it optimal in all conditions?"
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 14,
+     "text": "State the advantage and disadvantage of A* algorithm and how it uses the heuristic function with an example. Also explain its evaluation strategies such as completeness, optimality, space and time complexities."
+    },
+    {
+     "session": "May 2025",
+     "marks": 14,
+     "text": "State the advantage and disadvantage of A* algorithm and how it uses the heuristic function with an example. Also explain its evaluation strategies such as completeness, optimality, space and time complexities."
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 6,
+     "text": "Illustrate how a heuristic can be derived from a relaxed problem, using the example of 8-puzzle problem."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 3,
+     "text": "Mention the conditions that made A* algorithm the optimal one."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 3,
+     "text": "Give definitions for local and global heuristics."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 6,
+     "text": "Explain the following Travelling salesman problem using Greedy BFS algorithm. Undirected complete graph on nodes {0, 1, 2, 3} with edge weights: (0, 2) = 10, (0, 3) = 12, (0, 1) = 20, (1, 2) = 15, (1, 3) = 11, (2, 3) = 17. Heuristic table h(n): State 0 = 0, State 1 = 3, State 2 = 5, State 3 = 4."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 3,
+     "text": "How do you evaluate the performance of a search algorithm?"
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 8,
+     "text": "Illustrate A* algorithm with an example. Also explain the optimality of A* algorithm."
+    },
+    {
+     "session": "Jun 2024",
+     "marks": 3,
+     "text": "Explain the need for a heuristic function."
+    },
+    {
+     "session": "May 2024",
+     "marks": 3,
+     "text": "Describe the difference between admissible heuristic and consistent heuristic with the help of an example."
+    },
+    {
+     "session": "May 2024",
+     "marks": 9,
+     "text": "For the following figure S is the start state and G is the goal state. Show the order in which nodes are explored, solution path and path cost for A* algorithm. Explain the A* algorithm (in case of tie use lexicographic order). (Figure: Undirected weighted graph with heuristic values H: S (H=2, start), A (H=2), B (H=2), C (H=1), D (H=8), E (H=3), F (H=9), G (H=0, goal), H (H=2); edges: S-A=10, S-B=4, A-C=9, A-D=15, B-C=8, C-D=7, C-E=9, D-H=6, E-G=5, E-F=8, F-G=10, F-H=6.)"
+    }
+   ]
+  },
+  {
+   "rank": 30,
+   "name": "Knowledge-Based Agents and Knowledge Base",
+   "module": 3,
+   "tier": "quick",
+   "asked": 5,
+   "papers": 10,
+   "notes": [
+    {
+     "module": 3,
+     "pages": "5-10",
+     "url": "https://drive.google.com/file/d/1HFOL_YRTVwZQaE-YPxvwZhVBbwAZPXEu/view",
+     "file": null
+    }
+   ],
+   "marks": 24.5,
+   "past": [
+    {
+     "session": "Nov 2025",
+     "marks": 8,
+     "text": "What is knowledge-based agent? How does it work? Write an algorithm for knowledge-based agent."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 3,
+     "text": "What is a knowledge-based agent? How does it work?"
+    },
+    {
+     "session": "May 2025",
+     "marks": 8,
+     "text": "State the architecture of knowledge-based agent and functions used in the agent."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 8,
+     "text": "What is knowledge-based agent? How does it work? Write an algorithm for knowledge-based agent."
+    },
+    {
+     "session": "Jun 2024",
+     "marks": 3,
+     "text": "What is an inference engine?"
+    }
+   ]
+  },
+  {
+   "rank": 31,
+   "name": "Example Problems: Vacuum World, 8-Puzzle and 8-Queens",
+   "module": 1,
+   "tier": "quick",
+   "asked": 3,
+   "papers": 10,
+   "notes": [
+    {
+     "module": 1,
+     "pages": "104-115",
+     "url": "https://drive.google.com/file/d/1SxQG1E_1NxPL7yS3PUoKtpioqjUZu7VK/view",
+     "file": null
+    }
+   ],
+   "marks": 15,
+   "past": [
+    {
+     "session": "Nov 2025",
+     "marks": 3,
+     "text": "How is the 8-Puzzle formulated as a toy problem?"
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 7,
+     "text": "Write the standard formulation of 8-puzzle problem."
+    },
+    {
+     "session": "Jun 2024",
+     "marks": 3,
+     "text": "Define Rational agent. Explain the same with the Vacuum cleaner problem."
+    },
+    {
+     "session": "Jun 2024",
+     "marks": 3,
+     "text": "Write a note on the transition model with respect to the 8-puzzle problem."
+    },
+    {
+     "session": "Jun 2024",
+     "marks": 4,
+     "text": "Discuss local search in CSPs using the example of the 4-queens problem."
+    }
+   ]
+  },
+  {
+   "rank": 32,
+   "name": "Minimax Algorithm",
+   "module": 2,
+   "tier": "quick",
+   "asked": 7,
+   "papers": 10,
+   "notes": [
+    {
+     "module": 2,
+     "pages": "14-26",
+     "url": "https://drive.google.com/file/d/1SEA1m8MlanlbEM7VGPBcdXoXDS_0JTzI/view",
+     "file": null
+    }
+   ],
+   "marks": 38.5,
+   "past": [
+    {
+     "session": "Nov 2025",
+     "marks": 14,
+     "text": "Compare the Minimax algorithm and alpha-beta pruning with an example."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 7,
+     "text": "Perform alpha beta pruning on the minimax tree given above. Move ordering from left to right. (Figure: Complete binary tree of depth 4, alternating MAX at root -> MIN -> MAX -> MIN -> leaves, left-to-right: Root MAX has children N1, N2 (MIN); N1 has N1a, N1b (MAX); N2 has N2a, N2b (MAX); N1a has M1, M2 (MIN); N1b has M3, M4 (MIN); N2a has M5, M6 (MIN); N2b has M7, M8 (MIN); leaves M1=[8, 5], M2=[3, 9], M3=[9, 7], M4=[2, 4], M5=[1, 8], M6=[6, 9], M7=[9, 9], M8=[3, 4].)"
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 6,
+     "text": "Illustrate the working of Minimax search procedure with a simple example."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 8,
+     "text": "Outline the algorithm for Minimax search procedure and solve the following example. For the same tree prune the nodes that accept the condition alpha >= beta. (Figure: Game tree levels MAX, MIN, MAX, MIN: Root A (MAX) has children B, C (MIN); B has left leaf 1 and right child D (MAX); C has left leaf 9 and right child E (MAX); D has leaf children 18, 10; E has leaf children 7, 11.)"
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 6,
+     "text": "Explain the Minimax Search with an example."
+    },
+    {
+     "session": "Jun 2024",
+     "marks": 10,
+     "text": "Explain the MINIMAX algorithm for two-player games using any tree, and for the same tree indicate Alpha-Beta pruning techniques."
+    },
+    {
+     "session": "May 2024",
+     "marks": 7,
+     "text": "Explain Minimax algorithm. Use the Minimax algorithm to compute the minimax value at each node for the game tree below. (Figure: Game tree, left to right, MAX at root -> MIN -> MAX -> MIN -> leaves: Left MIN has MAX(leaves 4, 13), MAX(MIN(leaves 5, 10), leaf 11), leaf 16; Middle MIN has MAX(MIN(leaves 1, 8), leaf 9, MIN(leaves 6, 12)), and an unlabeled leaf; Right MIN has MAX(leaf 10, leaf 8, MIN(leaves 2, 5, 7)), MAX(leaves 7, 4).)"
+    }
+   ]
+  },
+  {
+   "rank": 33,
+   "name": "Foundations and History of AI",
+   "module": 1,
+   "tier": "quick",
+   "asked": 3,
+   "papers": 10,
+   "notes": [
+    {
+     "module": 1,
+     "pages": "20-37",
+     "url": "https://drive.google.com/file/d/1SxQG1E_1NxPL7yS3PUoKtpioqjUZu7VK/view",
+     "file": null
+    }
+   ],
+   "marks": 12,
+   "past": [
+    {
+     "session": "Apr 2025",
+     "marks": 6,
+     "text": "List and explain any three disciplines that contributed ideas, viewpoints, and techniques to AI."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 3,
+     "text": "List out the disciplines that contributed to AI."
+    },
+    {
+     "session": "Jun 2024",
+     "marks": 3,
+     "text": "What is Artificial Intelligence? What are the foundations of AI?"
+    }
+   ]
+  },
+  {
+   "rank": 34,
+   "name": "Adversarial Search and Game Trees",
+   "module": 2,
+   "tier": "quick",
+   "asked": 3,
+   "papers": 10,
+   "notes": [
+    {
+     "module": 2,
+     "pages": "4-13",
+     "url": "https://drive.google.com/file/d/1SEA1m8MlanlbEM7VGPBcdXoXDS_0JTzI/view",
+     "file": null
+    }
+   ],
+   "marks": 9,
+   "past": [
+    {
+     "session": "Nov 2025",
+     "marks": 3,
+     "text": "Define Adversarial Search."
+    },
+    {
+     "session": "Jun 2024",
+     "marks": 3,
+     "text": "Explain the six elements of the adversarial search problem."
+    },
+    {
+     "session": "May 2024",
+     "marks": 3,
+     "text": "How do you formally define a game?"
+    }
+   ]
+  },
+  {
+   "rank": 35,
+   "name": "Real-World Problems (Route Finding, TSP, VLSI, Robot Navigation)",
+   "module": 1,
+   "tier": "quick",
+   "asked": 2,
+   "papers": 10,
+   "notes": [
+    {
+     "module": 1,
+     "pages": "115-122",
+     "url": "https://drive.google.com/file/d/1SxQG1E_1NxPL7yS3PUoKtpioqjUZu7VK/view",
+     "file": null
+    }
+   ],
+   "marks": 5,
+   "past": [
+    {
+     "session": "Nov 2025",
+     "marks": 3,
+     "text": "State any three real-world problems of AI."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 7,
+     "text": "Explain any two real-world problems with all components."
+    }
+   ]
+  }
+ ],
+ "predicted": {
+  "A": [
+   {
+    "n": "1",
+    "text": "Distinguish between deterministic and stochastic task environments, supporting your answer with one example of each.",
+    "marks": 3,
+    "seen": [
+     "Model Paper Nov 2026"
+    ],
+    "topic_rank": 3
+   },
+   {
+    "n": "2",
+    "text": "Formulate the 8-puzzle problem as a search problem by specifying its components, where the initial and goal states can be any valid configurations.",
+    "marks": 3,
+    "seen": [
+     "Model Paper Nov 2026"
+    ],
+    "topic_rank": 18
+   },
+   {
+    "n": "3",
+    "text": "Formulate the following problem as a CSP. Class scheduling: There is a fixed number of professors and classrooms, a list of classes to be offered, and a list of possible time slots for classes. Each professor has a set of classes that he or she can teach.",
+    "marks": 3,
+    "seen": [
+     "Model Paper Nov 2026"
+    ],
+    "topic_rank": 25
+   },
+   {
+    "n": "4",
+    "text": "State how move ordering affects the number of nodes explored by Alpha-Beta pruning.",
+    "marks": 3,
+    "seen": [
+     "Model Paper Nov 2026"
+    ],
+    "topic_rank": 9
+   },
+   {
+    "n": "5",
+    "text": "Prove, or find a counter example to, the following assertion: If alpha |= gamma or beta |= gamma (or both) then (alpha AND beta) |= gamma.",
+    "marks": 3,
+    "seen": [
+     "Apr 2025 CST401"
+    ],
+    "topic_rank": 15
+   },
+   {
+    "n": "6",
+    "text": "Find the MGU of (knows(Richard, x), knows(Richard, John)).",
+    "marks": 3,
+    "seen": [
+     "Model Paper Nov 2026"
+    ],
+    "topic_rank": 11
+   },
+   {
+    "n": "7",
+    "text": "TD update: U(s) = 2.0, R = 1, U(s') = 3.0, gamma = 0.9, alpha = 0.1. Compute the TD target, TD error and the new U(s).",
+    "marks": 3,
+    "seen": [
+     "Model Paper Nov 2026"
+    ],
+    "topic_rank": 8
+   },
+   {
+    "n": "8",
+    "text": "Name three real-world applications of Reinforcement Learning and the technique used in each.",
+    "marks": 3,
+    "seen": [
+     "Model Paper Nov 2026"
+    ],
+    "topic_rank": 20
+   }
+  ],
+  "B": [
+   {
+    "module": 1,
+    "options": [
+     [
+      {
+       "n": "9a",
+       "text": "With diagrammatic representation explain Model-based reflex agent program.",
+       "marks": 4,
+       "seen": [
+        "Nov 2024 AIT307"
+       ],
+       "topic_rank": 22
+      },
+      {
+       "n": "9b",
+       "text": "Write a brief description about the structure of Utility-based agent.",
+       "marks": 5,
+       "seen": [
+        "Nov 2025 AIT307"
+       ],
+       "topic_rank": 6
+      }
+     ],
+     [
+      {
+       "n": "10",
+       "text": "Develop the PEAS description for the following intelligent agents. Also, briefly classify the types of environment for each: (1) a soccer-playing agent, (2) a Netflix online recommendation system, (3) an interactive English tutor.",
+       "marks": 9,
+       "seen": [
+        "Model Paper Nov 2026"
+       ],
+       "topic_rank": 3
+      }
+     ]
+    ]
+   },
+   {
+    "module": 2,
+    "options": [
+     [
+      {
+       "n": "11a",
+       "text": "Explain the algorithm for depth limited search with an example.",
+       "marks": 5,
+       "seen": [
+        "May 2024 CST401"
+       ],
+       "topic_rank": 21
+      },
+      {
+       "n": "11b",
+       "text": "Give a precise formulation (components) of the following constraint satisfaction problem: Class scheduling: There is a fixed number of professors and classrooms, a list of classes to be offered, and a list of possible time slots for classes. Each professor has a set of classes that he or she can teach.",
+       "marks": 4,
+       "seen": [
+        "May 2026 CST401"
+       ],
+       "topic_rank": 25
+      }
+     ],
+     [
+      {
+       "n": "12",
+       "text": "Apply alpha-beta pruning to this tree (searching left to right, with A as a MAX node). Which nodes or subtrees get pruned, and what is the final value returned at the root? (Figure: Game tree with MAX root A -> MIN (B, C); B -> MAX (D, E); C -> MAX (F, G); D -> MIN (H, I); E -> MIN (J, K); F -> MIN (L, M); G -> MIN (N, O, P); leaves H=[8, 7], I=[9, 2, 11], J=[8], K=[10, 3], L=[12, 4, 6], M=[9], N=[6], O=[14, 12], P=[20, 10, 2].)",
+       "marks": 9,
+       "seen": [
+        "Model Paper Nov 2026"
+       ],
+       "topic_rank": 9
+      }
+     ]
+    ]
+   },
+   {
+    "module": 3,
+    "options": [
+     [
+      {
+       "n": "13",
+       "text": "Express the following statements as predicates: (1) All people who are not poor and are smart are happy. (2) Those people who read are not stupid. (3) John can read and is wealthy. (4) Happy people have exciting lives. Prove by resolution: \"Can anyone be found with an exciting life?\" (Assume not stupid = smart, wealthy = not poor.)",
+       "marks": 9,
+       "seen": [
+        "Model Paper Nov 2026"
+       ],
+       "topic_rank": 2
+      }
+     ],
+     [
+      {
+       "n": "14",
+       "text": "Consider a 4x4 cave with a Wumpus, a treasure and a player. (1) Give the diagrammatic representation of the cave environment. (2) List the PEAS description for Wumpus World. (3) Explain the task environment and characteristics of Wumpus World. (4) Derive the axiom on how the Wumpus world is designed.",
+       "marks": 9,
+       "seen": [
+        "Model Paper Nov 2026"
+       ],
+       "topic_rank": 23
+      }
+     ]
+    ]
+   },
+   {
+    "module": 4,
+    "options": [
+     [
+      {
+       "n": "15",
+       "text": "Explain the need for generalization in reinforcement learning. Discuss feature-based representation, function approximation, and state abstraction.",
+       "marks": 9,
+       "seen": [
+        "Model Paper Nov 2026"
+       ],
+       "topic_rank": 4
+      }
+     ],
+     [
+      {
+       "n": "16",
+       "text": "Differentiate passive reinforcement learning and active reinforcement learning with suitable examples. Explain exploration and exploitation in active RL.",
+       "marks": 9,
+       "seen": [
+        "Model Paper Nov 2026"
+       ],
+       "topic_rank": 8
+      }
+     ]
+    ]
+   }
+  ]
+ },
+ "backup": null,
+ "module_notes": [],
+ "confidence": {
+  "papers_used": [
+   "May 2024 CST401",
+   "Jun 2024 AIT307",
+   "Nov 2024 CST401",
+   "Nov 2024 AIT307",
+   "Apr 2025 CST401",
+   "May 2025 AIT307",
+   "Nov 2025 CST401",
+   "Nov 2025 AIT307",
+   "May 2026 CST401",
+   "Model Paper Nov 2026"
+  ],
+  "basis": "backtest",
+  "backtest": {
+   "20%": {
+    "mean": 0.23857142857142857,
+    "worst": 0.09,
+    "random": 0.24823571428571428
+   },
+   "30%": {
+    "mean": 0.37857142857142856,
+    "worst": 0.23,
+    "random": 0.3610285714285714
+   },
+   "40%": {
+    "mean": 0.5571428571428572,
+    "worst": 0.4,
+    "random": 0.4647428571428572
+   },
+   "50%": {
+    "mean": 0.6228571428571429,
+    "worst": 0.48,
+    "random": 0.5700285714285714
+   },
+   "60%": {
+    "mean": 0.6671428571428571,
+    "worst": 0.54,
+    "random": 0.6781857142857143
+   },
+   "70%": {
+    "mean": 0.73,
+    "worst": 0.6,
+    "random": 0.7747285714285714
+   },
+   "80%": {
+    "mean": 0.7728571428571429,
+    "worst": 0.68,
+    "random": 0.8636214285714285
+   }
+  },
+  "counts": {
+   "papers": 10,
+   "questions": 278
+  }
+ },
+ "pdf": {
+  "set1": "/pdf/PECST522-set1.pdf",
+  "set2": null
+ },
+ "practice": {
+  "basis": "syllabus-led practice",
+  "sources": [],
+  "uncovered": [
+   {
+    "module": 1,
+    "topics": [
+     {
+      "rank": 31,
+      "name": "Example Problems: Vacuum World, 8-Puzzle and 8-Queens"
+     },
+     {
+      "rank": 33,
+      "name": "Foundations and History of AI"
+     },
+     {
+      "rank": 35,
+      "name": "Real-World Problems (Route Finding, TSP, VLSI, Robot Navigation)"
+     }
+    ]
+   },
+   {
+    "module": 2,
+    "topics": [
+     {
+      "rank": 13,
+      "name": "CSP Constraint Propagation: Node, Arc (AC-3), Path, K-Consistency and Global Constraints"
+     },
+     {
+      "rank": 17,
+      "name": "Uninformed Search: BFS and DFS (Tree vs Graph Search)"
+     },
+     {
+      "rank": 29,
+      "name": "Heuristics: Admissibility, Consistency, Quality and Performance"
+     },
+     {
+      "rank": 34,
+      "name": "Adversarial Search and Game Trees"
+     }
+    ]
+   },
+   {
+    "module": 3,
+    "topics": [
+     {
+      "rank": 7,
+      "name": "Reasoning Patterns in Propositional Logic (Equivalence, CNF/DNF, Modus Ponens, Resolution)"
+     },
+     {
+      "rank": 30,
+      "name": "Knowledge-Based Agents and Knowledge Base"
+     }
+    ]
+   },
+   {
+    "module": 4,
+    "topics": [
+     {
+      "rank": 16,
+      "name": "Active Reinforcement Learning (Exploration vs Exploitation, Q-Learning and SARSA)"
+     },
+     {
+      "rank": 24,
+      "name": "Policy Search (Parameterized Policies, Softmax and REINFORCE)"
+     },
+     {
+      "rank": 28,
+      "name": "Apprenticeship Learning, Imitation Learning and Inverse Reinforcement Learning"
+     }
+    ]
+   }
+  ]
+ },
+ "released_under_bar": {
+  "gain": 3.8,
+  "needed": 10.0,
+  "reason": "PECST522 replaced the 2019-scheme Module 5 (Machine Learning) of CST401 and AIT307 with Reinforcement Learning, so about a quarter of every old paper is off-syllabus and lowers the historical backtest. The forecast uses all 9 transcribed predecessor papers and the official model paper, and passes the model-paper holdout (85% at 60% of the syllabus)."
+ }
+}
