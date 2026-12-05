@@ -1,5 +1,14 @@
 [
  {
+  "id": "2026-12-05-pecst525",
+  "date": "2026-12-05",
+  "kind": "course",
+  "code": "PECST525",
+  "name": "Data Mining",
+  "text": "important topics and 1 practice paper",
+  "url": "/PECST525/"
+ },
+ {
   "id": "2026-12-05-pecst522",
   "date": "2026-12-05",
   "kind": "course",
