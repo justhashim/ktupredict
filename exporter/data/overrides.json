@@ -23,5 +23,11 @@
  "GNEST305": {
   "young_course": true,
   "reason": "This course has been examined only twice (Nov 2025 and May 2026 supplementary). The forecast uses both papers, the official model paper and the syllabus, with every question checked by hand."
+ },
+ "PECST522": {
+  "waive": [
+   "rule2_backtest"
+  ],
+  "reason": "PECST522 replaced the 2019-scheme Module 5 (Machine Learning) of CST401 and AIT307 with Reinforcement Learning, so about a quarter of every old paper is off-syllabus and lowers the historical backtest. The forecast uses all 9 transcribed predecessor papers and the official model paper, and passes the model-paper holdout (85% at 60% of the syllabus)."
  }
 }
