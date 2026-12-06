@@ -6,7 +6,6 @@ import { chromium, type Browser } from 'playwright';
 import type http from 'node:http';
 import { DIST, readPage, serveDist, textOf } from './helpers.ts';
 import { channelsConfig } from '../src/lib/channels.ts';
-import { buildRssXml } from '../src/lib/rss.ts';
 import {
   describePushPrefs,
   EMPTY_PUSH_PREFS,
@@ -21,37 +20,6 @@ import {
   findNewCourseItems,
   formatTelegramMessage,
 } from '../scripts/notify_new_courses.mjs';
-
-test('RSS feed /rss.xml is generated from news.json with escaped XML and head discovery link', () => {
-  const rss = fs.readFileSync(path.join(DIST, 'rss.xml'), 'utf8');
-  assert.match(rss, /^<\?xml version="1\.0" encoding="UTF-8"\?>/);
-  assert.match(rss, /<rss version="2\.0" xmlns:atom="http:\/\/www\.w3\.org\/2005\/Atom">/);
-  assert.match(rss, /<atom:link href="https:\/\/ktupredict\.live\/rss\.xml" rel="self" type="application\/rss\+xml" \/>/);
-  assert.match(rss, /<guid isPermaLink="false">2026-12-03-pbcst504<\/guid>/);
-  assert.match(rss, /<title>PBCST504 Microcontrollers<\/title>/);
-  assert.match(rss, /<category>CSE<\/category>/);
-  assert.match(rss, /<category>S5<\/category>/);
-
-  for (const route of ['', 'news', 'PCCST502']) {
-    const html = readPage(route);
-    assert.match(html, /<link rel="alternate" type="application\/rss\+xml"[^>]+href="\/rss\.xml"/, route);
-  }
-});
-
-test('buildRssXml escapes XML special characters and orders newest first', () => {
-  const xml = buildRssXml(
-    [
-      { id: 'old', date: '2026-12-01', kind: 'update', text: 'Old & <raw>', url: '/news/' },
-      { id: 'new', date: '2026-12-03', kind: 'course', code: 'CS101', name: 'A & B', text: 'topics', url: '/CS101/' },
-    ],
-    (code) => (code === 'CS101' ? { name: 'Algorithms & Data', branches: ['cse'], semester: 'S3' } : undefined),
-    () => null,
-  );
-  assert.ok(xml.indexOf('<guid isPermaLink="false">new</guid>') < xml.indexOf('<guid isPermaLink="false">old</guid>'));
-  assert.ok(xml.includes('CS101 Algorithms &amp; Data'));
-  assert.ok(xml.includes('Old &amp; &lt;raw&gt;'));
-  assert.ok(!xml.includes('<raw>'));
-});
 
 test('channelsConfig validates Telegram and WhatsApp HTTPS URLs only', () => {
   assert.deepEqual(
@@ -112,12 +80,15 @@ test('notify_new_courses detects diff, enriches fixture metadata, and formats Te
 test('notification UI hooks, privacy policy, and sw.js are present in build', () => {
   const home = readPage('');
   assert.ok(home.includes('href="/news/#alerts"'));
+  assert.ok(home.includes('data-channel-surface="home"'));
   assert.ok(home.includes('href="https://t.me/ktupredict"'));
   assert.ok(home.includes('href="https://whatsapp.com/channel/0029VbEai0a17EmwohI6C52E"'));
 
   const news = readPage('news');
   assert.ok(news.includes('id="alerts"'));
-  assert.ok(news.includes('href="/rss.xml"'));
+  assert.ok(!news.includes('/rss.xml'));
+  assert.ok(!fs.existsSync(path.join(DIST, 'rss.xml')));
+  assert.ok(news.includes('data-channel-surface="news"'));
   assert.ok(news.includes('href="https://t.me/ktupredict"'));
   assert.ok(news.includes('href="https://whatsapp.com/channel/0029VbEai0a17EmwohI6C52E"'));
   assert.ok(news.includes('name="alert-branch"'));
@@ -125,13 +96,16 @@ test('notification UI hooks, privacy policy, and sw.js are present in build', ()
 
   const unready = readPage('PCCST501');
   assert.ok(unready.includes('data-notify-course="PCCST501"'));
+  assert.ok(unready.includes('data-channel-surface="not-ready"'));
 
   const ready = readPage('PCCST502');
   assert.ok(!ready.includes('data-notify-course='));
+  assert.ok(ready.includes('data-channel-surface="course"'));
 
   const sem = readPage('branch/cse/2024/s5');
   assert.ok(sem.includes('data-notify-branch="cse"'));
   assert.ok(sem.includes('data-notify-sem="S5"'));
+  assert.ok(sem.includes('data-channel-surface="semester"'));
 
   const privacy = textOf(readPage('privacy'));
   assert.match(privacy, /Course notifications/);
@@ -234,6 +208,17 @@ test('alerts panel and unready course notify button work smoothly with mocked We
   // Back on /news/, the saved course chip shows up
   await page.goto(`${base}/news/#alerts`);
   assert.ok(await page.locator('[data-alerts-course-list] a[href="/PCCST501/"]').isVisible());
+
+  // Channel buttons have >=44px tap targets and zero horizontal overflow on 360px phones
+  await page.setViewportSize({ width: 360, height: 800 });
+  for (const route of ['/', '/news/#alerts', '/PCCST501/']) {
+    await page.goto(`${base}${route}`);
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth);
+    assert.equal(overflow, false, `horizontal overflow on ${route}`);
+    const box = await page.locator('[data-channel="whatsapp"]').first().boundingBox();
+    assert.ok(box && box.height >= 44, `WhatsApp pill height ${box?.height} on ${route}`);
+  }
+
   assert.deepEqual(errors, []);
   await page.close();
 });
