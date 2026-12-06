@@ -1,14 +1,19 @@
 #!/usr/bin/env node
 import { pathToFileURL } from 'node:url';
-import { BOT_COMMANDS } from '../worker/telegram.js';
+import { ADMIN_BOT_COMMANDS, BOT_COMMANDS } from '../worker/telegram.js';
 
 const DEFAULT_SITE_URL = 'https://ktupredict.live';
 
-export function buildSetupPayloads({ siteUrl = DEFAULT_SITE_URL, webhookSecret = '' } = {}) {
+export function buildSetupPayloads({ siteUrl = DEFAULT_SITE_URL, webhookSecret = '', adminChatId = '' } = {}) {
   const base = String(siteUrl).replace(/\/+$/, '');
+  const adminId = String(adminChatId ?? '').trim();
+  const parsedAdminId = /^-?\d+$/.test(adminId) ? Number(adminId) : adminId;
   return {
     commands: { commands: BOT_COMMANDS, scope: { type: 'default' } },
     privateCommands: { commands: BOT_COMMANDS, scope: { type: 'all_private_chats' } },
+    adminCommands: adminId
+      ? { commands: ADMIN_BOT_COMMANDS, scope: { type: 'chat', chat_id: parsedAdminId } }
+      : null,
     menuButton: { menu_button: { type: 'commands' } },
     webhook: {
       url: `${base}/api/telegram/webhook`,
@@ -35,11 +40,15 @@ async function main() {
   const dryRun = process.argv.includes('--dry-run');
   const siteUrl = process.env.SITE_URL || DEFAULT_SITE_URL;
   const webhookSecret = process.env.TELEGRAM_WEBHOOK_SECRET || '';
-  const payloads = buildSetupPayloads({ siteUrl, webhookSecret });
+  const adminChatId = process.env.TELEGRAM_ADMIN_CHAT_ID || '';
+  const payloads = buildSetupPayloads({ siteUrl, webhookSecret, adminChatId });
 
   if (dryRun) {
     console.log('--- setMyCommands (default) ---\n' + JSON.stringify(payloads.commands, null, 2));
     console.log('--- setMyCommands (all_private_chats) ---\n' + JSON.stringify(payloads.privateCommands, null, 2));
+    if (payloads.adminCommands) {
+      console.log('--- setMyCommands (admin chat) ---\n' + JSON.stringify(payloads.adminCommands, null, 2));
+    }
     console.log('--- setChatMenuButton ---\n' + JSON.stringify(payloads.menuButton, null, 2));
     console.log('--- setWebhook ---\n' + JSON.stringify({ ...payloads.webhook, secret_token: webhookSecret ? '[set]' : '[missing]' }, null, 2));
     return;
@@ -51,8 +60,11 @@ async function main() {
 
   await callTelegram(token, 'setMyCommands', payloads.commands);
   await callTelegram(token, 'setMyCommands', payloads.privateCommands);
+  if (payloads.adminCommands) {
+    await callTelegram(token, 'setMyCommands', payloads.adminCommands);
+  }
   await callTelegram(token, 'setChatMenuButton', payloads.menuButton);
-  console.log(`Registered ${BOT_COMMANDS.length} bot commands and set menu button to commands.`);
+  console.log(`Registered ${BOT_COMMANDS.length} bot commands${payloads.adminCommands ? ' (+ /jar for admin chat)' : ''} and set menu button to commands.`);
 
   await callTelegram(token, 'setWebhook', payloads.webhook);
   console.log(`Registered webhook at ${payloads.webhook.url}`);

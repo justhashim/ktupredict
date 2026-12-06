@@ -50,6 +50,11 @@ export const BOT_COMMANDS = [
   { command: 'help', description: 'How KTUPredict works' },
 ];
 
+export const ADMIN_BOT_COMMANDS = [
+  ...BOT_COMMANDS,
+  { command: 'jar', description: 'Update the exam-week chaya jar' },
+];
+
 export const htmlEscape = (s) =>
   String(s ?? '')
     .replaceAll('&', '&amp;')
