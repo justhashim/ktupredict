@@ -1,0 +1,318 @@
+---
+import { BRANCHES, SEMESTERS } from '../lib/branches.ts';
+import { siteChannels } from '../lib/channels.ts';
+
+interface Props {
+  mode: 'panel' | 'course' | 'semester';
+  code?: string;
+  name?: string;
+  branch?: string;
+  branchShort?: string;
+  semester?: string;
+}
+
+const { mode, code, name, branch, branchShort, semester } = Astro.props;
+const channels = siteChannels();
+---
+{mode === 'panel' && (
+  <section class="alerts-panel" id="alerts" aria-labelledby="alerts-h" data-alerts-root data-alerts-panel>
+    <div class="alerts-head">
+      <div>
+        <h2 id="alerts-h">Get notified when new courses arrive</h2>
+        <p class="sub">Pick your branch and semester for browser alerts, or follow via Telegram, WhatsApp, or RSS—no account needed.</p>
+      </div>
+    </div>
+
+    <form class="alerts-form" data-alerts-form>
+      <fieldset class="scope-pick">
+        <legend class="sr-only">Which new courses to notify for</legend>
+        <label class="scope-opt">
+          <input type="radio" name="alert-scope" value="filtered" checked />
+          <span>Only my branch &amp; semester</span>
+        </label>
+        <label class="scope-opt">
+          <input type="radio" name="alert-scope" value="all" />
+          <span>All new courses</span>
+        </label>
+      </fieldset>
+
+      <div class="alerts-filters" data-alerts-filters>
+        <fieldset class="chip-group">
+          <legend>Branches <span class="opt-hint">(leave blank for all)</span></legend>
+          <div class="chips">
+            {BRANCHES.map((b) => (
+              <label class="chip-toggle">
+                <input type="checkbox" name="alert-branch" value={b.slug} />
+                <span>{b.slug.toUpperCase()}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+        <fieldset class="chip-group">
+          <legend>Semester <span class="opt-hint">(leave blank for all)</span></legend>
+          <div class="chips">
+            {SEMESTERS.map((s) => (
+              <label class="chip-toggle">
+                <input type="checkbox" name="alert-sem" value={s} />
+                <span>{s}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      </div>
+
+      <div class="saved-courses" data-alerts-courses hidden>
+        <span class="saved-label">Waiting for specific courses:</span>
+        <div class="course-chips" data-alerts-course-list></div>
+      </div>
+
+      <div class="alerts-actions">
+        <button type="submit" class="btn alerts-primary" data-alerts-save>Turn on browser notifications</button>
+        <button type="button" class="btn-quiet" data-alerts-off hidden>Turn off</button>
+      </div>
+      <p class="notify-status" data-notify-status aria-live="polite" hidden></p>
+    </form>
+
+    <div class="alerts-channels">
+      <span class="chan-label">Other ways to follow:</span>
+      <div class="chan-links">
+        {channels.telegram && (
+          <a class="chan-link" href={channels.telegram} rel="noopener noreferrer" target="_blank">
+            Telegram channel<span class="sr-only"> (opens in a new tab)</span>
+          </a>
+        )}
+        {channels.whatsapp && (
+          <a class="chan-link" href={channels.whatsapp} rel="noopener noreferrer" target="_blank">
+            WhatsApp channel<span class="sr-only"> (opens in a new tab)</span>
+          </a>
+        )}
+        <a class="chan-link" href="/rss.xml">RSS feed</a>
+        <button type="button" class="chan-copy" data-copy-rss>Copy RSS link</button>
+      </div>
+    </div>
+  </section>
+)}
+
+{mode === 'course' && code && (
+  <div class="notify-inline" data-alerts-root>
+    <button
+      type="button"
+      class="notify-btn"
+      data-notify-course={code}
+      data-notify-name={name ?? code}
+      aria-pressed="false"
+    >
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" />
+        <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+      </svg>
+      <span data-notify-label>Notify me when ready</span>
+    </button>
+    <p class="notify-status" data-notify-status aria-live="polite" hidden></p>
+  </div>
+)}
+
+{mode === 'semester' && branch && semester && (
+  <div class="sem-alerts" data-alerts-root>
+    <div class="sem-alerts-row">
+      <p class="sem-alerts-copy">
+        Waiting for a missing <strong>{branchShort ?? branch.toUpperCase()} {semester}</strong> forecast?
+      </p>
+      <div class="sem-alerts-ctl">
+        <button
+          type="button"
+          class="notify-btn"
+          data-notify-branch={branch}
+          data-notify-sem={semester}
+          aria-pressed="false"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" />
+            <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+          </svg>
+          <span data-notify-label>Notify me for {branch.toUpperCase()} {semester}</span>
+        </button>
+        <a class="sem-alerts-all" href="/news/#alerts">All alert options</a>
+      </div>
+    </div>
+    <p class="notify-status" data-notify-status aria-live="polite" hidden></p>
+  </div>
+)}
+
+<script>
+  import { initCourseAlerts } from '../scripts/push.ts';
+  initCourseAlerts();
+</script>
+
+<style>
+  .alerts-panel {
+    display: grid;
+    gap: 18px;
+    padding: 20px;
+    border: 1px solid var(--line);
+    border-radius: var(--r-sheet);
+    background: var(--surface);
+  }
+  .alerts-head h2 { margin: 0 0 4px; font-size: var(--fs-md); font-weight: 600; }
+  .alerts-head .sub { margin: 0; color: var(--muted); font-size: var(--fs-base); }
+  .alerts-form { display: grid; gap: 16px; }
+  .scope-pick { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 18px; }
+  .scope-opt { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 500; cursor: pointer; }
+  .scope-opt input { accent-color: var(--accent); width: 18px; height: 18px; margin: 0; }
+  .alerts-filters { display: grid; gap: 14px; }
+  .alerts-filters[hidden] { display: none; }
+  .chip-group { border: 0; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .chip-group legend { font-size: var(--fs-xs); font-weight: 600; color: var(--fg); padding: 0; }
+  .opt-hint { font-weight: 400; color: var(--muted); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip-toggle { position: relative; cursor: pointer; }
+  .chip-toggle input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .chip-toggle span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    min-width: 48px;
+    padding: 0 12px;
+    border: 1px solid var(--line);
+    border-radius: var(--r-pill);
+    background: var(--bg);
+    color: var(--fg);
+    font: 500 var(--fs-xs)/1 var(--mono);
+    transition: border-color var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+  }
+  .chip-toggle input:checked + span {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-fg);
+    font-weight: 600;
+  }
+  .chip-toggle input:focus-visible + span { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+  .saved-courses { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .saved-courses[hidden] { display: none; }
+  .saved-label { font-size: var(--fs-xs); color: var(--muted); }
+  .course-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .course-chips :global(.course-chip) {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 6px 4px 10px;
+    border: 1px solid var(--line);
+    border-radius: var(--r-pill);
+    background: var(--surface-2);
+    font: 500 var(--fs-xs)/1 var(--mono);
+  }
+  .course-chips :global(.chip-rm) {
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    font-size: 1rem;
+    line-height: 1;
+    padding: 2px 4px;
+  }
+  .course-chips :global(.chip-rm:hover) { color: var(--fg); }
+
+  .alerts-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .alerts-primary {
+    min-height: 44px;
+    padding: 0 18px;
+    border: 1px solid var(--accent);
+    border-radius: var(--r-ctl);
+    background: var(--accent);
+    color: var(--accent-fg);
+    font: 600 var(--fs-base)/1 var(--font);
+    cursor: pointer;
+  }
+  .alerts-primary:hover { filter: brightness(0.95); }
+  .alerts-primary:disabled { opacity: 0.6; cursor: wait; }
+  .btn-quiet {
+    min-height: 44px;
+    padding: 0 14px;
+    border: 1px solid var(--line);
+    border-radius: var(--r-ctl);
+    background: transparent;
+    color: var(--muted);
+    font: 500 var(--fs-base)/1 var(--font);
+    cursor: pointer;
+  }
+  .btn-quiet:hover { color: var(--fg); background: var(--surface-2); }
+
+  .alerts-channels {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    font-size: var(--fs-xs);
+  }
+  .chan-label { color: var(--muted); }
+  .chan-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+  .chan-link, .chan-copy {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    font-weight: 600;
+    color: var(--accent);
+    background: transparent;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    font-size: var(--fs-xs);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .notify-inline { display: contents; }
+  .notify-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1px solid var(--line);
+    border-radius: var(--r-ctl);
+    background: var(--surface);
+    color: var(--fg);
+    font: 600 .9375rem/1 var(--font);
+    cursor: pointer;
+    transition: border-color var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+  }
+  .notify-btn:hover { background: var(--surface-2); border-color: var(--accent); }
+  .notify-btn.is-active {
+    background: var(--success-bg);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .notify-btn:disabled { opacity: 0.6; cursor: wait; }
+
+  .notify-status {
+    margin: 0;
+    flex-basis: 100%;
+    font-size: var(--fs-xs);
+    color: var(--muted);
+  }
+  .notify-status[data-state="error"] { color: var(--warn-text); }
+  .notify-status[hidden] { display: none; }
+
+  .sem-alerts {
+    display: grid;
+    gap: 8px;
+    padding: 14px 16px;
+    border: 1px solid var(--line);
+    border-radius: var(--r-sheet);
+    background: var(--surface);
+  }
+  .sem-alerts-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 16px;
+  }
+  .sem-alerts-copy { margin: 0; font-size: var(--fs-base); color: var(--fg); }
+  .sem-alerts-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+  .sem-alerts-all { font-size: var(--fs-xs); font-weight: 600; white-space: nowrap; }
+</style>

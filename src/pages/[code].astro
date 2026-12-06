@@ -11,6 +11,7 @@ import CourseRail from '../components/CourseRail.astro';
 import CourseDocs from '../components/CourseDocs.astro';
 import { getCourseDocs } from '../lib/docs.ts';
 import RequestButton from '../components/RequestButton.astro';
+import CourseAlerts from '../components/CourseAlerts.astro';
 import ShareButton from '../components/ShareButton.astro';
 import WhatsAppIcon from '../components/WhatsAppIcon.astro';
 import SupportCard from '../components/SupportCard.astro';
@@ -310,6 +311,7 @@ const description = course && review && reviewCombined
         <p class="sub">Request this course to help us decide what to publish next.</p>
         <div class="nr-actions">
           <RequestButton code={code} name={name} branches={branches} />
+          <CourseAlerts mode="course" code={code} name={name} />
           <ShareButton href={waHref} title={shareName} url={pageUrl} surface="page" />
         </div>
       </header>
