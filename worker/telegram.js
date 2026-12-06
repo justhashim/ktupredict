@@ -66,6 +66,20 @@ function isAdminChat(env, chatId, isPrivate) {
   return safeEqual(String(chatId), String(env.TELEGRAM_ADMIN_CHAT_ID).trim());
 }
 
+async function ensureAdminMenu(env, token, chatId) {
+  if (!token || chatId == null) return;
+  const sig = String(ADMIN_BOT_COMMANDS.length);
+  const key = `tg:admin-menu:${chatId}`;
+  if (env.PUSH_SUBSCRIPTIONS && (await env.PUSH_SUBSCRIPTIONS.get(key)) === sig) return;
+  const res = await tgApi(token, 'setMyCommands', {
+    commands: ADMIN_BOT_COMMANDS,
+    scope: { type: 'chat', chat_id: chatId },
+  });
+  if (res?.ok && env.PUSH_SUBSCRIPTIONS) {
+    await env.PUSH_SUBSCRIPTIONS.put(key, sig);
+  }
+}
+
 function formatAdminJarPanel(state, kvReady) {
   const s = state ?? DEFAULT_JAR;
   const pct = Math.round((s.raised / Math.max(1, s.goal)) * 100);
@@ -609,6 +623,9 @@ async function handleMessage(update, env) {
   const isPrivate = msg.chat?.type === 'private';
   const siteUrl = siteBase(env);
   const token = env.TELEGRAM_BOT_TOKEN;
+  if (isAdminChat(env, chatId, isPrivate)) {
+    await ensureAdminMenu(env, token, chatId);
+  }
   const data = await loadBotData(env, siteUrl);
 
   const cmdMatch = text.match(/^\/([a-zA-Z0-9_]+)(?:@[a-zA-Z0-9_]+)?(?:\s+([\s\S]*))?$/);

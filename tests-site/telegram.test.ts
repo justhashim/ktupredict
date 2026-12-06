@@ -331,7 +331,7 @@ test('/jar Telegram command and quick-add buttons work only for TELEGRAM_ADMIN_C
   assert.equal(await kv.get('jar:state'), null);
   assert.equal(calls.length, 0);
 
-  // Admin adds +20 via /jar command
+  // Admin adds +20 via /jar command (also auto-registers admin chat menu once)
   await postUpdate({
     update_id: 101,
     message: { message_id: 2, chat: { id: 999, type: 'private' }, text: '/jar +20' },
@@ -339,7 +339,21 @@ test('/jar Telegram command and quick-add buttons work only for TELEGRAM_ADMIN_C
   const afterCmd = JSON.parse((await kv.get('jar:state'))!);
   assert.equal(afterCmd.raised, 135);
   assert.equal(afterCmd.supporters, 6);
-  assert.match(calls[0].body.text, /₹135<\/b> \/ ₹500/);
+  const menuCall = calls.find((c) => c.method === 'setMyCommands');
+  assert.deepEqual(menuCall?.body.scope, { type: 'chat', chat_id: 999 });
+  assert.equal(menuCall?.body.commands.some((c: any) => c.command === 'jar'), true);
+  assert.equal(
+    calls.some((c) => c.method === 'sendMessage' && /₹135<\/b> \/ ₹500/.test(c.body.text)),
+    true,
+  );
+  assert.equal(await kv.get('tg:admin-menu:999'), String(ADMIN_BOT_COMMANDS.length));
+
+  // Subsequent admin command skips redundant setMyCommands
+  await postUpdate({
+    update_id: 1011,
+    message: { message_id: 3, chat: { id: 999, type: 'private' }, text: '/jar' },
+  });
+  assert.equal(calls.filter((c) => c.method === 'setMyCommands').length, 1);
 
   // Admin taps +₹40 quick-add inline button
   await postUpdate({
