@@ -66,7 +66,7 @@ test('pickTrending keeps only courses with enough students and stays empty when 
 
 const posthogEnv = { ...env, POSTHOG_PROJECT_ID: '12345', POSTHOG_PERSONAL_API_KEY: 'phx_test' };
 
-test('trending asks PostHog for unique students per course page over exactly 48 hours and returns codes only', async (t) => {
+test('trending asks PostHog for unique students per course page over exactly 24 hours and returns codes only', async (t) => {
   const fetch = t.mock.method(globalThis, 'fetch', async () => Response.json({ results: [['PCCST503', 120], ['GAMAT301', 60], ['PCCST502', 30]] }));
   const res = await worker.fetch(new Request(`${origin}/api/trending`), posthogEnv);
   assert.equal(res.status, 200);
@@ -79,7 +79,7 @@ test('trending asks PostHog for unique students per course page over exactly 48 
   const { query } = JSON.parse(init?.body as string);
   assert.equal(query.kind, 'HogQLQuery');
   assert.equal(query.query, TRENDING_QUERY);
-  assert.match(TRENDING_QUERY, /INTERVAL 48 HOUR/);
+  assert.match(TRENDING_QUERY, /INTERVAL 24 HOUR/);
   assert.match(TRENDING_QUERY, /count\(DISTINCT distinct_id\)/);
   assert.match(TRENDING_QUERY, /event = '\$pageview'/);
 
