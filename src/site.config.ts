@@ -40,6 +40,6 @@ export const CONTACT_EMAIL = 'hashimmohammed212@gmail.com';
 
 /** Optional public channel URLs for course alerts. Override with PUBLIC_TELEGRAM_URL / PUBLIC_WHATSAPP_URL. */
 export const CHANNELS = {
-  telegram: '',
+  telegram: 'https://t.me/ktupredict',
   whatsapp: 'https://whatsapp.com/channel/0029VbEai0a17EmwohI6C52E',
 } as const;
