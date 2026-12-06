@@ -112,11 +112,13 @@ test('notify_new_courses detects diff, enriches fixture metadata, and formats Te
 test('notification UI hooks, privacy policy, and sw.js are present in build', () => {
   const home = readPage('');
   assert.ok(home.includes('href="/news/#alerts"'));
+  assert.ok(home.includes('href="https://t.me/ktupredict"'));
   assert.ok(home.includes('href="https://whatsapp.com/channel/0029VbEai0a17EmwohI6C52E"'));
 
   const news = readPage('news');
   assert.ok(news.includes('id="alerts"'));
   assert.ok(news.includes('href="/rss.xml"'));
+  assert.ok(news.includes('href="https://t.me/ktupredict"'));
   assert.ok(news.includes('href="https://whatsapp.com/channel/0029VbEai0a17EmwohI6C52E"'));
   assert.ok(news.includes('name="alert-branch"'));
   assert.ok(news.includes('name="alert-sem"'));
