@@ -22,7 +22,7 @@ self.addEventListener('push', (event) => {
   event.waitUntil(
     self.registration.showNotification(title, {
       body,
-      icon: '/apple-touch-icon.png',
+      icon: '/icon-192.png',
       badge: '/favicon-32.png',
       tag,
       renotify: true,

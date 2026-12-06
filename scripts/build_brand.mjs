@@ -1,4 +1,4 @@
-// Renders public/og.png (1200x630), favicon-32.png, apple-touch-icon.png and favicon.svg with headless Chromium,
+// Renders public/og.png (1200x630), favicon-32.png, apple-touch-icon.png, icon-192.png, icon-512.png and favicon.svg with headless Chromium,
 // in the site's own look: black page, fine grid, white type in Geist, the K-arrow mark.
 // Run: node scripts/build_brand.mjs
 import fs from 'node:fs';
@@ -39,5 +39,7 @@ try {
   await render(og, 1200, 630, 'public/og.png');
   await render(icon(32, false), 32, 32, 'public/favicon-32.png');
   await render(icon(180, true), 180, 180, 'public/apple-touch-icon.png');
+  await render(icon(192, true), 192, 192, 'public/icon-192.png');
+  await render(icon(512, true), 512, 512, 'public/icon-512.png');
   fs.writeFileSync('public/favicon.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#000"/><g transform="translate(6 6) scale(.625)"><path fill="#fff" d="${K}"/></g></svg>`);
 } finally { await b.close(); }
