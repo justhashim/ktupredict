@@ -1,0 +1,106 @@
+---
+import TelegramIcon from './TelegramIcon.astro';
+import WhatsAppIcon from './WhatsAppIcon.astro';
+import { siteChannels } from '../lib/channels.ts';
+
+interface Props {
+  surface: 'home' | 'news' | 'not-ready' | 'semester' | 'course';
+  compact?: boolean;
+  whatsappLabel?: string;
+  telegramLabel?: string;
+}
+
+const {
+  surface,
+  compact = false,
+  whatsappLabel = compact ? 'WhatsApp channel' : 'Follow on WhatsApp',
+  telegramLabel = compact ? 'Telegram channel' : 'Join Telegram',
+} = Astro.props;
+
+const channels = siteChannels();
+const iconSize = compact ? 15 : 17;
+---
+{(channels.whatsapp || channels.telegram) && (
+  <div class:list={['chan-cta-row', { compact }]}>
+    {channels.whatsapp && (
+      <a
+        class="chan-pill wa"
+        href={channels.whatsapp}
+        rel="noopener noreferrer"
+        target="_blank"
+        data-channel="whatsapp"
+        data-channel-surface={surface}
+      >
+        <WhatsAppIcon size={iconSize} />
+        <span>{whatsappLabel}</span>
+        <span class="sr-only"> (opens in a new tab)</span>
+      </a>
+    )}
+    {channels.telegram && (
+      <a
+        class="chan-pill tg"
+        href={channels.telegram}
+        rel="noopener noreferrer"
+        target="_blank"
+        data-channel="telegram"
+        data-channel-surface={surface}
+      >
+        <TelegramIcon size={iconSize} />
+        <span>{telegramLabel}</span>
+        <span class="sr-only"> (opens in a new tab)</span>
+      </a>
+    )}
+  </div>
+)}
+
+<style>
+  .chan-cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+  .chan-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 8px 16px;
+    border-radius: var(--r-ctl);
+    font: 600 .9375rem/1.25 var(--font);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
+  }
+  .chan-pill:active { transform: scale(0.98); }
+  .chan-cta-row.compact .chan-pill {
+    padding: 6px 13px;
+    font-size: .875rem;
+  }
+  .chan-pill :global(svg) { flex: none; }
+
+  .chan-pill.wa {
+    background: var(--wa-bg);
+    border: 1px solid var(--wa-line);
+    color: var(--wa-fg);
+  }
+  .chan-pill.wa :global(.wa-icon) { color: var(--wa-icon); }
+  .chan-pill.wa:hover {
+    background: var(--wa-hover-bg);
+    border-color: var(--wa-hover-line);
+    color: var(--wa-hover-fg);
+  }
+
+  .chan-pill.tg {
+    background: var(--tg-bg);
+    border: 1px solid var(--tg-line);
+    color: var(--tg-fg);
+  }
+  .chan-pill.tg :global(.tg-icon) { color: var(--tg-icon); }
+  .chan-pill.tg:hover {
+    background: var(--tg-hover-bg);
+    border-color: var(--tg-hover-line);
+    color: var(--tg-hover-fg);
+  }
+</style>
