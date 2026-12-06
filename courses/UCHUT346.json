@@ -1,7 +1,9 @@
 {
  "code": "UCHUT346",
  "name": "Engineering Economics",
- "old_codes": [],
+ "old_codes": [
+  "HS200"
+ ],
  "branches": [
   "Computer Science and Engineering",
   "Electronics and Communication Engineering",
@@ -23,19 +25,19 @@
   "total": 50
  },
  "headline": {
-  "n": 13,
+  "n": 8,
   "of": 22,
-  "score": 38,
-  "random": 38,
+  "score": 39,
+  "random": 28,
   "total": 50,
   "basis": "backtest",
-  "share": "60%",
+  "share": "40%",
   "holdout": {
-   "paper": "Model paper",
-   "share": "60%",
-   "pct": 76.0,
-   "random_pct": 74.64666666666666,
-   "gain_pp": 8.28166666666667,
+   "paper": "May 2026 UCHUT346",
+   "share": "40%",
+   "pct": 88.0,
+   "random_pct": 56.53333333333334,
+   "gain_pp": 24.956666666666667,
    "optimistic": false
   }
  },
@@ -46,7 +48,7 @@
    "module": 4,
    "tier": "must",
    "asked": 4,
-   "papers": 4,
+   "papers": 6,
    "notes": [
     {
      "module": 4,
@@ -63,21 +65,6 @@
     "Applications: manufacturing, construction, design simplification, material substitution, and process optimization."
    ],
    "past": [
-    {
-     "session": "Model paper",
-     "marks": 3,
-     "text": "What is esteem value?"
-    },
-    {
-     "session": "Model paper",
-     "marks": 5,
-     "text": "Examine the procedures of value engineering."
-    },
-    {
-     "session": "Model paper",
-     "marks": 3,
-     "text": "Examine the application areas of value engineering."
-    },
     {
      "session": "May 2026",
      "marks": 3,
@@ -117,16 +104,96 @@
      "session": "Nov 2025",
      "marks": 3,
      "text": "Mention any three advantages of Value Engineering?"
+    },
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "What is esteem value?"
+    },
+    {
+     "session": "Model paper",
+     "marks": 5,
+     "text": "Examine the procedures of value engineering."
+    },
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "Examine the application areas of value engineering."
     }
    ]
   },
   {
    "rank": 2,
+   "name": "Basic Economic Problems & Production Possibility Curve (PPC)",
+   "module": 1,
+   "tier": "must",
+   "asked": 6,
+   "papers": 6,
+   "notes": [
+    {
+     "module": 1,
+     "pages": "5-18",
+     "url": "https://drive.google.com/file/d/15V9_bz8RbYOsoQ4gun7BAUWlbc54kU96/view",
+     "file": null
+    }
+   ],
+   "marks": 48,
+   "short": [
+    "Scarcity of resources relative to unlimited human wants creates three central problems: What to produce, How to produce (labour- vs capital-intensive), and For whom to produce.",
+    "Production Possibility Curve (PPC) shows maximum combinations of two goods producible with given resources and technology.",
+    "Points on PPC = full/efficient utilization; points inside PPC = underutilization or unemployment of resources; points outside = unattainable currently.",
+    "PPC slopes downward (concave to origin) because producing more of one good requires sacrificing increasing amounts of the other (increasing Marginal Opportunity Cost)."
+   ],
+   "past": [
+    {
+     "session": "May 2026",
+     "marks": 3,
+     "text": "Briefly examine the 2 techniques of production?"
+    },
+    {
+     "session": "Apr 2026",
+     "marks": 2,
+     "text": "Differentiate between labour-intensive technique and capital-intensive technique in the choice of technique."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 5,
+     "text": "Explain with the help of PPC, the Central Problems of an economy?"
+    },
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "What are the central problems of an economy?"
+    },
+    {
+     "session": "Model paper",
+     "marks": 5,
+     "text": "Suppose a country is producing at a point inside the production possibility curve. Draw a PPC and examine this situation."
+    },
+    {
+     "session": "May 2024",
+     "marks": 4,
+     "text": "Why do the basic economic problems arise in an economy? What are the basic economic problems?"
+    },
+    {
+     "session": "May 2024",
+     "marks": 6,
+     "text": "Explain a production possibility curve with the help of a diagram."
+    },
+    {
+     "session": "Jan 2024",
+     "marks": 7,
+     "text": "Mark points on a graph of the PPC showing underutilization of resources, full employment and unattainable. Explain the concept of trade off."
+    }
+   ]
+  },
+  {
+   "rank": 3,
    "name": "Controlling Inflation: Monetary Policy, Fiscal Policy, Bank Rate & Repo/Reverse Repo",
    "module": 3,
    "tier": "must",
-   "asked": 4,
-   "papers": 4,
+   "asked": 5,
+   "papers": 6,
    "notes": [
     {
      "module": 3,
@@ -135,23 +202,13 @@
      "file": null
     }
    ],
-   "marks": 35,
+   "marks": 41,
    "short": [
     "Monetary policy (RBI) controls money supply: quantitative tools include Bank Rate, Repo Rate, Reverse Repo Rate, CRR, SLR, and Open Market Operations (OMO).",
     "Repo rate = rate at which RBI lends short-term funds to commercial banks; Reverse Repo = rate at which RBI absorbs liquidity from banks. Raising rates curbs inflation.",
     "Fiscal policy (Government) controls aggregate demand via reducing public expenditure, raising direct/indirect taxes, and public borrowing."
    ],
    "past": [
-    {
-     "session": "Model paper",
-     "marks": 3,
-     "text": "What is repo rate?"
-    },
-    {
-     "session": "Model paper",
-     "marks": 3,
-     "text": "What is bank rate? Examine the bank rate policy of the government during inflation."
-    },
     {
      "session": "May 2026",
      "marks": 5,
@@ -181,56 +238,21 @@
      "session": "Nov 2025",
      "marks": 3,
      "text": "How does Repo Rate differ from Reverse Repo Rate?"
-    }
-   ]
-  },
-  {
-   "rank": 3,
-   "name": "Basic Economic Problems & Production Possibility Curve (PPC)",
-   "module": 1,
-   "tier": "must",
-   "asked": 4,
-   "papers": 4,
-   "notes": [
-    {
-     "module": 1,
-     "pages": "5-18",
-     "url": "https://drive.google.com/file/d/15V9_bz8RbYOsoQ4gun7BAUWlbc54kU96/view",
-     "file": null
-    }
-   ],
-   "marks": 31,
-   "short": [
-    "Scarcity of resources relative to unlimited human wants creates three central problems: What to produce, How to produce (labour- vs capital-intensive), and For whom to produce.",
-    "Production Possibility Curve (PPC) shows maximum combinations of two goods producible with given resources and technology.",
-    "Points on PPC = full/efficient utilization; points inside PPC = underutilization or unemployment of resources; points outside = unattainable currently.",
-    "PPC slopes downward (concave to origin) because producing more of one good requires sacrificing increasing amounts of the other (increasing Marginal Opportunity Cost)."
-   ],
-   "past": [
-    {
-     "session": "Model paper",
-     "marks": 3,
-     "text": "What are the central problems of an economy?"
     },
     {
      "session": "Model paper",
-     "marks": 5,
-     "text": "Suppose a country is producing at a point inside the production possibility curve. Draw a PPC and examine this situation."
-    },
-    {
-     "session": "May 2026",
      "marks": 3,
-     "text": "Briefly examine the 2 techniques of production?"
+     "text": "What is repo rate?"
     },
     {
-     "session": "Apr 2026",
-     "marks": 2,
-     "text": "Differentiate between labour-intensive technique and capital-intensive technique in the choice of technique."
+     "session": "Model paper",
+     "marks": 3,
+     "text": "What is bank rate? Examine the bank rate policy of the government during inflation."
     },
     {
-     "session": "Nov 2025",
-     "marks": 5,
-     "text": "Explain with the help of PPC, the Central Problems of an economy?"
+     "session": "May 2024",
+     "marks": 6,
+     "text": "What are the quantitative credit control measures of RBI to control inflation?"
     }
    ]
   },
@@ -239,8 +261,8 @@
    "name": "Break-Even Analysis (BEP), PV Ratio & Margin of Safety",
    "module": 2,
    "tier": "must",
-   "asked": 4,
-   "papers": 4,
+   "asked": 6,
+   "papers": 6,
    "notes": [
     {
      "module": 2,
@@ -249,7 +271,7 @@
      "file": null
     }
    ],
-   "marks": 21,
+   "marks": 33,
    "short": [
     "Contribution per unit = Selling price (S) - Variable cost per unit (V); P/V Ratio = Contribution / Sales.",
     "Break-Even Point (units) = Fixed Cost / (S - V); BEP (sales value) = Fixed Cost / (P/V Ratio).",
@@ -257,11 +279,6 @@
     "Margin of Safety (MOS) = Actual Sales - Break-Even Sales (or Profit / P/V Ratio)."
    ],
    "past": [
-    {
-     "session": "Model paper",
-     "marks": 3,
-     "text": "Suppose a firm sells its product at a price of Rs. 10 per unit and its average variable cost is Rs. 6. If the firm spends Rs. 10000 as rent and pays Rs. 6000 as interest every month, estimate its break-even level of output."
-    },
     {
      "session": "May 2026",
      "marks": 5,
@@ -281,16 +298,109 @@
      "session": "Nov 2025",
      "marks": 5,
      "text": "Suppose a notebook manufacturing company pays Rs 3500 as rent and Rs 5000 as interest every month. If the selling price per note book is Rs 45, and variable cost per unit is Rs 28: (1) Estimate Break Even level of Output (2) If they are selling 1500 note books, what will be the profit. (3) Find MOS if the sales is 800 units."
+    },
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "Suppose a firm sells its product at a price of Rs. 10 per unit and its average variable cost is Rs. 6. If the firm spends Rs. 10000 as rent and pays Rs. 6000 as interest every month, estimate its break-even level of output."
+    },
+    {
+     "session": "May 2024",
+     "marks": 6,
+     "text": "From the following particulars, find out Break Even point: variable cost per unit Rs. 15, fixed expenses Rs. 54,000, selling price per unit Rs. 20. What should be the selling price if the breakeven point is to be brought down to 6000 units?"
+    },
+    {
+     "session": "Jan 2024",
+     "marks": 6,
+     "text": "Suppose the monthly fixed cost of a firm is Rs. 10000 and monthly total variable cost is Rs. 15000. If monthly sales is Rs. 30000 estimate contribution and break-even sales. What should be the sales to get a monthly profit of Rs. 10000?"
+    }
+   ],
+   "practice_questions": [
+    {
+     "session": "Nov 2025",
+     "marks": 3,
+     "text": "What is MOS (Margin of Safety)? What happens when MOS is low?"
     }
    ]
   },
   {
    "rank": 5,
+   "name": "Net Present Value (NPV) Method & Decision Rule",
+   "module": 4,
+   "tier": "must",
+   "asked": 5,
+   "papers": 6,
+   "notes": [
+    {
+     "module": 4,
+     "pages": "15-18",
+     "url": "https://drive.google.com/file/d/1IlStXIwruToybFWeMAi3a1i0hMbNcKWf/view",
+     "file": null
+    }
+   ],
+   "marks": 40,
+   "short": [
+    "NPV = Sum of [CF_t / (1 + r)^t] - Initial Investment (C_0).",
+    "Decision rule: accept if NPV > 0 (or pick highest positive NPV among mutually exclusive projects); reject if NPV < 0.",
+    "Merits: considers time value of money and entire cash flow life, consistent with wealth maximization."
+   ],
+   "past": [
+    {
+     "session": "May 2026",
+     "marks": 5,
+     "text": "An investment proposal would initially cost Rs 25000 and would generate year end cash flows of Rs 7000, Rs 8500, Rs 8000, Rs 6500 and Rs 9000 through 5 years. The required rate of return is 10%. Calculate Net Present Value and interpret the result?"
+    },
+    {
+     "session": "Apr 2026",
+     "marks": 5,
+     "text": "A project Y requires an initial investment of Rs. 3,00,000. The project's cost of capital is 10%, and it generates the following cash flows over 5 years: Year 1: 1,00,000, Year 2: 90,000, Year 3: 80,000, Year 4: 70,000, Year 5: 60,000. Calculate the Net Present Value (NPV) of Project Y."
+    },
+    {
+     "session": "Model paper",
+     "marks": 5,
+     "text": "Suppose the initial investment of a project is Rs. 3000 (Crores) and the cost of capital or the opportunity cost of capital is 10 percent. Calculate NPV of the project based on the cash flows given below (In Crores): Year 1: 1000, Year 2: 900, Year 3: 800, Year 4: 700, Year 5: 600."
+    },
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "Point out any three merits of NPV method."
+    },
+    {
+     "session": "May 2024",
+     "marks": 6,
+     "text": "Calculate NPV for a Project X initially costing Rs. 250000. Its cost of capital is 10% and it generates cash flows as Year 1: 90000, Year 2: 80000, Year 3: 70000, Year 4: 60000, Year 5: 50000."
+    },
+    {
+     "session": "Jan 2024",
+     "marks": 8,
+     "text": "Calculate NPV of Project A and Project B and rank them. Initial investment is Rs. 50000 for each project. Cost of capital is 10%. Project A returns (Years 1-5): 12000, 13000, 14000, 15000, 16000; Project B: 10000, 15000, 17000, 20000, 25000."
+    }
+   ],
+   "practice_questions": [
+    {
+     "session": "Jan 2024",
+     "marks": 8,
+     "text": "Calculate NPV of the following projects and rank them. Initial investment is Rs. 50,000 for each project. Cost of capital is 10%. Cash flows for Years 1-5: Project A = 12,000, 13,000, 14,000, 15,000, 16,000; Project B = 10,000, 15,000, 17,000, 20,000, 25,000."
+    },
+    {
+     "session": "Jun 2022",
+     "marks": 5,
+     "text": "Compare and contrast IRR method and NPV method of evaluating investment proposals."
+    },
+    {
+     "session": "May 2024",
+     "marks": 6,
+     "text": "Calculate NPV for a Project X initially costing Rs. 2,50,000. Its cost of capital is 10% and it generates cash flows as Year 1: 90,000, Year 2: 80,000, Year 3: 70,000, Year 4: 60,000, Year 5: 50,000."
+    }
+   ]
+  },
+  {
+   "rank": 6,
    "name": "Demand, Supply & Market Equilibrium Price Determination",
    "module": 1,
    "tier": "must",
-   "asked": 4,
-   "papers": 4,
+   "asked": 6,
+   "papers": 6,
    "notes": [
     {
      "module": 1,
@@ -305,7 +415,7 @@
      "file": null
     }
    ],
-   "marks": 26,
+   "marks": 36,
    "short": [
     "Law of Demand: ceteris paribus, quantity demanded varies inversely with price; exceptions include Giffen goods, Veblen/prestige goods, and price expectations.",
     "Movement along a demand curve is caused by a change in the good's own price; a shift of the curve is caused by income, tastes, or related goods' prices.",
@@ -313,11 +423,6 @@
     "Market equilibrium occurs where QD = QS; a positive demand shift (rightward) raises both equilibrium price and equilibrium quantity."
    ],
    "past": [
-    {
-     "session": "Model paper",
-     "marks": 3,
-     "text": "State the law of demand. Point out any two exceptions of this law."
-    },
     {
      "session": "May 2026",
      "marks": 3,
@@ -347,16 +452,38 @@
      "session": "Nov 2025",
      "marks": 3,
      "text": "List the factors that influence the demand for a product?"
+    },
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "State the law of demand. Point out any two exceptions of this law."
+    },
+    {
+     "session": "May 2024",
+     "marks": 6,
+     "text": "Suppose market demand of a commodity equals market supply. Explain this situation with the help of a schedule and diagram."
+    },
+    {
+     "session": "Jan 2024",
+     "marks": 4,
+     "text": "How equilibrium price or market price of commodity is determined? Substantiate your answer with the help of diagram."
+    }
+   ],
+   "practice_questions": [
+    {
+     "session": "Apr 2025",
+     "marks": 3,
+     "text": "Prepare a demand schedule and explain law of demand."
     }
    ]
   },
   {
-   "rank": 6,
+   "rank": 7,
    "name": "National Income Concepts (GDP, GNP, NNP), Final vs Intermediate Goods & Difficulties",
    "module": 3,
    "tier": "must",
-   "asked": 4,
-   "papers": 4,
+   "asked": 6,
+   "papers": 6,
    "notes": [
     {
      "module": 3,
@@ -371,7 +498,7 @@
      "file": null
     }
    ],
-   "marks": 26,
+   "marks": 34,
    "short": [
     "Three sectors of an economy: Primary (agriculture/mining), Secondary (manufacturing/construction), Tertiary (services).",
     "GDP_mp = market value of final goods/services produced within domestic territory; GNP_mp = GDP_mp + NFIA.",
@@ -408,100 +535,80 @@
      "session": "Nov 2025",
      "marks": 3,
      "text": "State any three difficulties in measuring national income?"
-    }
-   ]
-  },
-  {
-   "rank": 7,
-   "name": "Net Present Value (NPV) Method & Decision Rule",
-   "module": 4,
-   "tier": "must",
-   "asked": 3,
-   "papers": 4,
-   "notes": [
-    {
-     "module": 4,
-     "pages": "15-18",
-     "url": "https://drive.google.com/file/d/1IlStXIwruToybFWeMAi3a1i0hMbNcKWf/view",
-     "file": null
-    }
-   ],
-   "marks": 26,
-   "short": [
-    "NPV = Sum of [CF_t / (1 + r)^t] - Initial Investment (C_0).",
-    "Decision rule: accept if NPV > 0 (or pick highest positive NPV among mutually exclusive projects); reject if NPV < 0.",
-    "Merits: considers time value of money and entire cash flow life, consistent with wealth maximization."
-   ],
-   "past": [
-    {
-     "session": "Model paper",
-     "marks": 5,
-     "text": "Suppose the initial investment of a project is Rs. 3000 (Crores) and the cost of capital or the opportunity cost of capital is 10 percent. Calculate NPV of the project based on the cash flows given below (In Crores): Year 1: 1000, Year 2: 900, Year 3: 800, Year 4: 700, Year 5: 600."
     },
     {
-     "session": "Model paper",
+     "session": "May 2024",
+     "marks": 4,
+     "text": "Distinguish between i) GDP and NDP ii) NDP and NNP."
+    }
+   ],
+   "practice_questions": [
+    {
+     "session": "Dec 2023",
      "marks": 3,
-     "text": "Point out any three merits of NPV method."
-    },
-    {
-     "session": "May 2026",
-     "marks": 5,
-     "text": "An investment proposal would initially cost Rs 25000 and would generate year end cash flows of Rs 7000, Rs 8500, Rs 8000, Rs 6500 and Rs 9000 through 5 years. The required rate of return is 10%. Calculate Net Present Value and interpret the result?"
-    },
-    {
-     "session": "Apr 2026",
-     "marks": 5,
-     "text": "A project Y requires an initial investment of Rs. 3,00,000. The project's cost of capital is 10%, and it generates the following cash flows over 5 years: Year 1: 1,00,000, Year 2: 90,000, Year 3: 80,000, Year 4: 70,000, Year 5: 60,000. Calculate the Net Present Value (NPV) of Project Y."
+     "text": "Differentiate between GDP and GNP."
     }
    ]
   },
   {
    "rank": 8,
-   "name": "Oligopoly Features & Kinked Demand Curve Model",
+   "name": "Market Structures: Perfect Competition & Monopoly (Features & Equilibrium)",
    "module": 2,
    "tier": "must",
    "asked": 4,
-   "papers": 4,
+   "papers": 6,
    "notes": [
     {
      "module": 2,
-     "pages": "44-53",
+     "pages": "28-39",
      "url": "https://drive.google.com/file/d/1jwcCt6TnBf4Vx4JKljJh5L8uq47QzzgG/view",
-     "file": null
-    },
-    {
-     "module": 2,
-     "pages": "28",
-     "url": "https://drive.google.com/file/d/1x6Se2_ZXUvTqC6PXJW7Pm5EyAqopi2Vv/view",
      "file": null
     }
    ],
-   "marks": 19,
+   "marks": 24,
    "short": [
-    "Oligopoly: few dominant sellers, homogeneous or differentiated products, mutual interdependence, barriers to entry, and price rigidity.",
-    "Sweezy's Kinked Demand Curve: rivals match price cuts (inelastic lower segment) but ignore price hikes (elastic upper segment), creating a kink at the prevailing price.",
-    "The kink produces a vertical discontinuity gap in the MR curve, explaining why prices stay rigid even when MC shifts slightly."
+    "Perfect Competition: large number of buyers/sellers, homogeneous product, free entry/exit, perfect knowledge; firm is a price taker with horizontal AR = MR = P.",
+    "Short-run shutdown rule: produce if P >= AVC; shut down if P < AVC.",
+    "Monopoly: single seller, no close substitutes, strong barriers to entry; firm is a price maker with downward-sloping AR > MR.",
+    "Profit maximization condition in any market: MR = MC and MC curve cuts MR from below."
    ],
    "past": [
     {
-     "session": "Model paper",
-     "marks": 5,
-     "text": "What is oligopoly? Why price is rigid under oligopoly?"
-    },
-    {
-     "session": "May 2026",
-     "marks": 3,
-     "text": "List out the features of Oligopoly market?"
+     "session": "Apr 2026",
+     "marks": 6,
+     "text": "Explain the main features of a monopoly market structure and briefly discuss how a monopolist is considered a price maker in the market."
     },
     {
      "session": "Apr 2026",
-     "marks": 3,
-     "text": "What is the kinked demand curve model in an oligopoly?"
+     "marks": 2,
+     "text": "Define Perfect Competition and state two main features of a perfectly competitive market."
     },
     {
      "session": "Nov 2025",
+     "marks": 5,
+     "text": "Describe the main features of Perfect Competition?"
+    },
+    {
+     "session": "May 2024",
+     "marks": 8,
+     "text": "Make a comparison between the features of perfect competition and monopoly."
+    },
+    {
+     "session": "Jan 2024",
+     "marks": 6,
+     "text": "Diagrammatically compare price and output determination under monopolistic competition and monopoly."
+    }
+   ],
+   "practice_questions": [
+    {
+     "session": "Apr 2025",
      "marks": 3,
-     "text": "Why is price said to be rigid in an Oligopoly market?"
+     "text": "What are the conditions of equilibrium of a firm under MC, MR approach?"
+    },
+    {
+     "session": "May 2024",
+     "marks": 8,
+     "text": "Make a comparison between the features of perfect competition and monopoly."
     }
    ]
   },
@@ -510,8 +617,8 @@
    "name": "Elasticity of Demand: Price Elasticity, Measurement & Applications",
    "module": 1,
    "tier": "high",
-   "asked": 3,
-   "papers": 4,
+   "asked": 5,
+   "papers": 6,
    "notes": [
     {
      "module": 1,
@@ -520,7 +627,7 @@
      "file": null
     }
    ],
-   "marks": 25,
+   "marks": 35,
    "short": [
     "Price elasticity of demand: E_p = (% change in Q) / (% change in P) = (dQ / dP) * (P / Q).",
     "Five degrees: perfectly elastic (E = inf), elastic (E > 1), unitary elastic (E = 1), inelastic (E < 1), perfectly inelastic (E = 0).",
@@ -528,16 +635,6 @@
     "Applications: government indirect taxation on inelastic goods, monopoly pricing, wage bargaining, and foreign exchange policy."
    ],
    "past": [
-    {
-     "session": "Model paper",
-     "marks": 3,
-     "text": "Point out any three applications of price elasticity of demand."
-    },
-    {
-     "session": "Model paper",
-     "marks": 5,
-     "text": "A consumer purchases 10 units of a commodity when its price is Rs. 100. Later when its price falls to Rs. 90, he purchases 8 units only. Estimate price elasticity. What type of a commodity is this?"
-    },
     {
      "session": "Apr 2026",
      "marks": 3,
@@ -552,16 +649,32 @@
      "session": "Nov 2025",
      "marks": 3,
      "text": "Define Price elasticity of demand and its degrees with diagram?"
+    },
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "Point out any three applications of price elasticity of demand."
+    },
+    {
+     "session": "Model paper",
+     "marks": 5,
+     "text": "A consumer purchases 10 units of a commodity when its price is Rs. 100. Later when its price falls to Rs. 90, he purchases 8 units only. Estimate price elasticity. What type of a commodity is this?"
+    },
+    {
+     "session": "Jan 2024",
+     "marks": 6,
+     "text": "A mobile manufacturing company sells its mobile phones at a price of Rs. 4500 per unit and sells 10000 handsets. When price decreases to Rs. 4000 sales increases to 12000 units. What is price elasticity of demand? To what percentage should price be reduced to increase sales by 50%?"
     }
-   ]
+   ],
+   "past_total": 7
   },
   {
    "rank": 10,
    "name": "National Income Estimation: Output (Product), Income & Expenditure Methods",
    "module": 3,
    "tier": "high",
-   "asked": 3,
-   "papers": 4,
+   "asked": 4,
+   "papers": 6,
    "notes": [
     {
      "module": 3,
@@ -576,18 +689,13 @@
      "file": null
     }
    ],
-   "marks": 24,
+   "marks": 30,
    "short": [
     "Product / Output (Value Added) Method: sums Gross Value Added (Value of Output - Intermediate Consumption) across primary, secondary, and tertiary sectors.",
     "Income Method: NDP_fc = Wages/Salaries + Rent + Interest + Profit (+ mixed income); add NFIA to get NNP_fc (National Income).",
     "Expenditure Method: GDP_mp = C (Private Consumption) + I (Gross Investment) + G (Government Expenditure) + (X - M) (Net Exports)."
    ],
    "past": [
-    {
-     "session": "Model paper",
-     "marks": 5,
-     "text": "From the data given below (In Rs. Crores) estimate GDPmp and national income. Private final consumption expenditure = 1000, Government expenditure = 500, Investment expenditure = 700, Net exports = 300, Depreciation = 200, NFIA = -200 and Net indirect tax = 100."
-    },
     {
      "session": "May 2026",
      "marks": 5,
@@ -602,50 +710,84 @@
      "session": "Apr 2026",
      "marks": 6,
      "text": "From the data given below, calculate Gross Domestic Product at Market Price (GDPmp) using the Expenditure Method, and Net National Product at Factor Cost (NNPfc) using the Income Method. Data (Rs. in Crores): Private Consumption Expenditure = 5,000, Investment Expenditure = 3,000, Government Expenditure = 1,500, Exports = 900, Imports = 1,200, Wages and Salaries = 4,000, Depreciation = 1,000, Indirect Taxes = 1,500, Subsidy = 500, Net Factor Income from Abroad (NFIA) = -400."
+    },
+    {
+     "session": "Model paper",
+     "marks": 5,
+     "text": "From the data given below (In Rs. Crores) estimate GDPmp and national income. Private final consumption expenditure = 1000, Government expenditure = 500, Investment expenditure = 700, Net exports = 300, Depreciation = 200, NFIA = -200 and Net indirect tax = 100."
+    },
+    {
+     "session": "Jan 2024",
+     "marks": 6,
+     "text": "Explain the measures used to calculate National Income of a country."
+    }
+   ],
+   "practice_questions": [
+    {
+     "session": "Apr 2025",
+     "marks": 3,
+     "text": "How will you overcome the difficulty of double counting in GDP estimation under product method?"
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 3,
+     "text": "What are the methods of measuring National Income?"
+    },
+    {
+     "session": "Jun 2022",
+     "marks": 8,
+     "text": "Explain the main steps involved in measuring national income through expenditure method."
     }
    ]
   },
   {
    "rank": 11,
-   "name": "Cost Concepts: Private, Social, Sunk, Opportunity, Explicit & Implicit Costs",
+   "name": "Short-Run & Long-Run Cost Curves (TFC, TVC, AC, MC, LAC) and Revenue Concepts",
    "module": 2,
    "tier": "high",
-   "asked": 3,
-   "papers": 4,
+   "asked": 4,
+   "papers": 6,
    "notes": [
     {
      "module": 2,
-     "pages": "4-7",
+     "pages": "8-15",
+     "url": "https://drive.google.com/file/d/1jwcCt6TnBf4Vx4JKljJh5L8uq47QzzgG/view",
+     "file": null
+    },
+    {
+     "module": 2,
+     "pages": "27",
      "url": "https://drive.google.com/file/d/1jwcCt6TnBf4Vx4JKljJh5L8uq47QzzgG/view",
      "file": null
     }
    ],
-   "marks": 15,
+   "marks": 24,
    "short": [
-    "Explicit cost = actual cash outlays (wages, rent, materials); Implicit cost = imputed value of self-owned resources (owner's salary/capital).",
-    "Opportunity cost = value of the next best alternative foregone; Sunk cost = past irrecoverable cost that must not affect future decisions.",
-    "Private cost = firm's internal production cost; Social cost = private cost + external cost imposed on society (e.g. pollution)."
+    "Short-run costs: TC = TFC + TVC; AFC = TFC/Q (rectangular hyperbola); AVC = TVC/Q; AC = TC/Q = AFC + AVC; MC = dTC/dQ = TC_n - TC_(n-1).",
+    "MC cuts both AVC and AC at their minimum points from below.",
+    "Long-run Average Cost (LAC) is the U-shaped planning envelope curve tangent to short-run SAC curves.",
+    "Revenue concepts: TR = P * Q, AR = TR/Q = P, MR = dTR/dQ; in perfect competition P = AR = MR."
    ],
    "past": [
     {
+     "session": "Apr 2026",
+     "marks": 6,
+     "text": "Complete the cost table by calculating the missing values of Total Fixed Cost (TFC), Total Variable Cost (TVC), Total Cost (TC), Average Fixed Cost (AFC), Average Variable Cost (AVC), and Average Cost (AC). Given Quantity 0: TC=150; Quantity 1: MC=50; Quantity 2: MC=70; Quantity 3: MC=60; Quantity 4: MC=80."
+    },
+    {
      "session": "Model paper",
      "marks": 3,
-     "text": "What is the social cost of production?"
+     "text": "The cost function of a firm is given as TC = 1000 + 10Q - 6Q^2 + Q^3. Calculate fixed cost, variable cost and marginal cost when output is 10 units."
     },
     {
-     "session": "May 2026",
-     "marks": 3,
-     "text": "Differentiate between private cost and social cost?"
+     "session": "May 2024",
+     "marks": 6,
+     "text": "Draw the diagrams of TFC, AFC and MC and explain."
     },
     {
-     "session": "Nov 2025",
-     "marks": 3,
-     "text": "What is Opportunity cost? Explain with the help of an example."
-    },
-    {
-     "session": "Nov 2025",
-     "marks": 3,
-     "text": "Distinguish between Explicit cost and Implicit cost?"
+     "session": "Jan 2024",
+     "marks": 4,
+     "text": "Complete the cost schedule (No. of units, TC, TFC, TVC, MC)."
     }
    ]
   },
@@ -654,8 +796,8 @@
    "name": "Non-Discounted Capital Budgeting: Payback Period & Accounting Rate of Return (ARR)",
    "module": 4,
    "tier": "high",
-   "asked": 2,
-   "papers": 4,
+   "asked": 3,
+   "papers": 6,
    "notes": [
     {
      "module": 4,
@@ -664,7 +806,7 @@
      "file": null
     }
    ],
-   "marks": 14,
+   "marks": 24,
    "short": [
     "Payback Period = time required to recover initial investment; for unequal inflows, interpolate between cumulative cash flow years: Base year + (Remaining / Next year inflow).",
     "Payback merits: simple, focuses on liquidity/risk; demerits: ignores cash flows after payback and ignores time value of money.",
@@ -690,6 +832,16 @@
      "session": "Nov 2025",
      "marks": 3,
      "text": "List any 2 advantages and disadvantages of Pay Back Period method?"
+    },
+    {
+     "session": "May 2024",
+     "marks": 6,
+     "text": "An investor decides to purchase a new machine. Model A initial investment Rs. 60000 (cash flows Years 1-5: 4000, 5000, 3000, 2000, 1500) and Model B initial investment Rs. 55000 (3000, 4000, 4000, 3000, 2500). Which model will be selected on the basis of ARR method?"
+    },
+    {
+     "session": "May 2024",
+     "marks": 4,
+     "text": "Point out any two merits and demerits of payback method."
     }
    ]
   },
@@ -698,8 +850,8 @@
    "name": "Inflation: Types, Causes (Demand-Pull & Cost-Push) & Effects",
    "module": 3,
    "tier": "high",
-   "asked": 4,
-   "papers": 4,
+   "asked": 5,
+   "papers": 6,
    "notes": [
     {
      "module": 3,
@@ -708,18 +860,13 @@
      "file": null
     }
    ],
-   "marks": 19,
+   "marks": 25,
    "short": [
     "Inflation is a sustained rise in the general price level (creeping, walking, running, hyperinflation); deflation is a sustained fall.",
     "Demand-Pull inflation: 'too much money chasing too few goods' (excess aggregate demand); Cost-Push inflation: rising wages or raw material costs.",
     "Effects: debtors gain while creditors and fixed-income earners lose; mild inflation stimulates investment while high inflation distorts allocation and encourages hoarding."
    ],
    "past": [
-    {
-     "session": "Model paper",
-     "marks": 5,
-     "text": "What is inflation? How does inflation affect investment and production?"
-    },
     {
      "session": "May 2026",
      "marks": 3,
@@ -734,40 +881,78 @@
      "session": "Nov 2025",
      "marks": 3,
      "text": "Define Inflation and its classification?"
+    },
+    {
+     "session": "Model paper",
+     "marks": 5,
+     "text": "What is inflation? How does inflation affect investment and production?"
+    },
+    {
+     "session": "Jan 2024",
+     "marks": 6,
+     "text": "What is inflation? Explain different types of inflation."
     }
    ]
   },
   {
    "rank": 14,
-   "name": "Monopolistic Competition: Features & Short-Run/Long-Run Equilibrium",
+   "name": "Oligopoly Features & Kinked Demand Curve Model",
    "module": 2,
    "tier": "high",
-   "asked": 2,
-   "papers": 4,
+   "asked": 5,
+   "papers": 6,
    "notes": [
     {
      "module": 2,
-     "pages": "40-43",
+     "pages": "44-53",
      "url": "https://drive.google.com/file/d/1jwcCt6TnBf4Vx4JKljJh5L8uq47QzzgG/view",
+     "file": null
+    },
+    {
+     "module": 2,
+     "pages": "28",
+     "url": "https://drive.google.com/file/d/1x6Se2_ZXUvTqC6PXJW7Pm5EyAqopi2Vv/view",
      "file": null
     }
    ],
-   "marks": 15,
+   "marks": 23,
    "short": [
-    "Monopolistic Competition: many sellers, differentiated products (brand/quality), free entry/exit, and heavy selling/advertising costs.",
-    "Each firm faces a downward-sloping elastic demand curve (AR > MR).",
-    "Short run: firm can earn super-normal profit (P > AC), normal profit, or incur losses; Long run: free entry erodes super-normal profits down to normal profit (AR tangent to AC)."
+    "Oligopoly: few dominant sellers, homogeneous or differentiated products, mutual interdependence, barriers to entry, and price rigidity.",
+    "Sweezy's Kinked Demand Curve: rivals match price cuts (inelastic lower segment) but ignore price hikes (elastic upper segment), creating a kink at the prevailing price.",
+    "The kink produces a vertical discontinuity gap in the MR curve, explaining why prices stay rigid even when MC shifts slightly."
    ],
    "past": [
     {
-     "session": "Model paper",
-     "marks": 5,
-     "text": "Suppose a firm is earning super normal profit under monopolistic market condition. Explain this situation by drawing a diagram."
+     "session": "May 2026",
+     "marks": 3,
+     "text": "List out the features of Oligopoly market?"
     },
     {
-     "session": "May 2026",
+     "session": "Apr 2026",
+     "marks": 3,
+     "text": "What is the kinked demand curve model in an oligopoly?"
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 3,
+     "text": "Why is price said to be rigid in an Oligopoly market?"
+    },
+    {
+     "session": "Model paper",
      "marks": 5,
-     "text": "Suppose a Monopolistic competitive firm is earning abnormal profit in the short run. Explain the situation with a diagram?"
+     "text": "What is oligopoly? Why price is rigid under oligopoly?"
+    },
+    {
+     "session": "Jan 2024",
+     "marks": 4,
+     "text": "Explain kinked demand curve."
+    }
+   ],
+   "practice_questions": [
+    {
+     "session": "Nov 2025",
+     "marks": 3,
+     "text": "What are the features of Oligopoly?"
     }
    ]
   },
@@ -776,8 +961,8 @@
    "name": "Production Function & Law of Variable Proportions",
    "module": 1,
    "tier": "high",
-   "asked": 2,
-   "papers": 4,
+   "asked": 4,
+   "papers": 6,
    "notes": [
     {
      "module": 1,
@@ -786,7 +971,7 @@
      "file": null
     }
    ],
-   "marks": 11,
+   "marks": 23,
    "short": [
     "Production function Q = f(L, K) relates physical inputs (labour, capital) to maximum physical output.",
     "Law of Variable Proportions (short run, one variable input): Stage I (increasing returns, MP > AP, AP rises), Stage II (diminishing returns, 0 <= MP <= AP, rational stage), Stage III (negative returns, MP < 0).",
@@ -794,14 +979,31 @@
    ],
    "past": [
     {
+     "session": "May 2026",
+     "marks": 5,
+     "text": "Diagrammatically explain the Law of Variable Proportions?"
+    },
+    {
      "session": "Model paper",
      "marks": 3,
      "text": "State the law of variable proportion."
     },
     {
-     "session": "May 2026",
-     "marks": 5,
-     "text": "Diagrammatically explain the Law of Variable Proportions?"
+     "session": "May 2024",
+     "marks": 6,
+     "text": "Explain the law of variable proportion with a diagram."
+    },
+    {
+     "session": "Jan 2024",
+     "marks": 6,
+     "text": "If more and more variable factor is employed with a fixed factor what will happen to TP, MP and AP? Explain the changes with the help of a diagram."
+    }
+   ],
+   "practice_questions": [
+    {
+     "session": "May 2024",
+     "marks": 6,
+     "text": "Explain the law of variable proportion with a diagram."
     }
    ]
   },
@@ -810,8 +1012,8 @@
    "name": "Capital Budgeting & Time Value of Money",
    "module": 4,
    "tier": "quick",
-   "asked": 2,
-   "papers": 4,
+   "asked": 3,
+   "papers": 6,
    "notes": [
     {
      "module": 4,
@@ -820,7 +1022,7 @@
      "file": null
     }
    ],
-   "marks": 9,
+   "marks": 19,
    "short": [
     "Time Value of Money (TVM): money today is worth more than the same sum later due to earning potential, inflation, and risk; PV = FV / (1 + r)^n.",
     "Capital budgeting evaluates long-term capital expenditure proposals with large outlays and irreversible multi-year cash flows.",
@@ -828,64 +1030,24 @@
    ],
    "past": [
     {
-     "session": "Model paper",
-     "marks": 3,
-     "text": "Write a short note on time value of money."
-    },
-    {
      "session": "May 2026",
      "marks": 3,
      "text": "How does Capital Budgeting helps in managerial decision-making process?"
+    },
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "Write a short note on time value of money."
     }
    ]
   },
   {
    "rank": 17,
-   "name": "Market Structures: Perfect Competition & Monopoly (Features & Equilibrium)",
-   "module": 2,
-   "tier": "quick",
-   "asked": 2,
-   "papers": 4,
-   "notes": [
-    {
-     "module": 2,
-     "pages": "28-39",
-     "url": "https://drive.google.com/file/d/1jwcCt6TnBf4Vx4JKljJh5L8uq47QzzgG/view",
-     "file": null
-    }
-   ],
-   "marks": 13,
-   "short": [
-    "Perfect Competition: large number of buyers/sellers, homogeneous product, free entry/exit, perfect knowledge; firm is a price taker with horizontal AR = MR = P.",
-    "Short-run shutdown rule: produce if P >= AVC; shut down if P < AVC.",
-    "Monopoly: single seller, no close substitutes, strong barriers to entry; firm is a price maker with downward-sloping AR > MR.",
-    "Profit maximization condition in any market: MR = MC and MC curve cuts MR from below."
-   ],
-   "past": [
-    {
-     "session": "Apr 2026",
-     "marks": 6,
-     "text": "Explain the main features of a monopoly market structure and briefly discuss how a monopolist is considered a price maker in the market."
-    },
-    {
-     "session": "Apr 2026",
-     "marks": 2,
-     "text": "Define Perfect Competition and state two main features of a perfectly competitive market."
-    },
-    {
-     "session": "Nov 2025",
-     "marks": 5,
-     "text": "Describe the main features of Perfect Competition?"
-    }
-   ]
-  },
-  {
-   "rank": 18,
    "name": "Utility & Law of Diminishing Marginal Utility",
    "module": 1,
    "tier": "quick",
-   "asked": 2,
-   "papers": 4,
+   "asked": 4,
+   "papers": 6,
    "notes": [
     {
      "module": 1,
@@ -894,7 +1056,7 @@
      "file": null
     }
    ],
-   "marks": 11,
+   "marks": 22,
    "short": [
     "Total Utility (TU) is total satisfaction from consuming Q units; Marginal Utility (MU) = d(TU)/dQ = TU_n - TU_(n-1).",
     "Law of Diminishing Marginal Utility (Gossen's first law): as a consumer consumes successive identical units continuously, MU diminishes.",
@@ -911,6 +1073,62 @@
      "session": "Nov 2025",
      "marks": 5,
      "text": "What happens to Total and Marginal Utility when a person consumes more and more units of same product. Explain the situation with the help of a table and diagram?"
+    },
+    {
+     "session": "May 2024",
+     "marks": 6,
+     "text": "When a person consumes a commodity continuously, what will happen to his utility? Illustrate this by the law of diminishing marginal utility."
+    },
+    {
+     "session": "Jan 2024",
+     "marks": 5,
+     "text": "Draw total utility and marginal utility curves and derive the three relations between marginal utility and total utility."
+    }
+   ]
+  },
+  {
+   "rank": 18,
+   "name": "Monopolistic Competition: Features & Short-Run/Long-Run Equilibrium",
+   "module": 2,
+   "tier": "quick",
+   "asked": 3,
+   "papers": 6,
+   "notes": [
+    {
+     "module": 2,
+     "pages": "40-43",
+     "url": "https://drive.google.com/file/d/1jwcCt6TnBf4Vx4JKljJh5L8uq47QzzgG/view",
+     "file": null
+    }
+   ],
+   "marks": 18,
+   "short": [
+    "Monopolistic Competition: many sellers, differentiated products (brand/quality), free entry/exit, and heavy selling/advertising costs.",
+    "Each firm faces a downward-sloping elastic demand curve (AR > MR).",
+    "Short run: firm can earn super-normal profit (P > AC), normal profit, or incur losses; Long run: free entry erodes super-normal profits down to normal profit (AR tangent to AC)."
+   ],
+   "past": [
+    {
+     "session": "May 2026",
+     "marks": 5,
+     "text": "Suppose a Monopolistic competitive firm is earning abnormal profit in the short run. Explain the situation with a diagram?"
+    },
+    {
+     "session": "Model paper",
+     "marks": 5,
+     "text": "Suppose a firm is earning super normal profit under monopolistic market condition. Explain this situation by drawing a diagram."
+    },
+    {
+     "session": "Jan 2024",
+     "marks": 6,
+     "text": "Diagrammatically compare price and output determination under monopolistic competition and monopoly."
+    }
+   ],
+   "practice_questions": [
+    {
+     "session": "Dec 2023",
+     "marks": 3,
+     "text": "Elucidate the features of a monopolistic competition."
     }
    ]
   },
@@ -919,8 +1137,8 @@
    "name": "Internal Rate of Return (IRR) Method",
    "module": 4,
    "tier": "quick",
-   "asked": 0,
-   "papers": 4,
+   "asked": 1,
+   "papers": 6,
    "notes": [
     {
      "module": 4,
@@ -929,51 +1147,75 @@
      "file": null
     }
    ],
-   "marks": 0,
+   "marks": 4,
    "short": [
     "IRR is the discount rate r* at which Net Present Value equals zero (PV of inflows = Initial investment).",
     "Decision rule: accept if IRR > cost of capital (hurdle rate).",
     "For unequal cash flows, find rates r1 (positive NPV1) and r2 (negative NPV2) by trial and error and linearly interpolate: IRR = r1 + [NPV1 / (NPV1 - NPV2)] * (r2 - r1)."
+   ],
+   "past": [
+    {
+     "session": "May 2024",
+     "marks": 4,
+     "text": "Explain IRR Method of capital budgeting."
+    }
+   ],
+   "practice_questions": [
+    {
+     "session": "May 2024",
+     "marks": 4,
+     "text": "Explain IRR Method of capital budgeting."
+    }
    ]
   },
   {
    "rank": 20,
-   "name": "Short-Run & Long-Run Cost Curves (TFC, TVC, AC, MC, LAC) and Revenue Concepts",
+   "name": "Cost Concepts: Private, Social, Sunk, Opportunity, Explicit & Implicit Costs",
    "module": 2,
    "tier": "quick",
-   "asked": 2,
-   "papers": 4,
+   "asked": 3,
+   "papers": 6,
    "notes": [
     {
      "module": 2,
-     "pages": "8-15",
-     "url": "https://drive.google.com/file/d/1jwcCt6TnBf4Vx4JKljJh5L8uq47QzzgG/view",
-     "file": null
-    },
-    {
-     "module": 2,
-     "pages": "27",
+     "pages": "4-7",
      "url": "https://drive.google.com/file/d/1jwcCt6TnBf4Vx4JKljJh5L8uq47QzzgG/view",
      "file": null
     }
    ],
-   "marks": 12,
+   "marks": 15,
    "short": [
-    "Short-run costs: TC = TFC + TVC; AFC = TFC/Q (rectangular hyperbola); AVC = TVC/Q; AC = TC/Q = AFC + AVC; MC = dTC/dQ = TC_n - TC_(n-1).",
-    "MC cuts both AVC and AC at their minimum points from below.",
-    "Long-run Average Cost (LAC) is the U-shaped planning envelope curve tangent to short-run SAC curves.",
-    "Revenue concepts: TR = P * Q, AR = TR/Q = P, MR = dTR/dQ; in perfect competition P = AR = MR."
+    "Explicit cost = actual cash outlays (wages, rent, materials); Implicit cost = imputed value of self-owned resources (owner's salary/capital).",
+    "Opportunity cost = value of the next best alternative foregone; Sunk cost = past irrecoverable cost that must not affect future decisions.",
+    "Private cost = firm's internal production cost; Social cost = private cost + external cost imposed on society (e.g. pollution)."
    ],
    "past": [
     {
-     "session": "Model paper",
+     "session": "May 2026",
      "marks": 3,
-     "text": "The cost function of a firm is given as TC = 1000 + 10Q - 6Q^2 + Q^3. Calculate fixed cost, variable cost and marginal cost when output is 10 units."
+     "text": "Differentiate between private cost and social cost?"
     },
     {
-     "session": "Apr 2026",
-     "marks": 6,
-     "text": "Complete the cost table by calculating the missing values of Total Fixed Cost (TFC), Total Variable Cost (TVC), Total Cost (TC), Average Fixed Cost (AFC), Average Variable Cost (AVC), and Average Cost (AC). Given Quantity 0: TC=150; Quantity 1: MC=50; Quantity 2: MC=70; Quantity 3: MC=60; Quantity 4: MC=80."
+     "session": "Nov 2025",
+     "marks": 3,
+     "text": "What is Opportunity cost? Explain with the help of an example."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 3,
+     "text": "Distinguish between Explicit cost and Implicit cost?"
+    },
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "What is the social cost of production?"
+    }
+   ],
+   "practice_questions": [
+    {
+     "session": "Apr 2025",
+     "marks": 3,
+     "text": "What is social cost?"
     }
    ]
   },
@@ -982,8 +1224,8 @@
    "name": "Returns to Scale & Cobb-Douglas Production Function",
    "module": 1,
    "tier": "quick",
-   "asked": 2,
-   "papers": 4,
+   "asked": 4,
+   "papers": 6,
    "notes": [
     {
      "module": 1,
@@ -992,7 +1234,7 @@
      "file": null
     }
    ],
-   "marks": 6,
+   "marks": 14,
    "short": [
     "Returns to scale (long run, all inputs varied proportionally): increasing (alpha + beta > 1), constant (alpha + beta = 1), decreasing (alpha + beta < 1).",
     "Cobb-Douglas production function: Q = A * L^alpha * K^beta.",
@@ -1008,6 +1250,16 @@
      "session": "Nov 2025",
      "marks": 3,
      "text": "In a Production function Q = 2 L^(1/2) K^(1/2). What will be the maximum output that can be produced if 25 units of labour is combined with 18 units of capital. Also calculate AP_L and AP_K?"
+    },
+    {
+     "session": "May 2024",
+     "marks": 4,
+     "text": "Suppose production function is given as Q = 2 L^(1/2) K^(1/2). a) What will be the output when K = 16 and L = 36? b) What is the average product of capital?"
+    },
+    {
+     "session": "Jan 2024",
+     "marks": 4,
+     "text": "Cobb-Douglas production function is a homogeneous production function. Explain."
     }
    ]
   },
@@ -1016,8 +1268,8 @@
    "name": "Benefit-Cost (B/C) Ratio / Profitability Index Method",
    "module": 4,
    "tier": "quick",
-   "asked": 0,
-   "papers": 4,
+   "asked": 1,
+   "papers": 6,
    "notes": [
     {
      "module": 4,
@@ -1026,11 +1278,25 @@
      "file": null
     }
    ],
-   "marks": 0,
+   "marks": 2,
    "short": [
     "Benefit-Cost Ratio (Profitability Index, PI) = PV of future cash inflows / Initial investment.",
     "Decision rule: accept if B/C Ratio > 1; reject if B/C Ratio < 1.",
     "Especially useful for ranking projects under capital rationing when initial outlays differ."
+   ],
+   "past": [
+    {
+     "session": "Jan 2024",
+     "marks": 2,
+     "text": "Define cost-benefit analysis."
+    }
+   ],
+   "practice_questions": [
+    {
+     "session": "May 2023",
+     "marks": 4,
+     "text": "Explain cost benefit analysis. What are its limitations?"
+    }
    ]
   }
  ],
@@ -1043,7 +1309,7 @@
     "seen": [
      "May 2026 UCHUT346"
     ],
-    "topic_rank": 5
+    "topic_rank": 6
    },
    {
     "n": "2",
@@ -1061,16 +1327,16 @@
     "seen": [
      "Apr 2026 UCHUT346"
     ],
-    "topic_rank": 8
+    "topic_rank": 14
    },
    {
     "n": "4",
-    "text": "What is Opportunity cost? Explain with the help of an example.",
+    "text": "What is the social cost of production?",
     "marks": 3,
     "seen": [
-     "Nov 2025 UCHUT346"
+     "Model paper"
     ],
-    "topic_rank": 11
+    "topic_rank": 20
    },
    {
     "n": "5",
@@ -1079,7 +1345,7 @@
     "seen": [
      "Model paper"
     ],
-    "topic_rank": 2
+    "topic_rank": 3
    },
    {
     "n": "6",
@@ -1098,41 +1364,41 @@
      [
       {
        "n": "7a",
-       "text": "What is a demand curve? Distinguish between movement along the demand curve and shift of the demand curve. Draw a suitable diagram to support your answer.",
-       "marks": 6,
-       "seen": [
-        "Apr 2026 UCHUT346"
-       ],
-       "topic_rank": 5
-      },
-      {
-       "n": "7b",
-       "text": "The demand function is QD = 80 - 4P and the supply function is QS = 10 + 2P. Find the equilibrium price.",
-       "marks": 2,
-       "seen": [
-        "Apr 2026 UCHUT346"
-       ],
-       "topic_rank": 5
-      }
-     ],
-     [
-      {
-       "n": "8a",
        "text": "Suppose a country is producing at a point inside the production possibility curve. Draw a PPC and examine this situation.",
        "marks": 5,
        "seen": [
         "Model paper"
        ],
-       "topic_rank": 3
+       "topic_rank": 2
       },
       {
-       "n": "8b",
+       "n": "7b",
        "text": "State the law of demand. Point out any two exceptions of this law.",
        "marks": 3,
        "seen": [
         "Model paper"
        ],
-       "topic_rank": 5
+       "topic_rank": 6
+      }
+     ],
+     [
+      {
+       "n": "8a",
+       "text": "A consumer purchases 10 units of a commodity when its price is Rs. 100. Later when its price falls to Rs. 90, he purchases 8 units only. Estimate price elasticity. What type of a commodity is this?",
+       "marks": 5,
+       "seen": [
+        "Model paper"
+       ],
+       "topic_rank": 9
+      },
+      {
+       "n": "8b",
+       "text": "State the law of variable proportion.",
+       "marks": 3,
+       "seen": [
+        "Model paper"
+       ],
+       "topic_rank": 15
       }
      ]
     ]
@@ -1148,7 +1414,7 @@
        "seen": [
         "Apr 2026 UCHUT346"
        ],
-       "topic_rank": 20
+       "topic_rank": 11
       },
       {
        "n": "9b",
@@ -1168,7 +1434,7 @@
        "seen": [
         "May 2026 UCHUT346"
        ],
-       "topic_rank": 14
+       "topic_rank": 18
       },
       {
        "n": "10b",
@@ -1177,7 +1443,7 @@
        "seen": [
         "May 2026 UCHUT346"
        ],
-       "topic_rank": 8
+       "topic_rank": 14
       }
      ]
     ]
@@ -1202,7 +1468,7 @@
        "seen": [
         "Model paper"
        ],
-       "topic_rank": 2
+       "topic_rank": 3
       }
      ],
      [
@@ -1222,7 +1488,7 @@
        "seen": [
         "Model paper"
        ],
-       "topic_rank": 6
+       "topic_rank": 7
       }
      ]
     ]
@@ -1238,7 +1504,7 @@
        "seen": [
         "Apr 2026 UCHUT346"
        ],
-       "topic_rank": 7
+       "topic_rank": 5
       },
       {
        "n": "13b",
@@ -1253,15 +1519,232 @@
      [
       {
        "n": "14a",
-       "text": "Mention any three advantages of Value Engineering?",
-       "marks": 3,
+       "text": "Examine the procedures of value engineering.",
+       "marks": 5,
        "seen": [
-        "Nov 2025 UCHUT346"
+        "Model paper"
        ],
        "topic_rank": 1
       },
       {
        "n": "14b",
+       "text": "How does Capital Budgeting helps in managerial decision-making process?",
+       "marks": 3,
+       "seen": [
+        "May 2026 UCHUT346"
+       ],
+       "topic_rank": 16
+      }
+     ]
+    ]
+   }
+  ]
+ },
+ "backup": {
+  "A": [
+   {
+    "n": "1",
+    "text": "In a Production function Q = 2 L^(1/2) K^(1/2). What will be the maximum output that can be produced if 25 units of labour is combined with 18 units of capital. Also calculate AP_L and AP_K?",
+    "marks": 3,
+    "seen": [
+     "Nov 2025 UCHUT346"
+    ],
+    "topic_rank": 21
+   },
+   {
+    "n": "2",
+    "text": "What are the central problems of an economy?",
+    "marks": 3,
+    "seen": [
+     "Model paper"
+    ],
+    "topic_rank": 2
+   },
+   {
+    "n": "3",
+    "text": "What is Opportunity cost? Explain with the help of an example.",
+    "marks": 3,
+    "seen": [
+     "Nov 2025 UCHUT346"
+    ],
+    "topic_rank": 20
+   },
+   {
+    "n": "4",
+    "text": "What is MOS (Margin of Safety)? What happens when MOS is low?",
+    "marks": 3,
+    "seen": [],
+    "source": "Nov 2025 HUT300",
+    "topic_rank": 4
+   },
+   {
+    "n": "5",
+    "text": "Distinguish between GDP and GNP?",
+    "marks": 3,
+    "seen": [
+     "Nov 2025 UCHUT346"
+    ],
+    "topic_rank": 7
+   },
+   {
+    "n": "6",
+    "text": "What is esteem value?",
+    "marks": 3,
+    "seen": [
+     "Model paper"
+    ],
+    "topic_rank": 1
+   }
+  ],
+  "B": [
+   {
+    "module": 1,
+    "options": [
+     [
+      {
+       "n": "7a",
+       "text": "What is a demand curve? Distinguish between movement along the demand curve and shift of the demand curve. Draw a suitable diagram to support your answer.",
+       "marks": 6,
+       "seen": [
+        "Apr 2026 UCHUT346"
+       ],
+       "topic_rank": 6
+      },
+      {
+       "n": "7b",
+       "text": "The demand function is QD = 80 - 4P and the supply function is QS = 10 + 2P. Find the equilibrium price.",
+       "marks": 2,
+       "seen": [
+        "Apr 2026 UCHUT346"
+       ],
+       "topic_rank": 6
+      }
+     ],
+     [
+      {
+       "n": "8a",
+       "text": "Explain the Law of Diminishing Marginal Utility. State its assumptions and illustrate it with a diagram.",
+       "marks": 6,
+       "seen": [
+        "Apr 2026 UCHUT346"
+       ],
+       "topic_rank": 17
+      },
+      {
+       "n": "8b",
+       "text": "Differentiate between labour-intensive technique and capital-intensive technique in the choice of technique.",
+       "marks": 2,
+       "seen": [
+        "Apr 2026 UCHUT346"
+       ],
+       "topic_rank": 2
+      }
+     ]
+    ]
+   },
+   {
+    "module": 2,
+    "options": [
+     [
+      {
+       "n": "9a",
+       "text": "Suppose a firm is earning super normal profit under monopolistic market condition. Explain this situation by drawing a diagram.",
+       "marks": 5,
+       "seen": [
+        "Model paper"
+       ],
+       "topic_rank": 18
+      },
+      {
+       "n": "9b",
+       "text": "How does Break Even analysis help in decision making process?",
+       "marks": 3,
+       "seen": [
+        "May 2026 UCHUT346"
+       ],
+       "topic_rank": 4
+      }
+     ],
+     [
+      {
+       "n": "10a",
+       "text": "Distinguish between Explicit cost and Implicit cost?",
+       "marks": 3,
+       "seen": [
+        "Nov 2025 UCHUT346"
+       ],
+       "topic_rank": 20
+      },
+      {
+       "n": "10b",
+       "text": "Describe the main features of Perfect Competition?",
+       "marks": 5,
+       "seen": [
+        "Nov 2025 UCHUT346"
+       ],
+       "topic_rank": 8
+      }
+     ]
+    ]
+   },
+   {
+    "module": 3,
+    "options": [
+     [
+      {
+       "n": "11a",
+       "text": "Differentiate between GDP and GNP.",
+       "marks": 3,
+       "seen": [],
+       "source": "Dec 2023 HUT300",
+       "topic_rank": 7
+      },
+      {
+       "n": "11b",
+       "text": "Briefly explain the different methods used for National Income Calculation?",
+       "marks": 5,
+       "seen": [
+        "May 2026 UCHUT346"
+       ],
+       "topic_rank": 10
+      }
+     ],
+     [
+      {
+       "n": "12a",
+       "text": "How will you overcome the difficulty of double counting in GDP estimation under product method?",
+       "marks": 3,
+       "seen": [],
+       "source": "Apr 2025 HUT300",
+       "topic_rank": 10
+      },
+      {
+       "n": "12b",
+       "text": "Explain the fiscal measures used by the government to control inflation and how each measure helps in reducing excess demand in the economy.",
+       "marks": 5,
+       "seen": [
+        "Apr 2026 UCHUT346"
+       ],
+       "topic_rank": 3
+      }
+     ]
+    ]
+   },
+   {
+    "module": 4,
+    "options": [
+     [
+      {
+       "n": "13a",
+       "text": "Point out any three merits of NPV method.",
+       "marks": 3,
+       "seen": [
+        "Model paper"
+       ],
+       "topic_rank": 5
+      },
+      {
+       "n": "13b",
        "text": "Details of 2 projects are given below. The capital cost for both the projects are Rs 80000 for a period of 4 years. Decide which project to be chosen based on Pay Back Period method? Project A cash inflows (Years 1-4): 22000, 34000, 46000, 53000. Project B cash inflows (Years 1-4): 25000, 36000, 50000, 57000.",
        "marks": 5,
        "seen": [
@@ -1269,12 +1752,29 @@
        ],
        "topic_rank": 12
       }
+     ],
+     [
+      {
+       "n": "14a",
+       "text": "Explain IRR Method of capital budgeting.",
+       "marks": 4,
+       "seen": [],
+       "source": "May 2024 HS200",
+       "topic_rank": 19
+      },
+      {
+       "n": "14b",
+       "text": "Explain cost benefit analysis. What are its limitations?",
+       "marks": 4,
+       "seen": [],
+       "source": "May 2023 HS200",
+       "topic_rank": 22
+      }
      ]
     ]
    }
   ]
  },
- "backup": null,
  "module_notes": [
   {
    "module": 3,
@@ -1283,102 +1783,98 @@
  ],
  "confidence": {
   "papers_used": [
+   "Jan 2024 HS200",
+   "May 2024 HS200",
+   "Model paper",
    "Nov 2025 UCHUT346",
    "Apr 2026 UCHUT346",
-   "May 2026 UCHUT346",
-   "Model paper"
+   "May 2026 UCHUT346"
   ],
   "basis": "backtest",
   "backtest": {
    "20%": {
-    "mean": 0.46,
-    "worst": 0.46,
-    "random": 0.31880000000000003
+    "mean": 0.5066666666666667,
+    "worst": 0.42,
+    "random": 0.32863333333333333
    },
    "30%": {
-    "mean": 0.62,
-    "worst": 0.62,
-    "random": 0.4338
+    "mean": 0.68,
+    "worst": 0.64,
+    "random": 0.45266666666666666
    },
    "40%": {
-    "mean": 0.62,
-    "worst": 0.62,
-    "random": 0.5703
+    "mean": 0.78,
+    "worst": 0.64,
+    "random": 0.5696333333333333
    },
    "50%": {
-    "mean": 0.72,
-    "worst": 0.72,
-    "random": 0.6736
+    "mean": 0.82,
+    "worst": 0.7,
+    "random": 0.6742666666666667
    },
    "60%": {
-    "mean": 0.76,
-    "worst": 0.76,
-    "random": 0.7572
+    "mean": 0.88,
+    "worst": 0.7,
+    "random": 0.7628
    },
    "70%": {
-    "mean": 0.82,
+    "mean": 0.9199999999999999,
     "worst": 0.82,
-    "random": 0.8346
+    "random": 0.8352666666666666
    },
    "80%": {
     "mean": 0.94,
-    "worst": 0.94,
-    "random": 0.9041
+    "worst": 0.88,
+    "random": 0.9126666666666666
    }
   },
   "counts": {
-   "papers": 4,
-   "questions": 88
+   "papers": 6,
+   "questions": 141
   }
  },
  "pdf": {
   "set1": "/pdf/UCHUT346-set1.pdf",
-  "set2": null
+  "set2": "/pdf/UCHUT346-set2.pdf"
  },
  "practice": {
   "basis": "same-course practice",
-  "sources": [],
-  "uncovered": [
+  "sources": [
    {
-    "module": 1,
-    "topics": [
-     {
-      "rank": 15,
-      "name": "Production Function & Law of Variable Proportions"
-     },
-     {
-      "rank": 18,
-      "name": "Utility & Law of Diminishing Marginal Utility"
-     }
-    ]
+    "label": "May 2024 HS200",
+    "course": "HS200",
+    "kind": "sibling"
    },
    {
-    "module": 2,
-    "topics": [
-     {
-      "rank": 17,
-      "name": "Market Structures: Perfect Competition & Monopoly (Features & Equilibrium)"
-     }
-    ]
+    "label": "Jan 2024 HS200",
+    "course": "HS200",
+    "kind": "sibling"
    },
    {
-    "module": 4,
-    "topics": [
-     {
-      "rank": 19,
-      "name": "Internal Rate of Return (IRR) Method"
-     },
-     {
-      "rank": 22,
-      "name": "Benefit-Cost (B/C) Ratio / Profitability Index Method"
-     }
-    ]
+    "label": "May 2023 HS200",
+    "course": "HS200",
+    "kind": "sibling"
+   },
+   {
+    "label": "Jun 2022 HS200",
+    "course": "HS200",
+    "kind": "sibling"
+   },
+   {
+    "label": "Dec 2023 HUT300",
+    "course": "HUT300",
+    "kind": "sibling"
+   },
+   {
+    "label": "Apr 2025 HUT300",
+    "course": "HUT300",
+    "kind": "sibling"
+   },
+   {
+    "label": "Nov 2025 HUT300",
+    "course": "HUT300",
+    "kind": "sibling"
    }
   ]
- },
- "young_course": {
-  "papers": 3,
-  "needed": 4,
-  "reason": "This course has been examined three times (Nov 2025, Apr 2026, and May 2026 supplementary). The forecast uses all three UCHUT346 papers, the official model paper, and the syllabus, with every question checked by hand; mismatched HS300 (Principles of Management) was excluded."
  }
 }
