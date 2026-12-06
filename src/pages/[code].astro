@@ -12,6 +12,7 @@ import CourseDocs from '../components/CourseDocs.astro';
 import { getCourseDocs } from '../lib/docs.ts';
 import RequestButton from '../components/RequestButton.astro';
 import CourseAlerts from '../components/CourseAlerts.astro';
+import ChannelButtons from '../components/ChannelButtons.astro';
 import ShareButton from '../components/ShareButton.astro';
 import WhatsAppIcon from '../components/WhatsAppIcon.astro';
 import SupportCard from '../components/SupportCard.astro';
@@ -265,6 +266,7 @@ const description = course && review && reviewCombined
         {!archive && <Confidence c={course} />}
         <nav class="course-links" aria-label="Course actions">
           <ShareButton href={waHref} title={shareName} url={pageUrl} surface="page" />
+          {!archive && <ChannelButtons surface="course" compact whatsappLabel="Course alerts on WhatsApp" telegramLabel="Telegram" />}
           {!archive && <a href={FORM.url} rel="noopener noreferrer" target="_blank">Request another course<span class="sr-only"> (opens in a new tab)</span></a>}
           {!archive && <span class="course-trend" data-course-trending={code} hidden>Trending with students (24h)</span>}
         </nav>
@@ -313,6 +315,10 @@ const description = course && review && reviewCombined
           <RequestButton code={code} name={name} branches={branches} />
           <CourseAlerts mode="course" code={code} name={name} />
           <ShareButton href={waHref} title={shareName} url={pageUrl} surface="page" />
+        </div>
+        <div class="nr-channels">
+          <p class="nr-channels-copy">Get pinged the second new courses drop — free, no spam:</p>
+          <ChannelButtons surface="not-ready" compact whatsappLabel="WhatsApp channel" telegramLabel="Telegram channel" />
         </div>
       </header>
       {hasDocs && <div class="nr-docs"><CourseDocs code={code} /></div>}
@@ -459,6 +465,8 @@ const description = course && review && reviewCombined
   .cover-actions { display: flex; flex-wrap: wrap; gap: 10px 12px; margin-top: 6px; }
   .top.not-ready { max-width: 46rem; }
   .nr-actions { display: flex; flex-wrap: wrap; gap: 10px 12px; align-items: center; margin-top: 12px; }
+  .nr-channels { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
+  .nr-channels-copy { margin: 0; font-size: var(--fs-xs); color: var(--muted); }
   .top .crumb { color: var(--fg); }
   .crumb { margin: 0; display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; font: 500 .875rem/1.4 var(--body); }
   .crumb .code { color: var(--fg); font-family: var(--mono); }

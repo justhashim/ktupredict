@@ -43,6 +43,13 @@ export function trackPostHogEvents(): void {
     } else if (link.matches('#pay-link')) {
       const amount = document.querySelector<HTMLInputElement>('input[name="tip-amount"]:checked')?.value || 'any';
       capture('upi_opened', { path, amount });
+    } else if (link.matches('[data-channel]')) {
+      capture('channel_clicked', {
+        channel: link.dataset.channel || '',
+        surface: link.dataset.channelSurface || '',
+        course,
+        path,
+      });
     } else if (link.matches('[data-share]')) {
       capture('course_shared', { course, path });
     } else if (link.origin === location.origin && link.pathname === SUPPORT.url) {

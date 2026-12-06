@@ -4,14 +4,13 @@ import SearchBox from '../components/SearchBox.astro';
 import UpcomingExams from '../components/UpcomingExams.astro';
 import BranchIcon from '../components/BranchIcon.astro';
 import NewsCard from '../components/NewsCard.astro';
-import { siteChannels } from '../lib/channels.ts';
+import CourseAlerts from '../components/CourseAlerts.astro';
 import { siteRows } from '../lib/news.ts';
 import { getArchiveCourses, getCatalogue, getLiveCourses } from '../lib/courses.ts';
 import { BRANCHES, SCHEMES } from '../lib/branches.ts';
 import { FORM } from '../site.config.ts';
 
 const catalogue = getCatalogue();
-const channels = siteChannels();
 const readyCodes = new Set([...getLiveCourses(), ...getArchiveCourses()].map((c) => c.code));
 const tilesFor = (scheme: string) => BRANCHES.map((b) => {
   const entries = catalogue.filter((e) => e.branches.includes(b.name) && e.scheme === scheme);
@@ -102,6 +101,8 @@ const schemes = SCHEMES.map((sc) => ({ ...sc, tiles: tilesFor(sc.id) })).filter(
   <div class="wrap home-stage">
     <UpcomingExams />
 
+    <CourseAlerts mode="home" />
+
     <section id="browse" aria-labelledby="browse-h">
       <div class="browse-head">
         <h2 id="browse-h">Browse by branch</h2>
@@ -142,12 +143,6 @@ const schemes = SCHEMES.map((sc) => ({ ...sc, tiles: tilesFor(sc.id) })).filter(
             <noscript><p class="sub"><a href={FORM.url} rel="noopener noreferrer" target="_blank">Open the request form<span class="sr-only"> (opens in a new tab)</span></a></p></noscript>
           </div>
         </details>
-      </div>
-      <div class="alertstrip">
-        <span>Don't miss a new course.</span>
-        <a class="rq" href="/news/#alerts">Get notified when courses go live</a>
-        {channels.telegram && <><span aria-hidden="true">·</span><a href={channels.telegram} rel="noopener noreferrer" target="_blank">Telegram<span class="sr-only"> (opens in a new tab)</span></a></>}
-        {channels.whatsapp && <><span aria-hidden="true">·</span><a href={channels.whatsapp} rel="noopener noreferrer" target="_blank">WhatsApp<span class="sr-only"> (opens in a new tab)</span></a></>}
       </div>
     </section>
   </div>
@@ -277,9 +272,6 @@ const schemes = SCHEMES.map((sc) => ({ ...sc, tiles: tilesFor(sc.id) })).filter(
   .reqstrip summary:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
   .reqbody { display: grid; gap: 12px; padding: 8px 0 12px; }
   .reqbody .sub { margin: 0; }
-  .alertstrip { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; min-height: 44px; color: var(--muted); }
-  .alertstrip .rq, .alertstrip a { color: var(--accent); font-weight: 600; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--accent) 35%, transparent); text-underline-offset: 3px; }
-  .alertstrip a:hover { text-decoration-color: var(--accent); }
 
   .browse-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; }
   #browse h2 { font-size: var(--fs-xl); }
