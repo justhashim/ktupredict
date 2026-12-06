@@ -48,6 +48,13 @@
   --wa-hover-bg: light-dark(#d7f3e2, color-mix(in srgb, #25d366 24%, var(--surface)));
   --wa-hover-line: light-dark(#15803d, #25d366);
   --wa-hover-fg: light-dark(#0a381b, var(--fg));
+  --tg-bg: light-dark(#e7f4fc, color-mix(in srgb, #229ed9 16%, var(--surface)));
+  --tg-line: light-dark(#93d0f0, color-mix(in srgb, #229ed9 48%, var(--line)));
+  --tg-fg: light-dark(#0c4a6e, var(--fg));
+  --tg-icon: light-dark(#0284c7, #38bdf8);
+  --tg-hover-bg: light-dark(#d6ecfa, color-mix(in srgb, #229ed9 24%, var(--surface)));
+  --tg-hover-line: light-dark(#0284c7, #38bdf8);
+  --tg-hover-fg: light-dark(#08334d, var(--fg));
   --sheet-fg: var(--fg); --sheet-muted: var(--muted); --sheet-line: var(--line);
   --track: var(--surface-2); --bar: var(--accent);
   --font: "Geist Variable", "Geist Fallback", system-ui, sans-serif;
@@ -89,6 +96,8 @@
     --elev-2: 0 12px 28px -14px rgb(0 0 0 / 0.24);
     --wa-bg: #e9f8ef; --wa-line: #95dfb1; --wa-fg: #0f4d27; --wa-icon: #15803d;
     --wa-hover-bg: #d7f3e2; --wa-hover-line: #15803d; --wa-hover-fg: #0a381b;
+    --tg-bg: #e7f4fc; --tg-line: #93d0f0; --tg-fg: #0c4a6e; --tg-icon: #0284c7;
+    --tg-hover-bg: #d6ecfa; --tg-hover-line: #0284c7; --tg-hover-fg: #08334d;
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme]) {
@@ -103,6 +112,9 @@
       --wa-bg: color-mix(in srgb, #25d366 16%, var(--surface)); --wa-line: color-mix(in srgb, #25d366 48%, var(--line));
       --wa-fg: var(--fg); --wa-icon: #25d366;
       --wa-hover-bg: color-mix(in srgb, #25d366 24%, var(--surface)); --wa-hover-line: #25d366; --wa-hover-fg: var(--fg);
+      --tg-bg: color-mix(in srgb, #229ed9 16%, var(--surface)); --tg-line: color-mix(in srgb, #229ed9 48%, var(--line));
+      --tg-fg: var(--fg); --tg-icon: #38bdf8;
+      --tg-hover-bg: color-mix(in srgb, #229ed9 24%, var(--surface)); --tg-hover-line: #38bdf8; --tg-hover-fg: var(--fg);
     }
   }
   :root:is([data-theme="blue"], [data-theme="dark"], [data-theme="black"]) {
@@ -117,6 +129,9 @@
     --wa-bg: color-mix(in srgb, #25d366 16%, var(--surface)); --wa-line: color-mix(in srgb, #25d366 48%, var(--line));
     --wa-fg: var(--fg); --wa-icon: #25d366;
     --wa-hover-bg: color-mix(in srgb, #25d366 24%, var(--surface)); --wa-hover-line: #25d366; --wa-hover-fg: var(--fg);
+    --tg-bg: color-mix(in srgb, #229ed9 16%, var(--surface)); --tg-line: color-mix(in srgb, #229ed9 48%, var(--line));
+    --tg-fg: var(--fg); --tg-icon: #38bdf8;
+    --tg-hover-bg: color-mix(in srgb, #229ed9 24%, var(--surface)); --tg-hover-line: #38bdf8; --tg-hover-fg: var(--fg);
   }
 }
 :root[data-theme="blue"] {
