@@ -70,6 +70,9 @@ test('setup_telegram_bot builds valid BOT_COMMANDS and webhook payload', () => {
     assert.ok(c.description.length >= 3 && c.description.length <= 256);
   }
   const payloads = buildSetupPayloads({ siteUrl: 'https://ktupredict.live/', webhookSecret: 'sec' });
+  assert.deepEqual(payloads.commands.scope, { type: 'default' });
+  assert.deepEqual(payloads.privateCommands.scope, { type: 'all_private_chats' });
+  assert.deepEqual(payloads.menuButton, { menu_button: { type: 'commands' } });
   assert.equal(payloads.webhook.url, 'https://ktupredict.live/api/telegram/webhook');
   assert.equal(payloads.webhook.secret_token, 'sec');
   assert.deepEqual(payloads.webhook.allowed_updates, ['message', 'callback_query', 'inline_query']);
@@ -125,16 +128,23 @@ test('/api/telegram/webhook enforces method, secret token, and handles commands,
     env,
   );
 
-  // /start
-  await postUpdate({ message: { chat: { id: 101, type: 'private' }, text: '/start' } });
-  assert.equal(tgCalls.at(-1)?.method, 'sendMessage');
-  assert.match(tgCalls.at(-1)?.body.text, /KTUPredict/);
+  const hasBackButton = (markup: any) =>
+    Boolean(markup?.inline_keyboard?.flat().some((btn: any) => btn.callback_data === 'nav:home'));
+
+  // /start and /restart open the main menu without a back button
+  for (const cmd of ['/start', '/restart']) {
+    await postUpdate({ message: { chat: { id: 101, type: 'private' }, text: cmd } });
+    assert.equal(tgCalls.at(-1)?.method, 'sendMessage');
+    assert.match(tgCalls.at(-1)?.body.text, /KTUPredict/);
+    assert.equal(hasBackButton(tgCalls.at(-1)?.body.reply_markup), false);
+  }
 
   // /course PCCST502 (live course)
   await postUpdate({ message: { chat: { id: 101, type: 'private' }, text: '/course PCCST502' } });
   assert.match(tgCalls.at(-1)?.body.text, /PCCST502/);
   assert.match(tgCalls.at(-1)?.body.text, /Start with these topics/);
   assert.equal(tgCalls.at(-1)?.body.reply_markup.inline_keyboard[0][0].url, 'https://ktupredict.live/PCCST502/');
+  assert.equal(hasBackButton(tgCalls.at(-1)?.body.reply_markup), true);
 
   // Plain text in private DM triggers search; plain text in group is ignored
   const beforeGroup = tgCalls.length;
@@ -144,17 +154,30 @@ test('/api/telegram/webhook enforces method, secret token, and handles commands,
   await postUpdate({ message: { chat: { id: 101, type: 'private' }, text: 'PCCST501' } });
   assert.match(tgCalls.at(-1)?.body.text, /Not ready yet/);
   assert.equal(tgCalls.at(-1)?.body.reply_markup.inline_keyboard[0][0].callback_data, 'watch:PCCST501');
+  assert.equal(hasBackButton(tgCalls.at(-1)?.body.reply_markup), true);
 
-  // /latest and /results
-  await postUpdate({ message: { chat: { id: 101, type: 'private' }, text: '/latest' } });
-  assert.match(tgCalls.at(-1)?.body.text, /Latest on KTUPredict/);
+  // /latest, /results, /help, /alerts, /request, /watch all include a back button
+  for (const cmd of ['/latest', '/results', '/help', '/alerts', '/request', '/watch PCCST501']) {
+    await postUpdate({ message: { chat: { id: 101, type: 'private' }, text: cmd } });
+    assert.equal(hasBackButton(tgCalls.at(-1)?.body.reply_markup), true, `${cmd} includes back button`);
+  }
+  assert.match(tgCalls.at(-4)?.body.text, /@ktupredict_bot/);
 
-  await postUpdate({ message: { chat: { id: 101, type: 'private' }, text: '/results' } });
-  assert.match(tgCalls.at(-1)?.body.text, /Exam Reviews/);
-
-  // /branch cse S5
+  // /branch cse S5 includes both ← Semesters and ← Back
   await postUpdate({ message: { chat: { id: 101, type: 'private' }, text: '/branch cse S5' } });
   assert.match(tgCalls.at(-1)?.body.text, /CSE · S5/);
+  assert.equal(hasBackButton(tgCalls.at(-1)?.body.reply_markup), true);
+
+  // Callback: nav:home returns to welcome screen
+  await postUpdate({
+    callback_query: {
+      id: 'cq-home',
+      data: 'nav:home',
+      message: { message_id: 54, chat: { id: 101, type: 'private' } },
+    },
+  });
+  assert.equal(tgCalls.at(-2)?.method, 'editMessageText');
+  assert.match(tgCalls.at(-2)?.body.text, /courses live right now/);
 
   // Callback: watch:PCCST501 saves to KV and updates button
   await postUpdate({
@@ -199,10 +222,11 @@ test('/api/telegram/webhook enforces method, secret token, and handles commands,
   });
   assert.match(tgCalls.at(-1)?.body.text, /private chat/i);
 
-  // Inline query search
+  // Inline query search (should not include chat-only nav:home back button)
   await postUpdate({ inline_query: { id: 'iq-1', query: 'PCCST502' } });
   assert.equal(tgCalls.at(-1)?.method, 'answerInlineQuery');
   assert.equal(tgCalls.at(-1)?.body.results[0].id, 'PCCST502');
+  assert.equal(hasBackButton(tgCalls.at(-1)?.body.results[0].reply_markup), false);
 });
 
 test('/api/telegram/send dispatches matched DM alerts, cleans up 403/400 chats, and is idempotent', async (t) => {
