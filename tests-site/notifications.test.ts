@@ -16,7 +16,9 @@ import {
   toggleSemesterAlert,
 } from '../src/lib/push-prefs.ts';
 import {
+  dispatchNotifications,
   enrichCourseNotifications,
+  fetchWithRetry,
   findNewCourseItems,
   formatTelegramMessage,
 } from '../scripts/notify_new_courses.mjs';
@@ -75,6 +77,51 @@ test('notify_new_courses detects diff, enriches fixture metadata, and formats Te
   assert.match(msg, /<b>PBCST504 — Microcontrollers<\/b>/);
   assert.match(msg, /S5 · CSE/);
   assert.match(msg, /https:\/\/ktupredict\.live\/PBCST504\//);
+});
+
+test('fetchWithRetry retries transient network errors and 5xx responses', async () => {
+  let calls = 0;
+  const res = await fetchWithRetry(
+    'https://example.test/hook',
+    { method: 'POST' },
+    {
+      attempts: 3,
+      delayMs: 1,
+      sleepImpl: async () => {},
+      fetchImpl: async () => {
+        calls += 1;
+        if (calls === 1) throw new TypeError('fetch failed');
+        if (calls === 2) return new Response('upstream busy', { status: 502 });
+        return new Response('ok', { status: 200 });
+      },
+    },
+  );
+  assert.equal(calls, 3);
+  assert.equal(res.status, 200);
+});
+
+test('dispatchNotifications still triggers Web Push and Telegram DM if channel post fails', async () => {
+  const seenUrls: string[] = [];
+  await assert.rejects(
+    dispatchNotifications({
+      courses: [{ id: 'c1', code: 'UCHUT347', name: 'Engineering Ethics', text: 'important topics', url: '/UCHUT347/', branches: ['cse'], semester: 'S3', examDate: null }],
+      siteUrl: 'https://ktupredict.live',
+      tgToken: 'secret-token',
+      tgChat: '@ktupredict',
+      notifyToken: 'notify-secret',
+      sleepImpl: async () => {},
+      fetchImpl: async (url: string) => {
+        seenUrls.push(String(url));
+        if (String(url).includes('api.telegram.org')) {
+          throw new TypeError('fetch failed');
+        }
+        return new Response(JSON.stringify({ ok: true, sent: 1 }), { status: 200 });
+      },
+    }),
+    /Telegram channel \(UCHUT347\)/,
+  );
+  assert.ok(seenUrls.some((u) => u.endsWith('/api/push/send')));
+  assert.ok(seenUrls.some((u) => u.endsWith('/api/telegram/send')));
 });
 
 test('notification UI hooks, privacy policy, and sw.js are present in build', () => {
