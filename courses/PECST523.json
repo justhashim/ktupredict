@@ -1,0 +1,1402 @@
+{
+ "code": "PECST523",
+ "name": "Data Analytics",
+ "old_codes": [],
+ "branches": [
+  "Computer Science and Engineering"
+ ],
+ "semester": "S5",
+ "scheme": "2024",
+ "status": "live",
+ "generated": "2026-12-06",
+ "skill_version": null,
+ "pattern": {
+  "part_a": 8,
+  "part_a_marks": 3,
+  "part_b_marks": 9,
+  "modules": 4,
+  "total": 60
+ },
+ "headline": null,
+ "topics": [
+  {
+   "rank": 1,
+   "name": "Data Preprocessing: Data Cleaning, Integration, Reduction, Transformation, Discretization",
+   "module": 3,
+   "tier": "must",
+   "asked": 1,
+   "papers": 1,
+   "notes": [
+    {
+     "module": 3,
+     "pages": "5-9",
+     "url": "https://drive.google.com/file/d/1oo4L_QjcJE4Fav0C7z5ivjzDt0s9HZM_/view",
+     "file": null
+    }
+   ],
+   "marks": 18,
+   "short": [
+    "Major preprocessing tasks: Cleaning (missing values, noisy binning), Integration (schema matching, chi-square/correlation redundancy check), Reduction, Transformation, Discretization.",
+    "Data reduction: PCA projects to orthogonal principal components; attribute subset selection, sampling, and histograms reduce size.",
+    "Normalization: Min-Max maps [min, max] to [new_min, new_max]; Z-score uses (v - mean)/SD; Decimal scaling divides by 10^j.",
+    "Discretization replaces raw numeric values with interval labels or concept hierarchies (equal-width vs equal-depth binning)."
+   ],
+   "practice_questions": [
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "Explain the major steps in data preprocessing."
+    },
+    {
+     "session": "Model paper",
+     "marks": 6,
+     "text": "Explain data integration, reduction, transformation and discretization approaches."
+    },
+    {
+     "session": "Practice Set 2",
+     "marks": 3,
+     "text": "Calculate the normalized value for 50 in the dataset 10, 20, 50, 80, 100 using (a) min-max normalization to the range 0 to 1 and (b) z-score normalization."
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "name": "Contingency Tables: Joint, Marginal & Conditional Frequency Distributions",
+   "module": 2,
+   "tier": "must",
+   "asked": 1,
+   "papers": 1,
+   "notes": [
+    {
+     "module": 2,
+     "pages": "3-6",
+     "url": "https://drive.google.com/file/d/1pISZ_n3enMee0NYpmuZzvbDKqVN9qH14/view",
+     "file": null
+    }
+   ],
+   "marks": 16,
+   "short": [
+    "An r x c contingency table cross-tabulates joint counts O_ij of two discrete variables X and Y.",
+    "Joint distribution: p_ij = O_ij / N; Marginal distributions: row sums p_i. and column sums p_.j.",
+    "Conditional distribution of Y given row i: O_ij / R_i (row percentage).",
+    "Under statistical independence, expected frequency E_ij = (R_i * C_j) / N and p_ij = p_i. * p_.j."
+   ],
+   "practice_questions": [
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "What is a contingency table? Explain joint and marginal frequency distributions."
+    },
+    {
+     "session": "Model paper",
+     "marks": 5,
+     "text": "Explain the construction of a contingency table and describe joint, marginal and conditional frequency distributions."
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "name": "Analytics Process Model & Analytical Model Requirements",
+   "module": 1,
+   "tier": "must",
+   "asked": 1,
+   "papers": 1,
+   "notes": [
+    {
+     "module": 1,
+     "pages": "3-5",
+     "url": "https://drive.google.com/file/d/1IL1H18gYLMuOWkFF5rnYEPuo6iUPhw8F/view",
+     "file": null
+    },
+    {
+     "module": 1,
+     "pages": "7",
+     "url": "https://drive.google.com/file/d/1IL1H18gYLMuOWkFF5rnYEPuo6iUPhw8F/view",
+     "file": null
+    }
+   ],
+   "marks": 15,
+   "short": [
+    "Analytics Process Model turns a business problem into a deployed solution: business framing, data sourcing, selection, cleaning, transformation, modeling, evaluation, deployment.",
+    "Four analytics levels: Descriptive (what happened), Diagnostic (why), Predictive (what will happen), Prescriptive (what to do).",
+    "Analytical model requirements: business relevance, statistical validity, interpretability, scalability, robustness to noise, and operational feasibility.",
+    "Models must be validated on unseen holdout data rather than training data alone."
+   ],
+   "practice_questions": [
+    {
+     "session": "Model paper",
+     "marks": 5,
+     "text": "Explain the requirements of an analytical model and the characteristics of a suitable analytical model."
+    },
+    {
+     "session": "Model paper",
+     "marks": 5,
+     "text": "Explain the Analytics Process Model and the major phases of the Data Analytics Life Cycle."
+    }
+   ]
+  },
+  {
+   "rank": 4,
+   "name": "Centroid-Based Clustering: K-Means Algorithm, Centroid Updates, Convergence",
+   "module": 4,
+   "tier": "must",
+   "asked": 1,
+   "papers": 1,
+   "notes": [
+    {
+     "module": 3,
+     "pages": "18-20",
+     "url": "https://drive.google.com/file/d/1oo4L_QjcJE4Fav0C7z5ivjzDt0s9HZM_/view",
+     "file": null
+    },
+    {
+     "module": 3,
+     "pages": "27",
+     "url": "https://drive.google.com/file/d/1oo4L_QjcJE4Fav0C7z5ivjzDt0s9HZM_/view",
+     "file": null
+    }
+   ],
+   "marks": 11,
+   "short": [
+    "K-Means partitions n objects into k clusters minimizing within-cluster Sum of Squared Error: E = sum_i sum_(p in C_i) dist(p, c_i)^2.",
+    "Steps: pick k initial centroids, assign each object to its nearest centroid, recompute centroids as cluster means, repeat until assignments stabilize.",
+    "Strengths: fast O(tkn) on convex spherical clusters; Weaknesses: k must be chosen upfront, sensitive to initial seeds and outliers, numeric means only."
+   ],
+   "practice_questions": [
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "Differentiate between K-Means clustering and DBSCAN."
+    },
+    {
+     "session": "Model paper",
+     "marks": 4,
+     "text": "Apply K-Means to cluster the data objects (1,5), (6,10), (4.5,6), (15,12), (5,14)."
+    }
+   ]
+  },
+  {
+   "rank": 5,
+   "name": "Data Analytics Life Cycle: Discovery, Data Prep, Model Planning, Building, Operationalizing",
+   "module": 1,
+   "tier": "must",
+   "asked": 1,
+   "papers": 1,
+   "notes": [
+    {
+     "module": 1,
+     "pages": "4-5",
+     "url": "https://drive.google.com/file/d/1IL1H18gYLMuOWkFF5rnYEPuo6iUPhw8F/view",
+     "file": null
+    }
+   ],
+   "marks": 11,
+   "short": [
+    "Six iterative phases: Discovery, Data Preparation, Model Planning, Model Building, Communicate Results, and Operationalize.",
+    "Discovery frames the business problem, assesses available data sources, and states initial hypotheses.",
+    "Data Preparation builds the analytic sandbox and runs ETL/ELT cleaning before modeling.",
+    "Model Planning selects candidate techniques and variables; Model Building trains, tests, and validates models.",
+    "Operationalize deploys the pilot model in production with monitoring and retraining triggers."
+   ],
+   "practice_questions": [
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "What are the major stages of the Data Analytics Life Cycle?"
+    },
+    {
+     "session": "Model paper",
+     "marks": 5,
+     "text": "Explain the Analytics Process Model and the major phases of the Data Analytics Life Cycle."
+    },
+    {
+     "session": "Practice Set 2",
+     "marks": 3,
+     "text": "Contrast descriptive, diagnostic, predictive, and prescriptive analytics with one business example each, and explain how the Analytics Process Model differs from the Data Analytics Life Cycle."
+    }
+   ]
+  },
+  {
+   "rank": 6,
+   "name": "Quartiles, Percentiles, Interquartile Range (IQR) & Box Plots",
+   "module": 2,
+   "tier": "must",
+   "asked": 1,
+   "papers": 1,
+   "notes": [
+    {
+     "module": 3,
+     "pages": "4-5",
+     "url": "https://drive.google.com/file/d/1oo4L_QjcJE4Fav0C7z5ivjzDt0s9HZM_/view",
+     "file": null
+    },
+    {
+     "module": 1,
+     "pages": "6-7",
+     "url": "https://drive.google.com/file/d/1IL1H18gYLMuOWkFF5rnYEPuo6iUPhw8F/view",
+     "file": null
+    }
+   ],
+   "marks": 10,
+   "short": [
+    "Quartiles divide sorted data into four parts: Q1 (25th percentile), Q2 (median, 50th), Q3 (75th percentile).",
+    "Interquartile Range: IQR = Q3 - Q1 measures the spread of the middle 50% and resists outliers.",
+    "Five-number summary: (Min, Q1, Median, Q3, Max) forms a Box-and-Whisker plot.",
+    "IQR outlier rule: values below Q1 - 1.5*IQR or above Q3 + 1.5*IQR are flagged as outliers."
+   ],
+   "practice_questions": [
+    {
+     "session": "Model paper",
+     "marks": 5,
+     "text": "A dataset contains the marks 12, 15, 18, 20, 22, 24, 25, 28, 30, 35. Calculate the range, quartiles and interquartile range."
+    }
+   ]
+  },
+  {
+   "rank": 7,
+   "name": "Tokenization, Normalization, Stemming & Phrase Queries (Positional Index)",
+   "module": 4,
+   "tier": "must",
+   "asked": 1,
+   "papers": 1,
+   "notes": [
+    {
+     "module": 4,
+     "pages": "12-16",
+     "url": "https://drive.google.com/file/d/1cTvMLgLzzIiU4SLQdyKgGKD4YGeBsxq8/view",
+     "file": null
+    }
+   ],
+   "marks": 9.3,
+   "short": [
+    "Tokenization splits text into normalized tokens while handling punctuation, hyphens, numbers, case folding, and stop words.",
+    "Stemming (e.g. Porter stemmer) chops suffixes heuristically by rules/measure m; Lemmatization uses vocabulary and morphology to find true dictionary lemmas.",
+    "Biword indexes store consecutive word pairs for 2-word phrases; positional indexes store word offsets per document to answer arbitrary phrase and proximity queries.",
+    "Positional intersection checks matching docIDs and verifies |pos2 - pos1| <= k."
+   ],
+   "practice_questions": [
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "What is tokenization and stemming in text processing? Give one example of each."
+    },
+    {
+     "session": "Model paper",
+     "marks": 5,
+     "text": "Describe the role of phrase queries in the Vector Space Model, Query Likelihood Model, and Naive Bayes text classification."
+    }
+   ]
+  },
+  {
+   "rank": 8,
+   "name": "Naive Bayesian Classification: Bayes Theorem, Conditional Independence Assumption",
+   "module": 3,
+   "tier": "must",
+   "asked": 1,
+   "papers": 1,
+   "notes": [
+    {
+     "module": 3,
+     "pages": "17-18",
+     "url": "https://drive.google.com/file/d/1oo4L_QjcJE4Fav0C7z5ivjzDt0s9HZM_/view",
+     "file": null
+    }
+   ],
+   "marks": 8,
+   "short": [
+    "Bayes Theorem: P(C_i | X) = P(X | C_i) P(C_i) / P(X); predict class C_i maximizing P(X | C_i) P(C_i).",
+    "Naive assumption: class-conditional independence — attributes x_1..x_n are independent given class C_i, so P(X | C_i) = prod P(x_k | C_i).",
+    "For continuous attributes, assume a Gaussian distribution per class using class mean and standard deviation.",
+    "Laplacian correction adds 1 to every attribute-class count (and |values| to denominator) to avoid zero-probability products."
+   ],
+   "practice_questions": [
+    {
+     "session": "Model paper",
+     "marks": 4,
+     "text": "Explain Naive Bayesian classification and state its basic assumption."
+    }
+   ]
+  },
+  {
+   "rank": 9,
+   "name": "Variables: Discrete, Continuous, Nominal, Ordinal Scales",
+   "module": 1,
+   "tier": "must",
+   "asked": 1,
+   "papers": 1,
+   "notes": [
+    {
+     "module": 1,
+     "pages": "5-6",
+     "url": "https://drive.google.com/file/d/1IL1H18gYLMuOWkFF5rnYEPuo6iUPhw8F/view",
+     "file": null
+    },
+    {
+     "module": 1,
+     "pages": "8-12",
+     "url": "https://drive.google.com/file/d/1IL1H18gYLMuOWkFF5rnYEPuo6iUPhw8F/view",
+     "file": null
+    }
+   ],
+   "marks": 8,
+   "short": [
+    "Nominal: unordered categories (e.g. blood group); only mode and frequency counts apply.",
+    "Ordinal: ordered categories with unequal gaps (e.g. Fair < Good < Excellent); median and ranks apply.",
+    "Discrete numeric: countable values (e.g. defect count); Continuous numeric: any real value in an interval (e.g. temperature).",
+    "Association measure matches variable type: Chi-square/Cramer's V (nominal), Spearman rho/Kendall tau (ordinal), Pearson r (continuous)."
+   ],
+   "practice_questions": [
+    {
+     "session": "Model paper",
+     "marks": 4,
+     "text": "Explain discrete, ordinal and continuous variables with suitable examples."
+    }
+   ]
+  },
+  {
+   "rank": 10,
+   "name": "Measures of Association for Discrete Variables: Chi-Square Independence Test, Cramer's V",
+   "module": 2,
+   "tier": "high",
+   "asked": 1,
+   "papers": 1,
+   "notes": [
+    {
+     "module": 2,
+     "pages": "8-13",
+     "url": "https://drive.google.com/file/d/1pISZ_n3enMee0NYpmuZzvbDKqVN9qH14/view",
+     "file": null
+    }
+   ],
+   "marks": 8,
+   "short": [
+    "Pearson's chi-square: X^2 = sum (O_ij - E_ij)^2 / E_ij with df = (r - 1)(c - 1); reject independence if X^2 > critical value.",
+    "Cramer's V = sqrt(X^2 / (N * min(r-1, c-1))) scales strength to [0, 1]; Phi = sqrt(X^2 / N) for 2x2 tables.",
+    "Goodman-Kruskal lambda measures proportional reduction in prediction error (PRE) for nominal variables.",
+    "For 2x2 tables: Relative Risk = p1/p2 and Odds Ratio = (a*d)/(b*c); for ordinal pairs: Gamma, Kendall's tau-b, Somers' d use concordant (C) vs discordant (D) pairs."
+   ],
+   "practice_questions": [
+    {
+     "session": "Model paper",
+     "marks": 4,
+     "text": "Explain any four measures of association for two discrete variables."
+    },
+    {
+     "session": "Practice Set 2",
+     "marks": 9,
+     "text": "A survey of 200 students records Gender and Preferred Study Mode: among 100 males, 30 prefer Online, 50 Offline, and 20 Hybrid; among 100 females, 40 prefer Online, 30 Offline, and 30 Hybrid. (a) Build the contingency table with marginal totals and compute expected cell counts under independence. (4 marks) (b) Perform Pearson's chi-square test of independence at the 5% level (critical chi-square = 5.991 for df = 2) and calculate Cramer's V. (5 marks)"
+    }
+   ]
+  },
+  {
+   "rank": 11,
+   "name": "Information Retrieval (IR): Boolean Retrieval, Inverted Index Construction",
+   "module": 4,
+   "tier": "high",
+   "asked": 1,
+   "papers": 1,
+   "notes": [
+    {
+     "module": 4,
+     "pages": "5-11",
+     "url": "https://drive.google.com/file/d/1cTvMLgLzzIiU4SLQdyKgGKD4YGeBsxq8/view",
+     "file": null
+    }
+   ],
+   "marks": 8,
+   "short": [
+    "Information Retrieval (IR) finds unstructured documents satisfying an information need; term-document incidence matrices waste space on sparse corpora.",
+    "Inverted index stores a sorted dictionary (with document frequency df) pointing to postings lists of docIDs (and optional tf / positions).",
+    "Boolean query AND merges two sorted postings lists in O(x + y) using two pointers; OR takes union; NOT takes complement.",
+    "Query optimization processes terms in increasing order of document frequency (shortest postings lists first)."
+   ],
+   "practice_questions": [
+    {
+     "session": "Model paper",
+     "marks": 4,
+     "text": "Explain Boolean retrieval and the role of an inverted index in information retrieval."
+    }
+   ]
+  },
+  {
+   "rank": 12,
+   "name": "Apriori Algorithm & Downward Closure (Apriori Principle)",
+   "module": 3,
+   "tier": "high",
+   "asked": 1,
+   "papers": 1,
+   "notes": [
+    {
+     "module": 3,
+     "pages": "10-13",
+     "url": "https://drive.google.com/file/d/1oo4L_QjcJE4Fav0C7z5ivjzDt0s9HZM_/view",
+     "file": null
+    }
+   ],
+   "marks": 6,
+   "short": [
+    "Apriori Principle (downward closure): every non-empty subset of a frequent itemset must also be frequent (so any superset of an infrequent itemset is infrequent).",
+    "Level-wise loop: Join L_(k-1) with itself to form C_k, Prune candidates having any infrequent (k-1)-subset, then scan D to count support.",
+    "Strong rules from frequent itemset L: for each non-empty subset s of L, output s -> (L - s) if support(L) / support(s) >= min_conf.",
+    "Efficiency improvements: hash-based itemset counting, transaction reduction, partitioning (2 scans), sampling, and Dynamic Itemset Counting (DIC)."
+   ],
+   "practice_questions": [
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "Explain the working of the Apriori algorithm for mining frequent itemsets and state the Apriori principle."
+    },
+    {
+     "session": "Practice Set 2",
+     "marks": 9,
+     "text": "A transaction database contains five transactions: T100 = {M, O, N, K, E, Y}, T200 = {D, O, N, K, E, Y}, T300 = {M, A, K, E}, T400 = {M, U, C, K, Y}, and T500 = {C, O, O, K, I, E}. Using minimum support = 60% and minimum confidence = 80%, apply the Apriori algorithm step by step to find all frequent itemsets and generate the strong association rules."
+    }
+   ]
+  },
+  {
+   "rank": 13,
+   "name": "Association Between Ordinal & Continuous Variables (Rank Correlation)",
+   "module": 2,
+   "tier": "high",
+   "asked": 1,
+   "papers": 1,
+   "notes": [
+    {
+     "module": 2,
+     "pages": "14-17",
+     "url": "https://drive.google.com/file/d/1pISZ_n3enMee0NYpmuZzvbDKqVN9qH14/view",
+     "file": null
+    }
+   ],
+   "marks": 8,
+   "short": [
+    "Spearman's rank correlation rho_s applies Pearson's r to ranked values (shortcut 1 - 6*sum(d_i^2)/(n*(n^2-1)) when no ties).",
+    "Tied values receive average ranks; compute Pearson's r on the tied ranks.",
+    "Spearman detects any monotonic relationship and resists outliers better than Pearson's r.",
+    "Point-biserial r_pb links binary x continuous; Mann-Whitney U (2 groups) and Kruskal-Wallis H (k >= 3 groups) compare continuous values across groups."
+   ],
+   "practice_questions": [
+    {
+     "session": "Model paper",
+     "marks": 4,
+     "text": "Explain association between ordinal and continuous variables and the importance of visualizing variables measured on different scales."
+    },
+    {
+     "session": "Practice Set 2",
+     "marks": 9,
+     "text": "(a) Six students recorded hours studied x = (10, 20, 20, 30, 40, 50) and test scores y = (5, 3, 6, 6, 8, 9). Compute Spearman's rank correlation coefficient handling tied ranks and interpret the result. (5 marks) (b) Compare Spearman's rank correlation with Pearson's r under non-linear monotonic trends and outliers, and state when Mann-Whitney U and Kruskal-Wallis H tests are used. (4 marks)"
+    }
+   ]
+  },
+  {
+   "rank": 14,
+   "name": "Distance Metrics: Euclidean, Manhattan, Supremum (Chebyshev), Minkowski Distance",
+   "module": 1,
+   "tier": "high",
+   "asked": 1,
+   "papers": 1,
+   "notes": [
+    {
+     "module": 1,
+     "pages": "24-25",
+     "url": "https://drive.google.com/file/d/1IL1H18gYLMuOWkFF5rnYEPuo6iUPhw8F/view",
+     "file": null
+    }
+   ],
+   "marks": 8,
+   "short": [
+    "Minkowski distance: d_h(x,y) = (sum |x_k - y_k|^h)^(1/h) for h >= 1.",
+    "Manhattan (h=1): sum |x_k - y_k|; Euclidean (h=2): sqrt(sum (x_k - y_k)^2).",
+    "Supremum / Chebyshev (h -> inf): max_k |x_k - y_k|.",
+    "Numeric features with wide scales should be normalized before distance calculation so large-scale attributes do not dominate."
+   ],
+   "practice_questions": [
+    {
+     "session": "Model paper",
+     "marks": 4,
+     "text": "For X = (2, 4, 6) and Y = (3, 4, 8), calculate the Euclidean, Manhattan and Supremum distance."
+    }
+   ]
+  },
+  {
+   "rank": 15,
+   "name": "Density-Based Clustering: DBSCAN, Core, Border, Noise Points, Epsilon & MinPts",
+   "module": 4,
+   "tier": "high",
+   "asked": 1,
+   "papers": 1,
+   "notes": [
+    {
+     "module": 3,
+     "pages": "23-24",
+     "url": "https://drive.google.com/file/d/1oo4L_QjcJE4Fav0C7z5ivjzDt0s9HZM_/view",
+     "file": null
+    }
+   ],
+   "marks": 8,
+   "short": [
+    "Core point: has at least MinPts points (including itself) within radius epsilon.",
+    "Border point: fewer than MinPts in its epsilon-neighborhood, but lies within epsilon of a core point.",
+    "Noise point: neither core nor border; treated as an outlier.",
+    "DBSCAN discovers clusters of arbitrary shape, handles noise automatically, and needs no preset k, though it struggles with varying densities."
+   ],
+   "practice_questions": [
+    {
+     "session": "Model paper",
+     "marks": 5,
+     "text": "Compare agglomerative and divisive hierarchical clustering. Briefly explain DBSCAN."
+    },
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "Differentiate between K-Means clustering and DBSCAN."
+    },
+    {
+     "session": "Practice Set 2",
+     "marks": 3,
+     "text": "Define core point, border point, and noise point in DBSCAN in terms of epsilon and MinPts, and state two advantages of DBSCAN over K-Means."
+    }
+   ]
+  },
+  {
+   "rank": 16,
+   "name": "Frequent Pattern Mining: Support, Confidence, Lift Measures",
+   "module": 3,
+   "tier": "high",
+   "asked": 1,
+   "papers": 1,
+   "notes": [
+    {
+     "module": 3,
+     "pages": "10",
+     "url": "https://drive.google.com/file/d/1oo4L_QjcJE4Fav0C7z5ivjzDt0s9HZM_/view",
+     "file": null
+    },
+    {
+     "module": 3,
+     "pages": "12-13",
+     "url": "https://drive.google.com/file/d/1oo4L_QjcJE4Fav0C7z5ivjzDt0s9HZM_/view",
+     "file": null
+    }
+   ],
+   "marks": 6,
+   "short": [
+    "Support(A -> B) = P(A union B) = count(A union B) / N measures rule frequency in the dataset.",
+    "Confidence(A -> B) = P(B | A) = support(A union B) / support(A) measures conditional reliability.",
+    "Lift(A -> B) = P(A union B) / (P(A) P(B)) = conf(A -> B) / P(B): > 1 positive correlation, = 1 independent, < 1 negative correlation.",
+    "High support and confidence can still mislead when B is very common, so lift or chi-square correlation checks interestingness."
+   ],
+   "practice_questions": [
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "Differentiate between support and confidence measures in frequent pattern mining."
+    }
+   ]
+  },
+  {
+   "rank": 17,
+   "name": "Graphical Representations: Stacked Bar Charts, Scatter Plots, Mosaic Plots",
+   "module": 2,
+   "tier": "high",
+   "asked": 1,
+   "papers": 1,
+   "notes": [
+    {
+     "module": 2,
+     "pages": "6-8",
+     "url": "https://drive.google.com/file/d/1pISZ_n3enMee0NYpmuZzvbDKqVN9qH14/view",
+     "file": null
+    },
+    {
+     "module": 2,
+     "pages": "18-19",
+     "url": "https://drive.google.com/file/d/1pISZ_n3enMee0NYpmuZzvbDKqVN9qH14/view",
+     "file": null
+    }
+   ],
+   "marks": 6,
+   "short": [
+    "Nominal x Nominal: clustered or 100% stacked bar chart and mosaic plot (shows joint and conditional shares).",
+    "Ordinal x Ordinal: heat map with ordered axes and monotonic color scale; diagonal dark patterns show correlation.",
+    "Nominal/Ordinal x Continuous: side-by-side box plots or strip plots.",
+    "Continuous x Continuous: scatter plot; avoid encoding nominal categories with shade or size, and check lurking variables for Simpson's paradox."
+   ],
+   "practice_questions": [
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "Explain suitable graphical methods for representing two nominal or ordinal variables."
+    },
+    {
+     "session": "Practice Set 2",
+     "marks": 3,
+     "text": "What is Simpson's paradox in two-way table analysis? Explain why shade or size should not encode nominal categories and name suitable plots for two ordinal variables."
+    }
+   ]
+  },
+  {
+   "rank": 18,
+   "name": "Similarity and Dissimilarity Measures for Data Objects",
+   "module": 1,
+   "tier": "high",
+   "asked": 1,
+   "papers": 1,
+   "notes": [
+    {
+     "module": 1,
+     "pages": "22-25",
+     "url": "https://drive.google.com/file/d/1IL1H18gYLMuOWkFF5rnYEPuo6iUPhw8F/view",
+     "file": null
+    }
+   ],
+   "marks": 6,
+   "short": [
+    "A metric satisfies non-negativity, identity d(i,i)=0, symmetry d(i,j)=d(j,i), and triangle inequality d(i,k) <= d(i,j) + d(j,k).",
+    "Nominal mismatch ratio over p attributes with m matches: d(i,j) = (p - m) / p and sim(i,j) = m / p.",
+    "Ordinal rank r is mapped to z = (r - 1) / (M - 1) in [0, 1] before taking numeric distance.",
+    "Gower mixed-attribute dissimilarity averages per-attribute distances scaled to [0, 1], skipping missing or asymmetric 0-0 pairs."
+   ],
+   "practice_questions": [
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "Distinguish between similarity and dissimilarity measures used for data objects."
+    },
+    {
+     "session": "Practice Set 2",
+     "marks": 9,
+     "text": "(a) Compute the cosine similarity and cosine dissimilarity between sparse term-frequency vectors x = (5, 0, 3, 0, 2, 0, 0, 2, 0, 0) and y = (3, 0, 2, 0, 1, 1, 0, 1, 0, 1). (4 marks) (b) Three objects have mixed attributes (Colour: nominal, Grade: ordinal Fair < Good < Excellent, Marks: numeric): O1 = (Red, Good, 20), O2 = (Blue, Excellent, 50), O3 = (Red, Fair, 35). Compute the Gower mixed-attribute dissimilarity matrix. (5 marks)"
+    }
+   ]
+  },
+  {
+   "rank": 19,
+   "name": "ID3 Algorithm: Entropy, Information Gain & Attribute Selection",
+   "module": 3,
+   "tier": "quick",
+   "asked": 1,
+   "papers": 1,
+   "notes": [
+    {
+     "module": 3,
+     "pages": "14-17",
+     "url": "https://drive.google.com/file/d/1oo4L_QjcJE4Fav0C7z5ivjzDt0s9HZM_/view",
+     "file": null
+    }
+   ],
+   "marks": 5,
+   "short": [
+    "Dataset entropy: Info(D) = -sum p_i log2(p_i), where p_i is the proportion of class i in D.",
+    "Conditional entropy after splitting on attribute A: Info_A(D) = sum (|D_j|/|D|) Info(D_j).",
+    "ID3 selects the attribute maximizing Information Gain: Gain(A) = Info(D) - Info_A(D).",
+    "Gain Ratio(A) = Gain(A) / SplitInfo_A(D) (C4.5) fixes Gain's bias toward many-valued attributes; Gini Index (CART) measures binary impurity 1 - sum p_i^2."
+   ],
+   "practice_questions": [
+    {
+     "session": "Model paper",
+     "marks": 5,
+     "text": "Explain the general approach to classification and the working of the ID3 decision tree algorithm with attribute selection measures."
+    },
+    {
+     "session": "Practice Set 2",
+     "marks": 9,
+     "text": "(a) Using the ID3 algorithm, find the first splitting attribute for the 12-student dataset (Study hours, Attendance, Sleep, Internet Use -> Result): (High, Good, Good, Low -> Pass), (High, Poor, Poor, High -> Fail), (Medium, Good, Good, Low -> Pass), (Low, Poor, Good, High -> Fail), (Medium, Good, Poor, Low -> Pass), (Low, Poor, Poor, High -> Fail), (High, Good, Good, Medium -> Pass), (Medium, Poor, Good, High -> Fail), (High, Good, Poor, Low -> Pass), (Low, Good, Good, Medium -> Pass), (Medium, Poor, Poor, High -> Fail), (High, Good, Good, Low -> Pass). (6 marks) (b) Explain how Gain Ratio and Gini Index address Information Gain's bias toward multi-valued attributes. (3 marks)"
+    }
+   ]
+  },
+  {
+   "rank": 20,
+   "name": "Hierarchical Clustering (Agglomerative vs Divisive, Linkage) & BIRCH",
+   "module": 4,
+   "tier": "quick",
+   "asked": 1,
+   "papers": 1,
+   "notes": [
+    {
+     "module": 3,
+     "pages": "20-22",
+     "url": "https://drive.google.com/file/d/1oo4L_QjcJE4Fav0C7z5ivjzDt0s9HZM_/view",
+     "file": null
+    }
+   ],
+   "marks": 5,
+   "short": [
+    "Agglomerative (AGNES, bottom-up) starts with each point as a cluster and merges the closest pair; Divisive (DIANA, top-down) starts with one cluster and splits.",
+    "Linkage criteria: Single linkage (min distance, can chain), Complete linkage (max distance, compact clusters), Average linkage, Centroid distance.",
+    "Dendrogram records merge heights; cutting it horizontally yields k clusters without fixing k in advance.",
+    "BIRCH summarizes dense regions into Clustering Feature triples CF = (N, LS, SS) inside a height-balanced CF-tree across 4 phases."
+   ],
+   "practice_questions": [
+    {
+     "session": "Model paper",
+     "marks": 5,
+     "text": "Compare agglomerative and divisive hierarchical clustering. Briefly explain DBSCAN."
+    },
+    {
+     "session": "Practice Set 2",
+     "marks": 9,
+     "text": "(a) Perform agglomerative hierarchical clustering on five objects A, B, C, D, E with pairwise distances d(A,B)=2, d(A,C)=6, d(A,D)=10, d(A,E)=9, d(B,C)=5, d(B,D)=9, d(B,E)=8, d(C,D)=4, d(C,E)=5, d(D,E)=3 using both single linkage and complete linkage, listing every merge distance. (5 marks) (b) Explain the Clustering Feature (CF) tuple and the four phases of the BIRCH algorithm. (4 marks)"
+    }
+   ]
+  },
+  {
+   "rank": 21,
+   "name": "Classification: General Approach, Decision Tree Induction",
+   "module": 3,
+   "tier": "quick",
+   "asked": 1,
+   "papers": 1,
+   "notes": [
+    {
+     "module": 3,
+     "pages": "13-15",
+     "url": "https://drive.google.com/file/d/1oo4L_QjcJE4Fav0C7z5ivjzDt0s9HZM_/view",
+     "file": null
+    }
+   ],
+   "marks": 5,
+   "short": [
+    "Two-step supervised classification: (1) Learning builds a model from labeled training tuples; (2) Classification evaluates accuracy on unseen test data and predicts new labels.",
+    "Decision trees classify tuples via root-to-leaf attribute tests; stopping rules check pure class, empty attributes (majority vote), or empty branch.",
+    "Overfitting occurs when a deep tree memorizes noise; mitigated via pre-pruning (early stopping) or post-pruning (subtree replacement).",
+    "Evaluation metrics from confusion matrix: Accuracy, Precision, Recall, Specificity, and F1 score."
+   ],
+   "practice_questions": [
+    {
+     "session": "Model paper",
+     "marks": 5,
+     "text": "Explain the general approach to classification and the working of the ID3 decision tree algorithm with attribute selection measures."
+    },
+    {
+     "session": "Practice Set 2",
+     "marks": 3,
+     "text": "Explain the two-step process of supervised classification (learning and prediction) and distinguish pre-pruning from post-pruning for preventing overfitting in decision trees."
+    }
+   ]
+  },
+  {
+   "rank": 22,
+   "name": "Finite Automata, Language Models, Query Likelihood Model & Naive Bayes Text Classification",
+   "module": 4,
+   "tier": "quick",
+   "asked": 1,
+   "papers": 1,
+   "notes": [
+    {
+     "module": 4,
+     "pages": "19-23",
+     "url": "https://drive.google.com/file/d/1cTvMLgLzzIiU4SLQdyKgGKD4YGeBsxq8/view",
+     "file": null
+    }
+   ],
+   "marks": 3.3,
+   "short": [
+    "Unigram language model treats each document d as a bag-of-words multinomial distribution P(t | M_d) = tf_(t,d) / L_d (a single-state automaton).",
+    "Query Likelihood Model ranks documents by P(q | M_d) = prod_(t in q) P(t | M_d); smoothing (Jelinek-Mercer or Dirichlet) prevents zero probability on unseen query terms.",
+    "Multinomial Naive Bayes counts term frequencies with Laplace smoothing (T_ct + 1) / (sum T_ct' + |V|) and selects argmax_c [log P(c) + sum log P(t | c)].",
+    "Bernoulli Naive Bayes uses binary term presence/absence with smoothing (N_ct + 1) / (N_c + 2) and explicitly penalizes absent vocabulary terms."
+   ],
+   "practice_questions": [
+    {
+     "session": "Model paper",
+     "marks": 5,
+     "text": "Describe the role of phrase queries in the Vector Space Model, Query Likelihood Model, and Naive Bayes text classification."
+    },
+    {
+     "session": "Practice Set 2",
+     "marks": 9,
+     "text": "(a) Explain finite automata and unigram language models in IR, why MLE suffers from the zero-probability problem in the Query Likelihood Model, and how Jelinek-Mercer smoothing solves it. (5 marks) (b) Contrast Multinomial and Bernoulli Naive Bayes text classification and show how Laplace smoothing handles unseen terms. (4 marks)"
+    }
+   ]
+  },
+  {
+   "rank": 23,
+   "name": "Probability Distributions (Binomial, Poisson, Normal, CLT) & Hypothesis Testing",
+   "module": 1,
+   "tier": "quick",
+   "asked": 0,
+   "papers": 1,
+   "notes": [
+    {
+     "module": 1,
+     "pages": "13-21",
+     "url": "https://drive.google.com/file/d/1IL1H18gYLMuOWkFF5rnYEPuo6iUPhw8F/view",
+     "file": null
+    }
+   ],
+   "marks": 0,
+   "short": [
+    "Binomial B(n, p): P(X=k) = C(n,k) p^k q^(n-k), mean np, variance npq; Poisson(lambda): mean = variance = lambda.",
+    "Central Limit Theorem: for large samples (n >= 30), sample mean x-bar is approximately Normal(mu, sigma^2 / n).",
+    "Type I error (alpha): rejecting a true H0; Type II error (beta): failing to reject a false H0.",
+    "Reject H0 when |test statistic| exceeds critical value or when p-value <= alpha."
+   ],
+   "practice_questions": [
+    {
+     "session": "Practice Set 2",
+     "marks": 9,
+     "text": "(a) A machine produces 10% defective bolts. In a random sample of 5 bolts, compute the probability that (i) exactly 2 are defective and (ii) at most 1 is defective; also find the mean and variance of defective bolts. (5 marks) (b) Define null hypothesis, alternative hypothesis, Type I error, Type II error, and p-value, and outline the seven steps of hypothesis testing. (4 marks)"
+    }
+   ]
+  },
+  {
+   "rank": 24,
+   "name": "Statistical Description of Data: Central Tendency & Dispersion (Variance, SD)",
+   "module": 2,
+   "tier": "quick",
+   "asked": 0,
+   "papers": 1,
+   "notes": [
+    {
+     "module": 3,
+     "pages": "3-5",
+     "url": "https://drive.google.com/file/d/1oo4L_QjcJE4Fav0C7z5ivjzDt0s9HZM_/view",
+     "file": null
+    },
+    {
+     "module": 1,
+     "pages": "6",
+     "url": "https://drive.google.com/file/d/1IL1H18gYLMuOWkFF5rnYEPuo6iUPhw8F/view",
+     "file": null
+    }
+   ],
+   "marks": 0,
+   "short": [
+    "Central tendency: mean (sensitive to outliers), median (robust middle), mode (most frequent).",
+    "Right-skewed data typically satisfies mean > median > mode; left-skewed satisfies mean < median < mode.",
+    "Measures by scalability: distributive (sum, count, min, max), algebraic (mean, variance, SD), holistic (median, mode, quartiles).",
+    "Dispersion: Range = max - min; population/sample variance and standard deviation measure average squared/root spread around the mean."
+   ],
+   "practice_questions": [
+    {
+     "session": "Practice Set 2",
+     "marks": 3,
+     "text": "Classify statistical measures into distributive, algebraic, and holistic categories with one example each, and explain how mean, median, and mode compare in a right-skewed distribution."
+    }
+   ]
+  },
+  {
+   "rank": 25,
+   "name": "Vector Space Model: Term Frequency (TF), Inverse Document Frequency (IDF), Cosine Scoring",
+   "module": 4,
+   "tier": "quick",
+   "asked": 1,
+   "papers": 1,
+   "notes": [
+    {
+     "module": 4,
+     "pages": "16-19",
+     "url": "https://drive.google.com/file/d/1cTvMLgLzzIiU4SLQdyKgGKD4YGeBsxq8/view",
+     "file": null
+    }
+   ],
+   "marks": 3.3,
+   "short": [
+    "Vector Space Model represents documents and queries as weighted vectors in |V|-dimensional term space.",
+    "Log-frequency TF weight: w = 1 + log10(tf) if tf > 0 else 0; Inverse Document Frequency: idf_t = log10(N / df_t).",
+    "tf-idf weight = tf_t,d * idf_t rewards terms frequent in a document yet rare across the collection.",
+    "Cosine similarity scores relevance by cos(q, d) = (q . d) / (||q|| ||d||), normalizing for document length."
+   ],
+   "practice_questions": [
+    {
+     "session": "Model paper",
+     "marks": 5,
+     "text": "Describe the role of phrase queries in the Vector Space Model, Query Likelihood Model, and Naive Bayes text classification."
+    },
+    {
+     "session": "Practice Set 2",
+     "marks": 3,
+     "text": "Define log-frequency term weighting and inverse document frequency (idf), and write the cosine similarity scoring formula used in the Vector Space Model."
+    }
+   ]
+  },
+  {
+   "rank": 26,
+   "name": "Cosine Similarity & Jaccard Coefficient for Binary/Text Attributes",
+   "module": 1,
+   "tier": "quick",
+   "asked": 0,
+   "papers": 1,
+   "notes": [
+    {
+     "module": 1,
+     "pages": "23",
+     "url": "https://drive.google.com/file/d/1IL1H18gYLMuOWkFF5rnYEPuo6iUPhw8F/view",
+     "file": null
+    },
+    {
+     "module": 1,
+     "pages": "26-27",
+     "url": "https://drive.google.com/file/d/1IL1H18gYLMuOWkFF5rnYEPuo6iUPhw8F/view",
+     "file": null
+    }
+   ],
+   "marks": 0,
+   "short": [
+    "Symmetric binary (both 0 and 1 matter): Simple Matching Coefficient SMC = (q + t) / (q + r + s + t).",
+    "Asymmetric binary (1-1 matches matter, 0-0 ignored): Jaccard similarity = q / (q + r + s); Jaccard distance = 1 - sim.",
+    "Cosine similarity: cos(x,y) = (x . y) / (||x|| ||y||), ignoring vector magnitude for sparse TF document vectors.",
+    "cos(x,y) = 1 means identical direction; 0 means orthogonal (no shared terms); cosine dissimilarity = 1 - cos(x,y)."
+   ],
+   "practice_questions": [
+    {
+     "session": "Practice Set 2",
+     "marks": 3,
+     "text": "Given two binary patient symptom vectors Jack = (1, 0, 1, 0, 0, 0) and Mary = (1, 0, 1, 0, 1, 0) over six asymmetric binary attributes, compute the Simple Matching Coefficient (SMC) and Jaccard coefficient, and state which is appropriate here."
+    }
+   ]
+  }
+ ],
+ "predicted": {
+  "A": [
+   {
+    "n": "1",
+    "text": "What are the major stages of the Data Analytics Life Cycle?",
+    "marks": 3,
+    "seen": [
+     "Model paper"
+    ],
+    "topic_rank": 5
+   },
+   {
+    "n": "2",
+    "text": "Distinguish between similarity and dissimilarity measures used for data objects.",
+    "marks": 3,
+    "seen": [
+     "Model paper"
+    ],
+    "topic_rank": 18
+   },
+   {
+    "n": "3",
+    "text": "What is a contingency table? Explain joint and marginal frequency distributions.",
+    "marks": 3,
+    "seen": [
+     "Model paper"
+    ],
+    "topic_rank": 2
+   },
+   {
+    "n": "4",
+    "text": "Explain suitable graphical methods for representing two nominal or ordinal variables.",
+    "marks": 3,
+    "seen": [
+     "Model paper"
+    ],
+    "topic_rank": 17
+   },
+   {
+    "n": "5",
+    "text": "Explain the major steps in data preprocessing.",
+    "marks": 3,
+    "seen": [
+     "Model paper"
+    ],
+    "topic_rank": 1
+   },
+   {
+    "n": "6",
+    "text": "Differentiate between support and confidence measures in frequent pattern mining.",
+    "marks": 3,
+    "seen": [
+     "Model paper"
+    ],
+    "topic_rank": 16
+   },
+   {
+    "n": "7",
+    "text": "What is tokenization and stemming in text processing? Give one example of each.",
+    "marks": 3,
+    "seen": [
+     "Model paper"
+    ],
+    "topic_rank": 7
+   },
+   {
+    "n": "8",
+    "text": "Differentiate between K-Means clustering and DBSCAN.",
+    "marks": 3,
+    "seen": [
+     "Model paper"
+    ],
+    "topic_rank": 4
+   }
+  ],
+  "B": [
+   {
+    "module": 1,
+    "options": [
+     [
+      {
+       "n": "9a",
+       "text": "Explain the requirements of an analytical model and the characteristics of a suitable analytical model.",
+       "marks": 5,
+       "seen": [
+        "Model paper"
+       ],
+       "topic_rank": 3
+      },
+      {
+       "n": "9b",
+       "text": "For X = (2, 4, 6) and Y = (3, 4, 8), calculate the Euclidean, Manhattan and Supremum distance.",
+       "marks": 4,
+       "seen": [
+        "Model paper"
+       ],
+       "topic_rank": 14
+      }
+     ],
+     [
+      {
+       "n": "10a",
+       "text": "Explain the Analytics Process Model and the major phases of the Data Analytics Life Cycle.",
+       "marks": 5,
+       "seen": [
+        "Model paper"
+       ],
+       "topic_rank": 3
+      },
+      {
+       "n": "10b",
+       "text": "Explain discrete, ordinal and continuous variables with suitable examples.",
+       "marks": 4,
+       "seen": [
+        "Model paper"
+       ],
+       "topic_rank": 9
+      }
+     ]
+    ]
+   },
+   {
+    "module": 2,
+    "options": [
+     [
+      {
+       "n": "11a",
+       "text": "A dataset contains the marks 12, 15, 18, 20, 22, 24, 25, 28, 30, 35. Calculate the range, quartiles and interquartile range.",
+       "marks": 5,
+       "seen": [
+        "Model paper"
+       ],
+       "topic_rank": 6
+      },
+      {
+       "n": "11b",
+       "text": "Explain association between ordinal and continuous variables and the importance of visualizing variables measured on different scales.",
+       "marks": 4,
+       "seen": [
+        "Model paper"
+       ],
+       "topic_rank": 13
+      }
+     ],
+     [
+      {
+       "n": "12a",
+       "text": "Explain the construction of a contingency table and describe joint, marginal and conditional frequency distributions.",
+       "marks": 5,
+       "seen": [
+        "Model paper"
+       ],
+       "topic_rank": 2
+      },
+      {
+       "n": "12b",
+       "text": "Explain any four measures of association for two discrete variables.",
+       "marks": 4,
+       "seen": [
+        "Model paper"
+       ],
+       "topic_rank": 10
+      }
+     ]
+    ]
+   },
+   {
+    "module": 3,
+    "options": [
+     [
+      {
+       "n": "13a",
+       "text": "Explain data integration, reduction, transformation and discretization approaches.",
+       "marks": 6,
+       "seen": [
+        "Model paper"
+       ],
+       "topic_rank": 1
+      },
+      {
+       "n": "13b",
+       "text": "Explain the working of the Apriori algorithm for mining frequent itemsets and state the Apriori principle.",
+       "marks": 3,
+       "seen": [
+        "Model paper"
+       ],
+       "topic_rank": 12
+      }
+     ],
+     [
+      {
+       "n": "14a",
+       "text": "Explain the general approach to classification and the working of the ID3 decision tree algorithm with attribute selection measures.",
+       "marks": 5,
+       "seen": [
+        "Model paper"
+       ],
+       "topic_rank": 19
+      },
+      {
+       "n": "14b",
+       "text": "Explain Naive Bayesian classification and state its basic assumption.",
+       "marks": 4,
+       "seen": [
+        "Model paper"
+       ],
+       "topic_rank": 8
+      }
+     ]
+    ]
+   },
+   {
+    "module": 4,
+    "options": [
+     [
+      {
+       "n": "15a",
+       "text": "Apply K-Means to cluster the data objects (1,5), (6,10), (4.5,6), (15,12), (5,14).",
+       "marks": 4,
+       "seen": [
+        "Model paper"
+       ],
+       "topic_rank": 4
+      },
+      {
+       "n": "15b",
+       "text": "Compare agglomerative and divisive hierarchical clustering. Briefly explain DBSCAN.",
+       "marks": 5,
+       "seen": [
+        "Model paper"
+       ],
+       "topic_rank": 15
+      }
+     ],
+     [
+      {
+       "n": "16a",
+       "text": "Explain Boolean retrieval and the role of an inverted index in information retrieval.",
+       "marks": 4,
+       "seen": [
+        "Model paper"
+       ],
+       "topic_rank": 11
+      },
+      {
+       "n": "16b",
+       "text": "Describe the role of phrase queries in the Vector Space Model, Query Likelihood Model, and Naive Bayes text classification.",
+       "marks": 5,
+       "seen": [
+        "Model paper"
+       ],
+       "topic_rank": 7
+      }
+     ]
+    ]
+   }
+  ]
+ },
+ "backup": {
+  "A": [
+   {
+    "n": "1",
+    "text": "Given two binary patient symptom vectors Jack = (1, 0, 1, 0, 0, 0) and Mary = (1, 0, 1, 0, 1, 0) over six asymmetric binary attributes, compute the Simple Matching Coefficient (SMC) and Jaccard coefficient, and state which is appropriate here.",
+    "marks": 3,
+    "seen": [],
+    "source": "ktunotes notes, Module 1 (Problem 20-21)",
+    "topic_rank": 26
+   },
+   {
+    "n": "2",
+    "text": "Contrast descriptive, diagnostic, predictive, and prescriptive analytics with one business example each, and explain how the Analytics Process Model differs from the Data Analytics Life Cycle.",
+    "marks": 3,
+    "seen": [],
+    "source": "ktunotes notes, Module 1",
+    "topic_rank": 5
+   },
+   {
+    "n": "3",
+    "text": "Classify statistical measures into distributive, algebraic, and holistic categories with one example each, and explain how mean, median, and mode compare in a right-skewed distribution.",
+    "marks": 3,
+    "seen": [],
+    "source": "ktunotes notes, Module 3 (Section 3.1)",
+    "topic_rank": 24
+   },
+   {
+    "n": "4",
+    "text": "What is Simpson's paradox in two-way table analysis? Explain why shade or size should not encode nominal categories and name suitable plots for two ordinal variables.",
+    "marks": 3,
+    "seen": [],
+    "source": "ktunotes notes, Module 2 (Sections 2.4 & 2.7)",
+    "topic_rank": 17
+   },
+   {
+    "n": "5",
+    "text": "Calculate the normalized value for 50 in the dataset 10, 20, 50, 80, 100 using (a) min-max normalization to the range 0 to 1 and (b) z-score normalization.",
+    "marks": 3,
+    "seen": [],
+    "source": "CST466 Sep 2026 A4",
+    "topic_rank": 1
+   },
+   {
+    "n": "6",
+    "text": "Explain the two-step process of supervised classification (learning and prediction) and distinguish pre-pruning from post-pruning for preventing overfitting in decision trees.",
+    "marks": 3,
+    "seen": [],
+    "source": "ktunotes notes, Module 3 (Section 3.4)",
+    "topic_rank": 21
+   },
+   {
+    "n": "7",
+    "text": "Define core point, border point, and noise point in DBSCAN in terms of epsilon and MinPts, and state two advantages of DBSCAN over K-Means.",
+    "marks": 3,
+    "seen": [],
+    "source": "CST466 Sep 2026 B16a (condensed)",
+    "topic_rank": 15
+   },
+   {
+    "n": "8",
+    "text": "Define log-frequency term weighting and inverse document frequency (idf), and write the cosine similarity scoring formula used in the Vector Space Model.",
+    "marks": 3,
+    "seen": [],
+    "source": "ktunotes notes, Module 4 (Section 4.7)",
+    "topic_rank": 25
+   }
+  ],
+  "B": [
+   {
+    "module": 1,
+    "options": [
+     [
+      {
+       "n": "9",
+       "text": "(a) A machine produces 10% defective bolts. In a random sample of 5 bolts, compute the probability that (i) exactly 2 are defective and (ii) at most 1 is defective; also find the mean and variance of defective bolts. (5 marks) (b) Define null hypothesis, alternative hypothesis, Type I error, Type II error, and p-value, and outline the seven steps of hypothesis testing. (4 marks)",
+       "marks": 9,
+       "seen": [],
+       "source": "ktunotes notes, Module 1 (Problem 8 & Section 4)",
+       "topic_rank": 23
+      }
+     ],
+     [
+      {
+       "n": "10",
+       "text": "(a) Compute the cosine similarity and cosine dissimilarity between sparse term-frequency vectors x = (5, 0, 3, 0, 2, 0, 0, 2, 0, 0) and y = (3, 0, 2, 0, 1, 1, 0, 1, 0, 1). (4 marks) (b) Three objects have mixed attributes (Colour: nominal, Grade: ordinal Fair < Good < Excellent, Marks: numeric): O1 = (Red, Good, 20), O2 = (Blue, Excellent, 50), O3 = (Red, Fair, 35). Compute the Gower mixed-attribute dissimilarity matrix. (5 marks)",
+       "marks": 9,
+       "seen": [],
+       "source": "ktunotes notes, Module 1 (Problems 24 & 25)",
+       "topic_rank": 18
+      }
+     ]
+    ]
+   },
+   {
+    "module": 2,
+    "options": [
+     [
+      {
+       "n": "11",
+       "text": "A survey of 200 students records Gender and Preferred Study Mode: among 100 males, 30 prefer Online, 50 Offline, and 20 Hybrid; among 100 females, 40 prefer Online, 30 Offline, and 30 Hybrid. (a) Build the contingency table with marginal totals and compute expected cell counts under independence. (4 marks) (b) Perform Pearson's chi-square test of independence at the 5% level (critical chi-square = 5.991 for df = 2) and calculate Cramer's V. (5 marks)",
+       "marks": 9,
+       "seen": [],
+       "source": "ktunotes notes, Module 2 (Problems 1 & 2)",
+       "topic_rank": 10
+      }
+     ],
+     [
+      {
+       "n": "12",
+       "text": "(a) Six students recorded hours studied x = (10, 20, 20, 30, 40, 50) and test scores y = (5, 3, 6, 6, 8, 9). Compute Spearman's rank correlation coefficient handling tied ranks and interpret the result. (5 marks) (b) Compare Spearman's rank correlation with Pearson's r under non-linear monotonic trends and outliers, and state when Mann-Whitney U and Kruskal-Wallis H tests are used. (4 marks)",
+       "marks": 9,
+       "seen": [],
+       "source": "ktunotes notes, Module 2 (Problem 8 & Section 2.6)",
+       "topic_rank": 13
+      }
+     ]
+    ]
+   },
+   {
+    "module": 3,
+    "options": [
+     [
+      {
+       "n": "13",
+       "text": "A transaction database contains five transactions: T100 = {M, O, N, K, E, Y}, T200 = {D, O, N, K, E, Y}, T300 = {M, A, K, E}, T400 = {M, U, C, K, Y}, and T500 = {C, O, O, K, I, E}. Using minimum support = 60% and minimum confidence = 80%, apply the Apriori algorithm step by step to find all frequent itemsets and generate the strong association rules.",
+       "marks": 9,
+       "seen": [],
+       "source": "CST466 Apr 2026 B17a (extended for strong rules)",
+       "topic_rank": 12
+      }
+     ],
+     [
+      {
+       "n": "14",
+       "text": "(a) Using the ID3 algorithm, find the first splitting attribute for the 12-student dataset (Study hours, Attendance, Sleep, Internet Use -> Result): (High, Good, Good, Low -> Pass), (High, Poor, Poor, High -> Fail), (Medium, Good, Good, Low -> Pass), (Low, Poor, Good, High -> Fail), (Medium, Good, Poor, Low -> Pass), (Low, Poor, Poor, High -> Fail), (High, Good, Good, Medium -> Pass), (Medium, Poor, Good, High -> Fail), (High, Good, Poor, Low -> Pass), (Low, Good, Good, Medium -> Pass), (Medium, Poor, Poor, High -> Fail), (High, Good, Good, Low -> Pass). (6 marks) (b) Explain how Gain Ratio and Gini Index address Information Gain's bias toward multi-valued attributes. (3 marks)",
+       "marks": 9,
+       "seen": [],
+       "source": "CST466 Sep 2026 B15a",
+       "topic_rank": 19
+      }
+     ]
+    ]
+   },
+   {
+    "module": 4,
+    "options": [
+     [
+      {
+       "n": "15",
+       "text": "(a) Perform agglomerative hierarchical clustering on five objects A, B, C, D, E with pairwise distances d(A,B)=2, d(A,C)=6, d(A,D)=10, d(A,E)=9, d(B,C)=5, d(B,D)=9, d(B,E)=8, d(C,D)=4, d(C,E)=5, d(D,E)=3 using both single linkage and complete linkage, listing every merge distance. (5 marks) (b) Explain the Clustering Feature (CF) tuple and the four phases of the BIRCH algorithm. (4 marks)",
+       "marks": 9,
+       "seen": [],
+       "source": "ktunotes notes, Module 3 (Solved Problem 15 & Section 3.5.3)",
+       "topic_rank": 20
+      }
+     ],
+     [
+      {
+       "n": "16",
+       "text": "(a) Explain finite automata and unigram language models in IR, why MLE suffers from the zero-probability problem in the Query Likelihood Model, and how Jelinek-Mercer smoothing solves it. (5 marks) (b) Contrast Multinomial and Bernoulli Naive Bayes text classification and show how Laplace smoothing handles unseen terms. (4 marks)",
+       "marks": 9,
+       "seen": [],
+       "source": "ktunotes notes, Module 4 (Sections 4.8-4.10)",
+       "topic_rank": 22
+      }
+     ]
+    ]
+   }
+  ]
+ },
+ "module_notes": [],
+ "confidence": {
+  "papers_used": [
+   "Model paper"
+  ],
+  "basis": null,
+  "backtest": {},
+  "counts": {
+   "papers": 1,
+   "questions": 24
+  }
+ },
+ "pdf": {
+  "set1": "/pdf/PECST523-set1.pdf",
+  "set2": "/pdf/PECST523-set2.pdf"
+ },
+ "first_exam": {
+  "reason": "First exam of this 2024-scheme course (Dec 2026). Neither PECST523 nor its 2019-scheme Data Analytics counterpart (CST325/CST322) has past papers on ktunotes or MBCET, and partial sibling CST466 Data Mining only fits 44% of the syllabus (missing Module 1 and Module 2).",
+  "no_predecessor_papers": true,
+  "covered": 26,
+  "of": 26,
+  "model_left_out": 0
+ }
+}
