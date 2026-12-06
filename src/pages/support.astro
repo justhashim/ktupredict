@@ -1,6 +1,7 @@
 ---
 import { renderSVG } from 'uqr';
 import ChaiIcon from '../components/ChaiIcon.astro';
+import ChayaJar from '../components/ChayaJar.astro';
 import StarIcon from '../components/StarIcon.astro';
 import Base from '../layouts/Base.astro';
 import { formatRupees, jarPreviewText, jarSummaryText, jarView } from '../lib/jar.ts';
@@ -8,12 +9,12 @@ import { AUTHOR, REPO_URL, SUPPORT } from '../site.config.ts';
 
 const jar = jarView();
 const defaultAmount = 20;
-const defaultPreviewPct = Math.min(100, Math.round(((jar.raised + defaultAmount) / jar.goal) * 100));
 const defaultNote = 'KTUPredict Chaya';
 const tips = [
   { label: 'Chaya', amount: 20 },
   { label: '2 Chayas', amount: 40 },
 ];
+const defaultPreviewPct = Math.min(100, Math.round(((jar.raised + defaultAmount) / jar.goal) * 100));
 const paymentUrl = `upi://pay?pa=${encodeURIComponent(SUPPORT.upiId)}&pn=${encodeURIComponent(AUTHOR.name)}&am=${defaultAmount.toFixed(2)}&tn=${encodeURIComponent(defaultNote)}&cu=INR`;
 const qr = `data:image/svg+xml,${encodeURIComponent(renderSVG(paymentUrl, { border: 4, ecc: 'M' }))}`;
 ---
@@ -25,78 +26,84 @@ const qr = `data:image/svg+xml,${encodeURIComponent(renderSVG(paymentUrl, { bord
       <p class="lede">Built solo by {AUTHOR.name} for KTU students — free, no paywalls, no sign-up. Building new forecasts, worked guides, and practice papers takes late nights; if KTUPredict saved you time, a ₹20 chaya keeps them coming.</p>
     </header>
 
-    <section class="payment" aria-labelledby="pay-heading">
-      <div class="payment-details">
-        <h2 id="pay-heading">Send a tip via UPI</h2>
-        <p>Every ₹20 goes directly toward keeping forecasts, practice papers, and study guides free for the next exam wave.</p>
-        <div id="tip-options" hidden>
-          <fieldset>
-            <legend>Suggested amounts</legend>
-            <div class="amount-options">
-              {tips.map(({ label, amount }) => (
-                <label>
-                  <input class="sr-only" type="radio" name="tip-amount" value={amount.toFixed(2)} checked={amount === defaultAmount} />
-                  <span class="amount-option"><span>{label}</span> <span>₹{amount}</span></span>
+    <div class="support-grid">
+      <section class="payment" aria-labelledby="pay-heading">
+        <div class="payment-details">
+          <h2 id="pay-heading">Send a tip via UPI</h2>
+          <p>Every ₹20 goes directly toward keeping forecasts, practice papers, and study guides free for the next exam wave.</p>
+          <div id="tip-options" hidden>
+            <fieldset>
+              <legend>Drop into the jar</legend>
+              <div class="amount-options">
+                {tips.map(({ label, amount }) => (
+                  <label>
+                    <input class="sr-only" type="radio" name="tip-amount" value={amount.toFixed(2)} checked={amount === defaultAmount} />
+                    <span class="amount-option"><span>{label}</span> <span>₹{amount}</span></span>
+                  </label>
+                ))}
+                <label class="any-amount">
+                  <input class="sr-only" type="radio" name="tip-amount" value="" />
+                  <span class="amount-option">Any amount</span>
                 </label>
-              ))}
-              <label class="any-amount">
-                <input class="sr-only" type="radio" name="tip-amount" value="" />
-                <span class="amount-option">Any amount</span>
-              </label>
+              </div>
+            </fieldset>
+            <div class="note-field">
+              <label for="tip-note">Payment note <span>(optional — add your course or college)</span></label>
+              <input id="tip-note" type="text" value={defaultNote} maxlength="50" autocomplete="off" />
             </div>
-          </fieldset>
-          <div class="note-field">
-            <label for="tip-note">Payment note <span>(optional — add your course or college)</span></label>
-            <input id="tip-note" type="text" value={defaultNote} maxlength="50" autocomplete="off" />
+          </div>
+          <div class="mobile-payment">
+            <a id="pay-link" class="btn pay" href={paymentUrl}>Open UPI app</a>
+            <p id="ios-payment-note" hidden>Opens Google Pay on iPhone or iPad — or copy the UPI ID below for PhonePe, Paytm, or any UPI app.</p>
+            <p class="mobile-fallback">If the button fails or shows a bank limit error, copy the UPI ID below and paste it in your UPI app.</p>
+          </div>
+          <div class="upi-fallback">
+            <div class="upi">
+              <p><strong>UPI ID</strong><br /><code id="support-upi-id">{SUPPORT.upiId}</code></p>
+              <button id="copy-upi" type="button" hidden>Copy UPI ID</button>
+            </div>
+            <p id="copy-status" class="copy-status" role="status"></p>
           </div>
         </div>
-        <div class="mobile-payment">
-          <a id="pay-link" class="btn pay" href={paymentUrl}>Open UPI app</a>
-          <p id="ios-payment-note" hidden>Opens Google Pay on iPhone or iPad — or copy the UPI ID below for PhonePe, Paytm, or any UPI app.</p>
-          <p class="mobile-fallback">If the button fails or shows a bank limit error, copy the UPI ID below and paste it in your UPI app.</p>
-        </div>
-        <div class="upi-fallback">
-          <div class="upi">
-            <p><strong>UPI ID</strong><br /><code id="support-upi-id">{SUPPORT.upiId}</code></p>
-            <button id="copy-upi" type="button" hidden>Copy UPI ID</button>
-          </div>
-          <p id="copy-status" class="copy-status" role="status"></p>
-        </div>
-      </div>
-      <figure class="desktop-payment">
-        <img id="pay-qr" src={qr} alt="UPI payment QR code" width="176" height="176" />
-        <figcaption>Scan with any UPI app</figcaption>
-      </figure>
-    </section>
+        <figure class="desktop-payment">
+          <img id="pay-qr" src={qr} alt="UPI payment QR code" width="176" height="176" />
+          <figcaption>Scan with any UPI app</figcaption>
+        </figure>
+      </section>
 
-    <section class="jar" aria-labelledby="jar-heading" data-jar-widget="full">
-      <div class="jar-head">
-        <div class="jar-title-group">
+      <section class="jar" aria-labelledby="jar-heading" data-jar-widget="full">
+        <div class="jar-head">
           <h2 id="jar-heading" data-jar-title>{jar.label}</h2>
           <span class="jar-period" data-jar-period>{jar.period}</span>
         </div>
-        <p class="jar-amount">
-          <strong data-jar-raised>{formatRupees(jar.raised)}</strong>
-          <span>of <span data-jar-goal>{formatRupees(jar.goal)}</span></span>
-        </p>
-      </div>
-      <div
-        class="jar-track"
-        role="progressbar"
-        aria-labelledby="jar-heading"
-        aria-valuemin="0"
-        aria-valuemax={jar.goal}
-        aria-valuenow={jar.raised}
-        data-jar-bar
-      >
-        <div class="jar-preview-fill" style={`width: ${defaultPreviewPct}%`} data-jar-preview-fill></div>
-        <div class="jar-fill" style={`width: ${jar.pct}%`} data-jar-fill></div>
-      </div>
-      <div class="jar-foot">
-        <p class="jar-summary" data-jar-summary>{jarSummaryText(jar)}</p>
-        <p class="jar-preview-note" data-jar-preview-note>{jarPreviewText(jar, defaultAmount)}</p>
-      </div>
-    </section>
+
+        <div class="jar-stage">
+          <ChayaJar
+            variant="full"
+            uid="full"
+            pct={jar.pct}
+            previewPct={defaultPreviewPct}
+            coins={Math.max(jar.supporters, jar.chayas)}
+            label={jar.label}
+            goal={jar.goal}
+            raised={jar.raised}
+          />
+          <p class="jar-amount">
+            <strong data-jar-raised>{formatRupees(jar.raised)}</strong>
+            <span>of <span data-jar-goal>{formatRupees(jar.goal)}</span></span>
+          </p>
+          <p class="jar-chaya-count">
+            <span data-jar-chayas>{jar.chayas}</span> / <span data-jar-goal-chayas>{jar.goalChayas}</span> chayas · <span data-jar-supporters>{jar.supporters} {jar.supporters === 1 ? 'supporter' : 'supporters'}</span>
+          </p>
+        </div>
+
+        <div class="jar-foot">
+          <p class="jar-summary" data-jar-summary>{jarSummaryText(jar)}</p>
+          <p class="jar-preview-note" data-jar-preview-note>{jarPreviewText(jar, defaultAmount)}</p>
+          <p class="jar-fee-note">0% platform fee · goes straight via UPI</p>
+        </div>
+      </section>
+    </div>
 
     <div class="support-foot">
       <a class="back" href="/">Back to forecasts</a>
@@ -110,35 +117,22 @@ const qr = `data:image/svg+xml,${encodeURIComponent(renderSVG(paymentUrl, { bord
 
 <script>
   import { renderSVG } from 'uqr';
-  import { jarPreviewText } from '../lib/jar.ts';
-  import { getCurrentJarState, hydrateJar } from '../scripts/jar.ts';
+  import { applyJarPreviewToDom, hydrateJar } from '../scripts/jar.ts';
 
   const options = document.getElementById('tip-options');
   const note = document.querySelector<HTMLInputElement>('#tip-note');
   const payLink = document.querySelector<HTMLAnchorElement>('#pay-link');
   const qr = document.querySelector<HTMLImageElement>('#pay-qr');
-  const previewFill = document.querySelector<HTMLElement>('[data-jar-preview-fill]');
-  const previewNote = document.querySelector<HTMLElement>('[data-jar-preview-note]');
 
-  const updateJarPreview = () => {
+  const selectedTip = (): number | null => {
     const raw = options?.querySelector<HTMLInputElement>('input[name="tip-amount"]:checked')?.value;
-    const tip = raw ? Number(raw) : null;
-    const state = getCurrentJarState();
-    if (previewNote) {
-      previewNote.textContent = jarPreviewText(state, tip);
-    }
-    if (previewFill) {
-      if (tip && Number.isFinite(tip) && tip > 0) {
-        const nextPct = Math.min(100, Math.round(((state.raised + tip) / Math.max(1, state.goal)) * 100));
-        previewFill.style.width = `${nextPct}%`;
-        previewFill.hidden = false;
-      } else {
-        previewFill.hidden = true;
-      }
-    }
+    if (!raw) return null;
+    const n = Number(raw);
+    return Number.isFinite(n) && n > 0 ? n : null;
   };
 
-  void hydrateJar().then(updateJarPreview);
+  void hydrateJar().then(() => applyJarPreviewToDom(document, selectedTip(), false));
+
   if (options && note && payLink && qr) {
     const payment = new URL(payLink.href);
     const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent)
@@ -161,12 +155,17 @@ const qr = `data:image/svg+xml,${encodeURIComponent(renderSVG(paymentUrl, { bord
       payLink.href = appUrl;
       qr.src = `data:image/svg+xml,${encodeURIComponent(renderSVG(url, { border: 4, ecc: 'M' }))}`;
     };
+    options.addEventListener('change', (e) => {
+      if ((e.target as HTMLElement | null)?.matches('input[name="tip-amount"]')) {
+        applyJarPreviewToDom(document, selectedTip(), true);
+      }
+    });
     options.addEventListener('input', () => {
       updatePayment();
-      updateJarPreview();
+      applyJarPreviewToDom(document, selectedTip(), false);
     });
     updatePayment();
-    updateJarPreview();
+    applyJarPreviewToDom(document, selectedTip(), false);
     options.hidden = false;
   }
 
@@ -188,7 +187,7 @@ const qr = `data:image/svg+xml,${encodeURIComponent(renderSVG(paymentUrl, { bord
 </script>
 
 <style>
-  .support-page { max-width: 48rem; gap: 24px; }
+  .support-page { max-width: 60rem; gap: 24px; }
   .chai-mark {
     display: inline-grid;
     place-items: center;
@@ -199,70 +198,67 @@ const qr = `data:image/svg+xml,${encodeURIComponent(renderSVG(paymentUrl, { bord
     background: var(--chai);
     color: var(--chai-fg);
   }
+  .support-grid {
+    display: grid;
+    gap: 20px;
+    align-items: start;
+  }
+  @media (min-width: 820px) {
+    .support-grid {
+      grid-template-columns: minmax(0, 1.35fr) minmax(17.5rem, 0.85fr);
+      gap: 24px;
+    }
+  }
   .jar {
     display: grid;
-    gap: 12px;
-    padding: 20px 24px;
+    gap: 14px;
+    padding: 22px 24px;
     border: 1px solid var(--line);
-    border-inline-start: 3px solid var(--chai);
     border-radius: var(--r-sheet);
-    background: var(--surface);
+    background: linear-gradient(180deg, color-mix(in srgb, var(--chai) 7%, var(--surface)) 0%, var(--surface) 48%);
   }
   .jar-head {
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
     justify-content: space-between;
-    gap: 6px 16px;
+    gap: 4px 12px;
   }
-  .jar-title-group {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 4px 10px;
+  .jar-head h2 {
+    font-size: var(--fs-md);
   }
   .jar-period {
     font: 500 var(--fs-xs)/1.3 var(--mono);
     color: var(--muted);
   }
+  .jar-stage {
+    display: grid;
+    justify-items: center;
+    gap: 6px;
+    padding-block: 6px 2px;
+    text-align: center;
+  }
   .jar-amount {
-    margin: 0;
+    margin: 4px 0 0;
     font-size: var(--fs-xs);
     color: var(--muted);
     font-variant-numeric: tabular-nums;
   }
   .jar-amount strong {
-    font: 700 var(--fs-lg)/1.2 var(--display);
+    font: 700 var(--fs-xl)/1.15 var(--display);
     color: var(--fg);
   }
-  .jar-track {
-    position: relative;
-    height: 10px;
-    border-radius: 999px;
-    background: var(--surface-2);
-    overflow: hidden;
-  }
-  .jar-fill, .jar-preview-fill {
-    position: absolute;
-    inset-block: 0;
-    inset-inline-start: 0;
-    border-radius: inherit;
-    transition: width var(--t-mid) var(--ease);
-  }
-  .jar-preview-fill {
-    background: color-mix(in srgb, var(--chai) 38%, transparent);
-    z-index: 1;
-  }
-  .jar-preview-fill[hidden] {
-    display: none;
-  }
-  .jar-fill {
-    background: var(--chai);
-    z-index: 2;
+  .jar-chaya-count {
+    margin: 0;
+    font: 600 var(--fs-xs)/1.35 var(--mono);
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
   }
   .jar-foot {
     display: grid;
-    gap: 4px;
+    gap: 6px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
   }
   .jar-summary {
     margin: 0;
@@ -272,9 +268,14 @@ const qr = `data:image/svg+xml,${encodeURIComponent(renderSVG(paymentUrl, { bord
   }
   .jar-preview-note {
     margin: 0;
-    font: 500 var(--fs-xs)/1.4 var(--mono);
+    font: 600 var(--fs-xs)/1.4 var(--mono);
     color: var(--caution);
     font-variant-numeric: tabular-nums;
+  }
+  .jar-fee-note {
+    margin: 0;
+    font-size: var(--fs-xs);
+    color: var(--muted);
   }
   .payment {
     display: grid;

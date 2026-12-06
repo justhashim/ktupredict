@@ -1,6 +1,7 @@
 import {
   formatRupees,
   jarCompactText,
+  jarPreviewText,
   jarSummaryText,
   jarView,
   type JarState,
@@ -9,6 +10,9 @@ import { DONATION_JAR } from '../site.config.ts';
 
 const JAR_CACHE_KEY = 'ktupredict-jar-v1';
 const JAR_CACHE_TTL_MS = 2 * 60 * 1000;
+const JAR_TOP_Y = 58;
+const JAR_BOTTOM_Y = 191;
+const JAR_CHAMBER_H = JAR_BOTTOM_Y - JAR_TOP_Y;
 
 let inflight: Promise<JarState | null> | null = null;
 let currentState: JarState = { ...DONATION_JAR };
@@ -47,6 +51,14 @@ async function fetchJarState(): Promise<JarState | null> {
   }
 }
 
+function jarCoords(pct: number) {
+  const clamped = Math.min(100, Math.max(0, Number(pct) || 0));
+  const fillH = Number(((clamped / 100) * JAR_CHAMBER_H).toFixed(2));
+  const fillY = Number((JAR_BOTTOM_Y - fillH).toFixed(2));
+  const waveOffset = Number((fillY - JAR_TOP_Y).toFixed(2));
+  return { clamped, fillH, fillY, waveOffset };
+}
+
 export function getCurrentJarState(): JarState {
   return currentState;
 }
@@ -61,6 +73,9 @@ export function applyJarToDom(root: ParentNode, state: JarState): void {
     supporters: view.supporters,
     updatedAt: view.updatedAt,
   };
+
+  const { clamped, fillH, fillY, waveOffset } = jarCoords(view.pct);
+  const visibleCoins = Math.min(10, Math.max(view.supporters, view.chayas));
 
   const widgets = root.querySelectorAll<HTMLElement>('[data-jar-widget]');
   for (const w of widgets) {
@@ -77,17 +92,71 @@ export function applyJarToDom(root: ParentNode, state: JarState): void {
     setText('[data-jar-goal]', formatRupees(view.goal));
     setText('[data-jar-chayas]', String(view.chayas));
     setText('[data-jar-goal-chayas]', String(view.goalChayas));
+    setText('[data-jar-supporters]', `${view.supporters} ${view.supporters === 1 ? 'supporter' : 'supporters'}`);
     setText('[data-jar-summary]', jarSummaryText(view));
     setText('[data-jar-compact]', jarCompactText(view));
 
     const bar = w.querySelector<HTMLElement>('[data-jar-bar]');
     if (bar) {
+      bar.setAttribute('aria-label', view.label);
       bar.setAttribute('aria-valuemax', String(view.goal));
       bar.setAttribute('aria-valuenow', String(view.raised));
     }
-    const fill = w.querySelector<HTMLElement>('[data-jar-fill]');
-    if (fill) {
-      fill.style.width = `${view.pct}%`;
+
+    const liquidRect = w.querySelector<SVGRectElement>('[data-jar-liquid-rect]');
+    if (liquidRect) {
+      liquidRect.setAttribute('y', String(fillY));
+      liquidRect.setAttribute('height', String(fillH + 16));
+    }
+    const liquidWave = w.querySelector<SVGPathElement>('[data-jar-liquid-wave]');
+    if (liquidWave) {
+      liquidWave.setAttribute('transform', `translate(0, ${waveOffset})`);
+      liquidWave.setAttribute('opacity', clamped > 0 ? '0.65' : '0');
+    }
+
+    const coins = w.querySelectorAll<SVGGElement>('[data-jar-coin-slot]');
+    for (const coin of coins) {
+      const idx = Number(coin.dataset.jarCoinSlot ?? -1);
+      coin.setAttribute('opacity', idx >= 0 && idx < visibleCoins ? '1' : '0');
+    }
+  }
+}
+
+export function applyJarPreviewToDom(root: ParentNode, tipAmount: number | null, animateDrop = false): void {
+  const state = currentState;
+  const view = jarView(state);
+  const widgets = root.querySelectorAll<HTMLElement>('[data-jar-widget="full"]');
+  for (const w of widgets) {
+    const previewNote = w.querySelector<HTMLElement>('[data-jar-preview-note]');
+    if (previewNote) previewNote.textContent = jarPreviewText(state, tipAmount);
+
+    const previewGroup = w.querySelector<SVGGElement>('[data-jar-preview-group]');
+    const previewRect = w.querySelector<SVGRectElement>('[data-jar-preview-rect]');
+    const previewWave = w.querySelector<SVGPathElement>('[data-jar-preview-wave]');
+    if (previewGroup && previewRect && previewWave) {
+      if (tipAmount && Number.isFinite(tipAmount) && tipAmount > 0) {
+        const nextPct = Math.min(100, Math.round(((view.raised + tipAmount) / Math.max(1, view.goal)) * 100));
+        if (nextPct > view.pct) {
+          const { fillH, fillY, waveOffset } = jarCoords(nextPct);
+          previewRect.setAttribute('y', String(fillY));
+          previewRect.setAttribute('height', String(fillH + 16));
+          previewWave.setAttribute('transform', `translate(0, ${waveOffset})`);
+          previewGroup.removeAttribute('hidden');
+        } else {
+          previewGroup.setAttribute('hidden', '');
+        }
+      } else {
+        previewGroup.setAttribute('hidden', '');
+      }
+    }
+
+    if (animateDrop) {
+      const fig = w.querySelector<HTMLElement>('[data-jar-figure]');
+      if (fig) {
+        fig.classList.remove('is-dropping');
+        void fig.offsetWidth;
+        fig.classList.add('is-dropping');
+      }
     }
   }
 }

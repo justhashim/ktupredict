@@ -1,5 +1,6 @@
 ---
 import ChaiIcon from './ChaiIcon.astro';
+import ChayaJar from './ChayaJar.astro';
 import StarIcon from './StarIcon.astro';
 import { jarCompactText, jarView } from '../lib/jar.ts';
 import { AUTHOR, REPO_URL, SUPPORT } from '../site.config.ts';
@@ -31,10 +32,13 @@ const why = {
   <p class="lead">{lead}</p>
   <p class="why">{why}</p>
   <div class="jar-inline" data-jar-widget="compact" hidden={!jar.visibleOnCards}>
+    <ChayaJar
+      variant="mini"
+      uid="card"
+      pct={jar.pct}
+      coins={Math.max(jar.supporters, jar.chayas)}
+    />
     <span class="jar-inline-text" data-jar-compact>{jarCompactText(jar)}</span>
-    <div class="jar-inline-track" aria-hidden="true">
-      <div class="jar-inline-fill" style={`width: ${jar.pct}%`} data-jar-fill></div>
-    </div>
   </div>
   <div class="cta">
     <div class="cta-actions">
@@ -67,11 +71,9 @@ const why = {
   }
   .lead { margin: 0; font: 600 var(--fs-md)/1.3 var(--font); color: var(--fg); }
   .why { margin: 0; font-size: var(--fs-base); line-height: 1.55; color: var(--muted); max-width: 60ch; }
-  .jar-inline { display: grid; gap: 6px; max-width: 34ch; margin-top: 2px; }
+  .jar-inline { display: flex; align-items: center; gap: 10px; max-width: 44ch; margin-top: 2px; }
   .jar-inline[hidden] { display: none; }
-  .jar-inline-text { font: 500 var(--fs-xs)/1.35 var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; }
-  .jar-inline-track { height: 5px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
-  .jar-inline-fill { height: 100%; border-radius: inherit; background: var(--chai); transition: width var(--t-mid) var(--ease); }
+  .jar-inline-text { font: 500 var(--fs-xs)/1.4 var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; }
   .cta { display: grid; justify-items: start; gap: 6px; margin-top: 4px; }
   .cta-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
   .chai {
