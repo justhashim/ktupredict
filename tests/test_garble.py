@@ -41,6 +41,9 @@ class GarbleTests(unittest.TestCase):
     def test_acronyms_allowed(self):
         self.assertTrue(is_clean("Compare TCP and UDP at the transport layer of the OSI model.", V_CN))
 
+    def test_rupee_abbreviation_allowed(self):
+        self.assertTrue(is_clean("Price decreases from Rs. 200 to Rs. 180 and fixed cost is Rs 20,000.", V_CN))
+
 
 class TranscriberNoteTests(unittest.TestCase):
     def test_meta_brackets_removed(self):
