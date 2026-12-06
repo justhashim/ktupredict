@@ -1,4 +1,5 @@
 import { handlePush } from './push.js';
+import { handleTelegram } from './telegram.js';
 
 // Trending: the course pages the most students opened in the last 24 hours, from PostHog's own $pageview events.
 // Unique visitors, not views, so one student refreshing a page cannot make it trend.
@@ -115,6 +116,9 @@ export default {
     }
     if (url.pathname.startsWith('/api/push/')) {
       return handlePush(request, url, env);
+    }
+    if (url.pathname.startsWith('/api/telegram/')) {
+      return handleTelegram(request, url, env);
     }
     if (url.pathname === '/ph' || url.pathname.startsWith('/ph/')) {
       return proxyPostHog(request, url, env);
