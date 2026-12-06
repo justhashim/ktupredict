@@ -143,7 +143,11 @@ const description = course && review && reviewCombined
                 <summary class="badge first">First exam: no past papers yet</summary>
                 <div class="why">
                   <p>This course has never been examined. Topics and papers come from the official syllabus, the model paper and the ktunotes notes, so there is no accuracy score.</p>
-                  <p>{course.first_exam.old_code} was not used: only {pctOf(course.first_exam.overlap)} of its questions fit this syllabus.</p>
+                  {course.first_exam.old_code && course.first_exam.overlap != null ? (
+                    <p>{course.first_exam.old_code} was not used: only {pctOf(course.first_exam.overlap)} of its questions fit this syllabus.</p>
+                  ) : (
+                    <p>{course.first_exam.reason}</p>
+                  )}
                   <p>Set 1 and Set 2 cover {course.first_exam.covered} of {course.first_exam.of} {course.first_exam.groups ? 'topic groups' : 'topics'}. Cover every module.</p>
                 </div>
               </details>
