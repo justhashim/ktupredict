@@ -1,3 +1,5 @@
+import { handlePush } from './push.js';
+
 // Trending: the course pages the most students opened in the last 48 hours, from PostHog's own $pageview events.
 // Unique visitors, not views, so one student refreshing a page cannot make it trend.
 const TRENDING_MAX = 5;
@@ -107,6 +109,9 @@ export default {
     const url = new URL(request.url);
     if (url.pathname === '/api/trending' || url.pathname === '/api/trending/') {
       return trending(request, env, ctx);
+    }
+    if (url.pathname.startsWith('/api/push/')) {
+      return handlePush(request, url, env);
     }
     if (url.pathname === '/ph' || url.pathname.startsWith('/ph/')) {
       return proxyPostHog(request, url, env);
