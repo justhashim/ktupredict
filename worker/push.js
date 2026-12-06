@@ -1,9 +1,9 @@
-const VALID_BRANCHES = new Set(['cse', 'ece', 'eee', 'me', 'ce', 'el']);
-const VALID_SEMESTERS = new Set(['S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7', 'S8']);
-const COURSE_CODE_RE = /^[A-Z0-9]{2,16}$/;
+export const VALID_BRANCHES = new Set(['cse', 'ece', 'eee', 'me', 'ce', 'el']);
+export const VALID_SEMESTERS = new Set(['S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7', 'S8']);
+export const COURSE_CODE_RE = /^[A-Z0-9]{2,16}$/;
 const DEFAULT_SUBJECT = 'mailto:hashimmohammed212@gmail.com';
-const MAX_SUBSCRIPTIONS_PER_BATCH = 20;
-const SENT_TTL_SECONDS = 30 * 86400;
+export const MAX_SUBSCRIPTIONS_PER_BATCH = 20;
+export const SENT_TTL_SECONDS = 30 * 86400;
 
 const enc = new TextEncoder();
 
@@ -219,7 +219,7 @@ export async function encryptWebPush(subscription, payload) {
   return concatBytes(header, ciphertext);
 }
 
-function json(data, status = 200) {
+export function json(data, status = 200) {
   return new Response(JSON.stringify(data), {
     status,
     headers: {
@@ -231,7 +231,7 @@ function json(data, status = 200) {
   });
 }
 
-function safeEqual(a, b) {
+export function safeEqual(a, b) {
   if (typeof a !== 'string' || typeof b !== 'string') return false;
   const ba = enc.encode(a);
   const bb = enc.encode(b);
@@ -245,7 +245,7 @@ function isPushConfigured(env) {
   return Boolean(env?.PUSH_SUBSCRIPTIONS && env?.VAPID_PUBLIC_KEY && env?.VAPID_PRIVATE_KEY);
 }
 
-async function listAllKeys(kv, prefix) {
+export async function listAllKeys(kv, prefix) {
   const keys = [];
   let cursor;
   do {
@@ -254,6 +254,20 @@ async function listAllKeys(kv, prefix) {
     cursor = page.list_complete ? undefined : page.cursor;
   } while (cursor);
   return keys;
+}
+
+export function normalizeCourseNotifications(rawCourses) {
+  return (Array.isArray(rawCourses) ? rawCourses : [])
+    .map((c) => ({
+      id: String(c?.id ?? c?.code ?? '').trim(),
+      code: String(c?.code ?? '').trim().toUpperCase(),
+      name: String(c?.name ?? '').trim(),
+      text: typeof c?.text === 'string' ? c.text.trim() : '',
+      url: typeof c?.url === 'string' && c.url.startsWith('/') ? c.url : '',
+      branches: Array.isArray(c?.branches) ? c.branches.map((b) => String(b).trim().toLowerCase()).filter((b) => VALID_BRANCHES.has(b)) : [],
+      semester: typeof c?.semester === 'string' && VALID_SEMESTERS.has(c.semester.trim().toUpperCase()) ? c.semester.trim().toUpperCase() : '',
+    }))
+    .filter((c) => COURSE_CODE_RE.test(c.code) && c.name);
 }
 
 export async function handlePush(request, url, env) {
@@ -325,19 +339,8 @@ export async function handlePush(request, url, env) {
     }
     let body;
     try { body = await request.json(); } catch { return json({ error: 'Invalid JSON.' }, 400); }
-    const rawCourses = Array.isArray(body?.courses) ? body.courses : [];
     const force = Boolean(body?.force);
-    const incoming = rawCourses
-      .map((c) => ({
-        id: String(c?.id ?? c?.code ?? '').trim(),
-        code: String(c?.code ?? '').trim().toUpperCase(),
-        name: String(c?.name ?? '').trim(),
-        text: typeof c?.text === 'string' ? c.text.trim() : '',
-        url: typeof c?.url === 'string' && c.url.startsWith('/') ? c.url : '',
-        branches: Array.isArray(c?.branches) ? c.branches.map((b) => String(b).trim().toLowerCase()).filter((b) => VALID_BRANCHES.has(b)) : [],
-        semester: typeof c?.semester === 'string' && VALID_SEMESTERS.has(c.semester.trim().toUpperCase()) ? c.semester.trim().toUpperCase() : '',
-      }))
-      .filter((c) => COURSE_CODE_RE.test(c.code) && c.name);
+    const incoming = normalizeCourseNotifications(body?.courses);
     if (incoming.length === 0) return json({ error: 'No valid courses provided.' }, 400);
 
     const coursesToSend = [];
