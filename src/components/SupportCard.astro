@@ -1,6 +1,7 @@
 ---
 import ChaiIcon from './ChaiIcon.astro';
 import StarIcon from './StarIcon.astro';
+import { jarCompactText, jarView } from '../lib/jar.ts';
 import { AUTHOR, REPO_URL, SUPPORT } from '../site.config.ts';
 
 interface Props {
@@ -9,6 +10,7 @@ interface Props {
   papers?: number;
 }
 
+const jar = jarView();
 const { variant = 'end', course, papers = 0 } = Astro.props;
 const lead = {
   end: course ? `Saved you prep time on ${course}?` : 'Saved you prep time tonight?',
@@ -28,6 +30,12 @@ const why = {
 <aside class:list={['support', variant]} aria-label="Support KTUPredict">
   <p class="lead">{lead}</p>
   <p class="why">{why}</p>
+  <div class="jar-inline" data-jar-widget="compact" hidden={!jar.visibleOnCards}>
+    <span class="jar-inline-text" data-jar-compact>{jarCompactText(jar)}</span>
+    <div class="jar-inline-track" aria-hidden="true">
+      <div class="jar-inline-fill" style={`width: ${jar.pct}%`} data-jar-fill></div>
+    </div>
+  </div>
   <div class="cta">
     <div class="cta-actions">
       <a class="chai" href={SUPPORT.url}>
@@ -42,6 +50,11 @@ const why = {
     <span class="reassure">Starts at ₹20 via UPI · Free forever</span>
   </div>
 </aside>
+<script>
+  import { hydrateJar } from '../scripts/jar.ts';
+
+  void hydrateJar();
+</script>
 <style>
   .support {
     display: grid;
@@ -54,6 +67,11 @@ const why = {
   }
   .lead { margin: 0; font: 600 var(--fs-md)/1.3 var(--font); color: var(--fg); }
   .why { margin: 0; font-size: var(--fs-base); line-height: 1.55; color: var(--muted); max-width: 60ch; }
+  .jar-inline { display: grid; gap: 6px; max-width: 34ch; margin-top: 2px; }
+  .jar-inline[hidden] { display: none; }
+  .jar-inline-text { font: 500 var(--fs-xs)/1.35 var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+  .jar-inline-track { height: 5px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+  .jar-inline-fill { height: 100%; border-radius: inherit; background: var(--chai); transition: width var(--t-mid) var(--ease); }
   .cta { display: grid; justify-items: start; gap: 6px; margin-top: 4px; }
   .cta-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
   .chai {
@@ -95,8 +113,8 @@ const why = {
       align-items: center;
       column-gap: 24px;
     }
-    .support .lead, .support .why { grid-column: 1; }
-    .support .cta { grid-column: 2; grid-row: 1 / span 2; justify-items: end; margin: 0; }
+    .support .lead, .support .why, .support .jar-inline { grid-column: 1; }
+    .support .cta { grid-column: 2; grid-row: 1 / span 3; justify-items: end; margin: 0; }
     .support .cta-actions { justify-content: flex-end; }
   }
 </style>

@@ -3,9 +3,12 @@ import { renderSVG } from 'uqr';
 import ChaiIcon from '../components/ChaiIcon.astro';
 import StarIcon from '../components/StarIcon.astro';
 import Base from '../layouts/Base.astro';
+import { formatRupees, jarPreviewText, jarSummaryText, jarView } from '../lib/jar.ts';
 import { AUTHOR, REPO_URL, SUPPORT } from '../site.config.ts';
 
+const jar = jarView();
 const defaultAmount = 20;
+const defaultPreviewPct = Math.min(100, Math.round(((jar.raised + defaultAmount) / jar.goal) * 100));
 const defaultNote = 'KTUPredict Chaya';
 const tips = [
   { label: 'Chaya', amount: 20 },
@@ -19,13 +22,13 @@ const qr = `data:image/svg+xml,${encodeURIComponent(renderSVG(paymentUrl, { bord
     <header>
       <span class="chai-mark"><ChaiIcon size={28} /></span>
       <h1>Buy me a chaya</h1>
-      <p class="lede">Built solo by {AUTHOR.name} for KTU students — free, no paywalls, no sign-up. Hosting and exam-week traffic cost money; if KTUPredict saved you time, a ₹20 chaya helps keep new forecasts coming.</p>
+      <p class="lede">Built solo by {AUTHOR.name} for KTU students — free, no paywalls, no sign-up. Building new forecasts, worked guides, and practice papers takes late nights; if KTUPredict saved you time, a ₹20 chaya keeps them coming.</p>
     </header>
 
     <section class="payment" aria-labelledby="pay-heading">
       <div class="payment-details">
         <h2 id="pay-heading">Send a tip via UPI</h2>
-        <p>Even ₹20 from a few students each exam covers server and build costs for the semester.</p>
+        <p>Every ₹20 goes directly toward keeping forecasts, practice papers, and study guides free for the next exam wave.</p>
         <div id="tip-options" hidden>
           <fieldset>
             <legend>Suggested amounts</legend>
@@ -66,6 +69,35 @@ const qr = `data:image/svg+xml,${encodeURIComponent(renderSVG(paymentUrl, { bord
       </figure>
     </section>
 
+    <section class="jar" aria-labelledby="jar-heading" data-jar-widget="full">
+      <div class="jar-head">
+        <div class="jar-title-group">
+          <h2 id="jar-heading" data-jar-title>{jar.label}</h2>
+          <span class="jar-period" data-jar-period>{jar.period}</span>
+        </div>
+        <p class="jar-amount">
+          <strong data-jar-raised>{formatRupees(jar.raised)}</strong>
+          <span>of <span data-jar-goal>{formatRupees(jar.goal)}</span></span>
+        </p>
+      </div>
+      <div
+        class="jar-track"
+        role="progressbar"
+        aria-labelledby="jar-heading"
+        aria-valuemin="0"
+        aria-valuemax={jar.goal}
+        aria-valuenow={jar.raised}
+        data-jar-bar
+      >
+        <div class="jar-preview-fill" style={`width: ${defaultPreviewPct}%`} data-jar-preview-fill></div>
+        <div class="jar-fill" style={`width: ${jar.pct}%`} data-jar-fill></div>
+      </div>
+      <div class="jar-foot">
+        <p class="jar-summary" data-jar-summary>{jarSummaryText(jar)}</p>
+        <p class="jar-preview-note" data-jar-preview-note>{jarPreviewText(jar, defaultAmount)}</p>
+      </div>
+    </section>
+
     <div class="support-foot">
       <a class="back" href="/">Back to forecasts</a>
       <a class="star-repo" href={REPO_URL} rel="noopener noreferrer" target="_blank">
@@ -78,11 +110,35 @@ const qr = `data:image/svg+xml,${encodeURIComponent(renderSVG(paymentUrl, { bord
 
 <script>
   import { renderSVG } from 'uqr';
+  import { jarPreviewText } from '../lib/jar.ts';
+  import { getCurrentJarState, hydrateJar } from '../scripts/jar.ts';
 
   const options = document.getElementById('tip-options');
   const note = document.querySelector<HTMLInputElement>('#tip-note');
   const payLink = document.querySelector<HTMLAnchorElement>('#pay-link');
   const qr = document.querySelector<HTMLImageElement>('#pay-qr');
+  const previewFill = document.querySelector<HTMLElement>('[data-jar-preview-fill]');
+  const previewNote = document.querySelector<HTMLElement>('[data-jar-preview-note]');
+
+  const updateJarPreview = () => {
+    const raw = options?.querySelector<HTMLInputElement>('input[name="tip-amount"]:checked')?.value;
+    const tip = raw ? Number(raw) : null;
+    const state = getCurrentJarState();
+    if (previewNote) {
+      previewNote.textContent = jarPreviewText(state, tip);
+    }
+    if (previewFill) {
+      if (tip && Number.isFinite(tip) && tip > 0) {
+        const nextPct = Math.min(100, Math.round(((state.raised + tip) / Math.max(1, state.goal)) * 100));
+        previewFill.style.width = `${nextPct}%`;
+        previewFill.hidden = false;
+      } else {
+        previewFill.hidden = true;
+      }
+    }
+  };
+
+  void hydrateJar().then(updateJarPreview);
   if (options && note && payLink && qr) {
     const payment = new URL(payLink.href);
     const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent)
@@ -105,8 +161,12 @@ const qr = `data:image/svg+xml,${encodeURIComponent(renderSVG(paymentUrl, { bord
       payLink.href = appUrl;
       qr.src = `data:image/svg+xml,${encodeURIComponent(renderSVG(url, { border: 4, ecc: 'M' }))}`;
     };
-    options.addEventListener('input', updatePayment);
+    options.addEventListener('input', () => {
+      updatePayment();
+      updateJarPreview();
+    });
     updatePayment();
+    updateJarPreview();
     options.hidden = false;
   }
 
@@ -138,6 +198,83 @@ const qr = `data:image/svg+xml,${encodeURIComponent(renderSVG(paymentUrl, { bord
     border-radius: var(--r-sheet);
     background: var(--chai);
     color: var(--chai-fg);
+  }
+  .jar {
+    display: grid;
+    gap: 12px;
+    padding: 20px 24px;
+    border: 1px solid var(--line);
+    border-inline-start: 3px solid var(--chai);
+    border-radius: var(--r-sheet);
+    background: var(--surface);
+  }
+  .jar-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px 16px;
+  }
+  .jar-title-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 10px;
+  }
+  .jar-period {
+    font: 500 var(--fs-xs)/1.3 var(--mono);
+    color: var(--muted);
+  }
+  .jar-amount {
+    margin: 0;
+    font-size: var(--fs-xs);
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .jar-amount strong {
+    font: 700 var(--fs-lg)/1.2 var(--display);
+    color: var(--fg);
+  }
+  .jar-track {
+    position: relative;
+    height: 10px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    overflow: hidden;
+  }
+  .jar-fill, .jar-preview-fill {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    border-radius: inherit;
+    transition: width var(--t-mid) var(--ease);
+  }
+  .jar-preview-fill {
+    background: color-mix(in srgb, var(--chai) 38%, transparent);
+    z-index: 1;
+  }
+  .jar-preview-fill[hidden] {
+    display: none;
+  }
+  .jar-fill {
+    background: var(--chai);
+    z-index: 2;
+  }
+  .jar-foot {
+    display: grid;
+    gap: 4px;
+  }
+  .jar-summary {
+    margin: 0;
+    font-size: var(--fs-xs);
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  .jar-preview-note {
+    margin: 0;
+    font: 500 var(--fs-xs)/1.4 var(--mono);
+    color: var(--caution);
+    font-variant-numeric: tabular-nums;
   }
   .payment {
     display: grid;
