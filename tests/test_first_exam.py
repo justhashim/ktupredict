@@ -609,5 +609,47 @@ class FamilySourceAndWarningTests(unittest.TestCase):
         self.assertTrue(any(l.startswith("WARN ") for l in report([("X", result)])))
 
 
+class NoPredecessorPapersTests(unittest.TestCase):
+    OVR_NP = {"first_exam": True, "no_predecessor_papers": True, "reason": "No predecessor papers exist."}
+
+    def test_override_validation(self):
+        with tempfile.TemporaryDirectory() as t:
+            p = Path(t) / "o.json"
+            p.write_text(json.dumps({"X1": self.OVR_NP}))
+            self.assertTrue(load_overrides(p)["X1"]["no_predecessor_papers"])
+            for bad in ("yes", 1, None):
+                p.write_text(json.dumps({"X1": {"first_exam": True, "no_predecessor_papers": bad, "reason": "r"}}))
+                with self.assertRaises(OverrideError):
+                    load_overrides(p)
+            p.write_text(json.dumps({"X1": {"no_predecessor_papers": True, "waive": ["rule2_backtest"], "reason": "r"}}))
+            with self.assertRaises(OverrideError):
+                load_overrides(p)
+
+    def test_passes_without_syllabus_change_when_set1_and_set2_cover_all_topics(self):
+        ci = base()
+        subj = copy.deepcopy(ci.subject)
+        del subj["syllabus_change"]
+        course, result = build_course(with_(ci, subject=subj), None, self.OVR_NP)
+        self.assertTrue(result.passed, result.reasons)
+        self.assertEqual(course["status"], "live")
+        self.assertEqual(course["first_exam"], {
+            "reason": self.OVR_NP["reason"], "no_predecessor_papers": True,
+            "covered": 23, "of": 23, "model_left_out": 2,
+        })
+
+    def test_still_requires_model_and_full_coverage_and_no_own_papers(self):
+        ci = base()
+        subj = copy.deepcopy(ci.subject)
+        del subj["syllabus_change"]
+        _, no_model = build_course(with_(ci, subject=subj, papers=[]), None, self.OVR_NP)
+        self.assertFalse(no_model.passed)
+        _, no_set2 = build_course(with_(ci, subject=subj, practice=[]), None, self.OVR_NP)
+        self.assertFalse(no_set2.passed)
+        res = copy.deepcopy(ci.results)
+        res["papers"].append({"id": "PBCST504_DEC26", "label": "Dec 2026 PBCST504", "type": "regular", "course": "PBCST504"})
+        _, has_own = build_course(with_(ci, subject=subj, results=res), None, self.OVR_NP)
+        self.assertFalse(has_own.passed)
+
+
 if __name__ == "__main__":
     unittest.main()

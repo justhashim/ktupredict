@@ -42,6 +42,11 @@ def load_overrides(path: Path | None) -> dict[str, dict]:
             raise OverrideError(f"override for {code}: 'first_exam' must be true or false")
         if first and not (isinstance(o.get("reason"), str) and o["reason"].strip()):
             raise OverrideError(f"override for {code}: 'first_exam' needs a non-empty 'reason'")
+        no_pred = o.get("no_predecessor_papers", False)
+        if not isinstance(no_pred, bool):
+            raise OverrideError(f"override for {code}: 'no_predecessor_papers' must be true or false")
+        if no_pred and not first:
+            raise OverrideError(f"override for {code}: 'no_predecessor_papers' requires 'first_exam': true")
         young = o.get("young_course", False)
         if not isinstance(young, bool):
             raise OverrideError(f"override for {code}: 'young_course' must be true or false")
