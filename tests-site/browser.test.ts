@@ -454,6 +454,7 @@ test('header chai link fits 360px phones in one row and post-PDF chai nudge appe
   const nudgeBox = (await railChai.locator('a').boundingBox())!;
   assert.ok(nudgeBox.height >= 44, JSON.stringify(nudgeBox));
   await railChai.getByRole('link', { name: 'Buy me a chaya' }).click();
+  await page.locator('#copy-upi').waitFor({ state: 'visible' });
   assert.equal(new URL(page.url()).pathname, SUPPORT.url);
   const payment = new URL((await page.getByRole('link', { name: 'Open UPI app' }).getAttribute('href'))!);
   assert.equal(payment.protocol, 'upi:');
