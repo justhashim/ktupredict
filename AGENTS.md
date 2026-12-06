@@ -66,7 +66,7 @@ If practice PDFs or course exports changed, also check `pnpm run pdf` and any re
 
 Split your changes into logical, self-contained commits instead of a single catch-all commit (for example: data/catalogue updates, core logic/library changes, UI changes, and tests/docs). Write clear, imperative commit messages that explain what changed and why.
 
-## 5. Open a PR, Wait for CI, and Rebase-Merge
+## 5. Open a PR, Wait for CI, and Squash-Merge
 
 1. Push the branch and open a pull request linked to the issue (`Closes #<issue-number>` in the PR body):
    ```sh
@@ -77,9 +77,9 @@ Split your changes into logical, self-contained commits instead of a single catc
    ```sh
    gh pr checks --watch
    ```
-3. Once CI is green, rebase-merge the PR (never squash or create a merge commit unless explicitly requested) and delete the branch:
+3. Once CI is green, squash-merge the PR (never rebase or create a merge commit unless explicitly requested; the repository and `main` ruleset enforce squash-only merges) and delete the branch:
    ```sh
-   gh pr merge --rebase --delete-branch
+   gh pr merge --squash --delete-branch
    ```
 4. Sync local `main`:
    ```sh
