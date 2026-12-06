@@ -97,6 +97,10 @@ Students can follow new courses via browser Web Push alerts or WhatsApp and Tele
 
 - **Telegram / WhatsApp channel links**: set `PUBLIC_TELEGRAM_URL` and/or `PUBLIC_WHATSAPP_URL` (or edit `CHANNELS` in [`src/site.config.ts`](src/site.config.ts)) to show channel links on `/news/#alerts` and the home page.
 - **Telegram auto-posting**: add `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` as GitHub repository secrets. [`.github/workflows/notify-new-courses.yml`](.github/workflows/notify-new-courses.yml) posts newly added courses from `data/news.json` on `main`.
+- **Telegram interactive bot & DM alerts**:
+  1. Set `TELEGRAM_BOT_TOKEN` and a random `TELEGRAM_WEBHOOK_SECRET` via `pnpm exec wrangler secret put` (optionally set `TELEGRAM_BOT_USERNAME` in `wrangler.jsonc` `vars` for DM deep-links from inline search).
+  2. Enable inline mode in `@BotFather` (`/setinline`) and register commands + webhook with `TELEGRAM_BOT_TOKEN=… TELEGRAM_WEBHOOK_SECRET=… node scripts/setup_telegram_bot.mjs`.
+  3. DM course alerts reuse the `PUSH_SUBSCRIPTIONS` KV namespace (`tg:<chatId>`) and are dispatched alongside Web Push by [`.github/workflows/notify-new-courses.yml`](.github/workflows/notify-new-courses.yml).
 - **Browser Web Push**:
   1. Create a Cloudflare KV namespace (`pnpm exec wrangler kv namespace create PUSH_SUBSCRIPTIONS`) and bind it in [`wrangler.jsonc`](wrangler.jsonc) as `PUSH_SUBSCRIPTIONS`.
   2. Generate a P-256 VAPID keypair (`node -e "const {publicKey,privateKey}=require('crypto').generateKeyPairSync('ec',{namedCurve:'prime256v1'});const pub=publicKey.export({format:'jwk'});const priv=privateKey.export({format:'jwk'});const b64u=(x,y)=>Buffer.concat([Buffer.from([4]),Buffer.from(x,'base64url'),Buffer.from(y,'base64url')]).toString('base64url');console.log('VAPID_PUBLIC_KEY='+b64u(pub.x,pub.y));console.log('VAPID_PRIVATE_KEY='+priv.d)"`) and set `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, and `NOTIFY_API_TOKEN` via `pnpm exec wrangler secret put`.

@@ -124,6 +124,22 @@ function parseArgs(argv) {
   return out;
 }
 
+async function dispatchNotifyEndpoint(endpoint, label, notifyToken, payload) {
+  const res = await fetch(endpoint, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${notifyToken}`,
+    },
+    body: JSON.stringify(payload),
+  });
+  const text = await res.text();
+  if (!res.ok && res.status !== 503) {
+    throw new Error(`${label} dispatch failed (${res.status}): ${text}`);
+  }
+  console.log(`${label} response (${res.status}): ${text}`);
+}
+
 async function main() {
   const args = parseArgs(process.argv.slice(2));
   const siteUrl = (process.env.SITE_URL || DEFAULT_SITE_URL).replace(/\/+$/, '');
@@ -185,21 +201,11 @@ async function main() {
 
   const notifyToken = process.env.NOTIFY_API_TOKEN;
   if (notifyToken) {
-    const res = await fetch(`${siteUrl}/api/push/send`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${notifyToken}`,
-      },
-      body: JSON.stringify({ courses: enriched, force: args.force }),
-    });
-    const text = await res.text();
-    if (!res.ok && res.status !== 503) {
-      throw new Error(`Web Push dispatch failed (${res.status}): ${text}`);
-    }
-    console.log(`Web Push response (${res.status}): ${text}`);
+    const payload = { courses: enriched, force: args.force };
+    await dispatchNotifyEndpoint(`${siteUrl}/api/push/send`, 'Web Push', notifyToken, payload);
+    await dispatchNotifyEndpoint(`${siteUrl}/api/telegram/send`, 'Telegram DM', notifyToken, payload);
   } else {
-    console.log('Skipping Web Push (NOTIFY_API_TOKEN not set).');
+    console.log('Skipping Web Push and Telegram DM (NOTIFY_API_TOKEN not set).');
   }
 }
 
