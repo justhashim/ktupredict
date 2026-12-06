@@ -193,7 +193,7 @@ const description = course && review && reviewCombined
         <nav class="jump" aria-label="Jump to section">
           {review && <a class="exam-results-link" href={resultsPath(review)}>{review.sessionShort} exam results <span aria-hidden="true">↗</span></a>}
           {jumps.map((jump) => jump && <a href={`#${jump.id}`}>{jump.label}</a>)}
-          {!archive && <span class="jump-trend" data-course-trending={code} hidden>Trending with students (48h)</span>}
+          {!archive && <span class="jump-trend" data-course-trending={code} hidden>Trending with students (24h)</span>}
         </nav>
         </div>
         {(hasPapers || hasDocs) && (
@@ -266,7 +266,7 @@ const description = course && review && reviewCombined
         <nav class="course-links" aria-label="Course actions">
           <ShareButton href={waHref} title={shareName} url={pageUrl} surface="page" />
           {!archive && <a href={FORM.url} rel="noopener noreferrer" target="_blank">Request another course<span class="sr-only"> (opens in a new tab)</span></a>}
-          {!archive && <span class="course-trend" data-course-trending={code} hidden>Trending with students (48h)</span>}
+          {!archive && <span class="course-trend" data-course-trending={code} hidden>Trending with students (24h)</span>}
         </nav>
         {!archive && course.topics.length > 0 && (
           <div class="focus-bar" data-focus-bar role="region" aria-label="Focus session" hidden>
