@@ -37,3 +37,9 @@ export const SUPPORT = { url: '/support/', upiId: 'hashimmohammed212-1@oksbi' } 
 export const ADSENSE_CLIENT = 'ca-pub-1144336391214857';
 
 export const CONTACT_EMAIL = 'hashimmohammed212@gmail.com';
+
+/** Optional public channel URLs for course alerts. Override with PUBLIC_TELEGRAM_URL / PUBLIC_WHATSAPP_URL. */
+export const CHANNELS = {
+  telegram: '',
+  whatsapp: '',
+} as const;
