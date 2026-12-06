@@ -34,9 +34,5 @@
   "first_exam": true,
   "no_predecessor_papers": true,
   "reason": "First exam of this 2024-scheme course (Dec 2026). Neither PECST523 nor its 2019-scheme Data Analytics counterpart (CST325/CST322) has past papers on ktunotes or MBCET, and partial sibling CST466 Data Mining only fits 44% of the syllabus (missing Module 1 and Module 2)."
- },
- "UCHUT346": {
-  "young_course": true,
-  "reason": "This course has been examined three times (Nov 2025, Apr 2026, and May 2026 supplementary). The forecast uses all three UCHUT346 papers, the official model paper, and the syllabus, with every question checked by hand; mismatched HS300 (Principles of Management) was excluded."
  }
 }
