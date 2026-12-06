@@ -56,9 +56,9 @@ test('PostHog reverse proxy routes static assets and ingest calls while strippin
 });
 
 test('pickTrending keeps only courses with enough students and stays empty when too few qualify', () => {
-  assert.deepEqual(pickTrending([['A1', 40], ['B2', 90], ['C3', 5], ['D4', 4]]), ['B2', 'A1', 'C3']);
+  assert.deepEqual(pickTrending([['A1', 40], ['B2', 90], ['C3', 2], ['D4', 1]]), ['B2', 'A1', 'C3']);
   // Two courses above the bar is not a trend: say nothing
-  assert.deepEqual(pickTrending([['A1', 400], ['B2', 90], ['C3', 3]]), []);
+  assert.deepEqual(pickTrending([['A1', 400], ['B2', 90], ['C3', 1]]), []);
   assert.deepEqual(pickTrending([['A1', 20], ['B2', 20], ['C3', 20], ['D4', 20], ['E5', 20], ['F6', 20]]), ['A1', 'B2', 'C3', 'D4', 'E5']);
   assert.deepEqual(pickTrending([['home', 999], ['bad code', 99], ['', 50], 'junk', ['A1', '30'], ['B2', 30], ['C3', 30]]), ['A1', 'B2', 'C3']);
   assert.deepEqual(pickTrending(undefined), []);
@@ -88,6 +88,14 @@ test('trending asks PostHog for unique students per course page over exactly 24 
 
   const post = await worker.fetch(new Request(`${origin}/api/trending`, { method: 'POST' }), posthogEnv);
   assert.equal(post.status, 405);
+});
+
+test('trending does not cache empty results when too few courses qualify', async (t) => {
+  t.mock.method(globalThis, 'fetch', async () => Response.json({ results: [['PCCST503', 1]] }));
+  const res = await worker.fetch(new Request(`${origin}/api/trending`), posthogEnv);
+  assert.equal(res.status, 200);
+  assert.deepEqual(await res.json(), { courses: [] });
+  assert.equal(res.headers.get('Cache-Control'), 'no-store');
 });
 
 test('trending fails closed with an empty, uncached list', async (t) => {

@@ -4,7 +4,7 @@ import { handlePush } from './push.js';
 // Unique visitors, not views, so one student refreshing a page cannot make it trend.
 const TRENDING_MAX = 5;
 // Below these, the list says nothing true about other students, so it stays empty and the page shows Ready now.
-const TRENDING_MIN_STUDENTS = 5;
+const TRENDING_MIN_STUDENTS = 2;
 const TRENDING_MIN_COURSES = 3;
 const TRENDING_TTL = 900;
 // Course pages are /CODE/ (plus /study/CODE/... and /print/CODE/...). Lowercase pages such as /about/ never match.
@@ -32,7 +32,7 @@ async function trending(request, env, ctx) {
     return new Response(null, { status: 405, headers: { Allow: 'GET, HEAD', 'X-Robots-Tag': 'noindex' } });
   }
   const cache = globalThis.caches?.default;
-  const cacheKey = new Request(new URL('/api/trending', request.url));
+  const cacheKey = new Request(new URL('/api/trending?v=2', request.url));
   const hit = await cache?.match(cacheKey);
   if (hit) return hit;
   const fail = () => new Response(JSON.stringify({ courses: [] }), {
@@ -52,16 +52,19 @@ async function trending(request, env, ctx) {
     if (!r.ok) return fail();
     courses = pickTrending((await r.json())?.results);
   } catch { return fail(); }
+  const cacheControl = courses.length > 0
+    ? `public, max-age=${TRENDING_TTL}, stale-while-revalidate=${TRENDING_TTL * 4}`
+    : 'no-store';
   const res = new Response(JSON.stringify({ courses }), {
     headers: {
       'Content-Type': 'application/json',
-      'Cache-Control': `public, max-age=${TRENDING_TTL}, stale-while-revalidate=${TRENDING_TTL * 4}`,
+      'Cache-Control': cacheControl,
       'X-Robots-Tag': 'noindex',
       'X-Content-Type-Options': 'nosniff',
       'Referrer-Policy': 'strict-origin-when-cross-origin',
     },
   });
-  if (cache) {
+  if (cache && courses.length > 0) {
     const put = cache.put(cacheKey, res.clone());
     if (ctx?.waitUntil) ctx.waitUntil(put); else await put;
   }
