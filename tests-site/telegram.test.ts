@@ -289,3 +289,62 @@ test('/api/telegram/send dispatches matched DM alerts, cleans up 403/400 chats, 
   }), env);
   assert.deepEqual(await again.json(), { ok: true, sent: 0, skipped: 1, removed: 0, failed: 0 });
 });
+
+test('/jar Telegram command and quick-add buttons work only for TELEGRAM_ADMIN_CHAT_ID in private chat', async (t) => {
+  const kv = memoryKv();
+  const calls: { method: string; body: Record<string, any> }[] = [];
+  t.mock.method(globalThis, 'fetch', async (url: unknown, init?: RequestInit) => {
+    const method = String(url).split('/').pop() || '';
+    const body = JSON.parse(String(init?.body || '{}'));
+    calls.push({ method, body });
+    return Response.json({ ok: true, result: { message_id: 1 } });
+  });
+
+  const adminEnv = {
+    ...makeEnv(kv),
+    TELEGRAM_ADMIN_CHAT_ID: '999',
+  };
+  const postUpdate = (update: unknown) => worker.fetch(
+    new Request(`${origin}/api/telegram/webhook`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-Telegram-Bot-Api-Secret-Token': adminEnv.TELEGRAM_WEBHOOK_SECRET,
+      },
+      body: JSON.stringify(update),
+    }),
+    adminEnv,
+  );
+
+  // Non-admin user cannot view or mutate jar
+  await postUpdate({
+    update_id: 100,
+    message: { message_id: 1, chat: { id: 123, type: 'private' }, text: '/jar +20' },
+  });
+  assert.equal(await kv.get('jar:state'), null);
+  assert.equal(calls.length, 0);
+
+  // Admin adds +20 via /jar command
+  await postUpdate({
+    update_id: 101,
+    message: { message_id: 2, chat: { id: 999, type: 'private' }, text: '/jar +20' },
+  });
+  const afterCmd = JSON.parse((await kv.get('jar:state'))!);
+  assert.equal(afterCmd.raised, 135);
+  assert.equal(afterCmd.supporters, 6);
+  assert.match(calls[0].body.text, /₹135<\/b> \/ ₹500/);
+
+  // Admin taps +₹40 quick-add inline button
+  await postUpdate({
+    update_id: 102,
+    callback_query: {
+      id: 'cq-jar-1',
+      data: 'jar:add:40',
+      message: { message_id: 2, chat: { id: 999, type: 'private' } },
+    },
+  });
+  const afterTap = JSON.parse((await kv.get('jar:state'))!);
+  assert.equal(afterTap.raised, 175);
+  assert.equal(afterTap.supporters, 7);
+  assert.equal(calls.some((c) => c.method === 'editMessageText' && /₹175<\/b>/.test(c.body.text)), true);
+});

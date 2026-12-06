@@ -272,6 +272,11 @@ test('chai links point to the local UPI support page and stay in the same tab', 
   assert.equal((support.match(/name="tip-amount"/g) ?? []).length, 3);
   assert.match(support, /id="tip-note"[^>]*value="KTUPredict Chaya"/);
   assert.doesNotMatch(support, /class="desktop-payment"[\s\S]*id="copy-upi"/);
+  assert.match(support, /data-jar-widget="full"/);
+  assert.match(support, /role="progressbar"/);
+  assert.ok(support.indexOf('class="payment"') < support.indexOf('data-jar-widget="full"'));
+  assert.match(readPage('PCCST502'), /data-jar-widget="compact"/);
+  assert.match(readPage('about'), /data-jar-widget="compact"/);
 });
 
 test('request and share links that open a new tab say so to screen readers', () => {
