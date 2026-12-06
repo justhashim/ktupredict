@@ -454,6 +454,7 @@ test('header chai link fits 360px phones in one row and post-PDF chai nudge appe
   const nudgeBox = (await railChai.locator('a').boundingBox())!;
   assert.ok(nudgeBox.height >= 44, JSON.stringify(nudgeBox));
   await railChai.getByRole('link', { name: 'Buy me a chaya' }).click();
+  await page.locator('#copy-upi').waitFor({ state: 'visible' });
   assert.equal(new URL(page.url()).pathname, SUPPORT.url);
   const payment = new URL((await page.getByRole('link', { name: 'Open UPI app' }).getAttribute('href'))!);
   assert.equal(payment.protocol, 'upi:');
@@ -990,18 +991,27 @@ test('Chaya Jar stays below payment on /support/, previews tip impact, and hides
     assert.match(await page.locator('[data-jar-summary]').innerText(), /14 of 25 chayas in the jar/);
     const paymentTop = await page.locator('.payment').evaluate((el) => el.getBoundingClientRect().top);
     const jarTop = await page.locator('.jar').evaluate((el) => el.getBoundingClientRect().top);
-    assert.ok(paymentTop < jarTop, 'UPI payment card sits above the jar on /support/');
+    assert.ok(paymentTop < jarTop, 'UPI payment card sits above the jar on 360px mobile');
 
     assert.match(await page.locator('[data-jar-preview-note]').innerText(), /\+1 chaya → 15\/25 chayas \(60%\)/);
+    assert.equal(await page.locator('[data-jar-preview-group]').isVisible(), true);
     await page.getByText('₹40', { exact: true }).click();
     assert.match(await page.locator('[data-jar-preview-note]').innerText(), /\+2 chayas → 16\/25 chayas \(64%\)/);
     await page.getByText('Any amount', { exact: true }).click();
     assert.match(await page.locator('[data-jar-preview-note]').innerText(), /Any amount nudges the jar closer to 25 chayas/);
+    assert.equal(await page.locator('[data-jar-preview-group]').isVisible(), false);
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+
+    await page.setViewportSize({ width: 1100, height: 800 });
+    const payBox = (await page.locator('.payment').boundingBox())!;
+    const jarBox = (await page.locator('.jar').boundingBox())!;
+    assert.ok(jarBox.x >= payBox.x + payBox.width - 1, 'literal jar sits beside the payment card on desktop');
+    assert.ok(Math.abs(jarBox.y - payBox.y) < 10, 'payment and jar cards align at top on desktop');
 
     await page.goto(`${base}/PCCST502/`);
     const compact = page.locator('[data-jar-widget="compact"]');
     await compact.waitFor({ state: 'visible' });
+    assert.equal(await compact.locator('.jar-svg').isVisible(), true);
     assert.match(await compact.innerText(), /14 \/ 25 chayas \(₹280 of ₹500\)/);
   } finally {
     await page.close();
