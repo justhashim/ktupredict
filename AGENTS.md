@@ -122,3 +122,15 @@ Every review reports these three results, each as marks out of the paper's total
 - Transcribe every sub-question from the scanned paper, both Part B options included, and check the transcription against the scan.
 - Have two scorers judge the paper independently (e.g. two subagents that can't see each other's output). Settle every disagreement against the topic notes and the actual set questions.
 - Pin the per-section scores for all three results in `tests-site/exam-results.test.ts`, then run the full verification suite.
+
+# Gate Failures and Off-Syllabus Predecessors
+
+Follow these rules whenever a course fails the export gate (`SKIP` in `exporter`) or draws on an older syllabus with off-syllabus material:
+
+1. **Redo failing courses until they pass the gate.** If a subject fails to pass any gate check (paper count, Rule 2 backtest gain, holdout floor, garble threshold, or Set 1 fillability), do not leave it skipped or force it live with misleading metrics — rework the forecast in another way until it passes cleanly:
+   - Transcribe scanned past papers, model papers, and missing OCR questions (`pyq/img/`, `model/img/`, `notes/img/`).
+   - Drop mismatched predecessor courses (`--skip-old`) when an older course's syllabus does not fit.
+   - Refine topic splits, families, notes mapping, `rank_method`, or `priority` overrides.
+   - Extract verified practice questions from CET SAC internals, sibling courses, or ktunotes notes into `practice-sources/questions.json` so Set 1 and Set 2 are complete and syllabus-aligned.
+   - Switch to the matching syllabus-led tier (`first_exam`, `young_course`, or `old_syllabus_off`) when historical papers are sparse or from a shifted syllabus.
+2. **Do not display past-paper stats when the old syllabus has off-syllabus content.** When predecessor papers include `OFF_SYLLABUS` content that distorts the rolling backtest (for example, `PECST522` replacing 2019-scheme Module 5 ML with Reinforcement Learning), mark `"old_syllabus_off": true` with a `"reason"` in `exporter/data/overrides.json` so past-paper accuracy stats (`headline`, `confidence.backtest`, past-paper frequency bars, and `Results` past-paper test cards) are hidden while keeping the topic ranking, real PYQs, and both practice sets.

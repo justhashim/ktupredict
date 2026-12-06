@@ -11,7 +11,7 @@
  "semester": "S5",
  "scheme": "2024",
  "status": "live",
- "generated": "2026-12-05",
+ "generated": "2026-12-07",
  "skill_version": null,
  "pattern": {
   "part_a": 8,
@@ -20,23 +20,7 @@
   "modules": 4,
   "total": 60
  },
- "headline": {
-  "n": 19,
-  "of": 35,
-  "score": 40,
-  "random": 41,
-  "total": 60,
-  "basis": "backtest",
-  "share": "60%",
-  "holdout": {
-   "paper": "Model Paper Nov 2026",
-   "share": "60%",
-   "pct": 85.0,
-   "random_pct": 72.39999999999999,
-   "gain_pp": 8.058333333333335,
-   "optimistic": false
-  }
- },
+ "headline": null,
  "topics": [
   {
    "rank": 1,
@@ -240,7 +224,14 @@
      "text": "Consider the following statements: a) Everyone who loves all animals is loved by someone. b) Anyone who kills an animal is loved by no one. c) Jack loves all animals. d) Either Jack or Curiosity killed the cat, who is named Tuna. Represent the sentences using First Order Logic. Answer the following question using proof by resolution: \"Did Curiosity kill the cat?\""
     }
    ],
-   "past_total": 16
+   "past_total": 16,
+   "practice_questions": [
+    {
+     "session": "KTUNOTES Module 3 Notes (Worked Examples)",
+     "marks": 3,
+     "text": "Represent the following sentences in First-Order Logic (FOL): (1) All birds fly. (2) Every man respects his parent. (3) Some boys play cricket. (4) Not all students like both Mathematics and Science."
+    }
+   ]
   },
   {
    "rank": 3,
@@ -352,6 +343,13 @@
      "session": "Model Paper Nov 2026",
      "marks": 9,
      "text": "Explain the need for generalization in reinforcement learning. Discuss feature-based representation, function approximation, and state abstraction."
+    }
+   ],
+   "practice_questions": [
+    {
+     "session": "KTUNOTES Module 4 Notes (Model Questions & Self-Test)",
+     "marks": 3,
+     "text": "Name the problem when a car trained to stay in the road centre later crashes at the edge, and state its solution."
     }
    ]
   },
@@ -586,7 +584,14 @@
      "text": "What do you mean by Conjunctive Normal Form? List the steps for converting a propositional logic statement to CNF. Convert (P -> Q) -> ((Q -> R) -> (P -> R)) to CNF using these rules."
     }
    ],
-   "past_total": 11
+   "past_total": 11,
+   "practice_questions": [
+    {
+     "session": "KTUNOTES Module 3 Notes (Worked Examples)",
+     "marks": 3,
+     "text": "Convert the propositional sentence B1,1 <-> (P1,2 OR P2,1) into Conjunctive Normal Form (CNF), showing each conversion step."
+    }
+   ]
   },
   {
    "rank": 8,
@@ -614,6 +619,13 @@
      "session": "Model Paper Nov 2026",
      "marks": 9,
      "text": "Differentiate passive reinforcement learning and active reinforcement learning with suitable examples. Explain exploration and exploitation in active RL."
+    }
+   ],
+   "practice_questions": [
+    {
+     "session": "KTUNOTES Module 4 Notes (Model Questions & Self-Test)",
+     "marks": 3,
+     "text": "Why can Adaptive Dynamic Programming (ADP) not be used directly for backgammon?"
     }
    ]
   },
@@ -828,7 +840,14 @@
      "text": "Find a most general unifier for the set W = {P(a, x, f(g(y))), P(z, f(z), f(u))}."
     }
    ],
-   "past_total": 9
+   "past_total": 9,
+   "practice_questions": [
+    {
+     "session": "KTUNOTES Module 3 Notes (Worked Examples)",
+     "marks": 3,
+     "text": "Find the Most General Unifier (MGU), or state why unification fails, for: (1) P(x) and P(y), (2) P(x, x) and P(y, z), (3) P(x, f(y)) and P(Joe, z), (4) P(f(x)) and P(x), (5) P(x) OR Q(Jane) and P(Bill) OR Q(y)."
+    }
+   ]
   },
   {
    "rank": 12,
@@ -1124,6 +1143,28 @@
      "session": "Model Paper Nov 2026",
      "marks": 9,
      "text": "Differentiate passive reinforcement learning and active reinforcement learning with suitable examples. Explain exploration and exploitation in active RL."
+    }
+   ],
+   "practice_questions": [
+    {
+     "session": "KTUNOTES Module 4 Notes (Model Questions & Self-Test)",
+     "marks": 3,
+     "text": "Given Q(s, a) = 1.0, alpha = 0.1, R = 0, gamma = 0.9, and max Q(s', a') = 2.0, compute the new Q(s, a) using Q-learning."
+    },
+    {
+     "session": "KTUNOTES Module 4 Notes (Model Questions & Self-Test)",
+     "marks": 9,
+     "text": "Explain exploration versus exploitation in active reinforcement learning, covering greedy agents, GLIE, and the exploration function f(u, n)."
+    },
+    {
+     "session": "KTUNOTES Module 4 Notes (Model Questions & Self-Test)",
+     "marks": 3,
+     "text": "What does GLIE (Greedy in the Limit of Infinite Exploration) guarantee in active reinforcement learning?"
+    },
+    {
+     "session": "KTUNOTES Module 4 Notes (Model Questions & Self-Test)",
+     "marks": 3,
+     "text": "Which approach to safe exploration optimises the worst case, and how is its policy defined?"
     }
    ]
   },
@@ -1603,7 +1644,19 @@
      "file": null
     }
    ],
-   "marks": 0
+   "marks": 0,
+   "practice_questions": [
+    {
+     "session": "KTUNOTES Module 4 Notes (Model Questions & Self-Test)",
+     "marks": 3,
+     "text": "Given three actions with values Q = 1, 2, 3, compute the softmax action probabilities for beta = 0 and beta = 1, and state what happens for large beta."
+    },
+    {
+     "session": "KTUNOTES Module 4 Notes (Model Questions & Self-Test)",
+     "marks": 3,
+     "text": "What does the parameter beta control in the softmax stochastic policy?"
+    }
+   ]
   },
   {
    "rank": 25,
@@ -1809,7 +1862,19 @@
      "file": null
     }
    ],
-   "marks": 0
+   "marks": 0,
+   "practice_questions": [
+    {
+     "session": "KTUNOTES Module 4 Notes (Model Questions & Self-Test)",
+     "marks": 3,
+     "text": "Which is brittle: imitation learning or inverse reinforcement learning (IRL), and why?"
+    },
+    {
+     "session": "KTUNOTES Module 4 Notes (Model Questions & Self-Test)",
+     "marks": 9,
+     "text": "Explain apprenticeship learning, imitation learning, and inverse reinforcement learning, including feature matching and their limitations."
+    }
+   ]
   },
   {
    "rank": 29,
@@ -1976,6 +2041,13 @@
      "marks": 4,
      "text": "Discuss local search in CSPs using the example of the 4-queens problem."
     }
+   ],
+   "practice_questions": [
+    {
+     "session": "KTUNOTES Module 1 Notes (Examples & Tutorial)",
+     "marks": 3,
+     "text": "Give the state-space formulation (states, initial state, actions, goal test, and path cost) of the toy Vacuum World problem."
+    }
    ]
   },
   {
@@ -2127,6 +2199,13 @@
      "marks": 7,
      "text": "Explain any two real-world problems with all components."
     }
+   ],
+   "practice_questions": [
+    {
+     "session": "KTUNOTES Module 1 Notes (Examples & Tutorial)",
+     "marks": 3,
+     "text": "Formulate a touring problem (such as visiting all 20 cities in Romania) and explain how it differs from the Travelling Salesperson Problem (TSP)."
+    }
    ]
   }
  ],
@@ -2152,15 +2231,6 @@
    },
    {
     "n": "3",
-    "text": "Formulate the following problem as a CSP. Class scheduling: There is a fixed number of professors and classrooms, a list of classes to be offered, and a list of possible time slots for classes. Each professor has a set of classes that he or she can teach.",
-    "marks": 3,
-    "seen": [
-     "Model Paper Nov 2026"
-    ],
-    "topic_rank": 25
-   },
-   {
-    "n": "4",
     "text": "State how move ordering affects the number of nodes explored by Alpha-Beta pruning.",
     "marks": 3,
     "seen": [
@@ -2169,22 +2239,30 @@
     "topic_rank": 9
    },
    {
+    "n": "4",
+    "text": "Compare informed and uninformed search.",
+    "marks": 3,
+    "seen": [
+     "May 2026 CST401"
+    ],
+    "topic_rank": 1
+   },
+   {
     "n": "5",
+    "text": "Find the Most General Unifier (MGU), or state why unification fails, for: (1) P(x) and P(y), (2) P(x, x) and P(y, z), (3) P(x, f(y)) and P(Joe, z), (4) P(f(x)) and P(x), (5) P(x) OR Q(Jane) and P(Bill) OR Q(y).",
+    "marks": 3,
+    "seen": [],
+    "source": "KTUNOTES Module 3 Notes (Worked Examples)",
+    "topic_rank": 11
+   },
+   {
+    "n": "6",
     "text": "Prove, or find a counter example to, the following assertion: If alpha |= gamma or beta |= gamma (or both) then (alpha AND beta) |= gamma.",
     "marks": 3,
     "seen": [
      "Apr 2025 CST401"
     ],
     "topic_rank": 15
-   },
-   {
-    "n": "6",
-    "text": "Find the MGU of (knows(Richard, x), knows(Richard, John)).",
-    "marks": 3,
-    "seen": [
-     "Model Paper Nov 2026"
-    ],
-    "topic_rank": 11
    },
    {
     "n": "7",
@@ -2197,12 +2275,11 @@
    },
    {
     "n": "8",
-    "text": "Name three real-world applications of Reinforcement Learning and the technique used in each.",
+    "text": "Given Q(s, a) = 1.0, alpha = 0.1, R = 0, gamma = 0.9, and max Q(s', a') = 2.0, compute the new Q(s, a) using Q-learning.",
     "marks": 3,
-    "seen": [
-     "Model Paper Nov 2026"
-    ],
-    "topic_rank": 20
+    "seen": [],
+    "source": "KTUNOTES Module 4 Notes (Model Questions & Self-Test)",
+    "topic_rank": 16
    }
   ],
   "B": [
@@ -2248,6 +2325,26 @@
      [
       {
        "n": "11a",
+       "text": "Formulate the following problem as a CSP. Class scheduling: There is a fixed number of professors and classrooms, a list of classes to be offered, and a list of possible time slots for classes. Each professor has a set of classes that he or she can teach.",
+       "marks": 5,
+       "seen": [
+        "May 2024 CST401"
+       ],
+       "topic_rank": 25
+      },
+      {
+       "n": "11b",
+       "text": "Discuss local search in CSPs using the example of the 4-queens problem.",
+       "marks": 4,
+       "seen": [
+        "Jun 2024 AIT307"
+       ],
+       "topic_rank": 5
+      }
+     ],
+     [
+      {
+       "n": "12a",
        "text": "Explain the algorithm for depth limited search with an example.",
        "marks": 5,
        "seen": [
@@ -2256,22 +2353,11 @@
        "topic_rank": 21
       },
       {
-       "n": "11b",
-       "text": "Give a precise formulation (components) of the following constraint satisfaction problem: Class scheduling: There is a fixed number of professors and classrooms, a list of classes to be offered, and a list of possible time slots for classes. Each professor has a set of classes that he or she can teach.",
+       "n": "12b",
+       "text": "Illustrate the working of Alpha-beta pruning.",
        "marks": 4,
        "seen": [
-        "May 2026 CST401"
-       ],
-       "topic_rank": 25
-      }
-     ],
-     [
-      {
-       "n": "12",
-       "text": "Apply alpha-beta pruning to this tree (searching left to right, with A as a MAX node). Which nodes or subtrees get pruned, and what is the final value returned at the root? (Figure: Game tree with MAX root A -> MIN (B, C); B -> MAX (D, E); C -> MAX (F, G); D -> MIN (H, I); E -> MIN (J, K); F -> MIN (L, M); G -> MIN (N, O, P); leaves H=[8, 7], I=[9, 2, 11], J=[8], K=[10, 3], L=[12, 4, 6], M=[9], N=[6], O=[14, 12], P=[20, 10, 2].)",
-       "marks": 9,
-       "seen": [
-        "Model Paper Nov 2026"
+        "May 2025 AIT307"
        ],
        "topic_rank": 9
       }
@@ -2295,12 +2381,11 @@
      [
       {
        "n": "14",
-       "text": "Consider a 4x4 cave with a Wumpus, a treasure and a player. (1) Give the diagrammatic representation of the cave environment. (2) List the PEAS description for Wumpus World. (3) Explain the task environment and characteristics of Wumpus World. (4) Derive the axiom on how the Wumpus world is designed.",
+       "text": "Explain the propositional resolution algorithm (PL-RESOLUTION) by contradiction, and trace the four steps to convert B1,1 <-> (P1,2 OR P2,1) into Conjunctive Normal Form (CNF).",
        "marks": 9,
-       "seen": [
-        "Model Paper Nov 2026"
-       ],
-       "topic_rank": 23
+       "seen": [],
+       "source": "KTUNOTES Module 3 Notes (Worked Examples)",
+       "topic_rank": 7
       }
      ]
     ]
@@ -2311,6 +2396,16 @@
      [
       {
        "n": "15",
+       "text": "Compare Q-learning and SARSA, including their update equations, off-policy versus on-policy learning, behaviour under exploration, and a worked numerical example.",
+       "marks": 9,
+       "seen": [],
+       "source": "KTUNOTES Module 4 Notes (Model Questions & Self-Test)",
+       "topic_rank": 16
+      }
+     ],
+     [
+      {
+       "n": "16",
        "text": "Explain the need for generalization in reinforcement learning. Discuss feature-based representation, function approximation, and state abstraction.",
        "marks": 9,
        "seen": [
@@ -2318,23 +2413,219 @@
        ],
        "topic_rank": 4
       }
-     ],
+     ]
+    ]
+   }
+  ]
+ },
+ "backup": {
+  "A": [
+   {
+    "n": "1",
+    "text": "Give the state-space formulation (states, initial state, actions, goal test, and path cost) of the toy Vacuum World problem.",
+    "marks": 3,
+    "seen": [],
+    "source": "KTUNOTES Module 1 Notes (Examples & Tutorial)",
+    "topic_rank": 31
+   },
+   {
+    "n": "2",
+    "text": "Formulate a touring problem (such as visiting all 20 cities in Romania) and explain how it differs from the Travelling Salesperson Problem (TSP).",
+    "marks": 3,
+    "seen": [],
+    "source": "KTUNOTES Module 1 Notes (Examples & Tutorial)",
+    "topic_rank": 35
+   },
+   {
+    "n": "3",
+    "text": "List the differences between tree search algorithm and graph search algorithm.",
+    "marks": 3,
+    "seen": [
+     "May 2024 CST401"
+    ],
+    "topic_rank": 1
+   },
+   {
+    "n": "4",
+    "text": "Discuss Minimum Remaining Value (MRV) Heuristic in CSP.",
+    "marks": 3,
+    "seen": [
+     "Nov 2024 CST401"
+    ],
+    "topic_rank": 5
+   },
+   {
+    "n": "5",
+    "text": "Represent the following sentences in First-Order Logic (FOL): (1) All birds fly. (2) Every man respects his parent. (3) Some boys play cricket. (4) Not all students like both Mathematics and Science.",
+    "marks": 3,
+    "seen": [],
+    "source": "KTUNOTES Module 3 Notes (Worked Examples)",
+    "topic_rank": 2
+   },
+   {
+    "n": "6",
+    "text": "Convert the propositional sentence B1,1 <-> (P1,2 OR P2,1) into Conjunctive Normal Form (CNF), showing each conversion step.",
+    "marks": 3,
+    "seen": [],
+    "source": "KTUNOTES Module 3 Notes (Worked Examples)",
+    "topic_rank": 7
+   },
+   {
+    "n": "7",
+    "text": "If alpha = 0.5, old U(s) = 0.4, R = -0.04, gamma = 1, and U(s') = 0.8, calculate the new U(s) by temporal-difference (TD) learning.",
+    "marks": 3,
+    "seen": [],
+    "source": "KTUNOTES Module 4 Notes (Model Questions & Self-Test)",
+    "topic_rank": 8
+   },
+   {
+    "n": "8",
+    "text": "For the exploration function f(u, n) with optimistic reward R+ = 2 and visit threshold N_e = 4, compute f(0.6, 2) and f(0.6, 4).",
+    "marks": 3,
+    "seen": [],
+    "source": "KTUNOTES Module 4 Notes (Model Questions & Self-Test)",
+    "topic_rank": 16
+   }
+  ],
+  "B": [
+   {
+    "module": 1,
+    "options": [
      [
       {
-       "n": "16",
-       "text": "Differentiate passive reinforcement learning and active reinforcement learning with suitable examples. Explain exploration and exploitation in active RL.",
+       "n": "9",
+       "text": "Explain the four approaches to defining Artificial Intelligence: Acting Humanly, Thinking Humanly, Thinking Rationally and Acting Rationally, with suitable examples for each approach.",
        "marks": 9,
        "seen": [
         "Model Paper Nov 2026"
        ],
+       "topic_rank": 10
+      }
+     ],
+     [
+      {
+       "n": "10",
+       "text": "Distinguish between toy problems and real-world problems in AI, and explain the 8-puzzle and 8-queens formulations (incremental versus complete-state) along with how the choice of formulation reduces the state space.",
+       "marks": 9,
+       "seen": [],
+       "source": "KTUNOTES Module 1 Notes (Examples & Tutorial)",
+       "topic_rank": 31
+      }
+     ]
+    ]
+   },
+   {
+    "module": 2,
+    "options": [
+     [
+      {
+       "n": "11",
+       "text": "Apply alpha-beta pruning to this tree (searching left to right, with A as a MAX node). Which nodes or subtrees get pruned, and what is the final value returned at the root? (Figure: Game tree with MAX root A -> MIN (B, C); B -> MAX (D, E); C -> MAX (F, G); D -> MIN (H, I); E -> MIN (J, K); F -> MIN (L, M); G -> MIN (N, O, P); leaves H=[8, 7], I=[9, 2, 11], J=[8], K=[10, 3], L=[12, 4, 6], M=[9], N=[6], O=[14, 12], P=[20, 10, 2].)",
+       "marks": 9,
+       "seen": [
+        "Model Paper Nov 2026"
+       ],
+       "topic_rank": 9
+      }
+     ],
+     [
+      {
+       "n": "12",
+       "text": "For the following figure S is the start state and G is the goal state. Show the order in which nodes are explored, solution path and path cost for the A* algorithm. Explain the A* algorithm (in case of tie use lexicographic order). (Figure: Undirected weighted graph with heuristic values S (H=2), A (H=2), B (H=2), C (H=1), D (H=8), E (H=3), F (H=9), G (H=0), H (H=2); edges S-A=10, S-B=4, A-C=9, A-D=15, B-C=8, C-D=7, C-E=9, D-H=6, E-F=8, E-G=5, F-G=10, F-H=6.)",
+       "marks": 9,
+       "seen": [
+        "Model Paper Nov 2026"
+       ],
+       "topic_rank": 1
+      }
+     ]
+    ]
+   },
+   {
+    "module": 3,
+    "options": [
+     [
+      {
+       "n": "13",
+       "text": "Consider a 4x4 cave with a Wumpus, a treasure and a player. (1) Give the diagrammatic representation of the cave environment. (2) List the PEAS description for Wumpus World. (3) Explain the task environment and characteristics of Wumpus World. (4) Derive the axiom on how the Wumpus world is designed.",
+       "marks": 9,
+       "seen": [
+        "Model Paper Nov 2026"
+       ],
+       "topic_rank": 23
+      }
+     ],
+     [
+      {
+       "n": "14",
+       "text": "The law says that it is a crime for an American to sell weapons to hostile nations. The country Nono, an enemy of America, has some missiles, and all of its missiles were sold to it by Col. West, who is an American. Prove Criminal(West) using Backward Chaining, showing the AND-OR proof tree, subgoals, and variable bindings.",
+       "marks": 9,
+       "seen": [],
+       "source": "KTUNOTES Module 3 Notes (Worked Examples)",
+       "topic_rank": 26
+      }
+     ]
+    ]
+   },
+   {
+    "module": 4,
+    "options": [
+     [
+      {
+       "n": "15a",
+       "text": "In which reinforcement learning method is no transition model used for either learning or action selection? Briefly explain why.",
+       "marks": 3,
+       "seen": [],
+       "source": "KTUNOTES Module 4 Notes (Model Questions & Self-Test)",
+       "topic_rank": 16
+      },
+      {
+       "n": "15b",
+       "text": "Name the problem when a car trained to stay in the road centre later crashes at the edge, and state its solution.",
+       "marks": 3,
+       "seen": [],
+       "source": "KTUNOTES Module 4 Notes (Model Questions & Self-Test)",
+       "topic_rank": 4
+      },
+      {
+       "n": "15c",
+       "text": "Given three actions with values Q = 1, 2, 3, compute the softmax action probabilities for beta = 0 and beta = 1, and state what happens for large beta.",
+       "marks": 3,
+       "seen": [],
+       "source": "KTUNOTES Module 4 Notes (Model Questions & Self-Test)",
+       "topic_rank": 24
+      }
+     ],
+     [
+      {
+       "n": "16a",
+       "text": "What is the difference between the utility function U(s) and the action-utility function Q(s, a)?",
+       "marks": 3,
+       "seen": [],
+       "source": "KTUNOTES Module 4 Notes (Model Questions & Self-Test)",
        "topic_rank": 8
+      },
+      {
+       "n": "16b",
+       "text": "Why does direct utility estimation converge slowly compared to Adaptive Dynamic Programming (ADP)?",
+       "marks": 3,
+       "seen": [],
+       "source": "KTUNOTES Module 4 Notes (Model Questions & Self-Test)",
+       "topic_rank": 8
+      },
+      {
+       "n": "16c",
+       "text": "Write the potential-based shaping reward formula and state its key property.",
+       "marks": 3,
+       "seen": [],
+       "source": "KTUNOTES Module 4 Notes (Model Questions & Self-Test)",
+       "topic_rank": 4
       }
      ]
     ]
    }
   ]
  },
- "backup": null,
  "module_notes": [],
  "confidence": {
   "papers_used": [
@@ -2349,44 +2640,8 @@
    "May 2026 CST401",
    "Model Paper Nov 2026"
   ],
-  "basis": "backtest",
-  "backtest": {
-   "20%": {
-    "mean": 0.23857142857142857,
-    "worst": 0.09,
-    "random": 0.24823571428571428
-   },
-   "30%": {
-    "mean": 0.37857142857142856,
-    "worst": 0.23,
-    "random": 0.3610285714285714
-   },
-   "40%": {
-    "mean": 0.5571428571428572,
-    "worst": 0.4,
-    "random": 0.4647428571428572
-   },
-   "50%": {
-    "mean": 0.6228571428571429,
-    "worst": 0.48,
-    "random": 0.5700285714285714
-   },
-   "60%": {
-    "mean": 0.6671428571428571,
-    "worst": 0.54,
-    "random": 0.6781857142857143
-   },
-   "70%": {
-    "mean": 0.73,
-    "worst": 0.6,
-    "random": 0.7747285714285714
-   },
-   "80%": {
-    "mean": 0.7728571428571429,
-    "worst": 0.68,
-    "random": 0.8636214285714285
-   }
-  },
+  "basis": null,
+  "backtest": {},
   "counts": {
    "papers": 10,
    "questions": 278
@@ -2394,40 +2649,62 @@
  },
  "pdf": {
   "set1": "/pdf/PECST522-set1.pdf",
-  "set2": null
+  "set2": "/pdf/PECST522-set2.pdf"
  },
  "practice": {
   "basis": "syllabus-led practice",
-  "sources": [],
+  "sources": [
+   {
+    "label": "KTUNOTES Module 1 Notes (Examples & Tutorial)",
+    "course": "PECST522",
+    "kind": "notes"
+   },
+   {
+    "label": "KTUNOTES Module 4 Notes (Model Questions & Self-Test)",
+    "course": "PECST522",
+    "kind": "notes"
+   },
+   {
+    "label": "KTUNOTES Module 3 Notes (Worked Examples)",
+    "course": "PECST522",
+    "kind": "notes"
+   }
+  ],
+  "study_plan": [
+   {
+    "module": 1,
+    "primary": "explain or recall; explain or recall",
+    "backup": "diagnose or decide"
+   },
+   {
+    "module": 2,
+    "primary": "explain or recall; explain or recall",
+    "backup": "explain or recall; explain or recall"
+   },
+   {
+    "module": 3,
+    "primary": "derive or verify",
+    "backup": "Explain PL-RESOLUTION by contradiction and convert a sentence to CNF step by step"
+   },
+   {
+    "module": 4,
+    "primary": "Compare Q-learning and SARSA update rules, exploration behaviour, and a numerical example",
+    "backup": "explain or recall"
+   }
+  ],
   "uncovered": [
    {
     "module": 1,
     "topics": [
      {
-      "rank": 31,
-      "name": "Example Problems: Vacuum World, 8-Puzzle and 8-Queens"
-     },
-     {
       "rank": 33,
       "name": "Foundations and History of AI"
-     },
-     {
-      "rank": 35,
-      "name": "Real-World Problems (Route Finding, TSP, VLSI, Robot Navigation)"
      }
     ]
    },
    {
     "module": 2,
     "topics": [
-     {
-      "rank": 13,
-      "name": "CSP Constraint Propagation: Node, Arc (AC-3), Path, K-Consistency and Global Constraints"
-     },
-     {
-      "rank": 17,
-      "name": "Uninformed Search: BFS and DFS (Tree vs Graph Search)"
-     },
      {
       "rank": 29,
       "name": "Heuristics: Admissibility, Consistency, Quality and Performance"
@@ -2439,40 +2716,17 @@
     ]
    },
    {
-    "module": 3,
-    "topics": [
-     {
-      "rank": 7,
-      "name": "Reasoning Patterns in Propositional Logic (Equivalence, CNF/DNF, Modus Ponens, Resolution)"
-     },
-     {
-      "rank": 30,
-      "name": "Knowledge-Based Agents and Knowledge Base"
-     }
-    ]
-   },
-   {
     "module": 4,
     "topics": [
      {
-      "rank": 16,
-      "name": "Active Reinforcement Learning (Exploration vs Exploitation, Q-Learning and SARSA)"
-     },
-     {
-      "rank": 24,
-      "name": "Policy Search (Parameterized Policies, Softmax and REINFORCE)"
-     },
-     {
-      "rank": 28,
-      "name": "Apprenticeship Learning, Imitation Learning and Inverse Reinforcement Learning"
+      "rank": 12,
+      "name": "Learning from Rewards and RL Framework (States, Actions, Transitions, Rewards, Policy)"
      }
     ]
    }
   ]
  },
- "released_under_bar": {
-  "gain": 3.8,
-  "needed": 10.0,
-  "reason": "PECST522 replaced the 2019-scheme Module 5 (Machine Learning) of CST401 and AIT307 with Reinforcement Learning, so about a quarter of every old paper is off-syllabus and lowers the historical backtest. The forecast uses all 9 transcribed predecessor papers and the official model paper, and passes the model-paper holdout (85% at 60% of the syllabus)."
+ "old_syllabus_off": {
+  "reason": "PECST522 replaced the 2019-scheme Module 5 (Machine Learning) of CST401 and AIT307 with Reinforcement Learning, so about a quarter of every old paper is off-syllabus and lowers the historical backtest. The forecast uses all 9 transcribed predecessor papers, the official model paper (85% at 60% of the syllabus), and ktunotes note exercises."
  }
 }

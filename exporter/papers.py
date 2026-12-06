@@ -170,7 +170,7 @@ def build_practice_set(ci: CourseInput, vocab, set_number: int,
             "topic": topic,
             "seen": [session] if src in ("model", "current exam", "predecessor") and session else [],
         }
-        if src in ("internal", "sibling") and session:
+        if src in ("internal", "sibling", "notes") and session:
             out["source"] = session
         return out
 

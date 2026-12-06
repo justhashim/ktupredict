@@ -31,7 +31,10 @@ const ho = c.headline?.holdout ?? null;
     {c.young_course && (
       <p>This course has been examined only {c.young_course.papers} {c.young_course.papers === 1 ? 'time' : 'times'}, so there are too few past papers to test the topic order (we normally need {c.young_course.needed}). There is no accuracy score.</p>
     )}
-    {c.first_exam ? null : ho ? (
+    {c.old_syllabus_off && (
+      <p>{c.old_syllabus_off.reason} Past-paper accuracy stats are hidden because the old syllabus included off-syllabus topics.</p>
+    )}
+    {c.first_exam || c.old_syllabus_off ? null : ho ? (
       <p>The newest paper ({ho.paper ?? 'latest'}) was kept apart and not used to rank topics. The ranking must be at least as good as random picks on it, on average at those same shares.{ho.optimistic && ' Its result is probably a little optimistic, because topics were edited after that paper was seen.'}</p>
     ) : (
       <p>No separate newest-paper check was available for this course.</p>
@@ -47,7 +50,7 @@ const ho = c.headline?.holdout ?? null;
         <tbody>{bt.map(([s, v]) => <tr><td>{s}</td><td>{pct(v.mean)}</td><td>{pct(v.worst)}</td><td>{pct(v.random)}</td></tr>)}</tbody>
       </table>
     )}
-    {!c.first_exam && <p>Built from {c.confidence.counts.papers} papers and {c.confidence.counts.questions} questions.</p>}
+    {!c.first_exam && !c.old_syllabus_off && <p>Built from {c.confidence.counts.papers} papers and {c.confidence.counts.questions} questions.</p>}
     <p class="sub">Generated {c.generated ?? 'unknown date'}. Forecasts are predictions: use them to decide what to read first, not what to skip.</p>
     </>
     )}

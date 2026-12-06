@@ -177,11 +177,12 @@ const pct = (score: number, total: number) => (total > 0 ? Math.round((score / t
             <li class="card quiet">
               <div class="card-top">
                 <span class="code">{course.code}</span>
-                <span class="badge muted">{course.first_exam ? 'First exam' : course.practice_forecast ? 'Practice' : 'Unscored'}</span>
+                <span class="badge muted">{course.first_exam ? 'First exam' : course.practice_forecast ? 'Practice' : course.old_syllabus_off ? 'Syllabus shifted' : 'Unscored'}</span>
               </div>
               <h3><a href={`/${course.code}/#confidence`}>{course.name}</a></h3>
               <p class="meta">{course.first_exam ? 'First-exam forecast. No published accuracy score.' :
                 course.practice_forecast ? 'Syllabus-led practice forecast. No published accuracy score.' :
+                course.old_syllabus_off ? 'Old syllabus had off-syllabus topics. Past-paper stats hidden.' :
                 'No published accuracy score yet.'}</p>
             </li>
           ))}

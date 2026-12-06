@@ -164,6 +164,16 @@ const description = course && review && reviewCombined
                 </div>
               </details>
             )
+            : course.old_syllabus_off
+            ? (
+              <details class="badge-why">
+                <summary class="badge early">Old syllabus shifted: past-paper stats hidden</summary>
+                <div class="why">
+                  <p>{course.old_syllabus_off.reason}</p>
+                  <p>Past-paper accuracy stats are hidden because the older syllabus included off-syllabus topics. Use the ranked topics across all modules and both practice sets.</p>
+                </div>
+              </details>
+            )
             : course.released_under_bar
             ? <p class="badge early">Released early, below our usual bar</p>
             : course.status === 'live'
@@ -207,7 +217,7 @@ const description = course && review && reviewCombined
         {review && <ExamResultsSummary review={review} />}
         {archive?.archive && <ArchiveScore a={archive.archive} generated={archive.generated} />}
         {!archive && course.headline && <Headline h={course.headline} bar={course.released_under_bar} />}
-        <TopicList topics={course.topics} code={course.code} archive={!!archive} exam={archive?.archive?.exam} firstExam={!!course.first_exam} practiceForecast={!!practice} modules={course.pattern.modules} cut={archive?.archive ? { n: archive.archive.n, score: archive.archive.score, total: archive.archive.total } : course.headline ? { n: course.headline.n, score: course.headline.score, total: course.headline.total } : null} />
+        <TopicList topics={course.topics} code={course.code} archive={!!archive} exam={archive?.archive?.exam} firstExam={!!course.first_exam} practiceForecast={!!practice} hidePastStats={!!course.old_syllabus_off} modules={course.pattern.modules} cut={archive?.archive ? { n: archive.archive.n, score: archive.archive.score, total: archive.archive.total } : course.headline ? { n: course.headline.n, score: course.headline.score, total: course.headline.total } : null} />
         {!archive && <section id="plan" class="study-plan" aria-labelledby="plan-h">
           <h2 id="plan-h">Study plan</h2>
           {practice
@@ -293,7 +303,7 @@ const description = course && review && reviewCombined
           </div>
         )}
         {archive?.archive && <SupportCard variant="result" />}
-        {!archive && <SupportCard variant="end" course={course.name} papers={!course.first_exam && !practice ? course.confidence.counts.papers : 0} />}
+        {!archive && <SupportCard variant="end" course={course.name} papers={!course.first_exam && !practice && !course.old_syllabus_off ? course.confidence.counts.papers : 0} />}
         </div>
       </>
     ) : (

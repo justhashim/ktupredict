@@ -337,3 +337,16 @@ test('young course: badge explains the paper count, no accuracy claim, no pass b
   assert.doesNotMatch(t, /Passed quality check|Released early|Study the top \d+ topics about/);
   for (const c of ['PCCST502', 'PCEOT501', 'PCCST503']) assert.doesNotMatch(textOf(main(readPage(c))), /New course: only/);
 });
+
+test('old_syllabus_off course: hides past-paper accuracy and frequency stats while keeping practice sources', () => {
+  const t = textOf(main(readPage('OFF522')));
+  assert.ok(t.includes('Old syllabus shifted: past-paper stats hidden'), t.slice(0, 900));
+  assert.ok(t.includes('Old papers include off-syllabus Module 5 topics.'));
+  assert.ok(t.includes('KTUNOTES Module 4 Notes'));
+  assert.doesNotMatch(t, /Passed quality check|Released early|Study the top \d+ topics about|asked in \d+ of \d+ papers|Built from \d+ papers|Share of marks caught/);
+  const res = textOf(main(readPage('results')));
+  const unscored = res.slice(res.indexOf('Unscored forecasts'));
+  assert.ok(unscored.includes('OFF522'));
+  assert.ok(unscored.includes('Syllabus shifted'));
+  assert.ok(!res.slice(0, res.indexOf('Unscored forecasts')).includes('OFF522'));
+});

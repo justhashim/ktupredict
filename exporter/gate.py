@@ -28,6 +28,7 @@ class GateResult:
     would_fail: list[str] = field(default_factory=list)  # archive only: rules 1, 4, 5 it fails, recorded not blocking
     warnings: list[str] = field(default_factory=list)  # never block; printed as WARN lines by the export
     young_course: dict | None = None  # set by young_gate: {"papers": own past papers, "needed": MIN_PAPERS}
+    old_syllabus_off: dict | None = None  # set by old_syllabus_off_gate when old papers contain off-syllabus content
 
 
 WAIVABLE = ("rule2_backtest",)  # the only check an owner override may waive
@@ -92,6 +93,22 @@ def _holdout_reasons(ci: CourseInput) -> list[str]:
 
 def _has_model_paper(ci: CourseInput) -> bool:
     return any(isinstance(p, dict) and p.get("model") is True and p.get("questions") for p in ci.papers)
+
+
+def _has_off_syllabus(ci: CourseInput) -> bool:
+    return any("OFF_SYLLABUS" in (q.get("topics") or []) for p in ci.papers for q in p.get("questions", []))
+
+
+def old_syllabus_off_gate(ci: CourseInput) -> GateResult:
+    """Old-syllabus-off tier (owner override): predecessor papers contain OFF_SYLLABUS topics that distort the
+    historical backtest. Rule 2 is skipped and past-paper stats are hidden; Rules 1, 3, 4 and Set 1 still apply."""
+    reasons: list[str] = []
+    reasons += papers_reasons(ci)
+    if not _has_off_syllabus(ci):
+        reasons.append("old_syllabus_off requires OFF_SYLLABUS questions in past papers; use the normal gate instead")
+    reasons += _holdout_reasons(ci)
+    reasons += garble_reasons(ci)
+    return GateResult(not reasons, reasons, old_syllabus_off={})
 
 
 def young_gate(ci: CourseInput, h: Headline | None) -> GateResult:

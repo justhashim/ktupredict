@@ -8,7 +8,7 @@ import re
 from .archive import SESSION_CODE, archive_block, real_paper, real_text_problems
 from .first_exam import build_practice_set2, coverage, has_families, model_left_out, syllabus_checks
 from .garble import build_vocab, question_clean, strip_notes
-from .gate import GateResult, garble_reasons, gate, papers_reasons, young_gate
+from .gate import GateResult, garble_reasons, gate, old_syllabus_off_gate, papers_reasons, young_gate
 from .headline import Headline, headline, modules_of
 from .links import notes_file_urls, notes_files, notes_links, notes_urls
 from .load import CourseInput
@@ -153,7 +153,7 @@ def _practice_questions_by_topic(ci: CourseInput, vocab, first: bool, set2: Pape
             for q in items or []:
                 if not isinstance(q, dict) or not q.get("topic"):
                     continue
-                if not first and q.get("source") not in ("internal", "sibling"):
+                if not first and q.get("source") not in ("internal", "sibling", "notes"):
                     continue
                 add(q["topic"], q.get("session", ""), q.get("marks"), q.get("text", ""))
     if first:
@@ -251,6 +251,7 @@ def build_course(ci: CourseInput, catalogue_entry: dict | None,
     res = ci.results
     vocab = build_vocab(ci)
     first = archive is None and bool((override or {}).get("first_exam"))
+    old_off = archive is None and bool((override or {}).get("old_syllabus_off"))
     if first:
         # first-exam tier: rules 1 and 2, the holdout, the headline and the past-paper warnings do not apply
         h = None
@@ -261,6 +262,11 @@ def build_course(ci: CourseInput, catalogue_entry: dict | None,
         h = headline(ci)
         result = young_gate(ci, h)
         result.young_course["reason"] = override.get("reason", "")
+    elif old_off:
+        h = None
+        result = old_syllabus_off_gate(ci)
+        if result.old_syllabus_off is not None:
+            result.old_syllabus_off["reason"] = override.get("reason", "")
     elif archive is None:
         h = headline(ci)
         result = gate(ci, h, (override or {}).get("waive", ()))
@@ -358,7 +364,7 @@ def build_course(ci: CourseInput, catalogue_entry: dict | None,
         "confidence": {
             "papers_used": [p.get("label") for p in res.get("papers", [])],
             "basis": h.basis if h else None,
-            "backtest": {} if first else res.get("backtest", {}),
+            "backtest": {} if (first or old_off) else res.get("backtest", {}),
             "counts": {"papers": len(res.get("papers", [])), "questions": int(res.get("n_questions") or 0)},
         },
         "pdf": {"set1": f"/pdf/{code}-set1.pdf" if set1 else None,
@@ -384,6 +390,8 @@ def build_course(ci: CourseInput, catalogue_entry: dict | None,
                                 "model_left_out": model_left_out(ci, set1)}
     if result.passed and result.young_course is not None:
         course["young_course"] = dict(result.young_course)
+    if result.passed and result.old_syllabus_off is not None:
+        course["old_syllabus_off"] = dict(result.old_syllabus_off)
     if result.passed and result.released_under_bar is not None:
         course["released_under_bar"] = dict(result.released_under_bar)
     if not result.passed:

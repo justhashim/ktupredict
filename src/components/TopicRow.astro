@@ -1,8 +1,8 @@
 ---
 import type { Topic } from '../lib/courses.ts';
 import { isAllowedUrl, pagesText, TIER_LABEL, weightOf } from '../lib/links.ts';
-interface Props { t: Topic; id?: string; archive?: boolean; after?: boolean; anchor?: boolean; showPast?: boolean; firstExam?: boolean; practiceForecast?: boolean; track?: boolean }
-const { t, id, archive = false, after = false, anchor = true, showPast = true, firstExam = false, practiceForecast = false, track = false } = Astro.props;
+interface Props { t: Topic; id?: string; archive?: boolean; after?: boolean; anchor?: boolean; showPast?: boolean; firstExam?: boolean; practiceForecast?: boolean; hidePastStats?: boolean; track?: boolean }
+const { t, id, archive = false, after = false, anchor = true, showPast = true, firstExam = false, practiceForecast = false, hidePastStats = false, track = false } = Astro.props;
 const questions = showPast ? (practiceForecast ? t.practice_questions : t.past) ?? [] : [];
 const practiceQs = showPast && !practiceForecast ? (t.practice_questions ?? []) : [];
 const questionLabel = practiceForecast ? 'practice question' : 'past question';
@@ -35,7 +35,7 @@ const quiz = track && pool.length > 0 ? pool.reduce((best, q) => (q.marks > best
         : <span class="chip no">Didn't come</span>)}
       {!archive && <span class={`tier ${t.tier}`}>{TIER_LABEL[t.tier]}</span>}
       <span class="mod">Module {t.module}</span>
-      {!practiceForecast && (firstExam ? (t.asked > 0 && <span class="asked">in model paper</span>) : <span class="asked">asked in {t.asked} of {t.papers} papers<span class="wbar" aria-hidden="true" style={`--weight:${weightOf(t.asked, t.papers)}`}></span></span>)}
+      {!practiceForecast && !hidePastStats && (firstExam ? (t.asked > 0 && <span class="asked">in model paper</span>) : <span class="asked">asked in {t.asked} of {t.papers} papers<span class="wbar" aria-hidden="true" style={`--weight:${weightOf(t.asked, t.papers)}`}></span></span>)}
       {links.length === 0 ? (
         !practiceForecast && <span class="nonotes">Not in the notes</span>
       ) : (

@@ -13,6 +13,10 @@ test('every topic was asked in at most as many papers as were used', () => {
       for (const t of c.topics ?? []) {
         assert.ok(t.asked <= t.papers, `${dir}/${f}: "${t.name}" asked ${t.asked} > papers ${t.papers}`);
       }
+      if (c.old_syllabus_off) {
+        assert.equal(c.headline, null, `${dir}/${f}: old_syllabus_off must hide headline`);
+        assert.deepEqual(c.confidence?.backtest ?? {}, {}, `${dir}/${f}: old_syllabus_off must hide backtest`);
+      }
     }
   }
 });
