@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 import { execFileSync } from 'node:child_process';
+import dns from 'node:dns';
 import fs from 'node:fs';
+import net from 'node:net';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
@@ -124,15 +126,49 @@ function parseArgs(argv) {
   return out;
 }
 
-async function dispatchNotifyEndpoint(endpoint, label, notifyToken, payload) {
-  const res = await fetch(endpoint, {
+export async function fetchWithRetry(
+  url,
+  init = {},
+  {
+    attempts = 3,
+    delayMs = 2000,
+    timeoutMs = 15_000,
+    fetchImpl = fetch,
+    sleepImpl = (ms) => new Promise((r) => setTimeout(r, ms)),
+  } = {},
+) {
+  let lastError;
+  for (let attempt = 1; attempt <= attempts; attempt += 1) {
+    try {
+      const res = await fetchImpl(url, {
+        ...init,
+        signal: init.signal ?? AbortSignal.timeout(timeoutMs),
+      });
+      if ((res.status === 429 || res.status >= 500) && attempt < attempts) {
+        await res.text().catch(() => '');
+        await sleepImpl(delayMs * attempt);
+        continue;
+      }
+      return res;
+    } catch (err) {
+      lastError = err;
+      if (attempt < attempts) {
+        await sleepImpl(delayMs * attempt);
+      }
+    }
+  }
+  throw lastError;
+}
+
+async function dispatchNotifyEndpoint(endpoint, label, notifyToken, payload, opts) {
+  const res = await fetchWithRetry(endpoint, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
       Authorization: `Bearer ${notifyToken}`,
     },
     body: JSON.stringify(payload),
-  });
+  }, opts);
   const text = await res.text();
   if (!res.ok && res.status !== 503) {
     throw new Error(`${label} dispatch failed (${res.status}): ${text}`);
@@ -140,7 +176,79 @@ async function dispatchNotifyEndpoint(endpoint, label, notifyToken, payload) {
   console.log(`${label} response (${res.status}): ${text}`);
 }
 
+export async function dispatchNotifications({
+  courses,
+  siteUrl = DEFAULT_SITE_URL,
+  tgToken,
+  tgChat,
+  notifyToken,
+  force = false,
+  fetchImpl = fetch,
+  sleepImpl,
+} = {}) {
+  const retryOpts = { fetchImpl, ...(sleepImpl ? { sleepImpl } : {}) };
+  const errors = [];
+
+  if (tgToken && tgChat) {
+    for (const course of courses) {
+      try {
+        const res = await fetchWithRetry(
+          `https://api.telegram.org/bot${tgToken}/sendMessage`,
+          {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              chat_id: tgChat,
+              text: formatTelegramMessage(course, siteUrl),
+              parse_mode: 'HTML',
+              disable_web_page_preview: false,
+            }),
+          },
+          retryOpts,
+        );
+        if (!res.ok) {
+          const body = await res.text();
+          throw new Error(`Telegram API error (${res.status}) for ${course.code}: ${body}`);
+        }
+        console.log(`Telegram notification sent for ${course.code}`);
+      } catch (err) {
+        const msg = err?.cause?.message || err?.message || String(err);
+        console.error(`Telegram channel send failed for ${course.code}: ${msg}`);
+        errors.push(`Telegram channel (${course.code}): ${msg}`);
+      }
+    }
+  } else {
+    console.log('Skipping Telegram (TELEGRAM_BOT_TOKEN or TELEGRAM_CHAT_ID not set).');
+  }
+
+  if (notifyToken) {
+    const payload = { courses, force };
+    for (const [pathSuffix, label] of [
+      ['/api/push/send', 'Web Push'],
+      ['/api/telegram/send', 'Telegram DM'],
+    ]) {
+      try {
+        await dispatchNotifyEndpoint(`${siteUrl}${pathSuffix}`, label, notifyToken, payload, retryOpts);
+      } catch (err) {
+        const msg = err?.cause?.message || err?.message || String(err);
+        console.error(`${label} dispatch failed: ${msg}`);
+        errors.push(`${label}: ${msg}`);
+      }
+    }
+  } else {
+    console.log('Skipping Web Push and Telegram DM (NOTIFY_API_TOKEN not set).');
+  }
+
+  if (errors.length > 0) {
+    throw new Error(`Notification dispatch failed: ${errors.join('; ')}`);
+  }
+}
+
 async function main() {
+  // Dual-stack GitHub Actions runners can time out on IPv6 Happy Eyeballs connects to Telegram.
+  dns.setDefaultResultOrder?.('ipv4first');
+  net.setDefaultAutoSelectFamilyAttemptTimeout?.(5000);
+
   const args = parseArgs(process.argv.slice(2));
   const siteUrl = (process.env.SITE_URL || DEFAULT_SITE_URL).replace(/\/+$/, '');
   const nextNews = readJsonFile('data/news.json', []);
@@ -175,38 +283,14 @@ async function main() {
     console.log(ready ? `Live page confirmed at ${probeUrl}` : `Proceeding after wait (${probeUrl} not 200 yet)`);
   }
 
-  const tgToken = process.env.TELEGRAM_BOT_TOKEN;
-  const tgChat = process.env.TELEGRAM_CHAT_ID;
-  if (tgToken && tgChat) {
-    for (const course of enriched) {
-      const res = await fetch(`https://api.telegram.org/bot${tgToken}/sendMessage`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          chat_id: tgChat,
-          text: formatTelegramMessage(course, siteUrl),
-          parse_mode: 'HTML',
-          disable_web_page_preview: false,
-        }),
-      });
-      if (!res.ok) {
-        const body = await res.text();
-        throw new Error(`Telegram API error (${res.status}) for ${course.code}: ${body}`);
-      }
-      console.log(`Telegram notification sent for ${course.code}`);
-    }
-  } else {
-    console.log('Skipping Telegram (TELEGRAM_BOT_TOKEN or TELEGRAM_CHAT_ID not set).');
-  }
-
-  const notifyToken = process.env.NOTIFY_API_TOKEN;
-  if (notifyToken) {
-    const payload = { courses: enriched, force: args.force };
-    await dispatchNotifyEndpoint(`${siteUrl}/api/push/send`, 'Web Push', notifyToken, payload);
-    await dispatchNotifyEndpoint(`${siteUrl}/api/telegram/send`, 'Telegram DM', notifyToken, payload);
-  } else {
-    console.log('Skipping Web Push and Telegram DM (NOTIFY_API_TOKEN not set).');
-  }
+  await dispatchNotifications({
+    courses: enriched,
+    siteUrl,
+    tgToken: process.env.TELEGRAM_BOT_TOKEN,
+    tgChat: process.env.TELEGRAM_CHAT_ID,
+    notifyToken: process.env.NOTIFY_API_TOKEN,
+    force: args.force,
+  });
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
