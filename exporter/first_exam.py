@@ -55,40 +55,43 @@ def own_past_papers(ci: CourseInput) -> tuple[int, int] | None:
     return in_papers, in_results
 
 
-def syllabus_checks(ci: CourseInput) -> tuple[list[str], dict | None]:
+def syllabus_checks(ci: CourseInput, no_predecessor_papers: bool = False) -> tuple[list[str], dict | None]:
     """Checks (a)-(e) and (g) plus the 'different course' warning. Returns (reasons, info); info is set when
-    (a)-(c) pass."""
+    the syllabus-change check passes (or {"no_predecessor_papers": True} when no predecessor papers exist)."""
     reasons: list[str] = []
     info = None
-    sc = ci.subject.get("syllabus_change")
-    if not isinstance(sc, dict):
-        reasons.append("first-exam tier needs a syllabus_change object in subject.json")
+    if no_predecessor_papers:
+        info = {"no_predecessor_papers": True}
     else:
-        ok = True
-        ov = sc.get("overlap")
-        if not _num(ov):
-            reasons.append("first-exam tier needs syllabus_change.overlap (a number)")
-            ok = False
-        elif not 0 <= ov <= MAX_OVERLAP:
-            need = "syllabus_change.overlap ≤ 0.10" if ov > 0 else "syllabus_change.overlap between 0 and 0.10"
-            reasons.append(f"first-exam tier needs {need} (is {ov:g})")
-            ok = False
-        old, why_old = _share(sc.get("old_co_levels"))
-        new, why_new = _share(sc.get("new_co_levels"))
-        for name, why in (("old_co_levels", why_old), ("new_co_levels", why_new)):
-            if why:
-                reasons.append(f"first-exam tier: syllabus_change.{name} {why}")
+        sc = ci.subject.get("syllabus_change")
+        if not isinstance(sc, dict):
+            reasons.append("first-exam tier needs a syllabus_change object in subject.json")
+        else:
+            ok = True
+            ov = sc.get("overlap")
+            if not _num(ov):
+                reasons.append("first-exam tier needs syllabus_change.overlap (a number)")
                 ok = False
-        if old is not None and new is not None and not new > old:
-            reasons.append(f"first-exam tier needs the new course to be more application-level: "
-                           f"Apply or higher is {new:.0%} of the new course outcomes, {old:.0%} of the old (must be higher)")
-            ok = False
-        old_code = sc.get("old_code")
-        if not isinstance(old_code, str) or not OLD_CODE.fullmatch(old_code):
-            reasons.append("first-exam tier needs syllabus_change.old_code: 2 to 12 capital letters or digits")
-            ok = False
-        if ok:
-            info = {"old_code": old_code, "overlap": ov, "old_apply": round(old, 3), "new_apply": round(new, 3)}
+            elif not 0 <= ov <= MAX_OVERLAP:
+                need = "syllabus_change.overlap ≤ 0.10" if ov > 0 else "syllabus_change.overlap between 0 and 0.10"
+                reasons.append(f"first-exam tier needs {need} (is {ov:g})")
+                ok = False
+            old, why_old = _share(sc.get("old_co_levels"))
+            new, why_new = _share(sc.get("new_co_levels"))
+            for name, why in (("old_co_levels", why_old), ("new_co_levels", why_new)):
+                if why:
+                    reasons.append(f"first-exam tier: syllabus_change.{name} {why}")
+                    ok = False
+            if old is not None and new is not None and not new > old:
+                reasons.append(f"first-exam tier needs the new course to be more application-level: "
+                               f"Apply or higher is {new:.0%} of the new course outcomes, {old:.0%} of the old (must be higher)")
+                ok = False
+            old_code = sc.get("old_code")
+            if not isinstance(old_code, str) or not OLD_CODE.fullmatch(old_code):
+                reasons.append("first-exam tier needs syllabus_change.old_code: 2 to 12 capital letters or digits")
+                ok = False
+            if ok:
+                info = {"old_code": old_code, "overlap": ov, "old_apply": round(old, 3), "new_apply": round(new, 3)}
     own = own_past_papers(ci)
     if own is None:
         reasons.append("first-exam tier needs results.json to list its papers (none listed), so it cannot confirm there are no past papers")

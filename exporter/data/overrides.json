@@ -29,5 +29,10 @@
    "rule2_backtest"
   ],
   "reason": "PECST522 replaced the 2019-scheme Module 5 (Machine Learning) of CST401 and AIT307 with Reinforcement Learning, so about a quarter of every old paper is off-syllabus and lowers the historical backtest. The forecast uses all 9 transcribed predecessor papers and the official model paper, and passes the model-paper holdout (85% at 60% of the syllabus)."
+ },
+ "PECST523": {
+  "first_exam": true,
+  "no_predecessor_papers": true,
+  "reason": "First exam of this 2024-scheme course (Dec 2026). Neither PECST523 nor its 2019-scheme Data Analytics counterpart (CST325/CST322) has past papers on ktunotes or MBCET, and partial sibling CST466 Data Mining only fits 44% of the syllabus (missing Module 1 and Module 2)."
  }
 }

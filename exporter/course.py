@@ -255,7 +255,7 @@ def build_course(ci: CourseInput, catalogue_entry: dict | None,
         # first-exam tier: rules 1 and 2, the holdout, the headline and the past-paper warnings do not apply
         h = None
         result = GateResult(True, [])
-        result.reasons, fe_info = syllabus_checks(ci)
+        result.reasons, fe_info = syllabus_checks(ci, bool((override or {}).get("no_predecessor_papers", False)))
         result.passed = not result.reasons
     elif archive is None and (override or {}).get("young_course"):
         h = headline(ci)
