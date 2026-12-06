@@ -939,3 +939,71 @@ test('course page crumbs, mobile CourseDocs auto-collapse, and 44px done-toggle 
     await page.close();
   }
 });
+
+test('Chaya Jar stays below payment on /support/, previews tip impact, and hides 0% state on SupportCard', async () => {
+  const page = await browser.newPage({ viewport: { width: 360, height: 800 } });
+  try {
+    // When jar is empty, SupportCard hides the compact bar to avoid 0% social proof
+    await page.route('**/api/jar', (r) => r.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        ok: true,
+        configured: true,
+        state: {
+          label: 'Exam-week chaya jar',
+          period: 'Dec 2026 exams',
+          raised: 0,
+          goal: 500,
+          supporters: 0,
+          updatedAt: '',
+        },
+      }),
+    }));
+    await page.goto(`${base}/PCCST502/`);
+    await page.waitForFunction(() => document.querySelector<HTMLElement>('[data-jar-widget="compact"]')?.hidden === true);
+    assert.equal(await page.locator('[data-jar-widget="compact"]').isVisible(), false);
+
+    // When jar has momentum, /support/ places payment above jar, previews tip bumps, and SupportCard reveals it
+    await page.evaluate(() => sessionStorage.clear());
+    await page.unroute('**/api/jar');
+    await page.route('**/api/jar', (r) => r.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        ok: true,
+        configured: true,
+        state: {
+          label: 'Exam-week chaya jar',
+          period: 'Dec 2026 exams',
+          raised: 280,
+          goal: 500,
+          supporters: 11,
+          updatedAt: '2026-12-06T12:00:00Z',
+        },
+      }),
+    }));
+
+    await page.goto(`${base}${SUPPORT.url}`);
+    await page.locator('[data-jar-raised]').getByText('₹280').waitFor();
+    assert.equal(await page.locator('[data-jar-bar]').getAttribute('aria-valuenow'), '280');
+    assert.match(await page.locator('[data-jar-summary]').innerText(), /14 of 25 chayas in the jar/);
+    const paymentTop = await page.locator('.payment').evaluate((el) => el.getBoundingClientRect().top);
+    const jarTop = await page.locator('.jar').evaluate((el) => el.getBoundingClientRect().top);
+    assert.ok(paymentTop < jarTop, 'UPI payment card sits above the jar on /support/');
+
+    assert.match(await page.locator('[data-jar-preview-note]').innerText(), /\+1 chaya → 15\/25 chayas \(60%\)/);
+    await page.getByText('₹40', { exact: true }).click();
+    assert.match(await page.locator('[data-jar-preview-note]').innerText(), /\+2 chayas → 16\/25 chayas \(64%\)/);
+    await page.getByText('Any amount', { exact: true }).click();
+    assert.match(await page.locator('[data-jar-preview-note]').innerText(), /Any amount nudges the jar closer to 25 chayas/);
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+
+    await page.goto(`${base}/PCCST502/`);
+    const compact = page.locator('[data-jar-widget="compact"]');
+    await compact.waitFor({ state: 'visible' });
+    assert.match(await compact.innerText(), /14 \/ 25 chayas \(₹280 of ₹500\)/);
+  } finally {
+    await page.close();
+  }
+});

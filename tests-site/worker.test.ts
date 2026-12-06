@@ -118,6 +118,7 @@ test('wrangler.jsonc carries the PostHog project ID and routes /api/push/* to th
   const config = JSON.parse(fs.readFileSync('wrangler.jsonc', 'utf8').replace(/^\s*\/\/.*$/gm, ''));
   assert.match(String(config.vars?.POSTHOG_PROJECT_ID ?? ''), /^\d+$/);
   assert.ok(config.assets?.run_worker_first?.includes('/api/push/*'));
+  assert.ok(config.assets?.run_worker_first?.includes('/api/jar'));
 });
 
 function memoryKv() {
@@ -322,4 +323,56 @@ test('/api/push/* validates subscriptions, prevents SSRF, dispatches pushes, and
     body: JSON.stringify({ endpoint: ep1 }),
   }), pushEnv);
   assert.deepEqual(await unsub1.json(), { ok: true });
+});
+
+test('/api/jar reads KV state when configured and guards mutations with NOTIFY_API_TOKEN', async () => {
+  const emptyRes = await worker.fetch(new Request(`${origin}/api/jar`), env);
+  assert.equal(emptyRes.status, 200);
+  assert.deepEqual(await emptyRes.json(), { ok: true, configured: false, state: null });
+
+  const kv = memoryKv();
+  const jarEnv = { ...env, PUSH_SUBSCRIPTIONS: kv, NOTIFY_API_TOKEN: 'jar-secret' };
+
+  const unauth = await worker.fetch(new Request(`${origin}/api/jar`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: 'Bearer wrong' },
+    body: JSON.stringify({ add: 20 }),
+  }), jarEnv);
+  assert.equal(unauth.status, 401);
+
+  const addRes = await worker.fetch(new Request(`${origin}/api/jar`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: 'Bearer jar-secret' },
+    body: JSON.stringify({ add: 20 }),
+  }), jarEnv);
+  assert.equal(addRes.status, 200);
+  const added = await addRes.json() as { ok: boolean; state: { raised: number; supporters: number; goal: number } };
+  assert.equal(added.ok, true);
+  assert.equal(added.state.raised, 135);
+  assert.equal(added.state.supporters, 6);
+
+  const setRes = await worker.fetch(new Request(`${origin}/api/jar/`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: 'Bearer jar-secret' },
+    body: JSON.stringify({ add: 40, goal: 2000, period: 'Jan 2027' }),
+  }), jarEnv);
+  assert.equal(setRes.status, 200);
+  const updated = await setRes.json() as { state: { raised: number; supporters: number; goal: number; period: string } };
+  assert.equal(updated.state.raised, 175);
+  assert.equal(updated.state.supporters, 7);
+  assert.equal(updated.state.goal, 2000);
+  assert.equal(updated.state.period, 'Jan 2027');
+
+  const getRes = await worker.fetch(new Request(`${origin}/api/jar`), jarEnv);
+  assert.equal(getRes.status, 200);
+  const live = await getRes.json() as { configured: boolean; state: { raised: number; goal: number } };
+  assert.equal(live.configured, true);
+  assert.equal(live.state.raised, 175);
+  assert.equal(live.state.goal, 2000);
+
+  const delRes = await worker.fetch(new Request(`${origin}/api/jar`, {
+    method: 'DELETE',
+    headers: { Authorization: 'Bearer jar-secret' },
+  }), jarEnv);
+  assert.deepEqual(await delRes.json(), { ok: true, state: null });
 });
