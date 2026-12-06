@@ -2,6 +2,14 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import worker, { pickTrending, TRENDING_QUERY } from '../worker/index.js';
+import {
+  b64uDecode,
+  b64uEncode,
+  buildNotificationForSubscriber,
+  encryptWebPush,
+  matchSubscription,
+  signVapidJwt,
+} from '../worker/push.js';
 
 const origin = 'https://ktupredict.live';
 const env = {
@@ -97,8 +105,213 @@ test('trending fails closed with an empty, uncached list', async (t) => {
   assert.deepEqual(await down.json(), { courses: [] });
 });
 
-test('wrangler.jsonc carries the PostHog project ID, so a deploy cannot drop it', () => {
+test('wrangler.jsonc carries the PostHog project ID and routes /api/push/* to the worker', () => {
   // wrangler deploy replaces dashboard variables with this list; without the ID /api/trending answers 503.
   const config = JSON.parse(fs.readFileSync('wrangler.jsonc', 'utf8').replace(/^\s*\/\/.*$/gm, ''));
   assert.match(String(config.vars?.POSTHOG_PROJECT_ID ?? ''), /^\d+$/);
+  assert.ok(config.assets?.run_worker_first?.includes('/api/push/*'));
+});
+
+function memoryKv() {
+  const store = new Map<string, string>();
+  return {
+    store,
+    async get(key: string) { return store.get(key) ?? null; },
+    async put(key: string, val: string) { store.set(key, String(val)); },
+    async delete(key: string) { store.delete(key); },
+    async list({ prefix = '' } = {}) {
+      const keys = [...store.keys()].filter((k) => k.startsWith(prefix)).map((name) => ({ name }));
+      return { keys, list_complete: true, cursor: '' };
+    },
+  };
+}
+
+async function generateVapidKeys() {
+  const kp = await crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, ['sign', 'verify']);
+  const pubRaw = new Uint8Array(await crypto.subtle.exportKey('raw', kp.publicKey));
+  const jwk = await crypto.subtle.exportKey('jwk', kp.privateKey);
+  return {
+    vapidPublicKey: b64uEncode(pubRaw),
+    vapidPrivateKey: jwk.d!,
+    publicKey: kp.publicKey,
+  };
+}
+
+async function generateSubscriberKeys() {
+  const kp = await crypto.subtle.generateKey({ name: 'ECDH', namedCurve: 'P-256' }, true, ['deriveBits']);
+  const pubRaw = new Uint8Array(await crypto.subtle.exportKey('raw', kp.publicKey));
+  const auth = crypto.getRandomValues(new Uint8Array(16));
+  return { kp, pubRaw, auth, p256dh: b64uEncode(pubRaw), authB64: b64uEncode(auth) };
+}
+
+async function decryptAes128Gcm(frame: Uint8Array, subscriber: Awaited<ReturnType<typeof generateSubscriberKeys>>) {
+  const salt = frame.slice(0, 16);
+  const idlen = frame[20];
+  const asPublicBytes = frame.slice(21, 21 + idlen);
+  const ciphertext = frame.slice(21 + idlen);
+
+  const asPubKey = await crypto.subtle.importKey('raw', asPublicBytes, { name: 'ECDH', namedCurve: 'P-256' }, false, []);
+  const shared = new Uint8Array(await crypto.subtle.deriveBits({ name: 'ECDH', public: asPubKey }, subscriber.kp.privateKey, 256));
+  const prkKey = await crypto.subtle.importKey('raw', shared, 'HKDF', false, ['deriveBits']);
+  const info1 = new Uint8Array([...new TextEncoder().encode('WebPush: info\0'), ...subscriber.pubRaw, ...asPublicBytes]);
+  const ikm = new Uint8Array(await crypto.subtle.deriveBits({ name: 'HKDF', hash: 'SHA-256', salt: subscriber.auth, info: info1 }, prkKey, 256));
+  const ikmKey = await crypto.subtle.importKey('raw', ikm, 'HKDF', false, ['deriveBits']);
+  const cek = new Uint8Array(await crypto.subtle.deriveBits({ name: 'HKDF', hash: 'SHA-256', salt, info: new TextEncoder().encode('Content-Encoding: aes128gcm\0') }, ikmKey, 128));
+  const nonce = new Uint8Array(await crypto.subtle.deriveBits({ name: 'HKDF', hash: 'SHA-256', salt, info: new TextEncoder().encode('Content-Encoding: nonce\0') }, ikmKey, 96));
+  const aesKey = await crypto.subtle.importKey('raw', cek, 'AES-GCM', false, ['decrypt']);
+  const plain = new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: nonce }, aesKey, ciphertext));
+  assert.equal(plain[plain.length - 1], 2);
+  return JSON.parse(new TextDecoder().decode(plain.slice(0, -1)));
+}
+
+test('signVapidJwt and encryptWebPush produce valid ES256 VAPID JWTs and RFC 8291 aes128gcm payloads', async () => {
+  const vapid = await generateVapidKeys();
+  const sub = await generateSubscriberKeys();
+  const endpoint = 'https://fcm.googleapis.com/fcm/send/abc123';
+
+  const jwt = await signVapidJwt({
+    endpoint,
+    vapidPublicKey: vapid.vapidPublicKey,
+    vapidPrivateKey: vapid.vapidPrivateKey,
+  });
+  const [hdr, pay, sig] = jwt.split('.');
+  const verified = await crypto.subtle.verify(
+    { name: 'ECDSA', hash: 'SHA-256' },
+    vapid.publicKey,
+    b64uDecode(sig),
+    new TextEncoder().encode(`${hdr}.${pay}`),
+  );
+  assert.equal(verified, true);
+  assert.equal(JSON.parse(new TextDecoder().decode(b64uDecode(pay))).aud, 'https://fcm.googleapis.com');
+
+  const payload = { title: 'PCCST501 ready', body: 'Important topics live', url: '/PCCST501/' };
+  const frame = await encryptWebPush({ endpoint, keys: { p256dh: sub.p256dh, auth: sub.authB64 } }, payload);
+  const decrypted = await decryptAes128Gcm(frame, sub);
+  assert.deepEqual(decrypted, payload);
+});
+
+test('matchSubscription and buildNotificationForSubscriber handle branch, semester, course, and batch rules', () => {
+  const course = { code: 'PCCST501', name: 'Computer Networks', branches: ['cse'], semester: 'S5', text: 'important topics', url: '/PCCST501/' };
+  assert.equal(matchSubscription({ all: true, branches: [], semesters: [], courses: [] }, course), true);
+  assert.equal(matchSubscription({ all: false, branches: ['cse'], semesters: ['S5'], courses: [] }, course), true);
+  assert.equal(matchSubscription({ all: false, branches: ['ece'], semesters: ['S5'], courses: [] }, course), false);
+  assert.equal(matchSubscription({ all: false, branches: ['cse'], semesters: ['S3'], courses: [] }, course), false);
+  assert.equal(matchSubscription({ all: false, branches: [], semesters: [], courses: ['PCCST501'] }, course), true);
+
+  const single = buildNotificationForSubscriber([course]);
+  assert.equal(single.title, 'PCCST501 Computer Networks is ready');
+  assert.equal(single.url, '/PCCST501/');
+
+  const multi = buildNotificationForSubscriber([course, { code: 'UCHUT346', name: 'Engineering Economics', branches: ['cse'], semester: 'S6' }]);
+  assert.equal(multi.title, '2 new courses on KTUPredict');
+  assert.equal(multi.url, '/news/');
+});
+
+test('/api/push/* validates subscriptions, prevents SSRF, dispatches pushes, and cleans up 410 endpoints', async (t) => {
+  const unconfigured = await worker.fetch(new Request(`${origin}/api/push/config`), env);
+  assert.equal(unconfigured.status, 200);
+  assert.deepEqual(await unconfigured.json(), { enabled: false, vapidPublicKey: null });
+
+  const vapid = await generateVapidKeys();
+  const kv = memoryKv();
+  const pushEnv = {
+    ...env,
+    PUSH_SUBSCRIPTIONS: kv,
+    VAPID_PUBLIC_KEY: vapid.vapidPublicKey,
+    VAPID_PRIVATE_KEY: vapid.vapidPrivateKey,
+    NOTIFY_API_TOKEN: 'secret-token',
+  };
+
+  const cfg = await worker.fetch(new Request(`${origin}/api/push/config`), pushEnv);
+  assert.deepEqual(await cfg.json(), { enabled: true, vapidPublicKey: vapid.vapidPublicKey });
+
+  const sub1 = await generateSubscriberKeys();
+  const sub2 = await generateSubscriberKeys();
+
+  // Reject localhost SSRF endpoint
+  const ssrf = await worker.fetch(new Request(`${origin}/api/push/subscribe`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ subscription: { endpoint: 'https://localhost/steal', keys: { p256dh: sub1.p256dh, auth: sub1.authB64 } }, all: true }),
+  }), pushEnv);
+  assert.equal(ssrf.status, 400);
+
+  // Subscribe sub1 (CSE S5) and sub2 (ECE S5, expired 410 later, plus specific course PCCST501)
+  const ep1 = 'https://fcm.googleapis.com/fcm/send/sub1';
+  const ep2 = 'https://fcm.googleapis.com/fcm/send/sub2';
+  const r1 = await worker.fetch(new Request(`${origin}/api/push/subscribe`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ subscription: { endpoint: ep1, keys: { p256dh: sub1.p256dh, auth: sub1.authB64 } }, branches: ['cse'], semesters: ['S5'] }),
+  }), pushEnv);
+  assert.equal(r1.status, 200);
+
+  await worker.fetch(new Request(`${origin}/api/push/subscribe`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ subscription: { endpoint: ep2, keys: { p256dh: sub2.p256dh, auth: sub2.authB64 } }, branches: ['ece'], courses: ['PCCST501'] }),
+  }), pushEnv);
+
+  const st1 = await worker.fetch(new Request(`${origin}/api/push/status`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ endpoint: ep1 }),
+  }), pushEnv);
+  assert.deepEqual(await st1.json(), { enabled: true, subscribed: true, all: false, branches: ['cse'], semesters: ['S5'], courses: [] });
+
+  // Unauthorized send fails
+  const unauth = await worker.fetch(new Request(`${origin}/api/push/send`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: 'Bearer wrong' },
+    body: JSON.stringify({ courses: [{ id: 'n1', code: 'PCCST501', name: 'Computer Networks', branches: ['cse'], semester: 'S5' }] }),
+  }), pushEnv);
+  assert.equal(unauth.status, 401);
+
+  const delivered: { url: string; body: Uint8Array }[] = [];
+  t.mock.method(globalThis, 'fetch', async (url: unknown, init?: RequestInit) => {
+    const target = String(url);
+    delivered.push({ url: target, body: new Uint8Array(init?.body as Uint8Array) });
+    if (target === ep2) return new Response(null, { status: 410 });
+    return new Response(null, { status: 201 });
+  });
+
+  const sendRes = await worker.fetch(new Request(`${origin}/api/push/send`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: 'Bearer secret-token' },
+    body: JSON.stringify({
+      courses: [{ id: '2026-12-06-pccst501', code: 'PCCST501', name: 'Computer Networks', text: 'important topics', url: '/PCCST501/', branches: ['cse'], semester: 'S5' }],
+    }),
+  }), pushEnv);
+  assert.equal(sendRes.status, 200);
+  assert.deepEqual(await sendRes.json(), { ok: true, courses: 1, matchedSubscribers: 2, sent: 1, removed: 1, failed: 0 });
+  assert.equal(delivered.length, 2);
+
+  const msg1 = await decryptAes128Gcm(delivered.find((d) => d.url === ep1)!.body, sub1);
+  assert.equal(msg1.title, 'PCCST501 Computer Networks is ready');
+
+  // ep2 returned 410 so it was removed
+  const st2 = await worker.fetch(new Request(`${origin}/api/push/status`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ endpoint: ep2 }),
+  }), pushEnv);
+  assert.deepEqual(await st2.json(), { enabled: true, subscribed: false });
+
+  // Second send with same id is idempotent (skipped)
+  const sendAgain = await worker.fetch(new Request(`${origin}/api/push/send`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: 'Bearer secret-token' },
+    body: JSON.stringify({
+      courses: [{ id: '2026-12-06-pccst501', code: 'PCCST501', name: 'Computer Networks', branches: ['cse'], semester: 'S5' }],
+    }),
+  }), pushEnv);
+  assert.deepEqual(await sendAgain.json(), { ok: true, sent: 0, skipped: 1, removed: 0, failed: 0 });
+
+  // Unsubscribe sub1 cleanly
+  const unsub1 = await worker.fetch(new Request(`${origin}/api/push/unsubscribe`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ endpoint: ep1 }),
+  }), pushEnv);
+  assert.deepEqual(await unsub1.json(), { ok: true });
 });
