@@ -1,6 +1,6 @@
 import { handlePush } from './push.js';
 
-// Trending: the course pages the most students opened in the last 48 hours, from PostHog's own $pageview events.
+// Trending: the course pages the most students opened in the last 24 hours, from PostHog's own $pageview events.
 // Unique visitors, not views, so one student refreshing a page cannot make it trend.
 const TRENDING_MAX = 5;
 // Below these, the list says nothing true about other students, so it stays empty and the page shows Ready now.
@@ -11,7 +11,7 @@ const TRENDING_TTL = 900;
 export const TRENDING_QUERY = `SELECT extract(properties.$pathname, '^/(?:study/|print/)?([A-Z0-9]{2,16})(?:/|$)') AS code,
   count(DISTINCT distinct_id) AS students
 FROM events
-WHERE event = '$pageview' AND timestamp > now() - INTERVAL 48 HOUR AND code != ''
+WHERE event = '$pageview' AND timestamp > now() - INTERVAL 24 HOUR AND code != ''
 GROUP BY code ORDER BY students DESC LIMIT 20`;
 
 /** Top course codes from PostHog rows [[code, students], ...], or none when too few courses have real traffic. */
