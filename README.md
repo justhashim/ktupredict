@@ -91,6 +91,17 @@ Use `PUBLIC_POSTHOG_KEY` to enable PostHog EU Cloud via the first-party `/ph/*` 
 
 Attach `ktupredict.live` as the Worker's Custom Domain and redirect `www.ktupredict.live` to the apex, then verify the pages, PDF downloads, sitemap (`https://ktupredict.live/sitemap-index.xml`), and `X-Robots-Tag: noindex` headers.
 
+### Course notifications
+
+Students can follow new courses via `/rss.xml`, browser Web Push alerts, or optional Telegram and WhatsApp channels.
+
+- **Telegram / WhatsApp channel links**: set `PUBLIC_TELEGRAM_URL` and/or `PUBLIC_WHATSAPP_URL` (or edit `CHANNELS` in [`src/site.config.ts`](src/site.config.ts)) to show channel links on `/news/#alerts` and the home page.
+- **Telegram auto-posting**: add `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` as GitHub repository secrets. [`.github/workflows/notify-new-courses.yml`](.github/workflows/notify-new-courses.yml) posts newly added courses from `data/news.json` on `main`.
+- **Browser Web Push**:
+  1. Create a Cloudflare KV namespace (`pnpm exec wrangler kv namespace create PUSH_SUBSCRIPTIONS`) and bind it in [`wrangler.jsonc`](wrangler.jsonc) as `PUSH_SUBSCRIPTIONS`.
+  2. Generate a P-256 VAPID keypair (`node -e "const {publicKey,privateKey}=require('crypto').generateKeyPairSync('ec',{namedCurve:'prime256v1'});const pub=publicKey.export({format:'jwk'});const priv=privateKey.export({format:'jwk'});const b64u=(x,y)=>Buffer.concat([Buffer.from([4]),Buffer.from(x,'base64url'),Buffer.from(y,'base64url')]).toString('base64url');console.log('VAPID_PUBLIC_KEY='+b64u(pub.x,pub.y));console.log('VAPID_PRIVATE_KEY='+priv.d)"`) and set `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, and `NOTIFY_API_TOKEN` via `pnpm exec wrangler secret put`.
+  3. Add the same `NOTIFY_API_TOKEN` as a GitHub repository secret so the workflow broadcasts Web Push alerts when new courses land on `main`.
+
 ### Ads
 
 Google AdSense Auto ads load on indexable pages (never on `/print/`, `/support/`, 404, or noindex pages). The publisher ID is committed in `src/site.config.ts` (`ADSENSE_CLIENT`) and also generates `/ads.txt`. Set `PUBLIC_ADSENSE_CLIENT=off` in the build to switch ads off, or to another `ca-pub-…` ID to override it. Ad placement, density, and the EEA/UK consent message are configured in the AdSense dashboard (Auto ads and Privacy & messaging), not in code.
