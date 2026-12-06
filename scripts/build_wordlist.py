@@ -18,7 +18,7 @@ SHORT = """a i an as at be by do go he if in is it me my no of oh ok on or so to
 and any all add age ago aid aim air bad bit big box boy but buy can car cat cut day did die dog dry due
 end eye far few fit for fix fly get god got gun had has her him his hit hot how its job key kid law lay
 led leg let lie lot low man map may met mix new nor not now odd off old one our out own pay per put ran
-raw red rid run say see set she sit six sky sum sun ten the too top try two use via war was way who why
+raw red rid rs run say see set she sit six sky sum sun ten the too top try two use via war was way who why
 win won yes yet you zero ii iv vi ix xi pi
 """
 OUT = Path(__file__).resolve().parent.parent / "exporter" / "data" / "common_words.txt"
