@@ -824,7 +824,7 @@ test('WhatsApp share button with icon is clearly visible above the fold on mobil
   }
 });
 
-test('high-arousal WhatsApp nudges and 48h trending badge work on course pages with zero CLS', async () => {
+test('high-arousal WhatsApp nudges and 24h trending badge work on course pages with zero CLS', async () => {
   // 1. Practice PDF download reveals the rail WhatsApp nudge alongside the chaya prompt.
   const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
   await page.route('**/api/trending', (r) => r.fulfill({
@@ -834,7 +834,7 @@ test('high-arousal WhatsApp nudges and 48h trending badge work on course pages w
   await page.goto(`${base}/PCCST502/`);
   const jumpTrend = page.locator('.jump-trend[data-course-trending="PCCST502"]');
   await jumpTrend.waitFor({ state: 'visible' });
-  assert.match(await jumpTrend.innerText(), /Trending with students \(48h\)/);
+  assert.match(await jumpTrend.innerText(), /Trending with students \(24h\)/);
 
   const railShare = page.locator('[data-rail-share]');
   assert.equal(await railShare.isVisible(), false);
