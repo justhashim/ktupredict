@@ -54,12 +54,19 @@ def load_overrides(path: Path | None) -> dict[str, dict]:
             raise OverrideError(f"override for {code}: 'young_course' and 'first_exam' cannot both be set")
         if young and not (isinstance(o.get("reason"), str) and o["reason"].strip()):
             raise OverrideError(f"override for {code}: 'young_course' needs a non-empty 'reason'")
+        old_off = o.get("old_syllabus_off", False)
+        if not isinstance(old_off, bool):
+            raise OverrideError(f"override for {code}: 'old_syllabus_off' must be true or false")
+        if old_off and (first or young):
+            raise OverrideError(f"override for {code}: 'old_syllabus_off' cannot be combined with 'first_exam' or 'young_course'")
+        if old_off and not (isinstance(o.get("reason"), str) and o["reason"].strip()):
+            raise OverrideError(f"override for {code}: 'old_syllabus_off' needs a non-empty 'reason'")
         priority = o.get("priority")
         if priority is not None and not (isinstance(priority, list) and priority
                                          and all(isinstance(x, str) and x.strip() for x in priority)
                                          and len(set(priority)) == len(priority)):
             raise OverrideError(f"override for {code}: 'priority' must be a non-empty list of distinct source names")
-        waive = o.get("waive", [] if (first or young) else None)
+        waive = o.get("waive", [] if (first or young or old_off) else None)
         if not isinstance(waive, list):
             raise OverrideError(f"override for {code}: 'waive' must be a list")
         for key in waive:
@@ -169,6 +176,8 @@ def report(results: list[tuple[str, GateResult]]) -> list[str]:
             return f"LIVE* {c} (override: {r.released_under_bar['reason']})"
         if r.young_course:
             return f"LIVE* {c} (young course: {r.young_course['reason']})"
+        if r.old_syllabus_off:
+            return f"LIVE* {c} (old syllabus off: {r.old_syllabus_off['reason']})"
         return f"LIVE {c}"
 
     out: list[str] = []
