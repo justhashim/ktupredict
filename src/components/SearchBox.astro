@@ -2,7 +2,7 @@
 import { getCourses } from '../lib/courses.ts';
 // Quick picks under the box: the courses that are ready now, so a student can tap instead of type.
 // `picks={false}` hides them where the same list already appears on the page (the home hero).
-// `trending` adds a row of chips for the courses students opened most in the last 48 hours; it stays hidden when there is no real trend.
+// `trending` adds a row of chips for the courses students opened most in the last 24 hours; it stays hidden when there is no real trend.
 interface Props { id?: string; mode?: 'course' | 'request'; picks?: boolean; trending?: boolean }
 const { id = 'search', mode = 'course', picks = true, trending = false } = Astro.props;
 const request = mode === 'request';
@@ -34,7 +34,7 @@ const picksList = showPicks ? getCourses().map((c) => ({ code: c.code, name: c.n
   )}
   {trending && !request && (
     <div class="picks trend-row" data-trend hidden>
-      <span class="pl"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 17 6-6 4 4 8-8" /><path d="M14 7h7v7" /></svg>Trending now<span class="sr-only">, most opened by students in the last 48 hours</span></span>
+      <span class="pl"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 17 6-6 4 4 8-8" /><path d="M14 7h7v7" /></svg>Trending now<span class="sr-only">, most opened by students in the last 24 hours</span></span>
     </div>
   )}
   {!request && <noscript><p class="sub">Search needs JavaScript. {showPicks ? 'Use the ready courses above or browse by branch below.' : 'Browse by branch below.'}</p></noscript>}

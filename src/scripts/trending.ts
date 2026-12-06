@@ -1,4 +1,4 @@
-// The courses students opened most in the last 48 hours, from /api/trending (counts stay on the server).
+// The courses students opened most in the last 24 hours, from /api/trending (counts stay on the server).
 // Any failure, a slow answer or too few courses means no trending list: the page falls back to Ready now.
 import type { IndexEntry } from './search.ts';
 
