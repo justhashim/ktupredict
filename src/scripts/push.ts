@@ -146,7 +146,7 @@ function unsupportedMessage(hasLink = true): string {
   const base = isIos
     ? 'On iPhone/iPad, tap Share -> Add to Home Screen first to enable push notifications.'
     : 'This browser does not support push notifications.';
-  return hasLink ? `${base} You can still follow via RSS or our channels.` : base;
+  return hasLink ? `${base} You can still follow via WhatsApp or Telegram.` : base;
 }
 
 function setStatus(el: HTMLElement | null, msg: string, isError = false): void {
@@ -179,7 +179,7 @@ function initCourseButtons(getState: () => PushPrefs, onChange: (next: PushPrefs
       }
       const cfg = await fetchPushConfig();
       if (!cfg.enabled || !cfg.vapidPublicKey) {
-        setStatus(status, 'Browser push is not enabled yet. Follow via RSS or Telegram on the Updates page.', true);
+        setStatus(status, 'Browser push is not enabled yet. Follow via WhatsApp or Telegram on the Updates page.', true);
         return;
       }
       btn.disabled = true;
@@ -204,7 +204,7 @@ function initCourseButtons(getState: () => PushPrefs, onChange: (next: PushPrefs
       } catch (err) {
         const msg = err instanceof Error ? err.message : '';
         if (msg === 'permission-denied') {
-          setStatus(status, 'Notifications are blocked in browser settings. Allow them for this site or use RSS.', true);
+          setStatus(status, 'Notifications are blocked in browser settings. Allow them for this site or follow via WhatsApp or Telegram.', true);
         } else if (msg === 'permission-dismissed') {
           setStatus(status, 'Notification permission was dismissed.');
         } else {
@@ -243,7 +243,7 @@ function initSemesterButtons(getState: () => PushPrefs, onChange: (next: PushPre
       }
       const cfg = await fetchPushConfig();
       if (!cfg.enabled || !cfg.vapidPublicKey) {
-        setStatus(status, 'Browser push is not enabled yet. Use RSS or Telegram on the Updates page.', true);
+        setStatus(status, 'Browser push is not enabled yet. Follow via WhatsApp or Telegram on the Updates page.', true);
         return;
       }
       btn.disabled = true;
@@ -272,7 +272,7 @@ function initSemesterButtons(getState: () => PushPrefs, onChange: (next: PushPre
       } catch (err) {
         const msg = err instanceof Error ? err.message : '';
         if (msg === 'permission-denied') {
-          setStatus(status, 'Notifications are blocked in browser settings. Allow them for this site or use RSS.', true);
+          setStatus(status, 'Notifications are blocked in browser settings. Allow them for this site or follow via WhatsApp or Telegram.', true);
         } else if (msg === 'permission-dismissed') {
           setStatus(status, 'Notification permission was dismissed.');
         } else {
@@ -300,7 +300,6 @@ function initAlertsPanel(onChange: (next: PushPrefs) => void): void {
   const status = panel.querySelector<HTMLElement>('[data-notify-status]');
   const coursesWrap = panel.querySelector<HTMLElement>('[data-alerts-courses]');
   const coursesList = panel.querySelector<HTMLElement>('[data-alerts-course-list]');
-  const copyRssBtn = panel.querySelector<HTMLButtonElement>('[data-copy-rss]');
 
   let activePrefs = readLocalPrefs();
   let isSubscribed = false;
@@ -385,7 +384,7 @@ function initAlertsPanel(onChange: (next: PushPrefs) => void): void {
     }
     const cfg = await fetchPushConfig();
     if (!cfg.enabled || !cfg.vapidPublicKey) {
-      setStatus(status, 'Browser push is not configured on this server yet. Use the RSS feed or channel links below.', true);
+      setStatus(status, 'Browser push is not configured on this server yet. Use the WhatsApp or Telegram channel above.', true);
       return;
     }
     if (saveBtn) saveBtn.disabled = true;
@@ -398,7 +397,7 @@ function initAlertsPanel(onChange: (next: PushPrefs) => void): void {
     } catch (err) {
       const msg = err instanceof Error ? err.message : '';
       if (msg === 'permission-denied') {
-        setStatus(status, 'Notifications are blocked in your browser settings. Allow them for this site or use RSS.', true);
+        setStatus(status, 'Notifications are blocked in your browser settings. Allow them for this site or use WhatsApp or Telegram above.', true);
       } else if (msg === 'permission-dismissed') {
         setStatus(status, 'Notification permission was dismissed.');
       } else {
@@ -447,18 +446,6 @@ function initAlertsPanel(onChange: (next: PushPrefs) => void): void {
       }
     } catch {
       setStatus(status, `Could not remove ${code}.`, true);
-    }
-  });
-
-  copyRssBtn?.addEventListener('click', async () => {
-    const rssUrl = new URL('/rss.xml', location.origin).href;
-    try {
-      await navigator.clipboard.writeText(rssUrl);
-      const prev = copyRssBtn.textContent;
-      copyRssBtn.textContent = 'RSS link copied';
-      window.setTimeout(() => { if (copyRssBtn) copyRssBtn.textContent = prev; }, 2000);
-    } catch {
-      setStatus(status, `Feed URL: ${rssUrl}`);
     }
   });
 }

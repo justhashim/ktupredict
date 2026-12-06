@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { CHANNELS } from '../src/site.config.ts';
 import { loadFixture, main, readPage, textOf } from './helpers.ts';
 
 const daa = loadFixture('PCCST502');
@@ -105,7 +106,7 @@ test('notes with an allowed url are links', () => {
 
 test('only allowed hrefs in main', () => {
   const ok = (u: string) => {
-    if (u === 'https://github.com/justhashim/ktupredict') return true;
+    if (u === 'https://github.com/justhashim/ktupredict' || u === CHANNELS.whatsapp || u === CHANNELS.telegram) return true;
     const x = new URL(u);
     return x.protocol === 'https:' && (x.hostname === 'drive.google.com' || x.hostname === 'ktunotes.in' || x.hostname === 'ktunotes.live' || x.hostname.endsWith('.ktunotes.live') || x.hostname === 'docs.google.com' || (x.hostname === 'wa.me' && x.pathname === '/'));
   };

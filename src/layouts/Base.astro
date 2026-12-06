@@ -179,7 +179,6 @@ const ldJson = JSON.stringify({
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <link rel="alternate" type="application/rss+xml" title="KTUPredict — New courses and updates" href="/rss.xml" />
     {!noindex && <script type="application/ld+json" set:html={ldJson} />}
     <slot name="head" />
     {adsense && <AdSense client={adsense.client} />}

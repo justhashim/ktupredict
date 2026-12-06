@@ -93,7 +93,7 @@ Attach `ktupredict.live` as the Worker's Custom Domain and redirect `www.ktupred
 
 ### Course notifications
 
-Students can follow new courses via `/rss.xml`, browser Web Push alerts, or optional Telegram and WhatsApp channels.
+Students can follow new courses via browser Web Push alerts or WhatsApp and Telegram channels.
 
 - **Telegram / WhatsApp channel links**: set `PUBLIC_TELEGRAM_URL` and/or `PUBLIC_WHATSAPP_URL` (or edit `CHANNELS` in [`src/site.config.ts`](src/site.config.ts)) to show channel links on `/news/#alerts` and the home page.
 - **Telegram auto-posting**: add `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` as GitHub repository secrets. [`.github/workflows/notify-new-courses.yml`](.github/workflows/notify-new-courses.yml) posts newly added courses from `data/news.json` on `main`.
