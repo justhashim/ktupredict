@@ -131,13 +131,28 @@ test('/api/telegram/webhook enforces method, secret token, and handles commands,
   const hasBackButton = (markup: any) =>
     Boolean(markup?.inline_keyboard?.flat().some((btn: any) => btn.callback_data === 'nav:home'));
 
-  // /start and /restart open the main menu without a back button
-  for (const cmd of ['/start', '/restart']) {
-    await postUpdate({ message: { chat: { id: 101, type: 'private' }, text: cmd } });
-    assert.equal(tgCalls.at(-1)?.method, 'sendMessage');
-    assert.match(tgCalls.at(-1)?.body.text, /KTUPredict/);
-    assert.equal(hasBackButton(tgCalls.at(-1)?.body.reply_markup), false);
-  }
+  // /start opens the main menu without a back button
+  await postUpdate({ message: { chat: { id: 101, type: 'private' }, text: '/start' } });
+  assert.equal(tgCalls.at(-1)?.method, 'sendMessage');
+  assert.match(tgCalls.at(-1)?.body.text, /KTUPredict/);
+  assert.equal(hasBackButton(tgCalls.at(-1)?.body.reply_markup), false);
+
+  // /restart clears recent messages in private chats and sends a fresh main menu
+  await postUpdate({ message: { message_id: 250, chat: { id: 101, type: 'private' }, text: '/restart' } });
+  const delCalls = tgCalls.slice(-4, -1);
+  assert.equal(delCalls.length, 3);
+  assert.ok(delCalls.every((c) => c.method === 'deleteMessages' && c.body.chat_id === 101));
+  assert.equal(delCalls[0].body.message_ids[0], 250);
+  assert.equal(delCalls[0].body.message_ids.length, 100);
+  assert.equal(delCalls[2].body.message_ids.at(-1), 1);
+  assert.equal(tgCalls.at(-1)?.method, 'sendMessage');
+  assert.match(tgCalls.at(-1)?.body.text, /KTUPredict/);
+
+  // /restart in a group chat never deletes group messages
+  const beforeGroupRestart = tgCalls.length;
+  await postUpdate({ message: { message_id: 90, chat: { id: -200, type: 'group' }, text: '/restart' } });
+  assert.equal(tgCalls.length, beforeGroupRestart + 1);
+  assert.equal(tgCalls.at(-1)?.method, 'sendMessage');
 
   // /course PCCST502 (live course)
   await postUpdate({ message: { chat: { id: 101, type: 'private' }, text: '/course PCCST502' } });
