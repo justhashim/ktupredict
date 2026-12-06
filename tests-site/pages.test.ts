@@ -274,8 +274,11 @@ test('chai links point to the local UPI support page and stay in the same tab', 
   assert.doesNotMatch(support, /class="desktop-payment"[\s\S]*id="copy-upi"/);
   assert.match(support, /data-jar-widget="full"/);
   assert.match(support, /role="progressbar"/);
+  assert.match(support, /data-jar-liquid-rect/);
+  assert.match(support, /data-jar-coins/);
   assert.ok(support.indexOf('class="payment"') < support.indexOf('data-jar-widget="full"'));
   assert.match(readPage('PCCST502'), /data-jar-widget="compact"/);
+  assert.match(readPage('PCCST502'), /data-jar-figure="card"/);
   assert.match(readPage('about'), /data-jar-widget="compact"/);
 });
 

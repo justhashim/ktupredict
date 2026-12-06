@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import worker from '../worker/index.js';
-import { BOT_COMMANDS, searchCourses } from '../worker/telegram.js';
+import { ADMIN_BOT_COMMANDS, BOT_COMMANDS, searchCourses } from '../worker/telegram.js';
 import { buildSetupPayloads } from '../scripts/setup_telegram_bot.mjs';
 import { DIST } from './helpers.ts';
 
@@ -72,6 +72,13 @@ test('setup_telegram_bot builds valid BOT_COMMANDS and webhook payload', () => {
   const payloads = buildSetupPayloads({ siteUrl: 'https://ktupredict.live/', webhookSecret: 'sec' });
   assert.deepEqual(payloads.commands.scope, { type: 'default' });
   assert.deepEqual(payloads.privateCommands.scope, { type: 'all_private_chats' });
+  assert.equal(payloads.adminCommands, null);
+  assert.equal(BOT_COMMANDS.some((c) => c.command === 'jar'), false);
+
+  const adminPayloads = buildSetupPayloads({ siteUrl: 'https://ktupredict.live/', webhookSecret: 'sec', adminChatId: '999' });
+  assert.deepEqual(adminPayloads.adminCommands?.scope, { type: 'chat', chat_id: 999 });
+  assert.equal(adminPayloads.adminCommands?.commands.some((c) => c.command === 'jar'), true);
+  assert.deepEqual(adminPayloads.adminCommands?.commands, ADMIN_BOT_COMMANDS);
   assert.deepEqual(payloads.menuButton, { menu_button: { type: 'commands' } });
   assert.equal(payloads.webhook.url, 'https://ktupredict.live/api/telegram/webhook');
   assert.equal(payloads.webhook.secret_token, 'sec');
