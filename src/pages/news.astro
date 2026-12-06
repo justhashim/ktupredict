@@ -1,6 +1,7 @@
 ---
 // Every site update, newest first, as written in data/news.json.
 import Base from '../layouts/Base.astro';
+import CourseAlerts from '../components/CourseAlerts.astro';
 import { getNews } from '../lib/news.ts';
 
 const items = getNews();
@@ -9,6 +10,7 @@ const fmt = (d: string) => new Date(`${d}T00:00:00+05:30`).toLocaleDateString('e
 <Base title="What's new | KTUPredict" description="New course forecasts and other updates to KTUPredict, newest first." news="off">
   <div class="wrap news-page">
     <h1>What's new</h1>
+    <CourseAlerts mode="panel" />
     {items.length === 0 ? <p class="empty">No updates yet.</p> : (
       <ol>
         {items.map((n) => (

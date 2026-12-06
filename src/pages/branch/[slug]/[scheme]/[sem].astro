@@ -2,6 +2,7 @@
 import Base from '../../../../layouts/Base.astro';
 import BranchIcon from '../../../../components/BranchIcon.astro';
 import Crumbs from '../../../../components/Crumbs.astro';
+import CourseAlerts from '../../../../components/CourseAlerts.astro';
 import { BRANCHES, SCHEMES, SEMESTERS, branchBySlug, schemeById } from '../../../../lib/branches.ts';
 import { getArchiveCourses, getCatalogue, getExamDates, getLiveCourses } from '../../../../lib/courses.ts';
 import {
@@ -72,6 +73,7 @@ const pad2 = (v: number) => String(v).padStart(2, '0');
       </div>
       <p class="sub">{sc.label}, {entries.length} courses, {ready.length} with a forecast.</p>
     </header>
+    {rest.length > 0 && <CourseAlerts mode="semester" branch={b.slug} branchShort={b.short} semester={sem} />}
     {fallbackExam && initialParts && (
       <div class="next-wrap" data-next-exams={JSON.stringify(datedExams)} hidden={!nextExam}>
         <a href={`/${fallbackExam.code}/`} class:list={['next-exam', examStatusKind(fallbackExam.examAt)]}>
