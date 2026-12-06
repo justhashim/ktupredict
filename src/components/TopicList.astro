@@ -3,8 +3,8 @@ import type { Topic } from '../lib/courses.ts';
 import TopicRow from './TopicRow.astro';
 import { topicIds } from '../scripts/progress.ts';
 import '../styles/leaderboard.css';
-interface Props { topics: Topic[]; code: string; archive?: boolean; exam?: string; cut?: { n: number; score: number; total: number } | null; firstExam?: boolean; practiceForecast?: boolean; modules?: number }
-const { topics, code, archive = false, exam = '', cut = null, firstExam = false, practiceForecast = false, modules = 0 } = Astro.props;
+interface Props { topics: Topic[]; code: string; archive?: boolean; exam?: string; cut?: { n: number; score: number; total: number } | null; firstExam?: boolean; practiceForecast?: boolean; hidePastStats?: boolean; modules?: number }
+const { topics, code, archive = false, exam = '', cut = null, firstExam = false, practiceForecast = false, hidePastStats = false, modules = 0 } = Astro.props;
 const availableModules = Array.from({ length: modules }, (_, i) => i + 1)
   .filter((module) => topics.some((topic) => topic.module === module));
 const showTools = !archive && availableModules.length > 1;
@@ -19,7 +19,7 @@ const ids = topicIds(topics);
   ) : archive ? (
     <p class="sub">The forecast's topics in ranked order, each marked with whether it came in the real paper.</p>
   ) : (
-    <p class="sub guide-line"><strong>How to study:</strong> On each topic, try the question first, then read the notes, then explain it from memory.{!firstExam && !practiceForecast && ' The bar shows how often each topic appeared in past papers.'}</p>
+    <p class="sub guide-line"><strong>How to study:</strong> On each topic, try the question first, then read the notes, then explain it from memory.{!firstExam && !practiceForecast && !hidePastStats && ' The bar shows how often each topic appeared in past papers.'}</p>
   )}
   {showTools && (
     <div class="tools" data-js data-tools>
@@ -41,7 +41,7 @@ const ids = topicIds(topics);
         {cutAt != null && i === cutAt && cut && (
           <li class="cut" data-cut-line value={t.rank}>Your {cut.n} topics end here: {archive ? `${cut.score}/${cut.total} of the real ${exam} paper` : `about ${cut.score}/${cut.total} on past papers`}</li>
         )}
-        <TopicRow t={t} id={ids[i]} archive={archive} track={!archive} firstExam={firstExam} practiceForecast={practiceForecast} after={cutAt != null && i >= cutAt} />
+        <TopicRow t={t} id={ids[i]} archive={archive} track={!archive} firstExam={firstExam} practiceForecast={practiceForecast} hidePastStats={hidePastStats} after={cutAt != null && i >= cutAt} />
       </>
     ))}
   </ol>}
