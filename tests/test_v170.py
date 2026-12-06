@@ -181,6 +181,33 @@ class V170PracticeTests(unittest.TestCase):
         t0 = course["topics"][0]
         self.assertTrue(any("congestion feedback" in q["text"] for q in t0.get("practice_questions", [])))
 
+    def test_notes_practice_source_supported_in_sets_and_drills(self):
+        res = copy.deepcopy(CN.results)
+        practice = _v170_practice(set2_complete=True)
+        m1 = [t["key"] for t in CN.results["topics"] if t["module"] == 1]
+        practice["sets"][0]["modules"][0]["part_a"][0]["source"] = "notes"
+        practice["sets"][0]["modules"][0]["part_a"][0]["session"] = "KTUNOTES Module 1 Notes"
+        practice["sets"][1]["modules"][0]["part_a"][0]["source"] = "notes"
+        practice["sets"][1]["modules"][0]["part_a"][0]["session"] = "KTUNOTES Module 1 Notes"
+        practice["part_a_review"]["1"] = [
+            {"id": "NOTES:A1", "part": "A", "text": "Explain how sliding window flow control prevents receiver overflow.",
+             "marks": 3, "topic": m1[0], "module": 1, "task": "explain or recall",
+             "source": "notes", "method": "explain flow control window", "session": "KTUNOTES Module 1 Notes", "standalone": True}
+        ]
+        practice["supplemental_sources"] = [
+            {"id": "practice-ktunotes-m1", "course": "PCCST501", "label": "KTUNOTES Module 1 Notes", "kind": "notes"}
+        ]
+        res["practice"] = practice
+        ci = dataclasses.replace(CN, results=res)
+        course, result = build_course(ci, None)
+        self.assertTrue(result.passed, result.reasons)
+        self.assertEqual(course["predicted"]["A"][0]["seen"], [])
+        self.assertEqual(course["predicted"]["A"][0]["source"], "KTUNOTES Module 1 Notes")
+        self.assertEqual(course["backup"]["A"][0]["source"], "KTUNOTES Module 1 Notes")
+        self.assertEqual(course["practice"]["sources"][0]["kind"], "notes")
+        t0 = course["topics"][0]
+        self.assertTrue(any("sliding window flow control" in q["text"] for q in t0.get("practice_questions", [])))
+
 
 if __name__ == "__main__":
     unittest.main()

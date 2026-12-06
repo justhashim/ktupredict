@@ -7,13 +7,14 @@ from pathlib import Path
 
 from exporter.course import build_course
 from exporter.export import OverrideError, load_overrides, report, run_export
-from exporter.gate import gate
+from exporter.gate import gate, old_syllabus_off_gate
 from exporter.headline import headline
 from exporter.load import load_course
 
 FIX = Path(__file__).parent / "fixtures"
 CAT = FIX / "catalogue.json"
 OVR = {"waive": ["rule2_backtest"], "reason": "Released early."}
+OLD_OFF = {"old_syllabus_off": True, "reason": "Old papers include off-syllabus topics."}
 
 
 def write(d: Path, data) -> Path:
@@ -80,6 +81,37 @@ class OverrideTests(unittest.TestCase):
             self.assertEqual(d["released_under_bar"], {"gain": 7.3, "needed": 10.0, "reason": "Released early."})
             self.assertIn("LIVE* PCCST502 (override: Released early.)", report(res))
             self.assertNotIn("released_under_bar", json.loads((t / "courses/PCEOT501.json").read_text()))
+
+    def test_old_syllabus_off_passes_and_hides_past_paper_stats(self):
+        ci = self.daa()
+        r = old_syllabus_off_gate(ci)
+        self.assertTrue(r.passed, r.reasons)
+        course, result = build_course(ci, None, OLD_OFF)
+        self.assertTrue(result.passed, result.reasons)
+        self.assertIsNone(course["headline"])
+        self.assertEqual(course["confidence"]["backtest"], {})
+        self.assertIsNone(course["confidence"]["basis"])
+        self.assertEqual(course["old_syllabus_off"], {"reason": OLD_OFF["reason"]})
+        self.assertNotIn("released_under_bar", course)
+        self.assertIn("LIVE* PCCST502 (old syllabus off: Old papers include off-syllabus topics.)", report([("PCCST502", result)]))
+
+    def test_old_syllabus_off_requires_off_syllabus_questions(self):
+        ci = load_course(FIX / "S5/PCEOT501/predictor")
+        r = old_syllabus_off_gate(ci)
+        self.assertFalse(r.passed)
+        self.assertTrue(any("OFF_SYLLABUS" in x for x in r.reasons), r.reasons)
+
+    def test_old_syllabus_off_override_validation(self):
+        with tempfile.TemporaryDirectory() as t:
+            t = Path(t)
+            for bad in (
+                {"PCCST502": {"old_syllabus_off": "yes", "reason": "x"}},
+                {"PCCST502": {"old_syllabus_off": True}},
+                {"PCCST502": {"old_syllabus_off": True, "first_exam": True, "reason": "x"}},
+                {"PCCST502": {"old_syllabus_off": True, "young_course": True, "reason": "x"}},
+            ):
+                with self.assertRaises(OverrideError):
+                    load_overrides(write(t, bad))
 
 
 if __name__ == "__main__":
