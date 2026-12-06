@@ -1,4 +1,11 @@
 import {
+  applyJarPatch,
+  DEFAULT_JAR,
+  parseJarCommand,
+  readJarState,
+  writeJarState,
+} from './jar.js';
+import {
   COURSE_CODE_RE,
   json,
   listAllKeys,
@@ -48,6 +55,40 @@ export const htmlEscape = (s) =>
     .replaceAll('&', '&amp;')
     .replaceAll('<', '&lt;')
     .replaceAll('>', '&gt;');
+
+function isAdminChat(env, chatId, isPrivate) {
+  if (!isPrivate || chatId == null || !env?.TELEGRAM_ADMIN_CHAT_ID) return false;
+  return safeEqual(String(chatId), String(env.TELEGRAM_ADMIN_CHAT_ID).trim());
+}
+
+function formatAdminJarPanel(state, kvReady) {
+  const s = state ?? DEFAULT_JAR;
+  const pct = Math.round((s.raised / Math.max(1, s.goal)) * 100);
+  const chayas = Math.floor(s.raised / 20);
+  const lines = [
+    `☕ <b>${htmlEscape(s.label)}</b> (${htmlEscape(s.period)})`,
+    `<b>₹${s.raised}</b> / ₹${s.goal} (${pct}%) · ${chayas} chayas · ${s.supporters} supporters`,
+    kvReady
+      ? 'Commands: <code>/jar +20</code>, <code>/jar set 420</code>, <code>/jar goal 2000</code>, <code>/jar period Jan 2027</code>, <code>/jar reset</code>'
+      : '⚠️ KV binding <code>PUSH_SUBSCRIPTIONS</code> is not configured.',
+  ];
+  return {
+    text: lines.join('\n'),
+    reply_markup: kvReady
+      ? {
+          inline_keyboard: [
+            [
+              { text: '+₹20', callback_data: 'jar:add:20' },
+              { text: '+₹40', callback_data: 'jar:add:40' },
+              { text: '+₹50', callback_data: 'jar:add:50' },
+              { text: '+₹100', callback_data: 'jar:add:100' },
+            ],
+            [{ text: '« Home', callback_data: 'nav:home' }],
+          ],
+        }
+      : undefined,
+  };
+}
 
 function siteBase(env) {
   return String(env?.SITE_URL || DEFAULT_SITE_URL).replace(/\/+$/, '');
@@ -726,6 +767,29 @@ async function handleMessage(update, env) {
         ? `🔔 Watching <b>${htmlEscape(code)}</b>. Active alerts: <b>${htmlEscape(formatAlertSummary(prefs))}</b>.`
         : `🔕 Stopped watching <b>${htmlEscape(code)}</b>. Active alerts: <b>${htmlEscape(formatAlertSummary(prefs))}</b>.`,
     }));
+    return;
+  }
+
+  if (cmd === 'jar' && isAdminChat(env, chatId, isPrivate)) {
+    const parsed = parseJarCommand(arg);
+    if (!parsed) {
+      await replyToMessage(token, chatId, {
+        text: 'Usage: <code>/jar</code>, <code>/jar +20</code>, <code>/jar set 420</code>, <code>/jar goal 2000</code>, <code>/jar supporters 12</code>, <code>/jar period Dec 2026</code>, <code>/jar reset</code>',
+      });
+      return;
+    }
+    if (parsed.action === 'show') {
+      const state = await readJarState(env);
+      await replyToMessage(token, chatId, formatAdminJarPanel(state, Boolean(env.PUSH_SUBSCRIPTIONS)));
+      return;
+    }
+    if (!env.PUSH_SUBSCRIPTIONS) {
+      await replyToMessage(token, chatId, formatAdminJarPanel(null, false));
+      return;
+    }
+    const cur = (await readJarState(env)) ?? DEFAULT_JAR;
+    const { state } = await writeJarState(env, applyJarPatch(cur, parsed.patch));
+    await replyToMessage(token, chatId, formatAdminJarPanel(state, true));
   }
 }
 
@@ -812,6 +876,20 @@ async function handleCallbackQuery(update, env) {
       return;
     }
     await answer('Unknown semester.');
+    return;
+  }
+
+  if (dataStr.startsWith('jar:add:')) {
+    if (!isAdminChat(env, chatId, isPrivate) || !env.PUSH_SUBSCRIPTIONS) {
+      await answer('Not available.');
+      return;
+    }
+    const amount = Number(dataStr.slice(8));
+    if (!Number.isFinite(amount) || amount <= 0) return answer('Invalid amount.');
+    const cur = (await readJarState(env)) ?? DEFAULT_JAR;
+    const { state } = await writeJarState(env, applyJarPatch(cur, { add: amount, supporters: 1 }));
+    await edit(formatAdminJarPanel(state, true));
+    await answer(`Added ₹${Math.round(amount)} to the jar.`);
     return;
   }
 

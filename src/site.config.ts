@@ -33,6 +33,15 @@ export const NOT_AFFILIATED = 'Not affiliated with APJ Abdul Kalam Technological
 
 export const SUPPORT = { url: '/support/', upiId: 'hashimmohammed212-1@oksbi' } as const;
 
+export const DONATION_JAR = {
+  label: 'Exam-week chaya jar',
+  period: 'Dec 2026 exams',
+  raised: 115,
+  goal: 500,
+  supporters: 5,
+  updatedAt: '2026-12-06',
+} as const;
+
 /** Google AdSense publisher ID (public). Override with PUBLIC_ADSENSE_CLIENT; set it to `off` to disable ads. */
 export const ADSENSE_CLIENT = 'ca-pub-1144336391214857';
 

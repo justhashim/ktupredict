@@ -1,3 +1,4 @@
+import { handleJar } from './jar.js';
 import { handlePush } from './push.js';
 import { handleTelegram } from './telegram.js';
 
@@ -113,6 +114,9 @@ export default {
     const url = new URL(request.url);
     if (url.pathname === '/api/trending' || url.pathname === '/api/trending/') {
       return trending(request, env, ctx);
+    }
+    if (url.pathname === '/api/jar' || url.pathname === '/api/jar/') {
+      return handleJar(request, env);
     }
     if (url.pathname.startsWith('/api/push/')) {
       return handlePush(request, url, env);
