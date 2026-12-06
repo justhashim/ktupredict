@@ -39,7 +39,7 @@ export const BOT_COMMANDS = [
   { command: 'alerts', description: 'Manage DM course alerts' },
   { command: 'watch', description: 'Get a DM when a course is ready' },
   { command: 'request', description: 'Request a missing course' },
-  { command: 'restart', description: 'Restart and open main menu' },
+  { command: 'restart', description: 'Clear chat and restart' },
   { command: 'help', description: 'How KTUPredict works' },
 ];
 
@@ -513,6 +513,22 @@ async function replyToMessage(token, chatId, payload) {
   });
 }
 
+const RESTART_CLEAR_WINDOW = 300;
+const DELETE_BATCH_SIZE = 100;
+
+async function clearPrivateChat(token, chatId, upToMessageId) {
+  if (!Number.isInteger(upToMessageId) || upToMessageId < 1) return;
+  const firstId = Math.max(1, upToMessageId - RESTART_CLEAR_WINDOW + 1);
+  const batches = [];
+  for (let high = upToMessageId; high >= firstId; high -= DELETE_BATCH_SIZE) {
+    const low = Math.max(firstId, high - DELETE_BATCH_SIZE + 1);
+    const ids = [];
+    for (let id = high; id >= low; id -= 1) ids.push(id);
+    batches.push(tgApi(token, 'deleteMessages', { chat_id: chatId, message_ids: ids }));
+  }
+  await Promise.all(batches);
+}
+
 async function handleCourseLookup(env, token, chatId, query, data, siteUrl) {
   const q = String(query ?? '').trim();
   if (!q) {
@@ -597,6 +613,9 @@ async function handleMessage(update, env) {
   }
 
   if (cmd === 'restart') {
+    if (isPrivate && typeof msg.message_id === 'number') {
+      await clearPrivateChat(token, chatId, msg.message_id);
+    }
     await replyToMessage(token, chatId, formatWelcome(data, siteUrl));
     return;
   }
