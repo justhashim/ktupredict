@@ -41,9 +41,10 @@ export interface HoldoutLine {
   paper: string | null; share: string; pct: number; random_pct: number; gain_pp: number; optimistic: boolean;
 }
 /** First-exam tier: a new course with no past paper. old_apply and new_apply are fractions (0 to 1) of course
- * outcomes at Apply or higher; covered of `of` topics have a question in Set 1 or Set 2. */
+ * outcomes at Apply or higher (omitted when no predecessor papers exist); covered of `of` topics have a question in Set 1 or Set 2. */
 export interface FirstExam {
-  reason: string; old_code: string; overlap: number; old_apply: number; new_apply: number; covered: number; of: number;
+  reason: string; old_code?: string; overlap?: number; old_apply?: number; new_apply?: number;
+  no_predecessor_papers?: boolean; covered: number; of: number;
   /** covered/of count topic groups (families), not single topics */
   groups?: boolean;
   /** model-paper questions Set 1 does not use */
