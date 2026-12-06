@@ -39,6 +39,7 @@ export const BOT_COMMANDS = [
   { command: 'alerts', description: 'Manage DM course alerts' },
   { command: 'watch', description: 'Get a DM when a course is ready' },
   { command: 'request', description: 'Request a missing course' },
+  { command: 'restart', description: 'Restart and open main menu' },
   { command: 'help', description: 'How KTUPredict works' },
 ];
 
@@ -193,7 +194,17 @@ function courseMetaLine(c) {
   return parts.join(' · ');
 }
 
-export function formatCourseCard(course, data, siteUrl, prefs = null) {
+const BACK_BUTTON = { text: '← Back', callback_data: 'nav:home' };
+
+function withBack(payload) {
+  const existing = payload?.reply_markup?.inline_keyboard ?? [];
+  return {
+    ...payload,
+    reply_markup: { inline_keyboard: [...existing, [BACK_BUTTON]] },
+  };
+}
+
+export function formatCourseCard(course, data, siteUrl, prefs = null, { includeBack = true } = {}) {
   const pageUrl = `${siteUrl}/${course.code}/`;
   const lines = [`<b>${htmlEscape(course.code)} — ${htmlEscape(course.name)}</b>`];
   const meta = courseMetaLine(course);
@@ -237,6 +248,7 @@ export function formatCourseCard(course, data, siteUrl, prefs = null) {
     rows.push(actionRow);
   }
 
+  if (includeBack) rows.push([BACK_BUTTON]);
   return { text: lines.join('\n'), reply_markup: { inline_keyboard: rows } };
 }
 
@@ -278,23 +290,24 @@ function formatHelp(siteUrl) {
     '• <code>/alerts</code> — choose branches, semesters, or courses for DM alerts',
     '• <code>/watch CODE</code> — get a DM the minute a course goes live',
     '• <code>/request CODE</code> — prefilled link to request a course',
+    '• <code>/restart</code> — restart and open the main menu',
     '',
-    '<b>Inline search:</b> type <code>@ktupredictbot PCCST502</code> in any chat to share a course card.',
+    '<b>Inline search:</b> type <code>@ktupredict_bot PCCST502</code> in any chat to share a course card.',
     '',
     `<i>${htmlEscape(siteUrl)} · Practice papers only, not official or leaked KTU papers.</i>`,
   ];
-  return {
+  return withBack({
     text: lines.join('\n'),
     reply_markup: {
       inline_keyboard: [[{ text: 'Try inline search', switch_inline_query_current_chat: '' }, { text: 'Open site', url: siteUrl }]],
     },
-  };
+  });
 }
 
 function formatLatest(data, siteUrl) {
   const items = (data.news ?? []).slice(0, 6);
   if (items.length === 0) {
-    return { text: 'No updates posted yet.', reply_markup: { inline_keyboard: [[{ text: 'Open site', url: siteUrl }]] } };
+    return withBack({ text: 'No updates posted yet.', reply_markup: { inline_keyboard: [[{ text: 'Open site', url: siteUrl }]] } });
   }
   const lines = ['<b>Latest on KTUPredict</b>', ''];
   for (const n of items) {
@@ -303,16 +316,16 @@ function formatLatest(data, siteUrl) {
     const detail = n.kind === 'course' && n.text ? ` — ${n.text}` : '';
     lines.push(`• <b>${htmlEscape(formatDateLabel(n.date))}</b>: <a href="${htmlEscape(url)}">${htmlEscape(label)}</a>${htmlEscape(detail)}`);
   }
-  return {
+  return withBack({
     text: lines.join('\n'),
     reply_markup: { inline_keyboard: [[{ text: "All updates on ktupredict.live", url: `${siteUrl}/news/` }]] },
-  };
+  });
 }
 
 function formatResults(data, siteUrl) {
   const reviews = data.reviews ?? [];
   if (reviews.length === 0) {
-    return { text: 'No exam reviews published yet.', reply_markup: { inline_keyboard: [[{ text: 'Results page', url: `${siteUrl}/results/` }]] } };
+    return withBack({ text: 'No exam reviews published yet.', reply_markup: { inline_keyboard: [[{ text: 'Results page', url: `${siteUrl}/results/` }]] } });
   }
   const lines = ['<b>KTUPredict Exam Reviews</b>', 'Scored against real KTU university question papers (top 60% topics cut):', ''];
   const buttons = [];
@@ -329,7 +342,7 @@ function formatResults(data, siteUrl) {
     buttons.push([{ text: `${r.code} breakdown`, url }]);
   }
   buttons.push([{ text: 'All results on site', url: `${siteUrl}/results/` }]);
-  return { text: lines.join('\n').trim(), reply_markup: { inline_keyboard: buttons } };
+  return withBack({ text: lines.join('\n').trim(), reply_markup: { inline_keyboard: buttons } });
 }
 
 function formatBranchPicker(data) {
@@ -342,7 +355,7 @@ function formatBranchPicker(data) {
       })),
     );
   }
-  return { text: '<b>Choose a branch</b>', reply_markup: { inline_keyboard: rows } };
+  return withBack({ text: '<b>Choose a branch</b>', reply_markup: { inline_keyboard: rows } });
 }
 
 function formatSemesterPicker(data, slug) {
@@ -353,7 +366,7 @@ function formatSemesterPicker(data, slug) {
     rows.push(data.semesters.slice(i, i + 4).map((s) => ({ text: s, callback_data: `br:${slug}:${s}` })));
   }
   rows.push([{ text: 'All semesters', callback_data: `br:${slug}:ALL` }]);
-  rows.push([{ text: '← Branches', callback_data: 'nav:branches' }]);
+  rows.push([{ text: '← Branches', callback_data: 'nav:branches' }, BACK_BUTTON]);
   return {
     text: `<b>${htmlEscape(branch.name)}</b>\nPick a semester:`,
     reply_markup: { inline_keyboard: rows },
@@ -390,16 +403,17 @@ function formatBranchCourses(data, slug, sem, siteUrl) {
   const branchUrl = sem === 'ALL' ? `${siteUrl}/branch/${slug}/` : `${siteUrl}/branch/${slug}/2024/${sem.toLowerCase()}/`;
   const rows = [];
   if (sem !== 'ALL') rows.push([{ text: `🔔 Alert me for ${slug.toUpperCase()} ${sem}`, callback_data: `alertset:${slug}:${sem}` }]);
-  rows.push([{ text: 'Open on site', url: branchUrl }, { text: '← Semesters', callback_data: `br:${slug}` }]);
+  rows.push([{ text: 'Open on site', url: branchUrl }]);
+  rows.push([{ text: '← Semesters', callback_data: `br:${slug}` }, BACK_BUTTON]);
   return { text: lines.join('\n'), reply_markup: { inline_keyboard: rows } };
 }
 
 function formatAlertsPanel(prefs, data, kvAvailable) {
   if (!kvAvailable) {
-    return {
+    return withBack({
       text: 'DM alerts are not configured on this server yet. You can still follow the channel for new course drops.',
       reply_markup: data.channels?.telegram ? { inline_keyboard: [[{ text: 'Join Telegram channel', url: data.channels.telegram }]] } : undefined,
-    };
+    });
   }
   const lines = [
     '<b>DM Course Alerts</b>',
@@ -432,7 +446,7 @@ function formatAlertsPanel(prefs, data, kvAvailable) {
   if (hasAnyAlerts(prefs)) {
     rows.push([{ text: 'Turn off all alerts', callback_data: 'alert:off' }]);
   }
-  return { text: lines.join('\n'), reply_markup: { inline_keyboard: rows } };
+  return withBack({ text: lines.join('\n'), reply_markup: { inline_keyboard: rows } });
 }
 
 function formatSearchList(matches, query) {
@@ -443,7 +457,7 @@ function formatSearchList(matches, query) {
       callback_data: `course:${c.code}`,
     },
   ]));
-  return { text: lines.join('\n'), reply_markup: { inline_keyboard: rows } };
+  return withBack({ text: lines.join('\n'), reply_markup: { inline_keyboard: rows } });
 }
 
 function buildInlineResults(data, rawQuery, siteUrl, botUsername) {
@@ -461,7 +475,7 @@ function buildInlineResults(data, rawQuery, siteUrl, botUsername) {
   }
 
   return list.map((c) => {
-    const card = formatCourseCard(c, data, siteUrl, null);
+    const card = formatCourseCard(c, data, siteUrl, null, { includeBack: false });
     let markup = card.reply_markup;
     if (c.status === 'upcoming' && botUsername) {
       markup = {
@@ -502,18 +516,18 @@ async function replyToMessage(token, chatId, payload) {
 async function handleCourseLookup(env, token, chatId, query, data, siteUrl) {
   const q = String(query ?? '').trim();
   if (!q) {
-    return replyToMessage(token, chatId, {
+    return replyToMessage(token, chatId, withBack({
       text: 'Send a course code or name, e.g. <code>/course PCCST502</code> or <code>/course algorithms</code>.',
       reply_markup: { inline_keyboard: [[{ text: 'Search inline', switch_inline_query_current_chat: '' }]] },
-    });
+    }));
   }
   const matches = searchCourses(data.courses, q);
   if (matches.length === 0) {
     const reqUrl = data.form?.url;
-    return replyToMessage(token, chatId, {
+    return replyToMessage(token, chatId, withBack({
       text: `No course matched <code>${htmlEscape(q)}</code>. Double-check the code or request it if missing.`,
       reply_markup: reqUrl ? { inline_keyboard: [[{ text: 'Request a course', url: reqUrl }]] } : undefined,
-    });
+    }));
   }
   const exact = matches[0].code.toLowerCase() === q.toLowerCase()
     || matches[0].old_codes?.some((o) => o.toLowerCase() === q.toLowerCase());
@@ -566,7 +580,7 @@ async function handleMessage(update, env) {
           await replyToMessage(token, chatId, formatCourseCard(target, data, siteUrl, next));
           return;
         }
-        await replyToMessage(token, chatId, { text: `🔔 You'll get a DM when <b>${htmlEscape(code)}</b> is ready.` });
+        await replyToMessage(token, chatId, withBack({ text: `🔔 You'll get a DM when <b>${htmlEscape(code)}</b> is ready.` }));
         return;
       }
       if (target) {
@@ -578,6 +592,11 @@ async function handleMessage(update, env) {
       await handleCourseLookup(env, token, chatId, arg, data, siteUrl);
       return;
     }
+    await replyToMessage(token, chatId, formatWelcome(data, siteUrl));
+    return;
+  }
+
+  if (cmd === 'restart') {
     await replyToMessage(token, chatId, formatWelcome(data, siteUrl));
     return;
   }
@@ -620,10 +639,10 @@ async function handleMessage(update, env) {
 
   if (cmd === 'request') {
     if (!arg) {
-      await replyToMessage(token, chatId, {
+      await replyToMessage(token, chatId, withBack({
         text: 'Send <code>/request CODE</code> (e.g. <code>/request PCCST501</code>) for a prefilled request link, or open the form below.',
         reply_markup: data.form?.url ? { inline_keyboard: [[{ text: 'Open request form', url: data.form.url }]] } : undefined,
-      });
+      }));
       return;
     }
     const matches = searchCourses(data.courses, arg);
@@ -638,17 +657,17 @@ async function handleMessage(update, env) {
       const rows = [];
       if (isPrivate) rows.push([{ text: '🔔 Notify me when ready', callback_data: `watch:${c.code}` }]);
       if (reqUrl) rows.push([{ text: `Request ${c.code}`, url: reqUrl }]);
-      await replyToMessage(token, chatId, {
+      await replyToMessage(token, chatId, withBack({
         text: `<b>${htmlEscape(c.code)} — ${htmlEscape(c.name)}</b> isn't ready yet.`,
         reply_markup: rows.length > 0 ? { inline_keyboard: rows } : undefined,
-      });
+      }));
       return;
     }
     const reqUrl = buildRequestUrl(data.form, { code: arg.toUpperCase(), name: '' });
-    await replyToMessage(token, chatId, {
+    await replyToMessage(token, chatId, withBack({
       text: `Course <code>${htmlEscape(arg.toUpperCase())}</code> isn't in the catalogue yet. You can request it with the form below:`,
       reply_markup: reqUrl ? { inline_keyboard: [[{ text: 'Open request form', url: reqUrl }]] } : undefined,
-    });
+    }));
     return;
   }
 
@@ -668,14 +687,14 @@ async function handleMessage(update, env) {
       return;
     }
     if (!env.PUSH_SUBSCRIPTIONS) {
-      await replyToMessage(token, chatId, { text: 'DM alerts are not configured on this server yet.' });
+      await replyToMessage(token, chatId, withBack({ text: 'DM alerts are not configured on this server yet.' }));
       return;
     }
     const code = arg.toUpperCase();
     if (!COURSE_CODE_RE.test(code)) {
-      await replyToMessage(token, chatId, {
+      await replyToMessage(token, chatId, withBack({
         text: `Pass a course code, e.g. <code>/${cmd} PCCST501</code>.`,
-      });
+      }));
       return;
     }
     const cur = await readUserPrefs(env, chatId);
@@ -683,11 +702,11 @@ async function handleMessage(update, env) {
       ? [...cur.courses, code]
       : cur.courses.filter((c) => c !== code);
     const { prefs } = await saveUserPrefs(env, chatId, { ...cur, courses: nextCourses });
-    await replyToMessage(token, chatId, {
+    await replyToMessage(token, chatId, withBack({
       text: cmd === 'watch'
         ? `🔔 Watching <b>${htmlEscape(code)}</b>. Active alerts: <b>${htmlEscape(formatAlertSummary(prefs))}</b>.`
         : `🔕 Stopped watching <b>${htmlEscape(code)}</b>. Active alerts: <b>${htmlEscape(formatAlertSummary(prefs))}</b>.`,
-    });
+    }));
   }
 }
 
