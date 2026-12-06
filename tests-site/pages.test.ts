@@ -167,6 +167,8 @@ test('brand files exist at the sizes promised', () => {
   }
   assert.deepEqual(png('favicon-32.png'), [32, 32]);
   assert.deepEqual(png('apple-touch-icon.png'), [180, 180]);
+  assert.deepEqual(png('icon-192.png'), [192, 192]);
+  assert.deepEqual(png('icon-512.png'), [512, 512]);
   const m = JSON.parse(fs.readFileSync(path.join(DIST, 'site.webmanifest'), 'utf8'));
   assert.equal(m.theme_color, '#f7f8fa');
   assert.equal(m.background_color, '#f7f8fa');
