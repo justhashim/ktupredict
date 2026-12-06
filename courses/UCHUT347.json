@@ -1,0 +1,1572 @@
+{
+ "code": "UCHUT347",
+ "name": "Engineering Ethics and Sustainable Development",
+ "old_codes": [],
+ "branches": [
+  "Computer Science and Engineering",
+  "Electronics and Communication Engineering",
+  "Electrical and Electronics Engineering",
+  "Mechanical Engineering",
+  "Civil Engineering",
+  "Electrical and Computer Engineering"
+ ],
+ "semester": "S3",
+ "scheme": "2024",
+ "status": "live",
+ "generated": "2026-12-06",
+ "skill_version": null,
+ "pattern": {
+  "part_a": 6,
+  "part_a_marks": 3,
+  "part_b_marks": 8,
+  "modules": 4,
+  "total": 50
+ },
+ "headline": {
+  "n": 11,
+  "of": 27,
+  "score": 41,
+  "random": 28,
+  "total": 50,
+  "basis": "backtest",
+  "share": "40%",
+  "holdout": {
+   "paper": "May 2026 UCHUT347",
+   "share": "40%",
+   "pct": 82.0,
+   "random_pct": 55.74666666666667,
+   "gain_pp": 10.778333333333329,
+   "optimistic": false
+  }
+ },
+ "topics": [
+  {
+   "rank": 1,
+   "name": "Zero Waste Concepts, Reduce/Reuse/Recycle Strategies & Case Studies",
+   "module": 3,
+   "tier": "must",
+   "asked": 3,
+   "papers": 4,
+   "notes": [
+    {
+     "module": 3,
+     "pages": "8",
+     "url": "https://drive.google.com/file/d/184Zj_dtR9epwHiSdGX_inKbNGD2GnKoZ/view",
+     "file": null
+    }
+   ],
+   "marks": 32,
+   "short": [
+    "Zero waste redesigns resource flows so products are reused, repaired, or composted instead of landfilled or incinerated.",
+    "Reduce prevents waste generation at the source (highest priority), whereas Recycling reprocesses already-discarded material with added energy and quality loss.",
+    "Campus 3-step zero-waste plan: (1) source segregation & single-use plastic ban, (2) organic composting/biogas + e-waste/dry-waste recovery, (3) audit & procurement reform.",
+    "Successful initiatives include Alappuzha's decentralized 'Clean Home Clean City' composting model, Suchitwa Mission, and Kamikatsu (Japan)."
+   ],
+   "past": [
+    {
+     "session": "Apr 2026",
+     "marks": 8,
+     "text": "Define the concept of zero waste and its principles. How does the \"reduce\" principle differ from \"recycling\" in the context of material management?"
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 8,
+     "text": "Devise a comprehensive waste management plan to transform your campus towards zero waste."
+    },
+    {
+     "session": "Model paper",
+     "marks": 8,
+     "text": "Outline a three-step plan to move a college campus towards zero waste. Mention the role of engineers, students, and the college management in each step."
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "name": "Environmental Ethics: Anthropocentrism, Biocentrism & Ecocentrism",
+   "module": 2,
+   "tier": "must",
+   "asked": 4,
+   "papers": 4,
+   "notes": [
+    {
+     "module": 2,
+     "pages": "2-3",
+     "url": "https://drive.google.com/file/d/1cn_pTBbAGUWW6TLquHLLRZA8KPVpHCrW/view",
+     "file": null
+    }
+   ],
+   "marks": 30,
+   "short": [
+    "Environmental ethics examines human moral obligations toward non-human nature and future generations, shaped by milestones like Rachel Carson's Silent Spring (1962).",
+    "Anthropocentrism places humans at the moral center, valuing nature primarily for human utility and economic benefit.",
+    "Biocentrism assigns intrinsic moral value to all living organisms, not solely humans.",
+    "Ecocentrism values whole ecosystems, biodiversity, and ecological processes intrinsically, guiding balanced wetland and watershed decisions."
+   ],
+   "past": [
+    {
+     "session": "May 2026",
+     "marks": 3,
+     "text": "Differentiate between anthropocentrism and ecocentrism."
+    },
+    {
+     "session": "Apr 2026",
+     "marks": 3,
+     "text": "Explain the term environmental ethics. Why is it important?"
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 8,
+     "text": "What is Environmental Ethics? Explain the key philosophical theories in Environmental Ethics."
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "name": "Environmental Policies, Regulations (National/International) & Compliance",
+   "module": 4,
+   "tier": "must",
+   "asked": 4,
+   "papers": 4,
+   "notes": [
+    {
+     "module": 4,
+     "pages": "4",
+     "url": "https://drive.google.com/file/d/1z7txLKmeTJnDTzkIRgCzL_3TNE4SB9Ya/view",
+     "file": null
+    }
+   ],
+   "marks": 26,
+   "short": [
+    "National policies (India): Environment Protection Act (1986), Water Act (1974), Air Act (1981), EIA Notification, and Coastal Regulation Zone (CRZ) rules.",
+    "International agreements: Montreal Protocol (ozone-depleting substances), Kyoto Protocol, Paris Agreement (limit warming below 1.5-2 C), and UN SDGs.",
+    "Engineers ensure compliance through honest Environmental Impact Assessments (EIA), pollution control design, emission monitoring, and resisting greenwashing."
+   ],
+   "past": [
+    {
+     "session": "May 2026",
+     "marks": 3,
+     "text": "What is the role of an engineer in environmental policy compliance?"
+    },
+    {
+     "session": "Apr 2026",
+     "marks": 3,
+     "text": "What are environmental policies? Give one example each for national and international agreements."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 4,
+     "text": "Explain the major environmental policies, regulations and agreements that operate at national and international levels to promote sustainable engineering."
+    },
+    {
+     "session": "Model paper",
+     "marks": 4,
+     "text": "Discuss the importance of environmental policies and regulations in promoting sustainable engineering."
+    },
+    {
+     "session": "Model paper",
+     "marks": 4,
+     "text": "Give one national and one international example and their impact."
+    }
+   ]
+  },
+  {
+   "rank": 4,
+   "name": "Personal vs. Professional Ethics, Civic Virtue & Respect for Others",
+   "module": 1,
+   "tier": "must",
+   "asked": 4,
+   "papers": 4,
+   "notes": [
+    {
+     "module": 1,
+     "pages": "3-6",
+     "url": "https://drive.google.com/file/d/1yP2awH5H07RK0ds_BOcqCQLadOlXypj5/view",
+     "file": null
+    }
+   ],
+   "marks": 25,
+   "short": [
+    "Personal ethics are individual moral beliefs enforced by conscience; professional ethics are standardised codes set by engineering bodies and law, prioritizing public safety.",
+    "Civic virtue means prioritizing the broader community's welfare over personal or client convenience, including refusing unsafe approvals and reporting hazards.",
+    "Civic virtue curbs corruption by fostering transparency, accountability, and refusal to sign off on substandard or unsafe public works.",
+    "Respect for others requires recognizing stakeholder dignity, designing accessible/inclusive systems, crediting colleagues, and listening to affected communities."
+   ],
+   "past": [
+    {
+     "session": "May 2026",
+     "marks": 5,
+     "text": "How Personal Ethics differs from Professional Ethics?"
+    },
+    {
+     "session": "May 2026",
+     "marks": 3,
+     "text": "What is Civic Virtue? How it helps in reducing corruption?"
+    },
+    {
+     "session": "Apr 2026",
+     "marks": 3,
+     "text": "Differentiate between personal ethics and professional ethics."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 8,
+     "text": "Explain the difference between personal and professional ethics."
+    },
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "What is civic virtue? How does it relate to professional ethics?"
+    }
+   ]
+  },
+  {
+   "rank": 5,
+   "name": "Transportation Impacts, Sustainable Design & Urban Mobility Solutions",
+   "module": 3,
+   "tier": "must",
+   "asked": 3,
+   "papers": 4,
+   "notes": [
+    {
+     "module": 3,
+     "pages": "13-16",
+     "url": "https://drive.google.com/file/d/184Zj_dtR9epwHiSdGX_inKbNGD2GnKoZ/view",
+     "file": null
+    }
+   ],
+   "marks": 32,
+   "short": [
+    "Conventional fossil-fuel transport drives GHG emissions, NOx/PM air pollution, urban congestion, noise, and car-centric sprawl.",
+    "Basic tenets of sustainable transportation: Avoid unnecessary trips, Shift to public/non-motorized transit, and Improve vehicle/fuel efficiency (ASI framework).",
+    "Urban mobility solutions for Kerala towns: reliable electric/CNG buses, protected footpaths and cycle lanes, feeder micro-transit, and Kochi Metro / Water Metro models."
+   ],
+   "past": [
+    {
+     "session": "May 2026",
+     "marks": 8,
+     "text": "Describe the impacts of conventional transportation systems on environment and climate. Mention and briefly describe any three sustainable urban mobility solutions that reduce environmental impact."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 8,
+     "text": "What are the impacts of modern transportation systems on environment and society? Can you suggest any urban mobility solutions?"
+    },
+    {
+     "session": "Model paper",
+     "marks": 8,
+     "text": "Rapid motorization is worsening air pollution. Suggest sustainable mobility options suitable for medium-sized Kerala towns, explaining their environmental benefits."
+    }
+   ]
+  },
+  {
+   "rank": 6,
+   "name": "Life Cycle Analysis (LCA) & Sustainability Metrics",
+   "module": 2,
+   "tier": "must",
+   "asked": 3,
+   "papers": 4,
+   "notes": [
+    {
+     "module": 2,
+     "pages": "4",
+     "url": "https://drive.google.com/file/d/1cn_pTBbAGUWW6TLquHLLRZA8KPVpHCrW/view",
+     "file": null
+    }
+   ],
+   "marks": 27,
+   "short": [
+    "Life Cycle Analysis (LCA, ISO 14040) evaluates environmental impacts across all stages: raw material extraction, manufacturing, transport, use, and disposal (cradle-to-grave / cradle-to-cradle).",
+    "Four LCA phases: Goal & Scope definition, Life Cycle Inventory (LCI), Life Cycle Impact Assessment (LCIA), and Interpretation.",
+    "Kerala LCA example: comparing coir/bamboo composites or local clay tiles vs. imported synthetic/cement products across energy, transport, and end-of-life.",
+    "Key sustainability metrics include Carbon Footprint (kg CO2e), Water Footprint, Embodied Energy, Energy Return on Investment (EROI), and Ecological Footprint."
+   ],
+   "past": [
+    {
+     "session": "May 2026",
+     "marks": 8,
+     "text": "Explain the concept of Life Cycle Analysis (LCA) in detail. How Life Cycle Analysis helps in making efficient environmental engineering decisions?"
+    },
+    {
+     "session": "Apr 2026",
+     "marks": 3,
+     "text": "What is Sustainability Metrics? Name any two key sustainability metrics."
+    },
+    {
+     "session": "Model paper",
+     "marks": 5,
+     "text": "Explain how life-cycle analysis (LCA) can help engineers design more sustainable products."
+    }
+   ]
+  },
+  {
+   "rank": 7,
+   "name": "Digital Revolution: Data, Information, Knowledge, Cybertrust & Data Management",
+   "module": 1,
+   "tier": "must",
+   "asked": 2,
+   "papers": 4,
+   "notes": [
+    {
+     "module": 1,
+     "pages": "5-6",
+     "url": "https://drive.google.com/file/d/1zgtygXWKWxvA_993LDv7HkrAGRyG9xJk/view",
+     "file": null
+    }
+   ],
+   "marks": 24,
+   "short": [
+    "DIKW hierarchy: Data = raw unorganized facts/logs; Information = processed data with context; Knowledge = actionable insight derived from experience and analysis.",
+    "Ethical data collection requires informed consent, purpose limitation, data minimization, anonymization, and secure storage.",
+    "Cybertrust is public confidence in digital systems; cybersecurity safeguards Confidentiality, Integrity, and Availability (CIA triad) via encryption and access control.",
+    "High technologies expand connectivity and accessibility, but engineers must address digital divide, algorithmic bias, and surveillance risks."
+   ],
+   "past": [
+    {
+     "session": "Apr 2026",
+     "marks": 8,
+     "text": "Compare and differentiate the concept of Data, Information, and Knowledge in the context of the digital revolution. How does Data, Information, and Knowledge influence ethical data management?"
+    },
+    {
+     "session": "Model paper",
+     "marks": 8,
+     "text": "You are part of a team designing an app that collects user data for public services. What ethical concerns would you raise regarding data privacy and consent? Suggest safeguards."
+    }
+   ]
+  },
+  {
+   "rank": 8,
+   "name": "Climate Change Science, Global Impacts & Kerala/India Climate Crisis",
+   "module": 4,
+   "tier": "must",
+   "asked": 3,
+   "papers": 4,
+   "notes": [
+    {
+     "module": 4,
+     "pages": "3",
+     "url": "https://drive.google.com/file/d/1z7txLKmeTJnDTzkIRgCzL_3TNE4SB9Ya/view",
+     "file": null
+    }
+   ],
+   "marks": 22,
+   "short": [
+    "Greenhouse gases (CO2, CH4, N2O) trap outgoing infrared radiation; burning fossil fuels and deforestation drive rising global temperatures.",
+    "Evidence includes rising global mean temperatures, melting glaciers/sea-ice, sea-level rise, ocean acidification, and shifting extreme weather.",
+    "Natural & human impacts: biodiversity loss, heat stress, crop yield decline, water insecurity, and coastal displacement.",
+    "Kerala impacts: intense short-duration rainfall and 2018-style floods, Western Ghats landslides, coastal erosion, and heatwaves."
+   ],
+   "past": [
+    {
+     "session": "May 2026",
+     "marks": 8,
+     "text": "Explain the reason behind climate change and the evidences for climate change. What is the impact of climate change on natural and human systems?"
+    },
+    {
+     "session": "Apr 2026",
+     "marks": 3,
+     "text": "Identify three major impacts of the climate change specific to the natural systems and human systems of Kerala."
+    },
+    {
+     "session": "Apr 2026",
+     "marks": 8,
+     "text": "Describe the basics of global climate change, in context with the role of greenhouse gases and the observed impact on global temperatures."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 3,
+     "text": "What is the impact of climate change on natural and human systems?"
+    }
+   ]
+  },
+  {
+   "rank": 9,
+   "name": "Gender Disparity, Equity vs. Equality, Gender Justice & Empowerment Policy",
+   "module": 1,
+   "tier": "must",
+   "asked": 2,
+   "papers": 4,
+   "notes": [
+    {
+     "module": 1,
+     "pages": "30-31",
+     "url": "https://drive.google.com/file/d/1yP2awH5H07RK0ds_BOcqCQLadOlXypj5/view",
+     "file": null
+    }
+   ],
+   "marks": 24,
+   "short": [
+    "Equality gives everyone the identical resource; Equity tailors support and removes structural barriers so every person has a fair opportunity to succeed.",
+    "Root causes of disparity include stereotypes, unequal STEM mentorship, caregiving burden, unsafe transit/workplaces, and glass-ceiling promotion bias.",
+    "Workplace gender equity measures include equal pay audits, transparent promotion criteria, safe facilities, parental leave, and mentorship.",
+    "Gender policies such as India's POSH Act (2013), Internal Complaints Committees, and Kerala's Transgender Policy (2015) protect rights and enable empowerment."
+   ],
+   "past": [
+    {
+     "session": "Apr 2026",
+     "marks": 8,
+     "text": "Describe the root causes of Gender disparity and discrimination in education, employment, and everyday life. What is the role of Gender policy in reducing these issues?"
+    },
+    {
+     "session": "Model paper",
+     "marks": 5,
+     "text": "What is the fundamental difference between 'Equity' and 'Equality' when discussing gender initiatives and resource allocation in education/workplace?"
+    },
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "Suggest measures to promote gender equity in workplaces."
+    }
+   ]
+  },
+  {
+   "rank": 10,
+   "name": "Sustainable Engineering Principles & Triple Bottom Line",
+   "module": 2,
+   "tier": "high",
+   "asked": 3,
+   "papers": 4,
+   "notes": [
+    {
+     "module": 2,
+     "pages": "3",
+     "url": "https://drive.google.com/file/d/1cn_pTBbAGUWW6TLquHLLRZA8KPVpHCrW/view",
+     "file": null
+    }
+   ],
+   "marks": 22,
+   "short": [
+    "Sustainable engineering designs products and systems that meet present needs without compromising future generations or ecosystem health.",
+    "Unlike traditional engineering (focused on cost and performance), sustainable engineering integrates resource efficiency, lifecycle impact, and social equity.",
+    "Triple Bottom Line (TBL / 3Ps) evaluates projects across three dimensions: Economic (Profit), Social (People), and Environmental (Planet)."
+   ],
+   "past": [
+    {
+     "session": "Apr 2026",
+     "marks": 5,
+     "text": "Explain the concept of the triple bottom line."
+    },
+    {
+     "session": "Apr 2026",
+     "marks": 8,
+     "text": "Explain the concept of sustainable engineering. What is the scope of Sustainable Engineering? How does its principles differ from traditional engineering approaches?"
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 3,
+     "text": "What is Sustainable engineering? Explain the three key dimensions."
+    },
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "Explain the term triple bottom line in sustainable engineering."
+    }
+   ]
+  },
+  {
+   "rank": 11,
+   "name": "Circular Economy vs. Linear Economy & Degrowth Principles",
+   "module": 3,
+   "tier": "high",
+   "asked": 4,
+   "papers": 4,
+   "notes": [
+    {
+     "module": 3,
+     "pages": "10-11",
+     "url": "https://drive.google.com/file/d/184Zj_dtR9epwHiSdGX_inKbNGD2GnKoZ/view",
+     "file": null
+    }
+   ],
+   "marks": 20,
+   "short": [
+    "Linear economy follows 'take-make-dispose'; Circular economy keeps materials circulating via repair, remanufacturing, biological composting, and product-as-a-service.",
+    "Circular implementation challenges: high upfront redesign cost, reverse-logistics complexity, contaminated waste streams, and short-term consumer habits.",
+    "Degrowth advocates planned reduction of excess material/energy throughput in rich economies to stay within planetary boundaries while improving well-being.",
+    "Unlike austerity (punitive cuts hurting the poor), degrowth prioritizes social equity, durability, repairability, and shared public services."
+   ],
+   "past": [
+    {
+     "session": "May 2026",
+     "marks": 8,
+     "text": "What is a circular economy model, and how does it differ from a traditional linear economy? What are the practical challenges of implementing a circular economy?"
+    },
+    {
+     "session": "Apr 2026",
+     "marks": 3,
+     "text": "Distinguish between 'linear economy' and 'circular economy'."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 3,
+     "text": "Differentiate between Linear Economy and Circular Economy."
+    },
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "What is the idea behind degrowth? How is it different from economic development?"
+    }
+   ]
+  },
+  {
+   "rank": 12,
+   "name": "Renewable Energy Sources (Solar, Wind, Hydro, Biomass) & Sustainable Tech",
+   "module": 4,
+   "tier": "high",
+   "asked": 3,
+   "papers": 4,
+   "notes": [
+    {
+     "module": 4,
+     "pages": "2",
+     "url": "https://drive.google.com/file/d/1z7txLKmeTJnDTzkIRgCzL_3TNE4SB9Ya/view",
+     "file": null
+    }
+   ],
+   "marks": 20,
+   "short": [
+    "Solar PV converts sunlight directly via semiconductors (ideal for Kerala rooftops and Kochi Metro); Wind converts air kinetic energy; Hydro uses stored water head; Biomass/biogas converts organic waste.",
+    "Comparison: solar/wind are clean and modular but intermittent; hydro offers dispatchable storage but displaces habitats; biogas handles organic waste and cooking fuel.",
+    "Scaling in Kerala: rooftop solar (PM Surya Ghar / KSEB), floating solar on reservoirs, pumped-hydro/battery storage, and community/institutional biogas plants."
+   ],
+   "past": [
+    {
+     "session": "May 2026",
+     "marks": 8,
+     "text": "Compare the major renewable energy sources (solar, wind, hydro, biomass) in terms of their working principles, advantages, and limitations."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 4,
+     "text": "What are the three renewable energy sources? Discuss how renewable energy technologies can be scaled up in Kerala."
+    },
+    {
+     "session": "Model paper",
+     "marks": 4,
+     "text": "Discuss how renewable energy technologies (solar, wind, biogas) can be scaled up in Kerala."
+    }
+   ]
+  },
+  {
+   "rank": 13,
+   "name": "Challenges and Opportunities in Renewable Energy Adoption",
+   "module": 4,
+   "tier": "high",
+   "asked": 3,
+   "papers": 4,
+   "notes": [
+    {
+     "module": 4,
+     "pages": "2-3",
+     "url": "https://drive.google.com/file/d/1z7txLKmeTJnDTzkIRgCzL_3TNE4SB9Ya/view",
+     "file": null
+    }
+   ],
+   "marks": 19,
+   "short": [
+    "Technical barriers: intermittency of solar/wind, grid-stability/upgradation needs, limited battery storage, and land/cloud-cover constraints.",
+    "Economic and social/political barriers: high upfront capital cost, fossil-fuel subsidies, land-acquisition conflicts, and fragmented regulatory approvals.",
+    "Opportunities: falling solar/battery costs, decentralized microgrids, green jobs, energy security, and reduced import dependence."
+   ],
+   "past": [
+    {
+     "session": "May 2026",
+     "marks": 3,
+     "text": "List three challenges in the adoption of renewable energy in India."
+    },
+    {
+     "session": "Apr 2026",
+     "marks": 8,
+     "text": "List out the key challenges and opportunities in renewable energy adoption in developing economies like India. Which factor—technological, economic, or political—presents the greatest barrier, and why?"
+    },
+    {
+     "session": "Model paper",
+     "marks": 4,
+     "text": "State two technical and two social challenges to their adoption."
+    }
+   ]
+  },
+  {
+   "rank": 14,
+   "name": "History of Women in Science & Technology and Gendered Technologies",
+   "module": 1,
+   "tier": "high",
+   "asked": 2,
+   "papers": 4,
+   "notes": [
+    {
+     "module": 1,
+     "pages": "12-14",
+     "url": "https://drive.google.com/file/d/1zgtygXWKWxvA_993LDv7HkrAGRyG9xJk/view",
+     "file": null
+    }
+   ],
+   "marks": 14,
+   "short": [
+    "Gendered technology refers to products or systems whose design assumes a male default user, creating safety or usability gaps (e.g., crash-test dummies, voice recognition, PPE sizing).",
+    "Pioneering women in S&T include Ada Lovelace (computing), Marie Curie (radioactivity), Rosalind Franklin (DNA structure), Grace Hopper (compilers), and Tessy Thomas (missile systems).",
+    "Inclusive engineering design tests across diverse body sizes, voices, and social contexts to eliminate embedded gender bias."
+   ],
+   "past": [
+    {
+     "session": "Nov 2025",
+     "marks": 5,
+     "text": "Explain the term \"gendered technology\" with suitable examples."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 3,
+     "text": "With the help of suitable examples, explain the major contributions made by women in the field of Science and Technology."
+    },
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "What do you mean by 'gendered technology' and provide one specific example of a product whose design or application reflects this concept."
+    }
+   ]
+  },
+  {
+   "rank": 15,
+   "name": "Ecosystems: Structure, Functions & Ecosystems of Kerala/India",
+   "module": 2,
+   "tier": "high",
+   "asked": 2,
+   "papers": 4,
+   "notes": [
+    {
+     "module": 2,
+     "pages": "4-5",
+     "url": "https://drive.google.com/file/d/1cn_pTBbAGUWW6TLquHLLRZA8KPVpHCrW/view",
+     "file": null
+    }
+   ],
+   "marks": 14,
+   "short": [
+    "An ecosystem comprises biotic (producers, consumers, decomposers) and abiotic (soil, water, climate) components interacting via energy flow and nutrient cycling.",
+    "Key ecosystem functions: primary productivity, nutrient cycling, water purification, pollination, and climate regulation.",
+    "Major Kerala ecosystems include Western Ghats tropical forests, Vembanad/Ashtamudi backwater wetlands, coastal mangroves, and Myristica swamps.",
+    "Major threats in Kerala include deforestation, wetland reclamation, sand mining, invasive species, plastic/sewage pollution, and climate extremes."
+   ],
+   "past": [
+    {
+     "session": "May 2026",
+     "marks": 3,
+     "text": "Name three major threats to the ecosystems of Kerala."
+    },
+    {
+     "session": "May 2026",
+     "marks": 8,
+     "text": "Explain the basic structure and functions of an ecosystem. Why the understanding of these functions is very important in environment conservation?"
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 3,
+     "text": "Define ecosystem. Mention any two ecosystems in Kerala."
+    }
+   ]
+  },
+  {
+   "rank": 16,
+   "name": "Hydrology, Water Cycle, Water Scarcity & Pollution Issues",
+   "module": 3,
+   "tier": "high",
+   "asked": 1,
+   "papers": 4,
+   "notes": [
+    {
+     "module": 3,
+     "pages": "2",
+     "url": "https://drive.google.com/file/d/184Zj_dtR9epwHiSdGX_inKbNGD2GnKoZ/view",
+     "file": null
+    }
+   ],
+   "marks": 8,
+   "short": [
+    "Hydrology studies water distribution and movement through the cycle: evaporation, transpiration, condensation, precipitation, infiltration, and runoff.",
+    "Water scarcity is physical (insufficient supply) or economic (lack of infrastructure/management); pollution includes point sources (effluents) and non-point runoff.",
+    "Human disruptions—paving recharge zones, deforestation, damming, and groundwater over-extraction—reduce infiltration and amplify flash floods and droughts."
+   ],
+   "past": [
+    {
+     "session": "Apr 2026",
+     "marks": 4,
+     "text": "Explain about hydrology and water cycle."
+    },
+    {
+     "session": "Apr 2026",
+     "marks": 4,
+     "text": "How are human activities disrupting the natural water cycle, and what are the consequences?"
+    }
+   ]
+  },
+  {
+   "rank": 17,
+   "name": "Basic Concepts in Gender Studies: Sex, Gender, Sexuality, Spectrum & Stereotypes",
+   "module": 1,
+   "tier": "high",
+   "asked": 2,
+   "papers": 4,
+   "notes": [
+    {
+     "module": 1,
+     "pages": "26-27",
+     "url": "https://drive.google.com/file/d/1yP2awH5H07RK0ds_BOcqCQLadOlXypj5/view",
+     "file": null
+    }
+   ],
+   "marks": 11,
+   "short": [
+    "Sex refers to biological traits (chromosomes, anatomy); Gender refers to socially constructed roles and norms; Sexuality refers to romantic/sexual attraction.",
+    "Gender spectrum recognizes identities beyond the male-female binary, including cisgender, transgender, non-binary, genderqueer, and gender-fluid.",
+    "Gender identity is one's internal sense of self; gender expression is outward presentation (clothing, voice, behavior).",
+    "Gender stereotypes assign rigid traits (e.g., men to engineering, women to caregiving), reinforcing bias in STEM classrooms and hiring."
+   ],
+   "past": [
+    {
+     "session": "May 2026",
+     "marks": 8,
+     "text": "Differentiate the basic concepts in Gender Studies (sex, gender, sexuality, gender spectrum), and explain how Gender stereotypes maintain Gender disparity and discrimination in education and employment."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 3,
+     "text": "What is gender spectrum? Give examples of gender identities on the spectrum."
+    }
+   ]
+  },
+  {
+   "rank": 18,
+   "name": "Climate Mitigation, Adaptation & Engineering Resilience Solutions",
+   "module": 4,
+   "tier": "high",
+   "asked": 2,
+   "papers": 4,
+   "notes": [
+    {
+     "module": 4,
+     "pages": "4",
+     "url": "https://drive.google.com/file/d/1z7txLKmeTJnDTzkIRgCzL_3TNE4SB9Ya/view",
+     "file": null
+    }
+   ],
+   "marks": 10,
+   "short": [
+    "Mitigation reduces GHG emissions at the source (rooftop solar, EVs/public transit, LEDs, energy-efficient HVAC, green buildings); Adaptation adjusts infrastructure to climate impacts.",
+    "Climate-resilient engineering: flood-resilient drainage and permeable pavements, elevated utilities, cyclone-resistant structures, and early warning systems.",
+    "Everyday GHG solutions: smart thermostats, solar water heaters, passive cooling architecture, and active/public commuting."
+   ],
+   "past": [
+    {
+     "session": "Nov 2025",
+     "marks": 4,
+     "text": "Discuss how an engineer can make cities and communities more climate-friendly."
+    },
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "Identify two engineering solutions that can reduce greenhouse gas emissions in everyday life."
+    }
+   ]
+  },
+  {
+   "rank": 19,
+   "name": "Biodiversity: Importance, Conservation & Human Impact on Loss",
+   "module": 2,
+   "tier": "quick",
+   "asked": 2,
+   "papers": 4,
+   "notes": [
+    {
+     "module": 2,
+     "pages": "5",
+     "url": "https://drive.google.com/file/d/1cn_pTBbAGUWW6TLquHLLRZA8KPVpHCrW/view",
+     "file": null
+    }
+   ],
+   "marks": 9,
+   "short": [
+    "Biodiversity spans genetic, species, and ecosystem diversity; higher diversity increases ecosystem stability, resilience to shocks, and functional redundancy.",
+    "Example: diverse mangrove and coral ecosystems buffer coastal erosion and recover faster than monoculture plantations.",
+    "Major human drivers of biodiversity loss (HIPPO): Habitat destruction/fragmentation, Invasive species, Pollution, Population pressure, and Overexploitation.",
+    "Conservation combines in-situ protection (national parks, sacred groves/kavu, biosphere reserves) and ex-situ measures (seed banks, botanical gardens)."
+   ],
+   "past": [
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "Why is biodiversity considered essential for ecosystem stability? Give one example."
+    }
+   ],
+   "past_total": 2
+  },
+  {
+   "rank": 20,
+   "name": "Sustainable Water Management Practices & Environmental Flow",
+   "module": 3,
+   "tier": "quick",
+   "asked": 1,
+   "papers": 4,
+   "notes": [
+    {
+     "module": 3,
+     "pages": "7",
+     "url": "https://drive.google.com/file/d/184Zj_dtR9epwHiSdGX_inKbNGD2GnKoZ/view",
+     "file": null
+    }
+   ],
+   "marks": 3,
+   "short": [
+    "Sustainable water practices: rooftop rainwater harvesting, watershed restoration (e.g., check dams, Attappady), greywater recycling, and sewage treatment plants.",
+    "Demand-side conservation uses drip irrigation, low-flow fixtures, and industrial closed-loop water reuse.",
+    "Environmental flow (e-flow) is the quantity, timing, and quality of river flow needed to sustain aquatic ecosystems and downstream livelihoods.",
+    "Blocking e-flows via excessive diversion or sand mining causes riverbed drying (e.g., Bharathapuzha in summer), salinity intrusion, and flood disasters."
+   ],
+   "past": [
+    {
+     "session": "Apr 2026",
+     "marks": 3,
+     "text": "Outline three key sustainable water management practices that address both scarcity and pollution issues."
+    }
+   ]
+  },
+  {
+   "rank": 21,
+   "name": "Landscape Ecology, Urbanization Impact, Urban Planning & Green Infrastructure",
+   "module": 2,
+   "tier": "quick",
+   "asked": 1,
+   "papers": 4,
+   "notes": [
+    {
+     "module": 2,
+     "pages": "5-6",
+     "url": "https://drive.google.com/file/d/1cn_pTBbAGUWW6TLquHLLRZA8KPVpHCrW/view",
+     "file": null
+    }
+   ],
+   "marks": 5,
+   "short": [
+    "Landscape ecology studies spatial patterns (patches, corridors, matrix) and how habitat fragmentation disrupts wildlife movement and hydrology.",
+    "Urbanization causes urban heat islands, impervious-surface runoff/flooding, habitat loss, and air/water pollution.",
+    "Sustainable urban planning uses mixed-use zoning, transit-oriented development, wetland protection, and green building codes.",
+    "Green infrastructure elements include permeable pavements, bioswales, rain gardens, green roofs, urban tree canopies, and restored riparian buffers."
+   ],
+   "past": [
+    {
+     "session": "Nov 2025",
+     "marks": 5,
+     "text": "Discuss the core elements of sustainable urban planning and green infrastructure."
+    }
+   ]
+  },
+  {
+   "rank": 22,
+   "name": "Sustainability Case Studies, Emerging Trends & Engineer's Future Role",
+   "module": 4,
+   "tier": "quick",
+   "asked": 1,
+   "papers": 4,
+   "notes": [
+    {
+     "module": 4,
+     "pages": "5",
+     "url": "https://drive.google.com/file/d/1z7txLKmeTJnDTzkIRgCzL_3TNE4SB9Ya/view",
+     "file": null
+    }
+   ],
+   "marks": 4,
+   "short": [
+    "Key Indian/Kerala case studies: Silent Valley conservation movement, Western Ghats Gadgil vs. Kasturirangan reports, Endosulfan tragedy, and CIAL solar-powered airport.",
+    "Emerging trends: AI/IoT for smart grids and water leak detection, carbon capture, green hydrogen, digital product passports, and Kerala coastal blue-carbon mangroves.",
+    "Engineers shape a sustainable future by embedding lifecycle thinking, climate resilience, and environmental justice into every project."
+   ],
+   "past": [
+    {
+     "session": "Nov 2025",
+     "marks": 4,
+     "text": "What are the emerging trends and future directions in environmental ethics and sustainability?"
+    }
+   ]
+  },
+  {
+   "rank": 23,
+   "name": "Integrity in Design & Research, Plagiarism & Balanced Outlook on Law",
+   "module": 1,
+   "tier": "quick",
+   "asked": 1,
+   "papers": 4,
+   "notes": [
+    {
+     "module": 1,
+     "pages": "15-16",
+     "url": "https://drive.google.com/file/d/1yP2awH5H07RK0ds_BOcqCQLadOlXypj5/view",
+     "file": null
+    }
+   ],
+   "marks": 3,
+   "short": [
+    "Integrity in design, development, and research requires honest reporting of test data, avoiding fabrication/falsification, and disclosing limitations.",
+    "Plagiarism is presenting another's ideas, text, code, or designs without attribution (verbatim, paraphrasing, mosaic, self-plagiarism, or accidental omission).",
+    "A balanced outlook on law recognizes laws as the enforceable minimum standard while using professional ethics where regulations lag behind new technology."
+   ],
+   "past": [
+    {
+     "session": "Nov 2025",
+     "marks": 3,
+     "text": "Plagiarism is an ethical concern in engineering. Explain."
+    }
+   ]
+  },
+  {
+   "rank": 24,
+   "name": "Integrated Mobility Systems, E-Mobility & Upcoming Models",
+   "module": 3,
+   "tier": "quick",
+   "asked": 1,
+   "papers": 4,
+   "notes": [
+    {
+     "module": 3,
+     "pages": "14-16",
+     "url": "https://drive.google.com/file/d/184Zj_dtR9epwHiSdGX_inKbNGD2GnKoZ/view",
+     "file": null
+    }
+   ],
+   "marks": 3,
+   "short": [
+    "Integrated mobility connects walking, cycling, buses, rail, and water transport via unified ticketing, synchronized timetables, and Intelligent Transport Systems (ITS).",
+    "E-Mobility (EVs) eliminates tailpipe emissions, reduces urban air pollution and noise, and lowers lifecycle emissions when paired with solar/renewable grids.",
+    "Upcoming models: Kochi Water Metro (electric ferries), Vehicle-to-Grid (V2G) charging, green hydrogen heavy freight, and electric cargo micro-logistics."
+   ],
+   "past": [
+    {
+     "session": "May 2026",
+     "marks": 3,
+     "text": "What is the primary environmental advantage of Electric vehicle - Mobility?"
+    }
+   ]
+  },
+  {
+   "rank": 25,
+   "name": "Managing Conflict & Collective Bargaining",
+   "module": 1,
+   "tier": "quick",
+   "asked": 1,
+   "papers": 4,
+   "notes": [
+    {
+     "module": 1,
+     "pages": "21",
+     "url": "https://drive.google.com/file/d/1yP2awH5H07RK0ds_BOcqCQLadOlXypj5/view",
+     "file": null
+    }
+   ],
+   "marks": 3,
+   "short": [
+    "Workplace conflict arises from resource, schedule, safety, or value disagreements; constructive resolution uses collaboration, compromise, and clear escalation paths.",
+    "Collective bargaining is formal negotiation between employee unions and management to determine wages, safety, hours, and working conditions.",
+    "Stages of collective bargaining: union preparation/charter of demands, negotiation/discussion, compromise or mediation/arbitration, formal agreement, and contract administration."
+   ],
+   "past": [
+    {
+     "session": "May 2026",
+     "marks": 3,
+     "text": "What is Collective Bargaining? What are the stages involved in collective bargaining?"
+    }
+   ]
+  },
+  {
+   "rank": 26,
+   "name": "Profession, Professionalism, Ingenuity, Diligence & Responsibility",
+   "module": 1,
+   "tier": "quick",
+   "asked": 0,
+   "papers": 4,
+   "notes": [
+    {
+     "module": 1,
+     "pages": "14",
+     "url": "https://drive.google.com/file/d/1yP2awH5H07RK0ds_BOcqCQLadOlXypj5/view",
+     "file": null
+    }
+   ],
+   "marks": 0,
+   "short": [
+    "A profession demands specialized knowledge, prolonged training, autonomy, formal codes of ethics, and service to the public good.",
+    "Ingenuity means applying creativity to solve technical constraints safely; diligence means thorough execution, verification, and avoiding rushed shortcuts.",
+    "Responsibility encompasses obligation-responsibility, causal accountability, and willingness to submit actions to moral and technical scrutiny."
+   ]
+  },
+  {
+   "rank": 27,
+   "name": "Confidentiality, Moral Integrity & Codes of Ethics",
+   "module": 1,
+   "tier": "quick",
+   "asked": 0,
+   "papers": 4,
+   "notes": [
+    {
+     "module": 1,
+     "pages": "3-4",
+     "url": "https://drive.google.com/file/d/1yP2awH5H07RK0ds_BOcqCQLadOlXypj5/view",
+     "file": null
+    },
+    {
+     "module": 1,
+     "pages": "22-24",
+     "url": "https://drive.google.com/file/d/1yP2awH5H07RK0ds_BOcqCQLadOlXypj5/view",
+     "file": null
+    }
+   ],
+   "marks": 0,
+   "short": [
+    "Confidentiality protects employer trade secrets, client data, and proprietary designs; breaking it is justified only to prevent grave, imminent public harm.",
+    "Codes of Ethics (IEEE, ASCE, IEI) articulate duties to the public, clients, and peers, guide moral judgment, and deter misconduct.",
+    "Limitations of codes: rules can be vague or conflict in novel dilemmas, cannot anticipate every scenario, and lack uniform global enforcement."
+   ]
+  }
+ ],
+ "predicted": {
+  "A": [
+   {
+    "n": "1",
+    "text": "What do you mean by 'gendered technology' and provide one specific example of a product whose design or application reflects this concept.",
+    "marks": 3,
+    "seen": [
+     "Model paper"
+    ],
+    "topic_rank": 14
+   },
+   {
+    "n": "2",
+    "text": "What is civic virtue? How does it relate to professional ethics?",
+    "marks": 3,
+    "seen": [
+     "Model paper"
+    ],
+    "topic_rank": 4
+   },
+   {
+    "n": "3",
+    "text": "Explain the term environmental ethics. Why is it important?",
+    "marks": 3,
+    "seen": [
+     "Apr 2026 UCHUT347"
+    ],
+    "topic_rank": 2
+   },
+   {
+    "n": "4",
+    "text": "Differentiate between anthropocentrism and ecocentrism.",
+    "marks": 3,
+    "seen": [
+     "May 2026 UCHUT347"
+    ],
+    "topic_rank": 2
+   },
+   {
+    "n": "5",
+    "text": "Outline three key sustainable water management practices that address both scarcity and pollution issues.",
+    "marks": 3,
+    "seen": [
+     "Apr 2026 UCHUT347"
+    ],
+    "topic_rank": 20
+   },
+   {
+    "n": "6",
+    "text": "What are environmental policies? Give one example each for national and international agreements.",
+    "marks": 3,
+    "seen": [
+     "Apr 2026 UCHUT347"
+    ],
+    "topic_rank": 3
+   }
+  ],
+  "B": [
+   {
+    "module": 1,
+    "options": [
+     [
+      {
+       "n": "7a",
+       "text": "How Personal Ethics differs from Professional Ethics?",
+       "marks": 5,
+       "seen": [
+        "May 2026 UCHUT347"
+       ],
+       "topic_rank": 4
+      },
+      {
+       "n": "7b",
+       "text": "What is Civic Virtue? How it helps in reducing corruption?",
+       "marks": 3,
+       "seen": [
+        "May 2026 UCHUT347"
+       ],
+       "topic_rank": 4
+      }
+     ],
+     [
+      {
+       "n": "8a",
+       "text": "What is the fundamental difference between 'Equity' and 'Equality' when discussing gender initiatives and resource allocation in education/workplace?",
+       "marks": 5,
+       "seen": [
+        "Model paper"
+       ],
+       "topic_rank": 9
+      },
+      {
+       "n": "8b",
+       "text": "Suggest measures to promote gender equity in workplaces.",
+       "marks": 3,
+       "seen": [
+        "Model paper"
+       ],
+       "topic_rank": 9
+      }
+     ]
+    ]
+   },
+   {
+    "module": 2,
+    "options": [
+     [
+      {
+       "n": "9a",
+       "text": "Explain how life-cycle analysis (LCA) can help engineers design more sustainable products.",
+       "marks": 5,
+       "seen": [
+        "Model paper"
+       ],
+       "topic_rank": 6
+      },
+      {
+       "n": "9b",
+       "text": "Illustrate with one example relevant to Kerala.",
+       "marks": 3,
+       "seen": [
+        "Model paper"
+       ],
+       "topic_rank": 6
+      }
+     ],
+     [
+      {
+       "n": "10a",
+       "text": "Explain the concept of the triple bottom line.",
+       "marks": 5,
+       "seen": [
+        "Apr 2026 UCHUT347"
+       ],
+       "topic_rank": 10
+      },
+      {
+       "n": "10b",
+       "text": "What is Sustainability Metrics? Name any two key sustainability metrics.",
+       "marks": 3,
+       "seen": [
+        "Apr 2026 UCHUT347"
+       ],
+       "topic_rank": 6
+      }
+     ]
+    ]
+   },
+   {
+    "module": 3,
+    "options": [
+     [
+      {
+       "n": "11a",
+       "text": "Explain about hydrology and water cycle.",
+       "marks": 4,
+       "seen": [
+        "Apr 2026 UCHUT347"
+       ],
+       "topic_rank": 16
+      },
+      {
+       "n": "11b",
+       "text": "How are human activities disrupting the natural water cycle, and what are the consequences?",
+       "marks": 4,
+       "seen": [
+        "Apr 2026 UCHUT347"
+       ],
+       "topic_rank": 16
+      }
+     ],
+     [
+      {
+       "n": "12",
+       "text": "Outline a three-step plan to move a college campus towards zero waste. Mention the role of engineers, students, and the college management in each step.",
+       "marks": 8,
+       "seen": [
+        "Model paper"
+       ],
+       "topic_rank": 1
+      }
+     ]
+    ]
+   },
+   {
+    "module": 4,
+    "options": [
+     [
+      {
+       "n": "13a",
+       "text": "Discuss the importance of environmental policies and regulations in promoting sustainable engineering.",
+       "marks": 4,
+       "seen": [
+        "Model paper"
+       ],
+       "topic_rank": 3
+      },
+      {
+       "n": "13b",
+       "text": "Give one national and one international example and their impact.",
+       "marks": 4,
+       "seen": [
+        "Model paper"
+       ],
+       "topic_rank": 3
+      }
+     ],
+     [
+      {
+       "n": "14a",
+       "text": "Discuss how renewable energy technologies (solar, wind, biogas) can be scaled up in Kerala.",
+       "marks": 4,
+       "seen": [
+        "Model paper"
+       ],
+       "topic_rank": 12
+      },
+      {
+       "n": "14b",
+       "text": "State two technical and two social challenges to their adoption.",
+       "marks": 4,
+       "seen": [
+        "Model paper"
+       ],
+       "topic_rank": 13
+      }
+     ]
+    ]
+   }
+  ]
+ },
+ "backup": {
+  "A": [
+   {
+    "n": "1",
+    "text": "Differentiate between personal ethics and professional ethics.",
+    "marks": 3,
+    "seen": [
+     "Apr 2026 UCHUT347"
+    ],
+    "topic_rank": 4
+   },
+   {
+    "n": "2",
+    "text": "What is gender spectrum? Give examples of gender identities on the spectrum.",
+    "marks": 3,
+    "seen": [
+     "Nov 2025 UCHUT347"
+    ],
+    "topic_rank": 17
+   },
+   {
+    "n": "3",
+    "text": "Explain the term triple bottom line in sustainable engineering.",
+    "marks": 3,
+    "seen": [
+     "Model paper"
+    ],
+    "topic_rank": 10
+   },
+   {
+    "n": "4",
+    "text": "Name three major threats to the ecosystems of Kerala.",
+    "marks": 3,
+    "seen": [
+     "May 2026 UCHUT347"
+    ],
+    "topic_rank": 15
+   },
+   {
+    "n": "5",
+    "text": "What is the idea behind degrowth? How is it different from economic development?",
+    "marks": 3,
+    "seen": [
+     "Model paper"
+    ],
+    "topic_rank": 11
+   },
+   {
+    "n": "6",
+    "text": "What is the role of an engineer in environmental policy compliance?",
+    "marks": 3,
+    "seen": [
+     "May 2026 UCHUT347"
+    ],
+    "topic_rank": 3
+   }
+  ],
+  "B": [
+   {
+    "module": 1,
+    "options": [
+     [
+      {
+       "n": "7a",
+       "text": "Explain the term \"gendered technology\" with suitable examples.",
+       "marks": 5,
+       "seen": [
+        "Nov 2025 UCHUT347"
+       ],
+       "topic_rank": 14
+      },
+      {
+       "n": "7b",
+       "text": "With the help of suitable examples, explain the major contributions made by women in the field of Science and Technology.",
+       "marks": 3,
+       "seen": [
+        "Nov 2025 UCHUT347"
+       ],
+       "topic_rank": 14
+      }
+     ],
+     [
+      {
+       "n": "8",
+       "text": "Compare and differentiate the concept of Data, Information, and Knowledge in the context of the digital revolution. How does Data, Information, and Knowledge influence ethical data management?",
+       "marks": 8,
+       "seen": [
+        "Apr 2026 UCHUT347"
+       ],
+       "topic_rank": 7
+      }
+     ]
+    ]
+   },
+   {
+    "module": 2,
+    "options": [
+     [
+      {
+       "n": "9a",
+       "text": "Discuss the core elements of sustainable urban planning and green infrastructure.",
+       "marks": 5,
+       "seen": [
+        "Nov 2025 UCHUT347"
+       ],
+       "topic_rank": 21
+      },
+      {
+       "n": "9b",
+       "text": "Define ecosystem. Mention any two ecosystems in Kerala.",
+       "marks": 3,
+       "seen": [
+        "Nov 2025 UCHUT347"
+       ],
+       "topic_rank": 15
+      }
+     ],
+     [
+      {
+       "n": "10",
+       "text": "A new industrial project near a wetland promises jobs but threatens local ecosystems. Apply the three ethical lenses (anthropocentric, biocentric, ecocentric) to assess it and recommend a balanced decision.",
+       "marks": 8,
+       "seen": [
+        "Model paper"
+       ],
+       "topic_rank": 2
+      }
+     ]
+    ]
+   },
+   {
+    "module": 3,
+    "options": [
+     [
+      {
+       "n": "11",
+       "text": "Define the concept of zero waste and its principles. How does the \"reduce\" principle differ from \"recycling\" in the context of material management?",
+       "marks": 8,
+       "seen": [
+        "Apr 2026 UCHUT347"
+       ],
+       "topic_rank": 1
+      }
+     ],
+     [
+      {
+       "n": "12",
+       "text": "Rapid motorization is worsening air pollution. Suggest sustainable mobility options suitable for medium-sized Kerala towns, explaining their environmental benefits.",
+       "marks": 8,
+       "seen": [
+        "Model paper"
+       ],
+       "topic_rank": 5
+      }
+     ]
+    ]
+   },
+   {
+    "module": 4,
+    "options": [
+     [
+      {
+       "n": "13a",
+       "text": "Discuss how an engineer can make cities and communities more climate-friendly.",
+       "marks": 4,
+       "seen": [
+        "Nov 2025 UCHUT347"
+       ],
+       "topic_rank": 18
+      },
+      {
+       "n": "13b",
+       "text": "What are the emerging trends and future directions in environmental ethics and sustainability?",
+       "marks": 4,
+       "seen": [
+        "Nov 2025 UCHUT347"
+       ],
+       "topic_rank": 22
+      }
+     ],
+     [
+      {
+       "n": "14",
+       "text": "Compare the major renewable energy sources (solar, wind, hydro, biomass) in terms of their working principles, advantages, and limitations.",
+       "marks": 8,
+       "seen": [
+        "May 2026 UCHUT347"
+       ],
+       "topic_rank": 12
+      }
+     ]
+    ]
+   }
+  ]
+ },
+ "module_notes": [],
+ "confidence": {
+  "papers_used": [
+   "Model paper",
+   "Nov 2025 UCHUT347",
+   "Apr 2026 UCHUT347",
+   "May 2026 UCHUT347"
+  ],
+  "basis": "backtest",
+  "backtest": {
+   "20%": {
+    "mean": 0.28,
+    "worst": 0.28,
+    "random": 0.33540000000000003
+   },
+   "30%": {
+    "mean": 0.5,
+    "worst": 0.5,
+    "random": 0.4797
+   },
+   "40%": {
+    "mean": 0.82,
+    "worst": 0.82,
+    "random": 0.5519000000000001
+   },
+   "50%": {
+    "mean": 0.82,
+    "worst": 0.82,
+    "random": 0.6708
+   },
+   "60%": {
+    "mean": 0.82,
+    "worst": 0.82,
+    "random": 0.7758
+   },
+   "70%": {
+    "mean": 0.82,
+    "worst": 0.82,
+    "random": 0.8425
+   },
+   "80%": {
+    "mean": 0.82,
+    "worst": 0.82,
+    "random": 0.9129999999999999
+   }
+  },
+  "counts": {
+   "papers": 4,
+   "questions": 67
+  }
+ },
+ "pdf": {
+  "set1": "/pdf/UCHUT347-set1.pdf",
+  "set2": "/pdf/UCHUT347-set2.pdf"
+ },
+ "practice": {
+  "basis": "same-course practice",
+  "sources": [],
+  "study_plan": [
+   {
+    "module": 1,
+    "primary": "Compare personal ethics and professional ethics; Explain civic virtue and how it reduces corruption",
+    "backup": "Distinguish gender equity from equality in education and workplaces; Recommend workplace measures to promote gender equity"
+   },
+   {
+    "module": 2,
+    "primary": "Explain how Life Cycle Analysis (LCA) guides sustainable product design; Illustrate LCA with a Kerala-relevant product example",
+    "backup": "Explain the triple bottom line (economic, social, environmental); Define sustainability metrics and name key indicators"
+   },
+   {
+    "module": 3,
+    "primary": "Explain hydrology and the natural water cycle; Explain human disruptions to the water cycle and their consequences",
+    "backup": "Design a campus zero-waste plan with stakeholder roles"
+   },
+   {
+    "module": 4,
+    "primary": "Explain the role of national and international environmental policies; Cite national and international environmental policy examples",
+    "backup": "Discuss scaling solar, wind and biogas technologies in Kerala; Identify technical and social barriers to renewable energy adoption"
+   }
+  ],
+  "uncovered": [
+   {
+    "module": 1,
+    "topics": [
+     {
+      "rank": 23,
+      "name": "Integrity in Design & Research, Plagiarism & Balanced Outlook on Law"
+     },
+     {
+      "rank": 25,
+      "name": "Managing Conflict & Collective Bargaining"
+     },
+     {
+      "rank": 26,
+      "name": "Profession, Professionalism, Ingenuity, Diligence & Responsibility"
+     },
+     {
+      "rank": 27,
+      "name": "Confidentiality, Moral Integrity & Codes of Ethics"
+     }
+    ]
+   },
+   {
+    "module": 2,
+    "topics": [
+     {
+      "rank": 19,
+      "name": "Biodiversity: Importance, Conservation & Human Impact on Loss"
+     }
+    ]
+   }
+  ]
+ },
+ "young_course": {
+  "papers": 3,
+  "needed": 4,
+  "reason": "This course has been examined three times (Nov 2025, Apr 2026, and May 2026 supplementary). The forecast uses all three papers, the official model paper and the syllabus, with every question checked by hand."
+ }
+}
