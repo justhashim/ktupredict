@@ -38,5 +38,12 @@
     "issues": {
       "enabled": false
     }
-  }
+  },
+  "kv_namespaces": [
+    {
+      "binding": "PUSH_SUBSCRIPTIONS",
+      "id": "346de95ab3e143fcbf6a006ae3b82de8",
+      "remote": true
+    }
+  ]
 }
