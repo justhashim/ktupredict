@@ -1,0 +1,59 @@
+name: notify-new-courses
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'data/news.json'
+  workflow_dispatch:
+    inputs:
+      codes:
+        description: 'Comma-separated course codes to notify (leave empty to diff data/news.json)'
+        required: false
+        type: string
+      dry_run:
+        description: 'Preview payloads without sending notifications'
+        required: false
+        type: boolean
+        default: false
+      force:
+        description: 'Re-send Web Push even if already marked as sent'
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Dispatch new course notifications
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          NOTIFY_API_TOKEN: ${{ secrets.NOTIFY_API_TOKEN }}
+        run: |
+          args=(--wait)
+          if [ "${{ github.event_name }}" = "push" ] && [ -n "${{ github.event.before }}" ] && [ "${{ github.event.before }}" != "0000000000000000000000000000000000000000" ]; then
+            args+=(--before "${{ github.event.before }}")
+          fi
+          if [ -n "${{ inputs.codes }}" ]; then
+            args+=(--codes "${{ inputs.codes }}")
+          fi
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            args+=(--dry-run)
+          fi
+          if [ "${{ inputs.force }}" = "true" ]; then
+            args+=(--force)
+          fi
+          node scripts/notify_new_courses.mjs "${args[@]}"
