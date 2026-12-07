@@ -1,5 +1,14 @@
 [
  {
+  "id": "2026-12-07-gamat101",
+  "date": "2026-12-07",
+  "kind": "course",
+  "code": "GAMAT101",
+  "name": "Mathematics For Information Science I",
+  "text": "important topics and 2 practice papers",
+  "url": "/GAMAT101/"
+ },
+ {
   "id": "2026-12-06-uchut347",
   "date": "2026-12-06",
   "kind": "course",

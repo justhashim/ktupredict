@@ -44,6 +44,10 @@ class GarbleTests(unittest.TestCase):
     def test_rupee_abbreviation_allowed(self):
         self.assertTrue(is_clean("Price decreases from Rs. 200 to Rs. 180 and fixed cost is Rs 20,000.", V_CN))
 
+    def test_math_and_gram_abbreviations_allowed(self):
+        self.assertTrue(is_clean("Express the derivative in terms of parameters where w = 4 ln y and x = ln(r + 1).", V_CN))
+        self.assertTrue(is_clean("Foods A and B contain 15 gm and 30 gm of protein, needing 150 gm.", V_CN))
+
 
 class TranscriberNoteTests(unittest.TestCase):
     def test_meta_brackets_removed(self):

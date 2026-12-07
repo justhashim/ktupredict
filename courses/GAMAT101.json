@@ -1,0 +1,1503 @@
+{
+ "code": "GAMAT101",
+ "name": "Mathematics For Information Science I",
+ "old_codes": [],
+ "branches": [
+  "Computer Science and Engineering"
+ ],
+ "semester": "S1",
+ "scheme": "2024",
+ "status": "live",
+ "generated": "2026-12-07",
+ "skill_version": null,
+ "pattern": {
+  "part_a": 8,
+  "part_a_marks": 3,
+  "part_b_marks": 9,
+  "modules": 4,
+  "total": 60
+ },
+ "headline": {
+  "n": 9,
+  "of": 18,
+  "score": 48,
+  "random": 39,
+  "total": 60,
+  "basis": "backtest",
+  "share": "50%",
+  "holdout": {
+   "paper": "May 2026 GAMAT101",
+   "share": "50%",
+   "pct": 80.0,
+   "random_pct": 62.73333333333333,
+   "gain_pp": 17.71666666666667,
+   "optimistic": false
+  }
+ },
+ "topics": [
+  {
+   "rank": 1,
+   "name": "Method of Lagrange Multipliers",
+   "module": 4,
+   "tier": "must",
+   "asked": 5,
+   "papers": 5,
+   "notes": [
+    {
+     "module": 4,
+     "pages": "",
+     "url": "https://drive.google.com/file/d/1nQOM8njFj7pQ8s2TNDTPiwRlsCPhUf1M/view",
+     "file": null
+    }
+   ],
+   "marks": 61,
+   "past": [
+    {
+     "session": "May 2026",
+     "marks": 3,
+     "text": "Find the local extreme values of f(x, y) = 49 - x^2 - y^2 on the line x + 3y = 10 using Lagrange's multiplier method."
+    },
+    {
+     "session": "May 2026",
+     "marks": 5,
+     "text": "By Lagrange's multiplier method find the maximum and minimum values of the function f(x, y) = 3x + 4y on the circle x^2 + y^2 = 1."
+    },
+    {
+     "session": "May 2026",
+     "marks": 5,
+     "text": "Maximise f(x, y, z) = x^2 + 2y - z^2 subject to the constraints 2x - y = 0, y + z = 0 by Lagrange's multiplier method."
+    },
+    {
+     "session": "Dec 2025",
+     "marks": 3,
+     "text": "Find the local extreme values of f(x, y) = 49 - x^2 - y^2 on the line x + 3y = 10 using Lagrange's multiplier method."
+    },
+    {
+     "session": "Dec 2025",
+     "marks": 6,
+     "text": "Find the extreme values of f(x, y, z) = x^2 + y^2 + z^2 subject to the constraints x + y + z = 1, and x - y = 0."
+    },
+    {
+     "session": "2025",
+     "marks": 4,
+     "text": "Find the extreme values of f(x, y, z) = x^2 + y^2 + z^2 subject to the constraints x + y + z = 1 and x - y = 0."
+    },
+    {
+     "session": "Dec 2024",
+     "marks": 3,
+     "text": "Find the extreme points of f(x, y) = x·y subject to the constraint x + y = 16."
+    },
+    {
+     "session": "Dec 2024",
+     "marks": 5,
+     "text": "Find the largest and smallest values the function f(x, y) = x·y takes on the ellipse x^2/8 + y^2/2 = 1 by Lagrange's multiplier method."
+    },
+    {
+     "session": "Model paper",
+     "marks": 6,
+     "text": "Find the extreme values of f(x, y, z) = x^2 + 2y^2 + 3z^2 subject to the constraints x + y + z = 1 and x - y = 0."
+    },
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "For a rectangle whose perimeter is 20 m, use the Lagrange multiplier method to find the dimensions that will maximize the area."
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "name": "Partial Derivatives & Mixed Derivative Theorem",
+   "module": 2,
+   "tier": "must",
+   "asked": 5,
+   "papers": 5,
+   "notes": [
+    {
+     "module": 2,
+     "pages": "",
+     "url": "https://drive.google.com/file/d/1R-Hlbif7Anu89wVFtVeEj0GDkUp8wc77/view",
+     "file": null
+    }
+   ],
+   "marks": 56,
+   "past": [
+    {
+     "session": "May 2026",
+     "marks": 3,
+     "text": "Find ∂f/∂x, ∂f/∂y and ∂f/∂z of the function f(x, y, z) = y·z ln(x·y)."
+    },
+    {
+     "session": "Dec 2025",
+     "marks": 3,
+     "text": "Verify ∂²u/(∂x ∂y) = ∂²u/(∂y ∂x) for u = tan^(-1)(x/y)."
+    },
+    {
+     "session": "2025",
+     "marks": 3,
+     "text": "Verify ∂²u/(∂x ∂y) = ∂²u/(∂y ∂x) for u = tan^(-1)(x/y)."
+    },
+    {
+     "session": "2025",
+     "marks": 4,
+     "text": "Find the partial derivatives of f(x, y) = x^3 y + 2x·y^3 and verify mixed derivative theorem."
+    },
+    {
+     "session": "Dec 2024",
+     "marks": 3,
+     "text": "Find ∂f/∂x, ∂f/∂y and ∂f/∂z for the function f(x, y, z) = e^(x/y) + e^(z/y)."
+    },
+    {
+     "session": "Model paper",
+     "marks": 4,
+     "text": "Find all the second order partial derivatives of the function f(x, y) = ln(x^2 + y^2)."
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "name": "Local Extrema & Saddle Points",
+   "module": 3,
+   "tier": "must",
+   "asked": 5,
+   "papers": 5,
+   "notes": [
+    {
+     "module": 3,
+     "pages": "",
+     "url": "https://drive.google.com/file/d/10CW_g4Wpk-H-NmqJI1kTaINtv2jPxAj6/view",
+     "file": null
+    }
+   ],
+   "marks": 48,
+   "past": [
+    {
+     "session": "May 2026",
+     "marks": 3,
+     "text": "Find the critical points of the function f(x, y) = x^3 + 3x·y + y^3."
+    },
+    {
+     "session": "May 2026",
+     "marks": 4,
+     "text": "Find the local extreme values of f(x, y) = 3y^2 - 2y^3 - 3x^2 + 6x·y."
+    },
+    {
+     "session": "Dec 2025",
+     "marks": 4,
+     "text": "Find the local extreme values of f(x, y) = 3y^2 - 2y^3 - 3x^2 + 6x·y."
+    },
+    {
+     "session": "2025",
+     "marks": 3,
+     "text": "Find the critical points of the function f(x, y) = x^3 + 3x·y + y^3."
+    },
+    {
+     "session": "2025",
+     "marks": 5,
+     "text": "Locate the relative extrema and saddle point of f(x, y) = x^3 + 3x·y^2 - 15x^2 - 15y^2 + 72x."
+    },
+    {
+     "session": "Dec 2024",
+     "marks": 3,
+     "text": "Find the critical points of the function f(x, y) = 5x·y - 7x^2 + 3x - 6y + 2."
+    },
+    {
+     "session": "Dec 2024",
+     "marks": 6,
+     "text": "Find the local extrema of f(x, y) = 10x·y·e^(-(x^2 + y^2))."
+    },
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "Find the local extreme values of f(x, y) = y^2 - x^2."
+    },
+    {
+     "session": "Model paper",
+     "marks": 7,
+     "text": "Find the local extreme values and saddle point of the function f(x, y) = 10x·y·e^(-(x^2 + y^2))."
+    }
+   ]
+  },
+  {
+   "rank": 4,
+   "name": "Derivatives, Rates of Change & Chain Rule",
+   "module": 1,
+   "tier": "must",
+   "asked": 5,
+   "papers": 5,
+   "notes": [
+    {
+     "module": 1,
+     "pages": "",
+     "url": "https://drive.google.com/file/d/1uvaNO24pf8oryV6KltksfJ0OgqUGhLU6/view",
+     "file": null
+    }
+   ],
+   "marks": 41,
+   "past": [
+    {
+     "session": "May 2026",
+     "marks": 3,
+     "text": "A weight hanging from a spring is stretched down 5 units beyond its rest position and released at time t = 0 to bob up and down. Its position at any later time t is s = 5 cos t. What are its velocity and acceleration at time t?"
+    },
+    {
+     "session": "May 2026",
+     "marks": 4,
+     "text": "A body moves on a coordinate plane whose position is s = 2t^2 - 5t + 2; 0 <= t <= 3. Find the body's speed and acceleration at the end points of the interval."
+    },
+    {
+     "session": "May 2026",
+     "marks": 4,
+     "text": "Find the derivative of the function f(x) = 4 - x^2 using limit definition of derivative. Hence find f'(-3) and f'(1)."
+    },
+    {
+     "session": "Dec 2025",
+     "marks": 3,
+     "text": "A weight hanging from a spring is stretched down 5 units beyond its rest position and released at time t = 0 to bob up and down. Its position at any later time t is s = 5 cos t. What are its velocity and acceleration at time t?"
+    },
+    {
+     "session": "Dec 2025",
+     "marks": 4,
+     "text": "Find the derivative of the function f(x) = 4 - x^2 using limit definition of derivative. Hence find f'(-3) and f'(1)."
+    },
+    {
+     "session": "2025",
+     "marks": 3,
+     "text": "Find the derivative of the function f(x) = (ln x) / x^3 at x = 1."
+    },
+    {
+     "session": "2025",
+     "marks": 4,
+     "text": "Find the first and second derivatives of the function y = (x + 1)(x^2 + x + 1) / x^3."
+    },
+    {
+     "session": "Dec 2024",
+     "marks": 3,
+     "text": "Find the first and second derivatives of (x^3 + 7) / x."
+    },
+    {
+     "session": "Dec 2024",
+     "marks": 3,
+     "text": "The area A of a circle is related to its diameter D by the equation A = (pi/4) D^2. How fast does the area change with respect to the diameter when diameter is 10 m?"
+    },
+    {
+     "session": "Model paper",
+     "marks": 2,
+     "text": "Find the first and second derivatives of f(x) = ln(x + 1)."
+    },
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "Find the derivative of y = tan(5 - sin 2x)."
+    }
+   ]
+  },
+  {
+   "rank": 5,
+   "name": "Directional Derivatives & Gradient Vector",
+   "module": 3,
+   "tier": "must",
+   "asked": 5,
+   "papers": 5,
+   "notes": [
+    {
+     "module": 3,
+     "pages": "",
+     "url": "https://drive.google.com/file/d/10CW_g4Wpk-H-NmqJI1kTaINtv2jPxAj6/view",
+     "file": null
+    }
+   ],
+   "marks": 43,
+   "past": [
+    {
+     "session": "May 2026",
+     "marks": 3,
+     "text": "Find the derivative of f(x, y) = x·e^y + cos(x·y) at the point (2, 0) in the direction of v = 3i - 4j."
+    },
+    {
+     "session": "May 2026",
+     "marks": 3,
+     "text": "Find the directions in which the function f(x, y) = x^2 + x·y + y^2 increases and decreases rapidly at (-1, 1)."
+    },
+    {
+     "session": "Dec 2025",
+     "marks": 3,
+     "text": "Find the directions in which the function f(x, y) = x^2 + x·y + y^2 increases and decreases rapidly at (-1, 1)."
+    },
+    {
+     "session": "Dec 2025",
+     "marks": 4,
+     "text": "Find the directional derivative at (1, -1) of g(x, y) = (x - y) / (x·y + 2) in the direction of v = 12i + 5j."
+    },
+    {
+     "session": "2025",
+     "marks": 4,
+     "text": "Find the directional derivative of f(x, y) = x·e^y in the direction of the vector i - j."
+    },
+    {
+     "session": "Dec 2024",
+     "marks": 3,
+     "text": "What are the directions of zero change in f(x, y) = x^2/2 + y^2/2 at (1, 1)?"
+    },
+    {
+     "session": "Dec 2024",
+     "marks": 4,
+     "text": "Find the directional derivative at (1, -1) of g(x, y) = (x - y) / (x·y + 2) in the direction of v = 12i + 5j."
+    },
+    {
+     "session": "Dec 2024",
+     "marks": 3,
+     "text": "Find the gradient of f(x, y) = x^2 - x·y + y^2 - y at (1, -1)."
+    },
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "Find the directional derivative of f(x, y) = x·y at the point (1, 2) in the direction of the vector u = √3 i + j."
+    },
+    {
+     "session": "Model paper",
+     "marks": 2,
+     "text": "Find the derivative of f(x, y) = x·e^y + cos(x·y) at the point (2, 0) in the direction of v = 3i - 4j."
+    }
+   ]
+  },
+  {
+   "rank": 6,
+   "name": "Chain Rule (Two Variables)",
+   "module": 2,
+   "tier": "must",
+   "asked": 5,
+   "papers": 5,
+   "notes": [
+    {
+     "module": 2,
+     "pages": "",
+     "url": "https://drive.google.com/file/d/1R-Hlbif7Anu89wVFtVeEj0GDkUp8wc77/view",
+     "file": null
+    }
+   ],
+   "marks": 36,
+   "past": [
+    {
+     "session": "May 2026",
+     "marks": 6,
+     "text": "Assume that w = f(t·s^2, s/t), ∂f/∂x (x, y) = x·y, ∂f/∂y (x, y) = x^2 / 2. Find ∂w/∂t and ∂w/∂s by chain rule."
+    },
+    {
+     "session": "Dec 2025",
+     "marks": 3,
+     "text": "If z = x^2 y, x = t^2, y = t^3, find d z / d t using chain rule."
+    },
+    {
+     "session": "Dec 2024",
+     "marks": 6,
+     "text": "If w = e^(x^2 y), x = sqrt(u·v), y = 1/v, find ∂w/∂u and ∂w/∂v at (2, 2) using chain rule."
+    },
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "Using Chain rule to find d z / d t, z = 3x^2 y^3, x = t^4, y = t^4."
+    }
+   ]
+  },
+  {
+   "rank": 7,
+   "name": "Limits of Functions & Continuity",
+   "module": 1,
+   "tier": "high",
+   "asked": 5,
+   "papers": 5,
+   "notes": [
+    {
+     "module": 1,
+     "pages": "",
+     "url": "https://drive.google.com/file/d/1uvaNO24pf8oryV6KltksfJ0OgqUGhLU6/view",
+     "file": null
+    }
+   ],
+   "marks": 35,
+   "past": [
+    {
+     "session": "May 2026",
+     "marks": 3,
+     "text": "Evaluate lim (x -> 0) (sqrt(x^2 + 100) - 10) / x^2."
+    },
+    {
+     "session": "Dec 2025",
+     "marks": 3,
+     "text": "Evaluate lim (x -> 0) x / (3 - sqrt(x + 9))."
+    },
+    {
+     "session": "Dec 2025",
+     "marks": 2,
+     "text": "Check the continuity of the function f(x) = 3x + 2 for x <= 1, and x^2 + 1 for x > 1 at x = 1."
+    },
+    {
+     "session": "2025",
+     "marks": 3,
+     "text": "Evaluate lim (x -> 1) (x - 1) / (sqrt(x + 3) - 2)."
+    },
+    {
+     "session": "Dec 2024",
+     "marks": 3,
+     "text": "At what points is the function g(x) = (x^2 - x - 6) / (x - 3) for x != 3, and 5 for x = 3 continuous?"
+    },
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "Evaluate lim (x -> 3) (sqrt(x + 1) - 2) / (x - 3)."
+    },
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "At what points is the function y = |x - 1| + sin x continuous?"
+    }
+   ]
+  },
+  {
+   "rank": 8,
+   "name": "LPP Formulation",
+   "module": 4,
+   "tier": "high",
+   "asked": 5,
+   "papers": 5,
+   "notes": [
+    {
+     "module": 4,
+     "pages": "",
+     "url": "https://drive.google.com/file/d/1nQOM8njFj7pQ8s2TNDTPiwRlsCPhUf1M/view",
+     "file": null
+    }
+   ],
+   "marks": 34,
+   "past": [
+    {
+     "session": "May 2026",
+     "marks": 3,
+     "text": "Form the LPP: Foods A and B have 600 and 500 calories, contain 15 gm and 30 gm of protein, and cost $1.80 and $2.10 per unit respectively. Find the minimum cost diet of at least 3900 calories containing at least 150 gm of protein."
+    },
+    {
+     "session": "Dec 2025",
+     "marks": 3,
+     "text": "Explain the general form of LPP."
+    },
+    {
+     "session": "Dec 2025",
+     "marks": 3,
+     "text": "A firm manufactures two types of products P1 and P2 and sells them on a profit of Rs. 3 on type P1 and Rs. 4 on type P2. Each product is processed on two machines A and B. Type P1 requires 2 minutes of processing time on A and 1 minute on B; type P2 requires 3 minutes on A and 2 minutes on B. Machine A is available for not more than 450 minutes while machine B is available for 720 minutes during any working day. Formulate the problem as an LPP."
+    },
+    {
+     "session": "2025",
+     "marks": 4,
+     "text": "A firm manufactures 3 products A, B and C. The profits are Rs. 3, Rs. 2 and Rs. 4 respectively. The firm has two machines M1 and M2 requiring processing times in minutes per product: M1 takes (4, 3, 5) and M2 takes (2, 2, 4) for (A, B, C). Machines M1 and M2 have 2000 and 2500 machine minutes respectively. The firm must manufacture at least 100 A's, 200 B's and 50 C's, but not more than 150 A's. Formulate an LPP to maximise the profit."
+    },
+    {
+     "session": "Dec 2024",
+     "marks": 3,
+     "text": "Form the LPP by maximising the profit: DC Drug company produces two types of liquid pain killer, N (normal) and S (super). Each bottle of N requires 2 units of drug A, 1 unit of drug B and 1 unit of drug C. Each bottle of S requires 1 unit of A, 1 unit of B and 3 units of C. The company is able to produce each week only 1400 units of A, 800 units of B and 1800 units of C. The profit per bottle of N and S is $11 and $15 respectively."
+    },
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "A furniture manufacturer makes two products: chairs and tables with the help of two machines A and B. A chair requires 2 hours on machine A and 6 hours on machine B. A table requires 5 hours on machine A and 1 hour on machine B. There are 16 hours per day available on machine A and 30 hours on machine B. Profit gained by the manufacturer from a chair and a table is Rs. 2 and Rs. 10, respectively. Formulate this problem as a linear programming problem to maximize the total profit of the manufacturer."
+    }
+   ]
+  },
+  {
+   "rank": 9,
+   "name": "Chain Rule (Three Variables)",
+   "module": 3,
+   "tier": "high",
+   "asked": 5,
+   "papers": 5,
+   "notes": [
+    {
+     "module": 3,
+     "pages": "",
+     "url": "https://drive.google.com/file/d/10CW_g4Wpk-H-NmqJI1kTaINtv2jPxAj6/view",
+     "file": null
+    }
+   ],
+   "marks": 38,
+   "past": [
+    {
+     "session": "May 2026",
+     "marks": 5,
+     "text": "If w = ln(x^2 + y^2 + z^2), x = u·e^v sin u, y = u·e^v cos u, z = u·e^v; (u, v) = (-2, 0), find ∂w/∂u by chain rule."
+    },
+    {
+     "session": "Dec 2025",
+     "marks": 5,
+     "text": "Let f be a differentiable function of 3 variables and suppose that w = f(x - y, y - z, z - x). Show that ∂w/∂x + ∂w/∂y + ∂w/∂z = 0."
+    },
+    {
+     "session": "2025",
+     "marks": 5,
+     "text": "Find ∂z/∂x and ∂z/∂y at (0, 0, 0) if x^3 + z^2 + y·e^(x·z) + z cos y = 0."
+    }
+   ]
+  },
+  {
+   "rank": 10,
+   "name": "Multivariable Limits & Continuity",
+   "module": 2,
+   "tier": "high",
+   "asked": 5,
+   "papers": 5,
+   "notes": [
+    {
+     "module": 2,
+     "pages": "",
+     "url": "https://drive.google.com/file/d/1R-Hlbif7Anu89wVFtVeEj0GDkUp8wc77/view",
+     "file": null
+    }
+   ],
+   "marks": 34,
+   "past": [
+    {
+     "session": "Dec 2025",
+     "marks": 3,
+     "text": "Show that the function f(x, y) = (x·y^3) / (x^2 + y^6) has no limit as (x, y) -> (0, 0)."
+    },
+    {
+     "session": "2025",
+     "marks": 4,
+     "text": "Show that the function f(x, y) = (x·y^3) / (x^2 + y^6) has no limit as (x, y) -> (0, 0)."
+    },
+    {
+     "session": "Dec 2024",
+     "marks": 3,
+     "text": "Find the limit of the function lim ((x, y) -> (0, 0)) (x^2 - x·y) / (sqrt(x) - sqrt(y))."
+    }
+   ]
+  },
+  {
+   "rank": 11,
+   "name": "LPP Graphical Solution",
+   "module": 4,
+   "tier": "high",
+   "asked": 5,
+   "papers": 5,
+   "notes": [
+    {
+     "module": 4,
+     "pages": "",
+     "url": "https://drive.google.com/file/d/1nQOM8njFj7pQ8s2TNDTPiwRlsCPhUf1M/view",
+     "file": null
+    }
+   ],
+   "marks": 27,
+   "past": [
+    {
+     "session": "May 2026",
+     "marks": 4,
+     "text": "Solve the following LPP graphically: Maximise z = 40x_1 + 88x_2 subject to 2x_1 + 8x_2 <= 60, 5x_1 + 2x_2 <= 60, x_1 >= 0, x_2 >= 0."
+    },
+    {
+     "session": "Dec 2025",
+     "marks": 5,
+     "text": "Solve the LPP: Minimize Z = 5x + 3y subject to 2x + y >= 10, x + 3y >= 15, x <= 10, y <= 8, x, y >= 0."
+    },
+    {
+     "session": "2025",
+     "marks": 3,
+     "text": "Solve the following LPP graphically: Maximise z = 3x + 2y subject to x + 2y <= 10, 3x + y <= 15 and x, y >= 0."
+    },
+    {
+     "session": "2025",
+     "marks": 5,
+     "text": "Solve the following LPP graphically: Minimise z = 20x + 10y subject to the constraints x + 2y <= 40, 3x + y >= 30, 4x + 3y >= 60, and x >= 0, y >= 0."
+    },
+    {
+     "session": "Dec 2024",
+     "marks": 4,
+     "text": "Solve the following LPP graphically: Maximise z = 6x_1 + 11x_2 subject to 2x_1 + x_2 <= 104, x_1 + 2x_2 <= 76, x_1 >= 0, x_2 >= 0."
+    },
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "Maximize f = 5x_1 + 25x_2 subject to the constraints x_1 - 3x_2 >= -6, x_1 + x_2 <= 6, x_1, x_2 >= 0."
+    }
+   ]
+  },
+  {
+   "rank": 12,
+   "name": "Tangent & Normal Lines",
+   "module": 1,
+   "tier": "high",
+   "asked": 4,
+   "papers": 5,
+   "notes": [
+    {
+     "module": 1,
+     "pages": "",
+     "url": "https://drive.google.com/file/d/1uvaNO24pf8oryV6KltksfJ0OgqUGhLU6/view",
+     "file": null
+    }
+   ],
+   "marks": 21,
+   "past": [
+    {
+     "session": "May 2026",
+     "marks": 5,
+     "text": "Find the equation of tangent line and normal line to the curve x^3 + y^3 - 9x·y = 0 at (2, 4)."
+    },
+    {
+     "session": "Dec 2025",
+     "marks": 5,
+     "text": "Find the equation of tangent line and normal line to the curve x^3 + y^3 - 9x·y = 0 at (2, 4)."
+    },
+    {
+     "session": "2025",
+     "marks": 5,
+     "text": "Show that the point (2, 4) lies on the curve x^3 + y^3 - 9x·y = 0. Then find the tangent and normal to the curve there."
+    },
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "Find the equations of the tangent and normal lines to the curve y = x^2 at point (1, 1)."
+    }
+   ]
+  },
+  {
+   "rank": 13,
+   "name": "Method of Steepest Descent",
+   "module": 4,
+   "tier": "quick",
+   "asked": 5,
+   "papers": 5,
+   "notes": [
+    {
+     "module": 4,
+     "pages": "",
+     "url": "https://drive.google.com/file/d/1nQOM8njFj7pQ8s2TNDTPiwRlsCPhUf1M/view",
+     "file": null
+    }
+   ],
+   "marks": 22,
+   "past": [
+    {
+     "session": "May 2026",
+     "marks": 4,
+     "text": "Determine the minimum of f(x) = x_1^2 + 3x_2^2 starting from (x_0, y_0) = (6, 3) by the method of steepest descent in three iterations."
+    },
+    {
+     "session": "Dec 2025",
+     "marks": 4,
+     "text": "Minimise the quadratic function f(x, y) = 3x^2 + 4y^2 starting from the point (x_0, y_0) = (1, 1) using the method of steepest descent with a fixed step size α = 0.01. Iterate 3 steps."
+    },
+    {
+     "session": "2025",
+     "marks": 5,
+     "text": "Minimise the quadratic function f(x, y) = 3x^2 + 4y^2 starting from the point (x_0, y_0) = (1, 1) using the method of steepest descent with a fixed step size α = 0.01. Iterate 3 steps."
+    },
+    {
+     "session": "Dec 2024",
+     "marks": 3,
+     "text": "Minimise the function f(x, y) = x^2 + y^2 with starting point (1, 1) with step size α = 0.1 in two iterations by the method of steepest descent."
+    },
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "Explain the method of steepest descent."
+    }
+   ]
+  },
+  {
+   "rank": 14,
+   "name": "Domains, Ranges & Level Curves",
+   "module": 2,
+   "tier": "quick",
+   "asked": 5,
+   "papers": 5,
+   "notes": [
+    {
+     "module": 2,
+     "pages": "",
+     "url": "https://drive.google.com/file/d/1R-Hlbif7Anu89wVFtVeEj0GDkUp8wc77/view",
+     "file": null
+    }
+   ],
+   "marks": 18,
+   "past": [
+    {
+     "session": "May 2026",
+     "marks": 3,
+     "text": "Find and sketch the level curves f(x, y) = c where f(x, y) = x + y - 1; c = -3, 0."
+    },
+    {
+     "session": "Dec 2025",
+     "marks": 3,
+     "text": "Find and sketch the level curves f(x, y) = c where f(x, y) = x + y - 1; c = -3, 0."
+    },
+    {
+     "session": "2025",
+     "marks": 3,
+     "text": "Find the domain and range of the function f(x, y) = 1 / sqrt(16 - x^2 - y^2)."
+    },
+    {
+     "session": "Dec 2024",
+     "marks": 3,
+     "text": "Find the domain and range of the function g(x, y) = ln(x^2 + y^2)."
+    },
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "Find and sketch the level curve of the function f(x, y) = x^2 + y^2 passing through the point (2, 0)."
+    }
+   ]
+  },
+  {
+   "rank": 15,
+   "name": "Linearization",
+   "module": 1,
+   "tier": "quick",
+   "asked": 4,
+   "papers": 5,
+   "notes": [
+    {
+     "module": 1,
+     "pages": "",
+     "url": "https://drive.google.com/file/d/1uvaNO24pf8oryV6KltksfJ0OgqUGhLU6/view",
+     "file": null
+    }
+   ],
+   "marks": 15,
+   "past": [
+    {
+     "session": "Dec 2025",
+     "marks": 2,
+     "text": "Find the linearization of f(x) = cos x at x = pi/2."
+    },
+    {
+     "session": "2025",
+     "marks": 2,
+     "text": "Find the linearisation of f(x) = x + 1/x at x = 1."
+    },
+    {
+     "session": "Dec 2024",
+     "marks": 3,
+     "text": "Find the linearization of f(x) = cos x at x = pi/2."
+    }
+   ]
+  },
+  {
+   "rank": 16,
+   "name": "Absolute Extrema on Closed Bounded Regions",
+   "module": 3,
+   "tier": "quick",
+   "asked": 3,
+   "papers": 5,
+   "notes": [
+    {
+     "module": 3,
+     "pages": "",
+     "url": "https://drive.google.com/file/d/10CW_g4Wpk-H-NmqJI1kTaINtv2jPxAj6/view",
+     "file": null
+    }
+   ],
+   "marks": 15,
+   "past": [
+    {
+     "session": "May 2026",
+     "marks": 6,
+     "text": "Find the absolute extrema of f(x, y) = 2x^2 - 4x + y^2 - 4y + 1 on the closed triangular plane bounded by the lines x = 0, y = 2, y = 2x in the first quadrant."
+    },
+    {
+     "session": "Dec 2025",
+     "marks": 5,
+     "text": "Find the absolute extrema of f(x, y) = 2x^2 - 4x + y^2 - 4y + 1 on the closed triangular plane bounded by the lines x = 0, y = 2, y = 2x in the first quadrant."
+    },
+    {
+     "session": "2025",
+     "marks": 4,
+     "text": "Find the absolute maximum and minimum values of the function f(x, y) = 2x^2 - 4x + y^2 - 4y + 1 on the closed triangular plane bounded by the lines x = 0, y = 2, and y = 2x in the first quadrant."
+    }
+   ]
+  },
+  {
+   "rank": 17,
+   "name": "Concavity & Inflection Points",
+   "module": 1,
+   "tier": "quick",
+   "asked": 5,
+   "papers": 5,
+   "notes": [
+    {
+     "module": 1,
+     "pages": "",
+     "url": "https://drive.google.com/file/d/1uvaNO24pf8oryV6KltksfJ0OgqUGhLU6/view",
+     "file": null
+    }
+   ],
+   "marks": 25,
+   "past": [
+    {
+     "session": "May 2026",
+     "marks": 5,
+     "text": "Determine the concavity of f(x) = e^(-x^2)."
+    },
+    {
+     "session": "Dec 2025",
+     "marks": 5,
+     "text": "Find the inflection points of f(x) = x^3 - 3x + 1 and the intervals on which it is concave up and concave down."
+    },
+    {
+     "session": "2025",
+     "marks": 4,
+     "text": "Determine the concavity of the function f(x) = x^3 - 3x^2 + 2 and find the points of inflexion."
+    },
+    {
+     "session": "Dec 2024",
+     "marks": 3,
+     "text": "Determine the concavity of f(x) = x^3 - 6x^2 + 9x + 1."
+    },
+    {
+     "session": "Model paper",
+     "marks": 4,
+     "text": "Determine the concavity of f(x) = -2x^3 + 6x^2 - 3."
+    }
+   ]
+  },
+  {
+   "rank": 18,
+   "name": "Implicit Differentiation",
+   "module": 1,
+   "tier": "quick",
+   "asked": 2,
+   "papers": 5,
+   "notes": [
+    {
+     "module": 1,
+     "pages": "",
+     "url": "https://drive.google.com/file/d/1uvaNO24pf8oryV6KltksfJ0OgqUGhLU6/view",
+     "file": null
+    }
+   ],
+   "marks": 7,
+   "past": [
+    {
+     "session": "2025",
+     "marks": 3,
+     "text": "Using implicit differentiation, find d y / d x in x^2 + x·y + y^2 = 1.2."
+    },
+    {
+     "session": "Model paper",
+     "marks": 2,
+     "text": "Use implicit differentiation to find d y / d x in x^3 + y^3 = 18x·y."
+    }
+   ]
+  }
+ ],
+ "predicted": {
+  "A": [
+   {
+    "n": "1",
+    "text": "Find the first and second derivatives of (x^3 + 7) / x.",
+    "marks": 3,
+    "seen": [
+     "Dec 2024 GAMAT101"
+    ],
+    "topic_rank": 4
+   },
+   {
+    "n": "2",
+    "text": "Evaluate lim (x -> 3) (sqrt(x + 1) - 2) / (x - 3).",
+    "marks": 3,
+    "seen": [
+     "Model paper"
+    ],
+    "topic_rank": 7
+   },
+   {
+    "n": "3",
+    "text": "Verify ∂²u/(∂x ∂y) = ∂²u/(∂y ∂x) for u = tan^(-1)(x/y).",
+    "marks": 3,
+    "seen": [
+     "2025 GAMAT101"
+    ],
+    "topic_rank": 2
+   },
+   {
+    "n": "4",
+    "text": "Show that f(x, y) = 2x·y / (x^2 + y^2) for (x, y) != (0, 0) and 0 for (x, y) = (0, 0) is continuous at every point except at the origin.",
+    "marks": 3,
+    "seen": [
+     "May 2026 GAMAT101"
+    ],
+    "topic_rank": 10
+   },
+   {
+    "n": "5",
+    "text": "Find the local extreme values of f(x, y) = y^2 - x^2.",
+    "marks": 3,
+    "seen": [
+     "Model paper"
+    ],
+    "topic_rank": 3
+   },
+   {
+    "n": "6",
+    "text": "Find the directional derivative of f(x, y) = x·y at the point (1, 2) in the direction of the vector u = √3 i + j.",
+    "marks": 3,
+    "seen": [
+     "Model paper"
+    ],
+    "topic_rank": 5
+   },
+   {
+    "n": "7",
+    "text": "Find the extreme points of f(x, y) = x·y subject to the constraint x + y = 16.",
+    "marks": 3,
+    "seen": [
+     "Dec 2024 GAMAT101"
+    ],
+    "topic_rank": 1
+   },
+   {
+    "n": "8",
+    "text": "Form the LPP: Foods A and B have 600 and 500 calories, contain 15 gm and 30 gm of protein, and cost $1.80 and $2.10 per unit respectively. Find the minimum cost diet of at least 3900 calories containing at least 150 gm of protein.",
+    "marks": 3,
+    "seen": [
+     "May 2026 GAMAT101"
+    ],
+    "topic_rank": 8
+   }
+  ],
+  "B": [
+   {
+    "module": 1,
+    "options": [
+     [
+      {
+       "n": "9a",
+       "text": "Find lim (x -> 0) (1/(x - 1) + 1/(x + 1)) / x.",
+       "marks": 3,
+       "seen": [
+        "Dec 2024 GAMAT101"
+       ],
+       "topic_rank": 7
+      },
+      {
+       "n": "9b",
+       "text": "Find the linearization of f(x) = cos x at x = pi/2.",
+       "marks": 3,
+       "seen": [
+        "Dec 2024 GAMAT101"
+       ],
+       "topic_rank": 15
+      },
+      {
+       "n": "9c",
+       "text": "Determine the concavity of f(x) = x^3 - 6x^2 + 9x + 1.",
+       "marks": 3,
+       "seen": [
+        "Dec 2024 GAMAT101"
+       ],
+       "topic_rank": 17
+      }
+     ],
+     [
+      {
+       "n": "10a",
+       "text": "Find the first and second derivatives of the function y = (x + 1)(x^2 + x + 1) / x^3.",
+       "marks": 4,
+       "seen": [
+        "2025 GAMAT101"
+       ],
+       "topic_rank": 4
+      },
+      {
+       "n": "10b",
+       "text": "Show that the point (2, 4) lies on the curve x^3 + y^3 - 9x·y = 0. Then find the tangent and normal to the curve there.",
+       "marks": 5,
+       "seen": [
+        "2025 GAMAT101"
+       ],
+       "topic_rank": 12
+      }
+     ]
+    ]
+   },
+   {
+    "module": 2,
+    "options": [
+     [
+      {
+       "n": "11a",
+       "text": "Find ∂²w / (∂y ∂x) if w = x·y + e^y / (y^2 + 1).",
+       "marks": 3,
+       "seen": [
+        "Dec 2024 GAMAT101"
+       ],
+       "topic_rank": 2
+      },
+      {
+       "n": "11b",
+       "text": "Find the limit of the function lim ((x, y) -> (0, 0)) (x^2 - x·y) / (sqrt(x) - sqrt(y)).",
+       "marks": 3,
+       "seen": [
+        "Dec 2024 GAMAT101"
+       ],
+       "topic_rank": 10
+      },
+      {
+       "n": "11c",
+       "text": "Find ∂f/∂x, ∂f/∂y and ∂f/∂z for the function f(x, y, z) = e^(x/y) + e^(z/y).",
+       "marks": 3,
+       "seen": [
+        "Dec 2024 GAMAT101"
+       ],
+       "topic_rank": 2
+      }
+     ],
+     [
+      {
+       "n": "12a",
+       "text": "Find the domain and range of the function g(x, y) = ln(x^2 + y^2).",
+       "marks": 3,
+       "seen": [
+        "Dec 2024 GAMAT101"
+       ],
+       "topic_rank": 14
+      },
+      {
+       "n": "12b",
+       "text": "If w = e^(x^2 y), x = sqrt(u·v), y = 1/v, find ∂w/∂u and ∂w/∂v at (2, 2) using chain rule.",
+       "marks": 6,
+       "seen": [
+        "Dec 2024 GAMAT101"
+       ],
+       "topic_rank": 6
+      }
+     ]
+    ]
+   },
+   {
+    "module": 3,
+    "options": [
+     [
+      {
+       "n": "13a",
+       "text": "Find the derivative of f(x, y) = x·e^y + cos(x·y) at the point (2, 0) in the direction of v = 3i - 4j.",
+       "marks": 2,
+       "seen": [
+        "Model paper"
+       ],
+       "topic_rank": 5
+      },
+      {
+       "n": "13b",
+       "text": "Find the local extreme values and saddle point of the function f(x, y) = 10x·y·e^(-(x^2 + y^2)).",
+       "marks": 7,
+       "seen": [
+        "Model paper"
+       ],
+       "topic_rank": 3
+      }
+     ],
+     [
+      {
+       "n": "14a",
+       "text": "Find the directional derivative of f(x, y) = x·e^y in the direction of the vector i - j.",
+       "marks": 4,
+       "seen": [
+        "2025 GAMAT101"
+       ],
+       "topic_rank": 5
+      },
+      {
+       "n": "14b",
+       "text": "Find ∂z/∂x and ∂z/∂y at (0, 0, 0) if x^3 + z^2 + y·e^(x·z) + z cos y = 0.",
+       "marks": 5,
+       "seen": [
+        "2025 GAMAT101"
+       ],
+       "topic_rank": 9
+      }
+     ]
+    ]
+   },
+   {
+    "module": 4,
+    "options": [
+     [
+      {
+       "n": "15a",
+       "text": "By Lagrange's multiplier method find the maximum and minimum values of the function f(x, y) = 3x + 4y on the circle x^2 + y^2 = 1.",
+       "marks": 5,
+       "seen": [
+        "May 2026 GAMAT101"
+       ],
+       "topic_rank": 1
+      },
+      {
+       "n": "15b",
+       "text": "Determine the minimum of f(x) = x_1^2 + 3x_2^2 starting from (x_0, y_0) = (6, 3) by the method of steepest descent in three iterations.",
+       "marks": 4,
+       "seen": [
+        "May 2026 GAMAT101"
+       ],
+       "topic_rank": 13
+      }
+     ],
+     [
+      {
+       "n": "16a",
+       "text": "Minimise the quadratic function f(x, y) = 3x^2 + 4y^2 starting from the point (x_0, y_0) = (1, 1) using the method of steepest descent with a fixed step size α = 0.01. Iterate 3 steps.",
+       "marks": 4,
+       "seen": [
+        "Dec 2025 GAMAT101"
+       ],
+       "topic_rank": 13
+      },
+      {
+       "n": "16b",
+       "text": "Solve the LPP: Minimize Z = 5x + 3y subject to 2x + y >= 10, x + 3y >= 15, x <= 10, y <= 8, x, y >= 0.",
+       "marks": 5,
+       "seen": [
+        "Dec 2025 GAMAT101"
+       ],
+       "topic_rank": 11
+      }
+     ]
+    ]
+   }
+  ]
+ },
+ "backup": {
+  "A": [
+   {
+    "n": "1",
+    "text": "Find the derivative of the function f(x) = (ln x) / x^3 at x = 1.",
+    "marks": 3,
+    "seen": [
+     "2025 GAMAT101"
+    ],
+    "topic_rank": 4
+   },
+   {
+    "n": "2",
+    "text": "Evaluate lim (x -> 1) (x - 1) / (sqrt(x + 3) - 2).",
+    "marks": 3,
+    "seen": [
+     "2025 GAMAT101"
+    ],
+    "topic_rank": 7
+   },
+   {
+    "n": "3",
+    "text": "Find the values of ∂f/∂x and ∂f/∂y at the point (4, -5) if f(x, y) = x^2 + 3x·y + y - 1.",
+    "marks": 3,
+    "seen": [
+     "Model paper"
+    ],
+    "topic_rank": 2
+   },
+   {
+    "n": "4",
+    "text": "Show that w_{x·y} = w_{y·x} where w = e^x + x ln y + y ln x.",
+    "marks": 3,
+    "seen": [
+     "Dec 2024 GAMAT101"
+    ],
+    "topic_rank": 2
+   },
+   {
+    "n": "5",
+    "text": "Find the critical points of the function f(x, y) = 5x·y - 7x^2 + 3x - 6y + 2.",
+    "marks": 3,
+    "seen": [
+     "Dec 2024 GAMAT101"
+    ],
+    "topic_rank": 3
+   },
+   {
+    "n": "6",
+    "text": "Prove that ∇(f·g) = f ∇g + g ∇f.",
+    "marks": 3,
+    "seen": [
+     "2025 GAMAT101"
+    ],
+    "topic_rank": 5
+   },
+   {
+    "n": "7",
+    "text": "Find the maximum and minimum values of the function f(x, y) = 3x + 4y on the circle x^2 + y^2 = 1.",
+    "marks": 3,
+    "seen": [
+     "2025 GAMAT101"
+    ],
+    "topic_rank": 1
+   },
+   {
+    "n": "8",
+    "text": "Solve the following LPP graphically: Maximise z = 3x + 2y subject to x + 2y <= 10, 3x + y <= 15 and x, y >= 0.",
+    "marks": 3,
+    "seen": [
+     "2025 GAMAT101"
+    ],
+    "topic_rank": 11
+   }
+  ],
+  "B": [
+   {
+    "module": 1,
+    "options": [
+     [
+      {
+       "n": "9a",
+       "text": "Use implicit differentiation to find d y / d x in x^3 + y^3 = 18x·y.",
+       "marks": 2,
+       "seen": [
+        "Model paper"
+       ],
+       "topic_rank": 18
+      },
+      {
+       "n": "9b",
+       "text": "Find the equations of the tangent and normal lines to the curve y = x^2 at point (1, 1).",
+       "marks": 3,
+       "seen": [
+        "Model paper"
+       ],
+       "topic_rank": 12
+      },
+      {
+       "n": "9c",
+       "text": "Determine the concavity of f(x) = -2x^3 + 6x^2 - 3.",
+       "marks": 4,
+       "seen": [
+        "Model paper"
+       ],
+       "topic_rank": 17
+      }
+     ],
+     [
+      {
+       "n": "10a",
+       "text": "Show that y = |x| is differentiable on (-infinity, 0) and (0, infinity), but has no derivative at x = 0.",
+       "marks": 6,
+       "seen": [
+        "Dec 2024 GAMAT101"
+       ],
+       "topic_rank": 7
+      },
+      {
+       "n": "10b",
+       "text": "The area A of a circle is related to its diameter D by the equation A = (pi/4) D^2. How fast does the area change with respect to the diameter when diameter is 10 m?",
+       "marks": 3,
+       "seen": [
+        "Dec 2024 GAMAT101"
+       ],
+       "topic_rank": 4
+      }
+     ]
+    ]
+   },
+   {
+    "module": 2,
+    "options": [
+     [
+      {
+       "n": "11a",
+       "text": "Express ∂w/∂r and ∂w/∂θ in terms of r and θ, where w = 4 e^x ln y, x = ln(r cos θ) and y = r sin θ.",
+       "marks": 5,
+       "seen": [
+        "2025 GAMAT101"
+       ],
+       "topic_rank": 6
+      },
+      {
+       "n": "11b",
+       "text": "Find the partial derivatives of f(x, y) = x^3 y + 2x·y^3 and verify mixed derivative theorem.",
+       "marks": 4,
+       "seen": [
+        "2025 GAMAT101"
+       ],
+       "topic_rank": 2
+      }
+     ],
+     [
+      {
+       "n": "12a",
+       "text": "Find lim ((x, y) -> (0, 0)) (x^2 - x·y) / (sqrt(x) - sqrt(y)).",
+       "marks": 4,
+       "seen": [
+        "Model paper"
+       ],
+       "topic_rank": 10
+      },
+      {
+       "n": "12b",
+       "text": "Show that f(x, y) = 2x·y / (x^2 + y^2) for (x, y) != (0, 0) and 0 for (x, y) = (0, 0) is continuous at every point except the origin.",
+       "marks": 5,
+       "seen": [
+        "Model paper"
+       ],
+       "topic_rank": 10
+      }
+     ]
+    ]
+   },
+   {
+    "module": 3,
+    "options": [
+     [
+      {
+       "n": "13a",
+       "text": "Locate the relative extrema and saddle point of f(x, y) = x^3 + 3x·y^2 - 15x^2 - 15y^2 + 72x.",
+       "marks": 5,
+       "seen": [
+        "2025 GAMAT101"
+       ],
+       "topic_rank": 3
+      },
+      {
+       "n": "13b",
+       "text": "Find the absolute maximum and minimum values of the function f(x, y) = 2x^2 - 4x + y^2 - 4y + 1 on the closed triangular plane bounded by the lines x = 0, y = 2, and y = 2x in the first quadrant.",
+       "marks": 4,
+       "seen": [
+        "2025 GAMAT101"
+       ],
+       "topic_rank": 16
+      }
+     ],
+     [
+      {
+       "n": "14a",
+       "text": "Let f be a differentiable function of 3 variables and suppose that w = f(x - y, y - z, z - x). Show that ∂w/∂x + ∂w/∂y + ∂w/∂z = 0.",
+       "marks": 5,
+       "seen": [
+        "Dec 2025 GAMAT101"
+       ],
+       "topic_rank": 9
+      },
+      {
+       "n": "14b",
+       "text": "Find the local extreme values of f(x, y) = 3y^2 - 2y^3 - 3x^2 + 6x·y.",
+       "marks": 4,
+       "seen": [
+        "Dec 2025 GAMAT101"
+       ],
+       "topic_rank": 3
+      }
+     ]
+    ]
+   },
+   {
+    "module": 4,
+    "options": [
+     [
+      {
+       "n": "15a",
+       "text": "A firm manufactures 3 products A, B and C. The profits are Rs. 3, Rs. 2 and Rs. 4 respectively. The firm has two machines M1 and M2 requiring processing times in minutes per product: M1 takes (4, 3, 5) and M2 takes (2, 2, 4) for (A, B, C). Machines M1 and M2 have 2000 and 2500 machine minutes respectively. The firm must manufacture at least 100 A's, 200 B's and 50 C's, but not more than 150 A's. Formulate an LPP to maximise the profit.",
+       "marks": 4,
+       "seen": [
+        "2025 GAMAT101"
+       ],
+       "topic_rank": 8
+      },
+      {
+       "n": "15b",
+       "text": "Maximise f(x, y, z) = x^2 + 2y - z^2 subject to the constraints 2x - y = 0, y + z = 0 by Lagrange's multiplier method.",
+       "marks": 5,
+       "seen": [
+        "May 2026 GAMAT101"
+       ],
+       "topic_rank": 1
+      }
+     ],
+     [
+      {
+       "n": "16a",
+       "text": "For a rectangle whose perimeter is 20 m, use the Lagrange multiplier method to find the dimensions that will maximize the area.",
+       "marks": 3,
+       "seen": [
+        "Model paper"
+       ],
+       "topic_rank": 1
+      },
+      {
+       "n": "16b",
+       "text": "A firm manufactures pain relieving pills in two sizes A and B. Size A contains 4 grams of element a, 7 grams of element b and 2 grams of element c; size B contains 2 grams of element a, 10 grams of element b and 8 grams of element c. It requires at least 12 grams of element a, 74 grams of element b and 24 grams of element c to provide immediate relief. Determine the least number of pills a patient should take to get immediate relief.",
+       "marks": 6,
+       "seen": [
+        "Model paper"
+       ],
+       "topic_rank": 8
+      }
+     ]
+    ]
+   }
+  ]
+ },
+ "module_notes": [
+  {
+   "module": 2,
+   "text": "Ranking adds little in this module: study the whole module."
+  },
+  {
+   "module": 3,
+   "text": "Ranking adds little in this module: study the whole module."
+  },
+  {
+   "module": 4,
+   "text": "Ranking adds little in this module: study the whole module."
+  }
+ ],
+ "confidence": {
+  "papers_used": [
+   "Model paper",
+   "Dec 2024 GAMAT101",
+   "2025 GAMAT101",
+   "Dec 2025 GAMAT101",
+   "May 2026 GAMAT101"
+  ],
+  "basis": "backtest",
+  "backtest": {
+   "20%": {
+    "mean": 0.45,
+    "worst": 0.45,
+    "random": 0.29341666666666666
+   },
+   "30%": {
+    "mean": 0.5416666666666667,
+    "worst": 0.5333333333333333,
+    "random": 0.41233333333333333
+   },
+   "40%": {
+    "mean": 0.7166666666666667,
+    "worst": 0.7166666666666667,
+    "random": 0.5269166666666667
+   },
+   "50%": {
+    "mean": 0.8083333333333333,
+    "worst": 0.8,
+    "random": 0.6473333333333333
+   },
+   "60%": {
+    "mean": 0.9166666666666666,
+    "worst": 0.9166666666666666,
+    "random": 0.73125
+   },
+   "70%": {
+    "mean": 0.9583333333333333,
+    "worst": 0.9166666666666666,
+    "random": 0.8322499999999999
+   },
+   "80%": {
+    "mean": 1.0,
+    "worst": 1.0,
+    "random": 0.903875
+   }
+  },
+  "counts": {
+   "papers": 5,
+   "questions": 127
+  }
+ },
+ "pdf": {
+  "set1": "/pdf/GAMAT101-set1.pdf",
+  "set2": "/pdf/GAMAT101-set2.pdf"
+ }
+}
