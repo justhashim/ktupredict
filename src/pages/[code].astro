@@ -338,7 +338,7 @@ const description = course && review && reviewCombined
 </Base>
 <script>
   import '../scripts/focus.ts';
-  import { loadTrending } from '../scripts/trending.ts';
+  import { loadTrending, TRENDING_MAX } from '../scripts/trending.ts';
 
   const details = document.querySelector<HTMLDetailsElement>('#confidence');
   if (details) {
@@ -354,7 +354,7 @@ const description = course && review && reviewCombined
   const trendCode = trendEls[0]?.dataset.courseTrending;
   if (trendCode) {
     loadTrending().then((codes) => {
-      if (codes.includes(trendCode)) trendEls.forEach((el) => { el.hidden = false; });
+      if (codes.slice(0, TRENDING_MAX).includes(trendCode)) trendEls.forEach((el) => { el.hidden = false; });
     });
   }
 </script>

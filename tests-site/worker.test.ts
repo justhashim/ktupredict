@@ -59,7 +59,9 @@ test('pickTrending keeps only courses with enough students and stays empty when 
   assert.deepEqual(pickTrending([['A1', 40], ['B2', 90], ['C3', 2], ['D4', 1]]), ['B2', 'A1', 'C3']);
   // Two courses above the bar is not a trend: say nothing
   assert.deepEqual(pickTrending([['A1', 400], ['B2', 90], ['C3', 1]]), []);
-  assert.deepEqual(pickTrending([['A1', 20], ['B2', 20], ['C3', 20], ['D4', 20], ['E5', 20], ['F6', 20]]), ['A1', 'B2', 'C3', 'D4', 'E5']);
+  assert.deepEqual(pickTrending([['A1', 20], ['B2', 20], ['C3', 20], ['D4', 20], ['E5', 20], ['F6', 20]]), ['A1', 'B2', 'C3', 'D4', 'E5', 'F6']);
+  const twentyOne = Array.from({ length: 21 }, (_, i) => [`C${String(i + 1).padStart(2, '0')}`, 50 - i]);
+  assert.equal(pickTrending(twentyOne).length, 20);
   assert.deepEqual(pickTrending([['home', 999], ['bad code', 99], ['', 50], 'junk', ['A1', '30'], ['B2', 30], ['C3', 30]]), ['A1', 'B2', 'C3']);
   assert.deepEqual(pickTrending(undefined), []);
 });
@@ -71,7 +73,7 @@ test('trending asks PostHog for unique students per course page over exactly 24 
   const res = await worker.fetch(new Request(`${origin}/api/trending`), posthogEnv);
   assert.equal(res.status, 200);
   assert.deepEqual(await res.json(), { courses: ['PCCST503', 'GAMAT301', 'PCCST502'] });
-  assert.match(res.headers.get('Cache-Control') ?? '', /public, max-age=900/);
+  assert.equal(res.headers.get('Cache-Control'), 'public, max-age=300');
   assert.equal(res.headers.get('X-Robots-Tag'), 'noindex');
   const [url, init] = fetch.mock.calls[0].arguments;
   assert.equal(String(url), 'https://eu.posthog.com/api/projects/12345/query/');

@@ -87,15 +87,27 @@ test('sitting day labels follow the IST calendar', () => {
   assert.equal(sessionDayLabel('2026-12-05T13:30:00+05:30', now), 'Sat 5 Dec');
 });
 
-test('trendingEntries keeps rank order, drops unknown, unready or past courses, and needs three', async () => {
+test('trendingEntries keeps rank order, drops unknown, unready, archived or finished courses, and needs three', async () => {
   const { trendingEntries } = await import('../src/scripts/trending.ts');
-  const e = (code: string, live: boolean, archive?: boolean) => ({ code, name: code, old_codes: [], branches: [], semester: 'S5', live, ...(archive ? { archive } : {}) });
-  const index = [e('A', true), e('B', true), e('C', true), e('D', false), e('E', true, true), e('F', true), e('G', true), e('H', true)];
-  assert.deepEqual(trendingEntries(index, ['C', 'D', 'A', 'X', 'E', 'B']).map((x) => x.code), ['C', 'A', 'B']);
-  assert.deepEqual(trendingEntries(index, ['A', 'D', 'E', 'B']), []);
-  assert.deepEqual(trendingEntries(index, ['H', 'G', 'F', 'C', 'B', 'A']).map((x) => x.code), ['H', 'G', 'F', 'C', 'B']);
-  assert.deepEqual(trendingEntries(index, ['A', 'A', 'B']), []);
-  assert.deepEqual(trendingEntries(index, []), []);
+  const now = Date.parse('2026-12-07T12:00:00+05:30');
+  const e = (code: string, live: boolean, archive?: boolean, exam_date?: string) => ({
+    code, name: code, old_codes: [], branches: [], semester: 'S5', live, ...(archive ? { archive } : {}), ...(exam_date ? { exam_date } : {}),
+  });
+  const index = [
+    e('A', true, false, '2026-12-08T13:30:00+05:30'),
+    e('B', true),
+    e('C', true),
+    e('D', false),
+    e('E', true, true),
+    e('F', true, false, '2026-12-05T13:30:00+05:30'),
+    e('G', true),
+    e('H', true),
+  ];
+  assert.deepEqual(trendingEntries(index, ['C', 'D', 'A', 'X', 'E', 'F', 'B'], now).map((x) => x.code), ['C', 'A', 'B']);
+  assert.deepEqual(trendingEntries(index, ['A', 'D', 'E', 'F', 'B'], now), []);
+  assert.deepEqual(trendingEntries(index, ['H', 'G', 'F', 'C', 'B', 'A'], now).map((x) => x.code), ['H', 'G', 'C', 'B', 'A']);
+  assert.deepEqual(trendingEntries(index, ['A', 'A', 'B'], now), []);
+  assert.deepEqual(trendingEntries(index, [], now), []);
 });
 
 test('buildSharePayload builds tailored WhatsApp copy for live, archive, practice, and not-ready courses', async () => {
