@@ -1002,11 +1002,40 @@ test('Chaya Jar stays below payment on /support/, previews tip impact, and hides
     assert.equal(await page.locator('[data-jar-preview-group]').isVisible(), false);
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
 
+    const assertSingleLinePills = async (label: string) => {
+      const pills = await page.locator('.amount-option').evaluateAll((els) =>
+        els.map((el) => ({
+          h: Math.round(el.getBoundingClientRect().height),
+          clipped: el.scrollWidth > el.clientWidth + 1,
+        }))
+      );
+      assert.ok(
+        pills.length === 3 && pills.every((p) => p.h <= 48 && !p.clipped),
+        `${label}: expected 3 single-line unclipped tip pills, got ${JSON.stringify(pills)}`,
+      );
+    };
+    await assertSingleLinePills('360px mobile');
+
+    const jarAmountGap = await page.locator('.jar-amount').evaluate((el) => {
+      const strong = el.querySelector('[data-jar-raised]')!.getBoundingClientRect();
+      const goal = el.children[1].getBoundingClientRect();
+      return goal.left - strong.right;
+    });
+    assert.ok(jarAmountGap >= 4, `expected clear gap between raised and goal, got ${jarAmountGap}`);
+
+    await page.setViewportSize({ width: 820, height: 800 });
+    await assertSingleLinePills('820px tablet');
+
     await page.setViewportSize({ width: 1100, height: 800 });
+    await assertSingleLinePills('1100px desktop');
     const payBox = (await page.locator('.payment').boundingBox())!;
     const jarBox = (await page.locator('.jar').boundingBox())!;
+    const detailsBox = (await page.locator('.payment-details').boundingBox())!;
+    const qrBox = (await page.locator('.desktop-payment').boundingBox())!;
     assert.ok(jarBox.x >= payBox.x + payBox.width - 1, 'literal jar sits beside the payment card on desktop');
     assert.ok(Math.abs(jarBox.y - payBox.y) < 10, 'payment and jar cards align at top on desktop');
+    assert.ok(detailsBox.width >= 320, `payment details should not be squeezed (${detailsBox.width}px)`);
+    assert.ok(qrBox.x >= detailsBox.x + detailsBox.width - 1, 'QR sits beside payment details at 1100px');
 
     await page.goto(`${base}/PCCST502/`);
     const compact = page.locator('[data-jar-widget="compact"]');
