@@ -4,11 +4,12 @@ import { handleTelegram } from './telegram.js';
 
 // Trending: the course pages the most students opened in the last 24 hours, from PostHog's own $pageview events.
 // Unique visitors, not views, so one student refreshing a page cannot make it trend.
-const TRENDING_MAX = 5;
+// Return up to 20 candidates so client-side filtering of unready or post-exam courses still fills the top 5.
+const TRENDING_MAX = 20;
 // Below these, the list says nothing true about other students, so it stays empty and the page shows Ready now.
 const TRENDING_MIN_STUDENTS = 2;
 const TRENDING_MIN_COURSES = 3;
-const TRENDING_TTL = 900;
+const TRENDING_TTL = 300;
 // Course pages are /CODE/ (plus /study/CODE/... and /print/CODE/...). Lowercase pages such as /about/ never match.
 export const TRENDING_QUERY = `SELECT extract(properties.$pathname, '^/(?:study/|print/)?([A-Z0-9]{2,16})(?:/|$)') AS code,
   count(DISTINCT distinct_id) AS students
@@ -34,7 +35,7 @@ async function trending(request, env, ctx) {
     return new Response(null, { status: 405, headers: { Allow: 'GET, HEAD', 'X-Robots-Tag': 'noindex' } });
   }
   const cache = globalThis.caches?.default;
-  const cacheKey = new Request(new URL('/api/trending?v=2', request.url));
+  const cacheKey = new Request(new URL('/api/trending?v=3', request.url));
   const hit = await cache?.match(cacheKey);
   if (hit) return hit;
   const fail = () => new Response(JSON.stringify({ courses: [] }), {
@@ -55,7 +56,7 @@ async function trending(request, env, ctx) {
     courses = pickTrending((await r.json())?.results);
   } catch { return fail(); }
   const cacheControl = courses.length > 0
-    ? `public, max-age=${TRENDING_TTL}, stale-while-revalidate=${TRENDING_TTL * 4}`
+    ? `public, max-age=${TRENDING_TTL}`
     : 'no-store';
   const res = new Response(JSON.stringify({ courses }), {
     headers: {
