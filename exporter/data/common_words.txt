@@ -6912,6 +6912,7 @@ glut
 glycin
 glyph
 glyphs
+gm
 gnat
 gnats
 gnocchi
@@ -9310,6 +9311,7 @@ lives
 living
 llama
 ller
+ln
 load
 loadable
 loaded
