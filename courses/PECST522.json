@@ -349,7 +349,7 @@
     {
      "session": "KTUNOTES Module 4 Notes (Model Questions & Self-Test)",
      "marks": 3,
-     "text": "Name the problem when a car trained to stay in the road centre later crashes at the edge, and state its solution."
+     "text": "Write the potential-based shaping reward formula and state its key property."
     }
    ]
   },
@@ -595,7 +595,7 @@
   },
   {
    "rank": 8,
-   "name": "Passive Reinforcement Learning (Direct Utility Estimation, ADP and TD Learning)",
+   "name": "Active Reinforcement Learning (Exploration vs Exploitation, Q-Learning and SARSA)",
    "module": 4,
    "tier": "must",
    "asked": 1,
@@ -603,18 +603,13 @@
    "notes": [
     {
      "module": 4,
-     "pages": "8-14",
+     "pages": "14-18",
      "url": "https://drive.google.com/file/d/1fqHnGy0n7f2WfE_myXD7tRXCYo1q7-no/view",
      "file": null
     }
    ],
-   "marks": 15,
+   "marks": 9,
    "past": [
-    {
-     "session": "Model Paper Nov 2026",
-     "marks": 3,
-     "text": "TD update: U(s) = 2.0, R = 1, U(s') = 3.0, gamma = 0.9, alpha = 0.1. Compute the TD target, TD error and the new U(s)."
-    },
     {
      "session": "Model Paper Nov 2026",
      "marks": 9,
@@ -625,7 +620,12 @@
     {
      "session": "KTUNOTES Module 4 Notes (Model Questions & Self-Test)",
      "marks": 3,
-     "text": "Why can Adaptive Dynamic Programming (ADP) not be used directly for backgammon?"
+     "text": "Given Q(s, a) = 1.0, alpha = 0.1, R = 0, gamma = 0.9, and max Q(s', a') = 2.0, compute the new Q(s, a) using Q-learning."
+    },
+    {
+     "session": "KTUNOTES Module 4 Notes (Model Questions & Self-Test)",
+     "marks": 9,
+     "text": "Explain exploration versus exploitation in active reinforcement learning, covering greedy agents, GLIE, and the exploration function f(u, n)."
     }
    ]
   },
@@ -851,40 +851,30 @@
   },
   {
    "rank": 12,
-   "name": "Learning from Rewards and RL Framework (States, Actions, Transitions, Rewards, Policy)",
+   "name": "Passive Reinforcement Learning (Direct Utility Estimation, ADP and TD Learning)",
    "module": 4,
    "tier": "must",
-   "asked": 4,
+   "asked": 1,
    "papers": 10,
    "notes": [
     {
      "module": 4,
-     "pages": "2-7",
+     "pages": "8-14",
      "url": "https://drive.google.com/file/d/1fqHnGy0n7f2WfE_myXD7tRXCYo1q7-no/view",
      "file": null
     }
    ],
-   "marks": 12,
+   "marks": 15,
    "past": [
     {
-     "session": "May 2026",
+     "session": "Model Paper Nov 2026",
      "marks": 3,
-     "text": "Explain Reinforcement Learning."
+     "text": "TD update: U(s) = 2.0, R = 1, U(s') = 3.0, gamma = 0.9, alpha = 0.1. Compute the TD target, TD error and the new U(s)."
     },
     {
-     "session": "May 2025",
-     "marks": 3,
-     "text": "Explain about reinforcement learning."
-    },
-    {
-     "session": "Apr 2025",
-     "marks": 3,
-     "text": "Differentiate between unsupervised learning and reinforcement learning."
-    },
-    {
-     "session": "Jun 2024",
-     "marks": 3,
-     "text": "What is meant by reinforcement learning? Give an example."
+     "session": "Model Paper Nov 2026",
+     "marks": 9,
+     "text": "Differentiate passive reinforcement learning and active reinforcement learning with suitable examples. Explain exploration and exploitation in active RL."
     }
    ]
   },
@@ -969,6 +959,13 @@
      "session": "May 2024",
      "marks": 3,
      "text": "How can you use arc consistency to reduce domain size? Explain with an example."
+    }
+   ],
+   "practice_questions": [
+    {
+     "session": "KTUNOTES Module 2 Notes (Heuristics & Games)",
+     "marks": 3,
+     "text": "Define arc consistency in a Constraint Satisfaction Problem (CSP). Using the Australia map-coloring problem with only two colors (red and blue), explain why arc consistency fails to detect that no solution exists."
     }
    ]
   },
@@ -1124,47 +1121,47 @@
   },
   {
    "rank": 16,
-   "name": "Active Reinforcement Learning (Exploration vs Exploitation, Q-Learning and SARSA)",
+   "name": "Learning from Rewards and RL Framework (States, Actions, Transitions, Rewards, Policy)",
    "module": 4,
    "tier": "high",
-   "asked": 1,
+   "asked": 4,
    "papers": 10,
    "notes": [
     {
      "module": 4,
-     "pages": "14-18",
+     "pages": "2-7",
      "url": "https://drive.google.com/file/d/1fqHnGy0n7f2WfE_myXD7tRXCYo1q7-no/view",
      "file": null
     }
    ],
-   "marks": 9,
+   "marks": 12,
    "past": [
     {
-     "session": "Model Paper Nov 2026",
-     "marks": 9,
-     "text": "Differentiate passive reinforcement learning and active reinforcement learning with suitable examples. Explain exploration and exploitation in active RL."
+     "session": "May 2026",
+     "marks": 3,
+     "text": "Explain Reinforcement Learning."
+    },
+    {
+     "session": "May 2025",
+     "marks": 3,
+     "text": "Explain about reinforcement learning."
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 3,
+     "text": "Differentiate between unsupervised learning and reinforcement learning."
+    },
+    {
+     "session": "Jun 2024",
+     "marks": 3,
+     "text": "What is meant by reinforcement learning? Give an example."
     }
    ],
    "practice_questions": [
     {
      "session": "KTUNOTES Module 4 Notes (Model Questions & Self-Test)",
      "marks": 3,
-     "text": "Given Q(s, a) = 1.0, alpha = 0.1, R = 0, gamma = 0.9, and max Q(s', a') = 2.0, compute the new Q(s, a) using Q-learning."
-    },
-    {
-     "session": "KTUNOTES Module 4 Notes (Model Questions & Self-Test)",
-     "marks": 9,
-     "text": "Explain exploration versus exploitation in active reinforcement learning, covering greedy agents, GLIE, and the exploration function f(u, n)."
-    },
-    {
-     "session": "KTUNOTES Module 4 Notes (Model Questions & Self-Test)",
-     "marks": 3,
-     "text": "What does GLIE (Greedy in the Limit of Infinite Exploration) guarantee in active reinforcement learning?"
-    },
-    {
-     "session": "KTUNOTES Module 4 Notes (Model Questions & Self-Test)",
-     "marks": 3,
-     "text": "Which approach to safe exploration optimises the worst case, and how is its policy defined?"
+     "text": "Explain how Reinforcement Learning differs from solving a known Markov Decision Process (MDP), and define the four MDP components plus discount factor gamma."
     }
    ]
   },
@@ -1285,76 +1282,6 @@
   },
   {
    "rank": 18,
-   "name": "Problem-Solving Agents and Well-Defined Problems",
-   "module": 1,
-   "tier": "high",
-   "asked": 8,
-   "papers": 10,
-   "notes": [
-    {
-     "module": 1,
-     "pages": "84-103",
-     "url": "https://drive.google.com/file/d/1SxQG1E_1NxPL7yS3PUoKtpioqjUZu7VK/view",
-     "file": null
-    }
-   ],
-   "marks": 42.5,
-   "past": [
-    {
-     "session": "Model Paper Nov 2026",
-     "marks": 3,
-     "text": "Formulate the 8-puzzle problem as a search problem by specifying its components, where the initial and goal states can be any valid configurations."
-    },
-    {
-     "session": "May 2026",
-     "marks": 3,
-     "text": "Define state space, successor function and branching factor."
-    },
-    {
-     "session": "May 2026",
-     "marks": 7,
-     "text": "Evaluate a problem as a state space search with an example."
-    },
-    {
-     "session": "Nov 2025",
-     "marks": 3,
-     "text": "State any three real-world problems of AI."
-    },
-    {
-     "session": "Nov 2025",
-     "marks": 8,
-     "text": "What are the components of a well-defined AI problem? Explain each component based on 16-puzzle problem."
-    },
-    {
-     "session": "Nov 2025",
-     "marks": 3,
-     "text": "Explain the terms a) Search b) Open Loop System c) Abstraction."
-    },
-    {
-     "session": "Nov 2025",
-     "marks": 7,
-     "text": "Explain any two real-world problems with all components."
-    },
-    {
-     "session": "May 2025",
-     "marks": 3,
-     "text": "State the searching process with an example."
-    },
-    {
-     "session": "Nov 2024",
-     "marks": 6,
-     "text": "Explain the components of a well-defined AI problem with an example."
-    },
-    {
-     "session": "Jun 2024",
-     "marks": 3,
-     "text": "Write a note on the transition model with respect to the 8-puzzle problem."
-    }
-   ],
-   "past_total": 11
-  },
-  {
-   "rank": 19,
    "name": "Forward Chaining",
    "module": 3,
    "tier": "high",
@@ -1412,6 +1339,80 @@
     }
    ],
    "past_total": 10
+  },
+  {
+   "rank": 19,
+   "name": "Structure of Agents: Simple Reflex and Model-Based Reflex Agents",
+   "module": 1,
+   "tier": "high",
+   "asked": 8,
+   "papers": 10,
+   "notes": [
+    {
+     "module": 1,
+     "pages": "64-76",
+     "url": "https://drive.google.com/file/d/1SxQG1E_1NxPL7yS3PUoKtpioqjUZu7VK/view",
+     "file": null
+    }
+   ],
+   "marks": 40.5,
+   "past": [
+    {
+     "session": "May 2026",
+     "marks": 7,
+     "text": "Explain Model-Based Reflex Agents."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 3,
+     "text": "Explain the structure of an agent."
+    },
+    {
+     "session": "May 2025",
+     "marks": 8,
+     "text": "State the architecture of knowledge-based agent and functions used in the agent."
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 3,
+     "text": "Describe any two ways to represent states and the transitions between components in agent programs."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 3,
+     "text": "What are the different methods used to represent states and the transitions between components in agent programs?"
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 4,
+     "text": "With diagrammatic representation explain Model-based reflex agent program."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 4,
+     "text": "Explain the structure of Agent Program with diagrammatic representations."
+    },
+    {
+     "session": "Nov 2024",
+     "marks": 8,
+     "text": "With the help of diagram explain Goal-based reflex agent in Intelligent Systems."
+    },
+    {
+     "session": "Jun 2024",
+     "marks": 7,
+     "text": "Explain various types of intelligent agents. State the limitation of each, and how it is overcome in other types of agents."
+    },
+    {
+     "session": "May 2024",
+     "marks": 3,
+     "text": "Explain the structure of an agent."
+    },
+    {
+     "session": "May 2024",
+     "marks": 8,
+     "text": "Explain the various types of agents."
+    }
+   ]
   },
   {
    "rank": 20,
@@ -1523,7 +1524,7 @@
   },
   {
    "rank": 22,
-   "name": "Structure of Agents: Simple Reflex and Model-Based Reflex Agents",
+   "name": "Problem-Solving Agents and Well-Defined Problems",
    "module": 1,
    "tier": "high",
    "asked": 8,
@@ -1531,69 +1532,65 @@
    "notes": [
     {
      "module": 1,
-     "pages": "64-76",
+     "pages": "84-103",
      "url": "https://drive.google.com/file/d/1SxQG1E_1NxPL7yS3PUoKtpioqjUZu7VK/view",
      "file": null
     }
    ],
-   "marks": 40.5,
+   "marks": 39.5,
    "past": [
+    {
+     "session": "Model Paper Nov 2026",
+     "marks": 3,
+     "text": "Formulate the 8-puzzle problem as a search problem by specifying its components, where the initial and goal states can be any valid configurations."
+    },
+    {
+     "session": "May 2026",
+     "marks": 3,
+     "text": "Define state space, successor function and branching factor."
+    },
     {
      "session": "May 2026",
      "marks": 7,
-     "text": "Explain Model-Based Reflex Agents."
+     "text": "Evaluate a problem as a state space search with an example."
     },
     {
      "session": "Nov 2025",
      "marks": 3,
-     "text": "Explain the structure of an agent."
+     "text": "State any three real-world problems of AI."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 8,
+     "text": "What are the components of a well-defined AI problem? Explain each component based on 16-puzzle problem."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 3,
+     "text": "Explain the terms a) Search b) Open Loop System c) Abstraction."
+    },
+    {
+     "session": "Nov 2025",
+     "marks": 7,
+     "text": "Explain any two real-world problems with all components."
     },
     {
      "session": "May 2025",
-     "marks": 8,
-     "text": "State the architecture of knowledge-based agent and functions used in the agent."
-    },
-    {
-     "session": "Apr 2025",
      "marks": 3,
-     "text": "Describe any two ways to represent states and the transitions between components in agent programs."
+     "text": "State the searching process with an example."
     },
     {
      "session": "Nov 2024",
-     "marks": 3,
-     "text": "What are the different methods used to represent states and the transitions between components in agent programs?"
-    },
-    {
-     "session": "Nov 2024",
-     "marks": 4,
-     "text": "With diagrammatic representation explain Model-based reflex agent program."
-    },
-    {
-     "session": "Nov 2024",
-     "marks": 4,
-     "text": "Explain the structure of Agent Program with diagrammatic representations."
-    },
-    {
-     "session": "Nov 2024",
-     "marks": 8,
-     "text": "With the help of diagram explain Goal-based reflex agent in Intelligent Systems."
+     "marks": 6,
+     "text": "Explain the components of a well-defined AI problem with an example."
     },
     {
      "session": "Jun 2024",
-     "marks": 7,
-     "text": "Explain various types of intelligent agents. State the limitation of each, and how it is overcome in other types of agents."
-    },
-    {
-     "session": "May 2024",
      "marks": 3,
-     "text": "Explain the structure of an agent."
-    },
-    {
-     "session": "May 2024",
-     "marks": 8,
-     "text": "Explain the various types of agents."
+     "text": "Write a note on the transition model with respect to the 8-puzzle problem."
     }
-   ]
+   ],
+   "past_total": 11
   },
   {
    "rank": 23,
@@ -1650,11 +1647,6 @@
      "session": "KTUNOTES Module 4 Notes (Model Questions & Self-Test)",
      "marks": 3,
      "text": "Given three actions with values Q = 1, 2, 3, compute the softmax action probabilities for beta = 0 and beta = 1, and state what happens for large beta."
-    },
-    {
-     "session": "KTUNOTES Module 4 Notes (Model Questions & Self-Test)",
-     "marks": 3,
-     "text": "What does the parameter beta control in the softmax stochastic policy?"
     }
    ]
   },
@@ -1805,35 +1797,35 @@
   },
   {
    "rank": 27,
-   "name": "Intelligent Agents and the Concept of Rationality",
+   "name": "Example Problems: Vacuum World, 8-Puzzle and 8-Queens",
    "module": 1,
    "tier": "quick",
-   "asked": 5,
+   "asked": 4,
    "papers": 10,
    "notes": [
     {
      "module": 1,
-     "pages": "38-50",
+     "pages": "104-115",
      "url": "https://drive.google.com/file/d/1SxQG1E_1NxPL7yS3PUoKtpioqjUZu7VK/view",
      "file": null
     }
    ],
-   "marks": 16.5,
+   "marks": 18,
    "past": [
     {
-     "session": "May 2026",
+     "session": "Model Paper Nov 2026",
      "marks": 3,
-     "text": "Define Rationality."
+     "text": "Formulate the 8-puzzle problem as a search problem by specifying its components, where the initial and goal states can be any valid configurations."
     },
     {
      "session": "Nov 2025",
      "marks": 3,
-     "text": "Explain the terms Rationality, Omniscience and Autonomous."
+     "text": "How is the 8-Puzzle formulated as a toy problem?"
     },
     {
-     "session": "May 2025",
-     "marks": 3,
-     "text": "Define the term agent. Explain with an example."
+     "session": "Nov 2025",
+     "marks": 7,
+     "text": "Write the standard formulation of 8-puzzle problem."
     },
     {
      "session": "Jun 2024",
@@ -1841,9 +1833,26 @@
      "text": "Define Rational agent. Explain the same with the Vacuum cleaner problem."
     },
     {
-     "session": "May 2024",
-     "marks": 6,
-     "text": "Design a rational vacuum cleaner agent. Describe a rational agent function for the case in which each movement costs one point."
+     "session": "Jun 2024",
+     "marks": 3,
+     "text": "Write a note on the transition model with respect to the 8-puzzle problem."
+    },
+    {
+     "session": "Jun 2024",
+     "marks": 4,
+     "text": "Discuss local search in CSPs using the example of the 4-queens problem."
+    }
+   ],
+   "practice_questions": [
+    {
+     "session": "KTUNOTES Module 1 Notes (Examples & Tutorial)",
+     "marks": 3,
+     "text": "Give the state-space formulation (states, initial state, actions, goal test, and path cost) of the toy Vacuum World problem."
+    },
+    {
+     "session": "KTUNOTES Module 1 Notes (Examples & Tutorial)",
+     "marks": 9,
+     "text": "Distinguish between toy problems and real-world problems in AI, and explain the 8-puzzle and 8-queens formulations (incremental versus complete-state) along with how the choice of formulation reduces the state space."
     }
    ]
   },
@@ -1864,11 +1873,6 @@
    ],
    "marks": 0,
    "practice_questions": [
-    {
-     "session": "KTUNOTES Module 4 Notes (Model Questions & Self-Test)",
-     "marks": 3,
-     "text": "Which is brittle: imitation learning or inverse reinforcement learning (IRL), and why?"
-    },
     {
      "session": "KTUNOTES Module 4 Notes (Model Questions & Self-Test)",
      "marks": 9,
@@ -1953,6 +1957,13 @@
      "marks": 9,
      "text": "For the following figure S is the start state and G is the goal state. Show the order in which nodes are explored, solution path and path cost for A* algorithm. Explain the A* algorithm (in case of tie use lexicographic order). (Figure: Undirected weighted graph with heuristic values H: S (H=2, start), A (H=2), B (H=2), C (H=1), D (H=8), E (H=3), F (H=9), G (H=0, goal), H (H=2); edges: S-A=10, S-B=4, A-C=9, A-D=15, B-C=8, C-D=7, C-E=9, D-H=6, E-G=5, E-F=8, F-G=10, F-H=6.)"
     }
+   ],
+   "practice_questions": [
+    {
+     "session": "KTUNOTES Module 2 Notes (Heuristics & Games)",
+     "marks": 3,
+     "text": "For the 8-puzzle, define the admissible heuristics h1 (misplaced tiles) and h2 (Manhattan distance), explain why h2 dominates h1, and state the effective branching factor formula."
+    }
    ]
   },
   {
@@ -2001,30 +2012,35 @@
   },
   {
    "rank": 31,
-   "name": "Example Problems: Vacuum World, 8-Puzzle and 8-Queens",
+   "name": "Intelligent Agents and the Concept of Rationality",
    "module": 1,
    "tier": "quick",
-   "asked": 3,
+   "asked": 5,
    "papers": 10,
    "notes": [
     {
      "module": 1,
-     "pages": "104-115",
+     "pages": "38-50",
      "url": "https://drive.google.com/file/d/1SxQG1E_1NxPL7yS3PUoKtpioqjUZu7VK/view",
      "file": null
     }
    ],
-   "marks": 15,
+   "marks": 16.5,
    "past": [
     {
-     "session": "Nov 2025",
+     "session": "May 2026",
      "marks": 3,
-     "text": "How is the 8-Puzzle formulated as a toy problem?"
+     "text": "Define Rationality."
     },
     {
      "session": "Nov 2025",
-     "marks": 7,
-     "text": "Write the standard formulation of 8-puzzle problem."
+     "marks": 3,
+     "text": "Explain the terms Rationality, Omniscience and Autonomous."
+    },
+    {
+     "session": "May 2025",
+     "marks": 3,
+     "text": "Define the term agent. Explain with an example."
     },
     {
      "session": "Jun 2024",
@@ -2032,21 +2048,9 @@
      "text": "Define Rational agent. Explain the same with the Vacuum cleaner problem."
     },
     {
-     "session": "Jun 2024",
-     "marks": 3,
-     "text": "Write a note on the transition model with respect to the 8-puzzle problem."
-    },
-    {
-     "session": "Jun 2024",
-     "marks": 4,
-     "text": "Discuss local search in CSPs using the example of the 4-queens problem."
-    }
-   ],
-   "practice_questions": [
-    {
-     "session": "KTUNOTES Module 1 Notes (Examples & Tutorial)",
-     "marks": 3,
-     "text": "Give the state-space formulation (states, initial state, actions, goal test, and path cost) of the toy Vacuum World problem."
+     "session": "May 2024",
+     "marks": 6,
+     "text": "Design a rational vacuum cleaner agent. Describe a rational agent function for the case in which each movement costs one point."
     }
    ]
   },
@@ -2136,6 +2140,13 @@
      "marks": 3,
      "text": "What is Artificial Intelligence? What are the foundations of AI?"
     }
+   ],
+   "practice_questions": [
+    {
+     "session": "KTUNOTES Module 1 Notes (Examples & Tutorial)",
+     "marks": 3,
+     "text": "List the major academic disciplines that form the foundations of Artificial Intelligence, and briefly explain the contribution of any three."
+    }
    ]
   },
   {
@@ -2169,6 +2180,13 @@
      "session": "May 2024",
      "marks": 3,
      "text": "How do you formally define a game?"
+    }
+   ],
+   "practice_questions": [
+    {
+     "session": "KTUNOTES Module 2 Notes (Heuristics & Games)",
+     "marks": 3,
+     "text": "Classify two-player games into deterministic versus stochastic and perfect versus imperfect information with one example each, and explain how adversarial search differs from normal search."
     }
    ]
   },
@@ -2227,25 +2245,23 @@
     "seen": [
      "Model Paper Nov 2026"
     ],
-    "topic_rank": 18
+    "topic_rank": 22
    },
    {
     "n": "3",
-    "text": "State how move ordering affects the number of nodes explored by Alpha-Beta pruning.",
+    "text": "Define arc consistency in a Constraint Satisfaction Problem (CSP). Using the Australia map-coloring problem with only two colors (red and blue), explain why arc consistency fails to detect that no solution exists.",
     "marks": 3,
-    "seen": [
-     "Model Paper Nov 2026"
-    ],
-    "topic_rank": 9
+    "seen": [],
+    "source": "KTUNOTES Module 2 Notes (Heuristics & Games)",
+    "topic_rank": 13
    },
    {
     "n": "4",
-    "text": "Compare informed and uninformed search.",
+    "text": "For the 8-puzzle, define the admissible heuristics h1 (misplaced tiles) and h2 (Manhattan distance), explain why h2 dominates h1, and state the effective branching factor formula.",
     "marks": 3,
-    "seen": [
-     "May 2026 CST401"
-    ],
-    "topic_rank": 1
+    "seen": [],
+    "source": "KTUNOTES Module 2 Notes (Heuristics & Games)",
+    "topic_rank": 29
    },
    {
     "n": "5",
@@ -2266,20 +2282,20 @@
    },
    {
     "n": "7",
+    "text": "Given Q(s, a) = 1.0, alpha = 0.1, R = 0, gamma = 0.9, and max Q(s', a') = 2.0, compute the new Q(s, a) using Q-learning.",
+    "marks": 3,
+    "seen": [],
+    "source": "KTUNOTES Module 4 Notes (Model Questions & Self-Test)",
+    "topic_rank": 8
+   },
+   {
+    "n": "8",
     "text": "TD update: U(s) = 2.0, R = 1, U(s') = 3.0, gamma = 0.9, alpha = 0.1. Compute the TD target, TD error and the new U(s).",
     "marks": 3,
     "seen": [
      "Model Paper Nov 2026"
     ],
-    "topic_rank": 8
-   },
-   {
-    "n": "8",
-    "text": "Given Q(s, a) = 1.0, alpha = 0.1, R = 0, gamma = 0.9, and max Q(s', a') = 2.0, compute the new Q(s, a) using Q-learning.",
-    "marks": 3,
-    "seen": [],
-    "source": "KTUNOTES Module 4 Notes (Model Questions & Self-Test)",
-    "topic_rank": 16
+    "topic_rank": 12
    }
   ],
   "B": [
@@ -2294,7 +2310,7 @@
        "seen": [
         "Nov 2024 AIT307"
        ],
-       "topic_rank": 22
+       "topic_rank": 19
       },
       {
        "n": "9b",
@@ -2395,9 +2411,17 @@
     "options": [
      [
       {
-       "n": "15",
-       "text": "Compare Q-learning and SARSA, including their update equations, off-policy versus on-policy learning, behaviour under exploration, and a worked numerical example.",
-       "marks": 9,
+       "n": "15a",
+       "text": "Explain policy search in reinforcement learning, why an argmax policy is discontinuous in theta, how the softmax stochastic policy solves this, and how REINFORCE estimates the policy gradient.",
+       "marks": 5,
+       "seen": [],
+       "source": "KTUNOTES Module 4 Notes (Model Questions & Self-Test)",
+       "topic_rank": 24
+      },
+      {
+       "n": "15b",
+       "text": "In the standard 4x3 stochastic grid world (start at (1,1), wall at (2,2), terminal +1 at (4,3), terminal -1 at (4,2), move cost -0.04, intended move probability 0.8 and side slips 0.1), explain why the optimal policy from (1,1) routes up and across row 3, and verify the fixed-policy Bellman equation on the two-state A -> B -> G mini world.",
+       "marks": 4,
        "seen": [],
        "source": "KTUNOTES Module 4 Notes (Model Questions & Self-Test)",
        "topic_rank": 16
@@ -2406,12 +2430,11 @@
      [
       {
        "n": "16",
-       "text": "Explain the need for generalization in reinforcement learning. Discuss feature-based representation, function approximation, and state abstraction.",
+       "text": "Compare Q-learning and SARSA, including their update equations, off-policy versus on-policy learning, behaviour under exploration, and a worked numerical example.",
        "marks": 9,
-       "seen": [
-        "Model Paper Nov 2026"
-       ],
-       "topic_rank": 4
+       "seen": [],
+       "source": "KTUNOTES Module 4 Notes (Model Questions & Self-Test)",
+       "topic_rank": 8
       }
      ]
     ]
@@ -2426,33 +2449,32 @@
     "marks": 3,
     "seen": [],
     "source": "KTUNOTES Module 1 Notes (Examples & Tutorial)",
-    "topic_rank": 31
+    "topic_rank": 27
    },
    {
     "n": "2",
-    "text": "Formulate a touring problem (such as visiting all 20 cities in Romania) and explain how it differs from the Travelling Salesperson Problem (TSP).",
+    "text": "List the major academic disciplines that form the foundations of Artificial Intelligence, and briefly explain the contribution of any three.",
     "marks": 3,
     "seen": [],
     "source": "KTUNOTES Module 1 Notes (Examples & Tutorial)",
-    "topic_rank": 35
+    "topic_rank": 33
    },
    {
     "n": "3",
-    "text": "List the differences between tree search algorithm and graph search algorithm.",
+    "text": "Classify two-player games into deterministic versus stochastic and perfect versus imperfect information with one example each, and explain how adversarial search differs from normal search.",
     "marks": 3,
-    "seen": [
-     "May 2024 CST401"
-    ],
-    "topic_rank": 1
+    "seen": [],
+    "source": "KTUNOTES Module 2 Notes (Heuristics & Games)",
+    "topic_rank": 34
    },
    {
     "n": "4",
-    "text": "Discuss Minimum Remaining Value (MRV) Heuristic in CSP.",
+    "text": "State how move ordering affects the number of nodes explored by Alpha-Beta pruning.",
     "marks": 3,
     "seen": [
-     "Nov 2024 CST401"
+     "Model Paper Nov 2026"
     ],
-    "topic_rank": 5
+    "topic_rank": 9
    },
    {
     "n": "5",
@@ -2472,7 +2494,7 @@
    },
    {
     "n": "7",
-    "text": "If alpha = 0.5, old U(s) = 0.4, R = -0.04, gamma = 1, and U(s') = 0.8, calculate the new U(s) by temporal-difference (TD) learning.",
+    "text": "For the exploration function f(u, n) with optimistic reward R+ = 2 and visit threshold N_e = 4, compute f(0.6, 2) and f(0.6, 4).",
     "marks": 3,
     "seen": [],
     "source": "KTUNOTES Module 4 Notes (Model Questions & Self-Test)",
@@ -2480,11 +2502,11 @@
    },
    {
     "n": "8",
-    "text": "For the exploration function f(u, n) with optimistic reward R+ = 2 and visit threshold N_e = 4, compute f(0.6, 2) and f(0.6, 4).",
+    "text": "If alpha = 0.5, old U(s) = 0.4, R = -0.04, gamma = 1, and U(s') = 0.8, calculate the new U(s) by temporal-difference (TD) learning.",
     "marks": 3,
     "seen": [],
     "source": "KTUNOTES Module 4 Notes (Model Questions & Self-Test)",
-    "topic_rank": 16
+    "topic_rank": 12
    }
   ],
   "B": [
@@ -2493,23 +2515,32 @@
     "options": [
      [
       {
-       "n": "9",
+       "n": "9a",
+       "text": "Formulate a touring problem (such as visiting all 20 cities in Romania) and explain how it differs from the Travelling Salesperson Problem (TSP).",
+       "marks": 3,
+       "seen": [],
+       "source": "KTUNOTES Module 1 Notes (Examples & Tutorial)",
+       "topic_rank": 35
+      },
+      {
+       "n": "9b",
+       "text": "Design a rational vacuum cleaner agent. Describe a rational agent function for the case in which each movement costs one point.",
+       "marks": 6,
+       "seen": [
+        "May 2024 CST401"
+       ],
+       "topic_rank": 31
+      }
+     ],
+     [
+      {
+       "n": "10",
        "text": "Explain the four approaches to defining Artificial Intelligence: Acting Humanly, Thinking Humanly, Thinking Rationally and Acting Rationally, with suitable examples for each approach.",
        "marks": 9,
        "seen": [
         "Model Paper Nov 2026"
        ],
        "topic_rank": 10
-      }
-     ],
-     [
-      {
-       "n": "10",
-       "text": "Distinguish between toy problems and real-world problems in AI, and explain the 8-puzzle and 8-queens formulations (incremental versus complete-state) along with how the choice of formulation reduces the state space.",
-       "marks": 9,
-       "seen": [],
-       "source": "KTUNOTES Module 1 Notes (Examples & Tutorial)",
-       "topic_rank": 31
       }
      ]
     ]
@@ -2573,52 +2604,37 @@
      [
       {
        "n": "15a",
-       "text": "In which reinforcement learning method is no transition model used for either learning or action selection? Briefly explain why.",
-       "marks": 3,
-       "seen": [],
-       "source": "KTUNOTES Module 4 Notes (Model Questions & Self-Test)",
-       "topic_rank": 16
-      },
-      {
-       "n": "15b",
-       "text": "Name the problem when a car trained to stay in the road centre later crashes at the edge, and state its solution.",
+       "text": "Write the potential-based shaping reward formula and state its key property.",
        "marks": 3,
        "seen": [],
        "source": "KTUNOTES Module 4 Notes (Model Questions & Self-Test)",
        "topic_rank": 4
       },
       {
-       "n": "15c",
+       "n": "15b",
        "text": "Given three actions with values Q = 1, 2, 3, compute the softmax action probabilities for beta = 0 and beta = 1, and state what happens for large beta.",
        "marks": 3,
        "seen": [],
        "source": "KTUNOTES Module 4 Notes (Model Questions & Self-Test)",
        "topic_rank": 24
+      },
+      {
+       "n": "15c",
+       "text": "Explain how Reinforcement Learning differs from solving a known Markov Decision Process (MDP), and define the four MDP components plus discount factor gamma.",
+       "marks": 3,
+       "seen": [],
+       "source": "KTUNOTES Module 4 Notes (Model Questions & Self-Test)",
+       "topic_rank": 16
       }
      ],
      [
       {
-       "n": "16a",
-       "text": "What is the difference between the utility function U(s) and the action-utility function Q(s, a)?",
-       "marks": 3,
-       "seen": [],
-       "source": "KTUNOTES Module 4 Notes (Model Questions & Self-Test)",
-       "topic_rank": 8
-      },
-      {
-       "n": "16b",
-       "text": "Why does direct utility estimation converge slowly compared to Adaptive Dynamic Programming (ADP)?",
-       "marks": 3,
-       "seen": [],
-       "source": "KTUNOTES Module 4 Notes (Model Questions & Self-Test)",
-       "topic_rank": 8
-      },
-      {
-       "n": "16c",
-       "text": "Write the potential-based shaping reward formula and state its key property.",
-       "marks": 3,
-       "seen": [],
-       "source": "KTUNOTES Module 4 Notes (Model Questions & Self-Test)",
+       "n": "16",
+       "text": "Explain the need for generalization in reinforcement learning. Discuss feature-based representation, function approximation, and state abstraction.",
+       "marks": 9,
+       "seen": [
+        "Model Paper Nov 2026"
+       ],
        "topic_rank": 4
       }
      ]
@@ -2660,12 +2676,17 @@
     "kind": "notes"
    },
    {
-    "label": "KTUNOTES Module 4 Notes (Model Questions & Self-Test)",
+    "label": "KTUNOTES Module 2 Notes (Heuristics & Games)",
     "course": "PECST522",
     "kind": "notes"
    },
    {
     "label": "KTUNOTES Module 3 Notes (Worked Examples)",
+    "course": "PECST522",
+    "kind": "notes"
+   },
+   {
+    "label": "KTUNOTES Module 4 Notes (Model Questions & Self-Test)",
     "course": "PECST522",
     "kind": "notes"
    }
@@ -2688,39 +2709,17 @@
    },
    {
     "module": 4,
-    "primary": "Compare Q-learning and SARSA update rules, exploration behaviour, and a numerical example",
-    "backup": "explain or recall"
+    "primary": "Explain softmax stochastic policies, REINFORCE gradient estimation, and correlated sampling; Explain optimal policy risk trade-off in the 4x3 world and solve a fixed-policy Bellman equation",
+    "backup": "Compare Q-learning and SARSA update rules, exploration behaviour, and a numerical example"
    }
   ],
   "uncovered": [
    {
-    "module": 1,
-    "topics": [
-     {
-      "rank": 33,
-      "name": "Foundations and History of AI"
-     }
-    ]
-   },
-   {
     "module": 2,
     "topics": [
      {
-      "rank": 29,
-      "name": "Heuristics: Admissibility, Consistency, Quality and Performance"
-     },
-     {
-      "rank": 34,
-      "name": "Adversarial Search and Game Trees"
-     }
-    ]
-   },
-   {
-    "module": 4,
-    "topics": [
-     {
-      "rank": 12,
-      "name": "Learning from Rewards and RL Framework (States, Actions, Transitions, Rewards, Policy)"
+      "rank": 17,
+      "name": "Uninformed Search: BFS and DFS (Tree vs Graph Search)"
      }
     ]
    }
