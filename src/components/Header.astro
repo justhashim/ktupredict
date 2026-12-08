@@ -47,6 +47,12 @@ const themes = [
         <ChaiIcon size={14} />
         <span>Buy me a chaya</span>
       </a>
+      <button class="xmas-trigger" id="christmas-toggle" type="button" aria-pressed="true" aria-label="Christmas theme" title="Christmas theme: On" hidden>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93 4.93 19.07" />
+          <path d="m10 4 2 2 2-2M10 20l2-2 2 2M4 10l2 2-2 2M20 10l-2 2 2 2" />
+        </svg>
+      </button>
       <button class="theme-trigger" id="theme-trigger" type="button" popovertarget="theme-picker" aria-label="Change theme" title="Change theme" hidden>
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M12 2v2" />
@@ -60,19 +66,49 @@ const themes = [
     <div class="theme-picker" id="theme-picker" popover hidden role="group" aria-labelledby="theme-heading">
       <p id="theme-heading">Appearance</p>
       {themes.map(({ value, label }, index) => (
-        <button type="button" value={value} aria-pressed={value === 'system'} autofocus={index === 0}>
+        <button type="button" data-theme-option value={value} aria-pressed={value === 'system'} autofocus={index === 0}>
           <span class:list={['swatch', value]} aria-hidden="true"></span>
           {label}
           <svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
         </button>
       ))}
+      <div class="picker-divider" aria-hidden="true"></div>
+      <button class="xmas-switch" id="christmas-switch" type="button" role="switch" aria-checked="true">
+        <span class="xmas-switch-ico" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93 4.93 19.07" />
+          </svg>
+        </span>
+        <span class="xmas-switch-label">Christmas theme</span>
+        <span class="xmas-pill" aria-hidden="true"><span class="xmas-knob"></span></span>
+      </button>
     </div>
   </div>
+  <div class="xmas-garland" aria-hidden="true"></div>
 </header>
 <style>
   .site-header {
+    position: relative;
+    z-index: 20;
     background: var(--surface);
     border-bottom: 1px solid var(--line);
+  }
+  .xmas-garland {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    height: 12px;
+    pointer-events: none;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='12' viewBox='0 0 96 12'%3E%3Cpath d='M0 1 Q24 9 48 1 T96 1' fill='none' stroke='%232e5e49' stroke-opacity='0.55' stroke-width='1'/%3E%3Ccircle cx='12' cy='4.5' r='2' fill='%23d94e5a'/%3E%3Ccircle cx='36' cy='4.5' r='2' fill='%23ffd84d'/%3E%3Ccircle cx='60' cy='4.5' r='2' fill='%237cd1a8'/%3E%3Ccircle cx='84' cy='4.5' r='2' fill='%23ffd84d'/%3E%3C/svg%3E") repeat-x top center;
+    opacity: 0.9;
+  }
+  :global(html[data-christmas="on"]) .xmas-garland {
+    display: block;
+  }
+  @media print {
+    .xmas-garland { display: none !important; }
   }
   .in {
     max-width: calc(1160px + 2 * var(--gutter));
@@ -207,6 +243,60 @@ const themes = [
   .support-link:active { transform: scale(0.98); }
   .support-link :global(.chai-icon) { color: currentColor; flex: none; }
 
+  .xmas-trigger {
+    position: relative;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border: 1px solid transparent;
+    border-radius: var(--r-ctl);
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    transition: background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease);
+  }
+  @media (min-width: 600px) {
+    :global(html.js) .xmas-trigger[hidden] {
+      display: inline-flex;
+      visibility: hidden;
+    }
+    .xmas-trigger:not([hidden]) {
+      display: inline-flex;
+    }
+  }
+  .xmas-trigger[aria-pressed="true"] {
+    background: var(--accent-soft);
+    border-color: color-mix(in srgb, var(--accent) 42%, var(--line));
+    color: var(--accent);
+  }
+  .xmas-trigger:hover {
+    background: var(--surface-2);
+    color: var(--fg);
+  }
+  .xmas-trigger[aria-pressed="true"]:hover {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .xmas-trigger::before {
+    content: "";
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--xmas-berry, #c0323e);
+    opacity: 0;
+    transition: opacity var(--t-fast) var(--ease);
+  }
+  .xmas-trigger[aria-pressed="true"]::before {
+    opacity: 1;
+  }
+
   .theme-trigger:not([hidden]) {
     position: relative;
     display: inline-flex;
@@ -226,7 +316,7 @@ const themes = [
     background: var(--surface-2);
     color: var(--fg);
   }
-  :is(.search-trigger, .support-link, .theme-trigger)::after {
+  :is(.search-trigger, .support-link, .xmas-trigger, .theme-trigger)::after {
     content: "";
     position: absolute;
     inset: -4px 0;
@@ -235,7 +325,7 @@ const themes = [
   .theme-picker {
     position: absolute;
     inset: calc(var(--theme-trigger-bottom) + 8px) max(var(--gutter), (100% - 1160px) / 2) auto auto;
-    width: 200px;
+    width: 224px;
     margin: 0;
     padding: 8px;
     border: 1px solid var(--line);
@@ -265,6 +355,53 @@ const themes = [
   }
   .theme-picker button:hover { background: var(--surface-2); }
   .theme-picker button[aria-pressed="true"] { background: var(--accent-soft); }
+  .picker-divider {
+    height: 1px;
+    margin: 6px 4px;
+    background: var(--line);
+  }
+  .theme-picker .xmas-switch {
+    grid-template-columns: 20px 1fr 34px;
+  }
+  .xmas-switch-ico {
+    display: grid;
+    place-items: center;
+    color: var(--muted);
+  }
+  .xmas-switch[aria-checked="true"] .xmas-switch-ico {
+    color: var(--accent);
+  }
+  .xmas-switch-label {
+    font-size: 0.875rem;
+    white-space: nowrap;
+  }
+  .xmas-pill {
+    position: relative;
+    width: 34px;
+    height: 20px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    transition: background-color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease);
+  }
+  .xmas-knob {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--muted);
+    transition: transform var(--t-mid) var(--ease), background-color var(--t-fast) var(--ease);
+  }
+  .xmas-switch[aria-checked="true"] .xmas-pill {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+  .xmas-switch[aria-checked="true"] .xmas-knob {
+    transform: translateX(14px);
+    background: var(--accent-fg);
+  }
   .check { visibility: hidden; color: var(--accent); }
   [aria-pressed="true"] .check { visibility: visible; }
   .swatch {
@@ -293,10 +430,20 @@ const themes = [
     .search-trigger { padding: 0; justify-content: center; }
     .search-trigger .short { display: none; }
   }
-  /* phones: every control keeps a 44px target */
+  /* phones: every control keeps a 44px target; Christmas toggle stays inside Appearance & footer */
   @media (max-width: 599px) {
     .brand { height: 44px; }
     .search-trigger, .theme-trigger:not([hidden]) { width: 44px; height: 44px; }
+    :global(html[data-christmas="on"]) .theme-trigger:not([hidden])::before {
+      content: "";
+      position: absolute;
+      top: 7px;
+      right: 7px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--xmas-berry, #c0323e);
+    }
   }
   @media (max-width: 479px) {
     .in { gap: 4px; }
@@ -307,7 +454,7 @@ const themes = [
     .brand :global(.word) { font-size: 1rem; }
     .support-link { width: 44px; height: 44px; justify-content: center; padding: 0; }
     .support-link > span { display: none; }
-    :is(.search-trigger, .support-link, .theme-trigger)::after { inset: 0; }
+    :is(.search-trigger, .support-link, .xmas-trigger, .theme-trigger)::after { inset: 0; }
   }
   @media (max-width: 359px) {
     .brand :global(.mark) { display: none; }
