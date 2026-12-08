@@ -221,6 +221,11 @@ const schemes = SCHEMES.map((sc) => ({ ...sc, tiles: tilesFor(sc.id) })).filter(
 
   /* the cover: one ink band that holds the search and, for returning students, where they left off */
   .home-cover { background: var(--ink-bg); color: var(--ink-fg); border-bottom: 1px solid var(--ink-line); position: relative; z-index: 5; }
+  :global(html[data-christmas="on"]) .home-cover {
+    background-image:
+      radial-gradient(ellipse 75% 65% at 50% 0%, rgb(44 120 88 / 0.34), transparent 72%),
+      radial-gradient(circle at 82% 18%, rgb(255 216 77 / 0.08), transparent 42%);
+  }
   .cover-in { max-width: calc(1160px + 2 * var(--gutter)); margin: 0 auto; padding: clamp(28px, 4.5vw, 52px) var(--gutter) clamp(24px, 4vw, 40px); display: grid; gap: 28px; align-content: center; }
   .hero { position: relative; z-index: 5; justify-items: center; gap: 22px; text-align: center; }
   .hero-copy { display: grid; justify-items: center; gap: 12px; max-width: 46rem; }
