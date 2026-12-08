@@ -228,6 +228,16 @@ const rimGradId = `jar-rim-${uid}`;
       stroke-width={isFull ? '2.4' : '4.2'}
     />
 
+    <!-- Seasonal holly sprig on the twine collar (full jar only) -->
+    {isFull && (
+      <g class="jar-xmas" aria-hidden="true">
+        <path d="M126 47 C134 39, 144 41, 145 48 C138 51, 130 50, 126 47 Z" fill="#1e6b4a" stroke="#113d2a" stroke-width="0.9" />
+        <path d="M125 48 C131 54, 137 59, 134 65 C127 61, 124 54, 125 48 Z" fill="#18543a" stroke="#113d2a" stroke-width="0.9" />
+        <circle cx="126" cy="47" r="3.4" fill="#c93b47" stroke="#851f28" stroke-width="0.8" />
+        <circle cx="131" cy="50.5" r="2.8" fill="#d94e5a" stroke="#851f28" stroke-width="0.8" />
+      </g>
+    )}
+
     <!-- Left-wall specular glass highlight -->
     <path
       d="M40 89 L40 163 C40 174, 46 180, 54 183"
@@ -271,6 +281,9 @@ const rimGradId = `jar-rim-${uid}`;
     transform: translateY(-16px);
     pointer-events: none;
   }
+  .jar-xmas { display: none; }
+  :global(html[data-christmas="on"]) .jar-xmas { display: inline; }
+  @media print { .jar-xmas { display: none !important; } }
   @media (prefers-reduced-motion: no-preference) {
     .chaya-jar-figure.full .jar-steam path {
       animation: jar-steam-rise 2.4s var(--ease) infinite;

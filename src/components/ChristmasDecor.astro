@@ -1,0 +1,90 @@
+---
+// Subtle, compositor-only seasonal snowfall overlay.
+// Renders purely decorative flakes when html[data-christmas="on"] and motion is allowed;
+// hidden in reduced-motion, print, and when Christmas theme is toggled off.
+const flakes = [
+  { x: 4, s: 3, o: 0.45, d: 13, delay: -3, drift: '14px', blur: false },
+  { x: 9, s: 4.5, o: 0.65, d: 17, delay: -11, drift: '-18px', blur: true },
+  { x: 14, s: 2.5, o: 0.4, d: 11, delay: -6, drift: '10px', blur: false },
+  { x: 19, s: 5, o: 0.55, d: 19, delay: -14, drift: '-12px', blur: true },
+  { x: 24, s: 3, o: 0.5, d: 14, delay: -2, drift: '16px', blur: false },
+  { x: 29, s: 3.5, o: 0.6, d: 16, delay: -9, drift: '-14px', blur: false },
+  { x: 34, s: 2.5, o: 0.38, d: 12, delay: -7, drift: '11px', blur: false },
+  { x: 39, s: 4.5, o: 0.6, d: 18, delay: -15, drift: '-16px', blur: true },
+  { x: 44, s: 3, o: 0.48, d: 13, delay: -4, drift: '15px', blur: false },
+  { x: 49, s: 4, o: 0.58, d: 15, delay: -12, drift: '-10px', blur: false },
+  { x: 54, s: 2.5, o: 0.42, d: 11.5, delay: -5, drift: '12px', blur: false },
+  { x: 59, s: 5, o: 0.52, d: 20, delay: -17, drift: '-15px', blur: true },
+  { x: 64, s: 3, o: 0.5, d: 13.5, delay: -8, drift: '18px', blur: false },
+  { x: 69, s: 4, o: 0.62, d: 16.5, delay: -1, drift: '-12px', blur: false },
+  { x: 74, s: 2.5, o: 0.4, d: 12.5, delay: -10, drift: '9px', blur: false },
+  { x: 79, s: 4.5, o: 0.55, d: 18.5, delay: -13, drift: '-17px', blur: true },
+  { x: 84, s: 3, o: 0.46, d: 14.5, delay: -6, drift: '13px', blur: false },
+  { x: 89, s: 3.5, o: 0.6, d: 15.5, delay: -16, drift: '-11px', blur: false },
+  { x: 93, s: 2.5, o: 0.42, d: 12, delay: -3.5, drift: '10px', blur: false },
+  { x: 97, s: 4, o: 0.5, d: 17.5, delay: -9.5, drift: '-14px', blur: true },
+];
+---
+<div class="xmas-snow" aria-hidden="true">
+  {flakes.map((f) => (
+    <span
+      class:list={['xmas-flake', { 'is-soft': f.blur }]}
+      style={`--x:${f.x}%;--s:${f.s}px;--o:${f.o};--d:${f.d}s;--delay:${f.delay}s;--drift:${f.drift};`}
+    />
+  ))}
+</div>
+<style>
+  .xmas-snow {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    pointer-events: none;
+    overflow: hidden;
+    contain: strict;
+  }
+  :global(html[data-christmas="on"]) .xmas-snow {
+    display: block;
+  }
+  .xmas-flake {
+    position: absolute;
+    top: -12px;
+    left: var(--x);
+    width: var(--s);
+    height: var(--s);
+    border-radius: 50%;
+    background: var(--xmas-snow, rgb(236 247 243 / 0.65));
+    box-shadow: 0 0 4px var(--xmas-snow-glow, rgb(255 255 255 / 0.5));
+    opacity: 0;
+    will-change: transform, opacity;
+  }
+  .xmas-flake.is-soft {
+    filter: blur(0.6px);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html[data-christmas="on"]) .xmas-flake {
+      animation: xmas-fall var(--d) linear var(--delay) infinite;
+    }
+    @keyframes xmas-fall {
+      0% {
+        transform: translate3d(0, -12px, 0);
+        opacity: 0;
+      }
+      8% {
+        opacity: var(--o);
+      }
+      88% {
+        opacity: var(--o);
+      }
+      100% {
+        transform: translate3d(var(--drift), calc(100vh + 24px), 0);
+        opacity: 0;
+      }
+    }
+  }
+  @media (prefers-reduced-motion: reduce), print {
+    .xmas-snow {
+      display: none !important;
+    }
+  }
+</style>

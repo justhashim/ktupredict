@@ -15,5 +15,11 @@ import { AUTHOR, NOT_AFFILIATED, REPO_URL } from '../site.config.ts';
     </nav>
     <p>Built by <a href="/about/#creator" rel="author">{AUTHOR.name}</a> ({AUTHOR.fullName}). {NOT_AFFILIATED}.</p>
     <p>Notes and past papers are linked from <a href="https://ktunotes.live">ktunotes</a>; thanks to them for hosting them. Forecasts are predictions, not promises.</p>
+    <p class="foot-season">
+      <button type="button" class="xmas-foot-toggle" id="christmas-footer-toggle" aria-pressed="true" hidden>
+        <span class="dot" aria-hidden="true"></span>
+        <span>Christmas theme: <strong data-xmas-state>On</strong></span>
+      </button>
+    </p>
   </div>
 </footer>

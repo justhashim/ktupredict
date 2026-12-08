@@ -88,6 +88,13 @@ export function trackPostHogEvents(): void {
     }
   });
 
+  window.addEventListener('ktu:christmas-change', (event: Event) => {
+    const enabled = (event as CustomEvent<{ enabled?: unknown }>).detail?.enabled;
+    if (typeof enabled === 'boolean') {
+      capture('christmas_theme_toggled', { enabled, path });
+    }
+  });
+
   let lastQuery = '';
   window.addEventListener('ktu:search', (event: Event) => {
     const detail = (event as CustomEvent<{ query?: string; hits?: number }>).detail;

@@ -6,6 +6,7 @@ import displayFont from '@fontsource-variable/archivo/files/archivo-latin-wght-n
 import '../styles/tokens.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import ChristmasDecor from '../components/ChristmasDecor.astro';
 import NewsStrip from '../components/NewsStrip.astro';
 import SearchPalette from '../components/SearchPalette.astro';
 import PostHog from '../components/PostHog.astro';
@@ -91,7 +92,7 @@ const ldJson = JSON.stringify({
 }).replace(/</g, '\\u003c');
 ---
 <!doctype html>
-<html lang="en">
+<html lang="en" data-christmas="on">
   <head>
     <meta charset="utf-8" />
     <script is:inline>document.documentElement.classList.add("js")</script>
@@ -124,6 +125,7 @@ const ldJson = JSON.stringify({
     <script is:inline>
       (() => {
         const key = 'ktupredict-theme';
+        const xmasKey = 'ktupredict-christmas';
         const colors = { light: '#f7f8fa', dark: '#0b0d11', blue: '#161c25' };
         const themeColor = document.getElementById('selected-theme-color');
         const apply = (preference) => {
@@ -137,15 +139,69 @@ const ldJson = JSON.stringify({
             themeColor.media = 'not all';
           }
         };
+        const applyChristmas = (preference) => {
+          const next = preference === 'off' ? 'off' : 'on';
+          document.documentElement.dataset.christmas = next;
+          return next === 'on';
+        };
 
         try { apply(localStorage.getItem(key)); } catch {}
+        try { applyChristmas(localStorage.getItem(xmasKey)); } catch { applyChristmas('on'); }
+
+        let markSelected = () => {};
+        let syncChristmasUi = () => {};
+
+        window.addEventListener('storage', (event) => {
+          if (event.key === key) {
+            apply(event.newValue);
+            markSelected();
+          } else if (event.key === xmasKey) {
+            applyChristmas(event.newValue);
+            syncChristmasUi();
+          }
+        });
 
         document.addEventListener('DOMContentLoaded', () => {
           const trigger = document.getElementById('theme-trigger');
           const picker = document.getElementById('theme-picker');
+          const xmasToggle = document.getElementById('christmas-toggle');
+          const xmasSwitch = document.getElementById('christmas-switch');
+          const xmasFooterToggle = document.getElementById('christmas-footer-toggle');
+
+          syncChristmasUi = () => {
+            const enabled = document.documentElement.dataset.christmas !== 'off';
+            if (xmasToggle) {
+              xmasToggle.setAttribute('aria-pressed', String(enabled));
+              xmasToggle.title = `Christmas theme: ${enabled ? 'On' : 'Off'}`;
+            }
+            if (xmasSwitch) {
+              xmasSwitch.setAttribute('aria-checked', String(enabled));
+            }
+            if (xmasFooterToggle) {
+              xmasFooterToggle.setAttribute('aria-pressed', String(enabled));
+              const stateEl = xmasFooterToggle.querySelector('[data-xmas-state]');
+              if (stateEl) stateEl.textContent = enabled ? 'On' : 'Off';
+            }
+          };
+
+          const toggleChristmas = () => {
+            const next = document.documentElement.dataset.christmas === 'off' ? 'on' : 'off';
+            applyChristmas(next);
+            syncChristmasUi();
+            try { localStorage.setItem(xmasKey, next); } catch {}
+            window.dispatchEvent(new CustomEvent('ktu:christmas-change', { detail: { enabled: next === 'on' } }));
+          };
+
+          syncChristmasUi();
+          for (const el of [xmasToggle, xmasSwitch, xmasFooterToggle]) {
+            if (!el) continue;
+            el.addEventListener('click', toggleChristmas);
+            el.hidden = false;
+          }
+
           if (!trigger || !picker?.hidePopover) return;
-          const options = picker.querySelectorAll('button');
-          const markSelected = () => {
+          const options = picker.querySelectorAll('button[data-theme-option]');
+          markSelected = () => {
             const active = document.documentElement.dataset.theme ?? 'system';
             for (const option of options) option.setAttribute('aria-pressed', String(option.value === active));
           };
@@ -210,6 +266,7 @@ const ldJson = JSON.stringify({
     <NewsStrip updates={newsUpdates} filter={!newsCourse} />
     <main id="main"><slot /></main>
     <Footer />
+    <ChristmasDecor />
     <SearchPalette />
     {analyticsToken && <script define:vars={{ analyticsToken, siteOrigin: new URL('/', Astro.site).origin }}>
       if (location.origin === siteOrigin && !navigator.globalPrivacyControl && navigator.doNotTrack !== '1') {
