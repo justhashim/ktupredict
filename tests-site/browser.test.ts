@@ -1046,3 +1046,90 @@ test('Chaya Jar stays below payment on /support/, previews tip impact, and hides
     await page.close();
   }
 });
+
+test('Christmas theme defaults to on, toggles via header/Appearance/footer, persists in localStorage, and respects reduced motion', async () => {
+  const page = await browser.newPage({ viewport: { width: 1024, height: 800 }, reducedMotion: 'no-preference' });
+  try {
+    await page.goto(`${base}/`);
+    const htmlState = () => page.evaluate(() => document.documentElement.dataset.christmas);
+    const storedState = () => page.evaluate(() => localStorage.getItem('ktupredict-christmas'));
+    const coverBg = () => page.locator('.home-cover').evaluate((el) => getComputedStyle(el).backgroundColor);
+
+    assert.equal(await htmlState(), 'on');
+    assert.equal(await storedState(), null);
+    assert.equal(await coverBg(), 'rgb(16, 43, 33)');
+    assert.equal(await page.locator('.xmas-snow').isVisible(), true);
+    assert.equal(await page.locator('.xmas-garland').isVisible(), true);
+    assert.equal(await page.locator('.brand .xmas-cap').isVisible(), true);
+
+    const headerToggle = page.locator('#christmas-toggle');
+    await headerToggle.waitFor({ state: 'visible' });
+    assert.equal(await headerToggle.getAttribute('aria-pressed'), 'true');
+    const footerToggle = page.locator('#christmas-footer-toggle');
+    assert.equal(await footerToggle.getAttribute('aria-pressed'), 'true');
+    assert.match(await footerToggle.innerText(), /Christmas theme:\s*On/);
+
+    // Toggle off via desktop header button
+    await headerToggle.click();
+    assert.equal(await htmlState(), 'off');
+    assert.equal(await storedState(), 'off');
+    assert.equal(await headerToggle.getAttribute('aria-pressed'), 'false');
+    assert.equal(await footerToggle.getAttribute('aria-pressed'), 'false');
+    assert.match(await footerToggle.innerText(), /Christmas theme:\s*Off/);
+    assert.equal(await coverBg(), 'rgb(21, 35, 58)');
+    assert.equal(await page.locator('.xmas-snow').isVisible(), false);
+    assert.equal(await page.locator('.xmas-garland').isVisible(), false);
+    assert.equal(await page.locator('.brand .xmas-cap').isVisible(), false);
+
+    // Persists across navigation and reload
+    await page.goto(`${base}/PCCST502/`);
+    assert.equal(await htmlState(), 'off');
+    assert.equal(await storedState(), 'off');
+    assert.equal(await page.locator('.xmas-snow').isVisible(), false);
+    await page.reload();
+    assert.equal(await htmlState(), 'off');
+
+    // Toggle back on via Appearance switch inside #theme-picker
+    await page.getByRole('banner').getByRole('button', { name: 'Change theme' }).click();
+    const xmasSwitch = page.getByRole('switch', { name: 'Christmas theme' });
+    assert.equal(await xmasSwitch.getAttribute('aria-checked'), 'false');
+    await xmasSwitch.click();
+    assert.equal(await xmasSwitch.getAttribute('aria-checked'), 'true');
+    assert.equal(await htmlState(), 'on');
+    assert.equal(await storedState(), 'on');
+    assert.equal(await page.locator('.xmas-snow').isVisible(), true);
+    await page.keyboard.press('Escape');
+
+    // Reopen on mobile (375px): header quick icon hides to keep 360px/375px clean, Appearance switch + footer toggle work
+    await page.setViewportSize({ width: 375, height: 800 });
+    await page.goto(`${base}/`);
+    assert.equal(await headerToggle.isVisible(), false);
+    assert.equal(await htmlState(), 'on');
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+    await footerToggle.click();
+    assert.equal(await htmlState(), 'off');
+    assert.equal(await storedState(), 'off');
+
+    // Reduced motion hides snowfall even when Christmas theme is on
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await footerToggle.click();
+    assert.equal(await htmlState(), 'on');
+    assert.equal(await page.locator('.xmas-snow').isVisible(), false);
+    assert.equal(await page.locator('.xmas-garland').isVisible(), true);
+  } finally {
+    await page.close();
+  }
+});
+
+test('Christmas theme toggles stay hidden when JavaScript is disabled', async () => {
+  const ctx = await browser.newContext({ javaScriptEnabled: false });
+  const page = await ctx.newPage();
+  try {
+    await page.goto(`${base}/`);
+    assert.equal(await page.evaluate(() => document.documentElement.dataset.christmas), 'on');
+    assert.equal(await page.locator('#christmas-toggle').isVisible(), false);
+    assert.equal(await page.locator('#christmas-footer-toggle').isVisible(), false);
+  } finally {
+    await ctx.close();
+  }
+});
