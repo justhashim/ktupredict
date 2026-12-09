@@ -52,6 +52,11 @@ class GarbleTests(unittest.TestCase):
         self.assertTrue(is_clean("A silicon diode with reverse saturation current 10 nA at kT = 0.026 eV and 2 mA.", V_CN))
         self.assertTrue(is_clean("For Pb at 4.2 K and a 10 nm well with electron mass 9.1 kg, find de Broglie ac and dc rectification.", V_CN))
 
+    def test_electromagnetics_units_and_terms_allowed(self):
+        self.assertTrue(is_clean("A coaxial cable of 1 km length with 6 mm inner and 18 mm outer diameter at 10 GHz and 500 MHz.", V_CN))
+        self.assertTrue(is_clean("Find permittivity, permeability, conductivity, skin depth of Cu in cm, 100 mH/km, 20 pF, 0.04 Np/m and Z_oc Z_sc.", V_CN))
+        self.assertTrue(is_clean("For D = 2xy a_x + x^2 a_y and sin(ωt - βz), find 5 nC force and directional derivative dW/dl.", V_CN))
+
 
 class TranscriberNoteTests(unittest.TestCase):
     def test_meta_brackets_removed(self):

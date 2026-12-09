@@ -410,6 +410,7 @@ air
 aired
 airflow
 airing
+airline
 airplane
 airplay
 airport
@@ -1104,6 +1105,7 @@ attendee
 attendees
 attention
 attentive
+attenuated
 attenuation
 attestation
 attestations
@@ -2532,6 +2534,7 @@ chapters
 char
 charac
 character
+characterised
 characteristic
 characteristics
 characterization
@@ -2879,6 +2882,7 @@ clusters
 clutter
 cluttered
 cluttering
+cm
 coalesce
 coalesced
 coalescing
@@ -3240,6 +3244,7 @@ concentrate
 concentrates
 concentrating
 concentrator
+concentric
 concept
 conception
 concepts
@@ -3281,6 +3286,7 @@ conditions
 condor
 conduct
 conducted
+conductivity
 conductor
 conducts
 cone
@@ -3672,6 +3678,7 @@ corsair
 cortex
 cortez
 cory
+cos
 cose
 cosh
 cosign
@@ -3860,6 +3867,7 @@ cryptography
 crystal
 csch
 ctrl
+cu
 cuba
 cube
 cubic
@@ -4342,6 +4350,7 @@ denotes
 denoting
 dense
 denser
+densities
 density
 dent
 dentistry
@@ -4894,6 +4903,7 @@ divorce
 dixit
 dizzy
 djibouti
+dl
 do
 doable
 dobbie
@@ -5124,6 +5134,7 @@ duties
 duty
 dvorak
 dvornik
+dw
 dwarf
 dwell
 dwelling
@@ -6093,6 +6104,7 @@ featureful
 features
 featuring
 february
+fed
 federal
 federated
 federation
@@ -6840,6 +6852,7 @@ gherkin
 ghost
 ghosts
 ghoul
+ghz
 giant
 giants
 gibberish
@@ -7687,6 +7700,7 @@ hypothesis
 hypothetical
 hypothetically
 hysteresis
+hz
 i
 iago
 iceberg
@@ -7744,6 +7758,7 @@ ignored
 ignores
 ignoring
 ii
+iii
 ikey
 ilia
 illegal
@@ -8253,6 +8268,7 @@ intended
 intending
 intends
 intense
+intensities
 intensity
 intensive
 intent
@@ -8791,6 +8807,7 @@ khaki
 khalsa
 khan
 khmer
+khz
 kick
 kicked
 kicking
@@ -8834,6 +8851,7 @@ kiwi
 kludge
 kluge
 kluges
+km
 knee
 knew
 knife
@@ -9832,6 +9850,7 @@ mayo
 mays
 maze
 mbps
+mc
 mccoy
 mcdonald
 me
@@ -9977,6 +9996,9 @@ metze
 mexican
 mexico
 mezzo
+mh
+mho
+mhz
 mibs
 micah
 mice
@@ -9999,6 +10021,7 @@ microsecond
 microseconds
 microsystems
 microtype
+microwave
 middle
 midi
 midline
@@ -10205,6 +10228,7 @@ mixture
 mixtures
 mixup
 mize
+mm
 mmmm
 mnemonic
 mnemonics
@@ -10559,6 +10583,7 @@ navigator
 navigators
 navy
 nazard
+nc
 neal
 near
 nearby
@@ -10617,6 +10642,7 @@ nemo
 neon
 nepal
 nepali
+neper
 neptune
 nerd
 nerds
@@ -10730,6 +10756,7 @@ nomination
 nominations
 nominee
 nominees
+non
 nonblank
 nonblocking
 nonce
@@ -10758,6 +10785,7 @@ noninterleaved
 nonlinear
 nonliteral
 nonlocal
+nonmagnetic
 nonnegative
 nonpersistent
 nonplanar
@@ -10868,6 +10896,8 @@ now
 nowadays
 nowhere
 nows
+np
+ns
 nsec
 nuances
 nuclear
@@ -10970,6 +11000,7 @@ obviated
 obviates
 obvious
 obviously
+oc
 occasion
 occasional
 occasionally
@@ -11033,6 +11064,7 @@ ogle
 ogre
 oh
 ohio
+ohms
 oint
 ok
 okay
@@ -11159,6 +11191,8 @@ ordinal
 ordinals
 ordinarily
 ordinary
+ordinate
+ordinates
 ored
 organisation
 organised
@@ -11263,6 +11297,7 @@ outstream
 outweigh
 outweighs
 oval
+oven
 over
 overall
 overbar
@@ -11731,6 +11766,7 @@ peripherals
 perm
 permanent
 permanently
+permeability
 permissible
 permission
 permissions
@@ -11740,6 +11776,7 @@ permit
 permits
 permitted
 permitting
+permittivity
 perms
 permutation
 permutations
@@ -11796,6 +11833,7 @@ petersen
 petit
 petri
 petter
+pf
 phane
 phantom
 phase
@@ -12029,6 +12067,7 @@ poking
 polack
 poland
 polar
+polarised
 polarity
 polarize
 polaroid
@@ -12909,6 +12948,7 @@ racing
 rack
 racket
 racy
+rad
 rada
 radar
 radford
@@ -14355,6 +14395,7 @@ say
 sayers
 saying
 says
+sc
 scad
 scaffolding
 scala
@@ -14981,6 +15022,7 @@ simulator
 simulators
 simultaneous
 simultaneously
+sin
 sina
 since
 sind
@@ -15538,6 +15580,7 @@ stagger
 staggered
 staging
 stagnation
+stainless
 stairs
 stale
 staleness
@@ -16368,6 +16411,7 @@ tamil
 tamper
 tampered
 tampering
+tan
 tandem
 tang
 tangent
@@ -18104,6 +18148,7 @@ votes
 voting
 vowel
 vowels
+vt
 vulcan
 vuln
 vulnerabilities
@@ -18527,6 +18572,9 @@ xerox
 xi
 xray
 xref
+xy
+xyz
+xz
 yahan
 yahoo
 yair
@@ -18570,6 +18618,7 @@ yourself
 youse
 yuan
 yuck
+yz
 zack
 zaman
 zambia
