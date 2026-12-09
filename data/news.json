@@ -1,5 +1,14 @@
 [
  {
+  "id": "2026-12-09-ect302",
+  "date": "2026-12-09",
+  "kind": "course",
+  "code": "ECT302",
+  "name": "Electromagnetics",
+  "text": "important topics and 2 practice papers",
+  "url": "/ECT302/"
+ },
+ {
   "id": "2026-12-09-gapht121",
   "date": "2026-12-09",
   "kind": "course",

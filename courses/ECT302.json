@@ -1,0 +1,2708 @@
+{
+ "code": "ECT302",
+ "name": "Electromagnetics",
+ "old_codes": [
+  "EC302"
+ ],
+ "branches": [
+  "Electronics and Communication Engineering"
+ ],
+ "semester": "S6",
+ "scheme": "2019",
+ "status": "live",
+ "generated": "2026-12-09",
+ "skill_version": null,
+ "pattern": {
+  "part_a": 10,
+  "part_a_marks": 3,
+  "part_b_marks": 14,
+  "modules": 5,
+  "total": 100
+ },
+ "headline": {
+  "n": 14,
+  "of": 28,
+  "score": 78,
+  "random": 62,
+  "total": 100,
+  "basis": "backtest",
+  "share": "50%",
+  "holdout": {
+   "paper": "Apr 2026 ECT302",
+   "share": "50%",
+   "pct": 77.0,
+   "random_pct": 60.92333333333333,
+   "gain_pp": 14.585000000000004,
+   "optimistic": false
+  }
+ },
+ "topics": [
+  {
+   "rank": 1,
+   "name": "Transmission line equations, primary/secondary parameters & distortionless line",
+   "module": 4,
+   "tier": "must",
+   "asked": 9,
+   "papers": 9,
+   "notes": [
+    {
+     "module": 4,
+     "pages": "",
+     "url": "https://drive.google.com/file/d/17RjDEbGFDq0rowOpL7LueUzyrfqCpiCq/view",
+     "file": null
+    }
+   ],
+   "marks": 127.5,
+   "past": [
+    {
+     "session": "Apr 2026",
+     "marks": 3,
+     "text": "Explain the four transmission line parameters."
+    },
+    {
+     "session": "Apr 2026",
+     "marks": 7,
+     "text": "A distortion less line has Z_0 = 60 Ω, α = 20 Np/m, u = 0.6c, where c is speed of light in vacuum. Find R, L, G, C and λ at 100 MHz."
+    },
+    {
+     "session": "Dec 2025",
+     "marks": 3,
+     "text": "Draw the circuit of small section of transmission line of differential length and label the circuit parameters."
+    },
+    {
+     "session": "Dec 2025",
+     "marks": 6,
+     "text": "An airline has characteristic impedance of 70 Ω and phase constant of 3 rad/m at 100 MHz. Calculate the inductance per meter and capacitance per meter of the line."
+    },
+    {
+     "session": "Dec 2025",
+     "marks": 7,
+     "text": "A transmission line operating at 500 MHz has Z_0 = 50 Ω, α = 0.04 Np/m, β = 1.5 rad/m. Find line parameters R, L, C and G."
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 3,
+     "text": "A transmission line has a characteristic impedance of 50 Ω and a resistance of 0.1 Ω/m. If the line is distortion less, find the attenuation constant (in Np/m)."
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 8,
+     "text": "Derive the expression for propagation constant of transmission line."
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 6,
+     "text": "A distortionless transmission line operating at 125 MHz has Z_0 = 40 Ω, α = 0.02 (Np/m), and β = 0.75 rad/m. Find the line parameters R, L, G, and C."
+    },
+    {
+     "session": "May 2024",
+     "marks": 3,
+     "text": "Explain the terms 'Propagation constant' and 'Characteristic impedance' of a transmission line."
+    },
+    {
+     "session": "May 2024",
+     "marks": 7,
+     "text": "Derive standard equation of two-wire transmission line."
+    },
+    {
+     "session": "Jan 2024",
+     "marks": 3,
+     "text": "Define a distortion less transmission line. What is the condition for distortion less line?"
+    },
+    {
+     "session": "Jan 2024",
+     "marks": 7,
+     "text": "A lossless transmission line is 80 cm long and operates at a frequency of 600 MHz. The line parameters are L = 0.25 μH/m and C = 100 pF/m. Find the characteristic impedance, the phase constant, the phase velocity on the line and the input impedance for Z_L = 100 Ω."
+    },
+    {
+     "session": "Jan 2024",
+     "marks": 6,
+     "text": "A distortionless transmission line operating at 500 MHz has Z_0 = 80 Ω, α = 0.04 Neper/m, β = 1.5 rad/m. Find the line parameters."
+    },
+    {
+     "session": "Jun 2023",
+     "marks": 7,
+     "text": "Calculate the Characteristic impedance, propagation constant and phase velocity at 400 KHz for a transmission line having L = 0.5 mH/km, C = 0.08 μF/km and negligible R and G."
+    },
+    {
+     "session": "Jun 2023",
+     "marks": 8,
+     "text": "Derive the decoupled differential equations for voltage and current in a transmission line. Write the expressions for i) propagation constant and ii) the solutions for the differential equations."
+    },
+    {
+     "session": "Jun 2023",
+     "marks": 6,
+     "text": "A lossless transmission line has a characteristic impedance of 70 Ω and a phase constant of 3 rad/m at 100 MHz. Calculate the inductance/m and capacitance/m of the line."
+    },
+    {
+     "session": "May 2023",
+     "marks": 3,
+     "text": "What are line parameters of a transmission line?"
+    },
+    {
+     "session": "May 2023",
+     "marks": 3,
+     "text": "A telephone line has R = 30 Ω/km, L = 100 mH/km, G = 0 and C = 20 μF/km at f = 1 KHz. Obtain a) Characteristic impedance of the line b) Propagation constant c) Phase Velocity."
+    },
+    {
+     "session": "Jun 2022",
+     "marks": 7,
+     "text": "Define transmission line equations and obtain an expression for characteristic impedance and propagation constant."
+    },
+    {
+     "session": "Jun 2022",
+     "marks": 7,
+     "text": "A transmission line has the following constants, R = 10.4 Ω/m, L = 3.66 mH/m, C = 0.00835 μF/m and G = 0.08 μmho/m. Calculate Z_0, α, β and v_p, at ω = 5000 rad/s."
+    },
+    {
+     "session": "Model paper",
+     "marks": 7,
+     "text": "Derive standard Transmission line equations."
+    },
+    {
+     "session": "Model paper",
+     "marks": 7,
+     "text": "At a frequency of 80 MHz, a lossless transmission line has a characteristic impedance of 300 Ω and a wavelength of 2.5 m. Find: i) L ii) C iii) If the line is terminated with a parallel combination of 200 Ω and 5 pF, determine the reflection coefficient and the standing wave ratio."
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "name": "Rectangular waveguide parameters: f_c, λ_c, λ_g, phase/group velocity & wave impedance",
+   "module": 5,
+   "tier": "must",
+   "asked": 9,
+   "papers": 9,
+   "notes": [
+    {
+     "module": 5,
+     "pages": "",
+     "url": "https://drive.google.com/file/d/130wmpyhIPssTb4ZYPPGDOEpDmz3AJE-v/view",
+     "file": null
+    }
+   ],
+   "marks": 97,
+   "past": [
+    {
+     "session": "Apr 2026",
+     "marks": 7,
+     "text": "A hollow rectangular waveguide has dimensions 6 cm × 4 cm. If a signal with frequency 5 GHz is impressed, calculate a) cutoff frequency and b) cutoff wavelength assuming the dominant mode of propagation."
+    },
+    {
+     "session": "Apr 2026",
+     "marks": 7,
+     "text": "A hollow rectangular waveguide has dimensions 6 cm × 4 cm. If a signal with frequency 5 GHz is impressed, calculate a) cutoff frequency and b) cutoff wavelength assuming the lowest possible TM mode of propagation."
+    },
+    {
+     "session": "Dec 2025",
+     "marks": 7,
+     "text": "A rectangular wave guide has a dimension of 3 cm × 5 cm, and is operating at a frequency of 10 GHz. Calculate the cutoff wavelength, cutoff frequency, guide wavelength, phase velocity and group velocity and the wave impedance for TE10 (Transverse Electric) mode."
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 4,
+     "text": "A rectangular waveguide of internal dimensions (a = 4 cm and b = 3 cm) is to be operated in TE11 mode. Find the minimum operating frequency."
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 4,
+     "text": "Explain Group velocity and Phase velocity."
+    },
+    {
+     "session": "May 2024",
+     "marks": 8,
+     "text": "A standard air-filled rectangular waveguide with dimensions a = 8.636 cm, b = 4.318 cm is fed by a 4 GHz carrier. Determine whether TE10 mode and TM11 mode will be propagated. If so, calculate the phase velocity and the group velocity for each mode."
+    },
+    {
+     "session": "Jan 2024",
+     "marks": 3,
+     "text": "A rectangular waveguide with dimensions 5 x 3 cm operates at 10 GHz. Find f_c, λ_c and λ_g for the dominant mode."
+    },
+    {
+     "session": "Jan 2024",
+     "marks": 8,
+     "text": "In a rectangular waveguide for which a = 1.5 cm, b = 0.8 cm, σ = 0, μ = μ_0 and ε = 4 ε_0, H_x = 2 sin(πx/a) cos(3πy/b) sin(π × 10^11 t - βz) A/m. Determine: i) Mode of propagation ii) cut off frequency iii) Phase constant, β iv) Propagation constant, γ v) Intrinsic wave impedance, η."
+    },
+    {
+     "session": "Jan 2024",
+     "marks": 6,
+     "text": "Examine whether the following modes propagate inside an air filled rectangular waveguide of dimension 7.21 cm x 3.4 cm operating at 5 GHz. i) TE_01 ii) TM_11 iii) TE_30."
+    },
+    {
+     "session": "Jun 2023",
+     "marks": 3,
+     "text": "Explain term wave impedance in a waveguide. Compare the wave impedance of TE and TM waves."
+    },
+    {
+     "session": "Jun 2023",
+     "marks": 8,
+     "text": "An air filled rectangular waveguide has dimensions of a = 8 cm, b = 4 cm. The signal frequency is 6 GHz. Calculate the following for dominant mode (TE mode). a) Cut off frequency b) Guide wavelength c) phase constant and phase velocity d) wave impedance."
+    },
+    {
+     "session": "May 2023",
+     "marks": 3,
+     "text": "Explain the term phase velocity and group velocity of waves in a waveguide."
+    },
+    {
+     "session": "May 2023",
+     "marks": 7,
+     "text": "In a rectangular waveguide for which a = 1.5 cm, b = 0.8 cm, σ = 0, μ = μ_0 and ε = ε_0, H_x = 2 sin(πx/a) cos(3πy/b) sin(π × 10^11 t - βz) A/m. Determine a) The mode of operation b) The cut-off frequency c) The phase constant d) The propagation constant."
+    },
+    {
+     "session": "Jun 2022",
+     "marks": 3,
+     "text": "Give the dominant modes for TE and TM modes in a rectangular waveguide, with reason derive the expressions for cut off frequency for dominant mode."
+    },
+    {
+     "session": "Jun 2022",
+     "marks": 7,
+     "text": "Explain the following terms. i) Dominant mode (ii) Cut off frequency iii) Group velocity and phase velocity (iv) Degenerate modes."
+    },
+    {
+     "session": "Jun 2022",
+     "marks": 7,
+     "text": "An air filled rectangular waveguide has dimensions of a = 5 cm, b = 2 cm. The signal frequency is 10 GHz. Calculate the following for TE10 and TE11 modes. a) Cut off frequency b) Guide wavelength c) phase constant and phase velocity d) wave impedance."
+    },
+    {
+     "session": "Model paper",
+     "marks": 7,
+     "text": "A rectangular wave guide has a dimension of 3 cm x 5 cm, and is operating at a frequency of 10 GHz. Calculate the cutoff wavelength, cutoff frequency, guide wavelength, phase velocity and group velocity and the wave impedance for TE10 mode."
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "name": "Gauss's law (electrostatics), electric flux density & Gauss divergence theorem",
+   "module": 1,
+   "tier": "must",
+   "asked": 7,
+   "papers": 9,
+   "notes": [
+    {
+     "module": 1,
+     "pages": "",
+     "url": "https://drive.google.com/file/d/1YfLPmShPa03fGiNDdFu9RGx8etzv6PzT/view",
+     "file": null
+    }
+   ],
+   "marks": 96.5,
+   "past": [
+    {
+     "session": "Apr 2026",
+     "marks": 7,
+     "text": "Show that the Electric flux density outside a uniformly charged sphere reduces exponentially with distance."
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 3,
+     "text": "Define electric flux and electric flux density? Write relation between E & D."
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 7,
+     "text": "State and derive Gauss's law in point form."
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 10,
+     "text": "A spherical volume of radius a contains a uniform volume charge density ρ_v. Use Gauss's law to determine D for (a) R <= a and (b) R >= a."
+    },
+    {
+     "session": "May 2024",
+     "marks": 6,
+     "text": "Explain Gauss Law and State Divergence theorem."
+    },
+    {
+     "session": "May 2024",
+     "marks": 8,
+     "text": "Find the total electric flux Φ_E through the surface of a cube with side length a centered at the origin considering the electric field E given by the expression E = 2x^2 a_x + 3y a_y - 4z a_z."
+    },
+    {
+     "session": "Jan 2024",
+     "marks": 8,
+     "text": "Determine the flux of D = ρ^2 cos^2(φ) a_ρ + z sin(φ) a_φ C/m^2 over the closed surface the cylinder, 0 <= z <= 1, and r = 4. Verify divergence theorem."
+    },
+    {
+     "session": "Jan 2024",
+     "marks": 8,
+     "text": "State Gauss law in electrostatics. Apply Gauss law to find E-field of an infinite sheet of charge of uniform charge ρ_s C/m^2."
+    },
+    {
+     "session": "Jun 2023",
+     "marks": 3,
+     "text": "Define divergence and state divergence theorem."
+    },
+    {
+     "session": "Jun 2023",
+     "marks": 8,
+     "text": "Given D = 2xy a_x + x^2 a_y C/m^2 in Cartesian coordinates. Verify Gauss divergence theorem for volume enclosed by 0 <= x <= 1, 0 <= y <= 2 and 0 <= z <= 3."
+    },
+    {
+     "session": "May 2023",
+     "marks": 3,
+     "text": "State Gauss's law and obtain its point form."
+    },
+    {
+     "session": "May 2023",
+     "marks": 7,
+     "text": "The electric flux density is given by D = (r/4) a_r nC/m^2 in free space. Calculate i) Electric field intensity at r = 0.25 m ii) Total charge within the sphere of r = 0.25 m iii) Total flux leaving the sphere r = 0.35 m."
+    },
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "Obtain Coulomb's law from Gauss' law."
+    },
+    {
+     "session": "Model paper",
+     "marks": 7,
+     "text": "A Spherical volume charge distribution is given by ρ = ρ_0 (1 - r^2 / a^2) for r <= a, and ρ = 0 for r > a. Find the electric field intensity E; i) inside and ii) outside the charge distribution."
+    }
+   ]
+  },
+  {
+   "rank": 4,
+   "name": "Plane waves in good conductors & skin depth (depth of penetration)",
+   "module": 3,
+   "tier": "must",
+   "asked": 8,
+   "papers": 9,
+   "notes": [
+    {
+     "module": 3,
+     "pages": "",
+     "url": "https://drive.google.com/file/d/1xabEtJrqocuXSw0-JYWpWg-A0d96QvBI/view",
+     "file": null
+    }
+   ],
+   "marks": 83.5,
+   "past": [
+    {
+     "session": "Apr 2026",
+     "marks": 3,
+     "text": "What is Skin Depth? Prove that skin depth is inversely proportional to the square root of the frequency of operation."
+    },
+    {
+     "session": "Apr 2026",
+     "marks": 7,
+     "text": "Show that the electric field leads magnetic field by 45°, when an electromagnetic wave propagates in a good conducting medium."
+    },
+    {
+     "session": "Dec 2025",
+     "marks": 3,
+     "text": "For Silver the conductivity is σ = 3.1 × 10^6 S/m. At what frequency will depth of penetration be 1 mm."
+    },
+    {
+     "session": "Dec 2025",
+     "marks": 6,
+     "text": "Find the skin depth, δ at a frequency of 1.6 MHz in aluminium, where σ = 38.2 MS/m and μ_r = 1. Also find the propagation constant, γ and the wave velocity v."
+    },
+    {
+     "session": "May 2024",
+     "marks": 4,
+     "text": "Assume that a microwave oven operate at 2.45 GHz. Let σ = 1.1 × 10^6 mho/m and μ_r = 600 for the stainless steel interior, find the depth of penetration."
+    },
+    {
+     "session": "Jan 2024",
+     "marks": 3,
+     "text": "Find the skin depth of a Copper material with ε_r = 5 and frequency of propagation is 2 MHz in z-direction."
+    },
+    {
+     "session": "Jun 2023",
+     "marks": 7,
+     "text": "Show that electromagnetic waves gets attenuated very fast inside a good conductor medium."
+    },
+    {
+     "session": "May 2023",
+     "marks": 3,
+     "text": "Define the depth of penetration of electromagnetic wave in a good conductor."
+    },
+    {
+     "session": "May 2023",
+     "marks": 7,
+     "text": "Starting from wave equation, derive the expression for attenuation constant and phase constant for a uniform plane wave in a good conductor."
+    },
+    {
+     "session": "May 2023",
+     "marks": 7,
+     "text": "i) Explain Snell's law of refraction ii) Find the skin depth at a frequency of 1.6 MHz in aluminium where σ = 38.2 MS/m. Also find the propagation constant and wave velocity."
+    },
+    {
+     "session": "Jun 2022",
+     "marks": 3,
+     "text": "The skin depth of Cu at 3 GHz is 2 μm. Calculate the skin depth at 3 GHz for another conductor whose conductivity is 1/10 times that of Cu."
+    },
+    {
+     "session": "Jun 2022",
+     "marks": 7,
+     "text": "Show that the electric field leads magnetic field by 45°, when an electromagnetic wave propagates in a good conducting medium."
+    },
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "Explain the significance of skin depth."
+    },
+    {
+     "session": "Model paper",
+     "marks": 7,
+     "text": "In a lossy dielectric medium, characteristic impedance of the medium is 173 + j100 Ω. Expression of Magnetic field of a plane wave is given by 10 e^(-αx) cos(ωt - 0.5x) a_z A/m. Find: i. Direction of propagation ii. Loss tangent iii. Attenuation constant iv. Phase constant v. Skin depth."
+    },
+    {
+     "session": "Model paper",
+     "marks": 7,
+     "text": "Find the skin depth, δ at a frequency of 1.6 MHz in aluminium, where σ = 38.2 MS/m and μ_r = 1. Also find the propagation constant, γ and the wave velocity v."
+    }
+   ]
+  },
+  {
+   "rank": 5,
+   "name": "Boundary conditions for electric (E, D) and magnetic (H, B) fields",
+   "module": 2,
+   "tier": "must",
+   "asked": 9,
+   "papers": 9,
+   "notes": [
+    {
+     "module": 2,
+     "pages": "",
+     "url": "https://drive.google.com/file/d/1Wbv-uJl7E6B3HZEuWJQVwpuXKMuhygN9/view",
+     "file": null
+    }
+   ],
+   "marks": 78,
+   "past": [
+    {
+     "session": "Apr 2026",
+     "marks": 7,
+     "text": "Justify the statement \"The tangential component of Electric field must be continuous across the two boundaries\" using the boundary conditions of Maxwells equations."
+    },
+    {
+     "session": "Dec 2025",
+     "marks": 8,
+     "text": "Derive the boundary conditions for electric field components that are tangential and normal at the interface between two dissimilar dielectric materials."
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 7,
+     "text": "Derive the boundary conditions for electric field components that are tangential and normal at the interface between two dissimilar dielectric materials."
+    },
+    {
+     "session": "May 2024",
+     "marks": 7,
+     "text": "Derive the boundary conditions of static magnetic field at the interface of two different magnetic medium."
+    },
+    {
+     "session": "Jan 2024",
+     "marks": 6,
+     "text": "The region y < 0 consists of a perfect conductor while region y > 0 is a dielectric medium with ε_r = 2. If there is a surface charge of 2 nC/m^2 on the conductor interface. Determine E and D at A (3, -2, 2) and B (-4, 1, 5)."
+    },
+    {
+     "session": "Jan 2024",
+     "marks": 7,
+     "text": "At the boundary of different materials, obtain the boundary conditions for the tangential and normal components of H-field, with zero and nonzero surface currents."
+    },
+    {
+     "session": "Jun 2023",
+     "marks": 8,
+     "text": "Derive the boundary conditions for electric field at the interface between two dissimilar dielectric materials, for zero and nonzero surface charge conditions."
+    },
+    {
+     "session": "May 2023",
+     "marks": 7,
+     "text": "Derive the boundary conditions for electric field components that are tangential and normal at the interface between two dissimilar dielectric materials."
+    },
+    {
+     "session": "Jun 2022",
+     "marks": 7,
+     "text": "Derive the boundary conditions for electric field components that are tangential and normal at the interface between two dissimilar dielectric materials."
+    },
+    {
+     "session": "Model paper",
+     "marks": 7,
+     "text": "State and prove boundary conditions for E and H in accordance with Maxwell's equations."
+    }
+   ]
+  },
+  {
+   "rank": 6,
+   "name": "Terminated line: input impedance Z_in, reflection coefficient, VSWR & open/short lines",
+   "module": 4,
+   "tier": "must",
+   "asked": 9,
+   "papers": 9,
+   "notes": [
+    {
+     "module": 4,
+     "pages": "",
+     "url": "https://drive.google.com/file/d/17RjDEbGFDq0rowOpL7LueUzyrfqCpiCq/view",
+     "file": null
+    }
+   ],
+   "marks": 102.5,
+   "past": [
+    {
+     "session": "Apr 2026",
+     "marks": 3,
+     "text": "A lossless transmission line with a characteristic impedance of 600 ohms is terminated with a resistance of 300 ohms. Calculate the voltage standing wave ratio in the line."
+    },
+    {
+     "session": "Apr 2026",
+     "marks": 7,
+     "text": "Prove that the input impedance of a transmission line with characteristic impedance Z_0 and terminated at Z_L is given by the expression Z_in = Z_0 (Figure: (Z_L + j Z_0 tan βl) / (Z_0 + j Z_L tan βl))."
+    },
+    {
+     "session": "Dec 2025",
+     "marks": 3,
+     "text": "Derive the relation between Reflection coefficient and Standing Wave Ratio (SWR)."
+    },
+    {
+     "session": "Dec 2025",
+     "marks": 3,
+     "text": "The open circuit and closed circuit impedances measured at the input terminals of a lossless transmission line of length 1.5 m, are -j54.6 Ω and j103 Ω respectively. Find Z_0 of the line."
+    },
+    {
+     "session": "Dec 2025",
+     "marks": 3,
+     "text": "Sketch the input impedance offered by open circuited and short circuited transmission line."
+    },
+    {
+     "session": "Dec 2025",
+     "marks": 7,
+     "text": "Derive the equation of input impedance of a transmission line terminated by a load."
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 3,
+     "text": "Define Standing wave ratio and explain the relation with reflection coefficient of a transmission line."
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 4,
+     "text": "A 50-Ω lossless line is terminated in a load impedance Z_L = (30 - j20) Ω. Calculate Γ and S."
+    },
+    {
+     "session": "May 2024",
+     "marks": 7,
+     "text": "Derive the expression of input impedance due to a transmission line terminated by a load Z_L."
+    },
+    {
+     "session": "May 2024",
+     "marks": 6,
+     "text": "Obtain the input impedances for open circuited and short-circuited transmission lines. How they relate to characteristic impedance of the line."
+    },
+    {
+     "session": "Jan 2024",
+     "marks": 3,
+     "text": "Find the reflection coefficient and VSWR of a transmission line of characteristic impedance 50 Ω and load impedance j50 Ω."
+    },
+    {
+     "session": "Jan 2024",
+     "marks": 7,
+     "text": "A lossless transmission line is 80 cm long and operates at a frequency of 600 MHz. The line parameters are L = 0.25 μH/m and C = 100 pF/m. Find the characteristic impedance, the phase constant, the phase velocity on the line and the input impedance for Z_L = 100 Ω."
+    },
+    {
+     "session": "Jan 2024",
+     "marks": 8,
+     "text": "For a transmission line derive the expression for input impedance and reflection coefficient."
+    },
+    {
+     "session": "Jan 2024",
+     "marks": 6,
+     "text": "Obtain the input impedances for open circuited and short circuited transmission lines. Explain how they relate to characteristic impedance of the line."
+    },
+    {
+     "session": "Jun 2023",
+     "marks": 3,
+     "text": "Define Standing wave ratio and explain the relation with reflection coefficient of a transmission line."
+    },
+    {
+     "session": "May 2023",
+     "marks": 3,
+     "text": "A lossless 50 Ω transmission line is terminated in a load with Z_L = (50 + j25) Ω. Calculate reflection coefficient and standing wave ratio."
+    },
+    {
+     "session": "May 2023",
+     "marks": 7,
+     "text": "Define and explain the following terms of a transmission line i) characteristic impedance ii) Impedance matching."
+    },
+    {
+     "session": "May 2023",
+     "marks": 7,
+     "text": "Derive the expression of input impedance due to a transmission line terminated by a load Z_L."
+    },
+    {
+     "session": "Jun 2022",
+     "marks": 3,
+     "text": "If Z_oc and Z_sc denote input impedance if a transmission line is terminated by open and a short circuit loads respectively, prove that Z_oc Z_sc = Z_0^2 where Z_0 is the characteristic impedance."
+    },
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "State the relation between standing wave ratio and reflection coefficient."
+    },
+    {
+     "session": "Model paper",
+     "marks": 7,
+     "text": "At a frequency of 80 MHz, a lossless transmission line has a characteristic impedance of 300 Ω and a wavelength of 2.5 m. Find: i) L ii) C iii) If the line is terminated with a parallel combination of 200 Ω and 5 pF, determine the reflection coefficient and the standing wave ratio."
+    }
+   ]
+  },
+  {
+   "rank": 7,
+   "name": "Smith chart calculations: Γ, VSWR, load admittance & input impedance",
+   "module": 5,
+   "tier": "must",
+   "asked": 8,
+   "papers": 9,
+   "notes": [
+    {
+     "module": 5,
+     "pages": "",
+     "url": "https://drive.google.com/file/d/130wmpyhIPssTb4ZYPPGDOEpDmz3AJE-v/view",
+     "file": null
+    }
+   ],
+   "marks": 83,
+   "past": [
+    {
+     "session": "Apr 2026",
+     "marks": 3,
+     "text": "A 50 Ω transmission line is terminated in a load with Z_L = (50 + j25) Ω. Compute the normalized impedance to represent this Z_L on a Smith chart."
+    },
+    {
+     "session": "Apr 2026",
+     "marks": 7,
+     "text": "A 70 Ω lossless line has s = 1. and θ_γ = 300°. If the line is 0.6 λ, Using the Smith Chart Obtain i) Reflection Coefficient ii) Load Impedance Z_L iii) Input Impedance Z_in."
+    },
+    {
+     "session": "Apr 2026",
+     "marks": 7,
+     "text": "A lossless transmission line with Z_0 = 50 Ω is terminated at Z_L = 60 + j40 Ω. Compute reflection coefficient, standing wave ratio and load admittance using smith chart."
+    },
+    {
+     "session": "Dec 2025",
+     "marks": 7,
+     "text": "A 30 m long lossless transmission line with Z_0 = 50 Ω operating at 2 MHz is terminated with load Z_L = 60 + j40 Ω. If u = 0.6c on the line using Smith chart find i. Reflection coefficient ii. VSWR iii. Input impedance."
+    },
+    {
+     "session": "Dec 2025",
+     "marks": 7,
+     "text": "A 100 + j150 Ω load is connected to a 75 Ω lossless transmission line. Using Smith chart, find i. Reflection coefficient ii. VSWR iii. Load admittance iv. Input impedance at 0.4 λ from the load."
+    },
+    {
+     "session": "May 2024",
+     "marks": 8,
+     "text": "The 0.1λ length transmission line has a characteristic impedance of 50 Ω is terminated by load impedance of Z_L = 5 + j25 Ω. Using Smith Chart, determine: (i) Impedance at 0.1λ (ii) VSWR (iii) Reflection Coefficient and Angle of reflection coefficient."
+    },
+    {
+     "session": "Jan 2024",
+     "marks": 8,
+     "text": "A 60 Ω lossless line is terminated with a load, Z_L = 60 + j60 Ω. If the line is 0.6λ long, then using Smith chart, Find (i) Reflection coefficient at load (ii) VSWR and (iii) Input impedance."
+    },
+    {
+     "session": "Jun 2023",
+     "marks": 8,
+     "text": "A 100 + j150 Ω load is connected to a 75 Ω lossless transmission line. Using Smith chart, Find (i) Reflection coefficient at load (ii) VSWR (iii) Input impedance at 0.4λ from the load."
+    },
+    {
+     "session": "May 2023",
+     "marks": 7,
+     "text": "A 70 Ω lossless line has s = 1.6 and θ_r = 300°. If the line is 0.6λ, Using Smith Chart Obtain i) Reflection Coefficient ii) Load Impedance Z_L iii) Input Impedance Z_in."
+    },
+    {
+     "session": "Jun 2022",
+     "marks": 7,
+     "text": "A lossless line with Z_0 = 50 Ω is 30 m long and operates at 2 MHz. The line is terminated with a load, Z_L = 60 + j40 Ω. If u = 0.6c on the line, where c is the velocity of light, then using Smith chart, Find (i) Reflection coefficient at load (ii) VSWR (iii) Input impedance."
+    },
+    {
+     "session": "Model paper",
+     "marks": 7,
+     "text": "A 50 + j200 Ω load is connected to a 100 Ω lossless transmission line. Using smith chart, find i. Reflection coefficient at load ii. VSWR iii. Load admittance."
+    }
+   ]
+  },
+  {
+   "rank": 8,
+   "name": "Maxwell's equations (integral & point forms) & general wave equation",
+   "module": 2,
+   "tier": "must",
+   "asked": 9,
+   "papers": 9,
+   "notes": [
+    {
+     "module": 2,
+     "pages": "",
+     "url": "https://drive.google.com/file/d/1Wbv-uJl7E6B3HZEuWJQVwpuXKMuhygN9/view",
+     "file": null
+    }
+   ],
+   "marks": 73.5,
+   "past": [
+    {
+     "session": "Apr 2026",
+     "marks": 3,
+     "text": "Derive Maxwell's equation in Integral form from Faradays Law."
+    },
+    {
+     "session": "Dec 2025",
+     "marks": 3,
+     "text": "Write the general wave equation for a lossless medium and explain each term."
+    },
+    {
+     "session": "Dec 2025",
+     "marks": 6,
+     "text": "Derive Maxwell's first and second equations from Fundamental laws."
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 3,
+     "text": "Express Maxwell's equations for time varying field in point form."
+    },
+    {
+     "session": "May 2024",
+     "marks": 3,
+     "text": "State the Maxwell's equation in integral form based on the following law - \"Electromagnetic force induced in a circuit is equal to the rate of change of magnetic flux linking the circuit\"."
+    },
+    {
+     "session": "May 2024",
+     "marks": 3,
+     "text": "List the Maxwell's equations in differential form for time varying fields."
+    },
+    {
+     "session": "May 2024",
+     "marks": 6,
+     "text": "Assuming free space conditions derive wave equations for field E and H from Maxwell's equations."
+    },
+    {
+     "session": "Jan 2024",
+     "marks": 8,
+     "text": "Derive the electromagnetic wave equation in a lossy dielectric medium."
+    },
+    {
+     "session": "Jan 2024",
+     "marks": 7,
+     "text": "Using Maxwell's equation for free space, show that ∇^2 H = (1/c^2) ∂^2 H / ∂t^2."
+    },
+    {
+     "session": "Jun 2023",
+     "marks": 3,
+     "text": "Write the differential equation for E-field of a uniform plane wave travelling in y-direction. Write also its solution in sinusoidal form."
+    },
+    {
+     "session": "May 2023",
+     "marks": 7,
+     "text": "State and Explain Maxwell's equations for time varying fields in the integral and differential forms."
+    },
+    {
+     "session": "May 2023",
+     "marks": 7,
+     "text": "Assuming free space conditions obtain the general wave equation for electric field."
+    },
+    {
+     "session": "Jun 2022",
+     "marks": 3,
+     "text": "State and express Maxwell's equations for time varying field in point form."
+    },
+    {
+     "session": "Jun 2022",
+     "marks": 7,
+     "text": "From Maxwell's equations, assuming free space conditions, show that the wave equation for H-field can be written as ∇^2 H = μ_0 ε_0 ∂^2 H / ∂t^2."
+    },
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "List all Maxwell's equations in integral form."
+    }
+   ]
+  },
+  {
+   "rank": 9,
+   "name": "Uniform plane wave propagation in free space & lossless dielectric",
+   "module": 3,
+   "tier": "must",
+   "asked": 7,
+   "papers": 9,
+   "notes": [
+    {
+     "module": 3,
+     "pages": "",
+     "url": "https://drive.google.com/file/d/1xabEtJrqocuXSw0-JYWpWg-A0d96QvBI/view",
+     "file": null
+    }
+   ],
+   "marks": 69.5,
+   "past": [
+    {
+     "session": "Apr 2026",
+     "marks": 7,
+     "text": "A 300 MHz wave propagating through fresh water with μ_r = 1, ε_r = 78 has E_0 = 0.1 V/m. Assuming a lossless media, compute the phase constant, velocity of propagation, wavelength and intrinsic impedance of the media."
+    },
+    {
+     "session": "Dec 2025",
+     "marks": 3,
+     "text": "In free space, Expression of Electric field of a plane wave is given by E = 50 cos(10^8 t - βx) a_y. Find intrinsic impedance and attenuation constant and phase constant."
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 3,
+     "text": "What is meant by uniform plane waves? Also, why are electromagnetic waves called as transverse electromagnetic waves?"
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 7,
+     "text": "A 10-MHz uniform plane wave is travelling in a nonmagnetic medium with μ = μ_0 and ε_r = 9. Find (a) the phase velocity, (b) the wave number, (c) the wavelength in the medium, and (d) the intrinsic impedance of the medium."
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 6,
+     "text": "The electric field of a traveling electromagnetic wave is given by E(z,t) = 10 cos(π × 10^7 t + πz/15 + π/6) (V/m). Determine (a) the direction of wave propagation, (b) the wave frequency f, (c) its wavelength λ, and (d) its phase velocity."
+    },
+    {
+     "session": "Jan 2024",
+     "marks": 7,
+     "text": "If ε_r = 9, μ = μ_0, for a medium in which a wave with a frequency f = 0.3 GHz is propagating. Find the propagation constant and intrinsic impedance of the medium when conductivity σ = 0."
+    },
+    {
+     "session": "Jan 2024",
+     "marks": 7,
+     "text": "For a uniform plane wave propagating in z-direction, E = 20 sin(10^8 t - β z) a_y in free space. Find D, H, β and phase velocity for the wave."
+    },
+    {
+     "session": "Jun 2023",
+     "marks": 3,
+     "text": "Write the differential equation for E-field of a uniform plane wave travelling in y-direction. Write also its solution in sinusoidal form."
+    },
+    {
+     "session": "Jun 2023",
+     "marks": 7,
+     "text": "Using wave equations in free space, show that the ratio of electric field intensity to magnetic field intensity is impedance and find its expression."
+    },
+    {
+     "session": "Jun 2023",
+     "marks": 7,
+     "text": "A 10 GHz plane wave linearly polarized in x-direction and travelling in a free space in positive z-direction has amplitude, E = 10 V/m. Find a) Velocity of propagation b) Intrinsic impedance c) wavelength d) amplitude and direction of H-field."
+    },
+    {
+     "session": "May 2023",
+     "marks": 7,
+     "text": "A lossless dielectric medium has σ = 0, μ_r = 1, and ε_r = 4. A uniform plane electromagnetic wave has magnetic field component expressed as H = -0.1 cos(ωt - z) a_x + 0.5 sin(ωt - z) a_y A/m. Find i) phase constant ii) angular velocity iii) the wave impedance and iv) the component of electric field intensity of the wave."
+    },
+    {
+     "session": "Jun 2022",
+     "marks": 7,
+     "text": "The magnetic field component of an EM wave propagating through a non-magnetic dielectric medium is given by H = 6 cos(2 × 10^8 t - 6x) a_y A/m. Determine the permittivity of the medium and the electric field intensity."
+    }
+   ]
+  },
+  {
+   "rank": 10,
+   "name": "Electric potential (E = -∇V), Poisson's and Laplace's equations",
+   "module": 1,
+   "tier": "must",
+   "asked": 7,
+   "papers": 9,
+   "notes": [
+    {
+     "module": 1,
+     "pages": "",
+     "url": "https://drive.google.com/file/d/1YfLPmShPa03fGiNDdFu9RGx8etzv6PzT/view",
+     "file": null
+    }
+   ],
+   "marks": 68,
+   "past": [
+    {
+     "session": "Apr 2026",
+     "marks": 7,
+     "text": "An electric field is given by E = 10y a_x + 10x a_y V/m. Find the potential V assuming V = 0 at the origin."
+    },
+    {
+     "session": "Dec 2025",
+     "marks": 3,
+     "text": "Give Poisson's and Laplace equation in electrostatics. Give application."
+    },
+    {
+     "session": "Dec 2025",
+     "marks": 8,
+     "text": "Given the potential V = 50 (sin θ / r^2) in free space: (i) Determine whether V satisfies Laplace's equation. (ii) Find total charge stored inside the spherical shell 1 < r < 2."
+    },
+    {
+     "session": "Dec 2025",
+     "marks": 8,
+     "text": "Two parallel conducting Disc are separated by distance 5 mm at z = 0 and z = 5 mm. If V = 0 at z = 0 and V = 100 V at z = 5 mm. Find the charge densities on the Disc."
+    },
+    {
+     "session": "May 2024",
+     "marks": 6,
+     "text": "Derive the equation for Poisson's and Laplace equation."
+    },
+    {
+     "session": "May 2024",
+     "marks": 8,
+     "text": "Determine whether the following potential fields satisfy Laplace equation: (i) V = x^2 - y^2 + z^2 (ii) V = ρ cos φ + z."
+    },
+    {
+     "session": "Jan 2024",
+     "marks": 3,
+     "text": "A point charge of 6 nC is located at origin in free space. Find the potential difference between the points P_1 (0.2, -0.4, 0.4) and P_2 (1, 0, 0)."
+    },
+    {
+     "session": "Jan 2024",
+     "marks": 6,
+     "text": "Show that the electric field intensity E is the gradient of potential V."
+    },
+    {
+     "session": "Jun 2023",
+     "marks": 6,
+     "text": "Derive Poisson's and Laplace's equations in electrostatics."
+    },
+    {
+     "session": "Jun 2022",
+     "marks": 7,
+     "text": "From Maxwell's equations, derive Poisson's and Laplace's Equation in electrostatics."
+    },
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "Write Poisson's and Laplace's Equation with applications."
+    }
+   ]
+  },
+  {
+   "rank": 11,
+   "name": "Poynting vector & Poynting theorem (power flow density)",
+   "module": 4,
+   "tier": "high",
+   "asked": 9,
+   "papers": 9,
+   "notes": [
+    {
+     "module": 4,
+     "pages": "",
+     "url": "https://drive.google.com/file/d/17RjDEbGFDq0rowOpL7LueUzyrfqCpiCq/view",
+     "file": null
+    }
+   ],
+   "marks": 91,
+   "past": [
+    {
+     "session": "Apr 2026",
+     "marks": 7,
+     "text": "Starting from Maxwell's equations, derive a relationship that describes the flow of electromagnetic energy in a specific volume of space. Explain the physical meaning of each term in the derived equation."
+    },
+    {
+     "session": "Dec 2025",
+     "marks": 8,
+     "text": "Derive an expression for net outward power flow associated with an electromagnetic wave, from a surface."
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 10,
+     "text": "Derive an expression for net outward power flow associated with an electromagnetic wave, from a surface."
+    },
+    {
+     "session": "May 2024",
+     "marks": 3,
+     "text": "Find the power of a wave with electric field intensity of 3 units in air."
+    },
+    {
+     "session": "May 2024",
+     "marks": 7,
+     "text": "Show that the power transferred through a given area in the field is determined by the combined influence of the electric and magnetic fields, integrated over a closed surface, indicating the flow of electromagnetic energy across that surface."
+    },
+    {
+     "session": "May 2024",
+     "marks": 7,
+     "text": "A plane-polarized electromagnetic wave E = E_0 sin k(vt - z) a_x, H = H_0 sin k(vt - z) a_y travels in free space. (i) Show that Poynting's vector is given by P = c ε_0 E_x^2, where c is velocity of light in free space (ii) Find the Average value of Poynting's vector P_av (iii) Determine the expression for E_0 (iv) Find the expression for H_0."
+    },
+    {
+     "session": "Jan 2024",
+     "marks": 7,
+     "text": "State Poynting theorem. Derive Poynting theorem starting from Maxwell's equations."
+    },
+    {
+     "session": "Jun 2023",
+     "marks": 7,
+     "text": "Derive the balancing equation for electromagnetic power flow density, from a closed surface. Distinguish the components of the power flow."
+    },
+    {
+     "session": "May 2023",
+     "marks": 7,
+     "text": "State Poynting Theorem. Derive the expression for total electromagnetic power flowing out of a volume, where E and H are the time varying electric and magnetic field quantities on the surface enclosing the volume."
+    },
+    {
+     "session": "Jun 2022",
+     "marks": 7,
+     "text": "In a non-magnetic medium, find (i) ε_r, η (ii) time average power density carried by the wave and (iii) total power crossing 100 cm^2 of plane 2x + y = 5, if the field E = 4 sin(2π × 10^7 t - 0.8x) a_z V/m is passing through this medium."
+    },
+    {
+     "session": "Jun 2022",
+     "marks": 7,
+     "text": "Derive the expression for power flow density for an electromagnetic wave. Also obtain the expression for the time average of the power flow density."
+    },
+    {
+     "session": "Model paper",
+     "marks": 7,
+     "text": "Derive an expression for net outward power flow associated with an electromagnetic wave, from a surface."
+    }
+   ]
+  },
+  {
+   "rank": 12,
+   "name": "Rectangular waveguide: TE & TM mode derivations, why no TEM, dominant & degenerate modes",
+   "module": 5,
+   "tier": "high",
+   "asked": 9,
+   "papers": 9,
+   "notes": [
+    {
+     "module": 5,
+     "pages": "",
+     "url": "https://drive.google.com/file/d/130wmpyhIPssTb4ZYPPGDOEpDmz3AJE-v/view",
+     "file": null
+    }
+   ],
+   "marks": 74,
+   "past": [
+    {
+     "session": "Apr 2026",
+     "marks": 3,
+     "text": "In waveguides, what is the term used for the mode that propagates with the lowest cut-off frequency? Briefly explain why this mode is important."
+    },
+    {
+     "session": "Dec 2025",
+     "marks": 3,
+     "text": "List all the modes which are supported in rectangular waveguides and why?"
+    },
+    {
+     "session": "Dec 2025",
+     "marks": 7,
+     "text": "Derive the expression for Transverse Electric (TE) mode of propagation in rectangular waveguide."
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 3,
+     "text": "Explain why TEM wave cannot propagate in a single conductor hollow waveguide."
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 10,
+     "text": "Derive the expression all the Electric and magnetic field components for Transverse Magnetic Modes."
+    },
+    {
+     "session": "May 2024",
+     "marks": 6,
+     "text": "What is meant by the dominant mode? Explain the TE and TM modes in a rectangular waveguide."
+    },
+    {
+     "session": "Jan 2024",
+     "marks": 3,
+     "text": "Explain why TEM wave cannot propagate in a single conductor hollow waveguide."
+    },
+    {
+     "session": "Jun 2023",
+     "marks": 3,
+     "text": "Explain why TEM wave cannot propagate in a single conductor hollow waveguide."
+    },
+    {
+     "session": "Jun 2023",
+     "marks": 6,
+     "text": "Explain the TE and TM modes in a rectangular waveguide. What is meant by the dominant mode?"
+    },
+    {
+     "session": "Jun 2023",
+     "marks": 8,
+     "text": "An air filled rectangular waveguide has dimensions of a = 8 cm, b = 4 cm. The signal frequency is 6 GHz. Calculate the following for dominant mode (TE mode). a) Cut off frequency b) Guide wavelength c) phase constant and phase velocity d) wave impedance."
+    },
+    {
+     "session": "May 2023",
+     "marks": 7,
+     "text": "Derive expression for TE mode in rectangular wave guide."
+    },
+    {
+     "session": "Jun 2022",
+     "marks": 3,
+     "text": "Give the dominant modes for TE and TM modes in a rectangular waveguide, with reason derive the expressions for cut off frequency for dominant mode."
+    },
+    {
+     "session": "Jun 2022",
+     "marks": 7,
+     "text": "Explain the following terms. i) Dominant mode (ii) Cut off frequency iii) Group velocity and phase velocity (iv) Degenerate modes."
+    },
+    {
+     "session": "Model paper",
+     "marks": 7,
+     "text": "Derive the expression for Electric and magnetic field intensities for TM mode of propagation of rectangular waveguide."
+    }
+   ]
+  },
+  {
+   "rank": 13,
+   "name": "Oblique incidence (parallel & perpendicular polarization) & Snell's law",
+   "module": 3,
+   "tier": "high",
+   "asked": 6,
+   "papers": 9,
+   "notes": [
+    {
+     "module": 3,
+     "pages": "",
+     "url": "https://drive.google.com/file/d/1xabEtJrqocuXSw0-JYWpWg-A0d96QvBI/view",
+     "file": null
+    }
+   ],
+   "marks": 67.5,
+   "past": [
+    {
+     "session": "Dec 2025",
+     "marks": 8,
+     "text": "Derive the expression for refraction and reflection coefficient of plane electromagnetic waves undergoing oblique incidence with vertical polarization (considering boundary separation)."
+    },
+    {
+     "session": "May 2024",
+     "marks": 8,
+     "text": "Derive the expression for reflection and transmission coefficients when a uniform plane electromagnetic wave is incident obliquely on a dielectric surface with parallel polarization."
+    },
+    {
+     "session": "Jun 2023",
+     "marks": 7,
+     "text": "Derive the expression for reflection and transmission coefficients when a uniform plane electromagnetic wave is incident obliquely on a dielectric surface with perpendicular polarization."
+    },
+    {
+     "session": "May 2023",
+     "marks": 7,
+     "text": "i) Explain Snell's law of refraction ii) Find the skin depth at a frequency of 1.6 MHz in aluminium where σ = 38.2 MS/m. Also find the propagation constant and wave velocity."
+    },
+    {
+     "session": "Jun 2022",
+     "marks": 7,
+     "text": "Derive the expression for reflection and transmission coefficients when a uniform plane electromagnetic wave is incident obliquely on a dielectric surface with perpendicular polarization."
+    },
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "What is Snell's law?"
+    },
+    {
+     "session": "Model paper",
+     "marks": 7,
+     "text": "Derive the expression for reflection coefficient for a wave of perpendicular polarization, travelling from one medium to another at oblique incidence."
+    },
+    {
+     "session": "Model paper",
+     "marks": 7,
+     "text": "Given two dielectric media, the first medium is free space and the second medium has ε_2 = 4ε_0 and μ = μ_0. Find the reflection coefficient for oblique incidence at θ_1 = 30° for i) perpendicular polarisation and ii) parallel polarisation."
+    }
+   ]
+  },
+  {
+   "rank": 14,
+   "name": "Vector calculus: gradient, divergence, curl, physical significance & directional derivative",
+   "module": 1,
+   "tier": "high",
+   "asked": 9,
+   "papers": 9,
+   "notes": [
+    {
+     "module": 1,
+     "pages": "",
+     "url": "https://drive.google.com/file/d/1YfLPmShPa03fGiNDdFu9RGx8etzv6PzT/view",
+     "file": null
+    }
+   ],
+   "marks": 64.5,
+   "past": [
+    {
+     "session": "Apr 2026",
+     "marks": 3,
+     "text": "Find the gradient of the scalar quantity U = x^2 y + xyz."
+    },
+    {
+     "session": "Apr 2026",
+     "marks": 7,
+     "text": "Compute Curl of F = 2 a_r + sin φ a_φ - 3 a_z."
+    },
+    {
+     "session": "Dec 2025",
+     "marks": 3,
+     "text": "A vector field is given by the following equation A = (y cos ax) a_x + (y + e^x) a_z. Find the curl of A at the origin."
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 4,
+     "text": "Given V = x^2 y + x y^2 + x z^2, (a) find the gradient of V, and (b) evaluate it at (1, -1, 2)."
+    },
+    {
+     "session": "May 2024",
+     "marks": 3,
+     "text": "Give the physical significance of Curl."
+    },
+    {
+     "session": "Jan 2024",
+     "marks": 3,
+     "text": "Find the vector projection of A = 2a_x + a_y - 2a_z on B = 5a_x - 10a_y + 3a_z."
+    },
+    {
+     "session": "Jun 2023",
+     "marks": 3,
+     "text": "Define divergence and state divergence theorem."
+    },
+    {
+     "session": "Jun 2023",
+     "marks": 7,
+     "text": "Given W = x^2 y^2 + xyz. Compute ∇W and the directional derivative dW/dl in the direction 3 a_x + 4 a_y + 12 a_z at (2, -1, 0)."
+    },
+    {
+     "session": "May 2023",
+     "marks": 3,
+     "text": "Determine the curl of the vector function F = x^2 y a_x + xz a_y + 2yz a_z. If G is a vector function equal to curl F. Also find divergence of G."
+    },
+    {
+     "session": "May 2023",
+     "marks": 7,
+     "text": "Find the nature of the following fields by determining divergence and curl i) F_1 = 30 a_x + 2xy a_y + 5xz^2 a_z ii) F_2 = 150/r^2 a_r + 10 a_φ."
+    },
+    {
+     "session": "Jun 2022",
+     "marks": 3,
+     "text": "Show that from the conservative property, the curl of a static electric field has zero value everywhere."
+    },
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "Define Curl of a vector field. Explain its physical significance."
+    },
+    {
+     "session": "Model paper",
+     "marks": 7,
+     "text": "Derive the equation for curl of a vector field in Cartesian coordinate system."
+    }
+   ]
+  },
+  {
+   "rank": 15,
+   "name": "Capacitance of coaxial cable (uniform & inhomogeneous dielectric) & two-wire line",
+   "module": 2,
+   "tier": "high",
+   "asked": 9,
+   "papers": 9,
+   "notes": [
+    {
+     "module": 2,
+     "pages": "",
+     "url": "https://drive.google.com/file/d/1Wbv-uJl7E6B3HZEuWJQVwpuXKMuhygN9/view",
+     "file": null
+    }
+   ],
+   "marks": 59,
+   "past": [
+    {
+     "session": "Apr 2026",
+     "marks": 7,
+     "text": "Prove that the capacitance of a coaxial capacitor with radii a and b for inner and outer conductors respectively is given by the expression C = 2πεl / ln(b/a)."
+    },
+    {
+     "session": "Dec 2025",
+     "marks": 10,
+     "text": "Derive the expression of capacitance and inductance of a coaxial cable."
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 7,
+     "text": "Define capacitance. Determine the capacitance of a two-wire transmission line."
+    },
+    {
+     "session": "May 2024",
+     "marks": 7,
+     "text": "Derive the expression for Capacitance of a Coaxial Cable."
+    },
+    {
+     "session": "Jan 2024",
+     "marks": 3,
+     "text": "Calculate the capacitance of 1 km length of an air-filled coaxial cable with inner diameter 6 mm and outer diameter 14 mm."
+    },
+    {
+     "session": "Jun 2023",
+     "marks": 6,
+     "text": "A cylindrical capacitor with a = 1.5 cm, and b = 4 cm has an inhomogeneous dielectric of ε_r = 10 ε_0 / r, where r is in cm. Calculate the capacitance per meter of the capacitor."
+    },
+    {
+     "session": "May 2023",
+     "marks": 3,
+     "text": "Calculate the capacitance of a coaxial cable 5 m long which has a conductor at the centre with radius 2 cm and a dielectric of ε_r = 7 for a thickness of 1 cm."
+    },
+    {
+     "session": "Jun 2022",
+     "marks": 7,
+     "text": "A cylindrical capacitor has radii a = 1 cm, and b = 2.5 cm. If the space between the plates is filled with an inhomogeneous dielectric with ε_r = (10 + r)/r, where r is in cm. Find the capacitance per meter of the capacitor."
+    },
+    {
+     "session": "Model paper",
+     "marks": 7,
+     "text": "Derive the expression of capacitance of two wire transmission line."
+    }
+   ]
+  },
+  {
+   "rank": 16,
+   "name": "Coulomb's law & electric field intensity due to point, line and surface charges",
+   "module": 1,
+   "tier": "high",
+   "asked": 6,
+   "papers": 9,
+   "notes": [
+    {
+     "module": 1,
+     "pages": "",
+     "url": "https://drive.google.com/file/d/1YfLPmShPa03fGiNDdFu9RGx8etzv6PzT/view",
+     "file": null
+    }
+   ],
+   "marks": 61,
+   "past": [
+    {
+     "session": "Apr 2026",
+     "marks": 7,
+     "text": "Point charges 5 nC and -2 nC are located at (2, 0, 4) and (-3, 0, 5) respectively. Calculate the electric force on a 1 nC charge located at (1, -3, 7) and the E at that point."
+    },
+    {
+     "session": "Dec 2025",
+     "marks": 6,
+     "text": "Point charges -0.3 μC and 0.5 μC are located at (25, -30, 15) and (-10, 8, 12) respectively. Find the electric field E (i) Origin (ii) P (15, -30, 5)."
+    },
+    {
+     "session": "Dec 2025",
+     "marks": 6,
+     "text": "Define Electric field intensity. Derive the equation for Electric field intensity at a distance 'r' from a point charge of Q coulombs."
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 7,
+     "text": "Point charges 5 nC and -2 nC are located at (2, 0, 4) and (-3, 0, 5) respectively. Calculate the force experienced and field on a 1 nC charge located at (1, -3, 7)."
+    },
+    {
+     "session": "Jun 2023",
+     "marks": 7,
+     "text": "A point charge of 100 pC is located at origin and the plane z = 5 m also carries a charge of 5 nC/m^2. Find E at point (1, 1, 1)."
+    },
+    {
+     "session": "May 2023",
+     "marks": 7,
+     "text": "Derive the expression for electric field intensity at a general point P due to an infinite straight line having charge density ρ_l C/m."
+    },
+    {
+     "session": "Jun 2022",
+     "marks": 7,
+     "text": "Point charges 5 nC and -2 nC are located at (2, 0, 4) and (-3, 0, 5) respectively. Calculate the electric force on a 1 nC charge located at (1, -3, 7) and the E at that point."
+    },
+    {
+     "session": "Jun 2022",
+     "marks": 7,
+     "text": "Determine the electric flux density D at (4, 0, -3) if there is a point charge -5π mC at (4, 0, 0) and a line charge 3π mC along y axis."
+    },
+    {
+     "session": "Jun 2022",
+     "marks": 7,
+     "text": "An infinite line charge lies along z-axis. Find the electric field intensity 'r' from the origin on the y-axis."
+    }
+   ]
+  },
+  {
+   "rank": 17,
+   "name": "Normal incidence: reflection & transmission coefficients at boundaries",
+   "module": 3,
+   "tier": "high",
+   "asked": 7,
+   "papers": 9,
+   "notes": [
+    {
+     "module": 3,
+     "pages": "",
+     "url": "https://drive.google.com/file/d/1xabEtJrqocuXSw0-JYWpWg-A0d96QvBI/view",
+     "file": null
+    }
+   ],
+   "marks": 56,
+   "past": [
+    {
+     "session": "Apr 2026",
+     "marks": 7,
+     "text": "Derive expressions for reflection coefficient and transmission coefficients for a plane electromagnetic wave at normal incident to a boundary."
+    },
+    {
+     "session": "Dec 2025",
+     "marks": 7,
+     "text": "Derive the expression for refraction and reflection coefficient of an electromagnetic wave incident normally on the boundary between two different regions."
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 3,
+     "text": "Compute the reflection coefficients of an electric field wave travelling in air and incident normally on a boundary between air and a dielectric having permittivity ε_r = 4 and permeability μ_r = 1."
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 8,
+     "text": "Derive the equation for transmission and reflection coefficients of an electromagnetic wave incident normally on the boundary between two different regions."
+    },
+    {
+     "session": "Jan 2024",
+     "marks": 7,
+     "text": "Obtain the expressions for reflection coefficient and transmission coefficient of plane wave when it is normally incident on the interface between two different dielectric boundaries."
+    },
+    {
+     "session": "Jun 2023",
+     "marks": 3,
+     "text": "An EM wave in free space is incident normally on a dielectric with ε_r = 5. Find the reflection and transmission coefficients."
+    },
+    {
+     "session": "May 2023",
+     "marks": 7,
+     "text": "Derive the expression of reflection and transmission coefficients when a uniform plane wave propagating in positive x-direction is incident normally to the surface of perfect dielectric."
+    },
+    {
+     "session": "Model paper",
+     "marks": 7,
+     "text": "Derive the equation for transmission and reflection coefficients of an electromagnetic wave incident normally on the boundary between two different regions."
+    }
+   ]
+  },
+  {
+   "rank": 18,
+   "name": "Energy stored in electrostatic and magnetostatic fields",
+   "module": 2,
+   "tier": "high",
+   "asked": 6,
+   "papers": 9,
+   "notes": [
+    {
+     "module": 2,
+     "pages": "",
+     "url": "https://drive.google.com/file/d/1Wbv-uJl7E6B3HZEuWJQVwpuXKMuhygN9/view",
+     "file": null
+    }
+   ],
+   "marks": 50,
+   "past": [
+    {
+     "session": "Apr 2026",
+     "marks": 7,
+     "text": "Prove that the energy stored in Magnetic field is given by the expression (1/2) μ H^2."
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 7,
+     "text": "Derive an expression for magnetic energy of a continuous distribution of current in a volume."
+    },
+    {
+     "session": "Jan 2024",
+     "marks": 7,
+     "text": "Derive the expression for energy stored in electric field."
+    },
+    {
+     "session": "Jun 2023",
+     "marks": 8,
+     "text": "Derive the expression for energy stored in a charge distribution and hence in an electric field."
+    },
+    {
+     "session": "Jun 2022",
+     "marks": 7,
+     "text": "Derive the expression for energy stored in electric field."
+    },
+    {
+     "session": "Model paper",
+     "marks": 7,
+     "text": "Show that the energy stored in a system of n point charges is given by W_E = (1/2) Σ Q_i V_i where V_i is the potential of the point charge Q_i."
+    }
+   ]
+  },
+  {
+   "rank": 19,
+   "name": "Wave polarization: linear, circular and elliptical polarization",
+   "module": 4,
+   "tier": "high",
+   "asked": 6,
+   "papers": 9,
+   "notes": [
+    {
+     "module": 4,
+     "pages": "",
+     "url": "https://drive.google.com/file/d/17RjDEbGFDq0rowOpL7LueUzyrfqCpiCq/view",
+     "file": null
+    }
+   ],
+   "marks": 29,
+   "past": [
+    {
+     "session": "Apr 2026",
+     "marks": 7,
+     "text": "What is polarization of electromagnetic waves? With figures, explain the different types of polarizations."
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 3,
+     "text": "Differentiate elliptical and circular polarisation."
+    },
+    {
+     "session": "May 2024",
+     "marks": 3,
+     "text": "Describe Linear, Circular and Elliptical Polarization."
+    },
+    {
+     "session": "May 2023",
+     "marks": 7,
+     "text": "What is polarisation? What are different types of polarisations?"
+    },
+    {
+     "session": "Jun 2022",
+     "marks": 3,
+     "text": "What is Wave polarization? What are the different types of polarisation?"
+    },
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "What is wave polarisation? What are the different types of polarisation?"
+    }
+   ]
+  },
+  {
+   "rank": 20,
+   "name": "Smith chart development: r-circles, x-circles & normalized impedance",
+   "module": 5,
+   "tier": "quick",
+   "asked": 3,
+   "papers": 9,
+   "notes": [
+    {
+     "module": 5,
+     "pages": "",
+     "url": "https://drive.google.com/file/d/130wmpyhIPssTb4ZYPPGDOEpDmz3AJE-v/view",
+     "file": null
+    }
+   ],
+   "marks": 23,
+   "past": [
+    {
+     "session": "Apr 2025",
+     "marks": 10,
+     "text": "Derive the expression for r circles and x circles in Smith chart."
+    },
+    {
+     "session": "Jun 2023",
+     "marks": 6,
+     "text": "From the equation for reflection coefficient, obtain the equation for the r-circles of the smith chart."
+    },
+    {
+     "session": "May 2023",
+     "marks": 7,
+     "text": "Derive the expression for r-circles and x-circles in Smith Chart."
+    }
+   ]
+  },
+  {
+   "rank": 21,
+   "name": "Ampere's circuital law (integral & point forms) & magnetic field H",
+   "module": 1,
+   "tier": "quick",
+   "asked": 6,
+   "papers": 9,
+   "notes": [
+    {
+     "module": 1,
+     "pages": "",
+     "url": "https://drive.google.com/file/d/1YfLPmShPa03fGiNDdFu9RGx8etzv6PzT/view",
+     "file": null
+    }
+   ],
+   "marks": 56,
+   "past": [
+    {
+     "session": "Apr 2026",
+     "marks": 7,
+     "text": "Compute the magnetic field intensity inside the inner conductor of a coaxial cable with radii a and b for inner and outer conductors and a thickness t for the outer conductor."
+    },
+    {
+     "session": "May 2024",
+     "marks": 4,
+     "text": "If the magnetic field intensity H in a region is, (3y - z) a_z + 2x a_y, Find the current density at the origin."
+    },
+    {
+     "session": "Jan 2024",
+     "marks": 3,
+     "text": "State and prove Ampere's Circuital Law for a time varying electromagnetic field."
+    },
+    {
+     "session": "May 2023",
+     "marks": 7,
+     "text": "State and prove Ampere's law and obtain its differential form."
+    },
+    {
+     "session": "Jun 2022",
+     "marks": 7,
+     "text": "A radial field H = (2.39 × 10^6 / r) cos φ a_r A/m exist in free space. Find the magnetic flux crossing the surface defined by 0 <= φ <= π/4 and 0 <= z <= 1 m."
+    },
+    {
+     "session": "Model paper",
+     "marks": 7,
+     "text": "Interpret the following: i) ∇ × B = μ_0 J  ii) ∇ × E = 0, where B and J stand for magnetic flux density and electric current density."
+    },
+    {
+     "session": "Model paper",
+     "marks": 7,
+     "text": "Apply Ampere's circuital law to the case of an infinitely long coaxial cable carrying a uniformly distributed total current I. Compute the magnetic field intensity existing in different parts of the cable."
+    }
+   ]
+  },
+  {
+   "rank": 22,
+   "name": "Equation of continuity & displacement current density",
+   "module": 2,
+   "tier": "quick",
+   "asked": 6,
+   "papers": 9,
+   "notes": [
+    {
+     "module": 2,
+     "pages": "",
+     "url": "https://drive.google.com/file/d/1Wbv-uJl7E6B3HZEuWJQVwpuXKMuhygN9/view",
+     "file": null
+    }
+   ],
+   "marks": 50,
+   "past": [
+    {
+     "session": "Dec 2025",
+     "marks": 4,
+     "text": "Find the frequency at which conduction current density and displacement current density are equal in a medium with σ = 2 × 10^4 S/m and ε_r = 80."
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 7,
+     "text": "Derive continuity equation from fundamental laws."
+    },
+    {
+     "session": "May 2024",
+     "marks": 10,
+     "text": "Derive the expression for equation of continuity. Describe how Ampere's law is modified by the equation of continuity."
+    },
+    {
+     "session": "Jan 2024",
+     "marks": 6,
+     "text": "From fundamental laws, derive the continuity equation for current."
+    },
+    {
+     "session": "Jun 2023",
+     "marks": 3,
+     "text": "What are the equations representing the governing laws for time-varying electric and magnetic fields."
+    },
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "A Parallel plate capacitor with plate area of 5 cm^2 and a plate separation of 3 mm has a voltage 50 sin(10^3 t) Volt applied to its plates. Calculate the displacement current assuming ε = 2ε_0."
+    },
+    {
+     "session": "Model paper",
+     "marks": 7,
+     "text": "Derive continuity equation from fundamental laws."
+    }
+   ]
+  },
+  {
+   "rank": 23,
+   "name": "Plane wave propagation in lossy dielectric media (α, β, loss tangent, η)",
+   "module": 3,
+   "tier": "quick",
+   "asked": 5,
+   "papers": 9,
+   "notes": [
+    {
+     "module": 3,
+     "pages": "",
+     "url": "https://drive.google.com/file/d/1xabEtJrqocuXSw0-JYWpWg-A0d96QvBI/view",
+     "file": null
+    }
+   ],
+   "marks": 30,
+   "past": [
+    {
+     "session": "Apr 2026",
+     "marks": 7,
+     "text": "Show that the value of phase constant in a lossy medium is given by the expression β = ω sqrt((με / 2) (Figure: sqrt(1 + (σ / (ωε))^2) + 1))."
+    },
+    {
+     "session": "May 2024",
+     "marks": 10,
+     "text": "A lossy dielectric is characterised by ε_r = 2.5, μ_r = 4 and σ = 10^-3 mho/m at 10 MHz. Let E_s = 20 e^(-γz) a_y V/m at z = 0. Find the following parameters at 10^8 Hz for a uniform plane wave: (a) Attenuation constant (b) Phase constant (c) Velocity of propagation (d) Wavelength (e) Intrinsic impedance (f) Magnetic field intensity H_s (g) Electric field intensity E(x=2, y=3, z=4, t=10 ns)."
+    },
+    {
+     "session": "Jan 2024",
+     "marks": 3,
+     "text": "What is the expression for propagation constant for general unbounded medium? What will be the values of the ratio (σ/(ωε)) for good-dielectric and good-conducting medium?"
+    },
+    {
+     "session": "May 2023",
+     "marks": 3,
+     "text": "For a lossy dielectric medium μ_r = 1, ε_r = 48, σ = 20 S/m. Calculate the loss tangent and intrinsic impedance at a frequency of 16 GHz."
+    },
+    {
+     "session": "Model paper",
+     "marks": 7,
+     "text": "In a lossy dielectric medium, characteristic impedance of the medium is 173 + j100 Ω. Expression of Magnetic field of a plane wave is given by 10 e^(-αx) cos(ωt - 0.5x) a_z A/m. Find: i. Direction of propagation ii. Loss tangent iii. Attenuation constant iv. Phase constant v. Skin depth."
+    }
+   ]
+  },
+  {
+   "rank": 24,
+   "name": "Transmission lines as circuit elements (L, C) & quarter-wave / half-wave transformers",
+   "module": 5,
+   "tier": "quick",
+   "asked": 4,
+   "papers": 9,
+   "notes": [
+    {
+     "module": 5,
+     "pages": "",
+     "url": "https://drive.google.com/file/d/130wmpyhIPssTb4ZYPPGDOEpDmz3AJE-v/view",
+     "file": null
+    }
+   ],
+   "marks": 22,
+   "past": [
+    {
+     "session": "May 2024",
+     "marks": 3,
+     "text": "Describe how line section of a transmission line is used as circuit elements in high frequency applications."
+    },
+    {
+     "session": "Jun 2023",
+     "marks": 3,
+     "text": "What is a quarter-wave transformer?"
+    },
+    {
+     "session": "Jun 2022",
+     "marks": 3,
+     "text": "Differentiate between half wave transformer and quarter wave transformer."
+    },
+    {
+     "session": "Jun 2022",
+     "marks": 7,
+     "text": "Using transmission line impedance equation, obtain the conditions for the line to behave as the following circuit elements (i) purely resistive (ii) having only capacitive reactance and (iii) only inductive reactance. Also give expressions for the circuit elements."
+    },
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "How a quarter wave dissipationless line can be used for impedance matching?"
+    }
+   ]
+  },
+  {
+   "rank": 25,
+   "name": "Scalar and vector magnetic potentials (B = ∇ × A)",
+   "module": 2,
+   "tier": "quick",
+   "asked": 6,
+   "papers": 9,
+   "notes": [
+    {
+     "module": 2,
+     "pages": "",
+     "url": "https://drive.google.com/file/d/1Wbv-uJl7E6B3HZEuWJQVwpuXKMuhygN9/view",
+     "file": null
+    }
+   ],
+   "marks": 32,
+   "past": [
+    {
+     "session": "Apr 2026",
+     "marks": 3,
+     "text": "Explain the concept of Magnetic Vector Potential."
+    },
+    {
+     "session": "May 2024",
+     "marks": 3,
+     "text": "Define Magnetic Vector Potential and give relationship between Scalar and Magnetic Vector Potential."
+    },
+    {
+     "session": "Jun 2023",
+     "marks": 6,
+     "text": "Define magnetic scalar and vector potentials, stating the conditions under which each of them exist."
+    },
+    {
+     "session": "May 2023",
+     "marks": 3,
+     "text": "Given magnetic vector potential A = 10 sin θ a_θ in spherical coordinate system, find the magnetic flux density at (2, π/2, 0)."
+    },
+    {
+     "session": "Jun 2022",
+     "marks": 3,
+     "text": "Distinguish between scalar potential and vector potential."
+    },
+    {
+     "session": "Model paper",
+     "marks": 7,
+     "text": "Define vector magnetic potential and show that B = ∇ × A, where B is the magnetic flux density and A is the vector magnetic potential at any point."
+    }
+   ]
+  },
+  {
+   "rank": 26,
+   "name": "Brewster's angle (polarizing angle): derivation & calculation",
+   "module": 3,
+   "tier": "quick",
+   "asked": 5,
+   "papers": 9,
+   "notes": [
+    {
+     "module": 3,
+     "pages": "",
+     "url": "https://drive.google.com/file/d/1xabEtJrqocuXSw0-JYWpWg-A0d96QvBI/view",
+     "file": null
+    }
+   ],
+   "marks": 23,
+   "past": [
+    {
+     "session": "Apr 2026",
+     "marks": 3,
+     "text": "Explain the relationship between Brewster's angle and the reflection coefficient in connection with electromagnetic waves."
+    },
+    {
+     "session": "Dec 2025",
+     "marks": 7,
+     "text": "Derive Brewster angle. A parallel-polarized plane wave is incident from air onto a dielectric medium with ε_r = 9 at the Brewster angle. What is the refraction angle?"
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 7,
+     "text": "Derive the expression for Brewster angle for parallel polarised wave."
+    },
+    {
+     "session": "May 2024",
+     "marks": 3,
+     "text": "State Brewster's law. Calculate the Brewster angle for a quartz of dielectric constant 2.3."
+    },
+    {
+     "session": "Jun 2022",
+     "marks": 3,
+     "text": "Why the Brewster angle is also called the polarizing angle?"
+    }
+   ]
+  },
+  {
+   "rank": 27,
+   "name": "Coordinate systems: Cartesian, cylindrical & spherical transformations, differential elements",
+   "module": 1,
+   "tier": "quick",
+   "asked": 4,
+   "papers": 9,
+   "notes": [
+    {
+     "module": 1,
+     "pages": "",
+     "url": "https://drive.google.com/file/d/1YfLPmShPa03fGiNDdFu9RGx8etzv6PzT/view",
+     "file": null
+    }
+   ],
+   "marks": 12,
+   "past": [
+    {
+     "session": "Apr 2026",
+     "marks": 3,
+     "text": "Write the expression for differential length, differential surface area, and differential volume in the spherical coordinate system."
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 3,
+     "text": "A circular cylinder of radius r = 5 cm is concentric with the z-axis and extends between z = -3 cm and 3 cm. Find the volume of the cylinder."
+    },
+    {
+     "session": "May 2024",
+     "marks": 3,
+     "text": "Convert the point A (2, -1, -3) to cylindrical coordinate system and spherical coordinate system."
+    },
+    {
+     "session": "Jun 2023",
+     "marks": 3,
+     "text": "Write all equations for transforming a vector field from cylindrical to rectangular coordinates."
+    }
+   ]
+  },
+  {
+   "rank": 28,
+   "name": "Inductance of coaxial cable & two-wire transmission line",
+   "module": 2,
+   "tier": "quick",
+   "asked": 5,
+   "papers": 9,
+   "notes": [
+    {
+     "module": 2,
+     "pages": "",
+     "url": "https://drive.google.com/file/d/1Wbv-uJl7E6B3HZEuWJQVwpuXKMuhygN9/view",
+     "file": null
+    }
+   ],
+   "marks": 21,
+   "past": [
+    {
+     "session": "Dec 2025",
+     "marks": 10,
+     "text": "Derive the expression of capacitance and inductance of a coaxial cable."
+    },
+    {
+     "session": "Apr 2025",
+     "marks": 3,
+     "text": "Derive the expression for the inductance of a coaxial cable."
+    },
+    {
+     "session": "Jun 2023",
+     "marks": 3,
+     "text": "Derive the expression for the inductance of a coaxial cable."
+    },
+    {
+     "session": "May 2023",
+     "marks": 7,
+     "text": "Derive the expression for inductance of a two wire transmission line."
+    },
+    {
+     "session": "Jun 2022",
+     "marks": 3,
+     "text": "Calculate the inductance per unit length of an air-filled coaxial cable with inner diameter 6 mm and outer diameter 18 mm."
+    }
+   ]
+  }
+ ],
+ "predicted": {
+  "A": [
+   {
+    "n": "1",
+    "text": "A point charge of 6 nC is located at origin in free space. Find the potential difference between the points P_1 (0.2, -0.4, 0.4) and P_2 (1, 0, 0).",
+    "marks": 3,
+    "seen": [
+     "Jan 2024 ECT302"
+    ],
+    "topic_rank": 10
+   },
+   {
+    "n": "2",
+    "text": "Show that from the conservative property, the curl of a static electric field has zero value everywhere.",
+    "marks": 3,
+    "seen": [
+     "Jun 2022 ECT302"
+    ],
+    "topic_rank": 14
+   },
+   {
+    "n": "3",
+    "text": "Derive Maxwell's equation in Integral form from Faradays Law.",
+    "marks": 3,
+    "seen": [
+     "Apr 2026 ECT302"
+    ],
+    "topic_rank": 8
+   },
+   {
+    "n": "4",
+    "text": "Calculate the capacitance of a coaxial cable 5 m long which has a conductor at the centre with radius 2 cm and a dielectric of ε_r = 7 for a thickness of 1 cm.",
+    "marks": 3,
+    "seen": [
+     "May 2023 ECT302"
+    ],
+    "topic_rank": 15
+   },
+   {
+    "n": "5",
+    "text": "The skin depth of Cu at 3 GHz is 2 μm. Calculate the skin depth at 3 GHz for another conductor whose conductivity is 1/10 times that of Cu.",
+    "marks": 3,
+    "seen": [
+     "Jun 2022 ECT302"
+    ],
+    "topic_rank": 4
+   },
+   {
+    "n": "6",
+    "text": "What is Skin Depth? Prove that skin depth is inversely proportional to the square root of the frequency of operation.",
+    "marks": 3,
+    "seen": [
+     "Apr 2026 ECT302"
+    ],
+    "topic_rank": 4
+   },
+   {
+    "n": "7",
+    "text": "A transmission line has a characteristic impedance of 50 Ω and a resistance of 0.1 Ω/m. If the line is distortion less, find the attenuation constant (in Np/m).",
+    "marks": 3,
+    "seen": [
+     "Apr 2025 ECT302"
+    ],
+    "topic_rank": 1
+   },
+   {
+    "n": "8",
+    "text": "Draw the circuit of small section of transmission line of differential length and label the circuit parameters.",
+    "marks": 3,
+    "seen": [
+     "Dec 2025 ECT302"
+    ],
+    "topic_rank": 1
+   },
+   {
+    "n": "9",
+    "text": "Give the dominant modes for TE and TM modes in a rectangular waveguide, with reason derive the expressions for cut off frequency for dominant mode.",
+    "marks": 3,
+    "seen": [
+     "Jun 2022 ECT302"
+    ],
+    "topic_rank": 2
+   },
+   {
+    "n": "10",
+    "text": "A rectangular waveguide with dimensions 5 x 3 cm operates at 10 GHz. Find f_c, λ_c and λ_g for the dominant mode.",
+    "marks": 3,
+    "seen": [
+     "Jan 2024 ECT302"
+    ],
+    "topic_rank": 2
+   }
+  ],
+  "B": [
+   {
+    "module": 1,
+    "options": [
+     [
+      {
+       "n": "11a",
+       "text": "Given D = 2xy a_x + x^2 a_y C/m^2 in Cartesian coordinates. Verify Gauss divergence theorem for volume enclosed by 0 <= x <= 1, 0 <= y <= 2 and 0 <= z <= 3.",
+       "marks": 8,
+       "seen": [
+        "Jun 2023 ECT302"
+       ],
+       "topic_rank": 3
+      },
+      {
+       "n": "11b",
+       "text": "Derive Poisson's and Laplace's equations in electrostatics.",
+       "marks": 6,
+       "seen": [
+        "Jun 2023 ECT302"
+       ],
+       "topic_rank": 10
+      }
+     ],
+     [
+      {
+       "n": "12a",
+       "text": "Derive the equation for curl of a vector field in Cartesian coordinate system.",
+       "marks": 7,
+       "seen": [
+        "Model paper"
+       ],
+       "topic_rank": 14
+      },
+      {
+       "n": "12b",
+       "text": "A Spherical volume charge distribution is given by ρ = ρ_0 (1 - r^2 / a^2) for r <= a, and ρ = 0 for r > a. Find the electric field intensity E; i) inside and ii) outside the charge distribution.",
+       "marks": 7,
+       "seen": [
+        "Model paper"
+       ],
+       "topic_rank": 3
+      }
+     ]
+    ]
+   },
+   {
+    "module": 2,
+    "options": [
+     [
+      {
+       "n": "13a",
+       "text": "Define vector magnetic potential and show that B = ∇ × A, where B is the magnetic flux density and A is the vector magnetic potential at any point.",
+       "marks": 7,
+       "seen": [
+        "Model paper"
+       ],
+       "topic_rank": 25
+      },
+      {
+       "n": "13b",
+       "text": "State and prove boundary conditions for E and H in accordance with Maxwell's equations.",
+       "marks": 7,
+       "seen": [
+        "Model paper"
+       ],
+       "topic_rank": 5
+      }
+     ],
+     [
+      {
+       "n": "14a",
+       "text": "Derive the electromagnetic wave equation in a lossy dielectric medium.",
+       "marks": 8,
+       "seen": [
+        "Jan 2024 ECT302"
+       ],
+       "topic_rank": 8
+      },
+      {
+       "n": "14b",
+       "text": "From fundamental laws, derive the continuity equation for current.",
+       "marks": 6,
+       "seen": [
+        "Jan 2024 ECT302"
+       ],
+       "topic_rank": 22
+      }
+     ]
+    ]
+   },
+   {
+    "module": 3,
+    "options": [
+     [
+      {
+       "n": "15a",
+       "text": "Derive the expression for reflection coefficient for a wave of perpendicular polarization, travelling from one medium to another at oblique incidence.",
+       "marks": 7,
+       "seen": [
+        "Model paper"
+       ],
+       "topic_rank": 13
+      },
+      {
+       "n": "15b",
+       "text": "In a lossy dielectric medium, characteristic impedance of the medium is 173 + j100 Ω. Expression of Magnetic field of a plane wave is given by 10 e^(-αx) cos(ωt - 0.5x) a_z A/m. Find: i. Direction of propagation ii. Loss tangent iii. Attenuation constant iv. Phase constant v. Skin depth.",
+       "marks": 7,
+       "seen": [
+        "Model paper"
+       ],
+       "topic_rank": 4
+      }
+     ],
+     [
+      {
+       "n": "16a",
+       "text": "Show that the electric field leads magnetic field by 45°, when an electromagnetic wave propagates in a good conducting medium.",
+       "marks": 7,
+       "seen": [
+        "Jun 2022 ECT302"
+       ],
+       "topic_rank": 4
+      },
+      {
+       "n": "16b",
+       "text": "The magnetic field component of an EM wave propagating through a non-magnetic dielectric medium is given by H = 6 cos(2 × 10^8 t - 6x) a_y A/m. Determine the permittivity of the medium and the electric field intensity.",
+       "marks": 7,
+       "seen": [
+        "Jun 2022 ECT302"
+       ],
+       "topic_rank": 9
+      }
+     ]
+    ]
+   },
+   {
+    "module": 4,
+    "options": [
+     [
+      {
+       "n": "17a",
+       "text": "Derive standard Transmission line equations.",
+       "marks": 7,
+       "seen": [
+        "Model paper"
+       ],
+       "topic_rank": 1
+      },
+      {
+       "n": "17b",
+       "text": "Given two dielectric media, the first medium is free space and the second medium has ε_2 = 4ε_0 and μ = μ_0. Find the reflection coefficient for oblique incidence at θ_1 = 30° for i) perpendicular polarisation and ii) parallel polarisation.",
+       "marks": 7,
+       "seen": [
+        "Model paper"
+       ],
+       "topic_rank": 13
+      }
+     ],
+     [
+      {
+       "n": "18a",
+       "text": "Derive the expression for power flow density for an electromagnetic wave. Also obtain the expression for the time average of the power flow density.",
+       "marks": 7,
+       "seen": [
+        "Jun 2022 ECT302"
+       ],
+       "topic_rank": 11
+      },
+      {
+       "n": "18b",
+       "text": "A transmission line has the following constants, R = 10.4 Ω/m, L = 3.66 mH/m, C = 0.00835 μF/m and G = 0.08 μmho/m. Calculate Z_0, α, β and v_p, at ω = 5000 rad/s.",
+       "marks": 7,
+       "seen": [
+        "Jun 2022 ECT302"
+       ],
+       "topic_rank": 1
+      }
+     ]
+    ]
+   },
+   {
+    "module": 5,
+    "options": [
+     [
+      {
+       "n": "19a",
+       "text": "Derive the expression for r circles and x circles in Smith chart.",
+       "marks": 10,
+       "seen": [
+        "Apr 2025 ECT302"
+       ],
+       "topic_rank": 20
+      },
+      {
+       "n": "19b",
+       "text": "A rectangular waveguide of internal dimensions (a = 4 cm and b = 3 cm) is to be operated in TE11 mode. Find the minimum operating frequency.",
+       "marks": 4,
+       "seen": [
+        "Apr 2025 ECT302"
+       ],
+       "topic_rank": 2
+      }
+     ],
+     [
+      {
+       "n": "20a",
+       "text": "A 50 + j200 Ω load is connected to a 100 Ω lossless transmission line. Using smith chart, find i. Reflection coefficient at load ii. VSWR iii. Load admittance.",
+       "marks": 7,
+       "seen": [
+        "Model paper"
+       ],
+       "topic_rank": 7
+      },
+      {
+       "n": "20b",
+       "text": "Derive the expression for Electric and magnetic field intensities for TM mode of propagation of rectangular waveguide.",
+       "marks": 7,
+       "seen": [
+        "Model paper"
+       ],
+       "topic_rank": 12
+      }
+     ]
+    ]
+   }
+  ]
+ },
+ "backup": {
+  "A": [
+   {
+    "n": "1",
+    "text": "Determine the curl of the vector function F = x^2 y a_x + xz a_y + 2yz a_z. If G is a vector function equal to curl F. Also find divergence of G.",
+    "marks": 3,
+    "seen": [
+     "May 2023 ECT302"
+    ],
+    "topic_rank": 14
+   },
+   {
+    "n": "2",
+    "text": "State and prove Ampere's Circuital Law for a time varying electromagnetic field.",
+    "marks": 3,
+    "seen": [
+     "Jan 2024 ECT302"
+    ],
+    "topic_rank": 21
+   },
+   {
+    "n": "3",
+    "text": "Calculate the capacitance of 1 km length of an air-filled coaxial cable with inner diameter 6 mm and outer diameter 14 mm.",
+    "marks": 3,
+    "seen": [
+     "Jan 2024 ECT302"
+    ],
+    "topic_rank": 15
+   },
+   {
+    "n": "4",
+    "text": "A Parallel plate capacitor with plate area of 5 cm^2 and a plate separation of 3 mm has a voltage 50 sin(10^3 t) Volt applied to its plates. Calculate the displacement current assuming ε = 2ε_0.",
+    "marks": 3,
+    "seen": [
+     "Model paper"
+    ],
+    "topic_rank": 22
+   },
+   {
+    "n": "5",
+    "text": "Find the skin depth of a Copper material with ε_r = 5 and frequency of propagation is 2 MHz in z-direction.",
+    "marks": 3,
+    "seen": [
+     "Jan 2024 ECT302"
+    ],
+    "topic_rank": 4
+   },
+   {
+    "n": "6",
+    "text": "In free space, Expression of Electric field of a plane wave is given by E = 50 cos(10^8 t - βx) a_y. Find intrinsic impedance and attenuation constant and phase constant.",
+    "marks": 3,
+    "seen": [
+     "Dec 2025 ECT302"
+    ],
+    "topic_rank": 9
+   },
+   {
+    "n": "7",
+    "text": "If Z_oc and Z_sc denote input impedance if a transmission line is terminated by open and a short circuit loads respectively, prove that Z_oc Z_sc = Z_0^2 where Z_0 is the characteristic impedance.",
+    "marks": 3,
+    "seen": [
+     "Jun 2022 ECT302"
+    ],
+    "topic_rank": 6
+   },
+   {
+    "n": "8",
+    "text": "A lossless 50 Ω transmission line is terminated in a load with Z_L = (50 + j25) Ω. Calculate reflection coefficient and standing wave ratio.",
+    "marks": 3,
+    "seen": [
+     "May 2023 ECT302"
+    ],
+    "topic_rank": 6
+   },
+   {
+    "n": "9",
+    "text": "A 50 Ω transmission line is terminated in a load with Z_L = (50 + j25) Ω. Compute the normalized impedance to represent this Z_L on a Smith chart.",
+    "marks": 3,
+    "seen": [
+     "Apr 2026 ECT302"
+    ],
+    "topic_rank": 7
+   },
+   {
+    "n": "10",
+    "text": "Explain term wave impedance in a waveguide. Compare the wave impedance of TE and TM waves.",
+    "marks": 3,
+    "seen": [
+     "Jun 2023 ECT302"
+    ],
+    "topic_rank": 2
+   }
+  ],
+  "B": [
+   {
+    "module": 1,
+    "options": [
+     [
+      {
+       "n": "11a",
+       "text": "Point charges -0.3 μC and 0.5 μC are located at (25, -30, 15) and (-10, 8, 12) respectively. Find the electric field E (i) Origin (ii) P (15, -30, 5).",
+       "marks": 6,
+       "seen": [
+        "Dec 2025 ECT302"
+       ],
+       "topic_rank": 16
+      },
+      {
+       "n": "11b",
+       "text": "Given the potential V = 50 (sin θ / r^2) in free space: (i) Determine whether V satisfies Laplace's equation. (ii) Find total charge stored inside the spherical shell 1 < r < 2.",
+       "marks": 8,
+       "seen": [
+        "Dec 2025 ECT302"
+       ],
+       "topic_rank": 10
+      }
+     ],
+     [
+      {
+       "n": "12a",
+       "text": "Find the nature of the following fields by determining divergence and curl i) F_1 = 30 a_x + 2xy a_y + 5xz^2 a_z ii) F_2 = 150/r^2 a_r + 10 a_φ.",
+       "marks": 7,
+       "seen": [
+        "May 2023 ECT302"
+       ],
+       "topic_rank": 14
+      },
+      {
+       "n": "12b",
+       "text": "Derive the expression for electric field intensity at a general point P due to an infinite straight line having charge density ρ_l C/m.",
+       "marks": 7,
+       "seen": [
+        "May 2023 ECT302"
+       ],
+       "topic_rank": 16
+      }
+     ]
+    ]
+   },
+   {
+    "module": 2,
+    "options": [
+     [
+      {
+       "n": "13a",
+       "text": "Derive the expression of capacitance of two wire transmission line.",
+       "marks": 7,
+       "seen": [
+        "Model paper"
+       ],
+       "topic_rank": 15
+      },
+      {
+       "n": "13b",
+       "text": "Show that the energy stored in a system of n point charges is given by W_E = (1/2) Σ Q_i V_i where V_i is the potential of the point charge Q_i.",
+       "marks": 7,
+       "seen": [
+        "Model paper"
+       ],
+       "topic_rank": 18
+      }
+     ],
+     [
+      {
+       "n": "14a",
+       "text": "A cylindrical capacitor has radii a = 1 cm, and b = 2.5 cm. If the space between the plates is filled with an inhomogeneous dielectric with ε_r = (10 + r)/r, where r is in cm. Find the capacitance per meter of the capacitor.",
+       "marks": 7,
+       "seen": [
+        "Jun 2022 ECT302"
+       ],
+       "topic_rank": 15
+      },
+      {
+       "n": "14b",
+       "text": "A radial field H = (2.39 × 10^6 / r) cos φ a_r A/m exist in free space. Find the magnetic flux crossing the surface defined by 0 <= φ <= π/4 and 0 <= z <= 1 m.",
+       "marks": 7,
+       "seen": [
+        "Jun 2022 ECT302"
+       ],
+       "topic_rank": 21
+      }
+     ]
+    ]
+   },
+   {
+    "module": 3,
+    "options": [
+     [
+      {
+       "n": "15a",
+       "text": "Derive Brewster angle. A parallel-polarized plane wave is incident from air onto a dielectric medium with ε_r = 9 at the Brewster angle. What is the refraction angle?",
+       "marks": 7,
+       "seen": [
+        "Dec 2025 ECT302"
+       ],
+       "topic_rank": 26
+      },
+      {
+       "n": "15b",
+       "text": "Derive the expression for refraction and reflection coefficient of an electromagnetic wave incident normally on the boundary between two different regions.",
+       "marks": 7,
+       "seen": [
+        "Dec 2025 ECT302"
+       ],
+       "topic_rank": 17
+      }
+     ],
+     [
+      {
+       "n": "16a",
+       "text": "Using wave equations in free space, show that the ratio of electric field intensity to magnetic field intensity is impedance and find its expression.",
+       "marks": 7,
+       "seen": [
+        "Jun 2023 ECT302"
+       ],
+       "topic_rank": 9
+      },
+      {
+       "n": "16b",
+       "text": "Show that the value of phase constant in a lossy medium is given by the expression β = ω sqrt((με / 2) (Figure: sqrt(1 + (σ / (ωε))^2) + 1)).",
+       "marks": 7,
+       "seen": [
+        "Apr 2026 ECT302"
+       ],
+       "topic_rank": 23
+      }
+     ]
+    ]
+   },
+   {
+    "module": 4,
+    "options": [
+     [
+      {
+       "n": "17a",
+       "text": "Define transmission line equations and obtain an expression for characteristic impedance and propagation constant.",
+       "marks": 7,
+       "seen": [
+        "Jun 2022 ECT302"
+       ],
+       "topic_rank": 1
+      },
+      {
+       "n": "17b",
+       "text": "In a non-magnetic medium, find (i) ε_r, η (ii) time average power density carried by the wave and (iii) total power crossing 100 cm^2 of plane 2x + y = 5, if the field E = 4 sin(2π × 10^7 t - 0.8x) a_z V/m is passing through this medium.",
+       "marks": 7,
+       "seen": [
+        "Jun 2022 ECT302"
+       ],
+       "topic_rank": 11
+      }
+     ],
+     [
+      {
+       "n": "18a",
+       "text": "Derive the expression of input impedance due to a transmission line terminated by a load Z_L.",
+       "marks": 7,
+       "seen": [
+        "May 2023 ECT302"
+       ],
+       "topic_rank": 6
+      },
+      {
+       "n": "18b",
+       "text": "What is polarisation? What are different types of polarisations?",
+       "marks": 7,
+       "seen": [
+        "May 2023 ECT302"
+       ],
+       "topic_rank": 19
+      }
+     ]
+    ]
+   },
+   {
+    "module": 5,
+    "options": [
+     [
+      {
+       "n": "19a",
+       "text": "Explain the following terms. i) Dominant mode (ii) Cut off frequency iii) Group velocity and phase velocity (iv) Degenerate modes.",
+       "marks": 7,
+       "seen": [
+        "Jun 2022 ECT302"
+       ],
+       "topic_rank": 2
+      },
+      {
+       "n": "19b",
+       "text": "Using transmission line impedance equation, obtain the conditions for the line to behave as the following circuit elements (i) purely resistive (ii) having only capacitive reactance and (iii) only inductive reactance. Also give expressions for the circuit elements.",
+       "marks": 7,
+       "seen": [
+        "Jun 2022 ECT302"
+       ],
+       "topic_rank": 24
+      }
+     ],
+     [
+      {
+       "n": "20a",
+       "text": "Obtain the input impedances for open circuited and short-circuited transmission lines. How they relate to characteristic impedance of the line.",
+       "marks": 6,
+       "seen": [
+        "May 2024 ECT302"
+       ],
+       "topic_rank": 6
+      },
+      {
+       "n": "20b",
+       "text": "A standard air-filled rectangular waveguide with dimensions a = 8.636 cm, b = 4.318 cm is fed by a 4 GHz carrier. Determine whether TE10 mode and TM11 mode will be propagated. If so, calculate the phase velocity and the group velocity for each mode.",
+       "marks": 8,
+       "seen": [
+        "May 2024 ECT302"
+       ],
+       "topic_rank": 2
+      }
+     ]
+    ]
+   }
+  ]
+ },
+ "module_notes": [
+  {
+   "module": 4,
+   "text": "Ranking adds little in this module: study the whole module."
+  },
+  {
+   "module": 5,
+   "text": "Ranking adds little in this module: study the whole module."
+  }
+ ],
+ "confidence": {
+  "papers_used": [
+   "Model paper",
+   "Jun 2022 ECT302",
+   "May 2023 ECT302",
+   "Jun 2023 ECT302",
+   "Jan 2024 ECT302",
+   "May 2024 ECT302",
+   "Apr 2025 ECT302",
+   "Dec 2025 ECT302",
+   "Apr 2026 ECT302"
+  ],
+  "basis": "backtest",
+  "backtest": {
+   "20%": {
+    "mean": 0.43333333333333335,
+    "worst": 0.31,
+    "random": 0.293625
+   },
+   "30%": {
+    "mean": 0.5433333333333333,
+    "worst": 0.46,
+    "random": 0.4194583333333333
+   },
+   "40%": {
+    "mean": 0.7,
+    "worst": 0.6,
+    "random": 0.5400583333333333
+   },
+   "50%": {
+    "mean": 0.7816666666666667,
+    "worst": 0.74,
+    "random": 0.6162
+   },
+   "60%": {
+    "mean": 0.8633333333333333,
+    "worst": 0.81,
+    "random": 0.707475
+   },
+   "70%": {
+    "mean": 0.9166666666666666,
+    "worst": 0.89,
+    "random": 0.80955
+   },
+   "80%": {
+    "mean": 0.945,
+    "worst": 0.91,
+    "random": 0.8945416666666667
+   }
+  },
+  "counts": {
+   "papers": 9,
+   "questions": 270
+  }
+ },
+ "pdf": {
+  "set1": "/pdf/ECT302-set1.pdf",
+  "set2": "/pdf/ECT302-set2.pdf"
+ },
+ "practice": {
+  "basis": "same-course practice",
+  "sources": [],
+  "uncovered": [
+   {
+    "module": 1,
+    "topics": [
+     {
+      "rank": 27,
+      "name": "Coordinate systems: Cartesian, cylindrical & spherical transformations, differential elements"
+     }
+    ]
+   },
+   {
+    "module": 2,
+    "topics": [
+     {
+      "rank": 28,
+      "name": "Inductance of coaxial cable & two-wire transmission line"
+     }
+    ]
+   }
+  ]
+ }
+}
