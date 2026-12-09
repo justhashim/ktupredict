@@ -48,6 +48,10 @@ class GarbleTests(unittest.TestCase):
         self.assertTrue(is_clean("Express the derivative in terms of parameters where w = 4 ln y and x = ln(r + 1).", V_CN))
         self.assertTrue(is_clean("Foods A and B contain 15 gm and 30 gm of protein, needing 150 gm.", V_CN))
 
+    def test_physics_units_and_terms_allowed(self):
+        self.assertTrue(is_clean("A silicon diode with reverse saturation current 10 nA at kT = 0.026 eV and 2 mA.", V_CN))
+        self.assertTrue(is_clean("For Pb at 4.2 K and a 10 nm well with electron mass 9.1 kg, find de Broglie ac and dc rectification.", V_CN))
+
 
 class TranscriberNoteTests(unittest.TestCase):
     def test_meta_brackets_removed(self):
