@@ -1,5 +1,14 @@
 [
  {
+  "id": "2026-12-09-gymat101",
+  "date": "2026-12-09",
+  "kind": "course",
+  "code": "GYMAT101",
+  "name": "Mathematics for Electrical Science and Physical Science - 1",
+  "text": "important topics and 2 practice papers",
+  "url": "/GYMAT101/"
+ },
+ {
   "id": "2026-12-09-ect302",
   "date": "2026-12-09",
   "kind": "course",
