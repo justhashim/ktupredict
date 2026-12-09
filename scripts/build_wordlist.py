@@ -19,9 +19,13 @@ and any all add age ago aid aim air bad bit big box boy but buy can car cat cut 
 end eye far few fit for fix fly get god got gun had has her him his hit hot how its job key kid law lay
 led leg let lie lot low man map may met mix new nor not now odd off old one our out own pay per put ran
 raw red rid rs run say see set she sit six sky sum sun ten the too top try two use via war was way who why
-win won yes yet you zero ii iv vi ix xi pi ln gm ac dc de ev im kg kt ma na nm pb vm
+win won yes yet you zero ii iii iv vi ix xi pi ln gm ac dc de ev im kg kt ma na nm pb vm
+cm mm km hz khz mhz ghz mh pf nc mc np ns rad mho sin cos tan cu oc sc xy xz yz xyz dl dw vt non fed
 """
-EXTRA = "rectification"
+EXTRA = (
+    "rectification airline attenuated characterised concentric conductivity densities intensities "
+    "microwave neper nonmagnetic ohms ordinate ordinates oven permeability permittivity polarised stainless"
+)
 OUT = Path(__file__).resolve().parent.parent / "exporter" / "data" / "common_words.txt"
 
 
