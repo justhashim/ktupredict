@@ -1247,6 +1247,7 @@
   "name": "Physics for Electrical Science",
   "branches": [
    "Electronics and Communication Engineering",
+   "Electrical and Electronics Engineering",
    "Electrical and Computer Engineering"
   ],
   "semester": "S1",
@@ -1256,7 +1257,8 @@
   "code": "GCCYT122",
   "name": "Chemistry for Physical Science",
   "branches": [
-   "Mechanical Engineering"
+   "Mechanical Engineering",
+   "Civil Engineering"
   ],
   "semester": "S1",
   "scheme": "2024"
@@ -1265,16 +1267,18 @@
   "code": "GCEST103",
   "name": "Engineering Mechanics",
   "branches": [
-   "Electronics and Communication Engineering"
+   "Mechanical Engineering",
+   "Civil Engineering"
   ],
-  "semester": "S2",
+  "semester": "S1",
   "scheme": "2024"
  },
  {
   "code": "GCEST104",
   "name": "Introduction to Mechanical Engineering & Civil Engineering",
   "branches": [
-   "Mechanical Engineering"
+   "Mechanical Engineering",
+   "Civil Engineering"
   ],
   "semester": "S1",
   "scheme": "2024"
@@ -1293,6 +1297,8 @@
   "name": "Engineering Graphics and Computer Aided Drawing",
   "branches": [
    "Computer Science and Engineering",
+   "Electronics and Communication Engineering",
+   "Electrical and Electronics Engineering",
    "Electrical and Computer Engineering"
   ],
   "semester": "S1",
@@ -1326,6 +1332,8 @@
   "name": "Introduction to Electrical and Electronics Engineering",
   "branches": [
    "Computer Science and Engineering",
+   "Electronics and Communication Engineering",
+   "Electrical and Electronics Engineering",
    "Electrical and Computer Engineering"
   ],
   "semester": "S1",

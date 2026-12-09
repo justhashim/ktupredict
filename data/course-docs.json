@@ -168,8 +168,22 @@
  },
  "GCEST103": {
   "syllabus": {
-   "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv2.0.0%2Fsyllabus-ece-syllabus-s2.pdf"
-  }
+   "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv2.0.0%2Fsyllabus-me-syllabus-s1.pdf#page=25"
+  },
+  "model": {
+   "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-me-s1-engineering-mechanics-2025-model-question-paper.pdf"
+  },
+  "series": [
+   {
+    "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-me-s1-engineering-mechanics-2025-series-1.pdf",
+    "batch": 2025
+   },
+   {
+    "url": "https://sac-pdf-proxy.ksucetsac2024.workers.dev?url=https%3A%2F%2Fgithub.com%2Fmareomanoj6%2Fksu-cet-sac-assets%2Freleases%2Fdownload%2Fv1.0.0%2Fqp-me-s1-engineering-mechanics-2025-series-2.pdf",
+    "batch": 2025,
+    "held": "November 2025"
+   }
+  ]
  },
  "GCEST104": {
   "syllabus": {
