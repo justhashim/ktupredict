@@ -40,6 +40,17 @@ test('formatExamCountdown formats short and long countdowns and past states', ()
   assert.equal(getExamSlot('GNEST305'), 'Slot F');
   assert.equal(getExamSlot('PBCST504'), 'Slot D');
   assert.equal(getExamSlot('PECST522'), 'Slot E');
+  assert.equal(getExamSlot('MAT102'), 'Slot A');
+  assert.equal(getExamSlot('HUN102'), 'Slot E');
+  assert.equal(getExamSlot('CST204'), 'Slot C');
+  assert.equal(getExamSlot('CST206'), 'Slot D');
+  assert.equal(getExamSlot('ECT302'), 'Slot A');
+  assert.equal(getExamSlot('CST312'), 'Slot D');
+  assert.equal(getExamSlot('CET308'), 'Slot F');
+  assert.equal(getExamSlot('ECT401'), 'Slot A');
+  assert.equal(getExamSlot('CST413'), 'Slot B');
+  assert.equal(getExamSlot('MET415'), 'Slot C');
+  assert.equal(getExamSlot('MCN401'), 'Slot D');
 
   const parts = getCountdownBreakdown('2026-12-05T13:30:00+05:30', Date.parse('2026-12-02T17:18:17+05:30'));
   assert.deepEqual(parts, { state: 'upcoming', days: 2, hours: 20, minutes: 11, seconds: 43 });
@@ -68,9 +79,18 @@ test('data/exam-dates.json covers S1, S3, S5 timetable subjects with valid IST t
       assert.ok(dates[e.code], `missing S5 2024 exam date for ${e.code}`);
     }
   }
-  for (const expected of ['GAMAT101', 'UCEST105', 'GAMAT301', 'GNEST305', 'PBCST304', 'PCEOT303', 'PCCST501', 'PBCST504', 'PECST522', 'CST301']) {
+  for (const expected of [
+    'GAMAT101', 'UCEST105', 'GAMAT301', 'GNEST305', 'PBCST304', 'PCEOT303', 'PCCST501', 'PBCST504', 'PECST522',
+    'MAT101', 'MAT102', 'HUN102', 'MAT201', 'CST201', 'CST204', 'CST206', 'MCN202',
+    'CST301', 'ECT302', 'CST302', 'CST312', 'CET308', 'CST401', 'CST413', 'CST415', 'MCN401',
+  ]) {
     assert.ok(dates[expected], `missing expected exam date for ${expected}`);
   }
+  assert.equal(dates.MAT102, '2026-12-17T09:30:00+05:30');
+  assert.equal(dates.HUN102, '2027-01-14T09:30:00+05:30');
+  assert.equal(dates.CST206, '2027-02-15T13:30:00+05:30');
+  assert.equal(dates.ECT302, '2026-12-11T13:30:00+05:30');
+  assert.equal(dates.MCN401, '2026-12-02T09:30:00+05:30');
   const eeeS3 = cat.filter((e: any) => e.semester === 'S3' && e.scheme === '2024' && e.branches.includes('Electrical and Electronics Engineering'));
   assert.ok(eeeS3.some((e: any) => e.code === 'GNEST305'), 'EEE S3 includes GNEST305');
 
