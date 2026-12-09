@@ -47,6 +47,7 @@ class GarbleTests(unittest.TestCase):
     def test_math_and_gram_abbreviations_allowed(self):
         self.assertTrue(is_clean("Express the derivative in terms of parameters where w = 4 ln y and x = ln(r + 1).", V_CN))
         self.assertTrue(is_clean("Foods A and B contain 15 gm and 30 gm of protein, needing 150 gm.", V_CN))
+        self.assertTrue(is_clean("Find the values of lambda, mu for which 2x + 3y + lambda z = mu has unique solution.", V_CN))
 
     def test_physics_units_and_terms_allowed(self):
         self.assertTrue(is_clean("A silicon diode with reverse saturation current 10 nA at kT = 0.026 eV and 2 mA.", V_CN))
