@@ -73,6 +73,25 @@ test('data/exam-dates.json covers S1, S3, S5 timetable subjects with valid IST t
   }
   const eeeS3 = cat.filter((e: any) => e.semester === 'S3' && e.scheme === '2024' && e.branches.includes('Electrical and Electronics Engineering'));
   assert.ok(eeeS3.some((e: any) => e.code === 'GNEST305'), 'EEE S3 includes GNEST305');
+
+  const s1ByBranch: Record<string, string[]> = {
+    'Computer Science and Engineering': ['GAMAT101', 'GMEST103', 'GXEST104', 'UCEST105'],
+    'Electronics and Communication Engineering': ['GYMAT101', 'GBPHT121', 'GMEST103', 'GXEST104', 'UCEST105'],
+    'Electrical and Electronics Engineering': ['GYMAT101', 'GBPHT121', 'GMEST103', 'GXEST104', 'UCEST105'],
+    'Electrical and Computer Engineering': ['GYMAT101', 'GBPHT121', 'GMEST103', 'GXEST104', 'UCEST105'],
+    'Mechanical Engineering': ['GYMAT101', 'GCCYT122', 'GCEST103', 'GCEST104', 'UCEST105'],
+    'Civil Engineering': ['GYMAT101', 'GCCYT122', 'GCEST103', 'GCEST104', 'UCEST105'],
+  };
+  const byCode = new Map(cat.map((e: any) => [e.code, e]));
+  for (const [branch, codes] of Object.entries(s1ByBranch)) {
+    for (const code of codes) {
+      const entry = byCode.get(code) as any;
+      assert.ok(entry, `missing S1 catalogue entry ${code}`);
+      assert.equal(entry.semester, 'S1', `${code} should be S1`);
+      assert.ok(entry.branches.includes(branch), `${code} missing branch ${branch}`);
+      assert.ok(dates[code], `missing S1 exam date for ${code}`);
+    }
+  }
 });
 
 test('built pages render time till exam on course pages and semester cards', () => {
