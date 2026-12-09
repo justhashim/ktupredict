@@ -204,17 +204,27 @@ const SLOT_2024_SUFFIX: Readonly<Record<string, string>> = {
 };
 
 const SLOT_2019: Readonly<Record<string, string>> = {
-  MAT101: 'Slot A', PHT100: 'Slot B', PHT110: 'Slot B', CYT100: 'Slot B', EST100: 'Slot C', EST110: 'Slot C',
-  EST120: 'Slot D', EST130: 'Slot D', HUN101: 'Slot E', EST102: 'Slot F',
+  MAT101: 'Slot A', MAT102: 'Slot A', PHT100: 'Slot B', PHT110: 'Slot B', CYT100: 'Slot B',
+  EST100: 'Slot C', EST110: 'Slot C', EST120: 'Slot D', EST130: 'Slot D',
+  HUN101: 'Slot E', HUN102: 'Slot E', EST102: 'Slot F',
   MAT201: 'Slot A', MAT203: 'Slot A', CET201: 'Slot B', ECT201: 'Slot B', EET201: 'Slot B', MET201: 'Slot B',
   CST201: 'Slot B', CET203: 'Slot C', CST203: 'Slot C', ECT203: 'Slot C', EET203: 'Slot C', MET203: 'Slot C',
   CET205: 'Slot D', CST205: 'Slot D', ECT205: 'Slot D', EET205: 'Slot D', MET205: 'Slot D',
   EST200: 'Slot E', HUT200: 'Slot E', MCN201: 'Slot F',
+  MAT202: 'Slot A', MAT204: 'Slot A', MAT206: 'Slot A',
+  CET202: 'Slot B', CST202: 'Slot B', ECT202: 'Slot B', EET202: 'Slot B', MET202: 'Slot B',
+  CET204: 'Slot C', CST204: 'Slot C', ECT204: 'Slot C', EET204: 'Slot C', MET204: 'Slot C',
+  CET206: 'Slot D', CST206: 'Slot D', ECT206: 'Slot D', EET206: 'Slot D', MET206: 'Slot D', MCN202: 'Slot F',
   CET301: 'Slot A', CST301: 'Slot A', ECT301: 'Slot A', EET301: 'Slot A', MET301: 'Slot A',
   CET303: 'Slot B', CST303: 'Slot B', ECT303: 'Slot B', EET303: 'Slot B', MET303: 'Slot B',
   CET305: 'Slot C', CST305: 'Slot C', ECT305: 'Slot C', EET305: 'Slot C', MET305: 'Slot C',
   CET307: 'Slot D', CST307: 'Slot D', ECT307: 'Slot D', EET307: 'Slot D', MET307: 'Slot D',
   CET309: 'Slot E', CST309: 'Slot E', HUT300: 'Slot E', HUT310: 'Slot E', MCN301: 'Slot F',
+  CET302: 'Slot A', CST302: 'Slot A', ECT302: 'Slot A', EET302: 'Slot A', MET302: 'Slot A',
+  CET304: 'Slot B', CST304: 'Slot B', ECT304: 'Slot B', EET304: 'Slot B', MET304: 'Slot B',
+  CET306: 'Slot C', CST306: 'Slot C', ECT306: 'Slot C', EET306: 'Slot C', MET306: 'Slot C',
+  CET308: 'Slot F', CST308: 'Slot F', ECT308: 'Slot F', EET308: 'Slot F', MET308: 'Slot F',
+  MCN401: 'Slot D',
 };
 
 /** Return the KTU timetable slot label (e.g. "Slot F") when known. */
@@ -224,5 +234,10 @@ export function getExamSlot(code: string): string | null {
     if (SLOT_2024_SUFFIX[suffix]) return SLOT_2024_SUFFIX[suffix];
     if (suffix.startsWith('52')) return 'Slot E';
   }
-  return SLOT_2019[code] ?? null;
+  if (SLOT_2019[code]) return SLOT_2019[code];
+  if (/^[A-Z]{2}T3[1-8]2$/.test(code)) return 'Slot D';
+  if (/^[A-Z]{2}T401$/.test(code)) return 'Slot A';
+  if (/^[A-Z]{2}T4[1-7]3$/.test(code)) return 'Slot B';
+  if (/^[A-Z]{2}T4[1-7]5$/.test(code)) return 'Slot C';
+  return null;
 }
