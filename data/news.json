@@ -1,5 +1,14 @@
 [
  {
+  "id": "2026-12-09-gapht121",
+  "date": "2026-12-09",
+  "kind": "course",
+  "code": "GAPHT121",
+  "name": "Physics for Information Science",
+  "text": "important topics and 2 practice papers",
+  "url": "/GAPHT121/"
+ },
+ {
   "id": "2026-12-07-gamat101",
   "date": "2026-12-07",
   "kind": "course",

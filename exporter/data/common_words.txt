@@ -69,6 +69,7 @@ abusive
 abutting
 abysmal
 abyss
+ac
 acad
 academic
 academy
@@ -4048,6 +4049,8 @@ day
 daylight
 days
 daytime
+dc
+de
 deactivate
 deactivated
 deactivates
@@ -5670,6 +5673,7 @@ euro
 europe
 european
 euros
+ev
 evacuation
 evade
 eval
@@ -7755,6 +7759,7 @@ illustration
 illustrations
 illustrative
 illustrator
+im
 image
 imagery
 images
@@ -8781,6 +8786,7 @@ keystroke
 keystrokes
 keyword
 keywords
+kg
 khaki
 khalsa
 khan
@@ -8869,6 +8875,7 @@ kral
 krems
 kris
 krishna
+kt
 kudo
 kudos
 kulkarni
@@ -9500,6 +9507,7 @@ lynx
 lyon
 lyric
 lyrics
+ma
 maana
 maar
 mabe
@@ -10485,6 +10493,7 @@ mysterious
 mysteriously
 mystery
 myth
+na
 naam
 nabla
 nach
@@ -10693,6 +10702,7 @@ nitro
 nits
 nitty
 nixon
+nm
 no
 noah
 noble
@@ -11634,6 +11644,7 @@ payloads
 payment
 payments
 pays
+pb
 peace
 peach
 peacock
@@ -13217,6 +13228,7 @@ rect
 rectangle
 rectangles
 rectangular
+rectification
 rectified
 rectify
 rectilinear
@@ -18058,6 +18070,7 @@ vivification
 vivify
 vivifying
 vivo
+vm
 vmsize
 vocabularies
 vocabulary

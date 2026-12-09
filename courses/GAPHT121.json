@@ -1,0 +1,1768 @@
+{
+ "code": "GAPHT121",
+ "name": "Physics for Information Science",
+ "old_codes": [],
+ "branches": [
+  "Computer Science and Engineering"
+ ],
+ "semester": "S1",
+ "scheme": "2024",
+ "status": "live",
+ "generated": "2026-12-09",
+ "skill_version": null,
+ "pattern": {
+  "part_a": 8,
+  "part_a_marks": 3,
+  "part_b_marks": 9,
+  "modules": 4,
+  "total": 60
+ },
+ "headline": {
+  "n": 13,
+  "of": 25,
+  "score": 46,
+  "random": 39,
+  "total": 60,
+  "basis": "backtest",
+  "share": "50%",
+  "holdout": {
+   "paper": "Apr 2026 GAPHT121",
+   "share": "50%",
+   "pct": 73.33333333333333,
+   "random_pct": 65.87777777777778,
+   "gain_pp": 5.730555555555554,
+   "optimistic": false
+  }
+ },
+ "topics": [
+  {
+   "rank": 1,
+   "name": "Superconductivity: Critical Temperature, Critical Field & Meissner Effect",
+   "module": 1,
+   "tier": "must",
+   "asked": 5,
+   "papers": 5,
+   "notes": [
+    {
+     "module": 1,
+     "pages": "16-29",
+     "url": "https://drive.google.com/file/d/1K8xjTQ_JwSEYAFZvywT03FRfTEYV178m/view",
+     "file": null
+    },
+    {
+     "module": 1,
+     "pages": "44-46",
+     "url": "https://drive.google.com/file/d/1K8xjTQ_JwSEYAFZvywT03FRfTEYV178m/view",
+     "file": null
+    }
+   ],
+   "marks": 30,
+   "past": [
+    {
+     "session": "Apr 2026",
+     "marks": 3,
+     "text": "What is the significance of critical temperature and critical field for superconductors?"
+    },
+    {
+     "session": "Jan 2026",
+     "marks": 3,
+     "text": "Define superconductivity. Explain the significance of critical field on superconductors."
+    },
+    {
+     "session": "Jan 2026",
+     "marks": 6,
+     "text": "Write a note on (i) Meissner effect, (ii) BCS theory."
+    },
+    {
+     "session": "Jan 2026",
+     "marks": 3,
+     "text": "Lead in the superconducting state has a critical temperature of 6.2 K at zero magnetic field and a critical field of 8.5 T at 0 K. Determine the critical field at 4.2 K."
+    },
+    {
+     "session": "May 2025",
+     "marks": 3,
+     "text": "Explain critical temperature and critical field. How are they related?"
+    },
+    {
+     "session": "May 2025",
+     "marks": 3,
+     "text": "The transition temperature for Pb is 7.26 K. The maximum critical field for Pb is 8 × 10^5 A/m. If it has to be used as a superconductor subjected to a magnetic field of 4 × 10^4 A/m, what should be the temperature of Pb."
+    },
+    {
+     "session": "Dec 2024",
+     "marks": 3,
+     "text": "Define critical temperature and critical magnetic field? Give their relation."
+    },
+    {
+     "session": "Dec 2024",
+     "marks": 6,
+     "text": "Describe Meissner effect in superconductors. Distinguish between Type-I and Type-II superconductors."
+    },
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "Explain Meissner effect."
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "name": "Heisenberg Uncertainty Principle & Applications",
+   "module": 2,
+   "tier": "must",
+   "asked": 5,
+   "papers": 5,
+   "notes": [
+    {
+     "module": 2,
+     "pages": "6-8",
+     "url": "https://drive.google.com/file/d/1iO3Uul9JXL8JNDoohR933u8k6FrQCZPd/view",
+     "file": null
+    },
+    {
+     "module": 2,
+     "pages": "16-17",
+     "url": "https://drive.google.com/file/d/1iO3Uul9JXL8JNDoohR933u8k6FrQCZPd/view",
+     "file": null
+    }
+   ],
+   "marks": 39,
+   "past": [
+    {
+     "session": "Apr 2026",
+     "marks": 9,
+     "text": "State Heisenberg's uncertainty principle. Using uncertainty principle, prove (i) Absence of electron inside the nucleus, (ii) Natural line broadening."
+    },
+    {
+     "session": "Jan 2026",
+     "marks": 3,
+     "text": "Show that electron does not exist inside the nucleus, using Heisenberg's uncertainty principle."
+    },
+    {
+     "session": "May 2025",
+     "marks": 6,
+     "text": "State and explain uncertainty principle. Use this principle to show the non-existence of electrons inside the nucleus."
+    },
+    {
+     "session": "May 2025",
+     "marks": 3,
+     "text": "An electron is confined to a potential well of width 10 nm. Calculate the minimum uncertainty in its velocity. Mass of electron is 9.1 × 10^-31 kg."
+    },
+    {
+     "session": "Dec 2024",
+     "marks": 3,
+     "text": "An electron has a speed of 1.05 × 10^4 m/s with an accuracy of 0.02%. Calculate the uncertainty in the position of electron?"
+    },
+    {
+     "session": "Model paper",
+     "marks": 6,
+     "text": "Apply Heisenberg's uncertainty principle to explain nonexistence of electrons inside the nucleus."
+    },
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "Show that the uncertainty in the location of the particle is equal to de Broglie wavelength when the uncertainty in velocity is equal to its velocity."
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "name": "Photodetectors: Junction & PIN Photodiodes",
+   "module": 4,
+   "tier": "must",
+   "asked": 3,
+   "papers": 5,
+   "notes": [
+    {
+     "module": 4,
+     "pages": "14-17",
+     "url": "https://drive.google.com/file/d/1AQtEzn1d7-E1YnwYRUdJPH9XvpF0Kh2U/view",
+     "file": null
+    }
+   ],
+   "marks": 24,
+   "past": [
+    {
+     "session": "Apr 2026",
+     "marks": 6,
+     "text": "Explain the construction and working of Junction photodiode and PIN photodiode with suitable diagrams."
+    },
+    {
+     "session": "Apr 2026",
+     "marks": 3,
+     "text": "Write any three applications of Photodiode."
+    },
+    {
+     "session": "Jan 2026",
+     "marks": 3,
+     "text": "Give three applications of Photodiode."
+    },
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "Mention any six applications of a photo diode."
+    },
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "Explain the working of PIN photodiode."
+    }
+   ]
+  },
+  {
+   "rank": 4,
+   "name": "Forward & Reverse Biased P-N Junction & V-I Characteristics",
+   "module": 3,
+   "tier": "must",
+   "asked": 5,
+   "papers": 5,
+   "notes": [
+    {
+     "module": 3,
+     "pages": "16-17",
+     "url": "https://drive.google.com/file/d/1GVmN-WMmfVbTGiy4U8KkaVltuCpJ74of/view",
+     "file": null
+    },
+    {
+     "module": 3,
+     "pages": "20",
+     "url": "https://drive.google.com/file/d/1GVmN-WMmfVbTGiy4U8KkaVltuCpJ74of/view",
+     "file": null
+    }
+   ],
+   "marks": 27,
+   "past": [
+    {
+     "session": "Apr 2026",
+     "marks": 3,
+     "text": "Draw the V-I characteristics of a p-n junction diode and explain the features."
+    },
+    {
+     "session": "Jan 2026",
+     "marks": 3,
+     "text": "Explain Knee voltage and Breakdown voltage of p-n junction diode with V-I graph."
+    },
+    {
+     "session": "Jan 2026",
+     "marks": 9,
+     "text": "Explain the mechanism of charge flow across a p-n junction when it is forward biased and reverse biased. Discuss its V-I characteristics."
+    },
+    {
+     "session": "May 2025",
+     "marks": 3,
+     "text": "Draw the V-I characteristics of a p-n junction diode and explain the features."
+    },
+    {
+     "session": "Dec 2024",
+     "marks": 3,
+     "text": "Explain the current flow across a p-n junction when it is forward biased."
+    },
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "What is the meaning of forward biasing of a p-n junction diode?"
+    }
+   ]
+  },
+  {
+   "rank": 5,
+   "name": "Fermi-Dirac Distribution, Fermi Energy & Temperature Variation",
+   "module": 1,
+   "tier": "must",
+   "asked": 4,
+   "papers": 5,
+   "notes": [
+    {
+     "module": 1,
+     "pages": "7-10",
+     "url": "https://drive.google.com/file/d/1K8xjTQ_JwSEYAFZvywT03FRfTEYV178m/view",
+     "file": null
+    }
+   ],
+   "marks": 21,
+   "past": [
+    {
+     "session": "Apr 2026",
+     "marks": 4,
+     "text": "Define Fermi-Dirac distribution function. Mention its significance."
+    },
+    {
+     "session": "Apr 2026",
+     "marks": 5,
+     "text": "Explain variation of Fermi function with temperature."
+    },
+    {
+     "session": "Jan 2026",
+     "marks": 3,
+     "text": "Define Fermi-Dirac distribution function. Mention its significance."
+    },
+    {
+     "session": "Dec 2024",
+     "marks": 3,
+     "text": "Define Fermi level? Show the graphical representation of Fermi energy with Fermi function at T = 0 and T > 0."
+    },
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "Evaluate the Fermi function at T greater than 0 and T = 0."
+    }
+   ]
+  },
+  {
+   "rank": 6,
+   "name": "Time-Dependent & Time-Independent Schrödinger Equations",
+   "module": 2,
+   "tier": "must",
+   "asked": 5,
+   "papers": 5,
+   "notes": [
+    {
+     "module": 2,
+     "pages": "8-10",
+     "url": "https://drive.google.com/file/d/1iO3Uul9JXL8JNDoohR933u8k6FrQCZPd/view",
+     "file": null
+    }
+   ],
+   "marks": 36,
+   "past": [
+    {
+     "session": "Apr 2026",
+     "marks": 6,
+     "text": "Obtain Schrodinger's time dependent equation starting from plane wave equation for a particle moving in the x-direction."
+    },
+    {
+     "session": "Jan 2026",
+     "marks": 6,
+     "text": "Derive time independent Schrodinger wave equation."
+    },
+    {
+     "session": "May 2025",
+     "marks": 6,
+     "text": "Obtain the time independent Schrodinger equation from time dependent Schrodinger equation."
+    },
+    {
+     "session": "Dec 2024",
+     "marks": 6,
+     "text": "Frame the wave function for a particle associated with a matter wave and derive the time dependent Schrodinger equation."
+    },
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "Starting from the wave equation and introducing energy and momentum of the particle obtain an expression for one dimensional wave function."
+    },
+    {
+     "session": "Model paper",
+     "marks": 9,
+     "text": "Obtain Schrödinger's wave equation for a particle in square well potential and discuss energy levels."
+    }
+   ]
+  },
+  {
+   "rank": 7,
+   "name": "Solar Cells: I-V Characteristics, Efficiency & Stringing",
+   "module": 4,
+   "tier": "must",
+   "asked": 4,
+   "papers": 5,
+   "notes": [
+    {
+     "module": 4,
+     "pages": "17-19",
+     "url": "https://drive.google.com/file/d/1AQtEzn1d7-E1YnwYRUdJPH9XvpF0Kh2U/view",
+     "file": null
+    }
+   ],
+   "marks": 36,
+   "past": [
+    {
+     "session": "Jan 2026",
+     "marks": 6,
+     "text": "Explain the construction and working of Solar cell. Draw its I-V characteristics."
+    },
+    {
+     "session": "Jan 2026",
+     "marks": 3,
+     "text": "Write a note on stringing of solar cells."
+    },
+    {
+     "session": "May 2025",
+     "marks": 6,
+     "text": "Explain the construction, working and V-I characteristics of a solar cell. Write down an expression for the efficiency and fill factor of the solar cell."
+    },
+    {
+     "session": "Dec 2024",
+     "marks": 6,
+     "text": "Explain the construction, working and V-I characteristics of a solar cell."
+    },
+    {
+     "session": "Dec 2024",
+     "marks": 3,
+     "text": "Mention two advantages, disadvantages and applications of a solar cell."
+    },
+    {
+     "session": "Model paper",
+     "marks": 6,
+     "text": "Explain with a neat sketch the construction, working and V-I characteristics of solar cell."
+    }
+   ]
+  },
+  {
+   "rank": 8,
+   "name": "P-N Junction Formation & Energy Band Diagram",
+   "module": 3,
+   "tier": "must",
+   "asked": 2,
+   "papers": 5,
+   "notes": [
+    {
+     "module": 3,
+     "pages": "13-15",
+     "url": "https://drive.google.com/file/d/1GVmN-WMmfVbTGiy4U8KkaVltuCpJ74of/view",
+     "file": null
+    }
+   ],
+   "marks": 14,
+   "past": [
+    {
+     "session": "Apr 2026",
+     "marks": 5,
+     "text": "Explain the formation of p-n junction with the energy band diagram."
+    },
+    {
+     "session": "Dec 2024",
+     "marks": 9,
+     "text": "How is a p-n junction formed? Explain the energy band diagram of a p-n junction."
+    }
+   ]
+  },
+  {
+   "rank": 9,
+   "name": "Classical Free Electron Theory & Electrical Conductivity",
+   "module": 1,
+   "tier": "must",
+   "asked": 4,
+   "papers": 5,
+   "notes": [
+    {
+     "module": 1,
+     "pages": "3-6",
+     "url": "https://drive.google.com/file/d/1K8xjTQ_JwSEYAFZvywT03FRfTEYV178m/view",
+     "file": null
+    },
+    {
+     "module": 1,
+     "pages": "14",
+     "url": "https://drive.google.com/file/d/1K8xjTQ_JwSEYAFZvywT03FRfTEYV178m/view",
+     "file": null
+    }
+   ],
+   "marks": 33,
+   "past": [
+    {
+     "session": "Jan 2026",
+     "marks": 3,
+     "text": "What are the main drawbacks of classical free electron theory?"
+    },
+    {
+     "session": "May 2025",
+     "marks": 6,
+     "text": "What are the basic assumptions of classical free electron theory? Obtain the expressions for drift velocity and electrical conductivity based on this theory."
+    },
+    {
+     "session": "May 2025",
+     "marks": 3,
+     "text": "Find the mobility of electrons in copper, if there are 9 × 10^28 valence electrons per m^3 and conductivity of copper is 6 × 10^7 mho/m. Charge of the electron is 1.6 × 10^-19 C."
+    },
+    {
+     "session": "Dec 2024",
+     "marks": 3,
+     "text": "Calculate the density of donor atoms to produce an n-type material with 0.2 Ω-m resistivity and 0.35 m^2 V^-1 electron mobility?"
+    },
+    {
+     "session": "Model paper",
+     "marks": 6,
+     "text": "Derive an expression for electrical conductivity of metals."
+    },
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "What are the postulates of free electron theory?"
+    }
+   ]
+  },
+  {
+   "rank": 10,
+   "name": "Intrinsic Semiconductors: Carrier Concentration & Temperature Variation",
+   "module": 3,
+   "tier": "high",
+   "asked": 4,
+   "papers": 5,
+   "notes": [
+    {
+     "module": 3,
+     "pages": "2-8",
+     "url": "https://drive.google.com/file/d/1GVmN-WMmfVbTGiy4U8KkaVltuCpJ74of/view",
+     "file": null
+    },
+    {
+     "module": 3,
+     "pages": "21",
+     "url": "https://drive.google.com/file/d/1GVmN-WMmfVbTGiy4U8KkaVltuCpJ74of/view",
+     "file": null
+    }
+   ],
+   "marks": 42,
+   "past": [
+    {
+     "session": "Jan 2026",
+     "marks": 6,
+     "text": "Obtain an expression for the density of holes in the valence band of an intrinsic semiconductor."
+    },
+    {
+     "session": "Jan 2026",
+     "marks": 3,
+     "text": "Explain the effect of temperature on intrinsic carrier concentration?"
+    },
+    {
+     "session": "May 2025",
+     "marks": 6,
+     "text": "Derive the expression for density of holes in the valence band of an intrinsic semiconductor."
+    },
+    {
+     "session": "Dec 2024",
+     "marks": 9,
+     "text": "Derive the expression for density of electrons in conduction band of an intrinsic semiconductor."
+    },
+    {
+     "session": "Model paper",
+     "marks": 9,
+     "text": "Derive the expressions for concentration of holes in valence band."
+    }
+   ]
+  },
+  {
+   "rank": 11,
+   "name": "Wave Function: Properties, Physical Significance & Normalization",
+   "module": 2,
+   "tier": "high",
+   "asked": 4,
+   "papers": 5,
+   "notes": [
+    {
+     "module": 2,
+     "pages": "3-5",
+     "url": "https://drive.google.com/file/d/1iO3Uul9JXL8JNDoohR933u8k6FrQCZPd/view",
+     "file": null
+    }
+   ],
+   "marks": 18,
+   "past": [
+    {
+     "session": "Apr 2026",
+     "marks": 3,
+     "text": "What is meant by wavefunction in quantum mechanics? Explain the physical significance of wave function."
+    },
+    {
+     "session": "Jan 2026",
+     "marks": 3,
+     "text": "Write the normalisation condition for a wavefunction and mention its significance."
+    },
+    {
+     "session": "Dec 2024",
+     "marks": 3,
+     "text": "List three properties of a well behaved wave function and give its physical significance."
+    },
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "What do you understand by the wave function Ψ of a moving particle."
+    },
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "Starting from the wave equation and introducing energy and momentum of the particle obtain an expression for one dimensional wave function."
+    }
+   ]
+  },
+  {
+   "rank": 12,
+   "name": "Light Emitting Diode (LED): Working, Materials & Applications",
+   "module": 4,
+   "tier": "high",
+   "asked": 4,
+   "papers": 5,
+   "notes": [
+    {
+     "module": 4,
+     "pages": "13-15",
+     "url": "https://drive.google.com/file/d/1AQtEzn1d7-E1YnwYRUdJPH9XvpF0Kh2U/view",
+     "file": null
+    }
+   ],
+   "marks": 15,
+   "past": [
+    {
+     "session": "Apr 2026",
+     "marks": 3,
+     "text": "Explain the working of LED. Give two applications of LED."
+    },
+    {
+     "session": "May 2025",
+     "marks": 3,
+     "text": "Explain the working of LED."
+    },
+    {
+     "session": "Dec 2024",
+     "marks": 3,
+     "text": "What is the working principle of an LED? Give any two applications of LED."
+    },
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "Explain the different types of LED materials along with its radiant colour."
+    }
+   ]
+  },
+  {
+   "rank": 13,
+   "name": "Energy Bands & Classification of Solids",
+   "module": 1,
+   "tier": "high",
+   "asked": 5,
+   "papers": 5,
+   "notes": [
+    {
+     "module": 1,
+     "pages": "11-13",
+     "url": "https://drive.google.com/file/d/1K8xjTQ_JwSEYAFZvywT03FRfTEYV178m/view",
+     "file": null
+    }
+   ],
+   "marks": 24,
+   "past": [
+    {
+     "session": "Apr 2026",
+     "marks": 3,
+     "text": "Define conduction band and valence band."
+    },
+    {
+     "session": "Jan 2026",
+     "marks": 6,
+     "text": "Explain the classification of materials on the basis of band theory. Draw energy band diagrams for each type of materials."
+    },
+    {
+     "session": "May 2025",
+     "marks": 3,
+     "text": "Draw labelled energy band diagram of conductors, semiconductors and insulators."
+    },
+    {
+     "session": "Dec 2024",
+     "marks": 6,
+     "text": "Explain how the band theory of solids leads to the classification of solids into conductors, semiconductors and insulators."
+    },
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "Define conduction band and valence band."
+    }
+   ]
+  },
+  {
+   "rank": 14,
+   "name": "Extrinsic Semiconductors (n-type & p-type)",
+   "module": 3,
+   "tier": "high",
+   "asked": 5,
+   "papers": 5,
+   "notes": [
+    {
+     "module": 3,
+     "pages": "9-11",
+     "url": "https://drive.google.com/file/d/1GVmN-WMmfVbTGiy4U8KkaVltuCpJ74of/view",
+     "file": null
+    }
+   ],
+   "marks": 16.5,
+   "past": [
+    {
+     "session": "Apr 2026",
+     "marks": 3,
+     "text": "Distinguish between intrinsic and extrinsic semiconductors."
+    },
+    {
+     "session": "Jan 2026",
+     "marks": 3,
+     "text": "Differentiate between n-type and p-type semiconductors with their Fermi level diagram."
+    },
+    {
+     "session": "May 2025",
+     "marks": 3,
+     "text": "Explain the formation of p-type extrinsic semiconductor."
+    },
+    {
+     "session": "Dec 2024",
+     "marks": 3,
+     "text": "Differentiate intrinsic and extrinsic semiconductors."
+    },
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "Compare extrinsic and intrinsic semiconductor."
+    }
+   ]
+  },
+  {
+   "rank": 15,
+   "name": "Particle in a 1D Infinite Potential Box",
+   "module": 2,
+   "tier": "high",
+   "asked": 4,
+   "papers": 5,
+   "notes": [
+    {
+     "module": 2,
+     "pages": "11-13",
+     "url": "https://drive.google.com/file/d/1iO3Uul9JXL8JNDoohR933u8k6FrQCZPd/view",
+     "file": null
+    }
+   ],
+   "marks": 30,
+   "past": [
+    {
+     "session": "Jan 2026",
+     "marks": 9,
+     "text": "Obtain energy eigen values and eigen functions for a particle confined in a one-dimensional infinite square well potential."
+    },
+    {
+     "session": "May 2025",
+     "marks": 3,
+     "text": "An electron is trapped in a one-dimensional box of length 0.1 nm. Calculate the energy required to excite the electron from its ground state to the second excited energy state."
+    },
+    {
+     "session": "Dec 2024",
+     "marks": 9,
+     "text": "Write the Schrodinger equation, state the boundary conditions of its solution and show that the energy levels are quantised for a quantum particle confined to an infinite deep potential well having finite width."
+    },
+    {
+     "session": "Model paper",
+     "marks": 9,
+     "text": "Obtain Schrödinger's wave equation for a particle in square well potential and discuss energy levels."
+    }
+   ]
+  },
+  {
+   "rank": 16,
+   "name": "Semiconductor Laser: Construction, Working & Applications",
+   "module": 4,
+   "tier": "high",
+   "asked": 1,
+   "papers": 5,
+   "notes": [
+    {
+     "module": 4,
+     "pages": "20-22",
+     "url": "https://drive.google.com/file/d/1AQtEzn1d7-E1YnwYRUdJPH9XvpF0Kh2U/view",
+     "file": null
+    }
+   ],
+   "marks": 18,
+   "past": [
+    {
+     "session": "Model paper",
+     "marks": 9,
+     "text": "Explain with a neat labelled diagram construction and working of Semiconductor Laser."
+    }
+   ]
+  },
+  {
+   "rank": 17,
+   "name": "Fermi Level in Intrinsic & Extrinsic Semiconductors",
+   "module": 3,
+   "tier": "high",
+   "asked": 4,
+   "papers": 5,
+   "notes": [
+    {
+     "module": 3,
+     "pages": "11-13",
+     "url": "https://drive.google.com/file/d/1GVmN-WMmfVbTGiy4U8KkaVltuCpJ74of/view",
+     "file": null
+    }
+   ],
+   "marks": 34.5,
+   "past": [
+    {
+     "session": "Apr 2026",
+     "marks": 2,
+     "text": "Define Fermi energy and Fermi level."
+    },
+    {
+     "session": "Apr 2026",
+     "marks": 3,
+     "text": "Derive an expression for Fermi energy in intrinsic semiconductor. Discuss the position of Fermi level in an intrinsic semiconductor."
+    },
+    {
+     "session": "Apr 2026",
+     "marks": 4,
+     "text": "Explain the variation in the position of Fermi level with temperature in n type and p type semiconductors."
+    },
+    {
+     "session": "Jan 2026",
+     "marks": 3,
+     "text": "Differentiate between n-type and p-type semiconductors with their Fermi level diagram."
+    },
+    {
+     "session": "May 2025",
+     "marks": 6,
+     "text": "Explain Fermi level in intrinsic and extrinsic semiconductors. How does it vary with temperature?"
+    },
+    {
+     "session": "Model paper",
+     "marks": 9,
+     "text": "Obtain the expression for Fermi level in n type semiconductor and hence explain the determination of energy gap."
+    }
+   ]
+  },
+  {
+   "rank": 18,
+   "name": "Type I vs Type II Superconductors",
+   "module": 1,
+   "tier": "quick",
+   "asked": 3,
+   "papers": 5,
+   "notes": [
+    {
+     "module": 1,
+     "pages": "32-36",
+     "url": "https://drive.google.com/file/d/1K8xjTQ_JwSEYAFZvywT03FRfTEYV178m/view",
+     "file": null
+    }
+   ],
+   "marks": 20,
+   "past": [
+    {
+     "session": "Apr 2026",
+     "marks": 5,
+     "text": "Distinguish between Type I and Type II superconductors."
+    },
+    {
+     "session": "Dec 2024",
+     "marks": 6,
+     "text": "Describe Meissner effect in superconductors. Distinguish between Type-I and Type-II superconductors."
+    },
+    {
+     "session": "Model paper",
+     "marks": 6,
+     "text": "Compare type I and Type 2 superconductors with examples."
+    }
+   ]
+  },
+  {
+   "rank": 19,
+   "name": "De Broglie Matter Waves & Wavelength Calculations",
+   "module": 2,
+   "tier": "quick",
+   "asked": 4,
+   "papers": 5,
+   "notes": [
+    {
+     "module": 2,
+     "pages": "2-3",
+     "url": "https://drive.google.com/file/d/1iO3Uul9JXL8JNDoohR933u8k6FrQCZPd/view",
+     "file": null
+    }
+   ],
+   "marks": 15,
+   "past": [
+    {
+     "session": "Apr 2026",
+     "marks": 3,
+     "text": "What are matter waves? Write down the expression for de Broglie wavelength."
+    },
+    {
+     "session": "Apr 2026",
+     "marks": 3,
+     "text": "Calculate the wavelength of an electron accelerated through a potential of 200 volts. (mass of electron: 9.1 × 10^-31 kg)"
+    },
+    {
+     "session": "May 2025",
+     "marks": 3,
+     "text": "Explain with a numerical example that wave nature of matter is not apparent in our daily observations of large particles."
+    },
+    {
+     "session": "Dec 2024",
+     "marks": 3,
+     "text": "What voltage should be applied to an electron microscope to produce electrons of wavelength 0.50 Å?"
+    },
+    {
+     "session": "Model paper",
+     "marks": 3,
+     "text": "Show that the uncertainty in the location of the particle is equal to de Broglie wavelength when the uncertainty in velocity is equal to its velocity."
+    }
+   ]
+  },
+  {
+   "rank": 20,
+   "name": "Zener Diode, Breakdown Mechanisms & V-I Characteristics",
+   "module": 4,
+   "tier": "quick",
+   "asked": 3,
+   "papers": 5,
+   "notes": [
+    {
+     "module": 4,
+     "pages": "10-12",
+     "url": "https://drive.google.com/file/d/1AQtEzn1d7-E1YnwYRUdJPH9XvpF0Kh2U/view",
+     "file": null
+    }
+   ],
+   "marks": 9,
+   "past": [
+    {
+     "session": "Apr 2026",
+     "marks": 3,
+     "text": "Differentiate between avalanche breakdown and Zener breakdown."
+    },
+    {
+     "session": "Jan 2026",
+     "marks": 3,
+     "text": "Differentiate between a Zener diode and an ordinary p-n junction diode."
+    },
+    {
+     "session": "Dec 2024",
+     "marks": 3,
+     "text": "Distinguish between p-n junction diode and Zener diode."
+    }
+   ]
+  },
+  {
+   "rank": 21,
+   "name": "BCS Theory & Applications of Superconductors",
+   "module": 1,
+   "tier": "quick",
+   "asked": 4,
+   "papers": 5,
+   "notes": [
+    {
+     "module": 1,
+     "pages": "37-43",
+     "url": "https://drive.google.com/file/d/1K8xjTQ_JwSEYAFZvywT03FRfTEYV178m/view",
+     "file": null
+    }
+   ],
+   "marks": 16,
+   "past": [
+    {
+     "session": "Apr 2026",
+     "marks": 4,
+     "text": "Explain BCS theory of Superconductivity."
+    },
+    {
+     "session": "Jan 2026",
+     "marks": 6,
+     "text": "Write a note on (i) Meissner effect, (ii) BCS theory."
+    },
+    {
+     "session": "May 2025",
+     "marks": 6,
+     "text": "Explain BCS theory of superconductivity. Give four applications of superconductors."
+    },
+    {
+     "session": "Dec 2024",
+     "marks": 3,
+     "text": "Write any three applications of superconductors?"
+    }
+   ]
+  },
+  {
+   "rank": 22,
+   "name": "Half-Wave & Full-Wave Rectifiers",
+   "module": 4,
+   "tier": "quick",
+   "asked": 3,
+   "papers": 5,
+   "notes": [
+    {
+     "module": 4,
+     "pages": "2-9",
+     "url": "https://drive.google.com/file/d/1AQtEzn1d7-E1YnwYRUdJPH9XvpF0Kh2U/view",
+     "file": null
+    },
+    {
+     "module": 4,
+     "pages": "22-23",
+     "url": "https://drive.google.com/file/d/1AQtEzn1d7-E1YnwYRUdJPH9XvpF0Kh2U/view",
+     "file": null
+    }
+   ],
+   "marks": 30,
+   "past": [
+    {
+     "session": "Apr 2026",
+     "marks": 6,
+     "text": "With a neat diagram explain the working of Half wave rectifier and Full wave bridge rectifier."
+    },
+    {
+     "session": "Apr 2026",
+     "marks": 3,
+     "text": "The applied input ac power to a half wave rectifier is 200 watts. The dc output power obtained is 75 watts. What is the rectifier efficiency?"
+    },
+    {
+     "session": "May 2025",
+     "marks": 3,
+     "text": "A silicon diode having internal resistance 30 Ω is used for half wave rectification. The input a.c. voltage is Vi = 6 sin(ωt) volts and load resistance is 500 Ω. Find a) d.c. output voltage b) a.c. input power and c) efficiency of the rectifier."
+    },
+    {
+     "session": "May 2025",
+     "marks": 6,
+     "text": "Explain the working of a half wave rectifier. Derive the expression for efficiency of a half wave rectifier."
+    },
+    {
+     "session": "May 2025",
+     "marks": 3,
+     "text": "In a full wave rectifier using centre tapped transformer, internal resistance of the diode is 20 Ω. The rms value of the secondary voltage from centre tap to each anode is 300 V. If the load resistance is 980 Ω, evaluate the mean load current, rms load current and d.c. output power."
+    },
+    {
+     "session": "Dec 2024",
+     "marks": 6,
+     "text": "What is rectification? With diagrams explain full wave rectification with centre tap transformer and bridge circuits."
+    },
+    {
+     "session": "Dec 2024",
+     "marks": 3,
+     "text": "A load resistance of 1000 Ω is connected to a full wave rectifier having ideal diodes. If the applied rms voltage is 200 V, calculate peak current Im, Vm, Idc and Vdc."
+    }
+   ]
+  },
+  {
+   "rank": 23,
+   "name": "Diode Equation Derivation & Numericals",
+   "module": 3,
+   "tier": "quick",
+   "asked": 2,
+   "papers": 5,
+   "notes": [
+    {
+     "module": 3,
+     "pages": "17-19",
+     "url": "https://drive.google.com/file/d/1GVmN-WMmfVbTGiy4U8KkaVltuCpJ74of/view",
+     "file": null
+    },
+    {
+     "module": 3,
+     "pages": "22",
+     "url": "https://drive.google.com/file/d/1GVmN-WMmfVbTGiy4U8KkaVltuCpJ74of/view",
+     "file": null
+    }
+   ],
+   "marks": 10,
+   "past": [
+    {
+     "session": "Apr 2026",
+     "marks": 4,
+     "text": "Derive Diode equation."
+    },
+    {
+     "session": "May 2025",
+     "marks": 3,
+     "text": "A germanium diode at room temperature has a forward current of 2 mA when the forward voltage across it is 0.3 V. Assuming the ideal diode equation and kT = 0.026 eV, calculate the reverse saturation current of the diode."
+    },
+    {
+     "session": "May 2025",
+     "marks": 3,
+     "text": "A silicon diode at room temperature with a reverse saturation current of 10 nA is subjected to a forward voltage of 0.4 V. Calculate the forward current assuming an ideal diode and kT = 0.026 eV."
+    }
+   ]
+  },
+  {
+   "rank": 24,
+   "name": "Quantum Mechanical Tunnelling (Qualitative)",
+   "module": 2,
+   "tier": "quick",
+   "asked": 2,
+   "papers": 5,
+   "notes": [
+    {
+     "module": 2,
+     "pages": "14-15",
+     "url": "https://drive.google.com/file/d/1iO3Uul9JXL8JNDoohR933u8k6FrQCZPd/view",
+     "file": null
+    }
+   ],
+   "marks": 6,
+   "past": [
+    {
+     "session": "Jan 2026",
+     "marks": 3,
+     "text": "Write a note on quantum mechanical tunnelling."
+    },
+    {
+     "session": "May 2025",
+     "marks": 3,
+     "text": "Explain the barrier tunnelling of particles on the basis of quantum mechanics. Give practical examples."
+    }
+   ]
+  },
+  {
+   "rank": 25,
+   "name": "Tunnel Diode: Working, V-I Characteristics & Applications",
+   "module": 4,
+   "tier": "quick",
+   "asked": 2,
+   "papers": 5,
+   "notes": [
+    {
+     "module": 4,
+     "pages": "12-13",
+     "url": "https://drive.google.com/file/d/1AQtEzn1d7-E1YnwYRUdJPH9XvpF0Kh2U/view",
+     "file": null
+    }
+   ],
+   "marks": 12,
+   "past": [
+    {
+     "session": "Jan 2026",
+     "marks": 6,
+     "text": "Explain the principle and working of Tunnel diode with suitable diagram. Draw and explain its V-I characteristics."
+    },
+    {
+     "session": "Jan 2026",
+     "marks": 3,
+     "text": "Mention any three applications of Tunnel diode."
+    },
+    {
+     "session": "May 2025",
+     "marks": 3,
+     "text": "Explain the working of a tunnel diode."
+    }
+   ]
+  }
+ ],
+ "predicted": {
+  "A": [
+   {
+    "n": "1",
+    "text": "Evaluate the Fermi function at T greater than 0 and T = 0.",
+    "marks": 3,
+    "seen": [
+     "Model paper"
+    ],
+    "topic_rank": 5
+   },
+   {
+    "n": "2",
+    "text": "Draw labelled energy band diagram of conductors, semiconductors and insulators.",
+    "marks": 3,
+    "seen": [
+     "May 2025 GAPHT121"
+    ],
+    "topic_rank": 13
+   },
+   {
+    "n": "3",
+    "text": "An electron has a speed of 1.05 × 10^4 m/s with an accuracy of 0.02%. Calculate the uncertainty in the position of electron?",
+    "marks": 3,
+    "seen": [
+     "Dec 2024 GAPHT121"
+    ],
+    "topic_rank": 2
+   },
+   {
+    "n": "4",
+    "text": "Show that electron does not exist inside the nucleus, using Heisenberg's uncertainty principle.",
+    "marks": 3,
+    "seen": [
+     "Jan 2026 GAPHT121"
+    ],
+    "topic_rank": 2
+   },
+   {
+    "n": "5",
+    "text": "Draw the V-I characteristics of a p-n junction diode and explain the features.",
+    "marks": 3,
+    "seen": [
+     "May 2025 GAPHT121"
+    ],
+    "topic_rank": 4
+   },
+   {
+    "n": "6",
+    "text": "Compare extrinsic and intrinsic semiconductor.",
+    "marks": 3,
+    "seen": [
+     "Model paper"
+    ],
+    "topic_rank": 14
+   },
+   {
+    "n": "7",
+    "text": "Mention any six applications of a photo diode.",
+    "marks": 3,
+    "seen": [
+     "Model paper"
+    ],
+    "topic_rank": 3
+   },
+   {
+    "n": "8",
+    "text": "Explain the different types of LED materials along with its radiant colour.",
+    "marks": 3,
+    "seen": [
+     "Model paper"
+    ],
+    "topic_rank": 12
+   }
+  ],
+  "B": [
+   {
+    "module": 1,
+    "options": [
+     [
+      {
+       "n": "9a",
+       "text": "Define Fermi-Dirac distribution function. Mention its significance.",
+       "marks": 3,
+       "seen": [
+        "Jan 2026 GAPHT121"
+       ],
+       "topic_rank": 5
+      },
+      {
+       "n": "9b",
+       "text": "Explain the classification of materials on the basis of band theory. Draw energy band diagrams for each type of materials.",
+       "marks": 6,
+       "seen": [
+        "Jan 2026 GAPHT121"
+       ],
+       "topic_rank": 13
+      }
+     ],
+     [
+      {
+       "n": "10a",
+       "text": "Derive an expression for electrical conductivity of metals.",
+       "marks": 6,
+       "seen": [
+        "Model paper"
+       ],
+       "topic_rank": 9
+      },
+      {
+       "n": "10b",
+       "text": "What are the postulates of free electron theory?",
+       "marks": 3,
+       "seen": [
+        "Model paper"
+       ],
+       "topic_rank": 9
+      }
+     ]
+    ]
+   },
+   {
+    "module": 2,
+    "options": [
+     [
+      {
+       "n": "11a",
+       "text": "Apply Heisenberg's uncertainty principle to explain nonexistence of electrons inside the nucleus.",
+       "marks": 6,
+       "seen": [
+        "Model paper"
+       ],
+       "topic_rank": 2
+      },
+      {
+       "n": "11b",
+       "text": "Show that the uncertainty in the location of the particle is equal to de Broglie wavelength when the uncertainty in velocity is equal to its velocity.",
+       "marks": 3,
+       "seen": [
+        "Model paper"
+       ],
+       "topic_rank": 2
+      }
+     ],
+     [
+      {
+       "n": "12a",
+       "text": "Frame the wave function for a particle associated with a matter wave and derive the time dependent Schrodinger equation.",
+       "marks": 6,
+       "seen": [
+        "Dec 2024 GAPHT121"
+       ],
+       "topic_rank": 6
+      },
+      {
+       "n": "12b",
+       "text": "What voltage should be applied to an electron microscope to produce electrons of wavelength 0.50 Å?",
+       "marks": 3,
+       "seen": [
+        "Dec 2024 GAPHT121"
+       ],
+       "topic_rank": 19
+      }
+     ]
+    ]
+   },
+   {
+    "module": 3,
+    "options": [
+     [
+      {
+       "n": "13a",
+       "text": "Derive the expression for density of holes in the valence band of an intrinsic semiconductor.",
+       "marks": 6,
+       "seen": [
+        "May 2025 GAPHT121"
+       ],
+       "topic_rank": 10
+      },
+      {
+       "n": "13b",
+       "text": "A germanium diode at room temperature has a forward current of 2 mA when the forward voltage across it is 0.3 V. Assuming the ideal diode equation and kT = 0.026 eV, calculate the reverse saturation current of the diode.",
+       "marks": 3,
+       "seen": [
+        "May 2025 GAPHT121"
+       ],
+       "topic_rank": 23
+      }
+     ],
+     [
+      {
+       "n": "14a",
+       "text": "Explain the formation of p-n junction with the energy band diagram.",
+       "marks": 5,
+       "seen": [
+        "Apr 2026 GAPHT121"
+       ],
+       "topic_rank": 8
+      },
+      {
+       "n": "14b",
+       "text": "Derive Diode equation.",
+       "marks": 4,
+       "seen": [
+        "Apr 2026 GAPHT121"
+       ],
+       "topic_rank": 23
+      }
+     ]
+    ]
+   },
+   {
+    "module": 4,
+    "options": [
+     [
+      {
+       "n": "15a",
+       "text": "Explain the working of a half wave rectifier. Derive the expression for efficiency of a half wave rectifier.",
+       "marks": 6,
+       "seen": [
+        "May 2025 GAPHT121"
+       ],
+       "topic_rank": 22
+      },
+      {
+       "n": "15b",
+       "text": "In a full wave rectifier using centre tapped transformer, internal resistance of the diode is 20 Ω. The rms value of the secondary voltage from centre tap to each anode is 300 V. If the load resistance is 980 Ω, evaluate the mean load current, rms load current and d.c. output power.",
+       "marks": 3,
+       "seen": [
+        "May 2025 GAPHT121"
+       ],
+       "topic_rank": 22
+      }
+     ],
+     [
+      {
+       "n": "16a",
+       "text": "Explain the construction and working of Solar cell. Draw its I-V characteristics.",
+       "marks": 6,
+       "seen": [
+        "Jan 2026 GAPHT121"
+       ],
+       "topic_rank": 7
+      },
+      {
+       "n": "16b",
+       "text": "Write a note on stringing of solar cells.",
+       "marks": 3,
+       "seen": [
+        "Jan 2026 GAPHT121"
+       ],
+       "topic_rank": 7
+      }
+     ]
+    ]
+   }
+  ]
+ },
+ "backup": {
+  "A": [
+   {
+    "n": "1",
+    "text": "Define Fermi level? Show the graphical representation of Fermi energy with Fermi function at T = 0 and T > 0.",
+    "marks": 3,
+    "seen": [
+     "Dec 2024 GAPHT121"
+    ],
+    "topic_rank": 5
+   },
+   {
+    "n": "2",
+    "text": "Define critical temperature and critical magnetic field? Give their relation.",
+    "marks": 3,
+    "seen": [
+     "Dec 2024 GAPHT121"
+    ],
+    "topic_rank": 1
+   },
+   {
+    "n": "3",
+    "text": "Starting from the wave equation and introducing energy and momentum of the particle obtain an expression for one dimensional wave function.",
+    "marks": 3,
+    "seen": [
+     "Model paper"
+    ],
+    "topic_rank": 6
+   },
+   {
+    "n": "4",
+    "text": "What do you understand by the wave function Ψ of a moving particle.",
+    "marks": 3,
+    "seen": [
+     "Model paper"
+    ],
+    "topic_rank": 11
+   },
+   {
+    "n": "5",
+    "text": "What is the meaning of forward biasing of a p-n junction diode?",
+    "marks": 3,
+    "seen": [
+     "Model paper"
+    ],
+    "topic_rank": 4
+   },
+   {
+    "n": "6",
+    "text": "Differentiate intrinsic and extrinsic semiconductors.",
+    "marks": 3,
+    "seen": [
+     "Dec 2024 GAPHT121"
+    ],
+    "topic_rank": 14
+   },
+   {
+    "n": "7",
+    "text": "Give three applications of Photodiode.",
+    "marks": 3,
+    "seen": [
+     "Jan 2026 GAPHT121"
+    ],
+    "topic_rank": 3
+   },
+   {
+    "n": "8",
+    "text": "What is the working principle of an LED? Give any two applications of LED.",
+    "marks": 3,
+    "seen": [
+     "Dec 2024 GAPHT121"
+    ],
+    "topic_rank": 12
+   }
+  ],
+  "B": [
+   {
+    "module": 1,
+    "options": [
+     [
+      {
+       "n": "9a",
+       "text": "Write a note on (i) Meissner effect, (ii) BCS theory.",
+       "marks": 6,
+       "seen": [
+        "Jan 2026 GAPHT121"
+       ],
+       "topic_rank": 1
+      },
+      {
+       "n": "9b",
+       "text": "Lead in the superconducting state has a critical temperature of 6.2 K at zero magnetic field and a critical field of 8.5 T at 0 K. Determine the critical field at 4.2 K.",
+       "marks": 3,
+       "seen": [
+        "Jan 2026 GAPHT121"
+       ],
+       "topic_rank": 1
+      }
+     ],
+     [
+      {
+       "n": "10a",
+       "text": "Explain how the band theory of solids leads to the classification of solids into conductors, semiconductors and insulators.",
+       "marks": 6,
+       "seen": [
+        "Dec 2024 GAPHT121"
+       ],
+       "topic_rank": 13
+      },
+      {
+       "n": "10b",
+       "text": "Calculate the density of donor atoms to produce an n-type material with 0.2 Ω-m resistivity and 0.35 m^2 V^-1 electron mobility?",
+       "marks": 3,
+       "seen": [
+        "Dec 2024 GAPHT121"
+       ],
+       "topic_rank": 9
+      }
+     ]
+    ]
+   },
+   {
+    "module": 2,
+    "options": [
+     [
+      {
+       "n": "11a",
+       "text": "State and explain uncertainty principle. Use this principle to show the non-existence of electrons inside the nucleus.",
+       "marks": 6,
+       "seen": [
+        "May 2025 GAPHT121"
+       ],
+       "topic_rank": 2
+      },
+      {
+       "n": "11b",
+       "text": "An electron is trapped in a one-dimensional box of length 0.1 nm. Calculate the energy required to excite the electron from its ground state to the second excited energy state.",
+       "marks": 3,
+       "seen": [
+        "May 2025 GAPHT121"
+       ],
+       "topic_rank": 15
+      }
+     ],
+     [
+      {
+       "n": "12a",
+       "text": "Obtain the time independent Schrodinger equation from time dependent Schrodinger equation.",
+       "marks": 6,
+       "seen": [
+        "May 2025 GAPHT121"
+       ],
+       "topic_rank": 6
+      },
+      {
+       "n": "12b",
+       "text": "An electron is confined to a potential well of width 10 nm. Calculate the minimum uncertainty in its velocity. Mass of electron is 9.1 × 10^-31 kg.",
+       "marks": 3,
+       "seen": [
+        "May 2025 GAPHT121"
+       ],
+       "topic_rank": 2
+      }
+     ]
+    ]
+   },
+   {
+    "module": 3,
+    "options": [
+     [
+      {
+       "n": "13a",
+       "text": "Define Fermi energy and Fermi level.",
+       "marks": 2,
+       "seen": [
+        "Apr 2026 GAPHT121"
+       ],
+       "topic_rank": 17
+      },
+      {
+       "n": "13b",
+       "text": "Derive an expression for Fermi energy in intrinsic semiconductor. Discuss the position of Fermi level in an intrinsic semiconductor.",
+       "marks": 3,
+       "seen": [
+        "Apr 2026 GAPHT121"
+       ],
+       "topic_rank": 17
+      },
+      {
+       "n": "13c",
+       "text": "Explain the variation in the position of Fermi level with temperature in n type and p type semiconductors.",
+       "marks": 4,
+       "seen": [
+        "Apr 2026 GAPHT121"
+       ],
+       "topic_rank": 17
+      }
+     ],
+     [
+      {
+       "n": "14a",
+       "text": "A silicon diode at room temperature with a reverse saturation current of 10 nA is subjected to a forward voltage of 0.4 V. Calculate the forward current assuming an ideal diode and kT = 0.026 eV.",
+       "marks": 3,
+       "seen": [
+        "May 2025 GAPHT121"
+       ],
+       "topic_rank": 23
+      },
+      {
+       "n": "14b",
+       "text": "Obtain an expression for the density of holes in the valence band of an intrinsic semiconductor.",
+       "marks": 6,
+       "seen": [
+        "Jan 2026 GAPHT121"
+       ],
+       "topic_rank": 10
+      }
+     ]
+    ]
+   },
+   {
+    "module": 4,
+    "options": [
+     [
+      {
+       "n": "15a",
+       "text": "Explain the principle and working of Tunnel diode with suitable diagram. Draw and explain its V-I characteristics.",
+       "marks": 6,
+       "seen": [
+        "Jan 2026 GAPHT121"
+       ],
+       "topic_rank": 25
+      },
+      {
+       "n": "15b",
+       "text": "Mention any three applications of Tunnel diode.",
+       "marks": 3,
+       "seen": [
+        "Jan 2026 GAPHT121"
+       ],
+       "topic_rank": 25
+      }
+     ],
+     [
+      {
+       "n": "16a",
+       "text": "Explain the working of PIN photodiode.",
+       "marks": 3,
+       "seen": [
+        "Model paper"
+       ],
+       "topic_rank": 3
+      },
+      {
+       "n": "16b",
+       "text": "What is rectification? With diagrams explain full wave rectification with centre tap transformer and bridge circuits.",
+       "marks": 6,
+       "seen": [
+        "Dec 2024 GAPHT121"
+       ],
+       "topic_rank": 22
+      }
+     ]
+    ]
+   }
+  ]
+ },
+ "module_notes": [
+  {
+   "module": 1,
+   "text": "Ranking adds little in this module: study the whole module."
+  },
+  {
+   "module": 2,
+   "text": "Ranking adds little in this module: study the whole module."
+  }
+ ],
+ "confidence": {
+  "papers_used": [
+   "Model paper",
+   "Dec 2024 GAPHT121",
+   "May 2025 GAPHT121",
+   "Jan 2026 GAPHT121",
+   "Apr 2026 GAPHT121"
+  ],
+  "basis": "backtest",
+  "backtest": {
+   "20%": {
+    "mean": 0.4,
+    "worst": 0.25,
+    "random": 0.31575
+   },
+   "30%": {
+    "mean": 0.5666666666666667,
+    "worst": 0.48333333333333334,
+    "random": 0.44133333333333336
+   },
+   "40%": {
+    "mean": 0.6666666666666666,
+    "worst": 0.6333333333333333,
+    "random": 0.5693333333333334
+   },
+   "50%": {
+    "mean": 0.7666666666666666,
+    "worst": 0.7333333333333333,
+    "random": 0.6418333333333334
+   },
+   "60%": {
+    "mean": 0.8166666666666667,
+    "worst": 0.8,
+    "random": 0.739625
+   },
+   "70%": {
+    "mean": 0.9,
+    "worst": 0.9,
+    "random": 0.8320833333333333
+   },
+   "80%": {
+    "mean": 0.975,
+    "worst": 0.95,
+    "random": 0.9026666666666666
+   }
+  },
+  "counts": {
+   "papers": 5,
+   "questions": 111
+  }
+ },
+ "pdf": {
+  "set1": "/pdf/GAPHT121-set1.pdf",
+  "set2": "/pdf/GAPHT121-set2.pdf"
+ },
+ "practice": {
+  "basis": "same-course practice",
+  "sources": [],
+  "uncovered": [
+   {
+    "module": 1,
+    "topics": [
+     {
+      "rank": 18,
+      "name": "Type I vs Type II Superconductors"
+     },
+     {
+      "rank": 21,
+      "name": "BCS Theory & Applications of Superconductors"
+     }
+    ]
+   },
+   {
+    "module": 2,
+    "topics": [
+     {
+      "rank": 24,
+      "name": "Quantum Mechanical Tunnelling (Qualitative)"
+     }
+    ]
+   },
+   {
+    "module": 4,
+    "topics": [
+     {
+      "rank": 16,
+      "name": "Semiconductor Laser: Construction, Working & Applications"
+     }
+    ]
+   }
+  ]
+ }
+}
