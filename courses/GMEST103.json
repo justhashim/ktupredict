@@ -1,0 +1,1223 @@
+{
+ "code": "GMEST103",
+ "name": "Engineering Graphics and Computer Aided Drawing",
+ "old_codes": [],
+ "branches": [
+  "Computer Science and Engineering",
+  "Electronics and Communication Engineering",
+  "Electrical and Electronics Engineering",
+  "Electrical and Computer Engineering"
+ ],
+ "semester": "S1",
+ "scheme": "2024",
+ "status": "live",
+ "generated": "2026-12-14",
+ "skill_version": null,
+ "pattern": {
+  "part_a": 0,
+  "part_a_marks": 0,
+  "part_b_marks": 15,
+  "modules": 4,
+  "total": 60
+ },
+ "headline": {
+  "n": 12,
+  "of": 24,
+  "score": 45,
+  "random": 43,
+  "total": 60,
+  "basis": "backtest",
+  "share": "50%",
+  "holdout": {
+   "paper": "May 2026 GMEST103",
+   "share": "50%",
+   "pct": 75.0,
+   "random_pct": 71.91666666666666,
+   "gain_pp": 3.145833333333334,
+   "optimistic": false
+  }
+ },
+ "topics": [
+  {
+   "rank": 1,
+   "name": "Isometric View / Projection of Pyramid, Cube & Cylinder Combinations",
+   "module": 4,
+   "tier": "must",
+   "asked": 4,
+   "papers": 5,
+   "notes": [
+    {
+     "module": 4,
+     "pages": "2-7",
+     "url": "https://drive.google.com/file/d/1M3RQusj7UptRxqmNJg4wFpOi_T9DNSbO/view",
+     "file": null
+    },
+    {
+     "module": 4,
+     "pages": "47-50",
+     "url": "https://drive.google.com/file/d/1M3RQusj7UptRxqmNJg4wFpOi_T9DNSbO/view",
+     "file": null
+    }
+   ],
+   "marks": 90,
+   "past": [
+    {
+     "session": "May 2026",
+     "marks": 15,
+     "text": "A cylinder slab 75 mm in diameter and 20 mm thick is surmounted by a cube of 37 mm side. On the top of the cube rests a square pyramid of altitude 37 mm and side of base 25 mm. The axes of the solids are in the same line. Draw the isometric view of the combination."
+    },
+    {
+     "session": "May 2026",
+     "marks": 15,
+     "text": "A square pyramid resting centrally over a cylindrical block which is resting centrally on top of the square block. Draw an isometric projection of the arrangement. Consider the pyramid has a base of 25 mm side and a 40 mm long axis, the cylinder block has a 50 mm base diameter and 20 mm thickness and the square block has 70 mm base side and 15 mm thickness."
+    },
+    {
+     "session": "Dec 2025",
+     "marks": 15,
+     "text": "A cylinder of base diameter 40 mm and axis length 55 mm is placed centrally on the top surface of a square plate with side 55 mm x 55 mm and thickness of 18 mm. Draw the isometric view of the combination of this solid."
+    },
+    {
+     "session": "Dec 2024",
+     "marks": 15,
+     "text": "Draw the isometric view of a pentagonal pyramid side of base 30 mm and height 60 mm rests with base centrally on top of a cylinder of diameter 90 mm and height 50 mm in such a way that one of the base edges of the pentagonal pyramid is perpendicular to the VP."
+    },
+    {
+     "session": "Model paper",
+     "marks": 15,
+     "text": "Draw the isometric view of a pentagonal pyramid, side of base 20 mm and height 50 mm which rests centrally with base on a cylinder of diameter 60 mm and height 40 mm."
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "name": "Pyramids Resting on Base Corner or Base Edge (Inclined to Both Planes)",
+   "module": 2,
+   "tier": "must",
+   "asked": 3,
+   "papers": 5,
+   "notes": [
+    {
+     "module": 2,
+     "pages": "5-25",
+     "url": "https://drive.google.com/file/d/1AjMr9ixj1IhP2So5lJHQPU1WCyg96IGe/view",
+     "file": null
+    }
+   ],
+   "marks": 60,
+   "past": [
+    {
+     "session": "Dec 2025",
+     "marks": 15,
+     "text": "A hexagonal pyramid of base side 30 mm and axis length 60 mm is resting on one of its base corners on HP. Its axis is inclined at 30° to HP and top view of the axis is inclined at 45° to VP. Assume that the apex of the pyramid is positioned in such a way that it is away from VP and towards right side."
+    },
+    {
+     "session": "May 2025",
+     "marks": 15,
+     "text": "A pentagonal pyramid has base edges of 30 mm and height 50 mm. The pyramid is resting on HP on one of its base edges with its axis making an angle of 45 degrees with HP and 40 degrees with VP. Draw the projections of the pyramid."
+    },
+    {
+     "session": "Model paper",
+     "marks": 15,
+     "text": "Draw the projections of a triangular pyramid 35 mm side and height 65 mm long, if it is resting on one of the corners of the base in HP with the slant edge containing that base corner making an angle of 30° with HP and top view of the axis making an angle of 45° with XY-line."
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "name": "Line Inclined to Both Planes: Given True Length & Inclinations (Theta & Phi)",
+   "module": 1,
+   "tier": "must",
+   "asked": 3,
+   "papers": 5,
+   "notes": [
+    {
+     "module": 1,
+     "pages": "2-13",
+     "url": "https://drive.google.com/file/d/1j3rbUUBue8FzEtNjPorpIodXVxb9zCEc/view",
+     "file": null
+    }
+   ],
+   "marks": 60,
+   "past": [
+    {
+     "session": "May 2026",
+     "marks": 15,
+     "text": "A line AB, 100 mm long, inclined 45° to VP and 30° to HP. One end of the line is 30 mm above the HP and in the VP. Draw the projections, measure the front view and top view, determine the inclinations with HP and VP."
+    },
+    {
+     "session": "Dec 2025",
+     "marks": 15,
+     "text": "The end C of a line CD is on HP and 25 mm in front of VP. Line is inclined at 30° to HP and 45° to VP. Draw its projections and find the apparent length and apparent inclinations. Assume that the length of CD is 80 mm. Also locate its traces."
+    },
+    {
+     "session": "Model paper",
+     "marks": 15,
+     "text": "A line CD of length 65 mm is inclined at 45° to HP and 30° to VP. The end D is 50 mm above HP and 45 mm in front of VP. Draw the projections of the line and locate its traces."
+    }
+   ]
+  },
+  {
+   "rank": 4,
+   "name": "Sections of Pyramids & True Shape of Section",
+   "module": 3,
+   "tier": "must",
+   "asked": 2,
+   "papers": 5,
+   "notes": [
+    {
+     "module": 3,
+     "pages": "4-11",
+     "url": "https://drive.google.com/file/d/1L3325vGAIheI-lJfiZMdqfM5JwkaAFus/view",
+     "file": null
+    },
+    {
+     "module": 3,
+     "pages": "22-28",
+     "url": "https://drive.google.com/file/d/1L3325vGAIheI-lJfiZMdqfM5JwkaAFus/view",
+     "file": null
+    },
+    {
+     "module": 3,
+     "pages": "34-35",
+     "url": "https://drive.google.com/file/d/1L3325vGAIheI-lJfiZMdqfM5JwkaAFus/view",
+     "file": null
+    },
+    {
+     "module": 3,
+     "pages": "38-39",
+     "url": "https://drive.google.com/file/d/1L3325vGAIheI-lJfiZMdqfM5JwkaAFus/view",
+     "file": null
+    }
+   ],
+   "marks": 45,
+   "past": [
+    {
+     "session": "Dec 2024",
+     "marks": 15,
+     "text": "A right regular hexagonal pyramid with a base edge of 30 mm and axis length of 80 mm is resting on its base, with one base edge parallel to the VP. It is cut by a plane passing through the centre of the axis and one corner of the base, which is at the extreme left. The cutting plane is perpendicular to the VP. Draw the front view and sectional top view and true shape of the section."
+    },
+    {
+     "session": "Model paper",
+     "marks": 15,
+     "text": "A hexagonal pyramid side of the base 30 mm and axis 70 mm rests with its base on the HP and an edge of the base inclined at 30° to VP. A section plane inclined at 45° to VP and perpendicular to HP passes through the pyramid at a distance of 10 mm from the axis and in front of it. Draw its top view, sectional front view and true shape of section."
+    }
+   ]
+  },
+  {
+   "rank": 5,
+   "name": "Line Inclined to Both Planes: Given Front & Top View Lengths",
+   "module": 1,
+   "tier": "must",
+   "asked": 3,
+   "papers": 5,
+   "notes": [
+    {
+     "module": 1,
+     "pages": "14-28",
+     "url": "https://drive.google.com/file/d/1j3rbUUBue8FzEtNjPorpIodXVxb9zCEc/view",
+     "file": null
+    }
+   ],
+   "marks": 60,
+   "past": [
+    {
+     "session": "Dec 2025",
+     "marks": 15,
+     "text": "A line PQ of length 60 mm has its end P 15 mm above HP and 20 mm in front of VP. Its top view and front view measures 50 mm and 40 mm respectively. Draw its projections and determine its true inclinations with HP and VP. Also mark its traces."
+    },
+    {
+     "session": "May 2025",
+     "marks": 15,
+     "text": "A line MN 75 mm long has a top view of 65 mm and front view of 55 mm. The end point M is 20 mm above HP and 10 mm in front of VP. Draw the orthographic projections of the line, determine the true inclinations, apparent inclinations and locate its traces. Assume that the line is in the first quadrant."
+    },
+    {
+     "session": "May 2025",
+     "marks": 15,
+     "text": "A line CD has one of its ends C 10 mm above HP and 20 mm in front of VP. The front view of the line has a length of 55 mm and is inclined at 40 degrees to the HP. The top view of the line has a length of 55 mm. Find the true length and true inclinations of the line and locate its traces. Assume that the line is in the first quadrant."
+    },
+    {
+     "session": "Dec 2024",
+     "marks": 15,
+     "text": "A line PQ, 80 mm long, has one end 50 mm in front of the VP and 15 mm above the HP. The top view of the line measures 65 mm. The other end is 20 mm in front of the VP and above the HP. Draw the projections, measure the front view, determine the true inclinations, and show its traces."
+    }
+   ]
+  },
+  {
+   "rank": 6,
+   "name": "Cone & Cylinder Resting on Generator or Base Point on HP / VP",
+   "module": 2,
+   "tier": "must",
+   "asked": 2,
+   "papers": 5,
+   "notes": [
+    {
+     "module": 2,
+     "pages": "38-49",
+     "url": "https://drive.google.com/file/d/1AjMr9ixj1IhP2So5lJHQPU1WCyg96IGe/view",
+     "file": null
+    },
+    {
+     "module": 2,
+     "pages": "59-70",
+     "url": "https://drive.google.com/file/d/1AjMr9ixj1IhP2So5lJHQPU1WCyg96IGe/view",
+     "file": null
+    },
+    {
+     "module": 2,
+     "pages": "98-107",
+     "url": "https://drive.google.com/file/d/1AjMr9ixj1IhP2So5lJHQPU1WCyg96IGe/view",
+     "file": null
+    }
+   ],
+   "marks": 45,
+   "past": [
+    {
+     "session": "Dec 2024",
+     "marks": 15,
+     "text": "A cone of base diameter 40 mm and axis length 60 mm is resting on VP on one of its generators with the front view of the axis inclined at 35° to HP. Draw its projections."
+    },
+    {
+     "session": "Model paper",
+     "marks": 15,
+     "text": "A cone of base 40 mm diameter and axis 70 mm long has one of its generators on the HP. A plane containing that generator and the axis is perpendicular to HP and inclined at 45° to the VP. Draw the projection when the base is nearer to the VP than the vertex."
+    }
+   ]
+  },
+  {
+   "rank": 7,
+   "name": "Development of Truncated Prisms & Cylinders (Parallel Line Method)",
+   "module": 3,
+   "tier": "must",
+   "asked": 2,
+   "papers": 5,
+   "notes": [
+    {
+     "module": 3,
+     "pages": "2-19",
+     "url": "https://drive.google.com/file/d/1cJKy_3Z0IeoRqenNCLPxw4xDM7JtIHCY/view",
+     "file": null
+    }
+   ],
+   "marks": 45,
+   "past": [
+    {
+     "session": "Dec 2024",
+     "marks": 15,
+     "text": "A cylinder of 50 cm diameter is cut by 30° auxiliary section plane passing through the extreme right point of the base. The height of the shortest portion of the cylinder is of 1 m (extreme left generator). Draw to a suitable scale the development of the cut cylinder."
+    },
+    {
+     "session": "Model paper",
+     "marks": 15,
+     "text": "A pentagonal prism side of base 25 mm and altitude 50 mm, rests on its base on the HP such that an edge of the base is parallel to VP and nearer to the observer. It is cut by a plane inclined at 45° to HP, perpendicular to VP and passing through the centre of the axis. Draw the development of the surface of the truncated prism."
+    }
+   ]
+  },
+  {
+   "rank": 8,
+   "name": "Isometric Projection / View of Cone on Square Slab or Cylinder",
+   "module": 4,
+   "tier": "must",
+   "asked": 1,
+   "papers": 5,
+   "notes": [
+    {
+     "module": 4,
+     "pages": "9-11",
+     "url": "https://drive.google.com/file/d/1M3RQusj7UptRxqmNJg4wFpOi_T9DNSbO/view",
+     "file": null
+    },
+    {
+     "module": 4,
+     "pages": "20-22",
+     "url": "https://drive.google.com/file/d/1M3RQusj7UptRxqmNJg4wFpOi_T9DNSbO/view",
+     "file": null
+    }
+   ],
+   "marks": 30,
+   "past": [
+    {
+     "session": "Model paper",
+     "marks": 15,
+     "text": "A cone of diameter 50 mm base and height 60 mm is surmounted over a square slab of 60 mm side and 20 mm thickness on HP so that one of the edges of the square slab is parallel to VP. Draw the isometric projection of the combination."
+    }
+   ]
+  },
+  {
+   "rank": 9,
+   "name": "Line Given End Coordinates, Projector Distance, or Apparent Inclinations",
+   "module": 1,
+   "tier": "high",
+   "asked": 2,
+   "papers": 5,
+   "notes": [
+    {
+     "module": 1,
+     "pages": "29-38",
+     "url": "https://drive.google.com/file/d/1j3rbUUBue8FzEtNjPorpIodXVxb9zCEc/view",
+     "file": null
+    }
+   ],
+   "marks": 45,
+   "past": [
+    {
+     "session": "Dec 2024",
+     "marks": 15,
+     "text": "The top and front views of a line AB are inclined at 35° and 45° respectively, to the XY line. One end is on both the HP and VP, while the other end is 50 mm above the HP. Draw the projections of the line and determine its true length and inclinations and locate its traces. The line is in the first quadrant."
+    },
+    {
+     "session": "Model paper",
+     "marks": 15,
+     "text": "One end of a line CD is 15 mm above HP and 20 mm in front of VP. At the same time the other end is 60 mm above HP and 50 mm in front of the VP. The distance between the end projectors is 70 mm. Draw the projections of the line and locate the traces. Determine the true and apparent lengths. Also find the true and apparent inclinations."
+    }
+   ]
+  },
+  {
+   "rank": 10,
+   "name": "Development of Truncated Pyramids & Cones (Radial Line Method)",
+   "module": 3,
+   "tier": "high",
+   "asked": 3,
+   "papers": 5,
+   "notes": [
+    {
+     "module": 3,
+     "pages": "20-33",
+     "url": "https://drive.google.com/file/d/1cJKy_3Z0IeoRqenNCLPxw4xDM7JtIHCY/view",
+     "file": null
+    }
+   ],
+   "marks": 45,
+   "past": [
+    {
+     "session": "May 2026",
+     "marks": 15,
+     "text": "A square pyramid, base 40 mm side and axis 70 mm long, has its base on the HP and all the edges of the base are equally inclined to the VP. It is cut by a section plane, perpendicular to the VP, inclined at 45° to the HP and bisecting the axis. Draw its sectional top view and the development of lateral surfaces of remaining solid."
+    },
+    {
+     "session": "Dec 2025",
+     "marks": 15,
+     "text": "A pentagonal pyramid with base edge length 30 mm and height 60 mm is resting on HP on its base. One of its base edges is parallel to VP and 20 mm in front of it. This solid is sectioned by a plane inclined at 40° to HP, perpendicular to VP and is passing through the midpoint of the axis of the solid. Assume that the top portion is removed by the section plane, draw the development of the remaining portion of the solid."
+    },
+    {
+     "session": "May 2025",
+     "marks": 15,
+     "text": "A right circular cone of base diameter 50 mm and height 60 mm is resting on HP on its base. A section plane perpendicular to VP and inclined at 30 degrees to HP cuts the cone bisecting its axis. Draw the development of the truncated cone."
+    }
+   ]
+  },
+  {
+   "rank": 11,
+   "name": "Prisms Resting on Base Edge or Corner Inclined to Both Planes",
+   "module": 2,
+   "tier": "high",
+   "asked": 2,
+   "papers": 5,
+   "notes": [
+    {
+     "module": 2,
+     "pages": "2-4",
+     "url": "https://drive.google.com/file/d/1AjMr9ixj1IhP2So5lJHQPU1WCyg96IGe/view",
+     "file": null
+    },
+    {
+     "module": 2,
+     "pages": "26-37",
+     "url": "https://drive.google.com/file/d/1AjMr9ixj1IhP2So5lJHQPU1WCyg96IGe/view",
+     "file": null
+    },
+    {
+     "module": 2,
+     "pages": "92-94",
+     "url": "https://drive.google.com/file/d/1AjMr9ixj1IhP2So5lJHQPU1WCyg96IGe/view",
+     "file": null
+    }
+   ],
+   "marks": 30,
+   "past": [
+    {
+     "session": "May 2025",
+     "marks": 15,
+     "text": "A pentagonal prism, side of base 30 mm and axis 80 mm is resting on a base corner on HP, with its slant edge inclined at 45° to HP and 45° to VP. Draw the projections of the solid."
+    },
+    {
+     "session": "Dec 2024",
+     "marks": 15,
+     "text": "A pentagonal prism with a base edge of 25 mm and axis length of 65 mm is placed with one of its base edges on the HP. The axis is inclined at 30° to the HP and 45° to the VP. Draw the projections of the prism."
+    }
+   ]
+  },
+  {
+   "rank": 12,
+   "name": "Isometric View / Projection of Hemisphere Combinations (Upwards & Downwards)",
+   "module": 4,
+   "tier": "high",
+   "asked": 2,
+   "papers": 5,
+   "notes": [
+    {
+     "module": 4,
+     "pages": "15-19",
+     "url": "https://drive.google.com/file/d/1M3RQusj7UptRxqmNJg4wFpOi_T9DNSbO/view",
+     "file": null
+    },
+    {
+     "module": 4,
+     "pages": "29-36",
+     "url": "https://drive.google.com/file/d/1M3RQusj7UptRxqmNJg4wFpOi_T9DNSbO/view",
+     "file": null
+    },
+    {
+     "module": 4,
+     "pages": "40-41",
+     "url": "https://drive.google.com/file/d/1M3RQusj7UptRxqmNJg4wFpOi_T9DNSbO/view",
+     "file": null
+    }
+   ],
+   "marks": 30,
+   "past": [
+    {
+     "session": "Dec 2025",
+     "marks": 15,
+     "text": "Draw the isometric view of a square pyramid, side of base 24 mm and height 40 mm rests with its base centrally on the circular face of a hemisphere of diameter 50 mm."
+    },
+    {
+     "session": "Dec 2024",
+     "marks": 15,
+     "text": "A hemisphere with a radius of 50 mm rests centrally on the top of a square prism with a base edge of 40 mm and height 60 mm. The circular face of the hemisphere is facing upwards. Draw the isometric projection of the solids."
+    }
+   ]
+  },
+  {
+   "rank": 13,
+   "name": "Sections of Cone & Cylinder (Ellipse, Parabola, Hyperbola True Shapes)",
+   "module": 3,
+   "tier": "high",
+   "asked": 2,
+   "papers": 5,
+   "notes": [
+    {
+     "module": 3,
+     "pages": "12-21",
+     "url": "https://drive.google.com/file/d/1L3325vGAIheI-lJfiZMdqfM5JwkaAFus/view",
+     "file": null
+    },
+    {
+     "module": 3,
+     "pages": "29-33",
+     "url": "https://drive.google.com/file/d/1L3325vGAIheI-lJfiZMdqfM5JwkaAFus/view",
+     "file": null
+    },
+    {
+     "module": 3,
+     "pages": "36-37",
+     "url": "https://drive.google.com/file/d/1L3325vGAIheI-lJfiZMdqfM5JwkaAFus/view",
+     "file": null
+    },
+    {
+     "module": 3,
+     "pages": "54-59",
+     "url": "https://drive.google.com/file/d/1L3325vGAIheI-lJfiZMdqfM5JwkaAFus/view",
+     "file": null
+    }
+   ],
+   "marks": 30,
+   "past": [
+    {
+     "session": "May 2026",
+     "marks": 15,
+     "text": "A cone with base circle diameter 60 mm and axis length 80 mm is kept on its base on the ground. It is cut by a sectional plane perpendicular to HP and inclined at 60° to VP at a distance of 8 mm away from the top view of axis and is in front of it. Draw sectional elevation and true shape of the section."
+    },
+    {
+     "session": "May 2025",
+     "marks": 15,
+     "text": "A cylinder of 60 mm height and 50 mm diameter is resting on HP on its base. The cylinder is cut by a section plane perpendicular to VP that has an inclination of 40 degrees to the HP and cuts the axis at a point 10 mm below the top face. Draw the projections of the sectioned cylinder and the true shape of the section."
+    }
+   ]
+  },
+  {
+   "rank": 14,
+   "name": "Isometric View / Projection of Sphere on Cylinder or Rectangular Block",
+   "module": 4,
+   "tier": "high",
+   "asked": 1,
+   "papers": 5,
+   "notes": [
+    {
+     "module": 4,
+     "pages": "23-28",
+     "url": "https://drive.google.com/file/d/1M3RQusj7UptRxqmNJg4wFpOi_T9DNSbO/view",
+     "file": null
+    },
+    {
+     "module": 4,
+     "pages": "45-46",
+     "url": "https://drive.google.com/file/d/1M3RQusj7UptRxqmNJg4wFpOi_T9DNSbO/view",
+     "file": null
+    }
+   ],
+   "marks": 30,
+   "past": [
+    {
+     "session": "May 2025",
+     "marks": 15,
+     "text": "A sphere of 70 mm diameter is kept centrally on top of a cylindrical slab of 60 mm diameter and 10 mm thickness. Draw the isometric view of the combination of solids."
+    },
+    {
+     "session": "May 2025",
+     "marks": 15,
+     "text": "A sphere of 25 mm radius is kept on top of a rectangular block. The block has a length of 80 mm, width 60 mm and thickness 15 mm. The sphere is resting at a point which is 30 mm each from two adjacent top edges. Draw the isometric projection of the combination. Assume that the longer edges of the block are perpendicular to X-Y line in the simple position top view and the sphere is seen away from the observer in the isometric projection."
+    }
+   ]
+  },
+  {
+   "rank": 15,
+   "name": "Cubes Resting on Corner (Body Diagonal) or Edge (Face Inclined)",
+   "module": 2,
+   "tier": "high",
+   "asked": 2,
+   "papers": 5,
+   "notes": [
+    {
+     "module": 2,
+     "pages": "83-85",
+     "url": "https://drive.google.com/file/d/1AjMr9ixj1IhP2So5lJHQPU1WCyg96IGe/view",
+     "file": null
+    }
+   ],
+   "marks": 30,
+   "past": [
+    {
+     "session": "May 2026",
+     "marks": 15,
+     "text": "A cube of 30 mm side rests with one of its edges on HP such that one of the square faces containing that edge is inclined 30° to HP. The edge on which it rests being inclined 60° to VP. Draw its projections."
+    },
+    {
+     "session": "Dec 2025",
+     "marks": 15,
+     "text": "A cube of 40 mm side is resting on one of its corners on HP. Draw its projections if the body diagonal of the cube is perpendicular to VP."
+    }
+   ]
+  },
+  {
+   "rank": 16,
+   "name": "Projection of Points & Lines Across Different Quadrants",
+   "module": 1,
+   "tier": "high",
+   "asked": 1,
+   "papers": 5,
+   "notes": [
+    {
+     "module": 1,
+     "pages": "6-13",
+     "url": "https://drive.google.com/file/d/1j3rbUUBue8FzEtNjPorpIodXVxb9zCEc/view",
+     "file": null
+    },
+    {
+     "module": 1,
+     "pages": "31-37",
+     "url": "https://drive.google.com/file/d/1j3rbUUBue8FzEtNjPorpIodXVxb9zCEc/view",
+     "file": null
+    }
+   ],
+   "marks": 15,
+   "past": [
+    {
+     "session": "May 2026",
+     "marks": 15,
+     "text": "One end of the line PQ 100 mm long has one end 30 mm above the HP and 20 mm in front of the VP. The line is inclined 45° to HP and 30° to VP. Draw the projection of the line if P lies in the first quadrant and Q lies in the second quadrant. Also indicate the traces of the line. What are the apparent inclinations?"
+    }
+   ]
+  },
+  {
+   "rank": 17,
+   "name": "Pyramids Resting on Triangular Slant Face, Lateral Edge, or Apex",
+   "module": 2,
+   "tier": "quick",
+   "asked": 1,
+   "papers": 5,
+   "notes": [
+    {
+     "module": 2,
+     "pages": "50-58",
+     "url": "https://drive.google.com/file/d/1AjMr9ixj1IhP2So5lJHQPU1WCyg96IGe/view",
+     "file": null
+    },
+    {
+     "module": 2,
+     "pages": "71-82",
+     "url": "https://drive.google.com/file/d/1AjMr9ixj1IhP2So5lJHQPU1WCyg96IGe/view",
+     "file": null
+    },
+    {
+     "module": 2,
+     "pages": "95-97",
+     "url": "https://drive.google.com/file/d/1AjMr9ixj1IhP2So5lJHQPU1WCyg96IGe/view",
+     "file": null
+    }
+   ],
+   "marks": 15,
+   "past": [
+    {
+     "session": "May 2026",
+     "marks": 15,
+     "text": "A pentagonal pyramid of 30 mm side of base and axis 70 mm long is resting on VP on one of its base edges. The triangular face containing that edge is lying on VP. The front view of the axis makes 45° to the XY line. Draw the projection of the pyramid with the vertex of the pyramid nearer to HP."
+    }
+   ]
+  },
+  {
+   "rank": 18,
+   "name": "Sections of Prisms & Cubes (Including Body Diagonal Sections)",
+   "module": 3,
+   "tier": "quick",
+   "asked": 1,
+   "papers": 5,
+   "notes": [
+    {
+     "module": 3,
+     "pages": "2-3",
+     "url": "https://drive.google.com/file/d/1L3325vGAIheI-lJfiZMdqfM5JwkaAFus/view",
+     "file": null
+    },
+    {
+     "module": 3,
+     "pages": "40-49",
+     "url": "https://drive.google.com/file/d/1L3325vGAIheI-lJfiZMdqfM5JwkaAFus/view",
+     "file": null
+    }
+   ],
+   "marks": 15,
+   "past": [
+    {
+     "session": "Dec 2025",
+     "marks": 15,
+     "text": "A square prism of base side 35 mm and axis length 65 mm is resting on its base on HP. One base edge is inclined at 45° to VP. It is sectioned by a plane which is inclined to HP and perpendicular to VP. Assume that the section plane is passing through one of the body diagonals of the solid. Draw its front view, sectional top view and true shape of the section. What is the inclination of the section plane with XY line."
+    }
+   ]
+  },
+  {
+   "rank": 19,
+   "name": "Line Projections from Traces (HT & VT) & Midpoint Conditions",
+   "module": 1,
+   "tier": "quick",
+   "asked": 0,
+   "papers": 5,
+   "notes": [
+    {
+     "module": 1,
+     "pages": "39-80",
+     "url": "https://drive.google.com/file/d/1j3rbUUBue8FzEtNjPorpIodXVxb9zCEc/view",
+     "file": null
+    }
+   ],
+   "marks": 0
+  },
+  {
+   "rank": 20,
+   "name": "Isometric Projection of Sphere on Truncated Frustum of Cone / Pyramid",
+   "module": 4,
+   "tier": "quick",
+   "asked": 0,
+   "papers": 5,
+   "notes": [
+    {
+     "module": 4,
+     "pages": "37-39",
+     "url": "https://drive.google.com/file/d/1M3RQusj7UptRxqmNJg4wFpOi_T9DNSbO/view",
+     "file": null
+    },
+    {
+     "module": 4,
+     "pages": "42-44",
+     "url": "https://drive.google.com/file/d/1M3RQusj7UptRxqmNJg4wFpOi_T9DNSbO/view",
+     "file": null
+    },
+    {
+     "module": 4,
+     "pages": "51-53",
+     "url": "https://drive.google.com/file/d/1M3RQusj7UptRxqmNJg4wFpOi_T9DNSbO/view",
+     "file": null
+    }
+   ],
+   "marks": 0
+  },
+  {
+   "rank": 21,
+   "name": "Lines in Profile Plane (Theta + Phi = 90 deg) & Engineering Applications",
+   "module": 1,
+   "tier": "quick",
+   "asked": 0,
+   "papers": 5,
+   "notes": [
+    {
+     "module": 1,
+     "pages": "38",
+     "url": "https://drive.google.com/file/d/1j3rbUUBue8FzEtNjPorpIodXVxb9zCEc/view",
+     "file": null
+    },
+    {
+     "module": 1,
+     "pages": "75-76",
+     "url": "https://drive.google.com/file/d/1j3rbUUBue8FzEtNjPorpIodXVxb9zCEc/view",
+     "file": null
+    },
+    {
+     "module": 1,
+     "pages": "81-90",
+     "url": "https://drive.google.com/file/d/1j3rbUUBue8FzEtNjPorpIodXVxb9zCEc/view",
+     "file": null
+    }
+   ],
+   "marks": 0
+  },
+  {
+   "rank": 22,
+   "name": "Shortest Path on Surfaces, Cylindrical Pipes & Helix Development",
+   "module": 3,
+   "tier": "quick",
+   "asked": 0,
+   "papers": 5,
+   "notes": [
+    {
+     "module": 3,
+     "pages": "8",
+     "url": "https://drive.google.com/file/d/1cJKy_3Z0IeoRqenNCLPxw4xDM7JtIHCY/view",
+     "file": null
+    },
+    {
+     "module": 3,
+     "pages": "15-19",
+     "url": "https://drive.google.com/file/d/1cJKy_3Z0IeoRqenNCLPxw4xDM7JtIHCY/view",
+     "file": null
+    },
+    {
+     "module": 3,
+     "pages": "26-27",
+     "url": "https://drive.google.com/file/d/1cJKy_3Z0IeoRqenNCLPxw4xDM7JtIHCY/view",
+     "file": null
+    },
+    {
+     "module": 3,
+     "pages": "31-33",
+     "url": "https://drive.google.com/file/d/1cJKy_3Z0IeoRqenNCLPxw4xDM7JtIHCY/view",
+     "file": null
+    }
+   ],
+   "marks": 0
+  },
+  {
+   "rank": 23,
+   "name": "Freely Suspended Solids & Profile View of Simple Solids",
+   "module": 2,
+   "tier": "quick",
+   "asked": 0,
+   "papers": 5,
+   "notes": [
+    {
+     "module": 2,
+     "pages": "86-91",
+     "url": "https://drive.google.com/file/d/1AjMr9ixj1IhP2So5lJHQPU1WCyg96IGe/view",
+     "file": null
+    }
+   ],
+   "marks": 0
+  },
+  {
+   "rank": 24,
+   "name": "Isometric View of Prisms on Rectangular Face, Cutouts & Stepped Blocks",
+   "module": 4,
+   "tier": "quick",
+   "asked": 0,
+   "papers": 5,
+   "notes": [
+    {
+     "module": 4,
+     "pages": "8",
+     "url": "https://drive.google.com/file/d/1M3RQusj7UptRxqmNJg4wFpOi_T9DNSbO/view",
+     "file": null
+    },
+    {
+     "module": 4,
+     "pages": "12-14",
+     "url": "https://drive.google.com/file/d/1M3RQusj7UptRxqmNJg4wFpOi_T9DNSbO/view",
+     "file": null
+    }
+   ],
+   "marks": 0
+  }
+ ],
+ "predicted": {
+  "A": [],
+  "B": [
+   {
+    "module": 1,
+    "options": [
+     [
+      {
+       "n": "1",
+       "text": "The top and front views of a line AB are inclined at 35° and 45° respectively, to the XY line. One end is on both the HP and VP, while the other end is 50 mm above the HP. Draw the projections of the line and determine its true length and inclinations and locate its traces. The line is in the first quadrant.",
+       "marks": 15,
+       "seen": [
+        "Dec 2024 GMEST103"
+       ],
+       "topic_rank": 9
+      }
+     ],
+     [
+      {
+       "n": "2",
+       "text": "A line CD of length 65 mm is inclined at 45° to HP and 30° to VP. The end D is 50 mm above HP and 45 mm in front of VP. Draw the projections of the line and locate its traces.",
+       "marks": 15,
+       "seen": [
+        "Model paper"
+       ],
+       "topic_rank": 3
+      }
+     ]
+    ]
+   },
+   {
+    "module": 2,
+    "options": [
+     [
+      {
+       "n": "3",
+       "text": "Draw the projections of a triangular pyramid 35 mm side and height 65 mm long, if it is resting on one of the corners of the base in HP with the slant edge containing that base corner making an angle of 30° with HP and top view of the axis making an angle of 45° with XY-line.",
+       "marks": 15,
+       "seen": [
+        "Model paper"
+       ],
+       "topic_rank": 2
+      }
+     ],
+     [
+      {
+       "n": "4",
+       "text": "A pentagonal pyramid has base edges of 30 mm and height 50 mm. The pyramid is resting on HP on one of its base edges with its axis making an angle of 45 degrees with HP and 40 degrees with VP. Draw the projections of the pyramid.",
+       "marks": 15,
+       "seen": [
+        "May 2025 GMEST103"
+       ],
+       "topic_rank": 2
+      }
+     ]
+    ]
+   },
+   {
+    "module": 3,
+    "options": [
+     [
+      {
+       "n": "5",
+       "text": "A hexagonal pyramid side of the base 30 mm and axis 70 mm rests with its base on the HP and an edge of the base inclined at 30° to VP. A section plane inclined at 45° to VP and perpendicular to HP passes through the pyramid at a distance of 10 mm from the axis and in front of it. Draw its top view, sectional front view and true shape of section.",
+       "marks": 15,
+       "seen": [
+        "Model paper"
+       ],
+       "topic_rank": 4
+      }
+     ],
+     [
+      {
+       "n": "6",
+       "text": "A right regular hexagonal pyramid with a base edge of 30 mm and axis length of 80 mm is resting on its base, with one base edge parallel to the VP. It is cut by a plane passing through the centre of the axis and one corner of the base, which is at the extreme left. The cutting plane is perpendicular to the VP. Draw the front view and sectional top view and true shape of the section.",
+       "marks": 15,
+       "seen": [
+        "Dec 2024 GMEST103"
+       ],
+       "topic_rank": 4
+      }
+     ]
+    ]
+   },
+   {
+    "module": 4,
+    "options": [
+     [
+      {
+       "n": "7",
+       "text": "A sphere of 25 mm radius is kept on top of a rectangular block. The block has a length of 80 mm, width 60 mm and thickness 15 mm. The sphere is resting at a point which is 30 mm each from two adjacent top edges. Draw the isometric projection of the combination. Assume that the longer edges of the block are perpendicular to X-Y line in the simple position top view and the sphere is seen away from the observer in the isometric projection.",
+       "marks": 15,
+       "seen": [
+        "May 2025 GMEST103"
+       ],
+       "topic_rank": 14
+      }
+     ],
+     [
+      {
+       "n": "8",
+       "text": "Draw the isometric view of a pentagonal pyramid, side of base 20 mm and height 50 mm which rests centrally with base on a cylinder of diameter 60 mm and height 40 mm.",
+       "marks": 15,
+       "seen": [
+        "Model paper"
+       ],
+       "topic_rank": 1
+      }
+     ]
+    ]
+   }
+  ]
+ },
+ "backup": {
+  "A": [],
+  "B": [
+   {
+    "module": 1,
+    "options": [
+     [
+      {
+       "n": "1",
+       "text": "The end C of a line CD is on HP and 25 mm in front of VP. Line is inclined at 30° to HP and 45° to VP. Draw its projections and find the apparent length and apparent inclinations. Assume that the length of CD is 80 mm. Also locate its traces.",
+       "marks": 15,
+       "seen": [
+        "Dec 2025 GMEST103"
+       ],
+       "topic_rank": 3
+      }
+     ],
+     [
+      {
+       "n": "2",
+       "text": "A line AB, 100 mm long, inclined 45° to VP and 30° to HP. One end of the line is 30 mm above the HP and in the VP. Draw the projections, measure the front view and top view, determine the inclinations with HP and VP.",
+       "marks": 15,
+       "seen": [
+        "May 2026 GMEST103"
+       ],
+       "topic_rank": 3
+      }
+     ]
+    ]
+   },
+   {
+    "module": 2,
+    "options": [
+     [
+      {
+       "n": "3",
+       "text": "A cone of base 40 mm diameter and axis 70 mm long has one of its generators on the HP. A plane containing that generator and the axis is perpendicular to HP and inclined at 45° to the VP. Draw the projection when the base is nearer to the VP than the vertex.",
+       "marks": 15,
+       "seen": [
+        "Model paper"
+       ],
+       "topic_rank": 6
+      }
+     ],
+     [
+      {
+       "n": "4",
+       "text": "A cone of base diameter 40 mm and axis length 60 mm is resting on VP on one of its generators with the front view of the axis inclined at 35° to HP. Draw its projections.",
+       "marks": 15,
+       "seen": [
+        "Dec 2024 GMEST103"
+       ],
+       "topic_rank": 6
+      }
+     ]
+    ]
+   },
+   {
+    "module": 3,
+    "options": [
+     [
+      {
+       "n": "5",
+       "text": "A pentagonal prism side of base 25 mm and altitude 50 mm, rests on its base on the HP such that an edge of the base is parallel to VP and nearer to the observer. It is cut by a plane inclined at 45° to HP, perpendicular to VP and passing through the centre of the axis. Draw the development of the surface of the truncated prism.",
+       "marks": 15,
+       "seen": [
+        "Model paper"
+       ],
+       "topic_rank": 7
+      }
+     ],
+     [
+      {
+       "n": "6",
+       "text": "A cylinder of 50 cm diameter is cut by 30° auxiliary section plane passing through the extreme right point of the base. The height of the shortest portion of the cylinder is of 1 m (extreme left generator). Draw to a suitable scale the development of the cut cylinder.",
+       "marks": 15,
+       "seen": [
+        "Dec 2024 GMEST103"
+       ],
+       "topic_rank": 7
+      }
+     ]
+    ]
+   },
+   {
+    "module": 4,
+    "options": [
+     [
+      {
+       "n": "7",
+       "text": "Draw the isometric view of a pentagonal pyramid side of base 30 mm and height 60 mm rests with base centrally on top of a cylinder of diameter 90 mm and height 50 mm in such a way that one of the base edges of the pentagonal pyramid is perpendicular to the VP.",
+       "marks": 15,
+       "seen": [
+        "Dec 2024 GMEST103"
+       ],
+       "topic_rank": 1
+      }
+     ],
+     [
+      {
+       "n": "8",
+       "text": "A cylinder of base diameter 40 mm and axis length 55 mm is placed centrally on the top surface of a square plate with side 55 mm x 55 mm and thickness of 18 mm. Draw the isometric view of the combination of this solid.",
+       "marks": 15,
+       "seen": [
+        "Dec 2025 GMEST103"
+       ],
+       "topic_rank": 1
+      }
+     ]
+    ]
+   }
+  ]
+ },
+ "module_notes": [],
+ "confidence": {
+  "papers_used": [
+   "Model paper",
+   "Dec 2024 GMEST103",
+   "May 2025 GMEST103",
+   "Dec 2025 GMEST103",
+   "May 2026 GMEST103"
+  ],
+  "basis": "backtest",
+  "backtest": {
+   "20%": {
+    "mean": 0.375,
+    "worst": 0.25,
+    "random": 0.366875
+   },
+   "30%": {
+    "mean": 0.625,
+    "worst": 0.5,
+    "random": 0.528125
+   },
+   "40%": {
+    "mean": 0.625,
+    "worst": 0.5,
+    "random": 0.65875
+   },
+   "50%": {
+    "mean": 0.75,
+    "worst": 0.75,
+    "random": 0.7206250000000001
+   },
+   "60%": {
+    "mean": 1.0,
+    "worst": 1.0,
+    "random": 0.830625
+   },
+   "70%": {
+    "mean": 1.0,
+    "worst": 1.0,
+    "random": 0.905
+   },
+   "80%": {
+    "mean": 1.0,
+    "worst": 1.0,
+    "random": 0.96
+   }
+  },
+  "counts": {
+   "papers": 5,
+   "questions": 40
+  }
+ },
+ "pdf": {
+  "set1": "/pdf/GMEST103-set1.pdf",
+  "set2": "/pdf/GMEST103-set2.pdf"
+ },
+ "practice": {
+  "basis": "same-course practice",
+  "sources": [],
+  "study_plan": [
+   {
+    "module": 1,
+    "primary": "project line from apparent inclinations and end positions, find true length and inclinations, and locate traces",
+    "backup": "project line from true length, true inclinations, and one end position, and locate traces"
+   },
+   {
+    "module": 2,
+    "primary": "project triangular pyramid resting on base corner with slant edge and top-view axis inclinations",
+    "backup": "project pentagonal pyramid resting on base edge on HP with axis inclined to both planes"
+   },
+   {
+    "module": 3,
+    "primary": "draw sectional front view and true shape of hexagonal pyramid cut by vertical plane inclined to VP",
+    "backup": "draw sectional top view and true shape of hexagonal pyramid cut by inclined plane perpendicular to VP"
+   },
+   {
+    "module": 4,
+    "primary": "draw isometric projection of offset sphere on rectangular block using isometric scale",
+    "backup": "draw isometric view of pentagonal pyramid resting centrally on cylinder"
+   }
+  ],
+  "uncovered": [
+   {
+    "module": 1,
+    "topics": [
+     {
+      "rank": 5,
+      "name": "Line Inclined to Both Planes: Given Front & Top View Lengths"
+     },
+     {
+      "rank": 16,
+      "name": "Projection of Points & Lines Across Different Quadrants"
+     },
+     {
+      "rank": 19,
+      "name": "Line Projections from Traces (HT & VT) & Midpoint Conditions"
+     },
+     {
+      "rank": 21,
+      "name": "Lines in Profile Plane (Theta + Phi = 90 deg) & Engineering Applications"
+     }
+    ]
+   },
+   {
+    "module": 2,
+    "topics": [
+     {
+      "rank": 17,
+      "name": "Pyramids Resting on Triangular Slant Face, Lateral Edge, or Apex"
+     },
+     {
+      "rank": 23,
+      "name": "Freely Suspended Solids & Profile View of Simple Solids"
+     }
+    ]
+   },
+   {
+    "module": 3,
+    "topics": [
+     {
+      "rank": 18,
+      "name": "Sections of Prisms & Cubes (Including Body Diagonal Sections)"
+     },
+     {
+      "rank": 22,
+      "name": "Shortest Path on Surfaces, Cylindrical Pipes & Helix Development"
+     }
+    ]
+   },
+   {
+    "module": 4,
+    "topics": [
+     {
+      "rank": 20,
+      "name": "Isometric Projection of Sphere on Truncated Frustum of Cone / Pyramid"
+     },
+     {
+      "rank": 24,
+      "name": "Isometric View of Prisms on Rectangular Face, Cutouts & Stepped Blocks"
+     }
+    ]
+   }
+  ]
+ },
+ "released_under_bar": {
+  "gain": 6.5,
+  "needed": 10.0,
+  "reason": "This exam has no Part A and only two 15-mark choices per module, so random picks already hit ~68% and the +6.5-point backtest gain sits below the 10-point bar meant for 26-question papers. The newest-paper holdout beats random (+3.1 points)."
+ }
+}
