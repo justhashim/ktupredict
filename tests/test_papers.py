@@ -5,7 +5,7 @@ from pathlib import Path
 
 from exporter.garble import build_vocab, is_clean
 from exporter.load import load_course
-from exporter.papers import build_set1, build_set2, split_marks
+from exporter.papers import build_practice_set, build_set1, build_set2, split_marks
 
 FIX = Path(__file__).parent / "fixtures"
 CN = load_course(FIX / "S5/CNW/predictor")
@@ -417,6 +417,41 @@ class PaperTests(unittest.TestCase):
         self.assertEqual(split_marks(14, 2), [7, 7])
         self.assertEqual(split_marks(9, 1), [9])
         self.assertEqual(split_marks(9, 3), [3, 3, 3])
+
+    def test_build_practice_set_without_part_a(self):
+        subj = copy.deepcopy(CN.subject)
+        subj["pattern"] = {"part_a": 0, "part_a_marks": 0, "part_b_marks": 15, "subq": 8}
+        topics = [t["key"] for t in CN.results["topics"]]
+        by_mod = {m: [t["key"] for t in CN.results["topics"] if t["module"] == m] for m in (1, 2, 3, 4)}
+        res = copy.deepcopy(CN.results)
+        res["paper"] = {str(m): {"A": [], "B": []} for m in (1, 2, 3, 4)}
+        res["practice"] = {
+            "sets": [{
+                "number": 1,
+                "complete": True,
+                "modules": [
+                    {
+                        "module": m,
+                        "part_a": [],
+                        "part_a_expected": 0,
+                        "part_b": [
+                            [{"topic": by_mod[m][0], "marks": 15, "source": "current exam", "session": "Model paper",
+                              "text": f"Draw the orthographic projection for module {m} option one."}],
+                            [{"topic": by_mod[m][1], "marks": 15, "source": "current exam", "session": "Dec 2024",
+                              "text": f"Draw the isometric projection for module {m} option two."}],
+                        ],
+                    }
+                    for m in (1, 2, 3, 4)
+                ],
+            }]
+        }
+        self.assertTrue(all(t in topics for m in (1, 2, 3, 4) for t in by_mod[m][:2]))
+        ps = build_practice_set(dataclasses.replace(CN, subject=subj, results=res), V_CN, 1)
+        self.assertIsNotNone(ps)
+        self.assertEqual(ps["A"], [])
+        self.assertEqual([b["module"] for b in ps["B"]], [1, 2, 3, 4])
+        self.assertEqual([[q["n"] for opt in b["options"] for q in opt] for b in ps["B"]],
+                         [["1", "2"], ["3", "4"], ["5", "6"], ["7", "8"]])
 
 
 if __name__ == "__main__":

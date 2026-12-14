@@ -43,10 +43,17 @@ test('every live course has its question-only PDFs on disk', () => {
       const firstQuestionPage = pdfText(file, ['-f', '2', '-l', '2']);
       assert.ok(firstQuestionPage.includes(`Course Code: ${c.code} Course Name: ${c.name} Max. Marks: ${c.pattern.total}`), `${file} course heading`);
       const t = pdfText(file, ['-f', '2', '-l', String(pages(file) - 1)]);
-      assert.match(t, /PART A/i);
-      assert.match(t, /PART B/i);
+      if (c.pattern.part_a > 0) {
+        assert.match(t, /PART A/i);
+        assert.match(t, /PART B/i);
+      } else {
+        assert.doesNotMatch(t, /PART A/i);
+        assert.match(t, /Module 1/i);
+      }
       assert.doesNotMatch(t, extraText);
-      assert.ok(t.includes((set === 'set1' ? c.predicted : c.backup)!.A[0].text.slice(0, 20)));
+      const paper = (set === 'set1' ? c.predicted : c.backup)!;
+      const sample = c.pattern.part_a > 0 ? paper.A[0].text : paper.B[0].options[0][0].text;
+      assert.ok(t.includes(sample.slice(0, 20)));
     }
   }
 });
@@ -70,7 +77,7 @@ test('every PDF keeps both supplied covers and has a faint logo on every questio
       const last = pages(file);
       assert.ok(pageImage(file, 1).equals(cover), `${file} first page matches the supplied cover`);
       assert.ok(pageImage(file, last).equals(backImage), `${file} last page matches the supplied back page`);
-      assert.match(pdfText(file, ['-f', '2', '-l', '2']), /PART A/);
+      assert.match(pdfText(file, ['-f', '2', '-l', '2']), c.pattern.part_a > 0 ? /PART A/ : /Module 1/);
       const links = annotationLinks(file);
       assert.deepEqual(links.filter((link) => link.page === 1).map((link) => link.url).sort(), coverLinks, `${file} cover links`);
       assert.deepEqual(links.filter((link) => link.page === last).map((link) => link.url).sort(), backLinks, `${file} back page links`);
