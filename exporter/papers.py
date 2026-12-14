@@ -177,7 +177,7 @@ def build_practice_set(ci: CourseInput, vocab, set_number: int,
     for blk in mods:
         part_a = blk.get("part_a") or []
         expected_a = blk.get("part_a_expected")
-        if not part_a or (expected_a is not None and len(part_a) != expected_a):
+        if (not part_a and pat["part_a"] > 0) or (expected_a is not None and len(part_a) != expected_a):
             return None
         for q in part_a:
             if q.get("marks") != pat["part_a_marks"]:

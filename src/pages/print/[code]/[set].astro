@@ -37,16 +37,24 @@ const duration = (examDurations as Record<string, string | undefined>)[course.co
         <tr class="identity"><td colspan="3"><strong>Course Name:</strong> {course.name}</td></tr>
         <tr><td colspan="3"><div class="exam"><span>Max. Marks: {course.pattern.total}</span>{duration && <span>Duration: {duration}</span>}</div></td></tr>
       </tbody>
+      {paper.A.length > 0 && (
+        <tbody>
+          <tr class="part"><td colspan="3"><h2>PART A</h2></td></tr>
+          <tr class="instructions"><td colspan="2">Answer all questions. Each carries {course.pattern.part_a_marks} marks.</td><th scope="col">Marks</th></tr>
+          {paper.A.map((q) => (
+            <tr class="question"><th scope="row">{q.n}</th><td>{q.text}</td><td class="mark">({q.marks})</td></tr>
+          ))}
+        </tbody>
+      )}
       <tbody>
-        <tr class="part"><td colspan="3"><h2>PART A</h2></td></tr>
-        <tr class="instructions"><td colspan="2">Answer all questions. Each carries {course.pattern.part_a_marks} marks.</td><th scope="col">Marks</th></tr>
-        {paper.A.map((q) => (
-          <tr class="question"><th scope="row">{q.n}</th><td>{q.text}</td><td class="mark">({q.marks})</td></tr>
-        ))}
-      </tbody>
-      <tbody>
-        <tr class="part"><td colspan="3"><h2>PART B</h2></td></tr>
-        <tr class="instructions"><td colspan="3">Answer one full question from each module. Each carries {course.pattern.part_b_marks} marks.</td></tr>
+        {paper.A.length > 0 ? (
+          <>
+            <tr class="part"><td colspan="3"><h2>PART B</h2></td></tr>
+            <tr class="instructions"><td colspan="3">Answer one full question from each module. Each carries {course.pattern.part_b_marks} marks.</td></tr>
+          </>
+        ) : (
+          <tr class="instructions"><td colspan="2">Answer any one question from each module. Each carries {course.pattern.part_b_marks} marks.</td><th scope="col">Marks</th></tr>
+        )}
         {paper.B.map((blk) => (
           <>
             <tr class="module"><td colspan="3"><h3>Module {blk.module}</h3></td></tr>

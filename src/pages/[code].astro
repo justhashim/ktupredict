@@ -222,6 +222,8 @@ const description = course && review && reviewCombined
           <h2 id="plan-h">Study plan</h2>
           {practice
             ? <p>Practise one full Part B answer per module, then cover the short questions from all four modules.</p>
+            : course.pattern.part_a === 0
+            ? <p>Pick one full question in each module and master its drawing procedure: there is no Part A, and the four chosen questions cover all {course.pattern.modules * course.pattern.part_b_marks} marks. Use the notes pages next to each topic.</p>
             : <p>Pick one Part B question in each module and get solid on it: that covers {course.pattern.modules * course.pattern.part_b_marks} marks. Then learn the Part A definitions and comparisons, which are short and worth {course.pattern.part_a_marks} marks each. Use the notes pages next to each question.</p>}
           {practice && practiceGuide && <a class="guide-link" href={practiceGuide}>Worked answers and study priorities <span aria-hidden="true">→</span></a>}
           {course.module_notes.length > 0 && (
